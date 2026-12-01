@@ -3,12 +3,13 @@
 Nothing here runs mkqnximage, VirtualBox, ssh or scp, and no QNX guest is contacted: every subprocess call goes to
 FakeSystem, which fails the test on any call it does not expect. The fake mkqnximage writes the files the real one
 generates from the snippets (local/options, output/build/ifs.build, system.build, post_startup.sh, secpol.bin and the
-pre-generated host key), and the fake guest answers the push commands. Checked: the protected guests' folders and host
-names are refused; a bundle whose ELF digests differ from results/lwfc/plan.json is refused; the snippets and
-prepared.json are written as specified; the mkqnximage command lines are exactly the specified ones (never --secpol=open
-or secure); --dry-run runs and writes nothing; the owner configuration loads with runtime/lwfc/guest.py's own Guest; the
-push records every command with redacted output; and no printed or written file names an address except the owner
-configuration. Host test, standard library only:
+pre-generated host key), and the fake guest answers the push commands, secpol -Q in the format of the SDP 8.0 secpol.
+Checked: the protected guests' folders and host names are refused; a bundle whose ELF digests differ from
+results/lwfc/plan.json is refused; the snippets and prepared.json are written as specified; the mkqnximage command lines
+are exactly the specified ones (never --secpol=open or secure); --dry-run runs and writes nothing; the owner
+configuration loads with runtime/lwfc/guest.py's own Guest; the push takes the policy id from the compiled file, checks
+the declaration against it, records every command with redacted output and requires secpol -Q to report that id; and no
+printed or written file names an address except the owner configuration. Host test, standard library only:
 
   python -m unittest discover -s tests -p test_lwfc_image.py -v
 """
@@ -22,6 +23,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
@@ -43,17 +45,44 @@ ADDON_POLICY = "type default;\nallow_attach default /...;\nallow_link default /.
 DEFAULT_CALL = 'call "%USERPROFILE%\\qnx800\\qnxsdp-env.bat" >nul && mkqnximage '
 BUILD = ("--type=vbox --arch=x86_64 --hostname=loadwise-lwfc-dev --ssh-ident=../identity/operator.pub --sshd-pregen=yes "
          "--secpol=no")
+# The ids of two policies compiled in the policy research, with -m and without (runtime/lwfc/image/README.md).
+MUTABLE_ID, IMMUTABLE_ID = 0x4fd7c41a, 0xa054fe5d
+
+
+def compiled_policy(policy_id, magic=b"SECP", version=1, pma=b"PMA1"):
+    """A stand-in for a policy compiled by the SDP 8.0 secpolcompile: SECP, the version and the number of blobs, one
+    (magic, offset, size) entry per blob, then the blobs, each starting with its magic and the policy id."""
+    blobs = [(b"TMAP", b"TMAP" + struct.pack("<I", 2) + bytes(24)),
+             (b"PMR1", b"PMR1" + struct.pack("<I", policy_id) + bytes(16)),
+             (pma, pma + struct.pack("<I", policy_id) + bytes(32))]
+    header = magic + struct.pack("<II", version, len(blobs))
+    offset, table, body = len(header) + 12 * len(blobs), b"", b""
+    for name, blob in blobs:
+        table += name + struct.pack("<II", offset + len(body), len(blob))
+        body += blob
+    return header + table + body
+
+
+def stand_in_policy_id(data):
+    """How the fake guest takes the id of a pushed policy: the word after the last PMA1 (not the reader under test)."""
+    return struct.unpack_from("<I", data, data.rfind(b"PMA1") + 4)[0]
 
 
 class FakeSystem:
-    """Stands in for subprocess.run: a fake mkqnximage (shell=True), and ssh/scp to a fake guest."""
+    """Stands in for subprocess.run: a fake mkqnximage (shell=True), and ssh/scp to a fake guest.
+
+    The fake guest keeps the policy in force: secpolpush takes the one /proc/boot/secpol.bin links to (and refuses while
+    an immutable one is in force), and secpol -Q answers in the format of the SDP 8.0 secpol binary. The error texts are
+    stand-ins. A scripted answer in ssh_answers replaces the fake guest's own answer to that command."""
 
     def __init__(self):
         self.calls = []
         self.guest_files = {}
-        self.ssh_answers = {"uname -s && uname -r && uname -m && uname -n": [(0, "QNX\n8.0.0\nx86pc\nloadwise-lwfc-dev\n")],
-                            "secpol -Q": [(1, "secpol: no policy is in effect\n"), (0, "0x00000007\n")],
-                            "secpolpush": [(0, "secpolpush: done for root@%s (operator@example.com)\n" % ADDRESS)]}
+        self.ssh_answers = {"uname -s && uname -r && uname -m && uname -n": [(0, "QNX\n8.0.0\nx86pc\nloadwise-lwfc-dev\n")]}
+        self.policy = None  # the policy id in force on the fake guest
+        self.linked = None  # what /proc/boot/secpol.bin links to
+        # An invented secpolpush output that names an address and an e-mail address, so that the redaction is tested.
+        self.push_output = "secpolpush: done for root@%s (operator@example.com)\n" % ADDRESS
         self.link_exit = 0
         self.timeout_on = None
         self.corrupt_readback = False
@@ -123,12 +152,26 @@ class FakeSystem:
         command = argv[-1]
         if self.timeout_on == command:
             raise subprocess.TimeoutExpired(argv, kw.get("timeout"))
-        if command.startswith("ln -sPf "):
-            code, text = self.link_exit, "" if self.link_exit == 0 else "ln: Operation not permitted\n"
-        else:
-            answers = self.ssh_answers.get(command)
-            assert answers, "unexpected guest command: " + command
+        answers = self.ssh_answers.get(command)
+        if answers:
             code, text = answers.pop(0) if len(answers) > 1 else answers[0]
+        elif command.startswith("ln -sPf "):
+            code, text = self.link_exit, "" if self.link_exit == 0 else "ln: Operation not permitted\n"
+            if code == 0:
+                self.linked = command.split()[2]
+        elif command == "secpolpush":
+            if self.policy is not None and self.policy & 0x80000000:
+                code, text = 1, "secpolpush: stand-in refusal, an immutable policy is in force\n"
+            else:
+                self.policy = stand_in_policy_id(self.guest_files[self.linked])
+                code, text = 0, self.push_output
+        elif command == "secpol -Q":
+            if self.policy is None:
+                code, text = 1, "Failed to query policy id:stand-in error\n"
+            else:
+                code, text = 0, "policy id:%x%s\n" % (self.policy, " (immutable)" if self.policy & 0x80000000 else "")
+        else:
+            raise AssertionError("unexpected guest command: " + command)
         return subprocess.CompletedProcess(argv, code, text, "")
 
     def scp(self, argv, kw):
@@ -180,7 +223,9 @@ class Case(unittest.TestCase):
         self.addon = keys / "default-permissive.secpol"
         self.addon.write_text(ADDON_POLICY, encoding="ascii")
         self.policy_bin = keys / "p1-single-mutable.bin"
-        self.policy_bin.write_bytes(b"\x01compiled stand-in policy\x00")
+        self.policy_bin.write_bytes(compiled_policy(MUTABLE_ID))
+        self.immutable_bin = keys / "p2-immutable.bin"
+        self.immutable_bin.write_bytes(compiled_policy(IMMUTABLE_ID))
         self.session = self.tmp / "qnx-vm" / "lwfc-policy-dev-v1"
         self.image = self.session / "image"
         self.fake = FakeSystem()
@@ -233,7 +278,8 @@ class ProtectedGuests(Case):
                 self.assertIn("holds evidence", message)
                 self.assertFalse(session.exists())
                 for command in (["build"], ["run"], ["stop"], ["info"], ["pin", "--identity", self.identity],
-                                ["push", "--identity", self.identity, "--policy-bin", self.policy_bin, "--out", self.tmp / "r.json"]):
+                                ["push", "--identity", self.identity, "--policy-bin", self.policy_bin, "--mutable",
+                                 "--out", self.tmp / "r.json"]):
                     self.assertIn("holds evidence", self.refused(*command, session=session))
         self.assertEqual(self.fake.calls, [])
 
@@ -252,9 +298,9 @@ class ProtectedGuests(Case):
         self.pinned()
         self.assertIn("holds evidence", self.refused("pin", "--identity", evidence / "operator"))
         self.assertIn("holds evidence", self.refused("push", "--identity", self.identity, "--policy-bin",
-                                                     evidence / self.policy_bin.name, "--out", self.tmp / "r.json"))
+                                                     evidence / self.policy_bin.name, "--mutable", "--out", self.tmp / "r.json"))
         self.assertIn("holds evidence", self.refused("push", "--identity", self.identity, "--policy-bin", self.policy_bin,
-                                                     "--out", evidence / "r.json"))
+                                                     "--mutable", "--out", evidence / "r.json"))
 
     def test_an_image_generated_for_another_guest_is_refused(self):
         self.prepare()
@@ -489,7 +535,7 @@ class Mkqnximage(Case):
         before, calls = self.files(self.tmp), len(self.fake.calls)
         out = self.tmp / "records/push.json"
         for command in (["build"], ["build", "--policy-in-image"], ["run"], ["stop"], ["pin", "--identity", self.identity],
-                        ["push", "--identity", self.identity, "--policy-bin", self.policy_bin, "--out", out]):
+                        ["push", "--identity", self.identity, "--policy-bin", self.policy_bin, "--mutable", "--out", out]):
             if command == ["build", "--policy-in-image"]:
                 continue  # refused: no policy text in this preparation
             self.assertEqual(self.main(*command, "--dry-run"), 0, self.printed[-1])
@@ -499,7 +545,7 @@ class Mkqnximage(Case):
         self.assertIn("mkqnximage --run=-h", self.printed[-4])
         push = self.printed[-1]
         for command in ("uname -s && uname -r && uname -m && uname -n", "ln -sPf /tmp/p1-single-mutable.bin /proc/boot/secpol.bin",
-                        "secpolpush", "secpol -Q", "StrictHostKeyChecking=yes"):
+                        "secpolpush", "secpol -Q", "StrictHostKeyChecking=yes", "must then report policy id 0x4fd7c41a"):
             self.assertIn(command, push)
         self.assertNotIn(ADDRESS, push)
         self.assertIn("root@<ipv4>", push)
@@ -555,11 +601,14 @@ class PinAndOwnerConfiguration(Case):
 
 
 class Push(Case):
-    def push(self, *extra, out=None, mutable=True):
+    def push(self, *extra, out=None, declare="--mutable", policy_bin=None):
         out = out or self.tmp / "records" / "push.json"
-        code = self.main("push", "--identity", self.identity, "--policy-bin", self.policy_bin, "--out", out,
-                         *(["--mutable"] if mutable else []), *extra)
+        code = self.main("push", "--identity", self.identity, "--policy-bin", policy_bin or self.policy_bin, "--out", out,
+                         *([declare] if declare else []), *extra)
         return code, (json.loads(out.read_text(encoding="utf-8")) if out.is_file() else None)
+
+    def step(self, record, name):
+        return next(s for s in record["steps"] if s["step"] == name)
 
     def test_push_records_every_command(self):
         self.pinned()
@@ -576,9 +625,15 @@ class Push(Case):
                                                       "secpolpush", "secpol -Q"])
         self.assertEqual(self.fake.guest_files["/tmp/p1-single-mutable.bin"], self.policy_bin.read_bytes())
         self.assertEqual(record["policy"]["roundtrip_sha256"], record["policy"]["sha256"])
-        pushed = next(s for s in record["steps"] if s["step"] == "push")
+        self.assertEqual((record["policy"]["policy_id"], record["policy"]["immutable"]), ("0x4fd7c41a", False))
+        pushed = self.step(record, "push")
         self.assertEqual(pushed["output"], "secpolpush: done for root@<ipv4> (<email>)")
-        self.assertEqual(record["result"], dict(outcome="pushed", policy_id="0x00000007", immutable=False, matches_declaration=True))
+        before, after = self.step(record, "policy before"), self.step(record, "policy after")
+        self.assertEqual((before["exit"], before["policy_id"], before["immutable"]), (1, None, None))
+        self.assertEqual((after["output"], after["policy_id"], after["immutable"]), ("policy id:4fd7c41a", "0x4fd7c41a", False))
+        self.assertEqual(record["result"], dict(outcome="pushed", policy_id="0x4fd7c41a", expected_policy_id="0x4fd7c41a",
+                                                matches_file=True, immutable=False, matches_declaration=True,
+                                                in_force_before=None))
         self.assertEqual(record["label"], "demonstration, not registered")
         for step in record["steps"]:
             self.assertLessEqual(step["sent_ns"], step["done_ns"])
@@ -610,51 +665,124 @@ class Push(Case):
         self.assertTrue(record["result"]["outcome"].startswith("stopped at read back"))
         self.assertNotIn("secpolpush", self.fake.guest_commands())
 
-    def test_push_timeout_and_declared_mutability(self):
+    def test_push_timeout(self):
         self.pinned()
         self.fake.timeout_on = "secpolpush"
-        code, record = self.push(out=self.tmp / "records/a.json")
+        code, record = self.push()
         self.assertEqual(code, 1)
         self.assertEqual(record["steps"][-1]["error"], "no answer within the timeout")
-        self.fake.timeout_on = None
-        self.fake.ssh_answers["secpol -Q"] = [(0, "0x8000000a\n")]
+        self.assertTrue(record["result"]["outcome"].startswith("stopped at push"))
+
+    def test_push_confirms_the_policy_id_that_secpol_reports(self):
+        self.pinned()
+        # Another id after the push, or an answer in another format, is recorded as it came and exits 1.
+        for n, (answer, outcome) in enumerate((
+                ("policy id:12345678\n", "pushed; secpol -Q reports policy id 0x12345678, not the file's 0x4fd7c41a"),
+                ("0x4fd7c41a\n", "pushed; secpol -Q reported no policy id in the SDP 8.0 format"),
+                ("policy id:cfd7c41a\n", "pushed; secpol -Q reported no policy id in the SDP 8.0 format"))):
+            self.fake.ssh_answers["secpol -Q"] = [(1, "Failed to query policy id:stand-in error\n"), (0, answer)]
+            code, record = self.push(out=self.tmp / ("records/%d.json" % n))
+            self.assertEqual(code, 1, answer)
+            self.assertEqual(record["result"]["outcome"], outcome)
+            self.assertEqual(self.step(record, "policy after")["output"], answer.strip())
+        # The same mutable policy once more, now answered by the fake guest: it was in force before this push.
+        del self.fake.ssh_answers["secpol -Q"]
+        code, record = self.push(out=self.tmp / "records/again.json")
+        self.assertEqual(code, 0, self.printed[-1])
+        self.assertEqual(self.step(record, "policy before")["policy_id"], "0x4fd7c41a")
+        self.assertEqual((record["result"]["outcome"], record["result"]["in_force_before"]), ("pushed", True))
+
+    def test_an_immutable_policy_is_declared_and_stays_in_force(self):
+        self.pinned()
+        message = self.refused("push", "--identity", self.identity, "--policy-bin", self.immutable_bin, "--mutable",
+                               "--out", self.tmp / "r.json")
+        self.assertIn("declare it with --immutable", message)
+        self.assertIn("until the guest reboots", message)
+        message = self.refused("push", "--identity", self.identity, "--policy-bin", self.policy_bin, "--immutable",
+                               "--out", self.tmp / "r.json")
+        self.assertIn("declare it with --mutable", message)
+        self.assertEqual(self.fake.guest_commands(), [])
+        self.assertFalse((self.tmp / "r.json").exists())
+        code, record = self.push(policy_bin=self.immutable_bin, declare="--immutable", out=self.tmp / "records/a.json")
+        self.assertEqual(code, 0, self.printed[-1])
+        self.assertIn("stays in force until the guest reboots", self.printed[-1])
+        self.assertEqual((record["policy"]["policy_id"], record["policy"]["immutable"]), ("0xa054fe5d", True))
+        self.assertEqual(self.step(record, "policy after")["output"], "policy id:a054fe5d (immutable)")
+        self.assertEqual(record["result"], dict(outcome="pushed", policy_id="0xa054fe5d", expected_policy_id="0xa054fe5d",
+                                                matches_file=True, immutable=True, matches_declaration=True,
+                                                in_force_before=None))
+        # Nothing can be pushed after it: the fake guest refuses, and the record says where the push stopped.
         code, record = self.push(out=self.tmp / "records/b.json")
-        self.assertEqual(code, 0)
-        self.assertEqual(record["result"]["immutable"], True)
-        self.assertEqual(record["result"]["matches_declaration"], False)
-        self.assertIn("NOT as declared", self.printed[-1])
-        code, record = self.push(out=self.tmp / "records/c.json", mutable=False)
-        self.assertEqual(record["result"]["matches_declaration"], True)
+        self.assertEqual(code, 1)
+        self.assertTrue(record["result"]["outcome"].startswith("stopped at push"))
+        self.assertEqual(self.step(record, "policy before")["policy_id"], "0xa054fe5d")
+
+    def test_push_needs_a_declaration_and_a_compiled_policy(self):
+        self.pinned()
+        for declare in ([], ["--mutable", "--immutable"]):
+            self.assertEqual(self.refused("push", "--identity", self.identity, "--policy-bin", self.policy_bin,
+                                          "--out", self.tmp / "r.json", *declare), "2")
+        not_compiled = self.tmp / "keys/not-compiled.bin"
+        not_compiled.write_bytes(b"\x01compiled stand-in policy\x00")
+        self.assertIn("not a policy compiled", self.refused("push", "--identity", self.identity, "--policy-bin", not_compiled,
+                                                            "--mutable", "--out", self.tmp / "r.json"))
+        for value, declare in ((0, "--mutable"), (0x80000000, "--immutable")):
+            p0 = self.tmp / ("keys/p0-%x.bin" % value)
+            p0.write_bytes(compiled_policy(value))
+            self.assertIn("-p 0", self.refused("push", "--identity", self.identity, "--policy-bin", p0, declare,
+                                               "--out", self.tmp / "r.json"))
+        self.assertEqual(self.fake.guest_commands(), [])
+        self.assertFalse((self.tmp / "r.json").exists())
 
     def test_push_refusals(self):
         self.assertIn("run pin", self.refused("push", "--identity", self.identity, "--policy-bin", self.policy_bin,
-                                              "--out", self.tmp / "r.json"))
+                                              "--mutable", "--out", self.tmp / "r.json"))
         self.pinned()
         other = self.tmp / "keys/other"
         other.write_text("another stand-in key\n", encoding="ascii")
         self.assertIn("differs from the identity", self.refused("push", "--identity", other, "--policy-bin", self.policy_bin,
-                                                                "--out", self.tmp / "r.json"))
+                                                                "--mutable", "--out", self.tmp / "r.json"))
         existing = self.tmp / "exists.json"
         existing.write_text("{}\n", encoding="utf-8")
-        self.assertIn("exists", self.refused("push", "--identity", self.identity, "--policy-bin", self.policy_bin, "--out", existing))
+        self.assertIn("exists", self.refused("push", "--identity", self.identity, "--policy-bin", self.policy_bin,
+                                             "--mutable", "--out", existing))
         self.assertIn("registered study", self.refused("push", "--identity", self.identity, "--policy-bin", self.policy_bin,
-                                                       "--out", ROOT / "results/lwfc/push-demo.json"))
+                                                       "--mutable", "--out", ROOT / "results/lwfc/push-demo.json"))
         self.assertFalse((ROOT / "results/lwfc/push-demo.json").exists())
         odd = self.tmp / "keys/odd name.bin"
         odd.write_bytes(b"x")
         self.assertIn("plain file name", self.refused("push", "--identity", self.identity, "--policy-bin", odd,
-                                                      "--out", self.tmp / "r.json"))
+                                                      "--mutable", "--out", self.tmp / "r.json"))
         self.assertEqual(self.fake.guest_commands(), [])
 
     def test_push_refuses_an_image_with_a_compiled_in_policy(self):
         self.pinned("--policy", self.single, "--autostart", policy_in_image=True)
         self.assertIn("compiled in", self.refused("push", "--identity", self.identity, "--policy-bin", self.policy_bin,
-                                                  "--out", self.tmp / "r.json"))
+                                                  "--mutable", "--out", self.tmp / "r.json"))
 
-    def test_policy_id(self):
-        self.assertEqual(lwfc_image.policy_id("0x80000003\n"), 0x80000003)
-        self.assertEqual(lwfc_image.policy_id("policy id: 2147483658\n"), 2147483658)
-        self.assertIsNone(lwfc_image.policy_id("secpol: no policy\n"))
+    def test_policy_id_reads_the_sdp_format(self):
+        """secpol -Q of the SDP 8.0 prints "policy id:%x%s" with " (immutable)" when the top bit is set."""
+        self.assertEqual(lwfc_image.policy_id("policy id:4fd7c41a\n"), MUTABLE_ID)
+        self.assertEqual(lwfc_image.policy_id("policy id:a054fe5d (immutable)\n"), IMMUTABLE_ID)
+        self.assertEqual(lwfc_image.policy_id("policy id:7"), 7)
+        for text in ("policy id:80000003\n",               # the top bit without the suffix
+                     "policy id:3f2a01c4 (immutable)\n",   # the suffix without the top bit
+                     "Failed to query policy id:stand-in error\n", "0x80000003\n", "policy id: 2147483658\n",
+                     "policy id:123456789\n", "policy id:4fd7c41a\npolicy id:a054fe5d (immutable)\n", ""):
+            self.assertIsNone(lwfc_image.policy_id(text), text)
+
+    def test_compiled_policy_id(self):
+        for value in (MUTABLE_ID, IMMUTABLE_ID, 7, 0x80000007):
+            self.assertEqual(lwfc_image.compiled_policy_id(compiled_policy(value)), value)
+        good = compiled_policy(MUTABLE_ID)
+        into_table = bytearray(good)
+        into_table[40:44] = struct.pack("<I", 4)  # the PMA1 entry (the third) points into the header
+        other_magic = bytearray(good)
+        other_magic[good.rfind(b"PMA1"):good.rfind(b"PMA1") + 4] = b"PMX1"  # the blob does not start with PMA1
+        for bad in (b"", good[:11], compiled_policy(1, magic=b"SECQ"), compiled_policy(1, version=2),
+                    compiled_policy(1, pma=b"PMX1"), good[:-8], bytes(into_table), bytes(other_magic),
+                    good.replace(b"PMR1", b"PMA1")):
+            self.assertIsNone(lwfc_image.compiled_policy_id(bad))
 
 
 class NoAddressAnywhere(Case):

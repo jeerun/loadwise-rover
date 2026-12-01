@@ -54,6 +54,13 @@ python runtime/lwfc/lwfc_image.py --session %S% stop
 
 The policy texts are not part of this branch. Examples are `default-permissive.secpol` (P1) and `lwfc-single.secpol` of the policy-floor work under `runtime/lwfc/policy/`.
 
+Before anything runs, `push` reads the policy id that `secpolcompile` wrote into the file (see the notes from the SDP below). The id's most significant bit marks an immutable policy, and the declaration must agree with it:
+
+- `--mutable` for a policy compiled with `-m`;
+- `--immutable` for one compiled without `-m`, which stays in force until the guest reboots.
+
+`push` refuses a file that is not a compiled policy, a policy compiled with `secpolcompile -p 0` (id 0 apart from the immutable bit: loaded without appearing to be, so `secpol -Q` could not confirm the push), and an image built with `--policy-in-image`.
+
 Over the pinned SSH configuration, `push` does the following, in order:
 
 1. `uname -s && uname -r && uname -m && uname -n`. The guest must report QNX 8.0 and `loadwise-lwfc-dev`.
@@ -65,11 +72,11 @@ Over the pinned SSH configuration, `push` does the following, in order:
 
 It stops at the first failed step that matters, so a policy that was not linked is never pushed. Every command goes into the `--out` file with its exit status, its redacted output and host monotonic ns. That file must be new, and it is refused under `results/lwfc`. The same file records:
 
-- the policy id that `secpol -Q` reported;
-- whether that id's most significant bit marks the policy as immutable;
-- whether that matches `--mutable`.
+- the file's policy id and whether it marks the policy as immutable;
+- the policy ids that `secpol -Q` reported before and after the push;
+- whether the id after the push is the file's, and whether its immutable bit matches the declaration.
 
-`push` refuses an image built with `--policy-in-image`.
+The push counts as done (`"outcome": "pushed"`, exit 0) only when `secpol -Q` reports exactly the file's id after it. That procnto reports the id stored in the file is what the SDP's `secpol` suggests; it has not been observed on a guest yet. Any other id, or output in another format, is recorded as it came and exits 1.
 
 Then use the guest normally for ten minutes, as the plan's checkpoint A says. If the guest stops answering, power it off with `stop` and keep the record. The tool does not start the LWFC set under a type after a push; any such start is a manual demonstration step.
 
@@ -128,11 +135,14 @@ These scripts were read, not run, under `%USERPROFILE%\qnx800\host\common\mkqnxi
 - **`/tmp`.** It links to `/data/var/tmp`, which survives a reboot (`var/tmp/keep_files`).
 - **`date`, `mkdir` and `mv`.** toybox provides them in `/system/bin`.
 - **The help pages.** `secpolpush` needs the policy at `/proc/boot/secpol.bin`. `secpol -Q` prints a 32-bit id whose most significant bit marks an immutable policy. `on -T` looks the type up in `/proc/boot/secpol.bin`; `-S` names another file.
+- **`target/qnx/x86_64/bin/secpol`.** It was read with objdump, not run. `secpol -Q` prints `policy id:%x`: the id in hex without `0x`, followed by ` (immutable)` when its most significant bit is set. If the query fails, it prints `Failed to query policy id:<error>` to stderr and exits 1. `push` parses exactly this format.
+- **Compiled policies.** A file written by `secpolcompile` starts with the magic `SECP`, the version 1 and the number of blobs. One entry (magic, offset, size) per blob follows, as little-endian 32-bit words. Each blob starts with its magic. In the `PMA1` blob the next word is the policy id, which `secpol` prints as `policy_id` with `immutable` or `NOT immutable`. Two policies compiled during the policy research and kept outside Git, one with `-m` and one without, each carry one id in their `PMR1`, `PMA1` and `DRVT` blobs. The top bit of that id is clear in the `-m` policy and set in the other.
 
 ## Host checks of this tool
 
 - `python -m unittest discover -s tests -p test_lwfc_image.py -v` runs [tests/test_lwfc_image.py](../../../tests/test_lwfc_image.py) with a mocked subprocess, a fake mkqnximage and a fake image folder.
 - The three snippets, `post_start.custom` filled in, were passed through the SDP's own `ntox86_64-cpp -traditional-cpp` the way `preprocess` calls it. They came out byte for byte unchanged.
 - A hashed `known_hosts` entry made like `pin`'s, for a documentation address, was found by `ssh-keygen -F` of Windows OpenSSH 9.5 and of Git's OpenSSH.
+- The SDP's `secpolcompile` compiled a four-line stand-in policy on the host, in a scratch folder outside Git, and `push`'s reader took the ids from the files. With `-m` the id was 0x1ece992d, the same in a second compilation. Without `-m` it was 0x9ece992d: the same id with the top bit set. With `-p 7` the ids were 0x00000007 (`-m`) and 0x80000007; with `-p 0` they were 0 and 0x80000000.
 
 No mkqnximage, VirtualBox or guest command was run for these checks. Neither the image nor the push has run on a guest yet.

@@ -12,7 +12,8 @@ scout-service-v1 (loadwise-scout, results/scout-boot). It is modelled on runtime
     python runtime/lwfc/lwfc_image.py --session DIR build [--policy-in-image] [--dry-run]
     python runtime/lwfc/lwfc_image.py --session DIR run [--dry-run]          boot the guest without a window
     python runtime/lwfc/lwfc_image.py --session DIR pin --identity KEY [--dry-run]
-    python runtime/lwfc/lwfc_image.py --session DIR push --identity KEY --policy-bin FILE [--mutable] --out FILE [--dry-run]
+    python runtime/lwfc/lwfc_image.py --session DIR push --identity KEY --policy-bin FILE (--mutable | --immutable)
+                                      --out FILE [--dry-run]
     python runtime/lwfc/lwfc_image.py --session DIR info
     python runtime/lwfc/lwfc_image.py --session DIR stop [--dry-run]
 
@@ -30,10 +31,11 @@ the image with --policy-in-image, then checks the generated build files. run, st
 local/misc_files/ssh_host_ed25519_key.pub as a hashed entry in identity/known_hosts and writes the owner configuration
 DIR/operator-local.json that runtime/lwfc/guest.py and run_shift.py --owner-config read. It names the identity file
 given with --identity, which this program never opens or copies. The owner configuration is the only file that holds the
-guest's address; nothing printed names it. push copies a compiled policy into the guest's /tmp, reads it back, links it
-to /proc/boot/secpol.bin, pushes it with secpolpush and queries it with secpol -Q, recording every command and its
-redacted output in the file --out names. Every guest-facing subcommand first prints what it will run and runs nothing
-with --dry-run.
+guest's address; nothing printed names it. push reads the policy id that secpolcompile wrote into the compiled policy
+and refuses a declaration (--mutable or --immutable) that its most significant bit contradicts. It then copies the file
+into the guest's /tmp, reads it back, links it to /proc/boot/secpol.bin, pushes it with secpolpush and queries it with
+secpol -Q, which must report exactly that id, recording every command and its redacted output in the file --out names.
+Every guest-facing subcommand first prints what it will run and runs nothing with --dry-run.
 
 DIR is a private folder outside Git. Clocks: host UTC wall-clock time in the receipts and, in push records, host
 monotonic ns (time.monotonic_ns) of this process. Guest times stay in the guest's own files and are never subtracted
@@ -50,6 +52,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
@@ -92,6 +95,10 @@ TIMEOUTS = dict(build=1800, run=300, stop=120, getip=180, ssh=30, scp=60)
 OPTION_KEYS = ("TYPE", "ARCH", "HOSTNAME", "SECPOL", "POLICY", "IP", "SSHD_PREGEN", "SSH_IDENT", "CPU", "RAM", "UNION")
 POLICY_BIN_LIMIT = 1048576
 IMMUTABLE_BIT = 0x80000000  # secpol -Q: a 32-bit policy id whose most significant bit marks an immutable policy
+# What secpol -Q of the SDP 8.0 prints (target/qnx/x86_64/bin/secpol, read with objdump, not run): on success
+# printf("policy id:%x%s\n", id, id < 0 ? " (immutable)" : ""), the id in hex without 0x and " (immutable)" when its most
+# significant bit is set; when the query fails, "Failed to query policy id:<strerror>" on stderr and exit 1.
+POLICY_QUERY = re.compile(r"^policy id:([0-9A-Fa-f]{1,8})( \(immutable\))?\r?$", re.M)
 NEWLINE = "\n"
 
 
@@ -613,13 +620,40 @@ def pin(args):
 
 # ---------------------------------------------------------------------------------------------------------------- push
 def policy_id(text):
-    """The policy id secpol -Q reported (a 32-bit number; the last number of its output), or None."""
-    found = re.findall(r"\b0[xX][0-9A-Fa-f]{1,8}\b|\b[0-9]{1,10}\b", text)
-    for token in reversed(found):
-        value = int(token, 16) if token.lower().startswith("0x") else int(token)
-        if value <= 0xFFFFFFFF:
-            return value
-    return None
+    """The policy id secpol -Q printed (POLICY_QUERY), or None: the output must hold exactly one such line, and its
+    " (immutable)" suffix must agree with the id's most significant bit, as the SDP 8.0 secpol prints it."""
+    found = POLICY_QUERY.findall(text)
+    if len(found) != 1:
+        return None
+    value = int(found[0][0], 16)
+    return value if bool(found[0][1]) == bool(value & IMMUTABLE_BIT) else None
+
+
+def compiled_policy_id(data):
+    """The policy id that secpolcompile wrote into a compiled policy, or None when the bytes are not one.
+
+    A policy compiled by the SDP 8.0 secpolcompile is a container: the magic SECP, its version (1) and the number of
+    blobs, then one entry (magic, offset, size) of little-endian 32-bit words per blob. Each blob starts with its own
+    magic; in the PMA1 blob the next word is the policy id, which secpol prints as policy_id with 'immutable' when its
+    most significant bit is set (dump_pma_rules), as secpol -Q does for the policy in force. Found in the SDP's secpol
+    binary and in policies compiled with and without -m, where the PMR1 and DRVT blobs carry the same id."""
+    if len(data) < 12 or data[:4] != b"SECP":
+        return None
+    version, count = struct.unpack_from("<II", data, 4)
+    if version != 1 or not 0 < count <= 64 or 12 + 12 * count > len(data):
+        return None
+    found = [(offset, size) for magic, offset, size in struct.iter_unpack("<4sII", data[12:12 + 12 * count])
+             if magic == b"PMA1"]
+    if len(found) != 1:
+        return None
+    offset, size = found[0]
+    if size < 8 or offset < 12 + 12 * count or offset + size > len(data) or data[offset:offset + 4] != b"PMA1":
+        return None
+    return struct.unpack_from("<I", data, offset + 4)[0]
+
+
+def hex_id(value):
+    return None if value is None else "0x%08x" % value
 
 
 def push_steps(remote):
@@ -649,12 +683,24 @@ def push(args):
         refuse("--policy-bin must name a compiled policy of 1 byte to 1 MiB")
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,63}", policy.name):
         refuse("--policy-bin needs a plain file name (letters, digits, '_', '.', '-')")
+    data = policy.read_bytes()
+    expected = compiled_policy_id(data)
+    if expected is None:
+        refuse("--policy-bin is not a policy compiled by the SDP 8.0 secpolcompile (no SECP container with one PMA1 blob)")
+    if not expected & ~IMMUTABLE_BIT:
+        refuse("--policy-bin holds policy id %s (secpolcompile -p 0: loaded without appearing to be), so secpol -Q could "
+               "not confirm the push; compile it without -p 0" % hex_id(expected))
+    file_immutable = bool(expected & IMMUTABLE_BIT)
+    if file_immutable != bool(args.immutable):
+        refuse("--policy-bin holds policy id %s, %s; declare it with %s" % (
+            hex_id(expected), "an immutable policy (compiled without secpolcompile -m: once pushed it stays in force until "
+            "the guest reboots)" if file_immutable else "a mutable policy (compiled with secpolcompile -m)",
+            "--immutable" if file_immutable else "--mutable"))
     out = check_path(args.out, "--out")
     if out.exists():
         refuse("--out %s exists; every push gets a new record" % label(out))
     if inside(out, REGISTERED_STUDY):
         refuse("--out lies in results/lwfc, the registered study; a demonstration record goes elsewhere")
-    data = policy.read_bytes()
     remote = "/tmp/" + policy.name
     try:
         guest = guest_mod.Guest(owner_path)
@@ -662,15 +708,16 @@ def push(args):
         refuse("the owner configuration does not load: " + guest_mod.safe_error(exc))
     steps = push_steps(remote)
 
-    say("push (%s) of %s, %d bytes, SHA-256 %s, declared %s" % (LABEL, policy.name, len(data), sha(data),
-                                                                "mutable (-m)" if args.mutable else "immutable"))
+    say("push (%s) of %s, %d bytes, SHA-256 %s, policy id %s, %s as declared" % (
+        LABEL, policy.name, len(data), sha(data), hex_id(expected), "immutable" if file_immutable else "mutable (-m)"))
     say("every ssh call:  " + " ".join(guest.ssh("<command>")))
     say("every scp call:  " + " ".join(["scp", "-q", "-B", *guest.options, "-P", str(guest.port), "<source>", "<destination>"]))
     for number, (name, kind, command, _) in enumerate(steps, 1):
         what = {"ssh": command, "scp-put": "%s -> <guest>:%s" % (policy.name, command),
                 "scp-get": "<guest>:%s -> a temporary folder; the SHA-256 must be equal" % command}[kind]
         say("  %d %-13s %-7s %s" % (number, name, kind.split("-")[0], what))
-    if not args.mutable:
+    say("secpol -Q must then report policy id %s" % hex_id(expected))
+    if file_immutable:
         say("an immutable policy stays in force until the guest reboots; nothing can be pushed after it")
     if args.dry_run:
         say("dry run: nothing was run or written")
@@ -684,8 +731,9 @@ def push(args):
                   finished_utc=None,
                   clock="started_utc/finished_utc: host UTC wall clock; sent_ns/done_ns: host monotonic ns of this process "
                         "after the first step (time.monotonic_ns); no guest or plant time is recorded",
-                  policy=dict(file=policy.name, bytes=len(data), sha256=sha(data), declared_mutable=bool(args.mutable),
-                              remote=remote, roundtrip_sha256=None),
+                  policy=dict(file=policy.name, bytes=len(data), sha256=sha(data), policy_id=hex_id(expected),
+                              immutable=file_immutable, declared_mutable=bool(args.mutable), remote=remote,
+                              roundtrip_sha256=None),
                   image=dict(prepared_sha256=guest_mod.sha256(image / "local/loadwise/prepared.json"),
                              build_receipt_sha256=guest_mod.sha256(image / "local/loadwise/build.json"),
                              autostart=bool(prepared.get("autostart"))),
@@ -731,7 +779,7 @@ def push(args):
                 failure = "the copy on the guest differs from the policy file"
             if name.startswith("policy "):
                 value = policy_id(entry.get("output", "")) if entry.get("exit") == 0 else None
-                entry["policy_id"] = None if value is None else "0x%08x" % value
+                entry.update(policy_id=hex_id(value), immutable=None if value is None else bool(value & IMMUTABLE_BIT))
             record["steps"].append(entry)
             say("%-13s exit %s%s" % (name, entry.get("exit"), "" if failure is None else ": " + failure))
             if entry.get("output"):
@@ -740,19 +788,26 @@ def push(args):
             if failure and gate:
                 outcome = "stopped at %s: %s" % (name, failure)
                 break
-    after = next((s for s in record["steps"] if s["step"] == "policy after"), None)
-    value = int(after["policy_id"], 16) if after and after.get("policy_id") else None
+    reported = {s["step"]: s.get("policy_id") for s in record["steps"] if s["step"].startswith("policy ")}
+    after, before, want = reported.get("policy after"), reported.get("policy before"), hex_id(expected)
     if outcome is None:
-        outcome = "pushed" if value else "pushed; secpol -Q reported no policy id"
-    immutable = None if not value else bool(value & IMMUTABLE_BIT)
-    record["result"] = dict(outcome=outcome, policy_id=after.get("policy_id") if after else None, immutable=immutable,
-                            matches_declaration=None if immutable is None else immutable != bool(args.mutable))
+        if after is None:
+            outcome = "pushed; secpol -Q reported no policy id in the SDP 8.0 format"
+        elif after != want:
+            outcome = "pushed; secpol -Q reports policy id %s, not the file's %s" % (after, want)
+        else:
+            outcome = "pushed"
+    immutable = None if after is None else bool(int(after, 16) & IMMUTABLE_BIT)
+    record["result"] = dict(outcome=outcome, policy_id=after, expected_policy_id=want,
+                            matches_file=None if after is None else after == want, immutable=immutable,
+                            matches_declaration=None if immutable is None else immutable == bool(args.immutable),
+                            in_force_before=None if before is None else before == want)
     record["finished_utc"] = utc()
     save()
     say("result: %s" % outcome)
-    if immutable is not None:
-        say("policy id %s: %s%s" % (record["result"]["policy_id"], "immutable" if immutable else "mutable",
-                                     "" if record["result"]["matches_declaration"] else " (NOT as declared)"))
+    if after is not None:
+        say("secpol -Q after the push: policy id %s, %s; the file holds %s%s" % (
+            after, "immutable" if immutable else "mutable", want, "" if after == want else " (DIFFERENT)"))
     say("record: %s" % out)
     return 0 if outcome == "pushed" else 1
 
@@ -822,7 +877,11 @@ def parser():
     five = commands.add_parser("push", help="copy a compiled policy to the guest, link it to /proc/boot/secpol.bin, push it")
     five.add_argument("--identity", type=Path, required=True, help="the private key named in the owner configuration")
     five.add_argument("--policy-bin", type=Path, required=True, help="a policy compiled with secpolcompile")
-    five.add_argument("--mutable", action="store_true", help="the policy was compiled with secpolcompile -m")
+    declared = five.add_mutually_exclusive_group(required=True)
+    declared.add_argument("--mutable", action="store_true",
+                          help="the policy was compiled with secpolcompile -m (checked against the file's policy id)")
+    declared.add_argument("--immutable", action="store_true",
+                          help="the policy was compiled without -m and stays in force until the guest reboots (checked)")
     five.add_argument("--out", type=Path, required=True, help="new JSON file for the record of every command and output")
     five.add_argument("--dry-run", action="store_true")
     commands.add_parser("info", help="print the preparation, image options and build log tail (no address)")
