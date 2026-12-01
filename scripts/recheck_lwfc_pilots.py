@@ -67,9 +67,11 @@ PURPOSE = "registered guest run"
 LEGITIMATE = {
     "checked_utc": "when the checker ran (the checking host's UTC wall clock)",
     "checks.replay.executable": "where the host replay build is; the recorded checks used build/lwfc-host from --host",
-    "checks.replay.executable_sha256": "the bytes of that host build of the same core sources, which compiler, flags "
-                                       "and platform change (the two recorded batches already name two); it must "
-                                       "equal the host build receipt's output digest, and the provenance fields, "
+    "checks.replay.executable_sha256": "the bytes of that host build of the same core sources. They depend on the "
+                                       "compiler, its flags and the platform, and a Windows build changes them on "
+                                       "every link, because the linker writes the link time into the executable, so "
+                                       "the recorded digest cannot be reproduced. It must equal the output digest "
+                                       "that the replay build's own build.json records, and the provenance fields, "
                                        "which tie the build to the run's core, must stay equal",
 }
 REGISTRATION_NEGATIVES = ("a controller build the plan does not bind", "a run started before the registration")
