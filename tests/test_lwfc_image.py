@@ -144,6 +144,11 @@ class FakeSystem:
         post = snippet("post_start.custom") or ["# local/snippets/post_start.custom", "# (template of the SDP)"]
         (out / "post_startup.sh").write_text("\n".join(["#!/bin/sh"] + post + ["exit 0"]) + "\n", encoding="utf-8")
         (local / "misc_files/ssh_host_ed25519_key.pub").write_text("ssh-ed25519 %s \n" % HOST_KEY_BLOB, encoding="ascii")
+        # vbox_postbuild: createvm --name <host name> --basefolder local/vbox_files, and its own parameter files
+        vm = local / "vbox_files" / options["hostname"]
+        vm.mkdir(parents=True, exist_ok=True)
+        (vm / (options["hostname"] + ".vbox")).write_text("<VirtualBox/>\n", encoding="ascii")
+        (local / "vbox_files/qnx.params").write_text("BOOT_MODE=bios\n", encoding="ascii")
         return subprocess.CompletedProcess(arguments, 0, "Generating output/build/ifs.build\nBuilding disk\n", "")
 
     # ---- the guest
@@ -189,6 +194,23 @@ class FakeSystem:
 
 def no_popen(*args, **kw):
     raise AssertionError("no process may be started in this test")
+
+
+def link_folder(link, target):
+    """A directory link: a symbolic link, or a junction on Windows without the right to make one."""
+    try:
+        os.symlink(target, link, target_is_directory=True)
+        return
+    except (OSError, NotImplementedError):
+        pass
+    if sys.platform == "win32":
+        import _winapi
+        try:
+            _winapi.CreateJunction(str(target), str(link))
+            return
+        except OSError:
+            pass
+    raise unittest.SkipTest("this host can make no directory link")
 
 
 class Case(unittest.TestCase):
@@ -312,6 +334,59 @@ class ProtectedGuests(Case):
                 self.assertIn("generated for the guest " + host, message)
                 if host != "some-other-guest":
                     self.assertIn("holds evidence", message)
+        self.assertEqual(self.fake.calls, [])
+
+    def test_a_vm_folder_of_another_guest_is_refused(self):
+        """vbox_postbuild runs VBoxManage modifyvm on the VM that the first local/vbox_files/*/*.vbox names, and renames
+        it; stopimage powers that VM off. A copied VM folder must never reach mkqnximage."""
+        self.prepare()
+        vbox = self.image / "local/vbox_files"
+        copied = vbox / "loadwise-rover"
+        copied.mkdir(parents=True)
+        (copied / "loadwise-rover.vbox").write_text("<VirtualBox/>\n", encoding="ascii")  # stands for a copied VM folder
+        self.assertIn("image/local/options does not", self.refused("build"))  # nothing generated it here
+        shutil.rmtree(vbox)
+        self.assertEqual(self.main("build"), 0, self.printed[-1])
+        self.assertTrue((vbox / "loadwise-lwfc-dev/loadwise-lwfc-dev.vbox").is_file())
+        built = len(self.fake.calls)
+        for folder, settings, evidence in (("loadwise-rover", "loadwise-rover.vbox", True), ("loadwise-scout", "a.vbox", True),
+                                           ("old-vm", "old-vm.vbox", False), ("loadwise-lwfc-dev", "loadwise-rover.vbox", True),
+                                           ("loadwise-lwfc-dev", "Other.VBOX", False)):
+            (vbox / folder).mkdir(exist_ok=True)
+            (vbox / folder / settings).write_text("<VirtualBox/>\n", encoding="ascii")
+            for command in (["build"], ["run"], ["stop"], ["info"], ["pin", "--identity", self.identity],
+                            ["prepare", "--public-key", self.public_key],
+                            ["push", "--identity", self.identity, "--policy-bin", self.policy_bin, "--mutable",
+                             "--out", self.tmp / "r.json"]):
+                message = self.refused(*command)
+                self.assertIn("vbox_postbuild and stopimage would act on", message)
+                self.assertEqual("holds evidence" in message, evidence, message)
+            (vbox / folder / settings).unlink()
+            if folder != "loadwise-lwfc-dev":
+                (vbox / folder).rmdir()
+        self.assertEqual(len(self.fake.calls), built)
+        self.assertEqual(self.main("info"), 0)
+
+    def test_generated_files_without_options_are_refused(self):
+        self.prepare()
+        (self.image / "output").mkdir()  # a copied folder, or a first build that stopped before it saved the options
+        message = self.refused("build")
+        self.assertIn("image/output exists but image/local/options does not", message)
+        self.assertIn("remove image/output", message)
+        self.assertEqual(self.fake.calls, [])
+        (self.image / "output").rmdir()
+        self.assertEqual(self.main("build"), 0, self.printed[-1])
+
+    def test_linked_folders_are_refused(self):
+        elsewhere = self.tmp / "elsewhere"
+        (elsewhere / "local").mkdir(parents=True)
+        for n, (folder, target) in enumerate((("image", elsewhere), ("identity", elsewhere), ("image/local", elsewhere / "local"))):
+            session = self.tmp / "qnx-vm" / ("linked-%d" % n)
+            (session / folder).parent.mkdir(parents=True, exist_ok=True)
+            link_folder(session / folder, target)
+            self.assertIn("is a link", self.refused("info", session=session))
+            self.assertIn("is a link", self.refused("prepare", "--public-key", self.public_key, session=session))
+        self.assertEqual(sorted(p.name for p in elsewhere.rglob("*")), ["local"], "nothing was written through a link")
         self.assertEqual(self.fake.calls, [])
 
     def test_constants(self):
@@ -556,7 +631,9 @@ class PinAndOwnerConfiguration(Case):
         self.pinned()
         owner_path = self.session / "operator-local.json"
         owner = json.loads(owner_path.read_text(encoding="utf-8"))
-        self.assertEqual(sorted(owner), sorted(["guest", "user", "ssh_port", "identity_file", "known_hosts"]))
+        self.assertEqual(sorted(owner), sorted(["guest", "user", "ssh_port", "identity_file", "known_hosts", "hostname", "label"]))
+        self.assertEqual((owner["hostname"], owner["label"]), ("loadwise-lwfc-dev", "demonstration, not registered"))
+        self.assertFalse((self.session / "operator-local.json.new").exists())
         guest = guest_mod.Guest(owner_path)  # the loader of guest.py, run_shift.py --owner-config and push
         self.assertEqual(guest.address, ADDRESS)
         self.assertEqual(guest.destination, "root@" + ADDRESS)
@@ -593,6 +670,59 @@ class PinAndOwnerConfiguration(Case):
             self.assertIn("no private IPv4 address", self.refused("pin", "--identity", self.identity))
         self.assertFalse((self.session / "operator-local.json").exists())
         self.assertFalse((self.session / "identity/known_hosts").exists())
+
+    def test_push_uses_only_the_owner_configuration_pin_wrote(self):
+        """A configuration copied from another guest's folder, or edited since pin, never reaches ssh."""
+        self.pinned()
+        owner_path = self.session / "operator-local.json"
+        good = json.loads(owner_path.read_text(encoding="utf-8"))
+        elsewhere = self.tmp / "elsewhere"
+        elsewhere.mkdir()
+        shutil.copy(self.session / "identity/known_hosts", elsewhere / "known_hosts")  # stands for another guest's pin
+        for owner, wanted in ((dict(good, known_hosts=str(elsewhere / "known_hosts")), "its known_hosts is not this session's"),
+                              (dict(good, guest="192.0.2.77"), "does not pin the image's host key for its address"),
+                              (dict(good, user="qnxuser"), "root on port 22"),
+                              (dict(good, ssh_port=2222), "root on port 22"),
+                              ({k: v for k, v in good.items() if k not in ("hostname", "label")}, "the label"),
+                              (dict(good, hostname="loadwise-rover"), "the host name loadwise-lwfc-dev")):
+            owner_path.write_text(json.dumps(owner), encoding="utf-8")
+            message = self.refused("push", "--identity", self.identity, "--policy-bin", self.policy_bin, "--mutable",
+                                   "--out", self.tmp / "r.json")
+            self.assertIn("not the owner configuration that pin wrote", message)
+            self.assertIn(wanted, message)
+            self.assertNotIn("192.0.2", message)
+        owner_path.write_text(json.dumps(good), encoding="utf-8")
+        (self.session / "identity/pin.json").unlink()
+        self.assertIn("pin.json is missing", self.refused("push", "--identity", self.identity, "--policy-bin", self.policy_bin,
+                                                          "--mutable", "--out", self.tmp / "r.json"))
+        self.assertEqual(self.main("pin", "--identity", self.identity), 0)
+        # The image's host key changed after pin (a rebuild with a new key): the pinned entry no longer holds.
+        (self.image / "local/misc_files/ssh_host_ed25519_key.pub").write_text("ssh-ed25519 %s\n" % OPERATOR_BLOB, encoding="ascii")
+        self.assertIn("does not pin the image's host key", self.refused("push", "--identity", self.identity, "--policy-bin",
+                                                                        self.policy_bin, "--mutable", "--out", self.tmp / "r.json"))
+        self.assertEqual(self.fake.guest_commands(), [])
+        self.assertFalse((self.tmp / "r.json").exists())
+
+    def test_pin_keeps_no_owner_configuration_that_does_not_load(self):
+        self.built()
+        with mock.patch.object(lwfc_image.guest_mod, "Guest", side_effect=ValueError("stand-in loader failure")):
+            self.assertIn("does not load", self.refused("pin", "--identity", self.identity))
+        self.assertFalse((self.session / "operator-local.json").exists())
+        self.assertFalse((self.session / "operator-local.json.new").exists())
+        self.assertFalse((self.session / "identity/pin.json").exists())
+
+    def test_pinned_entry(self):
+        entry = "%s ssh-ed25519 %s\n" % (lwfc_image.hashed_host(ADDRESS), HOST_KEY_BLOB)
+        known = self.tmp / "known_hosts"
+        known.write_text(entry, encoding="ascii")
+        self.assertTrue(lwfc_image.pinned(known, ADDRESS, HOST_KEY_BLOB))
+        self.assertFalse(lwfc_image.pinned(known, "192.0.2.11", HOST_KEY_BLOB))
+        self.assertFalse(lwfc_image.pinned(known, ADDRESS, OPERATOR_BLOB))
+        self.assertFalse(lwfc_image.pinned(known, None, HOST_KEY_BLOB))
+        self.assertFalse(lwfc_image.pinned(self.tmp / "absent", ADDRESS, HOST_KEY_BLOB))
+        for text in (entry + entry, "%s ssh-ed25519 %s\n" % (ADDRESS, HOST_KEY_BLOB), entry.replace("ssh-ed25519", "ssh-rsa")):
+            known.write_text(text, encoding="ascii")
+            self.assertFalse(lwfc_image.pinned(known, ADDRESS, HOST_KEY_BLOB), text)
 
     def test_guest_address_choice(self):
         self.assertEqual(lwfc_image.guest_address("ping 127.0.0.1\n%s\n" % ADDRESS), ADDRESS)

@@ -4,6 +4,12 @@
 
 The guest lives in the owner-approved folder `%LOCALAPPDATA%\LoadWise\qnx-vm\lwfc-policy-dev-v1`, which is outside Git. The tool refuses the folders and host names of the guests that hold evidence: `rover-8.0.6-v1` (`loadwise-rover`) and `scout-service-v1` (`loadwise-scout`). It also refuses any key or file inside those folders, and a session folder inside the repository. It is modelled on [scout_image.py](../../scout_image.py), which built the scout guest of [results/scout-boot](../../../results/scout-boot/README.md).
 
+What a folder contains is checked too, not only its name. Every subcommand refuses an image folder that:
+
+- holds any VM folder in `local/vbox_files` other than `loadwise-lwfc-dev`, or a settings file other than `loadwise-lwfc-dev.vbox` in it. The SDP's `vbox_postbuild` takes the VM name from the first `local/vbox_files/*/*.vbox` and runs `VBoxManage modifyvm` on that name, renaming it to the host name; `stopimage` powers that VM off. A VM folder copied from another guest's image would change or stop that guest's VM;
+- has `output` or `local/vbox_files` but no `local/options`, which mkqnximage saves before it builds;
+- is reached through a link, or links `local`, `output`, `local/options` or the folders below `local` elsewhere.
+
 ## What the image adds
 
 The image is built by `mkqnximage --secpol=no`. That is the only setting that has booted on this VirtualBox host: the `--secpol=open` image hung. `prepare` copies these snippets into `image/local/snippets/`.
@@ -38,7 +44,7 @@ python runtime/lwfc/lwfc_image.py --session %S% pin --identity %S%\keys\operator
 
 `build` runs exactly `mkqnximage --type=vbox --arch=x86_64 --hostname=loadwise-lwfc-dev --ssh-ident=../identity/operator.pub --sshd-pregen=yes --secpol=no --policy=none --noprompt --build`. With `--policy-in-image` it passes `--policy=local/loadwise/policy` instead. It never passes `--secpol=open` or `--secpol=secure`. It then checks the files mkqnximage generated: `ifs.build`, `system.build`, `post_startup.sh` and `local/options`. If a check fails, the build fails.
 
-`run`, `stop` and `pin` call `mkqnximage --run=-h`, `--stop` and `--getip`. `pin` pins the image's own host key from `local/misc_files/ssh_host_ed25519_key.pub` as one hashed entry in `identity/known_hosts`, so nothing is trusted on first use. It then writes `%S%\operator-local.json` in the format that [guest.py](../guest.py) and [run_shift.py](../run_shift.py) `--owner-config` read, and loads it back through `guest.py` to check it.
+`run`, `stop` and `pin` call `mkqnximage --run=-h`, `--stop` and `--getip`. `pin` pins the image's own host key from `local/misc_files/ssh_host_ed25519_key.pub` as one hashed entry in `identity/known_hosts`, so nothing is trusted on first use. It then writes `%S%\operator-local.json` in the format of [guest.py](../guest.py)'s loader, with two more keys: `hostname` (`loadwise-lwfc-dev`) and `label` (`demonstration, not registered`). `guest.py` ignores those two keys. `pin` loads the file back through `guest.py` before it replaces an earlier one; a file that does not load is removed.
 
 ### Checkpoint A: push a mutable policy at runtime
 
@@ -60,6 +66,14 @@ Before anything runs, `push` reads the policy id that `secpolcompile` wrote into
 - `--immutable` for one compiled without `-m`, which stays in force until the guest reboots.
 
 `push` refuses a file that is not a compiled policy, a policy compiled with `secpolcompile -p 0` (id 0 apart from the immutable bit: loaded without appearing to be, so `secpol -Q` could not confirm the push), and an image built with `--policy-in-image`.
+
+`push` uses only the owner configuration that `pin` wrote for this session. That file must:
+
+- carry the `hostname` and `label` keys of `pin`;
+- name root on port 22 and the `--identity` key;
+- name this session's `identity/known_hosts`, whose one hashed entry must pin the image's own host key for exactly the configured address.
+
+`identity/pin.json` must also exist. A configuration copied from another guest's folder, or edited since `pin`, is refused before any ssh or scp runs.
 
 Over the pinned SSH configuration, `push` does the following, in order:
 
@@ -106,7 +120,7 @@ A folder left by an earlier boot is renamed, never overwritten. Fetch these file
 | `image/local/loadwise/build.json`, `build.log` | The mkqnximage command and exit status, the image options, the checks of the generated files, and the compiled policy's digest (host UTC) |
 | `image/local/loadwise/runs.ndjson` | Host UTC time and exit status of every `run` and `stop` |
 | `identity/known_hosts`, `identity/pin.json` | The hashed host entry and the pin receipt |
-| `operator-local.json` | The owner configuration. It is the only file that holds the guest's address. Never print it, commit it or copy it into a record. |
+| `operator-local.json` | The owner configuration, with `hostname` and `label` beside the keys of `guest.py`. It is the only file that holds the guest's address. Never print it, commit it or copy it into a record. |
 | `push --out` | The push record (schema `loadwise-lwfc-policy-push/1`) |
 
 Every printed line passes the runner's `guest.redact()`. Every record the tool writes, except `operator-local.json`, passes `guest.has_address()`. The inputs in `local/loadwise/` are copied unchanged: the ELFs byte for byte, the policy text with LF line ends. Clocks are kept apart. Receipts use host UTC. Push steps use host monotonic ns of the tool's own process. Guest UTC and guest CLOCK_MONOTONIC stay in the guest's files. No plant runs, and no time from one clock is subtracted from another.

@@ -5,7 +5,9 @@ run: the 18 registered runs of results/lwfc/plan.json ran on another guest witho
 control behaviour. The guest made here is new and separate (the owner approved the folder
 %LOCALAPPDATA%/LoadWise/qnx-vm/lwfc-policy-dev-v1 and the host name loadwise-lwfc-dev). The program refuses the folders
 and host names of the guests that hold evidence: rover-8.0.6-v1 (loadwise-rover, the native and LWFC evidence) and
-scout-service-v1 (loadwise-scout, results/scout-boot). It is modelled on runtime/scout_image.py.
+scout-service-v1 (loadwise-scout, results/scout-boot). It also refuses an image folder that holds another VM's folder in
+local/vbox_files (check_image) and, in push, any owner configuration other than the one pin wrote for this session
+(check_owner). It is modelled on runtime/scout_image.py.
 
     python runtime/lwfc/lwfc_image.py --session DIR prepare --public-key KEY.pub [--policy FILE ...]
                                       [--autostart [--super-type TYPE] [--run-id demo-...] [--duration-s S]]
@@ -83,6 +85,8 @@ IFS_TOOLS = ("bin/secpol", "bin/secpolpush")
 SDP_TARGET_TOOLS = ("target/qnx/x86_64/bin/secpol", "target/qnx/x86_64/bin/secpolpush")
 BIN_DIR = "/system/bin"  # where system_files.custom installs the five ELFs
 OWNER_CONFIG = "operator-local.json"
+# What the tool and mkqnximage read and write in the image folder: never a link to another folder or file.
+IMAGE_PATHS = ("local", "output", "local/options", "local/vbox_files", "local/loadwise", "local/snippets", "local/misc_files")
 DEFAULT_SDP_CALL = r'call "%USERPROFILE%\qnx800\qnxsdp-env.bat" >nul'
 BUILD_OPTIONS = ("--type=vbox --arch=x86_64 --hostname=" + HOSTNAME +
                  " --ssh-ident=../identity/operator.pub --sshd-pregen=yes --secpol=no")
@@ -201,11 +205,38 @@ def image_options(image):
 
 
 def check_image(image, booting=False):
+    """The image folder must be this guest's. local/options, which mkqnximage saves before it builds, must name
+    loadwise-lwfc-dev, and local/vbox_files may hold no other VM: the SDP's vbox/vbox_postbuild takes the VM name from the
+    first local/vbox_files/*/*.vbox and runs VBoxManage modifyvm on that name (and renames it to the host name), and
+    vbox/stopimage powers off the VM whose settings file it finds there. A VM folder copied from another guest's image
+    would change or stop that guest's registered VM."""
+    for name in IMAGE_PATHS:
+        path = image / name
+        if (path.exists() or path.is_symlink()) and path.resolve() != path:
+            refuse("image/%s is a link; the image's folders and files must be real ones" % name)
     options = image_options(image)
     host = options.get("OPT_HOSTNAME")
     if host is not None and host != HOSTNAME:
         refuse("the image folder was generated for the guest %s%s, not %s" % (
             host, " (a guest that holds evidence)" if host in PROTECTED_HOSTS else "", HOSTNAME))
+    generated = [name for name in ("output", "local/vbox_files") if (image / name).exists()]
+    if generated and not (image / "local/options").is_file():
+        refuse("image/%s exists but image/local/options does not: mkqnximage did not generate this folder for %s, or its "
+               "first build stopped before it saved the options; remove image/%s and build again"
+               % (generated[0], HOSTNAME, " and image/".join(generated)))
+    vbox = image / "local/vbox_files"
+    for entry in sorted(vbox.iterdir()) if vbox.is_dir() else []:
+        if not (entry.is_dir() or entry.is_symlink()):
+            continue  # qnx.params and vbox-disk.db of vbox_postbuild
+        if entry.name != HOSTNAME or entry.resolve() != entry:
+            refuse("image/local/vbox_files/%s is not the VM folder of %s%s: the SDP's vbox_postbuild and stopimage would "
+                   "act on the VM it names; remove it" % (
+                       entry.name, HOSTNAME, " (a guest that holds evidence)" if entry.name in PROTECTED_HOSTS else ""))
+        others = sorted(p.name for p in entry.iterdir() if p.suffix.lower() == ".vbox" and p.name != HOSTNAME + ".vbox")
+        if others:
+            refuse("image/local/vbox_files/%s holds the settings %s of another VM%s: the SDP's vbox_postbuild and stopimage "
+                   "would act on it; remove it" % (entry.name, ", ".join(others), " (a guest that holds evidence)" if any(
+                       Path(name).stem in PROTECTED_HOSTS for name in others) else ""))
     if booting and options.get("OPT_SECPOL", "no") != "no":
         refuse("the image was generated with --secpol=%s; this program boots --secpol=no images only" % options["OPT_SECPOL"])
     return options
@@ -567,6 +598,54 @@ def hashed_host(host, salt=None):
     return "|1|%s|%s" % (base64.b64encode(salt).decode("ascii"), base64.b64encode(digest).decode("ascii"))
 
 
+def image_host_key(image):
+    """The base64 blob of the ed25519 host key that mkqnximage --sshd-pregen=yes generated for the image."""
+    host_key = image / "local/misc_files/ssh_host_ed25519_key.pub"
+    if not host_key.is_file():
+        refuse("the image has no local/misc_files/ssh_host_ed25519_key.pub (built with --sshd-pregen=yes?)")
+    fields = host_key.read_bytes().decode("utf-8", "replace").split()
+    if len(fields) < 2 or fields[0] != "ssh-ed25519" or not re.fullmatch(r"[A-Za-z0-9+/]+={0,2}", fields[1]):
+        refuse("local/misc_files/ssh_host_ed25519_key.pub is not one ed25519 public key")
+    return fields[1]
+
+
+def pinned(known, address, blob):
+    """True when known_hosts holds exactly one entry: the hashed name of this address with the image's ed25519 key."""
+    try:
+        lines = [line for line in Path(known).read_text(encoding="ascii").splitlines() if line.strip()]
+    except (OSError, UnicodeDecodeError):
+        return False
+    fields = lines[0].split() if len(lines) == 1 else []
+    m = re.fullmatch(r"\|1\|([A-Za-z0-9+/]+={0,2})\|[A-Za-z0-9+/]+={0,2}", fields[0]) if len(fields) == 3 else None
+    if not m or fields[1:] != ["ssh-ed25519", blob] or not isinstance(address, str):
+        return False
+    try:
+        return hmac.compare_digest(hashed_host(address, base64.b64decode(m.group(1))), fields[0])
+    except (UnicodeEncodeError, ValueError):
+        return False
+
+
+def check_owner(owner, image, identity):
+    """push talks only to the guest that pin found for this session: root on port 22, through this session's
+    identity/known_hosts, whose one hashed entry pins the image's own host key for exactly the configured address. A
+    configuration copied from another guest's folder, or edited since pin, is refused before any ssh or scp runs."""
+    problems = []
+    if owner.get("hostname") != HOSTNAME or owner.get("label") != LABEL:
+        problems.append("it does not carry the host name %s and the label '%s'" % (HOSTNAME, LABEL))
+    if owner.get("user") != "root" or owner.get("ssh_port") != 22:
+        problems.append("it does not name root on port 22")
+    known = identity / "known_hosts"
+    if not isinstance(owner.get("known_hosts"), str) or Path(owner["known_hosts"]).resolve() != known.resolve():
+        problems.append("its known_hosts is not this session's identity/known_hosts")
+    elif not pinned(known, owner.get("guest"), image_host_key(image)):
+        problems.append("identity/known_hosts does not pin the image's host key for its address")
+    if not (identity / "pin.json").is_file():
+        problems.append("identity/pin.json is missing")
+    if problems:
+        refuse("%s is not the owner configuration that pin wrote for this session: %s; run pin again"
+               % (OWNER_CONFIG, "; ".join(problems)))
+
+
 def guest_address(text):
     """The last private IPv4 address mkqnximage --getip printed (it prints the address alone on success)."""
     for candidate in reversed(re.findall(r"(?<![0-9.])(?:[0-9]{1,3}\.){3}[0-9]{1,3}(?![0-9.])", text)):
@@ -586,12 +665,7 @@ def pin(args):
     check_image(image, booting=True)
     key = check_identity(args.identity)
     built(image)
-    host_key = image / "local/misc_files/ssh_host_ed25519_key.pub"
-    if not host_key.is_file():
-        refuse("the image has no local/misc_files/ssh_host_ed25519_key.pub (built with --sshd-pregen=yes?)")
-    fields = host_key.read_bytes().decode("utf-8", "replace").split()
-    if len(fields) < 2 or fields[0] != "ssh-ed25519" or not re.fullmatch(r"[A-Za-z0-9+/]+={0,2}", fields[1]):
-        refuse("local/misc_files/ssh_host_ed25519_key.pub is not one ed25519 public key")
+    blob = image_host_key(image)
     known, owner_path = identity / "known_hosts", session / OWNER_CONFIG
     result = mkqnximage(args, image, "--getip", TIMEOUTS["getip"])
     if result is None:
@@ -602,16 +676,21 @@ def pin(args):
     address = guest_address(text) if code == 0 else None  # used here only: never printed, kept in the owner config
     if address is None:
         refuse("mkqnximage --getip found no private IPv4 address; is the guest running?")
-    write_text(known, "%s %s %s" % (hashed_host(address), fields[0], fields[1]) + NEWLINE)
-    owner = dict(guest=address, user="root", ssh_port=22, identity_file=str(key), known_hosts=str(known))
-    write_text(owner_path, json.dumps(owner, indent=1) + NEWLINE, owner=True)
+    write_text(known, "%s ssh-ed25519 %s" % (hashed_host(address), blob) + NEWLINE)
+    # guest.Guest reads the first five keys and ignores the others; push requires all seven (check_owner).
+    owner = dict(guest=address, user="root", ssh_port=22, identity_file=str(key), known_hosts=str(known),
+                 hostname=HOSTNAME, label=LABEL)
+    fresh = session / (OWNER_CONFIG + ".new")
+    write_text(fresh, json.dumps(owner, indent=1) + NEWLINE, owner=True)
     try:
-        guest_mod.Guest(owner_path)  # the loader of runtime/lwfc/guest.py and run_shift.py --owner-config
+        guest_mod.Guest(fresh)  # the loader of runtime/lwfc/guest.py, which push uses too
     except (ValueError, KeyError, OSError) as exc:
+        fresh.unlink()
         refuse("the owner configuration does not load: " + guest_mod.safe_error(exc))
+    os.replace(fresh, owner_path)
     write_json(identity / "pin.json", dict(
         schema="loadwise-lwfc-image-pin/1", label=LABEL, hostname=HOSTNAME, pinned_utc=utc(),
-        host_key=dict(algorithm=fields[0], source="image/local/misc_files/ssh_host_ed25519_key.pub"),
+        host_key=dict(algorithm="ssh-ed25519", source="image/local/misc_files/ssh_host_ed25519_key.pub"),
         known_hosts="identity/known_hosts (one hashed host entry)", owner_config=OWNER_CONFIG,
         address="only in %s; never printed or recorded elsewhere" % OWNER_CONFIG))
     say("address found and host key pinned (identity/known_hosts, hashed); owner configuration: %s" % owner_path)
@@ -673,9 +752,12 @@ def push(args):
     key = check_identity(args.identity)
     owner_path = session / OWNER_CONFIG
     owner = load(owner_path, "no owner configuration: run pin --identity KEY first")
-    if Path(owner.get("identity_file", "")).resolve() != key:
+    if not isinstance(owner, dict):
+        refuse("%s is not a JSON object; run pin again" % OWNER_CONFIG)
+    if not isinstance(owner.get("identity_file"), str) or Path(owner["identity_file"]).resolve() != key:
         refuse("--identity differs from the identity file of the owner configuration (pin --identity)")
     prepared, receipt = load_prepared(image), built(image)
+    check_owner(owner, image, identity)
     if receipt.get("policy_in_image"):
         refuse("this image carries a policy compiled in by mkqnximage (immutable); push serves images built without one")
     policy = check_path(args.policy_bin, "--policy-bin")
