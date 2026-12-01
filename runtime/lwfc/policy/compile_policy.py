@@ -9,7 +9,8 @@ repository and no SDP file is copied. Nothing here contacts a QNX guest.
   python runtime/lwfc/policy/compile_policy.py --write [--out results/lwfc-policy/compile-receipt.json]
       compile and write a new receipt; an existing file is never overwritten (a later receipt takes a new name)
   python runtime/lwfc/policy/compile_policy.py --check [--receipt results/lwfc-policy/compile-receipt.json]
-      compile again and compare the sources, both outputs of every variant and the tool with the receipt
+      compile again and compare the sources, both outputs of every variant and the tool with the receipt; with the
+      receipt's tool, also run the probes of its recorded compiler behaviour again and compare their results
   python runtime/lwfc/policy/compile_policy.py --readme-block [--receipt ...]
       print the README block made from the receipt (tests/test_lwfc_policy.py compares the README with it)
 
@@ -250,13 +251,34 @@ def problems(receipt, tool):
         found.append("the installed secpolcompile differs from the receipt's; record a new receipt under a new name")
         return found
     recorded = {v["id"]: v for v in receipt.get("variants", [])}
+    fresh = []
     for variant_id, sources, mutable in VARIANTS:
         now = compile_twice(tool, variant_id, sources, mutable)
+        fresh.append(now)
         old = recorded.get(variant_id)
         if not now["identical"]:
             found.append("%s: the two compiles differ or failed" % variant_id)
         elif old is None or (old.get("sha256"), old.get("bytes"), old.get("argv")) != (now["sha256"], now["bytes"], now["argv"]):
             found.append("%s: %s differs from the receipt" % (variant_id, now["sha256"]))
+    return found + observation_problems(receipt.get("observations", {}), tool, fresh)
+
+
+# What observation_problems compares: the probes' exit and output, and the two comparison compiles' result and digest.
+OBSERVED = {"name-prefix": ("exit", "stdout", "stderr"), "name-plus-prefix": ("exit", "stdout", "stderr"),
+            "crlf-source": ("same", "exit", "stdout", "stderr", "bytes", "sha256"),
+            "addon-last": ("same", "exit", "stdout", "stderr", "bytes", "sha256")}
+
+
+def observation_problems(recorded, tool, variants):
+    """Differences between a receipt's recorded compiler behaviour and the same probes run again with `tool` (the
+    receipt's tool). `variants` are fresh compile_twice entries that include p2-per-role and p1-per-role."""
+    now = observations(tool, variants)
+    found = []
+    for key, fields in OBSERVED.items():
+        old, new = recorded.get(key, {}), now[key]
+        if [old.get(f) for f in fields] != [new.get(f) for f in fields]:
+            found.append("observation %s: %s differs from the receipt's %s" % (
+                key, {f: new.get(f) for f in fields}, {f: old.get(f) for f in fields}))
     return found
 
 
@@ -328,7 +350,8 @@ def main(argv_=None):
             found = problems(load(args.receipt), tool)
             for line in found:
                 print("FAIL " + line)
-            print("receipt %s: %s" % (Path(args.receipt).name, "FAIL" if found else "OK, every variant compiled twice to the recorded bytes"))
+            print("receipt %s: %s" % (Path(args.receipt).name, "FAIL" if found else "OK, every variant compiled twice to the "
+                                      "recorded bytes and every recorded compiler probe gave the recorded result"))
             return 1 if found else 0
         out = Path(args.out)
         if out.exists():

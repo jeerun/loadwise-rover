@@ -16,9 +16,11 @@ check to name each change.
 Two parts need more than the sources:
   * results/lwfc-policy/ (the compile receipt and the README) is outside the sparse checkout of CI's core job, so
     those checks are skipped where the folder is absent;
-  * the compile check needs the QNX SDP 8.0 secpolcompile and its licence; it is skipped where the tool is absent
-    (GitHub CI has no SDP) and compiles every variant twice, comparing the outputs with each other and the receipt.
+  * the compile checks need the QNX SDP 8.0 secpolcompile and its licence; they are skipped where the tool is absent
+    (GitHub CI has no SDP). They compile every variant twice, comparing the outputs with each other and the receipt,
+    and repeat the compiler probes whose results the receipt records.
 """
+import collections
 import hashlib
 import json
 from pathlib import Path
@@ -639,7 +641,8 @@ TOOL, FOUND_BY = compile_policy.find_tool()
 
 @unittest.skipUnless(TOOL, "secpolcompile of the QNX SDP 8.0 is not installed here (GitHub CI has no SDP)")
 class Compile(unittest.TestCase):
-    """Two fresh compiles of every variant: identical to each other and, with the receipt's tool, to the receipt."""
+    """Two fresh compiles of every variant: identical to each other and, with the receipt's tool, to the receipt; with
+    that tool the recorded compiler probes are repeated too."""
 
     def test_fresh_compiles(self):
         path = STUDY / "compile-receipt.json"
@@ -657,6 +660,26 @@ class Compile(unittest.TestCase):
                     self.assertEqual((c["exit"], c["stderr"]), (0, ""))
                 if same_tool:
                     self.assertEqual((entry["bytes"], entry["sha256"]), (recorded[variant_id]["bytes"], recorded[variant_id]["sha256"]))
+
+    def test_recorded_compiler_behaviour(self):
+        """The probes behind the receipt's recorded compiler behaviour (the README quotes it), run again with its tool."""
+        path = STUDY / "compile-receipt.json"
+        if not path.is_file():
+            self.skipTest("results/lwfc-policy is not in this checkout")
+        receipt = json.loads(path.read_text(encoding="utf-8"))
+        if receipt["tool"]["sha256"] != hashlib.sha256(TOOL.read_bytes()).hexdigest():
+            self.skipTest("the installed secpolcompile is not the receipt's; its recorded behaviour may differ")
+        try:
+            fresh = [compile_policy.compile_twice(TOOL, *v) for v in compile_policy.VARIANTS if v[0] in ("p2-per-role", "p1-per-role")]
+            self.assertEqual(compile_policy.observation_problems(receipt["observations"], TOOL, fresh), [])
+            # A tampered in-memory copy of the recorded behaviour is named (the receipt file is not modified).
+            tampered = json.loads(json.dumps(receipt["observations"]))
+            tampered["name-prefix"]["exit"] = 0
+            tampered["addon-last"]["sha256"] = compile_policy.sha256(b"")
+            found = compile_policy.observation_problems(tampered, TOOL, fresh)
+            self.assertEqual([f.split(":")[0] for f in found], ["observation name-prefix", "observation addon-last"], found)
+        except compile_policy.LicenceError as error:
+            self.skipTest(str(error))
 
 
 if __name__ == "__main__":
