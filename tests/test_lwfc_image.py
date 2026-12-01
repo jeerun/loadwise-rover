@@ -3,10 +3,12 @@
 Nothing here runs mkqnximage, VirtualBox, ssh or scp, and no QNX guest is contacted: every subprocess call goes to
 FakeSystem, which fails the test on any call it does not expect. The fake mkqnximage writes the files the real one
 generates from the snippets (local/options, output/build/ifs.build, system.build, post_startup.sh, secpol.bin and the
-pre-generated host key), and the fake guest answers the push commands, secpol -Q in the format of the SDP 8.0 secpol.
+pre-generated host key), or on request one of them with the fault that one check of the generated files must catch, and
+the fake guest answers the push commands, secpol -Q in the format of the SDP 8.0 secpol.
 Checked: the protected guests' folders and host names are refused; a bundle whose ELF digests differ from
 results/lwfc/plan.json is refused; the snippets and prepared.json are written as specified; the mkqnximage command lines
-are exactly the specified ones (never --secpol=open or secure); --dry-run runs and writes nothing; the owner
+are exactly the specified ones (never --secpol=open or secure); each check of the generated files fails the build on
+its own fault; --dry-run runs and writes nothing; the owner
 configuration loads with runtime/lwfc/guest.py's own Guest; the push takes the policy id from the compiled file, checks
 the declaration against it, records every command with redacted output and requires secpol -Q to report that id; and no
 printed or written file names an address except the owner configuration. Host test, standard library only:
@@ -86,8 +88,17 @@ class FakeSystem:
         self.link_exit = 0
         self.timeout_on = None
         self.corrupt_readback = False
-        self.omit_ifs_tools = False
         self.getip = (0, ADDRESS + "\n")
+        self.faults = {}
+        self.build_output = "Generating output/build/ifs.build\nBuilding disk\n"
+
+    # Faults the fake mkqnximage can generate, one per check of lwfc_image.generated_checks:
+    #   omit_ifs_tools      ifs.build without bin/secpol and bin/secpolpush
+    #   drop_system_line    system.build without the line of this ELF
+    #   options             OPT_ values written to local/options instead of those of the command line
+    #   post_lines          these lines in post_startup.sh instead of the post_start snippet
+    #   omit_post           no post_startup.sh at all
+    #   secpol_bin          "omit": no secpol.bin line or file; "no file": the line only; "extra": both without --policy
 
     # ---- the entry point the tests patch in
     def __call__(self, argv, **kw):
@@ -123,11 +134,13 @@ class FakeSystem:
 
     def build(self, arguments, image):
         options = dict(re.findall(r"--([a-z-]+)=(\S+)", arguments))
+        faults = self.faults
         local, out = image / "local", image / "output/build"
         out.mkdir(parents=True, exist_ok=True)
         (local / "misc_files").mkdir(parents=True, exist_ok=True)
-        lines = ["OPT_%s='%s'" % (k.upper().replace("-", "_"), v) for k, v in options.items()] + ["OPT_IP='dhcp'"]
-        (local / "options").write_text("\n".join(lines) + "\n", encoding="utf-8")
+        saved = {"OPT_" + k.upper().replace("-", "_"): v for k, v in options.items()}
+        saved.update(OPT_IP="dhcp", **{"OPT_" + k: v for k, v in faults.get("options", {}).items()})
+        (local / "options").write_text("".join("%s='%s'\n" % item for item in saved.items()), encoding="utf-8")
         snippets = local / "snippets"
 
         def snippet(name):
@@ -135,21 +148,28 @@ class FakeSystem:
             return path.read_text(encoding="utf-8").splitlines() if path.is_file() else []
 
         ifs = ["[search=...]", "[+optional]", "[-autolink]"]
-        ifs += [line for line in snippet("ifs_files.custom") if not (self.omit_ifs_tools and line.startswith("bin/"))]
-        if options["policy"] != "none":
+        ifs += [line for line in snippet("ifs_files.custom") if not (faults.get("omit_ifs_tools") and line.startswith("bin/"))]
+        compiled = options["policy"] != "none"
+        if faults.get("secpol_bin") in ("omit", "no file", "extra"):
+            compiled = faults["secpol_bin"] != "omit"
+        if compiled:
             ifs.append("[-optional] secpol.bin=output/build/secpol.bin")
-            (out / "secpol.bin").write_bytes(hashlib.sha256((image / options["policy"]).read_bytes()).digest())
+            if faults.get("secpol_bin") != "no file":
+                (out / "secpol.bin").write_bytes(compiled_policy(IMMUTABLE_ID))
         (out / "ifs.build").write_text("\n".join(ifs) + "\n", encoding="utf-8")
-        (out / "system.build").write_text("\n".join(["[+optional]"] + snippet("system_files.custom")) + "\n", encoding="utf-8")
-        post = snippet("post_start.custom") or ["# local/snippets/post_start.custom", "# (template of the SDP)"]
-        (out / "post_startup.sh").write_text("\n".join(["#!/bin/sh"] + post + ["exit 0"]) + "\n", encoding="utf-8")
+        system = [line for line in snippet("system_files.custom")
+                  if not (faults.get("drop_system_line") and line.endswith("/" + faults["drop_system_line"]))]
+        (out / "system.build").write_text("\n".join(["[+optional]"] + system) + "\n", encoding="utf-8")
+        post = faults.get("post_lines", snippet("post_start.custom") or ["# local/snippets/post_start.custom", "# (template of the SDP)"])
+        if not faults.get("omit_post"):
+            (out / "post_startup.sh").write_text("\n".join(["#!/bin/sh"] + post + ["exit 0"]) + "\n", encoding="utf-8")
         (local / "misc_files/ssh_host_ed25519_key.pub").write_text("ssh-ed25519 %s \n" % HOST_KEY_BLOB, encoding="ascii")
         # vbox_postbuild: createvm --name <host name> --basefolder local/vbox_files, and its own parameter files
         vm = local / "vbox_files" / options["hostname"]
         vm.mkdir(parents=True, exist_ok=True)
         (vm / (options["hostname"] + ".vbox")).write_text("<VirtualBox/>\n", encoding="ascii")
         (local / "vbox_files/qnx.params").write_text("BOOT_MODE=bios\n", encoding="ascii")
-        return subprocess.CompletedProcess(arguments, 0, "Generating output/build/ifs.build\nBuilding disk\n", "")
+        return subprocess.CompletedProcess(arguments, 0, self.build_output, "")
 
     # ---- the guest
     def ssh(self, argv, kw):
@@ -571,12 +591,58 @@ class Mkqnximage(Case):
         self.assertEqual(receipt["compiled_policy_sha256"], hashlib.sha256((self.image / "output/build/secpol.bin").read_bytes()).hexdigest())
         self.assertIn("OPT_SECPOL='no'", receipt["image_options"])
         self.assertEqual(receipt["label"], "demonstration, not registered")
-        self.fake.omit_ifs_tools = True
+        self.fake.faults = dict(omit_ifs_tools=True)
         self.assertEqual(self.main("build", "--policy-in-image"), 1)
         receipt = json.loads((self.image / "local/loadwise/build.json").read_text(encoding="utf-8"))
         self.assertFalse(receipt["checks"]["ifs.build adds bin/secpol and bin/secpolpush"])
         self.assertIn("FAIL", self.printed[-1])
         self.assertIn("build again", self.refused("run"))
+
+    def test_every_post_build_check_fails_the_build(self):
+        """Each check of the generated files fails the build, alone, when the fake mkqnximage generates its fault."""
+        ifs, system = "ifs.build adds bin/secpol and bin/secpolpush", "system.build installs the five registered ELFs"
+        options = "local/options: vbox, the host name, --secpol=no and the policy"
+        auto_post, plain_post = ("post_startup.sh pushes the policy, then starts lwfc_super under its type",
+                                 "post_startup.sh starts no LWFC process")
+        compiled, none = "ifs.build carries the compiled policy as secpol.bin", "no compiled policy in the IFS"
+        auto = ("--policy", self.single, "--autostart", "--run-id", "demo-check")
+        start = ("on -T lwfc_super_t /system/bin/lwfc_super --run-id demo-check --bin-dir /system/bin --run-dir $LWFC_DIR "
+                 "--port 47210 --duration-s 3600 < /dev/null > $LWFC_DIR/super.out 2>&1 &")
+        cases = [(ifs, dict(omit_ifs_tools=True), (), False),
+                 (system, dict(drop_system_line="lwfc_gw"), (), False),
+                 (options, dict(options=dict(SECPOL="open")), (), False),
+                 (options, dict(options=dict(POLICY="local/loadwise/policy")), (), False),
+                 (options, dict(options=dict(POLICY="none")), auto, True),
+                 (options, dict(options=dict(TYPE="qemu")), (), False),
+                 (options, dict(options=dict(HOSTNAME="loadwise-other")), (), False),
+                 (plain_post, dict(post_lines=["/system/bin/lwfc_super --run-id x &"]), (), False),
+                 (plain_post, dict(omit_post=True), (), False),
+                 (auto_post, dict(post_lines=["secpolpush > $LWFC_DIR/secpolpush.txt 2>&1"]), auto, True),
+                 (auto_post, dict(post_lines=[start]), auto, True),
+                 (compiled, dict(secpol_bin="omit"), auto, True),
+                 (compiled, dict(secpol_bin="no file"), auto, True),
+                 (none, dict(secpol_bin="extra"), (), False)]
+        for n, (check, faults, prepare_extra, in_image) in enumerate(cases):
+            session = self.tmp / "qnx-vm" / ("fault-%02d" % n)
+            self.assertEqual(self.main("prepare", "--public-key", self.public_key, *prepare_extra, session=session), 0)
+            self.fake.faults = faults
+            code = self.main("build", *(["--policy-in-image"] if in_image else []), session=session)
+            self.fake.faults = {}
+            receipt = json.loads((session / "image/local/loadwise/build.json").read_text(encoding="utf-8"))
+            self.assertEqual((code, [name for name, ok in receipt["checks"].items() if not ok]), (1, [check]), faults)
+            self.assertIn("FAIL " + check, self.printed[-1])
+            with self.assertRaises(SystemExit):
+                self.main("run", session=session)
+        self.assertFalse([c for c in self.fake.commands() if not c.endswith(" --build")])
+
+    def test_build_output_is_redacted(self):
+        self.prepare()
+        self.fake.build_output = "Generating output/build/ifs.build\nbridge %s, maintainer operator@example.com\n" % ADDRESS
+        self.assertEqual(self.main("build"), 0, self.printed[-1])
+        log = (self.image / "local/loadwise/build.log").read_text(encoding="utf-8")
+        self.assertIn("bridge <ipv4>, maintainer <email>", log)
+        self.assertIn("bridge <ipv4>, maintainer <email>", self.printed[-1])
+        self.assertNotIn(ADDRESS, log + self.printed[-1])
 
     def test_build_refusals(self):
         self.assertIn("prepare first", self.refused("build"))
@@ -593,6 +659,15 @@ class Mkqnximage(Case):
         (self.sdp / lwfc_image.SDP_TARGET_TOOLS[1]).unlink()
         self.assertIn("secpolpush", self.refused("build"))
         self.assertEqual(self.fake.calls, [])
+
+    def test_run_and_stop_are_logged(self):
+        self.built()
+        self.assertEqual(self.main("run"), 0)
+        self.assertEqual(self.main("stop"), 0)
+        lines = (self.image / "local/loadwise/runs.ndjson").read_text(encoding="utf-8").splitlines()
+        self.assertEqual([(e["action"], e["command"], e["exit"], e["label"]) for e in map(json.loads, lines)],
+                         [("run", "mkqnximage --run=-h", 0, "demonstration, not registered"),
+                          ("stop", "mkqnximage --stop", 0, "demonstration, not registered")])
 
     def test_run_needs_the_current_build(self):
         self.prepare()
