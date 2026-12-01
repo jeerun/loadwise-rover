@@ -1,14 +1,34 @@
 {
   "schema": "loadwise-lwfc-plan/1",
-  "status": "Draft, not yet registered (registered_utc null). The digests below bind the draft shifts and the fault matrix; runtime/lwfc/check_lwfc.py fails a run whose shift or fault file differs from them or that is shorter than the shift's duration. Development pilots on the guest (listed under pilots; run_shift.py --pilot writes them to build/lwfc-dev/, never results/lwfc/<run>/, and their raw outputs are then kept byte for byte under results/lwfc/pilots/<id>/ with SHA256SUMS) were made before registration to bring the QNX set up; they are not registered evidence. The integration owner registers the plan by setting registered_utc before the first registered guest run; after that a changed plan needs a new shift or case id, not an edit. Front page of the study: results/lwfc/README.md.",
-  "registered_utc": null,
-  "controller_under_test": "lwfc_super, lwfc_traffic, lwfc_cell, lwfc_gw and lwfc_statusd from build/gcc_ntox86_64/lwfc, deployed into /tmp/lwfc-<run>/ on the QNX 8.0 guest",
+  "status": "Registered on 2026-12-01T12:02:11Z (registered_utc), before the first registered guest run, by the integration orchestrator (Claude, acting on the owner's instruction of 2026-12-01 to proceed). The digests below bind the shifts and the fault matrix, and registered_build binds the five QNX ELFs under test; runtime/lwfc/check_lwfc.py fails a registered run whose shift or fault file differs from them, that is shorter than the shift's duration, that started before registered_utc, or that ran other ELFs. The two shift files still read 'draft, to be registered' in their title: their bytes are bound by digest and were frozen as they were. Development pilots on the guest (listed under pilots; run_shift.py --pilot writes them to build/lwfc-dev/, never results/lwfc/<run>/, and their raw outputs are then kept byte for byte under results/lwfc/pilots/<id>/ with SHA256SUMS) were made before registration to bring the QNX set up; they are not registered evidence. After registration a changed plan needs a new shift or case id, not an edit. Front page of the study: results/lwfc/README.md.",
+  "registered_utc": "2026-12-01T12:02:11Z",
+  "controller_under_test": "lwfc_super, lwfc_traffic, lwfc_cell, lwfc_gw and lwfc_statusd of registered_build, from build/gcc_ntox86_64/lwfc, deployed into /tmp/lwfc-<run>/ on the QNX 8.0 guest and compared there by SHA-256 after the round trip",
   "plant": "runtime/lwfc/plant.py: host kinematic plant in real time on the host monotonic clock; not physics",
   "checker": "runtime/lwfc/check_lwfc.py: host-side frames and plant facts plus the guest journal; never the controller's own verdicts",
   "registered_sha256": {
     "results/lwfc/shift-a.json": "5962d3c9675a4b8dc9ac005c07fc9b2f22ede2b192e02d3eb0f8f9ba9de499ba",
     "results/lwfc/shift-f.json": "82743377e1d346421869de900fae5fa1466d39f649637728f044ce6c75313767",
     "results/lwfc/faults.json": "e5b1c129cb8a8e290ab3a974cb4257a5ce11fd5c6723d6965f68935af4fffc55"
+  },
+  "registered_build": {
+    "source": "release/rc2 at 8a62ad5f8dde01fd219ee4099fe19f55ad395aa5 (the liveness build with the fixes of its review, merged from lwfc/liveness 309903a)",
+    "build_command": "python runtime/lwfc/build_lwfc.py --qnx-target gcc_ntox86_64 inside the QNX SDP 8.0 environment (q++ / gcc 12.2.0, no warnings; two builds of the same sources gave identical ELFs)",
+    "build_receipt_sha256": "1ad01f4581c0f8de10bef7eea518ad7dbbffaf05d57aca55014ddda409cc2206",
+    "elf_sha256": {
+      "lwfc_super": "2f550787aed1fd8facbbe96a80aad7e083c7f6f9f552d8599d2668ec3f69029a",
+      "lwfc_traffic": "57f3b89df83678ae64e67b6a22c487095ea69c428a4166604bfe4976766af97f",
+      "lwfc_cell": "f5438faadb50090a2a5383dc42f44dfb45d75d7a0fd85ac5d36f035ca52788b9",
+      "lwfc_gw": "41a4bd6b7ed260382dc4168d70f0c6dab7d6922c1793bfa486a4f8caaef62f01",
+      "lwfc_statusd": "3f35cff1eaf3370d815fb7e8ebcb83d4199c088d556baa3d6bbd2e2c58befef0"
+    },
+    "smoke_pilot": "results/lwfc/pilots/pilot-shift-smoke-20261201t120035z/ (tests/lwfc/shift_smoke.json, 30 s, checker PASS) ran these ELFs on the guest before registration"
+  },
+  "fault_matrix_revision": {
+    "revision": "341c647",
+    "decision": "accepted",
+    "accepted_by": "the integration orchestrator (Claude), acting on the owner's instruction of 2026-12-01 to proceed",
+    "accepted_utc": "2026-12-01T12:02:11Z",
+    "reasons": "results/lwfc/faults.json revisions: the door-cell-kill text, the new door-cell-kill-gate case, the gw-kill lease-expiry measure, and fault runs no longer held to the base shift's crossing and pickup counts. The pilot failures that led to them stay recorded under pilots (dev-250790, dev-75d368, dev-00f4f4)."
   },
   "superseded_draft_sha256": {
     "note": "Earlier draft bytes of the two shift files. Every guest pilot of 2026-11-28 that ran shift-a or shift-f ran these bytes (its shift.json). They differ from the current draft only in the title and status strings, which called the shifts registered although registered_utc was null; that wording was corrected on 2026-11-28, before registration, which changed only these two digests (faults.json is unchanged since 341c647). scripts/recheck_lwfc_pilots.py accepts a retained pilot with one of these digests only when its shift.json equals the current shift file apart from title and status; the retained check.json files are kept as recorded. The first fault matrix (faults.json 717fc4e0812815034a0d33ab6fec57edaf2267c9727fb56f896b04f8516cb9ad, before 341c647) was a content revision and is not listed here.",
@@ -67,10 +87,11 @@
       {"date": "2026-11-28", "id": "dev-2fef27", "output": "results/lwfc/pilots/dev-2fef27/", "what": "fault stale-vobs", "outcome": "PASS", "build": "lwfc/hardened QNX build (lwfc_traffic 3815fafe..., lwfc_cell fd55098a...; lwfc_super, lwfc_gw and lwfc_statusd as from b4bfbad)"},
       {"date": "2026-11-28", "id": "dev-a98d7a", "output": "results/lwfc/pilots/dev-a98d7a/", "what": "fault forged", "outcome": "PASS", "build": "lwfc/hardened QNX build (lwfc_traffic 3815fafe..., lwfc_cell fd55098a...; lwfc_super, lwfc_gw and lwfc_statusd as from b4bfbad)"},
       {"date": "2026-11-28", "id": "dev-2021d3", "output": "results/lwfc/pilots/dev-2021d3/", "what": "drill: a strtod probe (ELF ed196a00..., built from the retained strtod_probe.cpp; the ELF is not kept) and df -k /tmp; the build host's result appended. It repeats the dev-41bfe8 probe; whether the two ELFs were byte-identical cannot be checked, because dev-41bfe8 kept no digest", "outcome": "on the guest, 8384 of 60001 inputs 0.000..60.000 differ bitwise from the exact quotient N/10^k, which is the correctly rounded value for every input of the sweep (checked on the host with Python's correctly rounded float()); the five sweep examples printed and the three named inputs that differ are each one ULP apart, and the probe does not measure the distance of the others; 0 of 60001 on the build host; /tmp (/data) 49,796 KB available of 64,136 KB (drill: not checker-verified)"},
-      {"date": "2026-11-28", "id": "dev-504ed3", "output": "results/lwfc/pilots/dev-504ed3/", "what": "shift-a again", "outcome": "PASS; its timer figures are in results/lwfc/pilots/README.md. The host was not idle: the web-land task's 7.7 GB kit build and its two verifications (package_submission.py, about 10:53-11:05Z) ran during the whole run (10:54:47-11:04:51Z), so the timer comparison with dev-4263ad, which also overlapped other host jobs, is confounded", "build": "lwfc/hardened QNX build (lwfc_traffic 3815fafe..., lwfc_cell fd55098a...; lwfc_super, lwfc_gw and lwfc_statusd as from b4bfbad)"}
+      {"date": "2026-11-28", "id": "dev-504ed3", "output": "results/lwfc/pilots/dev-504ed3/", "what": "shift-a again", "outcome": "PASS; its timer figures are in results/lwfc/pilots/README.md. The host was not idle: the web-land task's 7.7 GB kit build and its two verifications (package_submission.py, about 10:53-11:05Z) ran during the whole run (10:54:47-11:04:51Z), so the timer comparison with dev-4263ad, which also overlapped other host jobs, is confounded", "build": "lwfc/hardened QNX build (lwfc_traffic 3815fafe..., lwfc_cell fd55098a...; lwfc_super, lwfc_gw and lwfc_statusd as from b4bfbad)"},
+      {"date": "2026-12-01", "id": "pilot-shift-smoke-20261201t120035z", "output": "results/lwfc/pilots/pilot-shift-smoke-20261201t120035z/", "what": "smoke shift (tests/lwfc/shift_smoke.json, 30 s) with the ELFs of registered_build, the first guest run of the liveness build; the first run to record host load (host-load.ndjson) and the guest's pidin info", "outcome": "PASS (1 order done, 1 door_f crossing; 1,500 replies compared with the journal, 0 mismatched; replay MATCH, 3,056 records). Host CPU p50 3.8 %, p95 12.9 %, max 13.1 %", "build": "registered_build (lwfc_traffic 57f3b89d...)"}
     ]
   },
   "not_claimed": ["Motion is a host kinematic model, not physics.", "Host stand-in runs (build/lwfc-runs/) are development and CI evidence, never QNX evidence.",
                   "The cell laws are discrete factory-level interlocks; they do not replace the Gazebo-validated continuous laws.",
-                  "Pilot timer figures are not measurements of an idle host or of the guest alone: host load was not controlled or recorded."]
+                  "Pilot timer figures are not measurements of an idle host or of the guest alone: host load was not controlled or recorded during the pilots of 2026-11-28. From the smoke pilot of 2026-12-01 on, every run records the host's total CPU load once a second (host-load.ndjson); that is a record of the host, not a measurement of the guest alone."]
 }
