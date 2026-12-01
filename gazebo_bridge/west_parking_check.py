@@ -22,6 +22,9 @@ from sim.ground_freight import rectangle, margin
 from sim.square_rail import ROOT, read, require
 
 
+REFERENCE_TOLERANCE = 1e-9  # metres and radians
+
+
 def sha(raw):
     return hashlib.sha256(raw).hexdigest()
 
@@ -60,8 +63,13 @@ def inspect(folder, expected_layout, expected_step):
         seq,speed,k,rx,ry,ra=commands[idx]
         if t<SETTLE_S or t>=expected_end-REST_S-1e-8:
             speed=0.
+        # The reference pose is recomputed here with math.sin and math.cos (sim.shipping_west_route.step).
+        # The trace was written on Windows, and glibc differs in the last bit: the first GitHub run on
+        # Ubuntu (run 46704224279, 2026-12-01) stopped on the exact comparison. Sequence, speed and
+        # curvature come from the journal and the stored route and stay exact.
         require(row["seq"]==seq and (row["command_mps"],row["curve_inv_m"])==(speed,k)
-                and (row["reference_x_m"],row["reference_y_m"],row["reference_yaw_rad"])==(rx,ry,ra),
+                and max(abs(row["reference_x_m"]-rx),abs(row["reference_y_m"]-ry),
+                        abs(row["reference_yaw_rad"]-ra))<=REFERENCE_TOLERANCE,
                 "Measured pose associated with wrong source request")
         x,y,a=row["x_m"],row["y_m"],row["yaw_rad"]
         lx,ly=row["pallet_x_m"],row["pallet_y_m"]

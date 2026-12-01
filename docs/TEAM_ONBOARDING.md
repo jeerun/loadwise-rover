@@ -13,6 +13,7 @@ python -m operator_ui.export_freight_orders
 python -m operator_ui.export_fleet_orders
 python -m operator_ui.export_west_transfer --check
 python -m sim.shipping_west_route --check --negative
+python -m sim.check_west_route_export --negative   # the same check on any platform (CI on Ubuntu); floats within 1e-9
 python -m runtime.check_west_freight --negative
 node operator_ui/check_freight_transfer_sequence.mjs
 node operator_ui/check_freight_traffic.mjs .venv/Scripts/python.exe "C:/Program Files/Google/Chrome/Application/chrome.exe"

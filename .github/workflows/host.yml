@@ -343,7 +343,12 @@ jobs:
           node operator_ui/check_pivot_optics.mjs
       - name: Verify the West apron, parking, setdown, dock-intake and PT1 freight studies
         run: |
-          python -m sim.shipping_west_route --check --negative
+          # The stored route and survey were written on Windows; math.sin and math.cos differ from glibc in the
+          # last bit, so the module's own exact --check fails on Ubuntu (first GitHub run, 46704224279). Its
+          # module and exports are digest-bound and stay unchanged: this check runs the module's --check and
+          # --negative and compares each float within 1e-9 m or rad, everything else exactly.
+          python -m unittest -v sim.test_west_route_export
+          python -m sim.check_west_route_export --negative
           python -m sim.west_apron_existing --check
           python -m sim.west_apron_study --check
           python -m sim.check_west_apron_edges --check
