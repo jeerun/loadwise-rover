@@ -72,6 +72,19 @@ class StandInGuest(demo_terminal.DemoGuest):
             raise ValueError("not a stand-in copy")
 
 
+# An LWFC process of the stand-in that no session started (no supervisor reports it).
+FOREIGN = dict(role="lwfc_traffic", name="lwfc_traffic", prio=22, owner=1, type=None, path="tmp/lwfc-other/lwfc_traffic")
+
+
+class LateForeign(StandInGuest):
+    """The stand-in, on which an LWFC process that the session did not start appears right after the deploy."""
+
+    def deploy(self, bundle, names, run_id):
+        result = guest.Guest.deploy(self, bundle, names, run_id)
+        (self.state / "procs" / "777.json").write_text(json.dumps(FOREIGN), encoding="utf-8")
+        return result
+
+
 def fixture(base, foreign=False):
     """Stand-in ELFs, a plan that registers their digests, and a fresh stand-in guest."""
     base = Path(base)
@@ -90,8 +103,7 @@ def fixture(base, foreign=False):
         "Dec 03 09:00:00.000   lwfc.123   super*   0  lwfc_super 123 supervises run demo-earlier (stand-in)\n"
         "Dec 03 09:00:00.100   slogger2.7   main   0  not an lwfc buffer set\n", encoding="utf-8")
     if foreign:  # an LWFC process that this session did not start
-        (state / "procs" / "777.json").write_text(json.dumps(dict(role="lwfc_traffic", name="lwfc_traffic", prio=22, owner=1,
-                                                                  type=None, path="tmp/lwfc-other/lwfc_traffic")), encoding="utf-8")
+        (state / "procs" / "777.json").write_text(json.dumps(FOREIGN), encoding="utf-8")
     return bundle, plan, state
 
 
@@ -439,6 +451,22 @@ class Refusals(unittest.TestCase):
         last = records(self.base / "demo/g2-standin")[-1]["text"]
         self.assertIn("completed_with_failures", last)
         self.assertIn("the stop of the session's processes was NOT confirmed", last)
+
+    def test_a_foreign_lwfc_process_at_the_stop_fails_step_10_and_is_left_alone(self):
+        bundle, plan, state = fixture(self.base)
+        r = record(self.base, bundle, plan, state, g=LateForeign(state))
+        self.assertEqual(r["status"], "completed_with_failures")
+        self.assertTrue(all(s["ok"] for s in r["steps"] if s["id"] != "10"))
+        stop = next(s for s in r["steps"] if s["id"] == "10")
+        self.assertFalse(stop["ok"])
+        self.assertEqual((stop["detail"]["foreign_lwfc_pids"], stop["detail"]["no_lwfc_line"]), ([777], False))
+        self.assertTrue(stop["detail"]["stop_confirmed_in_pidin"], "the session's own processes did stop")
+        self.assertTrue(r["processes"]["stop_confirmed_in_pidin"])
+        self.assertTrue((state / "procs/777.json").is_file(), "the other process was touched")
+        self.assertEqual([p.name for p in (state / "signals").iterdir() if p.name.startswith("777-")], [])
+        self.assertFalse(any(e["command"].startswith("kill") and e["command"].endswith(" 777") for e in stand_in_log(state)))
+        notes = [x["text"] for x in records(self.base / "demo/g2-standin") if x["stream"] == "note"]
+        self.assertTrue(any("did not start (pid 777); they are left alone" in t for t in notes), notes)
 
     def test_a_child_left_after_the_stop_gets_kill_9_and_is_reported(self):
         bundle, plan, state = fixture(self.base)

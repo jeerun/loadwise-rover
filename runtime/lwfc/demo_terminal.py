@@ -24,7 +24,8 @@ g2-default.json, is the plan's list (film plan synth.guest_session_plan, steps 1
    7 echo ESTOP > /dev/lwfc/control; cat /dev/lwfc/fleet; echo RESUME > /dev/lwfc/control;
    8 kill -9 the door cell (its pid from lwfc_super's SPAWN line, confirmed in pidin): DEATH, SPAWN and READY;
    9 the step-4 pidin again;  10 kill lwfc_super (pid from its START line): STOP, EXIT and END, then the step-4 pidin
-     must show none of the session's processes;  11 slog2info, filtered to this session's processes, and the journal.
+     must answer and print no lwfc_ line (an LWFC process the session did not start is left alone, noted, and fails
+     the step);  11 slog2info, filtered to this session's processes, and the journal.
 g2-policy-dev.json is the variant for the policy development guest. It adds optional steps: secpol -Q, the pidin
 listing of security types, and probes that the pushed policy is expected to refuse. Every shell command of a script
 must be one of the reviewed forms below (FIXED_COMMANDS, PROBE_COMMANDS). kill, rm and slog2info are issued only by
@@ -741,11 +742,18 @@ class Demo:
     def step_stop_super(self, step):
         code, ended = self.stop_super(step["id"], step.get("wait_s", 30))
         r, left = self.verify_stopped(step["id"])
-        no_lwfc_line = r.get("exit") == 1 and not pidin_rows(r.get("output", ""))
-        # The stop counts only when pidin answered and listed none of the session's pids (verify_stopped).
-        ok = code == 0 and ended and self.stop_verified
+        rows = pidin_rows(r.get("output", ""))
+        foreign = sorted({row["pid"] for row in rows} - self.own_pids())
+        if foreign:
+            self.session.note("pidin still lists lwfc_ processes that this session did not start (pid%s %s); they are "
+                              "left alone" % ("" if len(foreign) == 1 else "s", ", ".join(map(str, foreign))))
+        no_lwfc_line = r.get("exit") == 1 and not rows
+        # The plan's criterion: after the stop, the step-4 pidin prints no lwfc_ line. The stop of the session's own
+        # processes counts only when pidin answered and listed none of them (verify_stopped).
+        ok = code == 0 and ended and self.stop_verified and no_lwfc_line
         return ok, dict(kill_exit=code, end_seen=ended, stop_confirmed_in_pidin=self.stop_verified,
-                        session_pids_left=sorted({x["pid"] for x in left}), no_lwfc_line=no_lwfc_line)
+                        session_pids_left=sorted({x["pid"] for x in left}), foreign_lwfc_pids=foreign,
+                        no_lwfc_line=no_lwfc_line)
 
     def fetch(self, step_id, slog2=True):
         if slog2 and self.super_pid:
@@ -1065,7 +1073,7 @@ def dry_run(script, script_raw, script_path, bundle, plan_path):
             lines = [("shell", "kill -9 <pid of %s from lwfc_super's SPAWN line, confirmed in pidin>" % step["role"])]
         elif kind == "stop_super":
             lines = [("shell", "kill <pid of lwfc_super from its START line>"),
-                     ("shell", PIDIN + "    (must show none of the session's pids)")]
+                     ("shell", PIDIN + "    (must answer and print no lwfc_ line)")]
         elif kind == "fetch":
             lines = [("shell", "slog2info    (output not shown; this session's lwfc.<pid> lines kept)"),
                      ("shell", "ls -1 " + remote), ("scp", "%s/%s to the host" % (remote, contract.JOURNAL))]

@@ -26,7 +26,7 @@
      "role": "lwfc_cell.door_f", "signal": "9"},
     {"id": "9", "kind": "shell", "title": "pidin again: the door cell runs with a new pid",
      "commands": [{"command": "pidin -F '%a %b %N %p %J %B' | grep lwfc_", "expect": 0}]},
-    {"id": "10", "kind": "stop_super", "title": "kill lwfc_super: STOP, EXIT and END; pidin then shows none of the session's processes"},
+    {"id": "10", "kind": "stop_super", "title": "kill lwfc_super: STOP, EXIT and END; pidin then prints no lwfc_ line"},
     {"id": "11", "kind": "fetch", "title": "fetch the journal and this session's slog2 lines"}
   ]
 }

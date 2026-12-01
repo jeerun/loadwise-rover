@@ -43,7 +43,7 @@
      "commands": [{"command": "pidin -F '%a %b %N %p %J %B' | grep lwfc_", "expect": 0}]},
     {"id": "9a", "kind": "shell", "optional": true, "title": "the respawned door cell's security type",
      "commands": [{"command": "pidin -f a_n | grep lwfc_", "expect": 0}]},
-    {"id": "10", "kind": "stop_super", "title": "kill lwfc_super: STOP, EXIT and END; pidin then shows none of the session's processes"},
+    {"id": "10", "kind": "stop_super", "title": "kill lwfc_super: STOP, EXIT and END; pidin then prints no lwfc_ line"},
     {"id": "11", "kind": "fetch", "title": "fetch the journal and this session's slog2 lines"}
   ]
 }

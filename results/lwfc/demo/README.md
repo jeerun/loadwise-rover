@@ -18,7 +18,7 @@ Each folder here holds one demonstration terminal session on a QNX 8.0 guest. Th
   7. ESTOP, the fleet table, RESUME;
   8. `kill -9` of the door cell, which is respawned;
   9. `pidin` again;
-  10. stop `lwfc_super` and confirm in `pidin` that nothing of the session is left;
+  10. stop `lwfc_super` and confirm that `pidin` prints no `lwfc_` line;
   11. the session's slog2 lines and the journal.
 - `g2-policy-dev.json` adds optional steps: `secpol -Q`, the security type of each process (`pidin -f a_n`), and probes the pushed policy is expected to refuse.
 
@@ -35,7 +35,7 @@ During the session, the tool:
 - Kills only processes whose pid `lwfc_super`'s own START or SPAWN lines name and `pidin` confirms.
 - Removes the guest folder at the end, also after a failure.
 - Never runs `uname -n`, `ifconfig`, a network listing, `pidin fds` or `run_shift.py`.
-- Ends `completed` (exit 0) only when every step that is not optional passed, `pidin` answered after the stop and listed none of the session's processes, and the guest folder was removed. Otherwise the status is `completed_with_failures`, `failed` or `aborted`, and the folder is kept as recorded.
+- Ends `completed` (exit 0) only when every step that is not optional passed, `pidin` answered after the stop and printed no `lwfc_` line, and the guest folder was removed. An LWFC process that the session did not start is left alone and noted, and it fails step 10. Otherwise the status is `completed_with_failures`, `failed` or `aborted`, and the session folder is kept as recorded.
 
 `receipt.json` records in `guest_residue` what a session leaves on the guest:
 
