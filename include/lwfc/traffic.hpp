@@ -126,6 +126,7 @@ public:
         std::uint32_t intruders = 0;  // breached vehicles observed inside this vehicle's lease (bit per vehicle)
         bool intrusion_stop = false;  // an intruder conflicts with this vehicle's own stopping span: STOP, not HOLD
         int seen_zone = -1;           // zone of the last observation (progress watchdog: a zone change is motion)
+        Ms last_go = -1;              // the last VOBS answered with GO (the plant's GO lease starts at that reply); -1: none
         Permit permit;
     };
 
@@ -304,6 +305,13 @@ public:
                               f.edge >= 0 ? site::edges[f.edge].key : "-", adm::fmt17(f.progress), adm::fmt17(f.x),
                               adm::fmt17(f.y), adm::fmt17(f.speed), name(f.load), name(f.task)});
         Vehicle& v = vehicles_[f.veh];
+        // The reply to this VOBS carries the permit as it stands when this call returns (core.hpp, qnx/services.hpp); a
+        // GO there starts a fresh plant lease, which span() counts.
+        struct GoReply {
+            Vehicle& v;
+            Ms at;
+            ~GoReply() { if (v.permit.motion == Motion::GO) v.last_go = at; }
+        } go_reply{v, now};
         const int zone = f.node < 0 ? -1 : f.edge < 0 ? f.node : N + f.edge;
         if (zone != v.seen_zone) {  // motion for the progress watchdog: a trusted vehicle reported in another zone
             if (v.synced && !v.breach) last_motion_ = now;
@@ -636,17 +644,23 @@ private:
     // can stop it. That is its position (its node; or its edge and that edge's far node), plus, for a vehicle reported
     // at a node while rolling onto the next edge of its lease (VOBS reports a node up to 0.05 m past it), that edge
     // and its far node, plus every further edge and node it reaches within its stopping distance from its last observed
-    // position: it drives on for t = permit_valid + plant_step + exchange (TrafficConfig), reaching at most
-    // s = min(speed limit, speed + go_accel x t), and then needs s^2 / (2 x hold_decel); the span counts
-    // s x t + s^2 / (2 x hold_decel). A closure or an intrusion never cuts a lease inside this span (review of
-    // release/rc1, finding 3: a vehicle reported at hi_b while 0.049 m along hi_ej_b at 1.15 m/s was cut to hi_b by a
-    // CLOSE and breached at its next observation). For a breached or unsynced vehicle the whole zone set counts.
+    // position: it drives on for t = permit_valid + plant_step + exchange (TrafficConfig), at up to s, and then needs
+    // s^2 / (2 x hold_decel); the span counts s x t + s^2 / (2 x hold_decel). While the plant may still hold a GO lease
+    // (the permit is GO, or a VOBS was answered with GO within t) s = min(speed limit, speed + go_accel x t); otherwise
+    // the vehicle can only slow down and s is its observed speed. (Counting the acceleration for a vehicle stopped
+    // under STOP gave it a span two zones beyond where it stood, and a re-sync next to it became a spurious occupancy
+    // conflict that stalled three streams of the breach-left campaign; found while fixing finding 3 of the review of
+    // lwfc/liveness.) A closure or an intrusion never cuts a lease inside this span (review of release/rc1, finding 3:
+    // a vehicle reported at hi_b while 0.049 m along hi_ej_b at 1.15 m/s was cut to hi_b by a CLOSE and breached at its
+    // next observation). For a breached or unsynced vehicle the whole zone set counts.
     std::size_t span(const Vehicle& v) const {
         const std::vector<int>& z = v.zones;
         if (z.empty() || !v.synced || v.breach) return z.size();
-        const double t = double(cfg_.permit_valid_ms + cfg_.plant_step_ms + cfg_.exchange_ms) / 1000.0;
+        const Ms lease_ms = cfg_.permit_valid_ms + cfg_.plant_step_ms + cfg_.exchange_ms;
+        const double t = double(lease_ms) / 1000.0;
+        const bool may_go = v.permit.motion == Motion::GO || (v.last_go >= 0 && now_ - v.last_go <= lease_ms);
         const double s0 = std::fabs(v.speed), limit = site::fleet[std::size_t(&v - vehicles_.data())].speed;
-        const double s = std::min(std::max(s0, limit), s0 + cfg_.go_accel_mps2 * t);
+        const double s = may_go ? std::min(std::max(s0, limit), s0 + cfg_.go_accel_mps2 * t) : s0;
         const double need = s * t + s * s / (2.0 * cfg_.hold_decel_mps2);
         std::size_t k;
         double ahead;
