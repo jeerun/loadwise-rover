@@ -5,12 +5,13 @@ every phrase that results/lwfc/film/after-review/living-sources.json lists must 
 document must change the value scripts/capture_lwfc_edit.py observes for that figure. A missing or unreadable file (a
 gzip that does not decompress, a file that is not UTF-8 or JSON, a receipt value the check cannot use) must give a FAIL
 line, not a traceback, and each check's lines must be out before the next check starts; without git or without a
-repository the provenance steps must be skipped with the reason. Every
-number in the README's known limits, and every cited line, exit status, row and plant-time count in the review records,
-must be load-bearing: changing any one of them in memory must fail the check.
+repository the provenance steps must be skipped with the reason. Every number and quotation in the README's known
+limits, and every cited line, exit status, row and plant-time count in the review records, must be load-bearing:
+changing any one of them in memory must fail the check, and so must a number in a continuation line, a number word or a
+quotation that the check does not derive, or an item repeated, left out or out of order.
 
-The tests need the Python standard library only (no ffmpeg, no git); they run in a repository checkout and in a kit that
-ships this file. The tests that need git skip, with the reason, where it or the repository is missing.
+The tests need the Python standard library only (no ffmpeg, no git) and the files of the film record; the tests that need
+git skip, with the reason, where it or the repository is missing.
 """
 import json
 import os
@@ -25,9 +26,11 @@ from scripts import check_lwfc_film as film
 
 def other(token):
     """A different number of the same kind: the last digit changed, or the next number word with the same case."""
-    if token[-1].isdigit():
+    if token[-1] in "0123456789":
         return token[:-1] + str((int(token[-1]) + 1) % 10)
     words = film.NUMBER_WORDS
+    if token.lower() not in words:
+        return "9"
     swapped = words[(words.index(token.lower()) + 1) % len(words)]
     return swapped.capitalize() if token[0].isupper() else swapped
 
@@ -42,7 +45,7 @@ class CheckLwfcFilm(unittest.TestCase):
     def test_tampered_copies_fail(self):
         tree = film.Tree()
         cases = film.negatives(tree)
-        self.assertGreaterEqual(len(cases), 18)
+        self.assertGreaterEqual(len(cases), 22)
         for what, overrides, check in cases:
             with self.subTest(case=what):
                 self.assertNotEqual(film.run_check(check, film.Tree(film.ROOT, overrides)), [])
@@ -162,32 +165,58 @@ class CheckLwfcFilm(unittest.TestCase):
         items = film.known_limits(tree)
         self.assertEqual(film.readme_problems(items, claims), [])
         changed = 0
-        for n, text in items.items():
-            exempt = [(m.start(), m.end()) for p in film.PRONOUNS for m in re.finditer(re.escape(p), text)]
-            for m in film.NUMBER.finditer(text):
-                if m.start() < len(f"{n}. ") or any(a <= m.start() and m.end() <= b for a, b in exempt):
-                    continue
-                mutated = dict(items)
-                mutated[n] = text[:m.start()] + other(m[0]) + text[m.end():]
+        for k, (n, text) in enumerate(items):
+            for m in film.numbers_in(text, len(f"{n}. ")):
+                mutated = list(items)
+                mutated[k] = (n, text[:m.start()] + other(m[0]) + text[m.end():])
                 with self.subTest(item=n, number=m[0], at=m.start()):
                     self.assertNotEqual(film.readme_problems(mutated, claims), [])
                 changed += 1
-        self.assertGreaterEqual(changed, 100)
+        self.assertGreaterEqual(changed, 115)
 
     def test_every_quotation_in_the_known_limits_is_checked(self):
         tree = film.Tree()
         claims, _ = film.limit_claims(tree)
         items = film.known_limits(tree)
         changed = 0
-        for n, text in items.items():
-            for m in re.finditer(r'"([^"]+)"', text):
-                at = m.start(1)
-                mutated = dict(items)
-                mutated[n] = text[:at] + ("x" if text[at] != "x" else "y") + text[at + 1:]
-                with self.subTest(item=n, quotation=m[1]):
+        for k, (n, text) in enumerate(items):
+            for m in film.QUOTATION.finditer(text):
+                at = m.start() + 1
+                mutated = list(items)
+                mutated[k] = (n, text[:at] + ("x" if text[at] != "x" else "y") + text[at + 1:])
+                with self.subTest(item=n, quotation=m[0]):
                     self.assertNotEqual(film.readme_problems(mutated, claims), [])
                 changed += 1
         self.assertGreaterEqual(changed, 20)
+
+    def test_an_item_runs_to_the_next_and_is_numbered_once(self):
+        tree = film.Tree()
+        claims, _ = film.limit_claims(tree)
+        readme = tree.text(film.README)
+        lines = readme.split("\n## Known limits kept in the film\n", 1)[1].split("\n")
+        item7, item8, last = (next(s for s in lines if s.startswith(f"{n}. ")) for n in (7, 8, 9))
+        cases = {
+            "a continuation line with a number": readme.replace(item7, item7 + "\n   The chip is 7 px too high."),
+            "a continuation paragraph with a number": readme.replace(item7, item7 + "\n\n   It covers 3 rows of the table."),
+            "a paragraph after the last item with a number": readme.replace(last, last + "\n\nThe film has 18 cuts."),
+            "an item repeated under its number": readme.replace(item7, item7 + "\n" + item7),
+            "another item under a used number": readme.replace(item7, "7. **The S11 chip covers a row.**\n" + item7),
+            "an item left out": readme.replace(item7 + "\n", ""),
+            "two items out of order": readme.replace(item7 + "\n" + item8, item8 + "\n" + item7),
+            "an ordinal": readme.replace("The chip's own figures are unaffected.", "The chip's own figures are unaffected; the third row is not."),
+            "a plural number word": readme.replace("The chip's own figures are unaffected.", "The chip's own figures are unaffected in hundreds of frames."),
+            "a dozen": readme.replace("The chip's own figures are unaffected.", "The chip's own dozen figures are unaffected."),
+            "a multiplicative": readme.replace("The chip's own figures are unaffected.", "The chip's own figures are drawn twice."),
+            "a fraction": readme.replace("The chip's own figures are unaffected.", "The chip's own figures are ½ covered."),
+            "a quotation without digits": readme.replace("serve any local process that the file modes allow", 'serve "only the supervisor"'),
+            "a curly quotation": readme.replace("serve any local process that the file modes allow", "serve “only the supervisor”"),
+        }
+        for what, text in cases.items():
+            with self.subTest(case=what):
+                self.assertNotEqual(text, readme)
+                changed = film.Tree(film.ROOT, {film.README: text.encode("utf-8")})
+                self.assertNotEqual(film.readme_problems(film.known_limits(changed), claims), [])
+                self.assertNotEqual(film.run_check(film.check_limits, changed), [])
 
     def test_every_cited_line_and_count_in_the_review_records_is_checked(self):
         tree = film.Tree()

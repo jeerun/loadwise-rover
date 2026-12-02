@@ -17,9 +17,11 @@ ffmpeg, no Pillow; git is optional):
           receipt recorded (provenance, not a binding); each phrase is in the document now and in the edit's source.
   limits  the known limits that results/lwfc/film/README.md lists for the film, re-derived from the film's record and the
           files it cites: runs per cut, the narrated generalisations, the S4 and S12 tags, the S8 label, the S11 chip,
-          captions and chapters. Each item must state the text derived here (counts, cut ids, quotations, tags, the chip's
-          opacity and frame, and the cited lines, found in their files by content), and a number in an item, in digits or
-          in words, that no derived text covers fails.
+          captions and chapters. An item runs from its "N. " line to the next item, continuation lines included, and the
+          items must be numbered 1, 2, ... in order, each number once. Each item must state the text derived here (counts,
+          cut ids, quotations, tags, the chip's opacity and frame, and the cited lines, found in their files by content),
+          and a number (digits, or a cardinal, plural, ordinal, fraction or multiplicative number word) or a quotation in
+          an item that no derived text covers fails.
   records the after-review records source-pages.json and check-traffic-kill-reverify.txt: the lines and stack positions
           they cite in operator_ui/check_factory_control.mjs (found by content), the committed check's digest and the
           deduplicated copy's (re-derived from the kept diff), the page's size and digests, and for each re-verification
@@ -34,10 +36,11 @@ error a check meets, is a FAIL line of that check, not a traceback; each check's
   python -m scripts.check_lwfc_film --check [--negative]
       --negative also tampers with in-memory copies (a forged or recompressed film-source page, a changed reference frame,
       unlisted files, a living document without its phrase, a wrong build digest, a caption that no longer breaks
-      mid-sentence, known limits with a misstated count, cited line or tag or with a number the check does not derive, a
-      cited source whose lines moved, a missing review record, an unreadable plant log, a moved check_factory_control.mjs,
-      another exit status, a record citing another line) and requires the check that covers each to fail. Nothing on disk
-      is changed.
+      mid-sentence, known limits with a misstated count, cited line or tag, with a number the check does not derive (also
+      in a continuation line, or as a number word), with an item repeated under its number or with a quotation the check
+      does not derive, a cited source whose lines moved, a missing review record, an unreadable plant log, a moved
+      check_factory_control.mjs, another exit status, a record citing another line) and requires the check that covers
+      each to fail. Nothing on disk is changed.
 """
 import argparse
 import gzip
@@ -383,16 +386,28 @@ LIMITS = {
                                                      "Why QNX": ["S7", "S8"]}),
 }
 RUN_NAME = re.compile(r"shift-[af](?:-[a-z]+)*-\d{8}t\d{6}z")
-NUMBER_WORDS = ("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen "
-                "eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand million half twice once").split()
-# A number in a known limit: digits (with thousands separators and decimals) or a number word.
-NUMBER = re.compile(r"\d+(?:[.,]\d+)*|\b(?:" + "|".join(NUMBER_WORDS) + r")\b", re.I)
+CARDINALS = ("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen "
+             "eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand million billion").split()
+# Number words a known limit may hold only inside a derived text: cardinals, their plurals, ordinals, fractions and
+# multiplicatives.
+NUMBER_WORDS = CARDINALS + (
+    "zeros zeroes tens dozen dozens hundreds thousands millions billions "
+    "first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth fifteenth "
+    "sixteenth seventeenth eighteenth nineteenth twentieth thirtieth fortieth fiftieth sixtieth seventieth eightieth "
+    "ninetieth hundredth thousandth millionth half halves quarter quarters thirds once twice thrice single double triple "
+    "quadruple twofold threefold pair pairs couple both dual").split()
+# A number in a known limit: digits (with thousands separators and decimals), a fraction or super- or subscript digit, or a
+# number word.
+NUMBER = re.compile(r"\d+(?:[.,]\d+)*|[²³¹¼-¾⁰-⁹₀-₉⅐-⅞]|\b(?:"
+                    + "|".join(NUMBER_WORDS) + r")\b", re.I)
+# A quotation in a known limit: straight or curly double quotes.
+QUOTATION = re.compile(r'"[^"]*"|“[^”]*”')
 PRONOUNS = ("where one is drawn",)       # "one" as a pronoun, not a number
 ORDINALS = {1: "first", 2: "second", 3: "third"}
 
 
 def word(n):
-    return NUMBER_WORDS[n] if isinstance(n, int) and 0 <= n <= 12 else str(n)
+    return CARDINALS[n] if isinstance(n, int) and 0 <= n <= 12 else str(n)
 
 
 def cut_list(ids, last=" and "):
@@ -686,7 +701,8 @@ def limit_claims(t):
     a6, b6 = line_of(t, TRAFFIC, "if (w && sync_) {"), line_of(t, TRAFFIC, "int r = fdatasync(fd_);")
     n_sync = line_of(t, RUNTIME_README, "a batch with a W record is `fdatasync()`ed first (`--sync w`, the default)")
     written = bool(n_sync) and "every record is written before the reply it covers" in t.lines(RUNTIME_README)[n_sync - 1]
-    claim(6, f"(`--sync w`; {link(TRAFFIC, 'lwfc_traffic.cpp')} lines {a6}–{b6}; {link(RUNTIME_README)} line {n_sync})",
+    claim(6, f"only a batch that holds a W record is `fdatasync()`ed first (`--sync w`; {link(TRAFFIC, 'lwfc_traffic.cpp')} "
+             f"lines {a6}–{b6}; {link(RUNTIME_README)} line {n_sync})",
           a6 and b6 == a6 + 2 and written and len(starts) == 1 and ",sync=w," in starts[0])
     claim(6, "A remake would label it \"journal written before the reply; W batches fdatasync'd\".", written)
     snap = f"results/lwfc/{RUN_A}/controller/snapshot-t132500.txt"
@@ -748,34 +764,54 @@ def limit_claims(t):
 
 
 def known_limits(t):
-    """{item number: the item's line} of the README's "Known limits kept in the film"; None without that section."""
+    """The items of the README's "Known limits kept in the film" as [(number, text)] in the README's order; None without
+    that section. An item runs from its "N. " line to the next item or the end of the section, continuation lines and
+    paragraphs included, with its whitespace collapsed to single spaces."""
     body = t.text(README)
     head = "\n## Known limits kept in the film\n"
     if head not in body:
         return None
     section = body.split(head, 1)[1].split("\n## ", 1)[0]
-    return {int(m[1]): m[0] for m in re.finditer(r"^(\d+)\. .*$", section, re.M)}
+    starts = list(re.finditer(r"^(\d+)\. ", section, re.M))
+    ends = [m.start() for m in starts[1:]] + [len(section)]
+    return [(int(m[1]), " ".join(section[m.start():end].split())) for m, end in zip(starts, ends)]
+
+
+def numbers_in(text, start=0):
+    """The numbers of a README text (digits or number words) from start on, except a pronoun "one"."""
+    exempt = [(m.start(), m.end()) for p in PRONOUNS for m in re.finditer(re.escape(p), text)]
+    return [m for m in NUMBER.finditer(text) if m.start() >= start and not any(a <= m.start() and m.end() <= b for a, b in exempt)]
+
+
+def text_problems(label, text, statements, start=0):
+    """Each derived statement must be in text, and every number (from start on) and every quotation in it must lie inside
+    one of them."""
+    out, covered = [], []
+    for said in statements:
+        found = [m.start() for m in re.finditer(re.escape(said), text)]
+        if not found:
+            out.append(f"{README} {label} does not say {said!r}")
+        covered += [(at, at + len(said)) for at in found]
+    for m in numbers_in(text, start):
+        if not any(a <= m.start() and m.end() <= b for a, b in covered):
+            out.append(f"{README} {label}: {m[0]!r} in {text[max(0, m.start() - 40):m.end() + 40]!r} is not derived by this check")
+    for m in QUOTATION.finditer(text):
+        if not any(a <= m.start() and m.end() <= b for a, b in covered):
+            out.append(f"{README} {label}: the quotation {m[0]!r} is not derived by this check")
+    return out
 
 
 def readme_problems(items, claims):
-    """Each item must contain the text derived for it, and every number in it must lie inside such a text."""
+    """The items must be numbered 1, 2, ... in order, each number once; each must contain the text derived for it, and
+    every number and quotation in it must lie inside such a text."""
     if items is None:
         return [f"{README} has no section 'Known limits kept in the film'"]
     out = []
-    if sorted(items) != list(range(1, len(LIMITS) + 1)):
-        out.append(f"{README} lists known limits {sorted(items)}, this check derives items 1-{len(LIMITS)}")
-    for n, text in sorted(items.items()):
-        covered = [(m.start(), m.end()) for p in PRONOUNS for m in re.finditer(re.escape(p), text)]
-        for item, said, holds, _ in claims:
-            if item != n or not holds:
-                continue
-            found = [m.start() for m in re.finditer(re.escape(said), text)]
-            if not found:
-                out.append(f"{README} known limit {n} does not say {said!r}")
-            covered += [(at, at + len(said)) for at in found]
-        for m in NUMBER.finditer(text):
-            if m.start() >= len(f"{n}. ") and not any(a <= m.start() and m.end() <= b for a, b in covered):
-                out.append(f"{README} known limit {n}: {m[0]!r} in {text[max(0, m.start() - 40):m.end() + 40]!r} is not derived by this check")
+    numbers = [n for n, _ in items]
+    if numbers != list(range(1, len(LIMITS) + 1)):
+        out.append(f"{README} numbers its known limits {numbers}; this check derives items 1-{len(LIMITS)}, each once and in order")
+    for n, text in items:
+        out += text_problems(f"known limit {n}", text, [said for item, said, holds, _ in claims if item == n and holds], len(f"{n}. "))
     return out
 
 
@@ -788,9 +824,11 @@ def check_limits(t, report=None):
     items = known_limits(t)
     out += readme_problems(items, claims)
     if report is not None:
-        numbers = sum(1 for n, text in (items or {}).items() for m in NUMBER.finditer(text) if m.start() >= len(f"{n}. "))
+        numbers = sum(len(numbers_in(text, len(f"{n}. "))) for n, text in items or [])
+        quotations = sum(len(QUOTATION.findall(text)) for _, text in items or [])
         report.append(f"{len(LIMITS)} known limits re-derived from the film's record and the files it cites; {len(claims)} derived "
-                      f"statements in the README, which cover its {numbers} numbers" + "".join("; " + s for s in notes))
+                      f"statements in the README, which cover its {numbers} numbers and {quotations} quotations"
+                      + "".join("; " + s for s in notes))
     return out
 
 
@@ -1011,6 +1049,7 @@ def negatives(t):
     marker["documents"][0]["build_sha256"] = "0" * 64
     srt, readme, statusd = t.read(SRT), t.read(README), t.read(STATUSD)
     cfc, transcript, review = t.read(CFC), t.read(TRANSCRIPT), t.read(PAGES_REVIEW)
+    item7 = next(s for s in readme.split(b"\n## Known limits kept in the film\n", 1)[1].split(b"\n") if s.startswith(b"7. "))
     return [
         ("a forged film-source page", {gz_path: gzip.compress(b"<!doctype html><title>x</title>", mtime=0)}, check_pages),
         ("the film-source page recompressed", {gz_path: gzip.compress(html, compresslevel=1, mtime=0)}, check_pages),
@@ -1027,6 +1066,14 @@ def negatives(t):
         ("a known limit quoting another tag", {README: swap(readme, b"2,831,893 ms", b"2,831,839 ms")}, check_limits),
         ("a known limit with a number the check does not derive",
          {README: swap(readme, b"The chip's own figures are unaffected.", b"The chip's own 3 figures are unaffected.")}, check_limits),
+        ("a known limit with a continuation line holding a number the check does not derive",
+         {README: swap(readme, item7, item7 + b"\n   The chip is 7 px too high.")}, check_limits),
+        ("a known limit repeated under its number", {README: swap(readme, item7, item7 + b"\n" + item7)}, check_limits),
+        ("a known limit with a number word the check does not derive",
+         {README: swap(readme, b"The chip's own figures are unaffected.", b"The chip's own figures are unaffected in hundreds of frames.")},
+         check_limits),
+        ("a known limit with a quotation the check does not derive",
+         {README: swap(readme, b"serve any local process that the file modes allow", b'serve "only the supervisor"')}, check_limits),
         ("a cited source whose lines moved", {STATUSD: b"\n" + statusd}, check_limits),
         ("a missing review record", {PAGES_REVIEW: None}, check_pages),
         ("an unreadable plant log", {PLANT_A: bad_deflate(t.read(PLANT_A))}, check_limits),
