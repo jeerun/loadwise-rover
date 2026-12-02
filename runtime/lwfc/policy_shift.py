@@ -33,19 +33,23 @@ checkout (build/lwfc-dev/<run>/, or --out there), never in results/. In order:
    than guest.Shell's is refused before it is sent. Everything else run_shift.py sends, records and times is its own.
 4. When prepare() has returned (lwfc_super started, /dev/lwfc/control present, boot snapshot taken), lwfc_super's
    START line must report the pid of the LWFC_SUPER_PID marker (on -T execs in place). Otherwise the run is stopped
-   through run_shift's own failure path: run.json gets status "failed" with the reason, and GuestController.abort() is
-   given the START pid, so its kill -TERM reaches lwfc_super. Once lwfc_super and its six children have printed READY,
-   one SSH login: `pidin -f a_n | grep lwfc_` (pid, security type and path), before the plant pairs.
+   through run_shift's own failure path: run.json gets status "failed" with the reason, then GuestController.abort()
+   sends its kill -TERM. When the two pids differ, this tool hands abort() the START pid, so the signal reaches
+   lwfc_super; when lwfc_super printed no START line, abort() keeps the marker pid, the only one known. Once lwfc_super
+   and its six children have printed READY, one SSH login: `pidin -f a_n | grep lwfc_` (pid, security type and path),
+   before the plant pairs.
 5. After run_shift returns or fails: `uname -n && secpol -Q` again, then <run folder>/policy.json, which is never
-   overwritten: schema loadwise-lwfc-policy-shift/1, the policy ids, the start command as sent (the address
-   replaced), the two pids, the type snapshot and this file's LF SHA-256. No address is written.
+   overwritten: schema loadwise-lwfc-policy-shift/1, label "demonstration, not registered", the policy ids, the start
+   command as sent (the address replaced), the two pids with the two lines of lwfc_super's stdout that give them, the
+   type snapshot and this file's LF SHA-256. No address is written.
 
 --dry-run makes every check of step 1, prints these steps and contacts nothing. Exit status: run_shift.py's, except
 that a problem in the policy record (policy changed or unreadable after the shift, a process not of the type, no
 policy.json) turns its success into EXIT_POLICY_RECORD; a refusal exits with a message.
-Clocks: host UTC wall-clock times only (started_utc, finished_utc, host_utc of each guest query). lwfc_super's stdout
-times are the guest's CLOCK_MONOTONIC; they stay in run_shift.py's records and are never compared with host times.
-Nothing here is simulated time. Python 3.12 standard library only.
+Clocks: this tool's own times are host UTC wall-clock times (started_utc, finished_utc, host_utc of each guest query).
+lwfc_super's stdout times are the guest's CLOCK_MONOTONIC: the START line kept in policy.json carries one as lwfc_super
+printed it, the others stay in run_shift.py's records, and none is compared with a host time. Nothing here is
+simulated time. Python 3.12 standard library only.
 """
 import argparse
 from datetime import datetime, timezone
@@ -120,12 +124,19 @@ SSH_FAILURES = (("host key verification failed", "host-key verification failed")
 WORKSTATION = re.compile(r"file:///[A-Za-z]:[\\/]|[A-Za-z]:(?:\\\\|\\|/)+[Uu]sers(?:\\\\|\\|/)|/home/[A-Za-z0-9_.-]+/|/Users/[A-Za-z0-9_.-]+/")
 HOME = re.compile(r"(?i)\b[a-z]:[\\/]+users[\\/]+[^\\/\s\"']+|/home/[^/\s\"']+|/Users/[^/\s\"']+")
 CLOCKS = ("host UTC wall clock of this workstation: started_utc, finished_utc and host_utc of each guest query. "
-          "lwfc_super's stdout times are the guest's CLOCK_MONOTONIC and stay in run_shift.py's records "
-          "(controller/super.ndjson); they are never compared with host times. No simulated time here.")
-NOTE = ("run.json, actions.ndjson and the other files of the run folder are run_shift.py's own records: its super_start "
-        "action and run.json's super_args show ./lwfc_super without on -T, because run_shift.py does not know of the "
-        "change; start_command.sent here is what was sent. policy.json is written after run.json and check.json, so "
+          "lwfc_super's stdout times are the guest's CLOCK_MONOTONIC in ms: the START line in pids.lines carries one as "
+          "lwfc_super printed it (its third field); the other lines stay in run_shift.py's records "
+          "(controller/super.ndjson, written when the run completes). No guest time is compared with a host time. "
+          "No simulated time here.")
+NOTE = ("run.json, actions.ndjson and the other files of the run folder are run_shift.py's own records, and run_shift.py "
+        "does not know of the type: the super_start action in actions.ndjson shows ./lwfc_super without on -T, and "
+        "run.json's controller.super_args (written only when the run completes) holds lwfc_super's argument template "
+        "only. start_command.sent here is what was sent. policy.json is written after run.json and check.json, so "
         "run.json's files_sha256 does not list it; run.sha256 binds it to run.json instead.")
+PIDS_SOURCE = ("lwfc_super's stdout as this tool read it during the run (guest.Stream, addresses redacted): the "
+               "LWFC_SUPER_PID line that the guest shell printed before exec, and lwfc_super's own START line; both are "
+               "in lines. run_shift.py writes that stdout to controller/super.ndjson only when the run completes "
+               "(GuestController.finish()), so after a stop lines is the only copy.")
 
 
 class Refused(SystemExit):
@@ -301,20 +312,22 @@ def check_run_shift_rules(args):
 
 
 def super_state(lines):
-    """From lwfc_super's stdout: the marker pid, lwfc_super's START pid, the latest SPAWN pid of each role and the
-    (name, pid) pairs that printed READY."""
-    state = dict(marker=None, start=None, spawned={}, ready=set())
+    """From lwfc_super's stdout: the marker pid and its line, lwfc_super's START pid and its line, the latest SPAWN pid
+    of each role and the (name, pid) pairs that printed READY."""
+    state = dict(marker=None, marker_line=None, start=None, start_line=None, spawned={}, ready=set())
     for line in lines:
         m = MARKER.fullmatch(line or "")
         if m:
-            state["marker"] = state["marker"] or int(m.group(1))
+            if state["marker"] is None:
+                state["marker"], state["marker_line"] = int(m.group(1)), line
             continue
         m = EVENT.fullmatch(line or "")
         if not m:
             continue
         proc, event, name, pid = m.group(1), m.group(2), m.group(3), int(m.group(4))
         if proc == "SUPER" and event == "START" and name == contract.SUPER:
-            state["start"] = state["start"] or pid
+            if state["start"] is None:
+                state["start"], state["start_line"] = pid, line
         elif proc == "SUPER" and event == "SPAWN":
             state["spawned"][name] = pid
         elif event == "READY":
@@ -554,10 +567,10 @@ class PolicyShift:
         state = self.wait(stream, lambda s: s["start"] is not None, self.start_wait_s)
         start = state["start"]
         self.pids = dict(marker_pid=marker, start_pid=start, equal=marker is not None and start == marker,
-                         source="lwfc_super's stdout as received (controller/super.ndjson): the LWFC_SUPER_PID line the "
-                                "guest shell printed before exec, and lwfc_super's own START line")
+                         lines=[line for line in (state["marker_line"], state["start_line"]) if line], source=PIDS_SOURCE)
         if not self.pids["equal"]:
             if start is None:
+                # abort() keeps the marker pid: without a START line it is the only pid known
                 reason = "lwfc_super printed no START line within %g s after prepare() returned" % self.start_wait_s
             else:
                 reason = ("lwfc_super's START line reports pid %d, the LWFC_SUPER_PID marker pid %d: on -T did not exec "

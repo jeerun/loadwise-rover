@@ -349,12 +349,13 @@ class AgainstTheUnchangedRunner(unittest.TestCase):
         self.assertEqual([a["kind"] for a in acts["run"]], [a["kind"] for a in acts["plain"]])
         start = {name: next(a for a in a_list if a["kind"] == "super_start") for name, a_list in acts.items()}
         self.assertEqual(start["run"], start["plain"])
-        self.assertNotIn("on -T", start["run"]["command"])
+        self.assertTrue(start["run"]["command"].startswith("./lwfc_super --run-id "), "policy.json's note: without on -T")
         receipts = {name: json.loads((folder / "run.json").read_text(encoding="utf-8")) for name, folder in folders.items()}
         for key in ("status", "purpose", "mode"):
             self.assertEqual(receipts["run"][key], receipts["plain"][key])
         self.assertEqual(receipts["run"]["status"], "completed")
         self.assertEqual(receipts["run"]["controller"]["super_args"], receipts["plain"]["controller"]["super_args"])
+        self.assertTrue(receipts["run"]["controller"]["super_args"].startswith("--run-id {run} "), "the argument template only")
         self.assertTrue((w.out / "frames.ndjson.gz").is_file(), "the plant ran")
         # policy.json
         r, text = record(w)
@@ -366,6 +367,7 @@ class AgainstTheUnchangedRunner(unittest.TestCase):
         self.assertEqual(r["pids"]["marker_pid"], MARKER_PID)
         self.assertEqual(r["pids"]["start_pid"], MARKER_PID)
         self.assertTrue(r["pids"]["equal"])
+        self.assertEqual(r["pids"]["lines"], typed.super_lines()[:2], "the marker line and the START line, as received")
         self.assertEqual(r["policy"]["expected_id"], "0x5eed0001")
         self.assertEqual((r["policy"]["before"]["policy_id"], r["policy"]["after"]["policy_id"]), ("0x5eed0001", "0x5eed0001"))
         self.assertTrue(r["policy"]["unchanged"])
@@ -408,6 +410,10 @@ class AgainstTheUnchangedRunner(unittest.TestCase):
         self.assertEqual(fake.one_shots, [POLICY_COMMAND, POLICY_COMMAND], "no type snapshot after a stop")
         r, text = record(w)
         self.assertEqual(r["pids"], dict(r["pids"], marker_pid=MARKER_PID, start_pid=other, equal=False))
+        self.assertEqual(r["pids"]["lines"], ["LWFC_SUPER_PID %d" % MARKER_PID, fake.super_lines()[1]])
+        self.assertIn(" START lwfc_super %d " % other, r["pids"]["lines"][1])
+        self.assertFalse((w.out / "controller" / "super.ndjson").exists(), "run_shift.py writes it only when a run completes")
+        self.assertIn("after a stop lines is the only copy", r["pids"]["source"])
         self.assertIn("START line reports pid %d" % other, r["stopped"]["reason"])
         self.assertEqual(r["stopped"]["abort_signals_pid"], other)
         self.assertEqual((r["run"]["status"], r["run"]["run_shift_exit"], r["ok"]), ("failed", None, False))
@@ -425,6 +431,8 @@ class AgainstTheUnchangedRunner(unittest.TestCase):
         self.assertEqual(kills, ["{ kill -TERM %d" % MARKER_PID], "abort() keeps the marker pid")
         r, _ = record(w)
         self.assertEqual((r["pids"]["start_pid"], r["pids"]["equal"]), (None, False))
+        self.assertEqual(r["pids"]["lines"], ["LWFC_SUPER_PID %d" % MARKER_PID])
+        self.assertEqual(r["stopped"]["abort_signals_pid"], MARKER_PID)
         self.assertEqual(json.loads((w.out / "run.json").read_text(encoding="utf-8"))["status"], "failed")
 
     def test_start_command_of_another_shape_is_refused_inside_the_run(self):
@@ -492,6 +500,18 @@ class Rewrite(unittest.TestCase):
             stream(target, self.COMMAND)
         self.assertEqual(len(made), 2)
         self.assertEqual(session.shells, 1)
+
+
+class SuperStdout(unittest.TestCase):
+    def test_marker_and_start_lines(self):
+        """The first LWFC_SUPER_PID line and the first START line of lwfc_super itself, each with its line; a START
+        line of another name does not count."""
+        lines = ["LWFC_SUPER_PID 7", "LWFC1 SUPER 5 START lwfc_other 8 x=1", "LWFC1 SUPER 6 START lwfc_super 9 run=a",
+                 "LWFC_SUPER_PID 10", "LWFC1 SUPER 7 START lwfc_super 11 run=b"]
+        state = policy_shift.super_state(lines)
+        self.assertEqual((state["marker"], state["marker_line"]), (7, lines[0]))
+        self.assertEqual((state["start"], state["start_line"]), (9, lines[2]))
+        self.assertEqual(policy_shift.super_state(lines[1:2])["start"], None)
 
 
 class Refusals(unittest.TestCase):
