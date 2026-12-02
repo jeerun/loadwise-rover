@@ -1,0 +1,34 @@
+{
+  "schema": "loadwise-lwfc-shift/1",
+  "id": "shift-smoke",
+  "title": "CI smoke shift for the host stand-in: one door_f crossing, an aisle closure, ESTOP/RESUME and forged frames",
+  "status": "Test fixture for tests/test_lwfc_stand_in.py; never QNX evidence.",
+  "site": {
+    "path": "results/endurance-v2/square-dispatch/site.json",
+    "sha256_lf": "3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803"
+  },
+  "clock": "at_ms and conveyor_cases_ms are host milliseconds after the plant's shift start.",
+  "duration_s": 30,
+  "conveyor_cases_ms": [],
+  "operator": [
+    {"at_ms": 1000, "line": "ORDER S01 dispatch shipping case"},
+    {"at_ms": 1500, "line": "CLOSE outbound_court"},
+    {"at_ms": 9000, "line": "ESTOP"},
+    {"at_ms": 11000, "line": "RESUME"},
+    {"at_ms": 20000, "line": "OPEN outbound_court"}
+  ],
+  "injections": [
+    {"kind": "forge", "after_ms": 5000}
+  ],
+  "guest_snapshots_ms": [],
+  "expect": {
+    "orders_done": 1,
+    "door_f_crossings_min": 1,
+    "operator_ops_accepted": 5,
+    "closure": {"edge": "outbound_court", "entry_grace_ms": 500},
+    "estop": {"fleet_stationary_within_ms": 1500},
+    "forged": {"replies": 0},
+    "invariants": ["no_lease_overlap", "no_advance_without_valid_go", "door_f_interlock", "lift_w_interlock", "conveyor_b_interlock", "disc_separation"],
+    "min_disc_gap_m": -0.1
+  }
+}
