@@ -252,26 +252,56 @@ def sensitive(name):
     return name in SENSITIVE or name.startswith(SENSITIVE_PREFIXES)
 
 
-def cpp_code(text):
-    """C++ text without comments and #include lines: (the code with every string literal replaced by "", the string
-    literals). Lines ending in a backslash are joined first and adjacent literals are joined, as the compiler joins
-    them. A name must be spelled as written: a backslash outside a literal (a universal character name) and the
-    digraph %: (for # and ##) are refused."""
-    text = "\n".join("" if INCLUDE_LINE.match(line) else line for line in text.replace("\\\n", "").splitlines())
-    out, literals, i, n, joinable = [], [], 0, len(text), False
+def decomment(text):
+    """C++ text as the compiler has it when it executes the directives: every line that ends in a backslash joined with
+    the next (translation phase 2), then every comment outside a literal replaced by one space (phase 3). So a block
+    comment over several lines joins them, a # that follows a comment still begins a directive, and a line that starts
+    with # inside a comment is none. Literals stay as written; a raw string literal and a digit separator are refused."""
+    text = text.replace("\\\n", "")
+    out, i, n = [], 0, len(text)
     while i < n:
         c = text[i]
         if text.startswith("//", i):
             end = text.find("\n", i)
             i = n if end == -1 else end
-        elif text.startswith("/*", i):
-            i = text.index("*/", i + 2) + 2
             out.append(" ")
-        elif c == '"':
-            need(not re.search(r"(?:^|\W)(?:u8|u|U|L)?R$", text[max(0, i - 3):i]), "a raw string literal, which this test cannot read")
+        elif text.startswith("/*", i):
+            end = text.find("*/", i + 2)
+            need(end != -1, "an unterminated comment")
+            i = end + 2
+            out.append(" ")
+        elif c in "\"'":
+            if c == '"':
+                need(not re.search(r"(?:^|\W)(?:u8|u|U|L)?R$", text[max(0, i - 3):i]),
+                     "a raw string literal, which this test cannot read")
+            else:
+                need(not re.search(r"\w$", text[max(0, i - 1):i]) or re.search(r"(?:^|\W)(?:u8|u|U|L)$", text[max(0, i - 3):i]),
+                     "a digit separator, which this test cannot read")
+            j = i + 1
+            while j < n and text[j] != c:
+                need(text[j] != "\n", "an unterminated literal")
+                j += 2 if text[j] == "\\" else 1
+            need(j < n, "an unterminated literal")
+            out.append(text[i:j + 1])
+            i = j + 1
+        else:
+            out.append(c)
+            i += 1
+    return "".join(out)
+
+
+def cpp_code(text):
+    """C++ text without comments and #include lines, read as the compiler reads it (decomment): (the code with every
+    string literal replaced by "", the string literals, adjacent ones joined as the compiler joins them). A name must be
+    spelled as written: a backslash outside a literal (a universal character name) and the digraph %: (for # and ##)
+    are refused."""
+    text = "\n".join("" if INCLUDE_LINE.match(line) else line for line in decomment(text).splitlines())
+    out, literals, i, n, joinable = [], [], 0, len(text), False
+    while i < n:
+        c = text[i]
+        if c == '"':
             j, chars = i + 1, []
             while text[j] != '"':
-                need(text[j] != "\n", "an unterminated string literal")
                 step = 2 if text[j] == "\\" else 1
                 chars.append(text[j:j + step])
                 j += step
@@ -282,8 +312,6 @@ def cpp_code(text):
                 out.append('""')
             joinable, i = True, j + 1
         elif c == "'":
-            need(not re.search(r"\w$", text[max(0, i - 1):i]) or re.search(r"(?:^|\W)(?:u8|u|U|L)$", text[max(0, i - 3):i]),
-                 "a digit separator, which this test cannot read")
             j = i + 1
             while text[j] != "'":
                 j += 2 if text[j] == "\\" else 1
@@ -337,15 +365,16 @@ def macro_problems(name, code):
 
 
 def include_problems(sources):
-    """Every #include of {file: C++ text} must resolve, as the QNX build's -Iinclude resolves it (a quoted name first
-    next to the including file), to a file the test reads, or, for <name>, to a header outside the repository (the
-    SDP's). -Iinclude also reaches include/guardianlab and include/loadwise, which the test does not read."""
+    """Every #include of {file: C++ text}, read as the compiler reads it (decomment), must resolve, as the QNX build's
+    -Iinclude resolves it (a quoted name first next to the including file), to a file the test reads, or, for <name>, to
+    a header outside the repository (the SDP's). -Iinclude also reaches include/guardianlab and include/loadwise, which
+    the test does not read."""
     found = []
     for name, text in sorted(sources.items()):
-        for line in text.replace("\\\n", "").splitlines():
+        for line in decomment(text).splitlines():
             if not INCLUDE_LINE.match(line):
                 continue
-            m = re.fullmatch(r'\s*#\s*include\s*(?:"([^"]+)"|<([^>]+)>)\s*(?://.*|/\*.*\*/\s*)?', line)
+            m = re.fullmatch(r'\s*#\s*include\s*(?:"([^"]+)"|<([^>]+)>)\s*', line)
             if not m:
                 found.append("%s: an include this test cannot resolve: %s" % (name, line.strip()))
                 continue
@@ -1046,10 +1075,12 @@ class Negative(unittest.TestCase):
                 found = inventory_problems(sources)
                 for text in expected:
                     self.assertTrue(any(text in f for f in found), (text, found))
-        # A comment and a member call are no use of a name, and a string is no path unless it names one.
+        # A comment, also one that holds an #include line, and a member call are no use of a name, and a string is no
+        # path unless it names one.
         sources = dict(c.sources)
         sources[gw] = self.swap(sources[gw], anchor, '    // ThreadCtl(_NTO_TCTL_IO, 0); ::open("/dev/lwfc/control")\n'
-                                '    parent.open(1); /* kill(1, 9); */ const char* m = "bind(";\n' + anchor)
+                                '    parent.open(1); /* kill(1, 9); */ const char* m = "bind(";\n'
+                                '    /*\n#include "guardianlab/governor.hpp"\n    */\n' + anchor)
         self.assertEqual(inventory_problems(sources), [])
         # A declaration is no call, but another use of the name (a call behind a macro word looks the same).
         sources[gw] = self.swap(sources[gw], anchor, "    int spawnv(int);\n" + anchor)
@@ -1120,6 +1151,39 @@ class Negative(unittest.TestCase):
                 sources[cell] = self.swap(sources[cell], anchor, "    " + spelled + "\n" + anchor)
                 with self.assertRaises(AssertionError):
                     inventory_problems(sources)
+
+    def test_routes_of_the_second_review_are_named(self):
+        """The changes that passed the check in the second confirmation review of lwfc/policy-floor, made to in-memory
+        copies of the sources: code after a comment that ends on a line starting with #include, and an #include after or
+        inside a comment. The check names each."""
+        c = code()
+        anchor = "    const int mlock_rc = qnx::lock_memory();"
+        include = '#include "lwfc/qnx/qnx.hpp"'
+        gw, cell, sup = ("runtime/lwfc/%s.cpp" % b for b in ("lwfc_gw", "lwfc_cell", "lwfc_super"))
+        sp = "    sp.sched_priority = super::kSuperPriority;"
+        cases = (
+            # a block comment that ends on a line starting with #include: what follows it on that line is compiled
+            (((cell, anchor, "    /* door motor port\n#include <string> // */ ThreadCtl(_NTO_TCTL_IO, 0); /*\n    */\n" + anchor),),
+             (cell + " calls ThreadCtl 1 time(s)",)),
+            (((sup, sp, sp + " /* scheduling\n#include <climits> // */ sp.sched_priority = 70; /*\n    */"),),
+             (sup + ": the pinned statements sched_param sp{};",)),
+            (((gw, anchor, '    /* operator line\n#include <string> // */ { int ctl = ::open("/dev/lwfc/control", O_WRONLY); '
+                           "(void)ctl; } /*\n    */\n" + anchor),),
+             (gw + " calls open 1 time(s)", gw + " names the path /dev/lwfc/control")),
+            # an #include after a comment, and one with a comment inside the directive
+            (((gw, include, include + '\n/* io */ #include "loadwise/scout_status.hpp"'),),
+             (gw + " includes include/loadwise/scout_status.hpp, which this test does not read",)),
+            (((gw, include, include + '\n#/**/include "guardianlab/governor.hpp"'),),
+             (gw + " includes include/guardianlab/governor.hpp, which this test does not read",)),
+        )
+        for edits, expected in cases:
+            with self.subTest(change=edits[-1][2]):
+                sources = dict(c.sources)
+                for path, old, new in edits:
+                    sources[path] = self.swap(sources[path], old, new)
+                found = inventory_problems(sources)
+                for text in expected:
+                    self.assertTrue(any(text in f for f in found), (text, found))
 
 
 @unittest.skipUnless(STUDY.is_dir(), "results/lwfc-policy is not in this checkout (CI's core job checks out a sparse tree)")
