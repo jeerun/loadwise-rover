@@ -96,7 +96,7 @@ def derive_name(role):
     return role[len("lwfc_"):].replace(".", "_")
 
 
-# ---- what the derived rules cannot see: the reviewed inventory of calls, other uses and path literals --------------
+# ---- what the derived rules cannot see: the reviewed inventory of calls, other uses, wrappers, macros and paths -----
 # The functions that the QNX 8.0 abilities page (System Security Guide) ties to an ability in some use; equivalents it
 # does not name (setpgid, setsid, setprio, setpriority, nice, ThreadCreate, the pthread_attr_ scheduling calls,
 # system, popen, fork, vfork, mount); the calls by which a process reaches a server by name (name_open), by path
@@ -139,17 +139,25 @@ LWFC_PATH = re.compile(r"/dev/(?:lwfc|name)(?:/|$)")
 # The directives this test reads: #include (include_problems), #define and #undef (macro_problems), the conditionals (it
 # reads every branch), #error, and #pragma once. Any other directive is refused.
 DIRECTIVES = frozenset(("include", "define", "undef", "if", "ifdef", "ifndef", "elif", "else", "endif", "error"))
-# Words refused wherever they stand outside a literal, also with leading or trailing underscores (__asm__, __weakref__):
-# each calls or names a function in a way this test cannot read.
+# Words refused wherever they stand outside a literal, also with leading or trailing underscores (__asm__, __typeof__,
+# __weakref__): each calls or names a function, or declares an object, in a way this test cannot read.
 REFUSED = {
     "asm": "an asm statement or label can make a kernel call or give a function another name",
     "_Pragma": "the _Pragma operator writes a directive as a string",
+    "decltype": "decltype declares an object, a qnx::Client for one, without naming its type",
+    "typeof": "typeof declares an object, a qnx::Client for one, without naming its type",
     "alias": "the attribute alias gives a function another name",
     "weakref": "the attribute weakref gives a function another name",
     "ifunc": "the attribute ifunc chooses a function at load time",
     "symver": "the attribute symver gives a function another symbol",
 }
 REFUSED_WORD = re.compile(r"(?<![\w$])_*(%s)_*(?![\w$])" % "|".join(REFUSED))
+# The LWFC wrappers of listed calls: qnx::NamedChannel, qnx::Client, the functions of include/lwfc/qnx/qnx.hpp that call
+# a listed function for their callers, and lwfc_gw's Owner, which holds a qnx::Client; ".open" and ".send" are member
+# calls (after . or ->), as NamedChannel::open() and Client::send() are made. CALLS lists the calls inside a wrapper once,
+# where they stand, so a new use of a wrapper can add an attach, a connection or a call without any call more.
+WRAPPER = re.compile(r"(?<!\w)(NamedChannel|Client|Owner|drop_root|lock_abilities|lock_memory|parent_of|start_timer|"
+                     r"open_log)(?!\w)|(?:\.|->)\s*(open|send)(?!\w)")
 
 # The reviewed inventory, file by file: every call of a sensitive function, and why the policy needs no rule for it
 # beyond those derived from the code (Code) or why the set does not use it under the registered conditions. A call
@@ -233,11 +241,34 @@ NON_CALLS = {
     # Args::bind; the type of the spawn attributes; the definition of main's lambda spawn; Child::spawns, a counter
     "runtime/lwfc/lwfc_super.cpp": {"bind": 1, "posix_spawnattr_t": 1, "spawn": 1, "spawns": 1},
 }
-# The statements that give a reviewed call the values on which the README's ability claims rest (no priority ability,
-# no network ability). Each entry must occur the given number of times in its file, its statements directly after each
-# other (white space and comments aside), so no other statement can change the value between them. The values
-# themselves are checked in Sources: kSuperPriority and the priorities of the spawn table, the default port, and the
-# ports the registered runs recorded.
+# Every use of an LWFC wrapper (WRAPPER), file by file: a new channel, client or member call, or a new call of
+# drop_root(), lock_abilities(), parent_of() or start_timer(), fails until the policy has been reviewed for it. Like
+# CALLS, the counts do not tell one use from another.
+WRAPPERS = {
+    # the definitions: NamedChannel, Client (its constructor, destructor and deleted copies) and the functions;
+    # drop_root() is called only by lock_abilities() (with -U), parent_of() only by Client::send()
+    "include/lwfc/qnx/qnx.hpp": {"NamedChannel": 1, "Client": 7, "drop_root": 2, "lock_abilities": 1, "lock_memory": 1,
+                                 "parent_of": 2, "start_timer": 1, "open_log": 1},
+    # its channel lwfc_cell_<cell> and its client of lwfc_traffic (the attach and connect rules), and its setup
+    "runtime/lwfc/lwfc_cell.cpp": {"NamedChannel": 1, ".open": 1, "Client": 1, ".send": 1, "lock_abilities": 1,
+                                   "lock_memory": 1, "start_timer": 1, "open_log": 1},
+    # Owner holds a qnx::Client: the struct, its constructor, the owners of lwfc_traffic and of the three cells, the
+    # array of the cells and the parameter of ask(), which makes the one send
+    "runtime/lwfc/lwfc_gw.cpp": {"Client": 1, "Owner": 8, ".send": 1, "lock_abilities": 1, "lock_memory": 1,
+                                 "open_log": 1},
+    # its client of lwfc_traffic and the pointer to it through which its handlers send (PINNED, ASSIGNED)
+    "runtime/lwfc/lwfc_statusd.cpp": {"Client": 2, ".send": 4, "lock_abilities": 1, "lock_memory": 1, "open_log": 1},
+    # its client of lwfc_traffic (the roster) and its timer; it locks its abilities itself (LOCKDOWN)
+    "runtime/lwfc/lwfc_super.cpp": {"Client": 1, ".send": 1, "lock_memory": 1, "start_timer": 1, "open_log": 1},
+    # its channel lwfc_traffic and its timer
+    "runtime/lwfc/lwfc_traffic.cpp": {"NamedChannel": 1, ".open": 1, "lock_abilities": 1, "lock_memory": 1,
+                                      "start_timer": 1, "open_log": 1},
+}
+# The statements that give a reviewed call the values on which the README's ability and connect claims rest (no
+# priority ability, no network ability, statusd's one client). Each entry must occur the given number of times in its
+# file, its statements directly after each other (white space and comments aside), so no other statement can change the
+# value between them. The values themselves are checked in Sources: kSuperPriority and the priorities of the spawn
+# table, the default port, and the ports the registered runs recorded.
 PINNED = {
     "runtime/lwfc/lwfc_super.cpp": (
         # its own priority, set right before its one sched_setscheduler()
@@ -255,9 +286,14 @@ PINNED = {
         (("addr.sin_port = htons(std::uint16_t(args.port));",), 1),
         (("bind(fd, reinterpret_cast<sockaddr*>(&addr), sizeof addr)",), 1),
     ),
+    "runtime/lwfc/lwfc_statusd.cpp": (
+        # the client its handlers send through: its own qnx::Client of lwfc_traffic
+        (("traffic = &client;",), 1),
+    ),
 }
-# The fields that a pinned statement sets and that the file assigns nowhere else: {file: {field: assignments}}.
-ASSIGNED = {"runtime/lwfc/lwfc_gw.cpp": {"sin_port": 1}}
+# The fields and variables that a pinned statement sets, and how often the file assigns them: {file: {name: times}}.
+# lwfc_statusd assigns its client pointer twice: its initialisation to nullptr and the pinned statement.
+ASSIGNED = {"runtime/lwfc/lwfc_gw.cpp": {"sin_port": 1}, "runtime/lwfc/lwfc_statusd.cpp": {"traffic": 2}}
 # lwfc_super's spawn flags: no POSIX_SPAWN_SETUID, SETGID or type change, which the policy does not grant.
 SPAWN_FLAGS = {"POSIX_SPAWN_SETSCHEDULER", "POSIX_SPAWN_SETSCHEDPARAM", "POSIX_SPAWN_SETSIGMASK", "POSIX_SPAWN_SETSIGDEF",
                "POSIX_SPAWN_SETPGROUP"}
@@ -369,6 +405,11 @@ def uses_in(code, literals=()):
     return dict(calls), dict(others)
 
 
+def wrapper_uses(code):
+    """{wrapper: uses} of the LWFC wrappers (WRAPPER) in code."""
+    return dict(collections.Counter(m.group(1) or "." + m.group(2) for m in WRAPPER.finditer(code)))
+
+
 def form_problems(name, code):
     """The forms this test refuses outright: the words of REFUSED, and every directive but those of DIRECTIVES and
     #pragma once."""
@@ -433,7 +474,7 @@ def pinned_pattern(statements):
 
 
 def pinned_problems(sources):
-    """Every pinned statement that does not occur as often as PINNED says, and every field of ASSIGNED that its file
+    """Every pinned statement that does not occur as often as PINNED says, and every name of ASSIGNED that its file
     assigns more or less often."""
     found = []
     for name in sorted(set(PINNED) | set(ASSIGNED)):
@@ -463,9 +504,9 @@ def path_literals(literals):
 
 
 def inventory(sources):
-    """The calls, the other uses of sensitive names and the path literals of {file: C++ text}, in the form of CALLS,
-    NON_CALLS and PATH_LITERALS."""
-    calls, others, paths = {}, {}, {}
+    """The calls, the other uses of sensitive names, the uses of the LWFC wrappers and the path literals of {file: C++
+    text}, in the form of CALLS, NON_CALLS, WRAPPERS and PATH_LITERALS."""
+    calls, others, wrappers, paths = {}, {}, {}, {}
     for name, text in sorted(sources.items()):
         code, literals = cpp_code(text)
         called, used = uses_in(code, literals)
@@ -473,16 +514,19 @@ def inventory(sources):
             calls[name] = called
         if used:
             others[name] = used
+        wrapped = wrapper_uses(code)
+        if wrapped:
+            wrappers[name] = wrapped
         bare, rest = path_literals(literals)
         if bare or rest:
             paths[name] = (bare, rest)
-    return calls, others, paths
+    return calls, others, wrappers, paths
 
 
 def inventory_problems(sources):
     """Every difference between {file: C++ text} and the reviewed inventory, the refused forms, the macro and include
     rules and the pinned statements (empty when everything matches)."""
-    calls, others, paths = inventory(sources)
+    calls, others, wrappers, paths = inventory(sources)
     found = []
     for name in sorted(set(calls) | set(CALLS)):
         have, want = calls.get(name, {}), CALLS.get(name, {})
@@ -497,6 +541,13 @@ def inventory_problems(sources):
                 found.append("%s uses the name %s %d time(s) other than in a call, the reviewed inventory lists %d: if it is "
                              "the function (its address, an alias, a declaration, a literal that spells it), review the "
                              "policy for it; then NON_CALLS" % (name, used, have.get(used, 0), want.get(used, 0)))
+    for name in sorted(set(wrappers) | set(WRAPPERS)):
+        have, want = wrappers.get(name, {}), WRAPPERS.get(name, {})
+        for wrapper in sorted(set(have) | set(want)):
+            if have.get(wrapper, 0) != want.get(wrapper, 0):
+                found.append("%s uses the LWFC wrapper %s %d time(s), the reviewed inventory lists %d: a new channel, "
+                             "client or call through it can need a rule; review the policy for it, then WRAPPERS"
+                             % (name, wrapper, have.get(wrapper, 0), want.get(wrapper, 0)))
     for name, text in sorted(sources.items()):
         code = cpp_code(text)[0]
         found += form_problems(name, code) + macro_problems(name, code)
@@ -514,15 +565,17 @@ def inventory_problems(sources):
 
 
 class Code:
-    """The LWFC process set as its unchanged C++ sources describe it."""
+    """The LWFC process set as its unchanged C++ sources describe it, or, for the negative cases, as {file: C++ text}
+    describes it."""
 
-    def __init__(self):
-        self.msg = source("include/lwfc/qnx/msg.hpp")
-        self.qnx = source("include/lwfc/qnx/qnx.hpp")
-        self.services = source("include/lwfc/qnx/services.hpp")
-        self.supervision = source("include/lwfc/qnx/supervision.hpp")
-        site = source("include/lwfc/site.hpp")
-        model = source("include/lwfc/site_model.inc")
+    def __init__(self, sources=None):
+        read = source if sources is None else sources.__getitem__
+        self.msg = read("include/lwfc/qnx/msg.hpp")
+        self.qnx = read("include/lwfc/qnx/qnx.hpp")
+        self.services = read("include/lwfc/qnx/services.hpp")
+        self.supervision = read("include/lwfc/qnx/supervision.hpp")
+        site = read("include/lwfc/site.hpp")
+        model = read("include/lwfc/site_model.inc")
 
         # Roles in the order of the Role enum, and their names.
         ids = [item.split("=")[0].strip() for item in re.search(r"enum Role : int \{(.*?)\};", self.msg).group(1).split(",")]
@@ -534,7 +587,7 @@ class Code:
         table = re.search(r"constexpr Entry table\[ipc::kRoles\] = \{(.*?)\n\};", self.supervision, re.S).group(1)
         rows = re.findall(r'\{ipc::(kRole\w+), "(\w+)", (?:"(\w+)"|nullptr), (\d+)\}', table)
         need(rows and len(rows) == table.count("{ipc::"), "a spawn-table row")
-        self.super = re.search(r'const char\* const kName = "(\w+)";', source("runtime/lwfc/lwfc_super.cpp")).group(1)
+        self.super = re.search(r'const char\* const kName = "(\w+)";', read("runtime/lwfc/lwfc_super.cpp")).group(1)
         self.priority = {self.super: int(re.search(r"kSuperPriority = (\d+);", self.supervision).group(1))}
         self.processes = [(self.super, self.super, None)]
         for rid, binary, cell, priority in rows:
@@ -545,12 +598,15 @@ class Code:
         self.children = self.processes[1:]
         self.binary = {role: binary for role, binary, _ in self.processes}
         self.cell = {role: cell for role, _, cell in self.processes}
-        self.cpp = {b: source("runtime/lwfc/%s.cpp" % b) for b in dict.fromkeys(self.binary.values())}
-        self.everything = "".join(source("include/lwfc/qnx/%s.hpp" % h) for h in QNX_HEADERS) + "".join(self.cpp.values())
+        self.cpp = {b: read("runtime/lwfc/%s.cpp" % b) for b in dict.fromkeys(self.binary.values())}
+        self.everything = "".join(read("include/lwfc/qnx/%s.hpp" % h) for h in QNX_HEADERS) + "".join(self.cpp.values())
         # Every C++ file the set's ELFs can be built from: all LWFC headers and the source of each binary of the set.
-        headers = sorted(p for p in (ROOT / "include" / "lwfc").rglob("*") if p.suffix in (".hpp", ".h", ".inc"))
-        self.sources = {p.relative_to(ROOT).as_posix(): p.read_text(encoding="utf-8") for p in headers}
-        self.sources.update(("runtime/lwfc/%s.cpp" % b, text) for b, text in self.cpp.items())
+        if sources is None:
+            headers = sorted(p for p in (ROOT / "include" / "lwfc").rglob("*") if p.suffix in (".hpp", ".h", ".inc"))
+            self.sources = {p.relative_to(ROOT).as_posix(): p.read_text(encoding="utf-8") for p in headers}
+            self.sources.update(("runtime/lwfc/%s.cpp" % b, text) for b, text in self.cpp.items())
+        else:
+            self.sources = dict(sources)
 
         # Names: lwfc_traffic's constant, and the cell prefix followed by a cell name of the site model.
         self.traffic_name = re.search(r'constexpr const char\* kTrafficName = "(\w+)";', self.msg).group(1)
@@ -595,11 +651,16 @@ class Code:
         self.attaches, self.public = set(), set()
         for role, binary, _ in self.processes:
             text = self.cpp[binary]
-            for var in re.findall(r"qnx::NamedChannel (\w+);", text):
-                for expr, flags in re.findall(r"\b%s\.open\((.+?), (qnx::kServerFlags)\)" % var, text):
+            channels, opens = re.findall(r"qnx::NamedChannel (\w+);", text), 0
+            # every NamedChannel of the source is one of these, and every member open() an open of one of them
+            need(len(re.findall(r"(?<!\w)NamedChannel(?!\w)", text)) == len(channels), "a qnx::NamedChannel form in " + binary)
+            for var in channels:
+                for expr, flags in re.findall(r"\b%s\.open\((.+?),\s*(qnx::kServerFlags)\)" % var, text):
+                    opens += 1
                     self.attaches.add((role, NAME_PREFIX + self.name(role, expr)))
                     if "_NTO_CHF_PRIVATE" not in server_flags:
                         self.public.add(role)
+            need(len(re.findall(r"(?:\.|->)\s*open\s*\(", text)) == opens, "an open() this test cannot read in " + binary)
             for flags in re.findall(r"\bChannelCreate\(([^)]*)\)", text):
                 if "_NTO_CHF_PRIVATE" not in flags:
                     self.public.add(role)
@@ -623,7 +684,9 @@ class Code:
                      "Owner wraps a qnx::Client in " + binary)
             members = text.count("qnx::Client client;")
             pointers = len(re.findall(r"qnx::Client\* \w+ = nullptr;", text))
-            need(text.count("qnx::Client") == len(clients) + members + pointers, "a qnx::Client form in " + binary)
+            # every Client of the source, under any qualifier, is one of these forms
+            need(len(re.findall(r"(?<!\w)Client(?!\w)", text)) == len(clients) + members + pointers,
+                 "a qnx::Client form in " + binary)
             for expr in clients + owners:
                 name = self.name(role, expr)
                 need(name in self.server_of, "%s opens %s, which no process attaches" % (role, name))
@@ -1108,10 +1171,10 @@ class Negative(unittest.TestCase):
                 for text in expected:
                     self.assertTrue(any(text in f for f in found), (text, found))
         # A comment, also one that holds an #include line, and a member call are no use of a name, and a string is no
-        # path unless it names one.
+        # path unless it names one. (A member open() or send() is another matter: it is a use of a wrapper, WRAPPERS.)
         sources = dict(c.sources)
         sources[gw] = self.swap(sources[gw], anchor, '    // ThreadCtl(_NTO_TCTL_IO, 0); ::open("/dev/lwfc/control")\n'
-                                '    parent.open(1); /* kill(1, 9); */ const char* m = "bind(";\n'
+                                '    parent.kill(1); /* kill(1, 9); */ const char* m = "bind(";\n'
                                 '    /*\n#include "guardianlab/governor.hpp"\n    */\n' + anchor)
         self.assertEqual(inventory_problems(sources), [])
         # A declaration is no call, but another use of the name (a call behind a macro word looks the same).
@@ -1187,13 +1250,13 @@ class Negative(unittest.TestCase):
     def test_routes_of_the_second_review_are_named(self):
         """The changes that passed the check in the second confirmation review of lwfc/policy-floor, made to in-memory
         copies of the sources: code after a comment that ends on a line starting with #include, an #include after or
-        inside a comment, and a listed function under another name (a namespace alias, a using-directive, an asm label, a
-        weak reference, #pragma weak). The check names each."""
+        inside a comment, a listed function under another name (a namespace alias, a using-directive, an asm label, a
+        weak reference, #pragma weak), and new uses of the LWFC wrappers. The check names each."""
         c = code()
         anchor = "    const int mlock_rc = qnx::lock_memory();"
         main = "int main(int argc, char** argv) {"
         include = '#include "lwfc/qnx/qnx.hpp"'
-        gw, cell, sup = ("runtime/lwfc/%s.cpp" % b for b in ("lwfc_gw", "lwfc_cell", "lwfc_super"))
+        gw, cell, sup, statusd = ("runtime/lwfc/%s.cpp" % b for b in ("lwfc_gw", "lwfc_cell", "lwfc_super", "lwfc_statusd"))
         sp = "    sp.sched_priority = super::kSuperPriority;"
         cases = (
             # a block comment that ends on a line starting with #include: what follows it on that line is compiled
@@ -1227,6 +1290,22 @@ class Negative(unittest.TestCase):
              (cell + ": weakref is refused", cell + " uses the name ThreadCtl 1 time(s)")),
             (((cell, main, "#pragma weak lwfc_tc = ThreadCtl\n" + main),),
              (cell + ": the directive #pragma weak", cell + " uses the name ThreadCtl 1 time(s)")),
+            # new uses of the LWFC wrappers: a client declared with decltype, a channel opened through a reference or
+            # without a space after the comma, drop_root() without -U, and a second assignment of lwfc_statusd's client
+            # pointer
+            (((cell, anchor, '    decltype(traffic) peer(std::string("lwfc_cell_") + "lift_w");\n'
+                             "    (void)peer.send(nullptr, 0, nullptr, 0, 0, stats, cycles);\n" + anchor),),
+             (cell + ": decltype is refused", cell + " uses the LWFC wrapper .send 2 time(s)")),
+            (((cell, anchor, "    qnx::NamedChannel spare;\n    qnx::NamedChannel& spare_ref = spare;\n"
+                             '    (void)spare_ref.open("lwfc_cell_spare", qnx::kServerFlags);\n' + anchor),),
+             (cell + " uses the LWFC wrapper NamedChannel 3 time(s)", cell + " uses the LWFC wrapper .open 2 time(s)")),
+            (((cell, anchor, '    qnx::NamedChannel spare;\n    (void)spare.open("lwfc_cell_spare",qnx::kServerFlags);\n'
+                             + anchor),),
+             (cell + " uses the LWFC wrapper NamedChannel 2 time(s)", cell + " uses the LWFC wrapper .open 2 time(s)")),
+            (((gw, anchor, "    (void)qnx::drop_root(qnx::User{1000, 1000});\n" + anchor),),
+             (gw + " uses the LWFC wrapper drop_root 1 time(s)",)),
+            (((statusd, "    traffic = &client;", "    traffic = &client;\n    traffic = &client;"),),
+             (statusd + " assigns traffic 3 time(s)", statusd + ": the pinned statements traffic = &client; occur 2 time(s)")),
         )
         for edits, expected in cases:
             with self.subTest(change=edits[-1][2]):
@@ -1236,6 +1315,26 @@ class Negative(unittest.TestCase):
                 found = inventory_problems(sources)
                 for text in expected:
                     self.assertTrue(any(text in f for f in found), (text, found))
+
+    def test_the_derivation_refuses_forms_it_cannot_read(self):
+        """The reader of the code (Code) on in-memory copies of the sources: an open written without a space after the
+        comma is read as before, and a channel or client in a form the reader cannot read is refused, not left out."""
+        c = code()
+        traffic, cell = "runtime/lwfc/lwfc_traffic.cpp", "runtime/lwfc/lwfc_cell.cpp"
+        anchor = "    const int mlock_rc = qnx::lock_memory();"
+        sources = dict(c.sources)
+        sources[traffic] = self.swap(sources[traffic], "ch.open(ipc::kTrafficName, qnx::kServerFlags)",
+                                     "ch.open(ipc::kTrafficName,qnx::kServerFlags)")
+        self.assertEqual(Code(sources).attaches, c.attaches)
+        for inserted in ("    qnx::NamedChannel spare;\n    qnx::NamedChannel& spare_ref = spare;\n"
+                         '    (void)spare_ref.open("lwfc_cell_spare", qnx::kServerFlags);\n',
+                         '    qnx::NamedChannel spare;\n    (void)spare.open("lwfc_cell_spare",qnx::kServerFlags);\n',
+                         "    using namespace qnx;\n    Client peer(ipc::cell_service_name(kLift));\n"):
+            with self.subTest(inserted=inserted):
+                sources = dict(c.sources)
+                sources[cell] = self.swap(sources[cell], anchor, inserted + anchor)
+                with self.assertRaises(AssertionError):
+                    Code(sources)
 
 
 @unittest.skipUnless(STUDY.is_dir(), "results/lwfc-policy is not in this checkout (CI's core job checks out a sparse tree)")
