@@ -823,8 +823,8 @@ def claims(F):
     @claim("pidin-info")
     def _():
         a = F["cpA"]
-        return "`pidin info` named only `Processor1` in %d of %d batches and reported `FreeMem:%s` at the first" % (
-            a["processor"], a["n"], a["freemem"])
+        return ("the first three lines of `pidin info`, all that each batch printed (`head -n 3`), named `Processor1` in "
+                "%d of %d batches and reported `FreeMem:%s` at the first" % (a["processor"], a["n"], a["freemem"]))
 
     @claim("image")
     def _():
