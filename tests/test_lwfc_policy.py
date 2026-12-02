@@ -24,10 +24,10 @@ brackets, to a header outside the repository. PINNED fixes the statements that g
 their priorities and lwfc_gw's bind() its port, so the values checked here are the ones these calls use. Outside the
 check stay a path or name that reaches the code at run time (an argument, the environment), any other argument of a
 reviewed call (for example a timer tolerance), a value that reaches the pinned calls in another way, a listed
-function called inside a library or a system header, where its name does not appear in these sources, and any
-function the inventory does not list. The registered runs' recorded user, priorities, UDP port and lockdown are
-checked as well. The negative cases tamper with in-memory copies of the policy text and of the sources and require the
-check to name each change.
+function reached without its name in these sources, because a library or a system header calls it or returns a pointer
+to it, and any function the inventory does not list. The registered runs' recorded user, priorities, UDP port and
+lockdown are checked as well. The negative cases tamper with in-memory copies of the policy text and of the sources and
+require the check to name each change.
 
 Two parts need more than the sources:
   * results/lwfc-policy/ (the compile receipt and the README) is outside the sparse checkout of CI's core job, so
@@ -1176,8 +1176,14 @@ class Receipt(unittest.TestCase):
                        # the limits the review of lwfc/policy-floor added: same-uid /proc access, untyped non-root names
                        # under P1, ability inheritance, the image script, and what the derivation cannot see
                        "`/proc/<pid>/as` and `ctl`", "any untyped process, root or not", "`PROCMGR_AOP_INHERIT_NO`",
-                       "`opt_secpol`", "### What the derivation cannot see", "`CALLS` and `PATH_LITERALS`"):
+                       "`opt_secpol`", "### What the derivation cannot see", "`CALLS` and `PATH_LITERALS`",
+                       # and the rules its confirmation review added; only two of the three policy headers carry the quote
+                       "(`NON_CALLS`)", "`PINNED` fixes", "`ASSIGNED` requires", "pastes tokens fails outright",
+                       "The headers of `lwfc.secpol` and `lwfc-single.secpol`, which the receipt binds"):
             self.assertIn(phrase, self.readme)
+        quote = "a connection in the code has no rule"
+        self.assertEqual([n for n in compile_policy.SOURCES if quote in (POLICY / n).read_text(encoding="utf-8")],
+                         [compile_policy.PER_ROLE, compile_policy.SINGLE])
 
 
 TOOL, FOUND_BY = compile_policy.find_tool()
