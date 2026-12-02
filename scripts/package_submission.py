@@ -615,7 +615,11 @@ def expanded_assets(archive,prefix=""):
         # Earlier kits kept the first-run guide for the older desk in the source ZIP.
         start_guide = prefix + "START_HERE.md"
         if start_guide in archive.namelist() and b"submission/Fleet-Orders.html" in archive.read(start_guide):
-            studio_code += ("START_HERE.md", "CODEX_TEAMMATE_PROMPT.txt")
+            # Older kits link their continuation guide under its original filename.
+            guide_link = re.search(rb"\[(?:team handoff|teammate prompt)\]\(([A-Z_]+\.txt)\)", archive.read(start_guide))
+            if not guide_link:
+                raise ValueError("The first-run guide must link the team handoff")
+            studio_code += ("START_HERE.md", guide_link[1].decode("ascii"))
         studio_code+=("submission/Fleet-Orders.html","operator_ui/export_fleet_orders.py",
                       "operator_ui/static/pallet_orders.js","operator_ui/static/pallet_orders.css",
                       "operator_ui/check_pallet_quick.mjs","scripts/judge_fleet_orders.py",
@@ -656,6 +660,9 @@ def expanded_assets(archive,prefix=""):
                       "operator_ui/check_factory_control.mjs")
         if prefix+"operator_ui/lwfc_registered.py" in archive.namelist():
             studio_code+=("operator_ui/lwfc_registered.py",)
+        if prefix+"scripts/lwfc_evidence.py" in archive.namelist():
+            studio_code+=("scripts/lwfc_evidence.py", "scripts/lwfc_public_sources.py",
+                          "scripts/test_lwfc_public_sources.py", "scripts/test_package_lwfc.py")
     for film,producer in (("LoadWise-First-Look","scripts/capture_factory_trailer.py"),
                           ("LoadWise-Rack-Dispatch","scripts/capture_dispatch_edit.py"),
                           ("LoadWise-Factory-Tour","scripts/capture_dispatch_edit.py"),
@@ -1138,14 +1145,14 @@ def factory_entry(files):
                 if path in files)
 
 
-def factory_control_evidence(archive, files):
+def factory_control_evidence(archive, files, provenance=None):
     """The packaged LWFC replay is the page its browser check opened, and every file it links is in the kit."""
     if FACTORY_CONTROL not in files:
         return
     page = archive.read(FACTORY_CONTROL)
     receipt = json.loads(archive.read(FACTORY_CONTROL_RECEIPT))
-    check(receipt["page"] == {"path": FACTORY_CONTROL, "bytes": files[FACTORY_CONTROL]["bytes"],
-                              "sha256": files[FACTORY_CONTROL]["sha256"]} and receipt["failures"] == [],
+    check(receipt["page"] == {"path": FACTORY_CONTROL, "bytes": len(page),
+                              "sha256": sha(page)} and receipt["failures"] == [],
           "Packaged Factory control differs from its browser check")
     links = {posixpath.normpath(posixpath.join("submission", href.decode()))
              for href in re.findall(rb'(?:href|src)="([^"#?:]+)(?:[#?][^"]*)?"', page)}
@@ -1157,6 +1164,10 @@ def factory_control_evidence(archive, files):
     for row in payload["raw"]:
         check(files.get(row["path"], {}).get("sha256") == row["sha256"], "Factory control raw file differs: " + row["path"])
     check(all(row["path"] in files for row in payload["sources"]), "Factory control source missing from the kit")
+    if provenance:
+        for row in payload["sources"]:
+            check(sha(archive.read(row["path"]).replace(b"\r\n", b"\n")) == row["sha256_lf"],
+                  "Current Factory control source link differs: " + row["path"])
 
 
 def recommended_film(files):
@@ -1725,10 +1736,47 @@ def private_edit_evidence(archive,files):
                       and len(frames)==len({f["chapter"] for f in frames})==6
                       and all(chapters[f["chapter"]]["start_s"]<=f["time_s"]<chapters[f["chapter"]]["end_s"] for f in frames),
                       "The judge-cut contact sheet differs from its six registered chapter frames")
-    lwfc_film_evidence(archive,files)
 
 
-def lwfc_film_evidence(archive,files):
+class LwfcKitProvenance:
+    """Bind current ZIP members to the published index and optionally re-read the original inputs."""
+
+    def __init__(self, archive, files, *, require_originals=False, original_zip=None):
+        from scripts import lwfc_evidence
+
+        self.index = lwfc_evidence.parse_index(archive.read(lwfc_evidence.MANIFEST))
+        self.originals = {}
+        for name, record in self.index["files"].items():
+            public = archive.read(name)
+            check(sha(public) == record["public_sha256"] == files[name]["sha256"],
+                  "Changed public LWFC file: " + name)
+            if require_originals or original_zip is not None:
+                original = lwfc_evidence.original_bytes(ROOT, name, archive=original_zip)
+                check(sha(original) == record["original_sha256"], "Changed original LWFC file: " + name)
+                self.originals[name] = original
+
+    def recorded_page(self, page):
+        from scripts.lwfc_evidence import filmed_page
+        return filmed_page(page, self.index)
+
+    def recorded_digest(self, name, files):
+        if name in self.originals:
+            return sha(self.originals[name])
+        if name in self.index["files"]:
+            return self.index["files"][name]["original_sha256"]
+        return files[name]["sha256"]
+
+    def report(self):
+        report = dict(public_files_verified=len(self.index["files"]), original_revision=self.index["source_revision"],
+                      original_files_verified=len(self.originals))
+        if not self.originals:
+            report["original_check"] = (
+                "Re-run with --require-lwfc-originals in a checkout containing the pinned revision "
+                "or --lwfc-original-zip PATH to its source ZIP.")
+        return report
+
+
+def lwfc_film_evidence(archive,files,provenance=None):
     """The LWFC film (scripts/capture_lwfc_edit.py): film, captions, producer, cuts, takes, references and figure table."""
     path="submission/"+LWFC_FILM
     movie=path+".mp4"
@@ -1737,9 +1785,14 @@ def lwfc_film_evidence(archive,files):
     cut=json.loads(archive.read(path+".json"))
     seconds=video_duration(archive.read(movie))
     producer="scripts/capture_lwfc_edit.py"
+    def recorded_digest(name):
+        return provenance.recorded_digest(name, files) if provenance else files[name]["sha256"]
+
+    producer_digest = (recorded_digest(producer) if provenance else
+                       sha(archive.read(producer).replace(b"\r\n",b"\n")))
     check(cut["schema"]=="loadwise-lwfc-film/1" and cut["film"]==LWFC_FILM+".mp4" and cut["sha256"]==files[movie]["sha256"]
           and cut["bytes"]==files[movie]["bytes"] and cut["captions_sha256"]==files[path+".srt"]["sha256"] and cut["frame_rate"]==25
-          and cut["source_sha256_lf"]==sha(archive.read(producer).replace(b"\r\n",b"\n"))
+          and cut["source_sha256_lf"]==producer_digest
           and abs(seconds-cut["seconds"])<.13 and seconds<180,"The LWFC film differs from its receipt")
     for name,digest in cut["imports"].items():
         check(name in files and sha(archive.read(name).replace(b"\r\n",b"\n"))==digest,"The LWFC film's edit imports changed: "+name)
@@ -1752,7 +1805,7 @@ def lwfc_film_evidence(archive,files):
         cursor=c["end_s"]
     check(len(cut["cuts"])==17 and abs(cursor-seconds)<.13,"The LWFC film's cuts and the film differ")
     for name,take in cut["takes"].items():
-        check(files[take["receipt"]]["sha256"]==take["receipt_sha256"] and take["result"]=="PASS"
+        check(recorded_digest(take["receipt"])==take["receipt_sha256"] and take["result"]=="PASS"
               and all(files[o["file"]]["sha256"]==o["sha256"] for o in take["outputs"].values()),"LWFC film take differs: "+name)
     check(files[cut["figures"]]["sha256"]==cut["figures_sha256"] and files[cut["takes_plan"]]["sha256"]==cut["takes_plan_sha256"]
           and files[cut["preview"]["path"]]["sha256"]==cut["preview"]["sha256"],"The LWFC film's figure table, take plan or preview differs")
@@ -1760,8 +1813,13 @@ def lwfc_film_evidence(archive,files):
     # gzip and the page in it must equal source/pages.json and every take receipt that names it.
     pages={p["file"]:p for p in json.loads(archive.read(LWFC_FILM_DIR+"source/pages.json"))["pages"]}
     for name,take in cut["takes"].items():
-        page=json.loads(archive.read(take["receipt"]))["page"]
+        raw_receipt = (provenance.originals[take["receipt"]] if provenance and take["receipt"] in provenance.originals
+                       else archive.read(take["receipt"]))
+        page=json.loads(raw_receipt)["page"]
         check(page["path"]==take["page"] and page["sha256"]==take["page_sha256"],"LWFC film take names another page: "+name)
+        if provenance and page["path"] == FACTORY_CONTROL:
+            check(sha(provenance.recorded_page(archive.read(FACTORY_CONTROL))) == page["sha256"],
+                  "LWFC film take differs from the recorded Factory Control page: " + name)
         if page["path"].endswith(".html.gz"):
             entry=pages.get(page["path"],{})
             check(page["path"] in files and files[page["path"]]["sha256"]==entry.get("gzip_sha256")
@@ -1772,7 +1830,8 @@ def lwfc_film_evidence(archive,files):
         folder=sums.rsplit("/",1)[0]+"/"
         for line in archive.read(sums).decode("ascii").splitlines():
             digest,name=line.split(None,1)
-            check(files.get(folder+name.strip().lstrip("*"),{}).get("sha256")==digest,"An LWFC film record differs from "+sums+": "+name)
+            member=folder+name.strip().lstrip("*")
+            check(member in files and recorded_digest(member)==digest,"An LWFC film record differs from "+sums+": "+name)
     # Living documents (the entry, the sources list, the reports) change after the film. The receipt keeps their build-time
     # digests as provenance only; their claims are bound by text, which after-review/living-sources.json states in data.
     living=("submission/ENTRY.md","docs/SOURCES.md","results/lwfc/README.md","results/scout-boot/README.md")
@@ -1783,7 +1842,7 @@ def lwfc_film_evidence(archive,files):
         check(figure["observed"]==figure["expect"]
               and all((source in living and digest==marker[source]["build_sha256"]
                        and figure["id"] in {f["id"] for f in marker[source]["figures"]})
-                      or (source not in living and source in files and files[source]["sha256"]==digest)
+                      or (source not in living and source in files and recorded_digest(source)==digest)
                       for source,digest in figure["sources"].items()),
               "An LWFC film figure no longer matches its file: "+figure["id"])
     for source,document in marker.items():
@@ -3124,7 +3183,7 @@ def nested_source(outer):
                 yield source
 
 
-def verify(path, current_release=False):
+def verify(path, current_release=False, *, require_lwfc_originals=False, lwfc_original_zip=None):
     with zipfile.ZipFile(path) as outer:
         entries = members(outer)
         expanded = expanded_assets(outer)
@@ -3162,7 +3221,14 @@ def verify(path, current_release=False):
               and receipt["preview"]["sha256"] == manifest["files"]["submission/takeover-preview.gif"]["sha256"],
               "Packaged takeover replay or film does not match its verified experiment")
         files = manifest["files"]
+        lwfc_provenance = None
+        if "scripts/lwfc_evidence.py" in files:
+            lwfc_provenance = LwfcKitProvenance(outer, files, require_originals=require_lwfc_originals,
+                                                original_zip=lwfc_original_zip)
+        elif require_lwfc_originals or lwfc_original_zip:
+            raise ValueError("The kit predates the versioned LWFC evidence index")
         private_edit_evidence(outer,files)
+        lwfc_film_evidence(outer, files, lwfc_provenance)
         studio_evidence(outer, files)
         product_evidence(outer, files)
         crossing_evidence(outer,files)
@@ -3177,7 +3243,7 @@ def verify(path, current_release=False):
               "Field report film or duration does not match its recording")
         capture_core_film.verify_assets(outer.read, video_duration)
         factory_duration = factory_evidence(outer, files)
-        factory_control_evidence(outer, files)
+        factory_control_evidence(outer, files, lwfc_provenance)
         mixed_floor_evidence(outer, files)
         mobile_battery_evidence(outer, files)
         shipping_door_evidence(outer, files)
@@ -3307,8 +3373,11 @@ def verify(path, current_release=False):
         if current_release:
             require_current(outer)
         with path.open("rb") as kit:
-            return dict(private_source_revision=revision, film_seconds=seconds, recommended_film=manifest["recommended_film"], source_files=len(contents),
+            report = dict(private_source_revision=revision, film_seconds=seconds, recommended_film=manifest["recommended_film"], source_files=len(contents),
                         kit_files=len(entries), bytes=path.stat().st_size, sha256=package_source.stream_sha256(kit))
+        if lwfc_provenance:
+            report["lwfc_evidence"] = lwfc_provenance.report()
+        return report
 
 
 def kit_member(name, date):
@@ -3328,7 +3397,7 @@ def embed_source(kit, source_file, date):
     source_file.unlink()
 
 
-def package(destination, current_release=False):
+def package(destination, current_release=False, *, require_lwfc_originals=False, lwfc_original_zip=None):
     destination = destination.resolve()
     check(destination.suffix.lower()==".zip" and destination.parent.is_dir(), "Choose a new ZIP in an existing directory")
     check(not destination.exists(), "Destination already exists")
@@ -3362,7 +3431,7 @@ def package(destination, current_release=False):
                                 files=files)
                 outer.writestr(kit_member(MANIFEST,date),(json.dumps(manifest,indent=2,sort_keys=True)+"\n").encode())
                 outer.comment = revision.encode("ascii")
-        report = verify(kit, current_release)
+        report = verify(kit, current_release, require_lwfc_originals=require_lwfc_originals, lwfc_original_zip=lwfc_original_zip)
         package_source.publish_verified(kit, destination)
         return report
 
@@ -3373,8 +3442,14 @@ if __name__ == "__main__":
     cli.add_argument("--verify",action="store_true",help="Recheck an existing kit without rebuilding it")
     cli.add_argument("--require-current",action="store_true",
                      help="Also fail unless the newest published release serves this kit's pages (use before submission)")
+    cli.add_argument("--require-lwfc-originals", action="store_true",
+                     help="Also verify the exact 17 historical LWFC members using their pinned Git revision")
+    cli.add_argument("--lwfc-original-zip", type=Path, metavar="PATH",
+                     help="Also verify the exact original members from this external source ZIP")
     args = cli.parse_args()
     try:
-        print(json.dumps(verify(args.zip,args.require_current) if args.verify else package(args.zip,args.require_current),indent=2))
+        action = verify if args.verify else package
+        print(json.dumps(action(args.zip, args.require_current, require_lwfc_originals=args.require_lwfc_originals,
+                                lwfc_original_zip=args.lwfc_original_zip), indent=2))
     except (OSError, ValueError, KeyError, TypeError, RuntimeError, zipfile.BadZipFile, subprocess.CalledProcessError) as exc:
         sys.exit("Submission kit: "+str(exc))

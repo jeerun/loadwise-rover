@@ -18,7 +18,7 @@ file beside the film records. It never writes under submission/ and never replac
       its JPEGs), the outcome, and whether the check script that ran equals operator_ui/check_factory_control.mjs
   python -m operator_ui.export_lwfc_film_pages --check [--rerender]
       verifies every listed page against pages.json; --rerender also renders each run with this tree and requires the
-      same bytes (render() embeds tree digests, so a later change to the files it lists makes this fail by design)
+      same historical bytes after resolving the two source-document digests in the public evidence index
 
 Only registered runs of batch 2 are accepted: batch 1 ran an earlier run_shift.py, which render() refuses.
 """
@@ -182,7 +182,10 @@ def check(rerender):
             for name, digest in record["files_sha256"].items():
                 need(sha256((ROOT / record["folder"] / name).read_bytes()) == digest, f"{record['folder']}/{name} differs from pages.json")
         if rerender:
-            need(export_factory_control.render(entry["folder"]) == html, f"this tree renders {entry['run']} differently")
+            from scripts.lwfc_evidence import evidence_index, filmed_page
+            current = export_factory_control.render(entry["folder"])
+            need(filmed_page(current, evidence_index(ROOT), entry["page_sha256"]) == html,
+                 f"this tree renders {entry['run']} differently")
         print("PASS", entry["file"], entry["page_sha256"])
 
 

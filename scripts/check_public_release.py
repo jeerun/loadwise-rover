@@ -2,8 +2,8 @@
 
 The online browser receipts describe deployed releases, not the current checkout. Their checks
 (node operator_ui/check_*.mjs --check-public) compare each receipt with the release that registers it in
-results/endurance-review/factory-square/online/release.json, which lists the releases oldest first; the
-last one is the release the site serves now. This script checks that record itself:
+results/endurance-review/factory-square/online/release.json, which lists observed releases oldest first.
+The newest entry describes the last recorded visit. This script checks that record itself:
 
   python -m scripts.check_public_release                    the releases, their publication and Pages
                                                             verification records, and their receipts
@@ -16,7 +16,7 @@ last one is the release the site serves now. This script checks that record itse
       after a deployment, record it as a new release from the Pages verification and the online receipts
       recorded into online/releases/ID/ (online/README.md lists the commands)
 
---history needs a clone that contains each revision (a full clone, not the shallow CI checkout).
+--history needs a clone containing each source revision. The evidence job fetches those revisions explicitly.
 Nothing here contacts the hosted site.
 """
 import argparse

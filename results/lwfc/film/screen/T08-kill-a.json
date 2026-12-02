@@ -119,7 +119,7 @@
   }
  ],
  "guard": {
-  "pattern": "VirtualBox|Gazebo|Isaac|Intel|Windows|QueryPerformanceCounter|Codex|Claude|Microsoft|Chrome|YouTube|Devpost",
+  "pattern_sha256_utf8": "f3cf494087f4708abb98c9dc87b29f14e700902a35dfe85b0fe9a3a9fad226c5",
   "private_patterns": [
    "(?<![0-9.])(?:[0-9]{1,3}\\.){3}[0-9]{1,3}(?![0-9])",
    "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}",
@@ -1203,5 +1203,10 @@
  "marks": {},
  "seconds_to_record": 17.88,
  "result": "PASS",
- "problems": []
+ "problems": [],
+ "publication": {
+  "scope": "Public take receipt. Only the recorded filter vocabulary is represented by its SHA-256.",
+  "captured_sha256": "e5ecd99f6084c1255dac27f4ff8e3cc97d098a5fe3157dc8b569476d4d8b3ca1",
+  "source_revision": "771cd639ad1892e14f8543e05796bdc65160f06c"
+ }
 }

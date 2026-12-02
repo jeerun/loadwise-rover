@@ -6,8 +6,9 @@ describes a **published release**, not the pages in the current checkout.
 
 ## The release record
 
-`release.json` lists every release the online receipts observed, oldest first. The last one is the release
-the site serves now. Each release records:
+`release.json` lists the releases observed by the online browser checks, oldest first. The last entry is
+the most recent documented visit. Use the Pages deployment verification to check what the live site serves.
+Each release records:
 
 - `id` and the site `url`, which may carry a project path (`https://<owner>.github.io/loadwise-rover/`);
 - the Git revision whose pages carry the same SHA-256 digests (`repository_revision`);

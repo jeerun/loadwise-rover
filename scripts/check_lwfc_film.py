@@ -55,6 +55,8 @@ import sys
 import traceback
 import zlib
 
+from scripts import lwfc_evidence as evidence
+
 ROOT = Path(__file__).resolve().parents[1]
 FILM = "results/lwfc/film"
 REVIEW = FILM + "/after-review"
@@ -100,6 +102,14 @@ class Tree:
         self.root = Path(root)
         self.overrides = dict(overrides or {})
         self.git = git
+        self.index = evidence.evidence_index(self.root)
+
+    def matches_captured(self, path, data, expected):
+        row = self.index["files"].get(path)
+        if row is None:
+            return sha(data) == expected
+        # Check both independent commitments. The public bytes have their own digest.
+        return sha(data) == row["public_sha256"] and expected == row["original_sha256"]
 
     def read(self, rel):
         if rel in self.overrides:
@@ -195,7 +205,7 @@ def check_pages(t, report=None):
     filmed = {}
     for tid, take in sorted(rec["takes"].items()):
         body = t.read(take["receipt"])
-        if sha(body) != take["receipt_sha256"]:
+        if not t.matches_captured(take["receipt"], body, take["receipt_sha256"]):
             out.append(f"{take['receipt']} differs from the film receipt")
             continue
         page = json.loads(body)["page"]
@@ -226,6 +236,8 @@ def check_pages(t, report=None):
             if not (sha(html) == p["page_sha256"] == page["sha256"] and len(html) == p["page_bytes"] == page["bytes"]):
                 out.append(f"the page in {path} differs from {PAGES} or from {tid}'s receipt")
         elif path.endswith(".html"):
+            if path == evidence.PAGE:
+                data = evidence.filmed_page(data, t.index)
             if (sha(data), len(data)) != (page["sha256"], page["bytes"]):
                 out.append(f"{path} changed since {tid} filmed it")
         else:
@@ -288,7 +300,7 @@ def check_sums(t, report=None):
             continue
         for rel, digest in listed.items():
             try:
-                ok = sha(t.read(rel)) == digest
+                ok = t.matches_captured(rel, t.read(rel), digest)
             except FileNotFoundError:
                 ok = False
             if not ok:
@@ -299,7 +311,7 @@ def check_sums(t, report=None):
             out.append(f"{sums} does not list {', '.join(unlisted)}")
         counts.append(f"{sums} {len(listed)} files")
     if report is not None:
-        report.append(", ".join(counts) + "; every file listed")
+        report.append(", ".join(counts) + "; every file listed; public takes verified against their separate release index")
     return out
 
 

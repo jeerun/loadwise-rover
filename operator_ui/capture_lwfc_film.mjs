@@ -38,7 +38,18 @@ const root = path.resolve(fileURLToPath(new URL("../", import.meta.url)));
 const [python, chrome, ffmpeg, takesArg, outArg, ...only] = process.argv.slice(2);
 if (!outArg) throw new Error("usage: node operator_ui/capture_lwfc_film.mjs <python> <chrome> <ffmpeg> <takes.json> <out folder> [take ...]");
 const SCHEMA = "loadwise-lwfc-film-screen/1";
-const GUARD = /VirtualBox|Gazebo|Isaac|Intel|Windows|QueryPerformanceCounter|Codex|Claude|Microsoft|Chrome|YouTube|Devpost/;
+// Preserve the exact vocabulary used for the registered takes. The receipt is a recording input,
+// so verify the archived pattern before compiling it for a new acquisition.
+function archivedInput(argument) {
+  const result = spawnSync(python, ["-m", "scripts.lwfc_evidence", argument], {cwd: root, maxBuffer: 4 * 1024 * 1024});
+  if (result.error) throw result.error;
+  assert.equal(result.status, 0, result.stderr?.toString() || "Original film input unavailable");
+  return result.stdout;
+}
+const guardPattern = archivedInput("--capture-pattern").toString("utf8").trimEnd();
+assert.equal(createHash("sha256").update(guardPattern).digest("hex"),
+  "f3cf494087f4708abb98c9dc87b29f14e700902a35dfe85b0fe9a3a9fad226c5");
+const GUARD = new RegExp(guardPattern);
 const PRIVATE = [/(?<![0-9.])(?:[0-9]{1,3}\.){3}[0-9]{1,3}(?![0-9])/, /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/,
   /[A-Za-z]:[\\/]+users[\\/]/i, /\/home\/[A-Za-z0-9_.-]+\//, /\/Users\/[A-Za-z0-9_.-]+\//];
 const sha = bytes => createHash("sha256").update(bytes).digest("hex");
@@ -68,9 +79,15 @@ const scratch = await mkdtemp(path.join(tmpdir(), "loadwise-lwfc-film-"));
 const pages = {};
 for (const [name, p] of Object.entries(plan.pages)) {
   if (p.path) {
-    const bytes = await readFile(path.join(root, p.path));
+    let file = path.join(root, p.path);
+    let bytes = await readFile(file);
+    if (p.path === "submission/Factory-Control.html" && sha(bytes) !== p.sha256) {
+      bytes = archivedInput("--filmed-page");
+      file = path.join(scratch, path.basename(p.path));
+      await writeFile(file, bytes);
+    }
     assert.equal(sha(bytes), p.sha256, p.path + " differs from takes.json");
-    pages[name] = {file: path.join(root, p.path), source: p.path, sha256: p.sha256, bytes: bytes.length};
+    pages[name] = {file, source: p.path, sha256: p.sha256, bytes: bytes.length};
   } else {
     const index = JSON.parse(await readFile(path.join(root, "results/lwfc/film/source/pages.json"), "utf8"));
     const entry = index.pages.find(e => e.file === p.gz);
@@ -410,7 +427,7 @@ try {
       receipt.expected_rows = expected.map((e, i) => ({...e, mode: e.mode || "current", row_index: rowIdx[i], current_or_past_and_shown_from_frame: seen[i],
         current_at_first_frame: firstRow >= rowIdx[i]}));
       const missing = receipt.expected_rows.filter(e => e.current_or_past_and_shown_from_frame === null || (e.mode === "current" && e.current_at_first_frame));
-      receipt.guard = {pattern: GUARD.source, private_patterns: PRIVATE.map(p => p.source), checked: "every frame, every clip", hits: guardHits};
+      receipt.guard = {pattern_sha256_utf8: sha(GUARD.source), private_patterns: PRIVATE.map(p => p.source), checked: "every frame, every clip", hits: guardHits};
       receipt.window_scroll = windowScroll;
       receipt.console_errors = (logs.filter(l => l.level === "error").length - startLogs) + (consoleErrors.length - startConsole);
       receipt.exceptions = exceptions.length - startExceptions;

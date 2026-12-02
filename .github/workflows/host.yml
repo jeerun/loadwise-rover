@@ -149,6 +149,12 @@ jobs:
           # On a release/ pull request, check out the branch head itself rather than the merge preview: it is the
           # commit main is fast-forwarded to. Every other event checks out its own ref as before.
           ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || '' }}
+      - name: Fetch the archived web release, original LWFC inputs and film build
+        run: >-
+          git fetch --no-tags --depth=1 origin
+          9211cd06cae1a145fb3c6358729fd6cac4490c95
+          771cd639ad1892e14f8543e05796bdc65160f06c
+          c115f532db889bbde153cc4aadbb922ddbff3fa2
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -450,14 +456,18 @@ jobs:
           # paragraph on the cut tags of the film README (each number, in digits or words, and each quotation in them
           # must lie inside a statement derived from the film's record and the cited files), and the after-review records
           # against operator_ui/check_factory_control.mjs; --negative requires each tampered in-memory copy to fail. This
-          # job checks out depth 1, so the film's build commit is not in the clone: the two provenance steps are skipped
-          # and the report says why. The unit test needs only HEAD. The film itself, its captions and the edit's digests
+          # job fetches the immutable revisions above for the historical file and film-build provenance checks.
+          # The film itself, its captions and the edit's digests
           # are also checked by the kit step (lwfc_film_evidence). scripts/capture_lwfc_edit.py --check without --ffmpeg
           # re-hashes the film and captions against the receipt and re-reads the 103 figures from their files, with the
           # standard library alone; its media probes (ffmpeg and ffprobe) run only on a workstation with --ffmpeg.
           python -m scripts.check_lwfc_film --check --negative
           python -m unittest -v scripts.test_check_lwfc_film
           python -m scripts.capture_lwfc_edit --check
+          python -m scripts.lwfc_public_sources --check
+          python -m scripts.lwfc_public_sources --check --originals
+          python -m unittest -v scripts.test_lwfc_public_sources
+          LWFC_TEST_ORIGINAL_BYTES=1 python -m unittest -v scripts.test_package_lwfc
       - name: Verify the offline page sweep, the five-minute judge path and the published-release record
         run: |
           # The Factory Control page replays a recorded LWFC guest run; its browser check compared it with the run's raw files.
@@ -468,7 +478,7 @@ jobs:
           node operator_ui/check_web_sweep.mjs --check
           node operator_ui/check_judge_path.mjs --check
           node operator_ui/check_factory_surface.mjs --check
-          python -m scripts.check_public_release
+          python -m scripts.check_public_release --history
       - run: python operator_ui/export_sim_library.py --check
       - name: Check portable UHD geometry and staging
         run: |
@@ -640,7 +650,7 @@ jobs:
           python scripts/package_submission.py build/LoadWise-Rover-Submission-Kit.zip
           du -h build/LoadWise-Rover-Submission-Kit.zip
           df -B1 .
-          python scripts/package_submission.py build/LoadWise-Rover-Submission-Kit.zip --verify
+          python scripts/package_submission.py build/LoadWise-Rover-Submission-Kit.zip --verify --require-lwfc-originals
       - name: Store the team handoff with the verified main run
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4

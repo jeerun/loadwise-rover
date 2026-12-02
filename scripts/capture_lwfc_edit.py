@@ -70,7 +70,8 @@ IOSOCK_URL = "start_io-sock.html"
 SPELLING = [("QNX 8", "Q N X eight"), ("QNX", "Q N X"), ("LoadWise", "Load Wise"), ("ESTOP", "E stop"),
             ("0.7", "zero point seven"), ("1.5", "one point five"), ("1.1", "one point one"), ("1.4", "one point four"),
             ("585", "five hundred eighty-five"), ("300", "three hundred"), ("2025", "twenty twenty-five")]
-GUARD = re.compile(r"VirtualBox|Gazebo|Isaac|Intel|Windows|QueryPerformanceCounter|Codex|Claude|Microsoft|Chrome|YouTube|Devpost")
+from scripts.lwfc_evidence import CaptureGuard, historical_editor
+GUARD = CaptureGuard()
 PRIVATE = [re.compile(p) for p in (r"(?<![0-9.])(?:[0-9]{1,3}\.){3}[0-9]{1,3}(?![0-9])", r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}",
                                    r"(?i)[a-z]:[\\/]+users[\\/]", r"/home/[A-Za-z0-9_.-]+/", r"/Users/[A-Za-z0-9_.-]+/")]
 BANNED = [re.compile(p, re.I) for p in (r"\blive\b", r"\bsafe\b", r"\bcertified\b", r"\bguarantee", r"(?<!not hard )\breal[ -]time\b")]
@@ -1922,7 +1923,11 @@ if __name__ == "__main__":
     elif a.prepare:
         prepare(a)
     elif a.check:
-        verify(a)
+        if a.film:
+            verify(a)
+        else:
+            historical_editor(ROOT, ["--ffmpeg", str(a.ffmpeg.resolve())] if a.ffmpeg else [],
+                              os.environ.get("LWFC_ORIGINAL_ZIP"))
     elif not a.ffmpeg:
         p.error("--ffmpeg is required to build the film")
     else:

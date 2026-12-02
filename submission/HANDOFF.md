@@ -55,4 +55,13 @@ The packager uses the committed project revision and requires a new ZIP filename
 
 Use the downloaded ZIP's actual path when verifying elsewhere. Compare the verifier's whole-file SHA-256 with the digest supplied by the owner. The internal manifest checks relative paths, CRCs, file contents, private-source revision, film receipt and duration, the STEP digests and the bindings between native commands and recorded rover motion.
 
+For the LWFC film, ordinary `--verify` checks the distributed reading copies, the footage, captions, page identity, cited figures and remaining evidence. Its report gives separate counts for current and historical files. The historical input bytes for 17 reading copies are preserved in Git revision `771cd639ad1892e14f8543e05796bdc65160f06c`. To verify those bytes as well, use either command from the extracted source or checkout:
+
+```sh
+python scripts/package_submission.py kit.zip --verify --require-lwfc-originals
+python scripts/package_submission.py kit.zip --verify --lwfc-original-zip path/to/original-source.zip
+```
+
+The first command needs the pinned commit in the local Git object database. A shallow clone can fetch it with `git fetch --no-tags --depth=1 origin 771cd639ad1892e14f8543e05796bdc65160f06c`. The second accepts the original source archive. To run the historical film editor's own check alongside the current source checks, run `python -m scripts.lwfc_public_sources --check --originals`, adding `--original-zip path/to/original-source.zip` when using that archive.
+
 Only the team representative acting with the owner's instruction publishes the source, uploads the reviewed English film to public YouTube, and submits the public links to Devpost. For public source, retain the MIT license, original contribution credit, required geometry, build/run instructions and QNX evidence. Review the recorded Git-author privacy finding before changing repository visibility. The history-free export is available if the owner selects a separate public source snapshot. The current deadline is December 15, 2026 at 19:00 UTC. [Official submission rules](https://qnx.devpost.com/rules)

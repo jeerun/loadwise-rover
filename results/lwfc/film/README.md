@@ -11,6 +11,8 @@ Each cut carries one tag that says what it shows: QNX 8.0.0 guest output, a host
 
 ## Files here
 
+The [take records](screen/) retain the frame logs, media digests, measured events and check results for every take. Each reading copy replaces the text-filter vocabulary with its SHA-256 and cites the receipt captured on 1 December. The [evidence index](../public/evidence-index.json) pins both digests. The public edition includes the original film and captions. Its offline replay updates two source-document hashes. Restoring just those displayed hashes reproduces the exact HTML digest recorded by nine takes.
+
 | File | What it is |
 | --- | --- |
 | [`takes.json`](takes.json) | The 14 takes T01-T14: page, plant window and step, factor, real inputs, scripted scrolls and highlights, clips with their output scale and position, expected feed rows |
@@ -19,12 +21,14 @@ Each cut carries one tag that says what it shows: QNX 8.0.0 guest output, a host
 | [`reference/`](reference/) | The composited frame at each cut's midpoint, made before the final encode; `--check` compares the film with them (SSIM) |
 | [`preview.jpg`](preview.jpg) | Contact sheet of the 17 cut midpoints |
 | [`source/`](source/) | The film-source page of the traffic-kill run (gzip) with `pages.json` and its two browser-check records (see Deviations, item 1) |
-| `SHA256SUMS` | SHA-256 of every file of the release build here, that is every file except this README and `after-review/`; check with `sha256sum --check SHA256SUMS` in this folder |
+| `SHA256SUMS` | Original release inventory. For the public edition use `python -m scripts.check_lwfc_film --check --negative` at the repository root. A direct `sha256sum --check SHA256SUMS` requires the original take files at the pinned revision. |
 | [`after-review/`](after-review/) | Added after the independent review of the film (2026-12-02), with its own `SHA256SUMS`: [`living-sources.json`](after-review/living-sources.json), which marks the documents whose film claims are bound by their text (Deviations, item 7); [`source-pages.json`](after-review/source-pages.json), which says which page each kept browser-check receipt checked and how both re-verify (Deviations, item 1); [`check-traffic-kill-reverify.txt`](after-review/check-traffic-kill-reverify.txt), the transcript of that re-verification |
+
+An extracted current source archive can verify the public documents, media and replay offline with `python -m scripts.lwfc_public_sources --check`. A clone with the indexed commit can also run `python -m scripts.lwfc_public_sources --check --originals`. That mode compares every public transformation with the immutable bytes, then executes the original editor and independent checker in a temporary source tree. A source-only workstation may add `--original-zip PATH` and supply the original revision's source archive.
 
 ## How it was made
 
-All of it ran on the Windows host on 2026-12-01. No command contacted the QNX guest. The tools were: Python 3.12 for the page wrapper, the recorder's server and `--check`; a Python with Pillow and NumPy (the workstation's Isaac Python, as in [docs/DEMO.md](../../../docs/DEMO.md)) for the build; Node 24; headless Chrome; ffmpeg 9.1 from the project's pixi environment; the built-in SAPI voice through `operator_ui/narrate.ps1`.
+The commands below describe the film build at its original revision. It ran on the Windows host on 2026-12-01. The tools were Python 3.12 for the page wrapper, recorder's server and checks, a Python with Pillow and NumPy for the build, Node 24, headless Chrome, ffmpeg 9.1 from the project's pixi environment, and the built-in SAPI voice through `operator_ui/narrate.ps1`. [Build environment](../../../docs/DEMO.md)
 
 ```powershell
 $py = "<Python 3.12>"; $kit = Join-Path $env:USERPROFILE "isaac62/python.bat"; $chrome = "<chrome.exe>"
