@@ -28,14 +28,16 @@ ffmpeg, no Pillow; git is optional):
 With git, a repository and the build commit in this clone, living also compares each living document at the build commit
 with the build digest, and limits reads that commit's subject. Without git, without a repository (an extracted kit) or
 without the commit (a shallow clone) those two steps are skipped and the report says why. A file that a check needs and
-that is missing or unreadable is a FAIL line of that check, not a traceback.
+that is missing or unreadable (not a whole gzip, not UTF-8, not JSON, or a value the check cannot use), and any other
+error a check meets, is a FAIL line of that check, not a traceback; each check's lines are printed as soon as it finishes.
 
   python -m scripts.check_lwfc_film --check [--negative]
       --negative also tampers with in-memory copies (a forged or recompressed film-source page, a changed reference frame,
       unlisted files, a living document without its phrase, a wrong build digest, a caption that no longer breaks
       mid-sentence, known limits with a misstated count, cited line or tag or with a number the check does not derive, a
-      cited source whose lines moved, a missing review record, a moved check_factory_control.mjs, another exit status, a
-      record citing another line) and requires the check that covers each to fail. Nothing on disk is changed.
+      cited source whose lines moved, a missing review record, an unreadable plant log, a moved check_factory_control.mjs,
+      another exit status, a record citing another line) and requires the check that covers each to fail. Nothing on disk
+      is changed.
 """
 import argparse
 import gzip
@@ -45,6 +47,8 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import traceback
+import zlib
 
 ROOT = Path(__file__).resolve().parents[1]
 FILM = "results/lwfc/film"
@@ -67,6 +71,7 @@ TRAFFIC = "runtime/lwfc/lwfc_traffic.cpp"
 RUN_A = "shift-a-20261201t124203z"
 RUN_K = "shift-f-traffic-kill-20261201t130124z"
 RUN_F = "shift-f-forged-20261201t131342z"
+PLANT_A = f"results/lwfc/{RUN_A}/plant.ndjson.gz"
 
 
 def sha(data):
@@ -75,6 +80,11 @@ def sha(data):
 
 class Missing(FileNotFoundError):
     """A file of the record that is not there; its argument is the path relative to the checkout."""
+
+
+class Unreadable(ValueError):
+    """A file of the record that is there but cannot be read as a check needs it; its arguments are the path relative to
+    the checkout and why (not a whole gzip, not UTF-8, not JSON, or a value the check cannot use)."""
 
 
 class Tree:
@@ -95,6 +105,8 @@ class Tree:
             return (self.root / rel).read_bytes()
         except FileNotFoundError:
             raise Missing(rel) from None
+        except OSError as error:
+            raise Unreadable(rel, error.strerror or type(error).__name__) from None
 
     def exists(self, rel):
         if rel in self.overrides:
@@ -102,10 +114,30 @@ class Tree:
         return (self.root / rel).exists()
 
     def json(self, rel):
-        return json.loads(self.read(rel))
+        data = self.read(rel)
+        try:
+            return json.loads(data)
+        except ValueError as error:          # not UTF-8, or not JSON
+            raise Unreadable(rel, f"not JSON: {error}") from None
 
     def text(self, rel):
-        return self.read(rel).decode("utf-8")
+        data = self.read(rel)
+        try:
+            return data.decode("utf-8")
+        except UnicodeDecodeError as error:
+            raise Unreadable(rel, f"not UTF-8: {error}") from None
+
+    def gunzip(self, rel, text=False):
+        """The decompressed bytes of a gzip file of the record (with text, decoded as UTF-8)."""
+        data = self.read(rel)
+        try:
+            data = gzip.decompress(data)
+        except (OSError, EOFError, zlib.error) as error:
+            raise Unreadable(rel, f"not a whole gzip: {error}") from None
+        try:
+            return data.decode("utf-8") if text else data
+        except UnicodeDecodeError as error:
+            raise Unreadable(rel, f"not UTF-8 inside the gzip: {error}") from None
 
     def lines(self, rel):
         return self.text(rel).split("\n")
@@ -183,7 +215,7 @@ def check_pages(t, report=None):
                 continue
             try:
                 html = gzip.decompress(data)
-            except (OSError, EOFError) as error:
+            except (OSError, EOFError, zlib.error) as error:
                 out.append(f"{path} does not decompress: {error}")
                 continue
             if not (sha(html) == p["page_sha256"] == page["sha256"] and len(html) == p["page_bytes"] == page["bytes"]):
@@ -473,7 +505,10 @@ def limit_claims(t):
     elements = {cid: [e["text"] for e in c["elements"]] for cid, c in cuts.items()}
     takes = {x["id"]: x for x in plan["takes"]}
     run_of_page = {k: v["run"].rsplit("/", 1)[-1] for k, v in plan["pages"].items()}
-    frame_ms = 1000 / rec["frame_rate"]
+    rate = rec.get("frame_rate")
+    if isinstance(rate, bool) or not isinstance(rate, (int, float)) or not rate > 0:
+        raise Unreadable(RECEIPT, f"frame_rate {rate!r} is not a positive number")
+    frame_ms = 1000 / rate
     width = int(re.match(r"(\d+)x\d+ ", rec["format"])[1])
     claims, notes = [], []
 
@@ -618,7 +653,7 @@ def limit_claims(t):
     seg4 = next(s for s in receipt4["segments"] if s["name"] == "slowed")
     lo, hi = seg4["start_ns"] / 1e6, seg4["end_ns"] / 1e6     # plant time is in ms after the shift start
     movers = set()
-    for s in gzip.decompress(t.read(f"results/lwfc/{RUN_A}/plant.ndjson.gz")).decode("utf-8").split("\n"):
+    for s in t.gunzip(PLANT_A, text=True).split("\n"):
         if '"kind":"veh"' in s:
             d = json.loads(s)
             if lo <= d["t"] <= hi and d["v"] > 0:
@@ -924,14 +959,22 @@ CHECKS = (("pages", check_pages), ("sums", check_sums), ("living", check_living)
 
 
 def describe(error):
-    return f"{error.args[0]} is missing" if isinstance(error, Missing) else f"{type(error).__name__}: {error}"
+    """One FAIL line for an error a check met: the file, for a missing or unreadable one; otherwise the error and where in
+    this script it arose."""
+    if isinstance(error, Missing):
+        return f"{error.args[0]} is missing"
+    if isinstance(error, Unreadable):
+        return f"{error.args[0]} is unreadable: {error.args[1]}"
+    frames = traceback.extract_tb(error.__traceback__)
+    return f"{type(error).__name__}: {error}" + (f" ({Path(frames[-1].filename).name} line {frames[-1].lineno})" if frames else "")
 
 
 def run_check(check, tree, report=None, **options):
-    """The problems one check finds; a file it needs that is missing or unreadable is one problem, not a traceback."""
+    """The problems one check finds. A file it needs that is missing or unreadable, or any other error it meets, is one
+    problem (a FAIL line of that check), not a traceback."""
     try:
         return check(tree, report, **options)
-    except (OSError, ValueError, KeyError, IndexError, TypeError, AttributeError, StopIteration) as error:
+    except Exception as error:          # reported, never swallowed: the check fails with this line
         return [describe(error)]
 
 
@@ -942,11 +985,27 @@ def swap(data, old, new):
     return data.replace(old, new, 1)
 
 
+def bad_deflate(data):
+    """data, a gzip member, with its first deflate block set to the reserved block type (RFC 1951), so that it no longer
+    decompresses."""
+    if data[:3] != b"\x1f\x8b\x08":
+        raise ValueError("a tampered copy needs a gzip member")
+    flags, at = data[3], 10
+    if flags & 4:                       # FEXTRA
+        at += 2 + int.from_bytes(data[at:at + 2], "little")
+    for bit in (8, 16):                 # FNAME, FCOMMENT
+        if flags & bit:
+            at = data.index(b"\0", at) + 1
+    if flags & 2:                       # FHCRC
+        at += 2
+    return data[:at] + bytes([data[at] | 0x06]) + data[at + 1:]
+
+
 def negatives(t):
     """(what, overrides, check) triples: each tampered copy must make its check fail."""
     plan = t.json(TAKES)
     gz_path = plan["pages"]["traffic-kill"]["gz"]
-    html = gzip.decompress(t.read(gz_path))
+    html = t.gunzip(gz_path)
     lwfc_readme = t.read("results/lwfc/README.md")
     marker = t.json(LIVING)
     marker["documents"][0]["build_sha256"] = "0" * 64
@@ -970,29 +1029,38 @@ def negatives(t):
          {README: swap(readme, b"The chip's own figures are unaffected.", b"The chip's own 3 figures are unaffected.")}, check_limits),
         ("a cited source whose lines moved", {STATUSD: b"\n" + statusd}, check_limits),
         ("a missing review record", {PAGES_REVIEW: None}, check_pages),
+        ("an unreadable plant log", {PLANT_A: bad_deflate(t.read(PLANT_A))}, check_limits),
         ("check_factory_control.mjs with its cited lines moved", {CFC: b"\n" + cfc}, check_records),
         ("a re-verification with another exit status", {TRANSCRIPT: swap(transcript, b"[exit status 0]", b"[exit status 2]")}, check_records),
         ("a review record citing another line", {PAGES_REVIEW: swap(review, b"(line 558)", b"(line 557)")}, check_records),
     ]
 
 
-def run(tree, negative=False, provenance=True):
-    """The report lines of every check (and, with negative, of each tampered copy) and whether anything failed."""
+def run(tree, negative=False, provenance=True, emit=None):
+    """The report lines of every check (and, with negative, of each tampered copy) and whether anything failed. emit, when
+    given, receives each line as soon as the check or tampered copy that made it has finished."""
     lines, failed = [], False
+
+    def say(*new):
+        lines.extend(new)
+        for line in new if emit else ():
+            emit(line)
+
     for name, check in CHECKS:
         report = []
         problems = run_check(check, tree, report, **({"provenance": provenance} if check is check_living else {}))
-        lines.append(("PASS " if not problems else "FAIL ") + name + ": " + ("; ".join(report) if not problems else f"{len(problems)} problem(s)"))
-        lines += ["  " + p for p in problems]
+        say(("PASS " if not problems else "FAIL ") + name + ": " + ("; ".join(report) if not problems else f"{len(problems)} problem(s)"),
+            *["  " + p for p in problems])
         failed |= bool(problems)
     if negative:
         try:
             cases = negatives(tree)
-        except (OSError, ValueError, KeyError, IndexError, TypeError) as error:
-            return lines + [f"FAIL negative: the tampered copies cannot be made: {describe(error)}"], True
+        except Exception as error:      # reported as a FAIL line, as in run_check
+            say(f"FAIL negative: the tampered copies cannot be made: {describe(error)}")
+            return lines, True
         for what, overrides, check in cases:
             problems = run_check(check, Tree(tree.root, {**tree.overrides, **overrides}, tree.git))
-            lines.append(("REJECTED " if problems else "NOT REJECTED ") + what + (": " + problems[0] if problems else ""))
+            say(("REJECTED " if problems else "NOT REJECTED ") + what + (": " + problems[0] if problems else ""))
             failed |= not problems
     return lines, failed
 
@@ -1005,8 +1073,7 @@ def main():
     if not args.check:
         cli.error("use --check")
     sys.stdout.reconfigure(errors="backslashreplace")      # a quoted line may hold characters the console cannot show
-    lines, failed = run(Tree(), args.negative)
-    print("\n".join(lines))
+    _, failed = run(Tree(), args.negative, emit=lambda line: print(line, flush=True))
     sys.exit(1 if failed else 0)
 
 

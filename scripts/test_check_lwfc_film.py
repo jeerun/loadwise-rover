@@ -2,8 +2,10 @@
 
 The checks must pass on the committed film record, every tampered in-memory copy must fail the check that covers it, and
 every phrase that results/lwfc/film/after-review/living-sources.json lists must be load-bearing: removing it from its
-document must change the value scripts/capture_lwfc_edit.py observes for that figure. A missing file must give a FAIL
-line, not a traceback; without git or without a repository the provenance steps must be skipped with the reason. Every
+document must change the value scripts/capture_lwfc_edit.py observes for that figure. A missing or unreadable file (a
+gzip that does not decompress, a file that is not UTF-8 or JSON, a receipt value the check cannot use) must give a FAIL
+line, not a traceback, and each check's lines must be out before the next check starts; without git or without a
+repository the provenance steps must be skipped with the reason. Every
 number in the README's known limits, and every cited line, exit status, row and plant-time count in the review records,
 must be load-bearing: changing any one of them in memory must fail the check.
 
@@ -40,7 +42,7 @@ class CheckLwfcFilm(unittest.TestCase):
     def test_tampered_copies_fail(self):
         tree = film.Tree()
         cases = film.negatives(tree)
-        self.assertGreaterEqual(len(cases), 17)
+        self.assertGreaterEqual(len(cases), 18)
         for what, overrides, check in cases:
             with self.subTest(case=what):
                 self.assertNotEqual(film.run_check(check, film.Tree(film.ROOT, overrides)), [])
@@ -63,6 +65,44 @@ class CheckLwfcFilm(unittest.TestCase):
         lines, failed = film.run(film.Tree(film.ROOT, {film.LIVING: None}), negative=True, provenance=False)
         self.assertTrue(failed)
         self.assertIn(f"FAIL negative: the tampered copies cannot be made: {film.LIVING} is missing", lines)
+
+    def test_an_unreadable_file_is_a_fail_line(self):
+        tree = film.Tree()
+        gz = tree.json(film.TAKES)["pages"]["traffic-kill"]["gz"]
+        receipt, readme, plant = tree.read(film.RECEIPT), tree.read(film.README), tree.read(film.PLANT_A)
+        cases = {      # what: (overrides, the start of a problem line it must give, whether the tampered copies can be made)
+            "an invalid deflate block in the film-source page": ({gz: film.bad_deflate(tree.read(gz))}, f"  {gz} (filmed by ", False),
+            "a truncated film-source page": ({gz: tree.read(gz)[:4096]}, f"  {gz} (filmed by ", False),
+            "an invalid deflate block in the shift-a plant log": ({film.PLANT_A: film.bad_deflate(plant)},
+                                                                  f"  {film.PLANT_A} is unreadable: not a whole gzip", True),
+            "a truncated shift-a plant log": ({film.PLANT_A: plant[:4096]}, f"  {film.PLANT_A} is unreadable: not a whole gzip", True),
+            "a receipt that is not JSON": ({film.RECEIPT: receipt[:100]}, f"  {film.RECEIPT} is unreadable: not JSON", True),
+            "a README that is not UTF-8": ({film.README: film.swap(readme, "–".encode(), b"\x96")}, f"  {film.README} is unreadable: not UTF-8", True),
+            "a receipt with frame_rate 0": ({film.RECEIPT: film.swap(receipt, b'"frame_rate": 25', b'"frame_rate": 0')},
+                                            f"  {film.RECEIPT} is unreadable: frame_rate 0 is not a positive number", True),
+        }
+        for what, (overrides, first, made) in cases.items():
+            for negative in (False, True):
+                with self.subTest(case=what, negative=negative):
+                    lines, failed = film.run(film.Tree(film.ROOT, overrides), negative=negative, provenance=False)
+                    self.assertTrue(failed)
+                    self.assertEqual(len([s for s in lines if s.startswith(("PASS ", "FAIL "))]), len(film.CHECKS) + (negative and not made), lines)
+                    self.assertTrue(any(s.startswith(first) for s in lines), lines)
+                    if negative and not made:
+                        self.assertTrue(lines[-1].startswith(f"FAIL negative: the tampered copies cannot be made: {gz} is unreadable: not a whole gzip"), lines)
+
+    def test_each_check_is_reported_as_it_finishes(self):
+        class Interrupted(film.Tree):
+            def read(self, rel):
+                if rel == film.CFC:             # read by the last check alone
+                    raise KeyboardInterrupt
+                return super().read(rel)
+
+        emitted = []
+        with self.assertRaises(KeyboardInterrupt):
+            film.run(Interrupted(), provenance=False, emit=emitted.append)
+        self.assertEqual([s.split(":")[0] for s in emitted], ["PASS " + name for name, _ in film.CHECKS[:-1]])
+        self.assertEqual(film.CHECKS[-1][0], "records")
 
     def test_provenance_is_skipped_without_git(self):
         report = []
