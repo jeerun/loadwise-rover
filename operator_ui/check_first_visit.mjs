@@ -77,7 +77,8 @@ function verifyEntrance(e, name) {
   assert.equal(e.skipped, name === "narrow");
   if (e.skipped) assert.ok(e.left_ms >= e.skip_input_ms && e.left_ms - e.skip_input_ms < 1000 && e.left_ms < 3800,
     name + ": Skip must open the map at once (" + e.left_ms + " ms)");
-  else assert.ok(e.left_ms >= 3800 && e.left_ms <= 6000, name + ": the logo must play to its end (" + e.left_ms + " ms)");
+  if(e.skipped && !published) assert.ok(e.skip_click_ms >= e.skip_input_ms && e.skip_click_ms <= e.left_ms, name + ": completed touch before navigation");
+  if(!e.skipped) assert.ok(e.left_ms >= 3800 && e.left_ms <= 6000, name + ": the logo must play to its end (" + e.left_ms + " ms)");
 }
 
 const entryHash = sha((await readFile("operator_ui/static/factory_entry.html","utf8")).replaceAll("\r\n","\n"));
@@ -236,6 +237,16 @@ await withBrowser(python, chrome, async ({cdp:mainCDP,evaluate:mainEvaluate,info
   await cdp("Page.addScriptToEvaluateOnNewDocument",{source:`
     if(location.pathname===${JSON.stringify(entryPath)} || location.pathname===${JSON.stringify(entryPath+"index.html")}){
       try{sessionStorage.clear()}catch{}
+      addEventListener('pointerdown',event=>{
+        if(event.isTrusted && event.pointerType==='touch' && event.target.closest?.('#skipIntro')){
+          try{sessionStorage.setItem('firstVisitSkipTouch',String(Math.round(performance.now())))}catch{}
+        }
+      },{capture:true,passive:true});
+      addEventListener('click',event=>{
+        if(event.isTrusted && event.target.closest?.('#skipIntro')){
+          try{sessionStorage.setItem('firstVisitSkipClick',String(Math.round(performance.now())))}catch{}
+        }
+      },{capture:true,passive:true});
       addEventListener('pagehide',()=>{try{sessionStorage.setItem('firstVisitEntrance',JSON.stringify({left_ms:Math.round(performance.now())}))}catch{}},{capture:true});
     }
     window.firstVisitLogoSeen=false;
@@ -258,8 +269,16 @@ await withBrowser(python, chrome, async ({cdp:mainCDP,evaluate:mainEvaluate,info
     await screenshot(name+"-logo.jpg");
     const e={...shown,...state,skip:await box("skipIntro"),skipped:false};
     if(name==="narrow"){
-      e.skip_input_ms=Math.round(await evaluate("performance.now()"));
-      await activate("skipIntro",touch);
+      assert.ok(touch && e.skip.visible && e.skip.hit && e.skip.enabled,"Reachable Skip button for the narrow touch visit");
+      // Navigation can replace the renderer before CDP acknowledges touchEnd. The entrance
+      // records the browser's trusted click on release, which the destination can then verify.
+      const completed=until(tolerant(()=>evaluate(`(()=>{
+        if(!location.pathname.includes('/submission/Fleet-Orders'))return null;
+        const press=sessionStorage.getItem('firstVisitSkipTouch'),click=sessionStorage.getItem('firstVisitSkipClick');
+        return press && click ? [Number(press),Number(click)] : null;
+      })()`)),"completed touch on Skip and navigation to the dispatch map",15000);
+      await Promise.race([activate("skipIntro",true),completed]);
+      [e.skip_input_ms,e.skip_click_ms]=await completed;
       e.skipped=true;
     }
     return e;

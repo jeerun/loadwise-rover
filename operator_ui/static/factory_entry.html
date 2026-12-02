@@ -226,8 +226,8 @@
     }
     intro.addEventListener("animationend", event => { if (event.target === intro) openMap(); });
     setTimeout(openMap, 4300);
-    for (const name of ["keydown", "pointerdown", "wheel"]) window.addEventListener(name, openMap, {capture: true, passive: true});
-    skip.addEventListener("click", openMap);
+    // Finish the touch in the entrance document before replacing it with the dispatch map.
+    for (const name of ["keydown", "click", "wheel"]) window.addEventListener(name, openMap, {capture: true, passive: true});
     skip.hidden = false;
   })();
 </script>
