@@ -3,19 +3,31 @@
 The checks must pass on the committed film record, every tampered in-memory copy must fail the check that covers it, and
 every phrase that results/lwfc/film/after-review/living-sources.json lists must be load-bearing: removing it from its
 document must change the value scripts/capture_lwfc_edit.py observes for that figure. A missing file must give a FAIL
-line, not a traceback; without git or without a repository the provenance step must be skipped with the reason.
+line, not a traceback; without git or without a repository the provenance steps must be skipped with the reason. Every
+number in the README's known limits, and every cited line, exit status, row and plant-time count in the review records,
+must be load-bearing: changing any one of them in memory must fail the check.
 
 The tests need the Python standard library only (no ffmpeg, no git); they run in a repository checkout and in a kit that
 ships this file. The tests that need git skip, with the reason, where it or the repository is missing.
 """
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
 import unittest
 
 from scripts import check_lwfc_film as film
+
+
+def other(token):
+    """A different number of the same kind: the last digit changed, or the next number word with the same case."""
+    if token[-1].isdigit():
+        return token[:-1] + str((int(token[-1]) + 1) % 10)
+    words = film.NUMBER_WORDS
+    swapped = words[(words.index(token.lower()) + 1) % len(words)]
+    return swapped.capitalize() if token[0].isupper() else swapped
 
 
 class CheckLwfcFilm(unittest.TestCase):
@@ -28,7 +40,7 @@ class CheckLwfcFilm(unittest.TestCase):
     def test_tampered_copies_fail(self):
         tree = film.Tree()
         cases = film.negatives(tree)
-        self.assertGreaterEqual(len(cases), 9)
+        self.assertGreaterEqual(len(cases), 17)
         for what, overrides, check in cases:
             with self.subTest(case=what):
                 self.assertNotEqual(film.run_check(check, film.Tree(film.ROOT, overrides)), [])
@@ -39,8 +51,8 @@ class CheckLwfcFilm(unittest.TestCase):
         self.assertTrue(any("is missing" in p for p in problems), problems)
 
     def test_a_missing_file_is_a_fail_line(self):
-        for rel in (film.PAGES_REVIEW, film.LIVING, film.REVIEW + "/check-traffic-kill-reverify.txt", film.REVIEW + "/SHA256SUMS",
-                    film.PAGES, film.RECEIPT, film.TAKES, film.FIGURES, film.EDIT, "runtime/lwfc/lwfc_statusd.cpp"):
+        for rel in (film.PAGES_REVIEW, film.LIVING, film.TRANSCRIPT, film.REVIEW + "/SHA256SUMS", film.README, film.PAGES, film.RECEIPT,
+                    film.TAKES, film.FIGURES, film.EDIT, film.CFC, film.DEDUP_DIFF, film.STATUSD):
             with self.subTest(missing=rel):
                 lines, failed = film.run(film.Tree(film.ROOT, {rel: None}), provenance=False)
                 self.assertTrue(failed)
@@ -62,6 +74,9 @@ class CheckLwfcFilm(unittest.TestCase):
         report = []
         self.assertEqual(film.check_living(tree, report, provenance=True), [])
         self.assertIn("(provenance not checked: no git repository here)", report[0])
+        report = []
+        self.assertEqual(film.check_limits(tree, report), [])
+        self.assertIn("not checked: no git repository here", report[0])
 
     def test_provenance_notes_a_commit_not_in_this_clone(self):
         tree = film.Tree()
@@ -99,6 +114,39 @@ class CheckLwfcFilm(unittest.TestCase):
         self.assertIn("PASS living: ", done.stdout)
         self.assertIn("(provenance not checked: ", done.stdout)
         self.assertIn("PASS limits: ", done.stdout)
+        self.assertIn("PASS records: ", done.stdout)
+
+    def test_every_number_in_the_known_limits_is_derived(self):
+        tree = film.Tree()
+        claims, _ = film.limit_claims(tree)
+        items = film.known_limits(tree)
+        self.assertEqual(film.readme_problems(items, claims), [])
+        changed = 0
+        for n, text in items.items():
+            exempt = [(m.start(), m.end()) for p in film.PRONOUNS for m in re.finditer(re.escape(p), text)]
+            for m in film.NUMBER.finditer(text):
+                if m.start() < len(f"{n}. ") or any(a <= m.start() and m.end() <= b for a, b in exempt):
+                    continue
+                mutated = dict(items)
+                mutated[n] = text[:m.start()] + other(m[0]) + text[m.end():]
+                with self.subTest(item=n, number=m[0], at=m.start()):
+                    self.assertNotEqual(film.readme_problems(mutated, claims), [])
+                changed += 1
+        self.assertGreaterEqual(changed, 100)
+
+    def test_every_cited_line_and_count_in_the_review_records_is_checked(self):
+        tree = film.Tree()
+        numbers = re.compile(r"(?<=line\s)\d+|(?<=\.mjs:)\d+:\d+|(?<=\[exit status )\d+|(?<=\(exit )\d+|(?<=\"exit_status\": )\d+"
+                             r"|\d+(?= rows and)|\d+(?= sampled plant times| plant times)")
+        changed = 0
+        for rel in (film.TRANSCRIPT, film.PAGES_REVIEW):
+            body = tree.text(rel)
+            for m in numbers.finditer(body):
+                mutated = body[:m.start()] + other(m[0]) + body[m.end():]
+                with self.subTest(file=rel, number=m[0], at=m.start()):
+                    self.assertNotEqual(film.run_check(film.check_records, film.Tree(film.ROOT, {rel: mutated.encode("utf-8")})), [])
+                changed += 1
+        self.assertGreaterEqual(changed, 20)
 
     def test_marker_phrases_bind_the_edit_figures(self):
         from scripts import capture_lwfc_edit as edit
