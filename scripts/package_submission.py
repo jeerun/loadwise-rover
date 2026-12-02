@@ -76,6 +76,7 @@ LWFC_DIRS = ("results/lwfc/", "runtime/lwfc/", "include/lwfc/", "tests/lwfc/")
 # The film of three registered LWFC runs, shift-a and two of shift-f (scripts/capture_lwfc_edit.py); not the recommended
 # film until the owner says so.
 LWFC_FILM = "LoadWise-Factory-Control"
+LWFC_FILM_DIR = "results/lwfc/film/"
 EXPANDED = (
     FACTORY_PAGE, FACTORY_MOVIE, "submission/Factory-Transfer.srt",
     "sim/factory_destinations.json", "sim/endurance-v2.json", "docs/ENDURANCE_NATIVE.md",
@@ -1748,12 +1749,41 @@ def lwfc_film_evidence(archive,files):
               and all(files[o["file"]]["sha256"]==o["sha256"] for o in take["outputs"].values()),"LWFC film take differs: "+name)
     check(files[cut["figures"]]["sha256"]==cut["figures_sha256"] and files[cut["takes_plan"]]["sha256"]==cut["takes_plan_sha256"]
           and files[cut["preview"]["path"]]["sha256"]==cut["preview"]["sha256"],"The LWFC film's figure table, take plan or preview differs")
-    # Living documents (the entry, the sources list, the reports) change after the film; their claims were bound by content.
+    # The film-source page of takes T08-T12 (a gzip beside the film record), which the edit's --check does not re-hash: its
+    # gzip and the page in it must equal source/pages.json and every take receipt that names it.
+    pages={p["file"]:p for p in json.loads(archive.read(LWFC_FILM_DIR+"source/pages.json"))["pages"]}
+    for name,take in cut["takes"].items():
+        page=json.loads(archive.read(take["receipt"]))["page"]
+        check(page["path"]==take["page"] and page["sha256"]==take["page_sha256"],"LWFC film take names another page: "+name)
+        if page["path"].endswith(".html.gz"):
+            entry=pages.get(page["path"],{})
+            check(page["path"] in files and files[page["path"]]["sha256"]==entry.get("gzip_sha256")
+                  and sha(gzip.decompress(archive.read(page["path"])))==entry.get("page_sha256")==page["sha256"],
+                  "The LWFC film-source page differs from its takes: "+name)
+    # The film record's digest lists: the release build's and the one added after the independent review.
+    for sums in (LWFC_FILM_DIR+"SHA256SUMS",LWFC_FILM_DIR+"after-review/SHA256SUMS"):
+        folder=sums.rsplit("/",1)[0]+"/"
+        for line in archive.read(sums).decode("ascii").splitlines():
+            digest,name=line.split(None,1)
+            check(files.get(folder+name.strip().lstrip("*"),{}).get("sha256")==digest,"An LWFC film record differs from "+sums+": "+name)
+    # Living documents (the entry, the sources list, the reports) change after the film. The receipt keeps their build-time
+    # digests as provenance only; their claims are bound by text, which after-review/living-sources.json states in data.
     living=("submission/ENTRY.md","docs/SOURCES.md","results/lwfc/README.md","results/scout-boot/README.md")
+    marker={d["path"]:d for d in json.loads(archive.read(LWFC_FILM_DIR+"after-review/living-sources.json"))["documents"]}
+    check(sorted(marker)==sorted(living) and all(d["binding"]=="content" for d in marker.values()),
+          "The LWFC film's living-document marker lists other documents")
     for figure in cut["figure_table"]:
         check(figure["observed"]==figure["expect"]
-              and all(source in living or (source in files and files[source]["sha256"]==digest) for source,digest in figure["sources"].items()),
+              and all((source in living and digest==marker[source]["build_sha256"]
+                       and figure["id"] in {f["id"] for f in marker[source]["figures"]})
+                      or (source not in living and source in files and files[source]["sha256"]==digest)
+                      for source,digest in figure["sources"].items()),
               "An LWFC film figure no longer matches its file: "+figure["id"])
+    for source,document in marker.items():
+        body=archive.read(source).decode("utf-8") if source in files else ""
+        check(all(any(all(p in line for p in f["phrases"]) for line in body.split("\n")) if f.get("same_line")
+                  else all(p in body for p in f["phrases"]) for f in document["figures"]),
+              "An LWFC film claim is no longer in "+source)
 
 
 def onboard_drive_evidence(archive, files, directory, manifest, atlas, app):
