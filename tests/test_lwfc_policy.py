@@ -136,8 +136,8 @@ FOLLOWED_BY_CALL = re.compile(r"\s*\(")
 # A line that includes a file: #include, and the forms this test refuses (#include_next, #import).
 INCLUDE_LINE = re.compile(r"\s*#\s*(?:include\w*|import)\b")
 LWFC_PATH = re.compile(r"/dev/(?:lwfc|name)(?:/|$)")
-# The directives this test reads: #include (include_problems), #define and #undef (macro_problems), the conditionals (it
-# reads every branch), #error, and #pragma once. Any other directive is refused.
+# The directives this test reads: #include (include_problems), #define and #undef (MACROS), the conditionals (it reads
+# every branch), #error, and #pragma once. Any other directive is refused.
 DIRECTIVES = frozenset(("include", "define", "undef", "if", "ifdef", "ifndef", "elif", "else", "endif", "error"))
 # Words refused wherever they stand outside a literal, also with leading or trailing underscores (__asm__, __typeof__,
 # __weakref__): each calls or names a function, or declares an object, in a way this test cannot read.
@@ -263,6 +263,30 @@ WRAPPERS = {
     # its channel lwfc_traffic and its timer
     "runtime/lwfc/lwfc_traffic.cpp": {"NamedChannel": 1, ".open": 1, "lock_abilities": 1, "lock_memory": 1,
                                       "start_timer": 1, "open_log": 1},
+}
+# Every #define and #undef of these sources, as this test reads them (comment-free, literals emptied, white space
+# collapsed). A new or changed one fails: a macro can change what a reviewed statement means (a priority, a spawn flag,
+# a name) without naming a listed function.
+MACROS = {
+    # a static_assert that each message type is trivially copyable and of standard layout, and its end
+    "include/lwfc/qnx/msg.hpp": (
+        "#define LWFC_IPC_POD(T) static_assert(std::is_trivially_copyable<T>::value && "
+        'std::is_standard_layout<T>::value, #T "")',
+        "#undef LWFC_IPC_POD",
+    ),
+    # a slog2f() line, made only when open_log() registered the buffer
+    "include/lwfc/qnx/qnx.hpp": (
+        "#define LWFC_NOTE(severity, ...) do { if (::lwfc::qnx::g_log != nullptr) slog2f(::lwfc::qnx::g_log, 0, severity, "
+        "__VA_ARGS__); } while (0)",
+    ),
+    # the table of the names of an enum's values, and its end
+    "include/lwfc/types.hpp": (
+        "#define LWFC_NAMES(T, ...) template <> struct Names<T> { static constexpr const char* list[] = {__VA_ARGS__}; "
+        "static constexpr int count = int(sizeof(list) / sizeof(list[0])); };",
+        "#undef LWFC_NAMES",
+    ),
+    # lwfc_statusd's open-control-block type for the iofunc layer
+    "runtime/lwfc/lwfc_statusd.cpp": ("#define IOFUNC_OCB_T struct Reader",),
 }
 # The statements that give a reviewed call the values on which the README's ability and connect claims rest (no
 # priority ability, no network ability, statusd's one client). Each entry must occur the given number of times in its
@@ -422,16 +446,28 @@ def form_problems(name, code):
 
 
 def macro_problems(name, code):
-    """A #define whose body names a sensitive function hides its calls and uses from the inventory, and one that pastes
-    tokens (##) can make a name that appears nowhere: both are refused outright."""
-    found = []
-    for m in re.finditer(r"^[ \t]*#[ \t]*define[ \t]+(\w+)(\([^)]*\))?(.*)$", code, re.M):
-        named = sorted({n for _, n in NAME.findall(m.group(3)) if sensitive(n)})
+    """Every #define and #undef of code must be a reviewed one (MACROS): a macro can change what a reviewed statement
+    means (a priority, a spawn flag, a name) without naming a listed function. A #define whose body names a sensitive
+    function hides its calls and uses from the inventory, and one that pastes tokens (##) can make a name that appears
+    nowhere: both are refused outright, reviewed or not."""
+    found, have = [], []
+    for m in re.finditer(r"^[ \t]*#[ \t]*(define|undef)\b(.*)$", code, re.M):
+        have.append(" ".join(("#%s%s" % m.groups()).split()))
+        d = re.match(r"[ \t]+(\w+)(\([^)]*\))?(.*)$", m.group(2)) if m.group(1) == "define" else None
+        if not d:
+            continue
+        named = sorted({n for _, n in NAME.findall(d.group(3)) if sensitive(n)})
         if named:
             found.append("%s: the macro %s names %s, so the inventory cannot count its uses: call the function directly"
-                         % (name, m.group(1), ", ".join(named)))
-        if "##" in m.group(3):
-            found.append("%s: the macro %s pastes tokens (##), which this test cannot read" % (name, m.group(1)))
+                         % (name, d.group(1), ", ".join(named)))
+        if "##" in d.group(3):
+            found.append("%s: the macro %s pastes tokens (##), which this test cannot read" % (name, d.group(1)))
+    new = collections.Counter(have) - collections.Counter(MACROS.get(name, ()))
+    gone = collections.Counter(MACROS.get(name, ())) - collections.Counter(have)
+    if new or gone:
+        found.append("%s: the macros differ from the reviewed ones (new: %s; reviewed but gone: %s): a macro can change "
+                     "what a reviewed statement means; review the policy for it, then MACROS"
+                     % (name, sorted(new.elements()), sorted(gone.elements())))
     return found
 
 
@@ -1251,13 +1287,16 @@ class Negative(unittest.TestCase):
         """The changes that passed the check in the second confirmation review of lwfc/policy-floor, made to in-memory
         copies of the sources: code after a comment that ends on a line starting with #include, an #include after or
         inside a comment, a listed function under another name (a namespace alias, a using-directive, an asm label, a
-        weak reference, #pragma weak), and new uses of the LWFC wrappers. The check names each."""
+        weak reference, #pragma weak), new uses of the LWFC wrappers, and a macro that changes a pinned priority or a
+        checked spawn flag. The check names each."""
         c = code()
         anchor = "    const int mlock_rc = qnx::lock_memory();"
         main = "int main(int argc, char** argv) {"
         include = '#include "lwfc/qnx/qnx.hpp"'
         gw, cell, sup, statusd = ("runtime/lwfc/%s.cpp" % b for b in ("lwfc_gw", "lwfc_cell", "lwfc_super", "lwfc_statusd"))
+        supervision = "include/lwfc/qnx/supervision.hpp"
         sp = "    sp.sched_priority = super::kSuperPriority;"
+        wait_h = "#include <sys/wait.h>"
         cases = (
             # a block comment that ends on a line starting with #include: what follows it on that line is compiled
             (((cell, anchor, "    /* door motor port\n#include <string> // */ ThreadCtl(_NTO_TCTL_IO, 0); /*\n    */\n" + anchor),),
@@ -1306,6 +1345,14 @@ class Negative(unittest.TestCase):
              (gw + " uses the LWFC wrapper drop_root 1 time(s)",)),
             (((statusd, "    traffic = &client;", "    traffic = &client;\n    traffic = &client;"),),
              (statusd + " assigns traffic 3 time(s)", statusd + ": the pinned statements traffic = &client; occur 2 time(s)")),
+            # a macro that changes a pinned priority, in the file or in a header it includes, or a checked spawn flag
+            (((sup, wait_h, wait_h + "\n\n#define kSuperPriority kSuperPriority + 40"),),
+             (sup + ": the macros differ from the reviewed ones",)),
+            (((supervision, "#pragma once", "#pragma once\n#define kSuperPriority kSuperPriority + 40"),),
+             (supervision + ": the macros differ from the reviewed ones",)),
+            (((sup, wait_h, wait_h + "\n\nconstexpr auto kLwfcSigDef = POSIX_SPAWN_SETSIGDEF;\n#undef POSIX_SPAWN_SETSIGDEF\n"
+                                     "#define POSIX_SPAWN_SETSIGDEF (kLwfcSigDef | POSIX_SPAWN_SETSID)"),),
+             (sup + ": the macros differ from the reviewed ones",)),
         )
         for edits, expected in cases:
             with self.subTest(change=edits[-1][2]):
