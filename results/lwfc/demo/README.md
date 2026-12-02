@@ -73,4 +73,12 @@ node operator_ui/check_lwfc_demo_terminal.mjs --check <page.html> results/lwfc/d
 
 The exporter writes one self-contained page with this header: "QNX 8.0 guest · demonstration session <id> · recorded <UTC date> · not registered". The page also has a host-time ruler and `window.demoTerminal.seekNs(n)`, which shows exactly the records with `host_ns <= n`. The browser check compares the shown rows with `session.jsonl` at a set of seek points. It runs at 1920x1080 and at 1536x864 at device scale 1.25, and writes its receipt beside the page.
 
+Rendered pages and their check receipts go into `pages/`, not into a session folder, so that each session folder holds exactly the files its `SHA256SUMS` lists. They also stay out of `results/lwfc/film/`, whose `SHA256SUMS` must list every file in that folder (`scripts/check_lwfc_film.py`).
+
+## Recorded sessions
+
+| Session | Script | Receipt status | Page |
+| --- | --- | --- | --- |
+| `policy-20261202t002253z` | `g2-policy-dev.json`, on the policy development guest with the development policy in force (the policy id is the output of step 2a in `session.jsonl`) | `completed` | [`pages/demo-terminal-policy-20261202t002253z.html`](pages/demo-terminal-policy-20261202t002253z.html), checked by `check_lwfc_demo_terminal.mjs` (receipt beside it) |
+
 Host tests on a stand-in guest (not QNX): `python -m unittest discover -s tests -p test_lwfc_demo_terminal.py -v`. Set `LWFC_CHROME` to a Chrome executable, with node 22 or later on `PATH`, to include the browser check.
