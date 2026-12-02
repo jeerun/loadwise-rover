@@ -12,12 +12,17 @@ and the procmgr_ability() calls. From these call forms it builds the IPC graph, 
 every process, and it fails when a policy rule has no counterpart in them or when a connection, attach or ability it
 derives from them has no rule.
 
-It cannot derive a use from a call form it does not recognise, so it also pins a reviewed inventory (CALLS and
-PATH_LITERALS): every call in the set's sources of a function that the QNX 8.0 abilities page ties to an ability, of
-an equivalent that page does not name, or of a call that reaches a server by name, path, socket or connection ID, and
-every string literal that names a path, each with the reason the policy needs no further rule for it. A new one fails
-until the policy has been reviewed for it. Outside the check stay a path or name that reaches the code at run time (an
-argument, the environment), a call through a function pointer, and any function the inventory does not list. The
+It cannot derive a use from a call form it does not recognise, so it also pins a reviewed inventory (CALLS, NON_CALLS
+and PATH_LITERALS): every call in the set's sources of a function that the QNX 8.0 abilities page ties to an ability, of
+an equivalent that page does not name, of a call that reaches a server by name, path, socket or connection ID, or of a
+call that loads code or looks a function up by name; every other use of such a name (a declaration, or a variable,
+member or type of the same name, and so also the address of the function); and every string literal that starts with
+"/" or names /dev or /proc, each with the reason the policy needs no further rule for it. A new one fails until the
+policy has been reviewed for it. A #define whose body names such a function or pastes tokens fails outright, and every
+#include must resolve, as the QNX build's -Iinclude resolves it, to a file the test reads or, for a name in angle
+brackets, to a header outside the repository. Outside the check stay a path or name that reaches the code at run time
+(an argument, the environment), a changed argument of a reviewed call, a listed function called inside a library or a
+system header, where its name does not appear in these sources, and any function the inventory does not list. The
 registered runs' recorded user, priorities and UDP port are checked as well. The negative cases tamper with in-memory
 copies of the policy text and of the sources and require the check to name each change.
 
@@ -32,6 +37,7 @@ import collections
 import hashlib
 import json
 from pathlib import Path
+import posixpath
 import re
 import sys
 import unittest
@@ -87,18 +93,19 @@ def derive_name(role):
     return role[len("lwfc_"):].replace(".", "_")
 
 
-# ---- what the derived rules cannot see: the reviewed inventory of calls and path literals ---------------------------
+# ---- what the derived rules cannot see: the reviewed inventory of calls, other uses and path literals --------------
 # The functions that the QNX 8.0 abilities page (System Security Guide) ties to an ability in some use; equivalents it
 # does not name (setpgid, setsid, setprio, setpriority, nice, ThreadCreate, the pthread_attr_ scheduling calls,
-# system, popen, fork, vfork, mount); and the calls by which a process reaches a server by name (name_open), by path
-# (open, stat, mkdir, ...), by socket or by a connection ID (ConnectAttach), or loads code (dlopen).
+# system, popen, fork, vfork, mount); the calls by which a process reaches a server by name (name_open), by path
+# (open, stat, mkdir, ...), by socket or by a connection ID (ConnectAttach); and the calls that load code or look a
+# function up by its name at run time (dlopen, dlsym), by which code could call a listed function without naming it.
 SENSITIVE = frozenset("""
     ChannelCreate ChannelCreate_r ClockAdjust ClockAdjust_r ClockId ClockId_r ClockPeriod ClockPeriod_r ClockTime
     ClockTime_r ConnectAttach ConnectAttach_r ConnectClientInfoAble ConnectFlags ConnectFlags_r MsgDeliverEvent
     MsgDeliverEvent_r MsgRegisterEvent MsgRegisterEvent_r SyncCtl SyncCtl_r SyncTypeCreate SyncTypeCreate_r SysSrandom
     ThreadCreate ThreadCreate_r TimerCreate TimerCreate_r TimerInfo TimerInfo_r TimerSettime TimerSettime_r TimerTimeout
     TimerTimeout_r TraceEvent access bind chdir chmod chown chroot clock_getcpuclockid clock_gettime clock_settime confstr
-    connect creat devctl devctlv dispatch_create dispatch_create_channel dlopen faccessat fopen fork freopen fstatat
+    connect creat devctl devctlv dispatch_create dispatch_create_channel dlopen dlsym faccessat fopen fork freopen fstatat
     getpgid getsid initgroups inotify_qnx_ext ioctl kill killpg lchown link lstat message_connect mkdir mkdirat mkfifo
     mknod mlock mlockall mount mq_open name_attach name_open nice open open64 openat opendir popen posix_typed_mem_open
     pthread_attr_setinheritsched pthread_attr_setschedparam pthread_attr_setschedpolicy pthread_mutex_setprioceiling
@@ -115,11 +122,16 @@ SENSITIVE = frozenset("""
 SENSITIVE_PREFIXES = ("MsgSend", "posix_spawn", "procmgr_", "pathmgr_", "secpol_", "rsrcdbmgr", "InterruptAttach", "mmap",
                       "mprotect", "ThreadCtl", "SignalKill", "SchedCtl", "SchedGet", "SchedSet", "spawn", "exec")
 # A name right after one of these words is called; right after any other word it is declared or defined, as in
-# "TYPE name(...)", and not counted.
+# "TYPE name(...)", and counted as another use, not as a call.
 NOT_A_TYPE = frozenset(("return", "else", "case", "do", "throw", "new", "delete", "sizeof", "decltype", "noexcept", "not",
                         "and", "or", "co_return", "co_await", "co_yield"))
-# An unqualified, ::-qualified or std::-qualified call. Not a member call (. or ->) and not one in another namespace.
-CALL = re.compile(r"(?<![\w.])(?<!->)(?<!::)((?:::)?(?:\w+::)*)([A-Za-z_]\w*)\s*\(")
+# A name with its qualifier. Not a member (. or ->); only a name of OWN_NAMESPACES (unqualified, :: or std::) counts, not
+# one in another namespace. It is called when FOLLOWED_BY_CALL matches right after it.
+NAME = re.compile(r"(?<![\w.])(?<!->)(?<!::)((?:::)?(?:\w+::)*)([A-Za-z_]\w*)\b")
+FOLLOWED_BY_CALL = re.compile(r"\s*\(")
+OWN_NAMESPACES = ("", "::", "std::", "::std::")
+# A line that includes a file: #include, and the forms this test refuses (#include_next, #import).
+INCLUDE_LINE = re.compile(r"\s*#\s*(?:include\w*|import)\b")
 LWFC_PATH = re.compile(r"/dev/(?:lwfc|name)(?:/|$)")
 
 # The reviewed inventory, file by file: every call of a sensitive function, and why the policy needs no rule for it
@@ -169,6 +181,8 @@ CALLS = {
         "posix_spawn": 1, "posix_spawnattr_init": 1, "posix_spawnattr_setflags": 1, "posix_spawnattr_setschedpolicy": 1,
         "posix_spawnattr_setschedparam": 1, "posix_spawnattr_setsigmask": 1, "posix_spawnattr_setsigdefault": 1,
         "posix_spawnattr_setpgroup": 1, "posix_spawnattr_destroy": 1,
+        # main's lambda spawn(Child&), which makes the posix_spawn() above, called twice; not the QNX spawn()
+        "spawn": 2,
         # SIGTERM, then SIGKILL, and reaping: its own children, of the same user ID (no signal or wait ability)
         "kill": 2, "waitpid": 2,
     },
@@ -185,6 +199,21 @@ PATH_LITERALS = {
     "runtime/lwfc/lwfc_super.cpp": (["/", "/"], 0),  # bin_dir + "/" + binary
     "runtime/lwfc/lwfc_traffic.cpp": (["/traffic.journal"], 0),  # run_dir + "/traffic.journal"
 }
+# Every other use of a sensitive name, file by file: a declaration or definition (TYPE name(...)), or the name not
+# followed by "(", outside a member access and outside another namespace. None of these is the function: each is a
+# member function, variable, member or type of the same name. A new one, for example the address of a listed function
+# (&ThreadCtl), its name passed on or a call behind a macro word, fails like a new call.
+NON_CALLS = {
+    "include/lwfc/cells.hpp": {"open": 4},  # door(): a local bool, the door is wanted open
+    "include/lwfc/qnx/qnx.hpp": {"open": 1},  # the definition of the member function qnx::NamedChannel::open
+    # order(): a local count of the orders not done; the definition of the traffic model's member function wait()
+    "include/lwfc/traffic.hpp": {"open": 3, "wait": 1},
+    # Args::bind, the --bind address; a local poll() timeout in ms named wait
+    "runtime/lwfc/lwfc_gw.cpp": {"bind": 1, "wait": 2},
+    "runtime/lwfc/lwfc_statusd.cpp": {"mount": 3},  # the resource manager's iofunc_mount_t named mount
+    # Args::bind; the type of the spawn attributes; the definition of main's lambda spawn; Child::spawns, a counter
+    "runtime/lwfc/lwfc_super.cpp": {"bind": 1, "posix_spawnattr_t": 1, "spawn": 1, "spawns": 1},
+}
 # lwfc_super's spawn flags: no POSIX_SPAWN_SETUID, SETGID or type change, which the policy does not grant.
 SPAWN_FLAGS = {"POSIX_SPAWN_SETSCHEDULER", "POSIX_SPAWN_SETSCHEDPARAM", "POSIX_SPAWN_SETSIGMASK", "POSIX_SPAWN_SETSIGDEF",
                "POSIX_SPAWN_SETPGROUP"}
@@ -196,8 +225,10 @@ def sensitive(name):
 
 def cpp_code(text):
     """C++ text without comments and #include lines: (the code with every string literal replaced by "", the string
-    literals). Adjacent literals are joined, as the compiler joins them."""
-    text = "\n".join("" if line.lstrip().startswith("#include") else line for line in text.splitlines())
+    literals). Lines ending in a backslash are joined first and adjacent literals are joined, as the compiler joins
+    them. A name must be spelled as written: a backslash outside a literal (a universal character name) and the
+    digraph %: (for # and ##) are refused."""
+    text = "\n".join("" if INCLUDE_LINE.match(line) else line for line in text.replace("\\\n", "").splitlines())
     out, literals, i, n, joinable = [], [], 0, len(text), False
     while i < n:
         c = text[i]
@@ -230,30 +261,75 @@ def cpp_code(text):
             out.append("' '")
             joinable, i = False, j + 1
         else:
+            need(c != "\\", "a backslash outside a literal (a universal character name), which this test cannot read")
+            need(not text.startswith("%:", i), "the digraph %:, which this test cannot read")
             out.append(c)
             joinable = joinable and c.isspace()
             i += 1
     return "".join(out), literals
 
 
-def calls_in(code):
-    """{function: count} of the sensitive functions that code calls. TYPE name( declares or defines name and is no
-    call; a call of a lambda the same code defines (auto name = [...]) is not counted either. C++ file streams count as
-    the function "fstream", since they open a path too."""
-    lambdas = set(re.findall(r"\bauto\s+(\w+)\s*=\s*\[", code))
-    found = collections.Counter()
-    for m in CALL.finditer(code):
+def uses_in(code):
+    """({function: calls}, {name: other uses}) of the sensitive names in code, so that every use of such a name is
+    counted once: as a call, or as another use. A name followed by "(" is a call, except right after a word that is not
+    in NOT_A_TYPE ("TYPE name(...)" declares or defines name, another use). A call of a lambda counts like any other
+    call, so a lambda named like a listed function is listed in CALLS with its reason (a call of the function itself
+    would otherwise hide among the lambda's calls). C++ file streams count as the function "fstream", since they open a
+    path too."""
+    calls, others = collections.Counter(), collections.Counter()
+    for m in NAME.finditer(code):
         qualifier, name = m.groups()
-        if qualifier not in ("", "::", "std::", "::std::") or not sensitive(name) or (not qualifier and name in lambdas):
+        if qualifier not in OWN_NAMESPACES or not sensitive(name):
             continue
         before = re.search(r"(\w+)\s*$", code[max(0, m.start() - 64):m.start()])
-        if not qualifier and before and before.group(1) not in NOT_A_TYPE:
-            continue
-        found[name] += 1
+        declared = not qualifier and before and before.group(1) not in NOT_A_TYPE
+        if FOLLOWED_BY_CALL.match(code, m.end()) and not declared:
+            calls[name] += 1
+        else:
+            others[name] += 1
     streams = len(re.findall(r"\b(?:std::)?(?:basic_)?[io]?fstream\b", code))
     if streams:
-        found["fstream"] += streams
-    return dict(found)
+        calls["fstream"] += streams
+    return dict(calls), dict(others)
+
+
+def macro_problems(name, code):
+    """A #define whose body names a sensitive function hides its calls and uses from the inventory, and one that pastes
+    tokens (##) can make a name that appears nowhere: both are refused outright."""
+    found = []
+    for m in re.finditer(r"^[ \t]*#[ \t]*define[ \t]+(\w+)(\([^)]*\))?(.*)$", code, re.M):
+        named = sorted({n for q, n in NAME.findall(m.group(3)) if q in OWN_NAMESPACES and sensitive(n)})
+        if named:
+            found.append("%s: the macro %s names %s, so the inventory cannot count its uses: call the function directly"
+                         % (name, m.group(1), ", ".join(named)))
+        if "##" in m.group(3):
+            found.append("%s: the macro %s pastes tokens (##), which this test cannot read" % (name, m.group(1)))
+    return found
+
+
+def include_problems(sources):
+    """Every #include of {file: C++ text} must resolve, as the QNX build's -Iinclude resolves it (a quoted name first
+    next to the including file), to a file the test reads, or, for <name>, to a header outside the repository (the
+    SDP's). -Iinclude also reaches include/guardianlab and include/loadwise, which the test does not read."""
+    found = []
+    for name, text in sorted(sources.items()):
+        for line in text.replace("\\\n", "").splitlines():
+            if not INCLUDE_LINE.match(line):
+                continue
+            m = re.fullmatch(r'\s*#\s*include\s*(?:"([^"]+)"|<([^>]+)>)\s*(?://.*|/\*.*\*/\s*)?', line)
+            if not m:
+                found.append("%s: an include this test cannot resolve: %s" % (name, line.strip()))
+                continue
+            quoted, target = m.group(1) is not None, m.group(1) or m.group(2)
+            tried = ([posixpath.dirname(name)] if quoted else []) + ["include"]
+            hits = [p for p in (posixpath.normpath(posixpath.join(d, target)) for d in tried)
+                    if p in sources or (not p.startswith("../") and (ROOT / p).is_file())]
+            if hits and hits[0] not in sources:
+                found.append("%s includes %s, which this test does not read: review it, or move the code into "
+                             "include/lwfc" % (name, hits[0]))
+            elif not hits and quoted:
+                found.append('%s includes "%s", which is not a file of the repository' % (name, target))
+    return found
 
 
 def path_literals(literals):
@@ -264,22 +340,26 @@ def path_literals(literals):
 
 
 def inventory(sources):
-    """The calls and path literals of {file: C++ text}, in the form of CALLS and PATH_LITERALS."""
-    calls, paths = {}, {}
+    """The calls, the other uses of sensitive names and the path literals of {file: C++ text}, in the form of CALLS,
+    NON_CALLS and PATH_LITERALS."""
+    calls, others, paths = {}, {}, {}
     for name, text in sorted(sources.items()):
         code, literals = cpp_code(text)
-        found = calls_in(code)
-        if found:
-            calls[name] = found
-        bare, others = path_literals(literals)
-        if bare or others:
-            paths[name] = (bare, others)
-    return calls, paths
+        called, used = uses_in(code)
+        if called:
+            calls[name] = called
+        if used:
+            others[name] = used
+        bare, rest = path_literals(literals)
+        if bare or rest:
+            paths[name] = (bare, rest)
+    return calls, others, paths
 
 
 def inventory_problems(sources):
-    """Every difference between {file: C++ text} and the reviewed inventory (empty when every call and path matches)."""
-    calls, paths = inventory(sources)
+    """Every difference between {file: C++ text} and the reviewed inventory and the macro and include rules (empty when
+    everything matches)."""
+    calls, others, paths = inventory(sources)
     found = []
     for name in sorted(set(calls) | set(CALLS)):
         have, want = calls.get(name, {}), CALLS.get(name, {})
@@ -287,15 +367,25 @@ def inventory_problems(sources):
             if have.get(function, 0) != want.get(function, 0):
                 found.append("%s calls %s %d time(s), the reviewed inventory lists %d: review the policy for it, then CALLS"
                              % (name, function, have.get(function, 0), want.get(function, 0)))
+    for name in sorted(set(others) | set(NON_CALLS)):
+        have, want = others.get(name, {}), NON_CALLS.get(name, {})
+        for used in sorted(set(have) | set(want)):
+            if have.get(used, 0) != want.get(used, 0):
+                found.append("%s uses the name %s %d time(s) other than in a call, the reviewed inventory lists %d: if it is "
+                             "the function (its address, an alias, a declaration), review the policy for it; then NON_CALLS"
+                             % (name, used, have.get(used, 0), want.get(used, 0)))
+    for name, text in sorted(sources.items()):
+        found += macro_problems(name, cpp_code(text)[0])
+    found += include_problems(sources)
     for name in sorted(set(paths) | set(PATH_LITERALS)):
-        (bare, others), (want_bare, want_others) = paths.get(name, ([], 0)), PATH_LITERALS.get(name, ([], 0))
+        (bare, rest), (want_bare, want_rest) = paths.get(name, ([], 0)), PATH_LITERALS.get(name, ([], 0))
         for path in sorted(set(bare) | set(want_bare)):
             if bare.count(path) != want_bare.count(path):
                 found.append("%s names the path %s %d time(s), the reviewed inventory lists %d: review the policy for it, "
                              "then PATH_LITERALS" % (name, path, bare.count(path), want_bare.count(path)))
-        if others != want_others:
+        if rest != want_rest:
             found.append("%s has %d literal(s) that mention a path without being one (log text in the reviewed sources), "
-                         "the reviewed inventory lists %d: review them, then PATH_LITERALS" % (name, others, want_others))
+                         "the reviewed inventory lists %d: review them, then PATH_LITERALS" % (name, rest, want_rest))
     return found
 
 
@@ -879,11 +969,69 @@ class Negative(unittest.TestCase):
                 found = inventory_problems(sources)
                 for text in expected:
                     self.assertTrue(any(text in f for f in found), (text, found))
-        # A comment, a declaration and a member call are no calls; a string is no path unless it names one.
+        # A comment and a member call are no use of a name, and a string is no path unless it names one.
         sources = dict(c.sources)
         sources[gw] = self.swap(sources[gw], anchor, '    // ThreadCtl(_NTO_TCTL_IO, 0); ::open("/dev/lwfc/control")\n'
-                                '    int spawnv(int); parent.open(1); /* kill(1, 9); */ const char* m = "bind(";\n' + anchor)
+                                '    parent.open(1); /* kill(1, 9); */ const char* m = "bind(";\n' + anchor)
         self.assertEqual(inventory_problems(sources), [])
+        # A declaration is no call, but another use of the name (a call behind a macro word looks the same).
+        sources[gw] = self.swap(sources[gw], anchor, "    int spawnv(int);\n" + anchor)
+        found = inventory_problems(sources)
+        self.assertEqual(len(found), 1, found)
+        self.assertIn(gw + " uses the name spawnv 1 time(s) other than in a call", found[0])
+
+    def test_routes_around_the_inventory_are_named(self):
+        """The changes that passed the inventory in the confirmation review of lwfc/policy-floor (QNX spawn() beside a
+        lambda of that name, a macro alias), and the other routes to a listed function that the rules close, each made
+        to an in-memory copy of one file: the check names each."""
+        c = code()
+        anchor = "    const int mlock_rc = qnx::lock_memory();"
+        main = "int main(int argc, char** argv) {"
+        include = '#include "lwfc/qnx/qnx.hpp"'
+        gw, cell, sup = ("runtime/lwfc/%s.cpp" % b for b in ("lwfc_gw", "lwfc_cell", "lwfc_super"))
+        cases = (
+            # QNX spawn(), unqualified, in a helper of lwfc_super: priority 70 for the child needs the priority ability
+            (sup, main, "static pid_t respawn(char* const* av) {\n    struct inheritance inh{};\n"
+                        "    inh.flags = SPAWN_EXPLICIT_SCHED;\n    inh.policy = SCHED_RR;\n    inh.param.sched_priority = 70;\n"
+                        "    return spawn(av[0], 0, nullptr, &inh, av, environ);\n}\n\n" + main,
+             (sup + " calls spawn 3 time(s), the reviewed inventory lists 2",)),
+            # a macro alias of ThreadCtl (io ability), and the other ways to reach it without a call by its name
+            (cell, anchor, "#define LWFC_IO_PRIVITY ThreadCtl\n    LWFC_IO_PRIVITY(_NTO_TCTL_IO, 0);\n" + anchor,
+             (cell + ": the macro LWFC_IO_PRIVITY names ThreadCtl", cell + " uses the name ThreadCtl 1 time(s)")),
+            (cell, anchor, "    { auto tc = &ThreadCtl; tc(_NTO_TCTL_IO, 0); }\n" + anchor,
+             (cell + " uses the name ThreadCtl 1 time(s)",)),
+            (cell, anchor, "#define LWFC_DISCARD (void)\n    LWFC_DISCARD ThreadCtl(_NTO_TCTL_IO, 0);\n" + anchor,
+             (cell + " uses the name ThreadCtl 1 time(s)",)),
+            (cell, anchor, "#define LWFC_GLUE(a, b) a##b\n    LWFC_GLUE(Thread, Ctl)(_NTO_TCTL_IO, 0);\n" + anchor,
+             (cell + ": the macro LWFC_GLUE pastes tokens",)),
+            (cell, anchor, "    Thread\\\nCtl(_NTO_TCTL_IO, 0);\n" + anchor, (cell + " calls ThreadCtl 1 time(s)",)),
+            (cell, anchor, '    { void* f = dlsym(RTLD_DEFAULT, "ThreadCtl"); (void)f; }\n' + anchor,
+             (cell + " calls dlsym 1 time(s)",)),
+            # a lambda named after a listed function counts like the function
+            (cell, anchor, "    auto kill = [](int) { return 0; };\n    kill(1);\n" + anchor,
+             (cell + " calls kill 1 time(s)", cell + " uses the name kill 1 time(s)")),
+            # code from a header the test does not read: include/guardianlab and include/loadwise are on -Iinclude too
+            (gw, include, include + '\n#include "guardianlab/governor.hpp"',
+             (gw + " includes include/guardianlab/governor.hpp, which this test does not read",)),
+            (gw, include, include + "\n#include <loadwise/scout_status.hpp>",
+             (gw + " includes include/loadwise/scout_status.hpp, which this test does not read",)),
+            (gw, include, include + '\n#include "lwfc_extra.hpp"', (gw + ' includes "lwfc_extra.hpp", which is not a file',)),
+            (gw, include, include + "\n#include LWFC_EXTRA", (gw + ": an include this test cannot resolve",)),
+        )
+        for path, old, new, expected in cases:
+            with self.subTest(change=new):
+                sources = dict(c.sources)
+                sources[path] = self.swap(sources[path], old, new)
+                found = inventory_problems(sources)
+                for text in expected:
+                    self.assertTrue(any(text in f for f in found), (text, found))
+        # A name spelled another way is refused: a universal character name, and the digraph for # and ##.
+        for spelled in ("Thread\\u0043tl(_NTO_TCTL_IO, 0);", "%:define LWFC_IO ThreadCtl"):
+            with self.subTest(spelled=spelled):
+                sources = dict(c.sources)
+                sources[cell] = self.swap(sources[cell], anchor, "    " + spelled + "\n" + anchor)
+                with self.assertRaises(AssertionError):
+                    inventory_problems(sources)
 
 
 @unittest.skipUnless(STUDY.is_dir(), "results/lwfc-policy is not in this checkout (CI's core job checks out a sparse tree)")
