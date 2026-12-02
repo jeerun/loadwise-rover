@@ -20,8 +20,8 @@ checkout (build/lwfc-dev/<run>/, or --out there), never in results/. In order:
    loadwise-rover, scout-service-v1 or loadwise-scout (the guests that hold evidence). It also refuses what run_shift.py
    itself refuses before its own first guest contact, which run_shift.py then checks again: in run_shift.run() the fault
    case and its shift, the shift file (both read with run_shift.py's own functions), the host monotonic clock and the
-   run id, also the one run_shift.py makes up without --run-id; in GuestController.prepare() the QNX build of --bundle
-   against its receipt build.json.
+   run id, also the one run_shift.py makes up without --run-id; in GuestController the owner configuration as
+   guest.Guest reads it, and the QNX build of --bundle against its receipt build.json.
 2. One SSH login through guest.Guest over that owner configuration: `uname -n && secpol -Q`. The guest must call itself
    loadwise-lwfc-dev and report a policy id other than 0, equal to --expect-policy-id when that is given.
 3. run_shift.main() runs the shift. One command changes. GuestController.prepare starts lwfc_super with
@@ -391,11 +391,12 @@ class PolicyShift:
     # ---- run_shift.main() calls this in place of run_shift.run, with run_shift.py's own parsed arguments ----------
     def run(self, args):
         self.check_arguments(args)
+        query_guest = self.guest_factory(args.owner_config)  # reads the owner configuration as guest.Guest does; no contact
         if self.dry_run:
             self.print_plan(args)
             return 0
         self.started_utc = utc()
-        self.query_guest = self.guest_factory(args.owner_config)
+        self.query_guest = query_guest
         self.before = self.query("before the shift")
         self.check_before()
         say("policy id %s in force on %s%s; lwfc_super starts under type %s; run_shift.py runs as a development pilot "
@@ -439,8 +440,8 @@ class PolicyShift:
         folder = place(args.out) if args.out else "build/lwfc-dev/%s" % run_id
         remote, template = start_template(args, run_id)
         say("dry run: nothing is contacted, started or written")
-        say("checked without a guest: this tool's refusals, and run_shift.py's shift, fault case, host clock, run id and "
-            "QNX build checks")
+        say("checked without a guest: this tool's refusals, and run_shift.py's shift, fault case, host clock, run id, owner "
+            "configuration and QNX build checks")
         say("owner configuration: in a folder named %s, hostname %s, label '%s', no path of a guest that holds evidence"
             % (DEV_FOLDER, DEV_HOSTNAME, DEV_LABEL))
         say("1. one SSH login: %s (it must print %s and a policy id other than 0%s)"

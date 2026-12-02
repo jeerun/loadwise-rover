@@ -775,6 +775,20 @@ class RunShiftRules(unittest.TestCase):
                         code, printed = call(argv)
                     self.assertEqual(code, alone)
 
+    def test_owner_configuration_that_guest_py_cannot_read(self):
+        """GuestController reads the owner configuration with guest.Guest before its first guest contact; the tool
+        reads it the same way before its first login and in --dry-run, so the refusal is guest.py's own message."""
+        for change, says in ((dict(guest="not-an-address"), "Expected 4 octets"),
+                             (dict(user="no such account"), "invalid SSH account name in the owner configuration"),
+                             (dict(ssh_port=0), "invalid SSH port in the owner configuration")):
+            with self.subTest(change=change):
+                w = world(self, **change)
+                alone = self.assertAgree(w, arguments(w), says, present=False)
+                for extra in ((), ("--dry-run",)):
+                    with FakeGuest().installed():
+                        code, printed = call(arguments(w, *extra))
+                    self.assertEqual(code, alone)
+
     def test_qnx_build(self):
         def no_binary(bundle):
             (bundle / "lwfc_gw").unlink()
