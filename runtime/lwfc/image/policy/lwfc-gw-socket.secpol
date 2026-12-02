@@ -1,0 +1,21 @@
+# io-sock add-on for the LWFC single-type policy on the policy development guest loadwise-lwfc-dev. QNX SDP 8.0
+# security policy language.
+#
+# Status: demonstration, not registered. It is compiled last, after lwfc-single.secpol (which declares lwfc_t) and the
+# other add-ons, so it declares no type and leaves the type identifiers of the earlier files as they are.
+#
+# The first start of the set under on -T lwfc_t (smoke-1, 2026-12-02 UTC, policy id 5a15c85e) brought lwfc_traffic,
+# the three cells and lwfc_statusd to READY, but lwfc_gw ended three times with "ERROR lwfc_gw socket,errno=1" and was
+# latched out of service. io-sock logged "check_ability: client pid=<lwfc_gw> rejected for ability=network/jailroot"
+# for each attempt: io-sock refuses a root client's socket unless the client holds its custom ability
+# network/jailroot, and a typed process holds only the abilities its policy grants. The policy floor
+# (runtime/lwfc/policy/) was derived from the IPC graph of the code and has no rule for it.
+#
+# A custom ability must be declared before a rule can name it. lwfc_gw binds UDP port 47210 (above 1023), so
+# network/privport is not needed. In the single-type policy every LWFC process receives the ability, not only lwfc_gw.
+
+ability network/jailroot;
+
+allow lwfc_t self:ability {
+    network/jailroot
+};

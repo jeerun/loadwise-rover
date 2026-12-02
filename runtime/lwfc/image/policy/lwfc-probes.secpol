@@ -1,0 +1,24 @@
+# Probe add-on for the policy development guest loadwise-lwfc-dev only. QNX SDP 8.0 security policy language.
+#
+# Status: demonstration, not registered. It is compiled after lwfc-single.secpol, which declares lwfc_t.
+#
+# Two types for stock tools started with on -T, to show the kernel deciding a connection to an LWFC channel:
+#   lwfc_probe_t       has no rule to connect to lwfc_t: the kernel should refuse its connections to the LWFC servers;
+#   lwfc_probe_peer_t  may connect to lwfc_t: the control, which should be answered.
+# Both may connect to channels of type default, as every type may. A typed process holds only the abilities its policy
+# grants, so both get the two the dynamic loader needs to start a stock tool (prot_exec and map_fixed, as every LWFC
+# type has), and nothing else. Neither type is used by any LWFC process.
+
+type lwfc_probe_t;
+type lwfc_probe_peer_t;
+
+allow lwfc_probe_t self:ability {
+    prot_exec
+    map_fixed
+};
+allow lwfc_probe_peer_t self:ability {
+    prot_exec
+    map_fixed
+};
+
+allow lwfc_probe_peer_t lwfc_t:channel connect;
