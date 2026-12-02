@@ -180,6 +180,9 @@
     const picker = $("deliveryTo"), loadField = $("deliveryLoad");
     const signature = () => loadField.value + "/" + picker.value;
     const vehicleName = id => Array.from($("fleetVehicle").options).find(o => o.value === id)?.text || id;
+    for (const pin of document.querySelectorAll("#fleetLayer .fleetCarPin")) {
+      pin.dataset.vehicleName = vehicleName(pin.dataset.fleetActor);
+    }
     const renderHandoffs = installHandoffs(snapshot, vehicleName);
     const tour = $("deliveryTour");
     const markTourControl = installTourSpotlight(desk);

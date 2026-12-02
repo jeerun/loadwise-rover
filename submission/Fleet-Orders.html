@@ -8190,7 +8190,7 @@ body.deliveryEdition{--deck:#191b1c;--deep:#111213;--edge:#383b3c;--text:#f7f5ef
   #rackSlotDesk .rsCellMass{padding-inline:1px}
 }
 
-.deliveryEdition #fleetLaunch #factoryControlButton{background:#e9b37b;color:#18201e;font:650 14px/1.2 system-ui;min-height:42px;padding:0 15px;margin:0 12px 0 0;border:1px solid #f7cfa3;border-radius:4px}
+.deliveryEdition #fleetLaunch #factoryControlButton{background:transparent;color:#ffd1a6;font:650 14px/1.2 system-ui;min-height:42px;padding:0 15px;margin:0 12px 0 0;border:1px solid #f7cfa3;border-radius:4px}
 #factoryWorkcellDesk{box-sizing:border-box;color:#e8ede9;background:#172421;border:1px solid #57655f;border-radius:10px;width:min(760px,calc(100% - 22px));max-height:90dvh;overflow:auto;padding:0;box-shadow:0 24px 90px #06100db3;font:14px/1.5 system-ui}
 #factoryWorkcellDesk::backdrop{background:#0a1210b8}
 #factoryWorkcellDesk [hidden]{display:none!important}
@@ -8325,10 +8325,10 @@ body.deliveryEdition{--deck:#191b1c;--deep:#111213;--edge:#383b3c;--text:#f7f5ef
 .deliveryEdition #controlRoom [data-source=browser]{--cr-dot:var(--cr-browser)}
 .deliveryEdition #controlRoom [data-source=physics]{--cr-dot:var(--cr-physics)}
 .deliveryEdition #controlRoom .crActions{margin-left:auto;display:flex;align-items:center;gap:8px}
-.deliveryEdition #controlRoomProof{margin-left:auto;display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:4px;background:var(--cr-qnx);color:#20150c;font-weight:680;text-decoration:none;white-space:nowrap}
+.deliveryEdition #controlRoomProof{margin-left:auto;display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:4px;background:transparent;color:#ffd18c;font-weight:680;text-decoration:underline;text-underline-offset:.22em;white-space:nowrap}
 .deliveryEdition #controlRoomProof .crLong,.deliveryEdition #controlRoomShift .crLong{margin-right:.3em}
 .deliveryEdition #controlRoomProof::after{content:"→";margin-left:8px}
-.deliveryEdition #controlRoomProof:hover{background:#ffc98f}
+.deliveryEdition #controlRoomProof:hover{background:#2a2418}
 .deliveryEdition #controlRoomShift{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid var(--cr-qnx);border-radius:4px;color:#ffd18c;font-weight:650;text-decoration:none;white-space:nowrap}
 .deliveryEdition #controlRoomShift:hover{background:#2a2418}
 .deliveryEdition #controlRoomProof:focus-visible,.deliveryEdition #controlRoomShift:focus-visible,.deliveryEdition #controlRoomDetail>summary:focus-visible{outline:2px solid #ffd29c;outline-offset:3px}
@@ -8344,6 +8344,9 @@ body.deliveryEdition{--deck:#191b1c;--deep:#111213;--edge:#383b3c;--text:#f7f5ef
 .deliveryEdition #controlRoomDetail p{margin:0;max-width:none;overflow-wrap:anywhere}
 .deliveryEdition #controlRoomDetail .crNotes{margin:10px 0 0;color:#aebfc5}
 .deliveryEdition #controlRoomDetail a{color:#ffd18c;text-underline-offset:.2em}
+.deliveryEdition #fleetLayer .fleetCarPin[aria-pressed=true][data-vehicle-name]::before{
+  content:attr(data-vehicle-name);display:block;font-weight:650;white-space:nowrap
+}
 @media(min-width:1080px){
   .deliveryEdition[data-fleet=true] .deliveryCommand:has(#controlRoom){row-gap:18px}
   .deliveryEdition[data-fleet=true] #controlRoom{grid-column:1/-1;margin:0}
@@ -8352,9 +8355,8 @@ body.deliveryEdition{--deck:#191b1c;--deep:#111213;--edge:#383b3c;--text:#f7f5ef
 @media(max-width:640px){
   .deliveryEdition #controlRoom{margin:0 4px 8px;padding:4px 4px 2px 9px;gap:0 8px;font-size:12px}
   .deliveryEdition #controlRoom .crProduct{flex:1 1 auto}
-  .deliveryEdition #controlRoom .crLegendRow{flex:1 0 100%;order:3;gap:0 12px}
-  .deliveryEdition #controlRoom .crLegend{display:contents}
-  .deliveryEdition #controlRoom .crLegend li{min-height:20px}
+  .deliveryEdition #controlRoom .crLegendRow{order:3}
+  .deliveryEdition #controlRoom .crLegend{display:none}
   .deliveryEdition #controlRoom .crLong{display:none}
   .deliveryEdition #controlRoom .crActions{gap:6px}
   .deliveryEdition #controlRoomProof{min-height:32px;padding:0 10px}
@@ -10019,6 +10021,9 @@ function installFactoryControls({data, launch, shelves, prepareOrder, openRackMa
     const picker = $("deliveryTo"), loadField = $("deliveryLoad");
     const signature = () => loadField.value + "/" + picker.value;
     const vehicleName = id => Array.from($("fleetVehicle").options).find(o => o.value === id)?.text || id;
+    for (const pin of document.querySelectorAll("#fleetLayer .fleetCarPin")) {
+      pin.dataset.vehicleName = vehicleName(pin.dataset.fleetActor);
+    }
     const renderHandoffs = installHandoffs(snapshot, vehicleName);
     const tour = $("deliveryTour");
     const markTourControl = installTourSpotlight(desk);
@@ -10504,7 +10509,7 @@ function installFactoryControls({data, launch, shelves, prepareOrder, openRackMa
     const mast = document.querySelector(".fleetMast");
     mast.querySelector("h1 .dispatchOn").textContent = "Factory control room";
     mast.querySelector(".fleetDirections").textContent =
-      "Send a task. The fleet assigns a vehicle on a route that QNX admitted.";
+      "Choose a task and destination. After you send the order, look for the assigned vehicle’s name on the map.";
 
     const room = element("section", {id: "controlRoom", "aria-labelledby": "controlRoomProduct"});
     const product = element("p", {id: "controlRoomProduct", class: "crProduct"},

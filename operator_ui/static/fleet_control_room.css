@@ -16,10 +16,10 @@
 .deliveryEdition #controlRoom [data-source=browser]{--cr-dot:var(--cr-browser)}
 .deliveryEdition #controlRoom [data-source=physics]{--cr-dot:var(--cr-physics)}
 .deliveryEdition #controlRoom .crActions{margin-left:auto;display:flex;align-items:center;gap:8px}
-.deliveryEdition #controlRoomProof{margin-left:auto;display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:4px;background:var(--cr-qnx);color:#20150c;font-weight:680;text-decoration:none;white-space:nowrap}
+.deliveryEdition #controlRoomProof{margin-left:auto;display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:4px;background:transparent;color:#ffd18c;font-weight:680;text-decoration:underline;text-underline-offset:.22em;white-space:nowrap}
 .deliveryEdition #controlRoomProof .crLong,.deliveryEdition #controlRoomShift .crLong{margin-right:.3em}
 .deliveryEdition #controlRoomProof::after{content:"→";margin-left:8px}
-.deliveryEdition #controlRoomProof:hover{background:#ffc98f}
+.deliveryEdition #controlRoomProof:hover{background:#2a2418}
 .deliveryEdition #controlRoomShift{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid var(--cr-qnx);border-radius:4px;color:#ffd18c;font-weight:650;text-decoration:none;white-space:nowrap}
 .deliveryEdition #controlRoomShift:hover{background:#2a2418}
 .deliveryEdition #controlRoomProof:focus-visible,.deliveryEdition #controlRoomShift:focus-visible,.deliveryEdition #controlRoomDetail>summary:focus-visible{outline:2px solid #ffd29c;outline-offset:3px}
@@ -35,6 +35,9 @@
 .deliveryEdition #controlRoomDetail p{margin:0;max-width:none;overflow-wrap:anywhere}
 .deliveryEdition #controlRoomDetail .crNotes{margin:10px 0 0;color:#aebfc5}
 .deliveryEdition #controlRoomDetail a{color:#ffd18c;text-underline-offset:.2em}
+.deliveryEdition #fleetLayer .fleetCarPin[aria-pressed=true][data-vehicle-name]::before{
+  content:attr(data-vehicle-name);display:block;font-weight:650;white-space:nowrap
+}
 @media(min-width:1080px){
   .deliveryEdition[data-fleet=true] .deliveryCommand:has(#controlRoom){row-gap:18px}
   .deliveryEdition[data-fleet=true] #controlRoom{grid-column:1/-1;margin:0}
@@ -43,9 +46,8 @@
 @media(max-width:640px){
   .deliveryEdition #controlRoom{margin:0 4px 8px;padding:4px 4px 2px 9px;gap:0 8px;font-size:12px}
   .deliveryEdition #controlRoom .crProduct{flex:1 1 auto}
-  .deliveryEdition #controlRoom .crLegendRow{flex:1 0 100%;order:3;gap:0 12px}
-  .deliveryEdition #controlRoom .crLegend{display:contents}
-  .deliveryEdition #controlRoom .crLegend li{min-height:20px}
+  .deliveryEdition #controlRoom .crLegendRow{order:3}
+  .deliveryEdition #controlRoom .crLegend{display:none}
   .deliveryEdition #controlRoom .crLong{display:none}
   .deliveryEdition #controlRoom .crActions{gap:6px}
   .deliveryEdition #controlRoomProof{min-height:32px;padding:0 10px}
