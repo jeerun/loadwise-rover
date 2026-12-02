@@ -25,9 +25,9 @@ their priorities and lwfc_gw's bind() its port, so the values checked here are t
 check stay a path or name that reaches the code at run time (an argument, the environment), any other argument of a
 reviewed call (for example a timer tolerance), a value that reaches the pinned calls in another way, a listed
 function called inside a library or a system header, where its name does not appear in these sources, and any
-function the inventory does not list. The registered runs' recorded user, priorities and UDP port are checked as
-well. The negative cases tamper with in-memory copies of the policy text and of the sources and require the check to
-name each change.
+function the inventory does not list. The registered runs' recorded user, priorities, UDP port and lockdown are
+checked as well. The negative cases tamper with in-memory copies of the policy text and of the sources and require the
+check to name each change.
 
 Two parts need more than the sources:
   * results/lwfc-policy/ (the compile receipt and the README) is outside the sparse checkout of CI's core job, so
@@ -888,6 +888,20 @@ class Sources(unittest.TestCase):
                 self.assertTrue(priorities)
                 self.assertLessEqual(max(priorities), UNPRIVILEGED_PRIORITY_MAX, priorities)
 
+    def test_every_registered_run_locked_down_as_the_code_says(self):
+        """lwfc_super's LOCKDOWN line in every registered run: as many root abilities denied as the code denies, the
+        abilities it keeps, and procmgr_ability() returning 0 (README limit 6 names the count)."""
+        c = code()
+        runs = registered_runs()
+        self.assertTrue(runs)
+        for run, lines, _ in runs:
+            with self.subTest(run=run.name):
+                lockdown = [x for x in lines if " LOCKDOWN " in x]
+                self.assertEqual(len(lockdown), 1, lockdown)
+                self.assertEqual(int(re.search(r"\bdenied_root_abilities=(\d+)", lockdown[0]).group(1)), c.denied_count_printed)
+                self.assertEqual(re.search(r"\bkept=([a-z_,]+),result=", lockdown[0]).group(1).split(","), c.kept_by_super)
+                self.assertEqual(re.search(r",result=(-?\d+),", lockdown[0]).group(1), "0")
+
 
 class Rules(unittest.TestCase):
     """Each policy file against the code: no rule without a counterpart, no use without a rule."""
@@ -1153,6 +1167,9 @@ class Receipt(unittest.TestCase):
         self.assertIn(compile_policy.readme_block(self.receipt), self.readme)
         self.assertIn(graph_block(code()), self.readme)
         self.assertIn(compile_policy.STATUS, self.readme)
+        # limit 6: the number of root abilities that lwfc_super's LOCKDOWN denies, as the code counts and prints it (and as
+        # every registered run recorded it, test_every_registered_run_locked_down_as_the_code_says)
+        self.assertIn("among its %d root abilities" % code().denied_count_printed, self.readme)
         for phrase in ("Untyped root is outside the policy", "`--secpol=no` image route", "uid 0",
                        "NEW development VM", "owner's approval", "rover-8.0.6-v1", "default-permissive.secpol",
                        "lwfc-single.secpol", "secpol_posix_spawnattr_settypeid",
