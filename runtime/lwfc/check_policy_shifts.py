@@ -140,7 +140,26 @@ NUMBER_WORD = re.compile(r"(?i)\b(?:%s)\b" % "|".join(README_NUMBER_WORDS))
 ERRORS = dev_guest.ERRORS
 Bad = dev_guest.Bad
 Report = dev_guest.Report
-Tree = dev_guest.Tree
+
+
+class Tree(dev_guest.Tree):
+    """check_dev_guest.py's Tree (this checkout read only, with in-memory changes), whose listings read the disk once:
+    like the files themselves, the folders are taken not to change while the checks run."""
+
+    def changed(self, changes):
+        return Tree(self.root, {**self.changes, **changes}, self.others, self.cache)
+
+    def listing(self, folder):
+        key = ("listing", folder)
+        if key not in self.cache:
+            base = self.root / folder
+            self.cache[key] = frozenset(p.relative_to(base).as_posix() for p in base.rglob("*") if p.is_file()) \
+                if base.is_dir() else frozenset()
+        found = set(self.cache[key])
+        for rel, data in self.changes.items():
+            if rel.startswith(folder + "/"):
+                (found.discard if data is None else found.add)(rel[len(folder) + 1:])
+        return sorted(found)
 _SCANS = {}  # privacy findings and decompressed digests by the raw SHA-256 of a file: the negative cases re-read it
 
 
@@ -1537,6 +1556,49 @@ def negative_cases(tree):
         at = next(i for i, e in enumerate(m["timeline"]) if e.get("event") == "run" and e.get("run") == "smoke-1")
         m["timeline"][at - 1] = {"event": "push", "push": 4}
 
+    def session_push(number_, edit):
+        def change(m):
+            edit(next(p for p in m["pushes"] if p["push"] == number_))
+        return change
+
+    def other_order(p):
+        """Two add-ons in the other order, with argv to match: a push that secpolcompile would accept as it reads it."""
+        p["sources"][2], p["sources"][3] = p["sources"][3], p["sources"][2]
+        p["argv"] = p["argv"][:4] + [source["text"] for source in p["sources"]]
+
+    def another_file(m):
+        for p in m["pushes"]:
+            if p["sha256"] == digest:
+                p["sha256"] = "0" * 64
+
+    def receipt_digest(raw):
+        data = json.loads(raw)
+        data["sources"][single]["sha256_lf"] = "0" * 64
+        return (json.dumps(data, indent=2) + "\n").encode("utf-8")
+
+    def plan_edit(edit):
+        """results/lwfc/plan.json changed in memory."""
+        data = json.loads(tree.read(PLAN))
+        edit(data)
+        return (json.dumps(data, indent=2) + "\n").encode("utf-8")
+
+    def drop_ready(role):
+        def edit(raw):
+            return "\n".join(row for row in raw.decode("utf-8").split("\n") if " READY %s " % role not in row).encode("utf-8")
+        return edit
+
+    def no_placeholder(p):
+        for key in ("run_shift", "sent"):
+            p["start_command"][key] = p["start_command"][key].replace(policy_shift.ADDRESS, "ADDRESS")
+
+    def gw_row_names_cell(p):
+        lines_ = p["types"]["lines"]
+        at = next(i for i, row in enumerate(lines_) if row.endswith("/lwfc_gw"))
+        lines_[at] = lines_[at][:-len("lwfc_gw")] + "lwfc_cell"
+
+    def sums_with(rows):
+        return {path(SUMS): "".join(rows).encode("ascii")}
+
     def unordered(p):
         p["policy"]["after"]["host_utc"] = "2026-01-01T00:00:00Z"
 
@@ -1575,6 +1637,7 @@ def negative_cases(tree):
     death = next(e for e in events if e["event"] == "DEATH")
     respawn_pid = next(e["pid"] for e in events if e["event"] == "SPAWN" and e["name"] == death["name"] and e["pid"] != death["pid"])
     steps = folder.json("runs/%s/run.json" % smoke)["plant"]["steps"]
+    sums_rows = folder.raw(SUMS).decode("ascii").splitlines(True)
     record = manifest["push"]["record"]
     digest = manifest["push"]["sha256"]
     address = ".".join(("10", "0", "2", "15"))  # built here, so that no committed file names an address
@@ -1702,8 +1765,14 @@ def negative_cases(tree):
         # the policy texts
         ("a floor text that names network/jailroot", {single: tree.read(single) + b"allow lwfc_t self:ability { network/jailroot };\n"},
          "README: claim jailroot is not in README.md"),
-        ("a floor text that its receipt does not bind", {single: tree.read(single) + b"\n"},
+        ("a floor text that the session's manifest does not bind", {single: tree.read(single) + b"\n"},
          "policy texts: runtime/lwfc/policy/lwfc-single.secpol has LF SHA-256"),
+        ("a floor text that the session's manifest binds and its compile receipt does not", {
+            FLOOR_RECEIPT: receipt_digest(tree.read(FLOOR_RECEIPT))}, "its compile receipt binds"),
+        ("a pushed text missing", {"runtime/lwfc/image/policy/lwfc-probes.secpol": None},
+         "policy texts: runtime/lwfc/image/policy/lwfc-probes.secpol is missing"),
+        ("no push of the session with this file", dev_manifest(another_file),
+         "policy texts: no push of results/lwfc-dev-guest has the pushed file"),
         # the README
         ("a README figure changed", text("README.md", "| %d |" % steps, "| %d |" % (steps + 1)),
          "README: claim runs-table is not in README.md"),
@@ -1754,6 +1823,93 @@ def negative_cases(tree):
             "checkpoint-a/pidin-types.txt", lambda raw: raw.replace(b" -                /proc/boot/procnto",
                                                                     b" sshd_privsep_t   /proc/boot/procnto", 1)),
          "README: claim dev-untyped is not in README.md"),
+        # every other guard of the checks, each case aimed at one guard (the other digests made to fit where they bind it)
+        ("no SHA256SUMS", {path(SUMS): None}, "SHA256SUMS: missing"),
+        ("a SHA256SUMS line that is not a digest and a name", sums_with(sums_rows + ["not a digest line\n"]),
+         "is not '<sha256>  <file>'"),
+        ("a file listed twice in SHA256SUMS", sums_with(sums_rows[:1] + sums_rows), ".gitattributes is listed twice"),
+        ("a .gz file that is not gzip", resummed(tree, {path("runs/%s/frames.ndjson.gz" % smoke): b"not gzip\n"}),
+         "privacy: runs/%s/frames.ndjson.gz is not a gzip file" % smoke),
+        ("a manifest that is not JSON", resummed(tree, {path("manifest.json"): b"{\n"}), "manifest: manifest.json is not JSON"),
+        ("a manifest of another schema", edited_json("manifest.json", lambda m: m.update(schema=SCHEMA[:-1] + "2")),
+         "manifest: schema or label is not"),
+        ("a manifest of another guest", edited_json("manifest.json", lambda m: m["guest"].update(hostname="loadwise-rover")),
+         "manifest: guest.hostname is not loadwise-lwfc-dev"),
+        ("a run folder that the manifest misnames", edited_json("manifest.json", lambda m: m["runs"][0].update(
+            folder="runs/elsewhere/")), "manifest: run %s: its folder is runs/elsewhere/" % items[0]["run"]),
+        ("a second file in push/", resummed(tree, {path("push/notes.json"): b"{}\n"}), "manifest: push/ holds"),
+        ("a push record of another host", edited_json(record, lambda r: r.update(hostname="loadwise-rover")),
+         "push: the record's schema, label or host name"),
+        ("a push step that failed", edited_json(record, lambda r: r["steps"][4].update(exit=1)), "push: the steps are not"),
+        ("a push to another guest", edited_json(record, lambda r: r["steps"][0].update(output="QNX\n8.0.0\nx86pc\nloadwise-rover")),
+         "push: the guest did not identify as"),
+        ("a push result of another policy id", edited_json(record, lambda r: r["result"].update(policy_id="0x2e60b299")),
+         "push: secpol -Q after the push read"),
+        ("an immutable policy", edited_json(record, lambda r: r["policy"].update(immutable=True)),
+         "push: the policy is not a mutable one"),
+        ("a guest copy outside /tmp", edited_json(record, lambda r: r["policy"].update(remote="/data/" + r["policy"]["file"])),
+         "push: the guest copy is not /tmp/<file>"),
+        ("a session push of this file with another size", dev_manifest(session_push(6, lambda p: p.update(bytes=1217))),
+         "push: the record's file differs from push 6 of results/lwfc-dev-guest/manifest.json"),
+        ("a session push of this file compiled without -m", dev_manifest(session_push(6, lambda p: p["argv"].remove("-m"))),
+         "push: push 6 of results/lwfc-dev-guest/manifest.json was not compiled with secpolcompile -m"),
+        ("session pushes of this file from texts in another order", dev_manifest(session_push(7, other_order)),
+         "push: the pushes of results/lwfc-dev-guest with this file name different source texts"),
+        ("a run file listed in run.json but missing", resummed(tree, {path("runs/%s/controller/pidin-info.txt" % smoke): None}),
+         "%s: run.json files_sha256: controller/pidin-info.txt is listed but missing" % smoke),
+        ("run.json's journal digest not the journal's", fitted(smoke, run_edit=lambda r: r["controller"]["guest_files"][
+            "traffic.journal"].update(sha256="0" * 64)),
+         "%s: controller/guest/traffic.journal.gz does not hold the guest's traffic.journal" % smoke),
+        ("a run.json with another label", fitted(smoke, run_edit=lambda r: r.update(label="QNX 8.0.0 guest: another label")),
+         "%s: run.json: the controller is not a QNX 8.0 guest with run_shift.py's label" % smoke),
+        ("a run.json whose plant steps on another clock", fitted(smoke, run_edit=lambda r: r["clocks"].update(
+            host=r["clocks"]["host"].replace("k*20 ms", "k*25 ms"))), "%s: run.json: the host clock does not step" % smoke),
+        ("a run.json of another shift", fitted(full, run_edit=lambda r: r["shift"].update(id="shift-x")),
+         "%s: run.json: the shift's id or duration is not shift.json's" % full),
+        ("a run.json of another faults.json", fitted(faulted, run_edit=lambda r: r["fault"].update(faults_sha256="0" * 64)),
+         "%s: the fault case: run.json names traffic-kill with faults.json SHA-256" % faulted),
+        ("a fault in the run.json of a fault-free run", fitted(smoke, run_edit=lambda r: r.update(fault={"id": "traffic-kill"})),
+         "%s: run.json or fault.json names a fault case" % smoke),
+        ("a plan that binds another ELF", {PLAN: plan_edit(lambda p: p["registered_build"]["elf_sha256"].update(
+            lwfc_probe="0" * 64))},
+         "%s: controller/qnx-build.json's elf_sha256 is not plan.json registered_build's" % smoke),
+        ("run.json core digests that are not the build receipt's", fitted(smoke, run_edit=lambda r: r["controller"][
+            "core_sources_sha256_lf"].update({"include/lwfc/core.hpp": "0" * 64})),
+         "%s: run.json core_sources_sha256_lf is not the core of controller/qnx-build.json" % smoke),
+        ("a check.json of another run", fitted(smoke, check_edit=lambda c: c.update(run_id=full)),
+         "%s: check.json: not the check of this run, mode, shift and fault case" % smoke),
+        ("a policy.json of another purpose", edited_json(policy(full), lambda p: p.update(purpose="registered evidence")),
+         "%s: policy.json: schema, label, purpose or type is not policy_shift.py's" % full),
+        ("a policy.json of another guest", edited_json(policy(full), lambda p: p["guest"].update(hostname="loadwise-rover")),
+         "%s: policy.json: the guest is not the policy development guest" % full),
+        ("a run_shift.py that exited 1", edited_json(policy(full), lambda p: p["run"].update(run_shift_exit=1)),
+         "%s: policy.json: run: not run_shift.py's exit 0" % full),
+        ("a run status that is not run.json's", edited_json(policy(full), lambda p: p["run"].update(status="stopped")),
+         "%s: policy.json: run: the status, purpose or label differs from run.json's" % full),
+        ("a policy query on another host", edited_json(policy(smoke), lambda p: p["policy"]["before"].update(
+            hostname_matches=False)), "%s: policy.json: the query before the shift is not" % smoke),
+        ("a policy not recorded as unchanged", edited_json(policy(smoke), lambda p: p["policy"].update(unchanged=False)),
+         "%s: policy.json: the policy is not recorded as unchanged" % smoke),
+        ("start commands without the address placeholder", edited_json(policy(smoke), no_placeholder),
+         "%s: policy.json: the start commands do not carry the address placeholder once each" % smoke),
+        ("a third line among the pid lines", edited_json(policy(smoke), lambda p: p["pids"]["lines"].append("LWFC_SUPER_PID 1")),
+         "%s: policy.json: its two lines do not give the marker pid" % smoke),
+        ("a run.json super_pid that is not the marker's", fitted(smoke, run_edit=lambda r: r["controller"].update(super_pid=1)),
+         "%s: policy.json: run.json controller.super_pid 1 is not the marker pid" % smoke),
+        ("a super.ndjson without lwfc_gw's READY", fitted(smoke, files={"controller/super.ndjson": drop_ready("lwfc_gw")}),
+         "%s: policy.json: controller/super.ndjson lacks the first SPAWN or its READY for a role" % smoke),
+        ("a snapshot row of another binary", edited_json(policy(smoke), gw_row_names_cell),
+         "%s: policy.json: the snapshot's rows name" % smoke),
+        ("a host UTC stamp in another form", edited_json(policy(smoke), lambda p: p.update(started_utc="2026-12-02 06:13:34")),
+         "host UTC: %s policy.json started_utc is not a UTC stamp" % smoke),
+        ("no README", resummed(tree, {path("README.md"): None}), "README: README.md is missing"),
+        ("a claim that cannot be rendered", {PLAN: plan_edit(lambda p: p["registered_build"].update(source="unknown"))},
+         "README: claim build-source cannot be rendered from the files"),
+        ("no plan", {PLAN: None}, "plan: results/lwfc/plan.json is missing"),
+        ("no push record", resummed(tree, {path(record): None}), "push: Bad: %s is missing" % record),
+        ("no run.json", resummed(tree, {path("runs/%s/run.json" % full): None}), "%s: Bad: runs/%s/run.json is missing" % (full, full)),
+        ("figures that cannot be read", edited_json(policy(smoke), lambda p: p.pop("started_utc")),
+         "README: the figures cannot be read from the files: KeyError"),
     ]
 
 

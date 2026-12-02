@@ -65,7 +65,7 @@ class TheFolder(unittest.TestCase):
 
     def test_each_changed_copy_fails_for_its_own_reason(self):
         cases = check.negative_cases(self.tree)
-        self.assertGreaterEqual(len(cases), 55)
+        self.assertGreaterEqual(len(cases), 125)
         self.assertEqual(len({name for name, _, _ in cases}), len(cases), "each case has a name of its own")
         # the kinds of change the task names, each among the cases
         for name in ("a changed file", "a wrong policy id after the shift", "a type snapshot with one process untyped",
@@ -75,7 +75,15 @@ class TheFolder(unittest.TestCase):
                      "a number word outside every claim", "a README count written as a word changed",
                      "a run of results/lwfc-dev-guest named outside every claim", "a guest name that no path or record holds",
                      "smoke-1 under another push", "smoke-2's untyped root shell refused", "a READY line of lwfc_super",
-                     "the per-role floor text names network/jailroot"):
+                     "the per-role floor text names network/jailroot",
+                     # one for each guard that the review's mutation test found uncovered, among them
+                     "a SHA256SUMS line that is not a digest and a name", "a file listed twice in SHA256SUMS",
+                     "a run file listed in run.json but missing",
+                     "a floor text that the session's manifest binds and its compile receipt does not",
+                     "a check.json of another run", "a run.json super_pid that is not the marker's",
+                     "a super.ndjson without lwfc_gw's READY", "a snapshot row of another binary",
+                     "a fault in the run.json of a fault-free run", "run.json's journal digest not the journal's",
+                     "run.json core digests that are not the build receipt's", "a claim that cannot be rendered"):
             self.assertIn(name, {n for n, _, _ in cases})
         for name, changes, reason in cases:
             with self.subTest(name):
