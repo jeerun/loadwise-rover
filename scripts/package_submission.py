@@ -659,10 +659,11 @@ def expanded_assets(archive,prefix=""):
         if prefix+"submission/"+film+".mp4" in archive.namelist():
             studio_code+=tuple("submission/"+film+ext for ext in (".mp4",".json",".srt"))+(producer,)
     if prefix+"submission/"+LWFC_FILM+".mp4" in archive.namelist():
-        # The LWFC film's recorder, page wrapper, the edit's imports and the startup snippet it quotes; its takes, figure
-        # table and receipts are under results/lwfc/ (LWFC_DIRS).
+        # The LWFC film's recorder, page wrapper, the edit's imports, the startup snippet it quotes and the check of what the
+        # edit's --check leaves out; its takes, figure table and receipts are under results/lwfc/ (LWFC_DIRS).
         studio_code+=("operator_ui/capture_lwfc_film.mjs","operator_ui/export_lwfc_film_pages.py","scripts/capture_dispatch_edit.py",
-                      "scripts/capture_endurance_film.py","operator_ui/narrate.ps1","runtime/image/post_start.custom")
+                      "scripts/capture_endurance_film.py","operator_ui/narrate.ps1","runtime/image/post_start.custom",
+                      *(name for name in ("scripts/check_lwfc_film.py",) if prefix+name in archive.namelist()))
     if prefix+"operator_ui/square_fleet_cargo.py" in archive.namelist():
         studio_code+=("operator_ui/square_fleet_cargo.py","operator_ui/static/square_fleet_orders.js",
                       "operator_ui/check_fleet_orders.mjs")
