@@ -17,7 +17,11 @@ checkout (build/lwfc-dev/<run>/, or --out there), never in results/. In order:
    a build/lwfc-dev/<run-id> that exists; a type name other than [a-z][a-z0-9_]{0,62}; an owner configuration outside
    a folder named lwfc-policy-dev-v1 or without "hostname": "loadwise-lwfc-dev" and "label": "demonstration, not
    registered"; and an owner configuration, identity file or known_hosts whose path names rover-8.0.6-v1,
-   loadwise-rover, scout-service-v1 or loadwise-scout (the guests that hold evidence).
+   loadwise-rover, scout-service-v1 or loadwise-scout (the guests that hold evidence). It also refuses what run_shift.py
+   itself refuses before its own first guest contact, which run_shift.py then checks again: in run_shift.run() the fault
+   case and its shift, the shift file (both read with run_shift.py's own functions), the host monotonic clock and the
+   run id, also the one run_shift.py makes up without --run-id; in GuestController.prepare() the QNX build of --bundle
+   against its receipt build.json.
 2. One SSH login through guest.Guest over that owner configuration: `uname -n && secpol -Q`. The guest must call itself
    loadwise-lwfc-dev and report a policy id other than 0, equal to --expect-policy-id when that is given.
 3. run_shift.main() runs the shift. One command changes. GuestController.prepare starts lwfc_super with
@@ -36,9 +40,9 @@ checkout (build/lwfc-dev/<run>/, or --out there), never in results/. In order:
    overwritten: schema loadwise-lwfc-policy-shift/1, the policy ids, the start command as sent (the address
    replaced), the two pids, the type snapshot and this file's LF SHA-256. No address is written.
 
---dry-run prints these steps and contacts nothing. Exit status: run_shift.py's, except that a problem in the policy
-record (policy changed or unreadable after the shift, a process not of the type, no policy.json) turns its success
-into EXIT_POLICY_RECORD; a refusal exits with a message.
+--dry-run makes every check of step 1, prints these steps and contacts nothing. Exit status: run_shift.py's, except
+that a problem in the policy record (policy changed or unreadable after the shift, a process not of the type, no
+policy.json) turns its success into EXIT_POLICY_RECORD; a refusal exits with a message.
 Clocks: host UTC wall-clock times only (started_utc, finished_utc, host_utc of each guest query). lwfc_super's stdout
 times are the guest's CLOCK_MONOTONIC; they stay in run_shift.py's records and are never compared with host times.
 Nothing here is simulated time. Python 3.12 standard library only.
@@ -59,6 +63,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from runtime.lwfc import contract  # noqa: E402
 from runtime.lwfc import guest  # noqa: E402
+from runtime.lwfc import model as site_model  # noqa: E402
 from runtime.lwfc import run_shift  # noqa: E402
 
 SCHEMA = "loadwise-lwfc-policy-shift/1"
@@ -75,6 +80,12 @@ DEV_LABEL = "demonstration, not registered"
 PROTECTED = ("rover-8.0.6-v1", "loadwise-rover", "scout-service-v1", "loadwise-scout")
 # run_shift.py puts a --pilot run into build/lwfc-dev/<run>/ of its checkout; this tool accepts no other place for one.
 PILOTS = ROOT / "build/lwfc-dev"
+# Rules of run_shift.run() that this tool applies before its first guest contact (the tests compare each with
+# run_shift.py itself): the run id pattern, the UTC stamp at the end of a run id that run_shift.py makes up, and a host
+# monotonic clock of FINE_CLOCK_S or better for a guest run unless --allow-coarse-clock.
+RUN_ID = re.compile(r"[a-z0-9][a-z0-9-]{0,47}")
+RUN_STAMP = "%Y%m%dt%H%M%Sz"
+FINE_CLOCK_S = 0.001
 # guest.Shell's stream, and the start command of GuestController.prepare in run_shift.py (unchanged).
 SHELL_COMMAND = "exec /bin/sh"
 REMOTE = re.escape(contract.REMOTE_DIR.replace("{run}", "")) + r"[a-z0-9][a-z0-9-]{0,47}"
@@ -242,6 +253,50 @@ def check_owner_config(path):
     return owner
 
 
+def check_bundle(bundle):
+    """The checks of the QNX build that GuestController.prepare() makes before its first guest contact: every binary in
+    --bundle, a receipt build.json there, and each binary's SHA-256 equal to the receipt's elf_sha256."""
+    bundle = Path(bundle)
+    remedy = " (default %s/); build it with runtime/lwfc/build_lwfc.py --qnx-target" % place(run_shift.QNX_BUNDLE)
+    for name in run_shift.QNX_BINARIES:
+        if not (bundle / name).is_file():
+            raise Refused("%s is missing from the QNX build of --bundle%s" % (name, remedy))
+    try:
+        recorded = json.loads((bundle / "build.json").read_text(encoding="utf-8")).get("elf_sha256")
+    except (OSError, ValueError, AttributeError):
+        raise Refused("the QNX build of --bundle has no readable receipt build.json" + remedy) from None
+    if not isinstance(recorded, dict):
+        raise Refused("the receipt build.json of --bundle has no elf_sha256" + remedy)
+    for name in run_shift.QNX_BINARIES:
+        if recorded.get(name) != guest.sha256(bundle / name):
+            raise Refused("%s of --bundle is missing from its receipt build.json or differs from it%s" % (name, remedy))
+
+
+def check_run_shift_rules(args):
+    """run_shift.py's own refusals before its first guest contact, made here before this tool's first login; run_shift.py
+    makes them again. In run_shift.run(): the fault case and its shift, the shift file, the host clock and the run id,
+    also the one it makes up without --run-id; in GuestController.prepare(): the QNX build. The fault case and the shift
+    are read with run_shift.py's own functions, so their errors are run_shift.py's own messages."""
+    model = site_model.load()
+    fault = run_shift.load_fault(args.fault) if args.fault else None
+    if fault and Path(args.shift).resolve() != (run_shift.ROOT / fault["base_shift"]).resolve():
+        raise Refused("fault case %s runs on %s; run_shift.py refuses it on another shift" % (fault["id"], fault["base_shift"]))
+    shift = run_shift.load_shift(args.shift, model)
+    clock = time.get_clock_info("monotonic")
+    if clock.resolution > FINE_CLOCK_S and not args.allow_coarse_clock:
+        raise Refused("the host monotonic clock (%s) advances in %.3f ms steps; run_shift.py needs %g ms or better for a "
+                      "guest run (CPython before 3.13 on Windows uses GetTickCount64: run with 3.13 or later; "
+                      "--allow-coarse-clock is for development only)"
+                      % (clock.implementation, clock.resolution * 1000, FINE_CLOCK_S * 1000))
+    if not args.run_id:
+        made_up = "-".join(x for x in ("pilot", shift["id"], fault["id"] if fault else None,
+                                       datetime.now(timezone.utc).strftime(RUN_STAMP)) if x)
+        if not RUN_ID.fullmatch(made_up):
+            raise Refused("without --run-id, run_shift.py would name this run %s, which its own run id rule refuses "
+                          "(lower-case letters, digits and '-', at most 48 characters); give a --run-id" % made_up)
+    check_bundle(args.bundle)
+
+
 def super_state(lines):
     """From lwfc_super's stdout: the marker pid, lwfc_super's START pid, the latest SPAWN pid of each role and the
     (name, pid) pairs that printed READY."""
@@ -346,6 +401,8 @@ class PolicyShift:
             raise Refused("only --owner-config: the host stand-in runs no QNX security policy")
         if not args.pilot:
             raise Refused("--pilot is not set; a policy shift is always a development pilot")
+        if args.run_id and not RUN_ID.fullmatch(args.run_id):
+            raise Refused("--run-id must be lower-case letters, digits and '-', at most 48 characters (run_shift.py's rule)")
         if args.out is not None:
             if not below(args.out, PILOTS):
                 raise Refused("--out must name a new folder under build/lwfc-dev/ of this checkout (a relative --out is "
@@ -358,12 +415,15 @@ class PolicyShift:
         if guest.has_address(args.super_args):
             raise Refused("--super-args must not contain an address (run_shift.py refuses it too)")
         check_owner_config(args.owner_config)
+        check_run_shift_rules(args)
 
     def print_plan(self, args):
         run_id = args.run_id or "<run>"
         folder = place(args.out) if args.out else "build/lwfc-dev/%s" % run_id
         remote, template = start_template(args, run_id)
         say("dry run: nothing is contacted, started or written")
+        say("checked without a guest: this tool's refusals, and run_shift.py's shift, fault case, host clock, run id and "
+            "QNX build checks")
         say("owner configuration: in a folder named %s, hostname %s, label '%s', no path of a guest that holds evidence"
             % (DEV_FOLDER, DEV_HOSTNAME, DEV_LABEL))
         say("1. one SSH login: %s (it must print %s and a policy id other than 0%s)"

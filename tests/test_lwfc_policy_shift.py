@@ -491,22 +491,27 @@ class Rewrite(unittest.TestCase):
 
 
 class Refusals(unittest.TestCase):
-    """Refused before any guest contact: no stream, no one-shot command and no run folder."""
+    """Refused before any guest contact, also with --dry-run: no stream, no one-shot command and no run folder."""
 
     def refused(self, w, argv, contains):
-        fake = FakeGuest()
-        with fake.installed():
-            before = attributes()
-            code, printed = call(argv)
-            for was, now in zip(before, attributes()):
-                self.assertIs(now, was)
-        self.assertIsInstance(code, str)
-        self.assertTrue(code.startswith("policy_shift: "), code)
-        self.assertIn(contains, code)
-        self.assertEqual((fake.streams, fake.one_shots, fake.calls), ([], [], []))
-        self.assertFalse(w.out.exists())
-        self.assertNotIn(str(w.base), code)
-        return code
+        codes = []
+        for extra in ((), ("--dry-run",)):
+            with self.subTest(extra=extra):
+                fake = FakeGuest()
+                with fake.installed():
+                    before = attributes()
+                    code, printed = call(list(argv) + list(extra))
+                    for was, now in zip(before, attributes()):
+                        self.assertIs(now, was)
+                self.assertIsInstance(code, str)
+                self.assertTrue(code.startswith("policy_shift: "), code)
+                self.assertIn(contains, code)
+                self.assertEqual((fake.streams, fake.one_shots, fake.calls), ([], [], []))
+                self.assertFalse(w.out.exists())
+                self.assertNotIn(str(w.base), code)
+                codes.append(code)
+        self.assertEqual(len(set(codes)), 1, "the dry run refuses with the same message")
+        return codes[0]
 
     def test_owner_configuration_outside_the_development_folder(self):
         w = world(self, folder="lwfc-policy-dev-v2")
@@ -614,6 +619,133 @@ class Refusals(unittest.TestCase):
                      "must not contain an address")
 
 
+class RunShiftRules(unittest.TestCase):
+    """What run_shift.py refuses before its own first guest contact, the tool refuses before its first login, also with
+    --dry-run. Each case goes through the unchanged runner and through the tool, and the two must agree."""
+
+    def assertAgree(self, w, argv, runner_says, tool_says=None, refused=True, present=True):
+        # run_shift.py alone, as a --pilot run into a folder of its own: present (it stops at mkdir once it accepted
+        # every argument of run_shift.run()) or new (for the checks that GuestController.prepare() makes).
+        alone_argv = list(argv) + ["--pilot"]
+        own = w.base / ("present" if present else "alone-%d" % len(list(w.base.glob("alone-*"))))
+        if present:
+            own.mkdir(exist_ok=True)
+        alone_argv[alone_argv.index("--out") + 1] = str(own)
+        fake = FakeGuest()
+        with fake.installed():
+            alone = run_shift_alone(alone_argv)
+        self.assertEqual((fake.streams, fake.one_shots, fake.calls), ([], [], []), "run_shift.py contacted nothing")
+        if refused:
+            self.assertTrue(isinstance(alone, str) and alone.startswith("run_shift: ") and alone != PAST_ITS_CHECKS, alone)
+            self.assertIn(runner_says, alone)
+        else:
+            self.assertEqual(alone, PAST_ITS_CHECKS)
+        for dry in (False, True):
+            with self.subTest(dry_run=dry):
+                fake = FakeGuest()
+                with fake.installed():
+                    code, printed = call(list(argv) + (["--dry-run"] if dry else []), original_run=lambda args: 0)
+                self.assertEqual((fake.streams, fake.calls), ([], []))
+                self.assertFalse(w.out.exists())
+                if refused:
+                    self.assertIsInstance(code, str)
+                    self.assertEqual(fake.one_shots, [], "refused before the tool's first login")
+                    self.assertIn(tool_says or runner_says, code)
+                else:
+                    self.assertEqual(fake.one_shots, [] if dry else [POLICY_COMMAND])
+                    self.assertEqual(code, 0 if dry else policy_shift.EXIT_POLICY_RECORD, printed)
+        return alone
+
+    def test_host_clock(self):
+        for resolution in (0.015625, 0.0011, 0.001, 0.000001):
+            for allow in (False, True):
+                with self.subTest(resolution=resolution, allow=allow):
+                    w = world(self)
+                    argv = arguments(w)
+                    if not allow:
+                        argv.remove("--allow-coarse-clock")
+                    clock = types.SimpleNamespace(implementation="a test clock", monotonic=True, adjustable=False,
+                                                  resolution=resolution)
+                    with mock.patch.object(time, "get_clock_info", lambda name: clock):
+                        self.assertAgree(w, argv, "the host monotonic clock (a test clock) advances in",
+                                         refused=resolution > 0.001 and not allow)
+
+    def test_run_id(self):
+        for run_id, ok in (("pilot-policy-test", True), ("a", True), ("0-a", True), ("a" * 48, True), ("", True),
+                           ("a" * 49, False), ("Pilot-x", False), ("pilot_x", False), ("-pilot", False), ("pilot.x", False)):
+            with self.subTest(run_id=run_id):
+                w = world(self)
+                argv = arguments(w)
+                i = argv.index("--run-id")
+                argv[i:i + 2] = ["--run-id=" + run_id]  # one token, so that "-pilot" is a value, not an option
+                self.assertAgree(w, argv, "run id must be lower-case letters, digits and '-', at most 48 characters",
+                                 "--run-id must be lower-case letters, digits and '-', at most 48 characters", refused=not ok)
+
+    def test_run_id_that_run_shift_makes_up(self):
+        """Without --run-id, run_shift.py names a pilot pilot-<shift id>[-<fault case>]-<UTC stamp>; for the longest
+        fault case of results/lwfc/faults.json that name is longer than its own rule allows."""
+        faults = [case["id"] for case in json.loads((ROOT / "results/lwfc/faults.json").read_text(encoding="utf-8"))["cases"]]
+        for fault, ok in (("door-cell-kill", True), ("door-cell-kill-gate", False)):
+            with self.subTest(fault=fault):
+                self.assertIn(fault, faults)
+                w = world(self)
+                argv = arguments(w, "--fault", fault)
+                argv[argv.index("--shift") + 1] = str(ROOT / "results" / "lwfc" / "shift-f.json")
+                del argv[argv.index("--run-id"):argv.index("--run-id") + 2]
+                self.assertAgree(w, argv, "run id must be lower-case letters, digits and '-', at most 48 characters",
+                                 "without --run-id, run_shift.py would name this run pilot-shift-f-%s-" % fault, refused=not ok)
+
+    def test_shift_and_fault_case(self):
+        """The shift file and the fault case are read with run_shift.py's own functions: their refusals are its own
+        messages. The rule that a fault case runs only on its own shift is restated by the tool."""
+        shift_f = ROOT / "results" / "lwfc" / "shift-f.json"
+        cases = (("a file that is not a shift", ROOT / "results" / "lwfc" / "plan.json", (), "run_shift: not an LWFC shift file", True, True),
+                 ("a fault case that does not exist", shift_f, ("--fault", "no-such-case"), "no fault case 'no-such-case'", True, True),
+                 ("a fault case on another shift", SMOKE, ("--fault", "gw-kill"), "fault case gw-kill runs on results/lwfc/shift-f.json",
+                  True, False),
+                 ("a fault case on its own shift", shift_f, ("--fault", "gw-kill"), None, False, None))
+        for what, shift, extra, says, refused, same_message in cases:
+            with self.subTest(case=what):
+                w = world(self)
+                argv = arguments(w, *extra)
+                argv[argv.index("--shift") + 1] = str(shift)
+                alone = self.assertAgree(w, argv, says, refused=refused)
+                if same_message:
+                    with FakeGuest().installed():
+                        code, printed = call(argv)
+                    self.assertEqual(code, alone)
+
+    def test_qnx_build(self):
+        def no_binary(bundle):
+            (bundle / "lwfc_gw").unlink()
+
+        def no_receipt(bundle):
+            (bundle / "build.json").unlink()
+
+        def receipt_without_digests(bundle):
+            (bundle / "build.json").write_text(json.dumps(dict(source_sha256_lf={})), encoding="utf-8")
+
+        def binary_not_in_receipt(bundle):
+            receipt = json.loads((bundle / "build.json").read_text(encoding="utf-8"))
+            del receipt["elf_sha256"]["lwfc_gw"]
+            (bundle / "build.json").write_text(json.dumps(receipt), encoding="utf-8")
+
+        def other_binary(bundle):
+            (bundle / "lwfc_gw").write_bytes(b"another build")
+        for change, runner_says, tool_says in (
+                (no_binary, "lwfc_gw is missing from", "lwfc_gw is missing from the QNX build of --bundle"),
+                (no_receipt, "build.json is missing", "the QNX build of --bundle has no readable receipt build.json"),
+                (receipt_without_digests, "the QNX build receipt has no elf_sha256", "the receipt build.json of --bundle has no elf_sha256"),
+                (binary_not_in_receipt, "lwfc_gw is missing from its QNX build receipt or differs from it",
+                 "lwfc_gw of --bundle is missing from its receipt build.json or differs from it"),
+                (other_binary, "lwfc_gw is missing from its QNX build receipt or differs from it",
+                 "lwfc_gw of --bundle is missing from its receipt build.json or differs from it")):
+            with self.subTest(change=change.__name__):
+                w = world(self)
+                change(w.bundle)
+                self.assertAgree(w, arguments(w), runner_says, tool_says, present=False)
+
+
 class PolicyIds(unittest.TestCase):
     def test_secpol_output(self):
         self.assertEqual(policy_shift.policy_id("policy id:2e60b298\n"), (0x2E60B298, False))
@@ -694,10 +826,11 @@ class Pilot(unittest.TestCase):
     def test_dry_run_contacts_nothing(self):
         w = world(self)
         fake = FakeGuest()
-        argv = ["--owner-config", str(w.owner), "--shift", str(SMOKE), "--run-id", RUN_ID, "--dry-run", "--expect-policy-id", "5eed0001"]
+        argv = ["--owner-config", str(w.owner), "--shift", str(SMOKE), "--run-id", RUN_ID, "--bundle", str(w.bundle),
+                "--allow-coarse-clock", "--dry-run", "--expect-policy-id", "5eed0001"]
         with fake.installed():
             code, printed = call(argv)
-        self.assertEqual(code, 0)
+        self.assertEqual(code, 0, printed)
         self.assertEqual((fake.streams, fake.one_shots, fake.calls), ([], [], []))
         self.assertFalse((policy_shift.PILOTS / RUN_ID).exists())
         self.assertIn("--pilot --owner-config <owner configuration> --shift", printed)

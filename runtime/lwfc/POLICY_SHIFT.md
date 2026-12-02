@@ -23,11 +23,11 @@ Only the orchestrator runs it, as the single owner of the guest session. The gue
 python -m runtime.lwfc.policy_shift --owner-config <dev guest operator-local.json> --shift <shift file> [--expect-policy-id 2e60b298] [--type lwfc_t] [other run_shift.py arguments]
 ```
 
-- Run it first with `--dry-run`. The dry run prints every step and contacts nothing.
+- Run it first with `--dry-run`. The dry run makes every check that needs no guest (the refusals before any guest contact, below), prints every step and contacts nothing.
 - `<dev guest operator-local.json>` is the owner configuration that `lwfc_image.py pin` wrote into the session folder `lwfc-policy-dev-v1`.
 - `<shift file>` is any shift that run_shift.py accepts, for example the smoke shift `tests/lwfc/shift_smoke.json` or `results/lwfc/shift-a.json`.
 - `2e60b298` is the policy id that `secpol -Q` printed after the last push of the orchestrator's policy session. The push record (schema `loadwise-lwfc-policy-push/1`) is kept outside Git. Give the id of the policy in force. The tool refuses to start the shift when `secpol -Q` reports a different id.
-- run_shift.py refuses a guest run when the host monotonic clock is too coarse, and its message names the remedy. `--allow-coarse-clock` is for development only; run.json records the clock.
+- run_shift.py refuses a guest run when the host monotonic clock is too coarse. The tool applies the same rule before any guest contact, and its message names the remedy. `--allow-coarse-clock` is for development only; run.json records the clock.
 
 ## What it does and records
 
@@ -38,7 +38,8 @@ python -m runtime.lwfc.policy_shift --owner-config <dev guest operator-local.jso
    - without `--out`, a `build/lwfc-dev/<run-id>` that exists;
    - a type name that does not match `[a-z][a-z0-9_]{0,62}`;
    - an owner configuration outside a folder named `lwfc-policy-dev-v1`, or one without `"hostname": "loadwise-lwfc-dev"` and `"label": "demonstration, not registered"`;
-   - an owner configuration, identity file or known_hosts whose path names `rover-8.0.6-v1`, `loadwise-rover`, `scout-service-v1` or `loadwise-scout`, the guests that hold evidence.
+   - an owner configuration, identity file or known_hosts whose path names `rover-8.0.6-v1`, `loadwise-rover`, `scout-service-v1` or `loadwise-scout`, the guests that hold evidence;
+   - what run_shift.py itself refuses before its own first guest contact: a file that is not a shift, a fault case that does not exist or that belongs to another shift, a host monotonic clock coarser than run_shift.py allows (without `--allow-coarse-clock`), a run id that run_shift.py refuses (also the one it makes up when `--run-id` is not given), and a QNX build in `--bundle` that lacks a binary or its receipt `build.json`, or differs from that receipt. The shift file and the fault case are read with run_shift.py's own functions. run_shift.py checks all of these again.
 2. It sends `uname -n && secpol -Q` in one SSH login through `guest.Guest`, over the same owner configuration. The guest must print `loadwise-lwfc-dev` and a policy id other than 0. When `--expect-policy-id` is given, the id must equal it.
 3. run_shift.py runs the shift with the one rewrite above.
 4. After `prepare()` has returned, `lwfc_super`'s START line must report the pid of the `LWFC_SUPER_PID` marker, because `on -T` execs in place. The tool waits up to 10 s for the START line. When the line is missing or the pids differ, it stops the run through run_shift.py's own failure path. run.json then gets status `failed` with the reason, and `GuestController.abort()` is given the START pid, so its `kill -TERM` reaches `lwfc_super`. Otherwise the tool waits up to 20 s more for the READY lines of the six children. It then sends `pidin -f a_n | grep lwfc_` (pid, security type and path) in one SSH login, before the plant pairs.
@@ -73,6 +74,7 @@ run_shift.py runs `runtime/lwfc/check_lwfc.py` on the folder at the end of the r
 
 - This is a development pilot on one development guest. It is not registered, and it changes nothing about the registered runs.
 - run_shift.py does not know about the type. run.json `super_args` and the `super_start` entry of `actions.ndjson` show `./lwfc_super` without `on -T`. Only `policy.json` records the command that was sent.
+- The tool restates three of run_shift.py's rules for its checks before any guest contact: the host clock, the run id and the QNX build. `tests/test_lwfc_policy_shift.py` runs each case through run_shift.py alone as well and requires the same outcome.
 - The policy is identified only by the id that `secpol -Q` prints. Which policy texts were compiled into it is recorded by `lwfc_image.py push`, not by this tool.
 - The type snapshot shows one moment, after the start and before the plant pairs. Processes that are respawned later in the shift, for example in fault cases, are not in it. run_shift.py's own `pidin` snapshots do not print types.
 - A policy pushed while the shift runs is noticed only by the query after the shift, which then records a problem.
