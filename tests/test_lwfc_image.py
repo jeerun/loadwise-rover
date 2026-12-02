@@ -892,7 +892,7 @@ class PinAndOwnerConfiguration(Case):
 
     def test_guest_address_choice(self):
         self.assertEqual(lwfc_image.guest_address("ping 127.0.0.1\n%s\n" % ADDRESS), ADDRESS)
-        self.assertEqual(lwfc_image.guest_address("10.0.2.15\n192.168.56.101\n"), "192.168.56.101", "the last one printed")
+        self.assertEqual(lwfc_image.guest_address("198.51.100.15\n192.0.2.101\n"), "192.0.2.101", "the last one printed")
         self.assertIsNone(lwfc_image.guest_address("QNX 8.0.0.20241204 build 8.0.6"))
         self.assertIsNone(lwfc_image.guest_address("0.0.0.0"))
 
