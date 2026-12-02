@@ -32,6 +32,7 @@ jobs:
           filter: blob:none
           sparse-checkout: |
             bench
+            docs
             gazebo_bridge
             include
             operator_ui
@@ -425,6 +426,23 @@ jobs:
             shift-f-stale-vobs-20261201t130733z shift-f-door-obstruction-20261201t131038z shift-f-forged-20261201t131342z \
             --negative shift-a-20261201t120305z --negative shift-f-traffic-kill-20261201t122225z \
             --negative shift-a-20261201t124203z --negative shift-f-gw-kill-20261201t130428z
+      - name: Check and re-check the LWFC policy shift pilots (development pilots under a security policy, not registered; host replay build; no guest)
+        env:
+          CXX: g++
+        run: |
+          # results/lwfc-policy-shift: the push record and three run folders of the policy development guest session of
+          # 2026-12-02, run_shift.py's own output plus policy_shift.py's policy.json, byte for byte. --check binds every
+          # file, the push to results/lwfc-dev-guest, each run's records, the type snapshot (exactly the seven LWFC
+          # processes) and every README figure, number word and name to the records. --negative requires each in-memory
+          # tampered copy to fail for its own reason. --recheck runs check_lwfc.py on copies with the 8a62ad5 replay build
+          # of the step above and requires each committed check.json reproduced (only checked_utc and the replay build's
+          # path and digest may differ). With --negative it also requires check_lwfc.py's tampered copies, a fitted journal
+          # decision and a decision 1 ms later to be rejected, and a copy whose journal lines are all 1 ms later to be
+          # reproduced by the re-check and rejected by --check: the README's statement of what the replay binds.
+          (cd results/lwfc-policy-shift && sha256sum --check --quiet SHA256SUMS)
+          python runtime/lwfc/check_policy_shifts.py --check
+          python runtime/lwfc/check_policy_shifts.py --recheck --negative --host-build build/lwfc-host-8a62ad5
+          python -m unittest discover -s tests -p test_lwfc_policy_shifts.py -v
       - name: Check the LWFC film record that the edit's --check leaves out (host only; no ffmpeg, no guest)
         run: |
           # results/lwfc/film: the traffic-kill run's film-source page against source/pages.json and the take receipts,

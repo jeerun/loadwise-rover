@@ -73,9 +73,10 @@ CORE_EVIDENCE_DIRS = ("results/native-recheck-20261124/", "results/qnx-route-obs
 FACTORY_CONTROL = "submission/Factory-Control.html"
 FACTORY_CONTROL_RECEIPT = "results/lwfc/web/factory-control.json"
 # results/lwfc-policy/ holds the policy floor's compile receipt and README, results/lwfc-dev-guest/ the records of the
-# policy development guest session (demonstration, not registered); runtime/lwfc/ holds their texts and checkers.
+# policy development guest session and results/lwfc-policy-shift/ the three development shifts under the policy
+# (demonstrations, not registered); runtime/lwfc/ holds their texts and checkers.
 LWFC_DIRS = ("results/lwfc/", "runtime/lwfc/", "include/lwfc/", "tests/lwfc/", "results/lwfc-policy/",
-             "results/lwfc-dev-guest/")
+             "results/lwfc-dev-guest/", "results/lwfc-policy-shift/")
 # The film of three registered LWFC runs, shift-a and two of shift-f (scripts/capture_lwfc_edit.py); not the recommended
 # film until the owner says so.
 LWFC_FILM = "LoadWise-Factory-Control"
