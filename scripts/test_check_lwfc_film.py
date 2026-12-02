@@ -134,6 +134,21 @@ class CheckLwfcFilm(unittest.TestCase):
                 changed += 1
         self.assertGreaterEqual(changed, 100)
 
+    def test_every_quotation_in_the_known_limits_is_checked(self):
+        tree = film.Tree()
+        claims, _ = film.limit_claims(tree)
+        items = film.known_limits(tree)
+        changed = 0
+        for n, text in items.items():
+            for m in re.finditer(r'"([^"]+)"', text):
+                at = m.start(1)
+                mutated = dict(items)
+                mutated[n] = text[:at] + ("x" if text[at] != "x" else "y") + text[at + 1:]
+                with self.subTest(item=n, quotation=m[1]):
+                    self.assertNotEqual(film.readme_problems(mutated, claims), [])
+                changed += 1
+        self.assertGreaterEqual(changed, 20)
+
     def test_every_cited_line_and_count_in_the_review_records_is_checked(self):
         tree = film.Tree()
         numbers = re.compile(r"(?<=line\s)\d+|(?<=\.mjs:)\d+:\d+|(?<=\[exit status )\d+|(?<=\(exit )\d+|(?<=\"exit_status\": )\d+"

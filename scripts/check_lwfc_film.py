@@ -578,6 +578,10 @@ def limit_claims(t):
     chip7 = [cid for cid in order if any(f"lwfc_statusd {priority}r" in s for s in elements[cid])]
     diagram = [cid for cid in order if f"lwfc_statusd · RR{priority}" in elements[cid]]
     claim(2, f"The {cut_list(chip7)} chip and the {cut_list(diagram)} diagram show the base priorities.", len(chip7) == len(diagram) == 1)
+    starts = [s for s in super_a if " START lwfc_super " in s]
+    spawned = [s for s in super_a if " SPAWN " in s]
+    claim(2, 'A remake would say "each started at its own SCHED_RR priority".',
+          len(starts) == 1 and "sched=RR" in starts[0] and spawned and all("policy=RR," in s for s in spawned))
 
     # 3. "answers only registered senders" (S13).
     q13 = "answers only registered senders"
@@ -599,6 +603,8 @@ def limit_claims(t):
     located = re.fullmatch(r'line (\d+) contains "(.+)"', figs["c_registered_senders"]["locator"])
     claim(3, f"The figure `c_registered_senders` only checks that line {located and located[1]} holds the roster rule",
           located and int(located[1]) == n_rule and located[2] == rule and figs["c_registered_senders"]["sources"] == [RUNTIME_README])
+    claim(3, 'A remake would say "the traffic manager and the cells answer only senders the supervisor registered".',
+          n_rule and "include/lwfc/qnx/msg.hpp" in t.lines(RUNTIME_README)[n_rule - 1])
 
     # 4. The S4 tag does not name the host plant.
     c4, tag4, ms4 = takes["T04-leases"]["cut"], cuts[takes["T04-leases"]["cut"]]["tag"], slowed("T04-leases")
@@ -621,6 +627,10 @@ def limit_claims(t):
     claim(4, f"The left half of the picture is the host kinematic plant's map, with {mover} driving",
           left and mover and receipt4["marks"].get(mover, {}).get("clip") == "map")
     claim(4, f"(take {'T04-leases'.split('-')[0]}: {ms4:g} ms of plant time per {frame_ms:g} ms frame)")
+    vocabulary = re.search(r"^VOCABULARY = \((.*?)\)\n", edit, re.M | re.S)
+    labels = re.findall(r'"([^"]+)"', vocabulary[1]) if vocabulary else []
+    retag = "HOST KINEMATIC PLANT UNDER QNX DECISIONS + QNX DECISIONS, RECORDED"
+    claim(4, f'A remake would tag it "{retag}", with the factor next to the plant.', all(s in labels for s in retag.split(" + ")))
 
     # 5. S12 does not state its slow-down.
     c5, ms5 = takes["T11-kill-d"]["cut"], slowed("T11-kill-d")
@@ -637,10 +647,13 @@ def limit_claims(t):
     # 6. The S8 journal label.
     label = [cid for cid in order if "journal: fdatasync before the reply" in elements[cid]]
     claim(6, f"**The {cut_list(label)} journal label.**", len(label) == 1)
+    claim(6, 'The diagram labels `lwfc_traffic` "journal: fdatasync before the reply".', len(label) == 1)
     a6, b6 = line_of(t, TRAFFIC, "if (w && sync_) {"), line_of(t, TRAFFIC, "int r = fdatasync(fd_);")
     n_sync = line_of(t, RUNTIME_README, "a batch with a W record is `fdatasync()`ed first (`--sync w`, the default)")
+    written = bool(n_sync) and "every record is written before the reply it covers" in t.lines(RUNTIME_README)[n_sync - 1]
     claim(6, f"(`--sync w`; {link(TRAFFIC, 'lwfc_traffic.cpp')} lines {a6}–{b6}; {link(RUNTIME_README)} line {n_sync})",
-          a6 and b6 == a6 + 2 and n_sync and "every record is written before the reply it covers" in t.lines(RUNTIME_README)[n_sync - 1])
+          a6 and b6 == a6 + 2 and written and len(starts) == 1 and ",sync=w," in starts[0])
+    claim(6, "A remake would label it \"journal written before the reply; W batches fdatasync'd\".", written)
     snap = f"results/lwfc/{RUN_A}/controller/snapshot-t132500.txt"
     rows = t.lines(snap)
     head = [n for n, s in enumerate(rows, 1) if s.startswith("# journal ")]
