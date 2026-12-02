@@ -15,13 +15,15 @@ ffmpeg, no Pillow; git is optional):
   living  results/lwfc/film/after-review/living-sources.json lists, for the documents whose film claims the edit binds by
           their text (LIVING in the edit), exactly the receipt's figures that cite them, with the build-time digest the
           receipt recorded (provenance, not a binding); each phrase is in the document now and in the edit's source.
-  limits  the known limits that results/lwfc/film/README.md lists for the film, re-derived from the film's record and the
-          files it cites: runs per cut, the narrated generalisations, the S4 and S12 tags, the S8 label, the S11 chip,
-          captions and chapters. An item runs from its "N. " line to the next item, continuation lines included, and the
-          items must be numbered 1, 2, ... in order, each number once. Each item must state the text derived here (counts,
-          cut ids, quotations, tags, the chip's opacity and frame, and the cited lines, found in their files by content),
-          and a number (digits, or a cardinal, plural, ordinal, fraction or multiplicative number word) or a quotation in
-          an item that no derived text covers fails.
+  limits  the known limits that results/lwfc/film/README.md lists for the film, and its paragraph on the cut tags,
+          re-derived from the film's record and the files it cites: runs per cut, the narrated generalisations, the S4 and
+          S12 tags, the S8 label, the S11 chip, captions and chapters; what the tags name (the vocabulary, RECORDED, the
+          run, the batch) and the batch-1 FAIL as the cards show and the narration says it. An item runs from its "N. "
+          line to the next item, continuation lines included, and the items must be numbered 1, 2, ... in order, each
+          number once. Each item and the tag paragraph must state the text derived here (counts, cut ids, quotations, tags,
+          the chip's opacity and frame, and the cited lines, found in their files by content), and a number (digits, or a
+          cardinal, plural, ordinal, fraction or multiplicative number word) or a quotation in them that no derived text
+          covers fails.
   records the after-review records source-pages.json and check-traffic-kill-reverify.txt: the lines and stack positions
           they cite in operator_ui/check_factory_control.mjs (found by content), the committed check's digest and the
           deduplicated copy's (re-derived from the kept diff), the page's size and digests, and for each re-verification
@@ -38,9 +40,9 @@ error a check meets, is a FAIL line of that check, not a traceback; each check's
       unlisted files, a living document without its phrase, a wrong build digest, a caption that no longer breaks
       mid-sentence, known limits with a misstated count, cited line or tag, with a number the check does not derive (also
       in a continuation line, or as a number word), with an item repeated under its number or with a quotation the check
-      does not derive, a cited source whose lines moved, a missing review record, an unreadable plant log, a moved
-      check_factory_control.mjs, another exit status, a record citing another line) and requires the check that covers
-      each to fail. Nothing on disk is changed.
+      does not derive, a tag paragraph naming another cut or misstating a batch-1 figure, a cited source whose lines moved,
+      a missing review record, an unreadable plant log, a moved check_factory_control.mjs, another exit status, a record
+      citing another line) and requires the check that covers each to fail. Nothing on disk is changed.
 """
 import argparse
 import gzip
@@ -402,8 +404,9 @@ NUMBER = re.compile(r"\d+(?:[.,]\d+)*|[²³¹¼-¾⁰-⁹₀-₉⅐-⅞]|\b(?:"
                     + "|".join(NUMBER_WORDS) + r")\b", re.I)
 # A quotation in a known limit: straight or curly double quotes.
 QUOTATION = re.compile(r'"[^"]*"|“[^”]*”')
-PRONOUNS = ("where one is drawn",)       # "one" as a pronoun, not a number
+PRONOUNS = ("where one is drawn", "subtracted from one another")       # "one" as a pronoun, not a number
 ORDINALS = {1: "first", 2: "second", 3: "third"}
+TAG_PARAGRAPH = "Each cut carries one tag"          # how the README's paragraph on the cut tags starts
 
 
 def word(n):
@@ -760,6 +763,47 @@ def limit_claims(t):
     claim(9, f"The film has {markers and markers[1]} chapter markers, one per cut, under {len(chapters)} titles: "
              f"{', '.join(repeated[:-1])} and {repeated[-1] if repeated else ''} each mark more than one cut",
           markers and int(markers[1]) == len(rec["cuts"]) and repeated)
+
+    # The paragraph on the cut tags ("What is on screen"): what the tags say, where they fall short, and the batch-1 FAIL.
+    guest = next((s for s in labels if s.endswith(" GUEST OUTPUT")), "")
+    kinds = {f"{guest[:-len(' GUEST OUTPUT')]} guest output": {guest}, "a host runner command": {"HOST RUNNER COMMAND"},
+             "the host kinematic plant": {"HOST KINEMATIC PLANT UNDER QNX DECISIONS", "HOST KINEMATIC PLANT", "HOST PLANT"},
+             "QNX decisions": {"HOST KINEMATIC PLANT UNDER QNX DECISIONS", "QNX DECISIONS, RECORDED"},
+             "the independent checker (host)": {"INDEPENDENT CHECKER (host clock)", "INDEPENDENT CHECKER (host)", "INDEPENDENT CHECKER"},
+             "controller-reported tables": {"CONTROLLER-REPORTED"}, "a diagram": {"DIAGRAM"},
+             "the separate image": {"SEPARATE QNX 8.0.0 IMAGE"}, "the limits": {"LIMITS"}}
+    known = set().union(*kinds.values())
+    heads = {cid: re.split(r" \+ |, then ", cuts[cid]["tag"].split(" · ")[0]) for cid in order}     # as the edit splits a tag
+    claim("tags", f"Each cut carries one tag that says what it shows: {', '.join(list(kinds)[:-1])}, or {list(kinds)[-1]}.",
+          guest and known <= set(labels) and all(set(heads[cid]) <= known for cid in order)
+          and all(any(s in cuts[cid]["tag"] for s in kind for cid in order) for kind in kinds.values()))
+    tagged = [cid for cid in order if guest in heads[cid]]
+    recorded = [cid for cid in tagged if "RECORDED" in cuts[cid]["tag"].split(" · ")]
+    named = [cid for cid in tagged if RUN_NAME.search(cuts[cid]["tag"])]
+    batched = [cid for cid in tagged if re.search(r"\(batch \d+\)", cuts[cid]["tag"])]
+    claim("tags", f"of the {word(len(tagged))} cuts tagged as guest output, {word(len(recorded))} say RECORDED, {cut_list(named)} "
+                  f"name a run and only {cut_list(batched)}'s gives its batch", len(batched) == 1 and len(recorded) > 1 and len(named) > 1)
+    i4 = [item for item, said, _, _ in claims if said == f"**The {c4} tag does not name the host plant.**"]
+    i5 = [item for item, said, _, _ in claims if said == f"**{c5} does not state its slow-down.**"]
+    claim("tags", f"{c4}'s tag does not name the host plant, and {c5}'s does not give its slow-motion factor "
+                  f"([known limits](#known-limits-kept-in-the-film), items {number_list(i4 + i5)})",
+          len(i4) == len(i5) == 1 and not re.search(r"(?i)host|plant", tag4) and bare)
+    fail = figs["gwkill_b1_fail"]["expect"]           # verdict, measured ms, limit ms, replies after the kill before READY
+    verdict = figs["gwkill_b1_verdict"]["expect"]     # verdict, batch
+    check_cut = [cid for cid in order if cuts[cid]["chapter"] == "Independent check"]
+    limits_cut = [cid for cid in order if cuts[cid]["chapter"] == "Limits"]
+    card = " ".join(elements[check_cut[0]]) if len(check_cut) == 1 else ""
+    spoken = narration[check_cut[0]] if len(check_cut) == 1 else ""
+    tick = re.search(r"a tie on the runner's ([\d.]+) ms host-clock tick", card)
+    sizes = {k: re.findall(rf"sized\({k}, (\d+)\)", edit) for k in ("b1", "b2")}     # the totals card's batch rows
+    claim("tags", f"The batch-{verdict[1]} gw-kill FAIL ({fail[1]:g} ms against a {fail[2]:g} ms limit, {fail[3]} replies before "
+                  f"READY, a tie on the runner's {tick and tick[1]} ms host-clock tick) is spoken in the independent-check cut and "
+                  "shown there and on the limits card, in the same type size as the passes.",
+          fail[0] == verdict[0] == "FAIL" and tick and tick[1] in figs["tick_15625"]["tokens"]
+          and f"gw-kill FAIL: {fail[1]:g} ms counted against a {fail[2]:g} ms limit, {fail[3]} replies before READY: a tie" in card
+          and re.search(rf"\bBatch {word(verdict[1])}\b[^.]*\bfailure\b", spoken)
+          and len(limits_cut) == 1 and any(f"batch-{verdict[1]} gw-kill FAIL" in s for s in elements[limits_cut[0]])
+          and len(sizes["b1"]) == len(sizes["b2"]) == 1 and sizes["b1"] == sizes["b2"])
     return claims, notes
 
 
@@ -775,6 +819,13 @@ def known_limits(t):
     starts = list(re.finditer(r"^(\d+)\. ", section, re.M))
     ends = [m.start() for m in starts[1:]] + [len(section)]
     return [(int(m[1]), " ".join(section[m.start():end].split())) for m, end in zip(starts, ends)]
+
+
+def tag_paragraph(t):
+    """The README's paragraph on the cut tags (the one paragraph that starts with TAG_PARAGRAPH), whitespace collapsed;
+    None without it, or with more than one."""
+    found = [s for s in re.split(r"\n\s*\n", t.text(README)) if s.startswith(TAG_PARAGRAPH)]
+    return " ".join(found[0].split()) if len(found) == 1 else None
 
 
 def numbers_in(text, start=0):
@@ -815,19 +866,28 @@ def readme_problems(items, claims):
     return out
 
 
+def paragraph_problems(paragraph, claims):
+    """The paragraph on the cut tags must contain the text derived for it, and every number and quotation in it must lie
+    inside such a text."""
+    if paragraph is None:
+        return [f"{README} has no one paragraph that starts {TAG_PARAGRAPH!r}"]
+    return text_problems("tag paragraph", paragraph, [said for item, said, holds, _ in claims if item == "tags" and holds])
+
+
 def check_limits(t, report=None):
     got = observe_limits(t)
     out = [f"known limit {name}: the film's record now gives {got.get(name)!r}, {README} states {want!r}"
            for name, want in LIMITS.items() if got.get(name) != want]
     claims, notes = limit_claims(t)
-    out += [f"known limit {item}: {why}" for item, _, holds, why in claims if not holds]
-    items = known_limits(t)
-    out += readme_problems(items, claims)
+    out += [f"{'the tag paragraph' if item == 'tags' else f'known limit {item}'}: {why}" for item, _, holds, why in claims if not holds]
+    items, paragraph = known_limits(t), tag_paragraph(t)
+    out += readme_problems(items, claims) + paragraph_problems(paragraph, claims)
     if report is not None:
-        numbers = sum(len(numbers_in(text, len(f"{n}. "))) for n, text in items or [])
-        quotations = sum(len(QUOTATION.findall(text)) for _, text in items or [])
-        report.append(f"{len(LIMITS)} known limits re-derived from the film's record and the files it cites; {len(claims)} derived "
-                      f"statements in the README, which cover its {numbers} numbers and {quotations} quotations"
+        texts = [(text, len(f"{n}. ")) for n, text in items or []] + ([(paragraph, 0)] if paragraph else [])
+        numbers = sum(len(numbers_in(text, start)) for text, start in texts)
+        quotations = sum(len(QUOTATION.findall(text)) for text, _ in texts)
+        report.append(f"{len(LIMITS)} known limits and the tag paragraph re-derived from the film's record and the files it cites; "
+                      f"{len(claims)} derived statements in the README, which cover its {numbers} numbers and {quotations} quotations"
                       + "".join("; " + s for s in notes))
     return out
 
@@ -1074,6 +1134,10 @@ def negatives(t):
          check_limits),
         ("a known limit with a quotation the check does not derive",
          {README: swap(readme, b"serve any local process that the file modes allow", b'serve "only the supervisor"')}, check_limits),
+        ("a tag paragraph naming another cut", {README: swap(readme, b"and S12's does not give its slow-motion factor",
+                                                             b"and S13's does not give its slow-motion factor")}, check_limits),
+        ("a tag paragraph with a misstated batch-1 figure", {README: swap(readme, b"(894 ms against a 500 ms limit", b"(849 ms against a 500 ms limit")},
+         check_limits),
         ("a cited source whose lines moved", {STATUSD: b"\n" + statusd}, check_limits),
         ("a missing review record", {PAGES_REVIEW: None}, check_pages),
         ("an unreadable plant log", {PLANT_A: bad_deflate(t.read(PLANT_A))}, check_limits),

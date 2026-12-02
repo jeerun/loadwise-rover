@@ -45,7 +45,7 @@ class CheckLwfcFilm(unittest.TestCase):
     def test_tampered_copies_fail(self):
         tree = film.Tree()
         cases = film.negatives(tree)
-        self.assertGreaterEqual(len(cases), 22)
+        self.assertGreaterEqual(len(cases), 24)
         for what, overrides, check in cases:
             with self.subTest(case=what):
                 self.assertNotEqual(film.run_check(check, film.Tree(film.ROOT, overrides)), [])
@@ -173,6 +173,27 @@ class CheckLwfcFilm(unittest.TestCase):
                     self.assertNotEqual(film.readme_problems(mutated, claims), [])
                 changed += 1
         self.assertGreaterEqual(changed, 115)
+
+    def test_every_number_in_the_tag_paragraph_is_derived(self):
+        tree = film.Tree()
+        claims, _ = film.limit_claims(tree)
+        paragraph = film.tag_paragraph(tree)
+        self.assertEqual(film.paragraph_problems(paragraph, claims), [])
+        changed = 0
+        for m in film.numbers_in(paragraph):
+            with self.subTest(number=m[0], at=m.start()):
+                self.assertNotEqual(film.paragraph_problems(paragraph[:m.start()] + other(m[0]) + paragraph[m.end():], claims), [])
+            changed += 1
+        self.assertGreaterEqual(changed, 17)
+        readme = tree.text(film.README)
+        for what, text in {"no tag paragraph": readme.replace(film.TAG_PARAGRAPH, "Every cut carries one tag", 1),
+                           "two tag paragraphs": readme.replace(paragraph, paragraph + "\n\n" + paragraph, 1),
+                           "a quotation in the tag paragraph": readme.replace("the separate image", 'the "separate image"', 1),
+                           "a number word in the tag paragraph": readme.replace("but not all:", "but not all, nor twice:", 1)}.items():
+            with self.subTest(case=what):
+                self.assertNotEqual(text, readme)
+                changed_tree = film.Tree(film.ROOT, {film.README: text.encode("utf-8")})
+                self.assertNotEqual(film.run_check(film.check_limits, changed_tree), [])
 
     def test_every_quotation_in_the_known_limits_is_checked(self):
         tree = film.Tree()
