@@ -18,7 +18,7 @@ The runner ran on CPython 3.14.5 with the host monotonic clock `QueryPerformance
 
 ### The runs
 
-| Run (`runs/<run>/`) | Shift file | Fault case | Plant steps of 20 ms | `secpol -Q` before and after the shift | lwfc_super pid (marker and `START`) | Of type `lwfc_t` in the type snapshot |
+| Run (`runs/<run>/`) | Shift file | Fault case | Plant steps of 20 ms | `secpol -Q` before and after the shift | lwfc_super pid (marker and `START`) | Rows of type `lwfc_t` in the type snapshot |
 |---|---|---|---:|---|---:|---|
 | `pilot-shift-smoke-20261202t061334z` | `tests/lwfc/shift_smoke.json` | none | 1501 | `0x2e60b298`, `0x2e60b298` | 1392669 | 7 of 7 |
 | `pilot-shift-a-20261202t061416z` | `results/lwfc/shift-a.json` | none | 30001 | `0x2e60b298`, `0x2e60b298` | 2285597 | 7 of 7 |

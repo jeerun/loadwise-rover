@@ -33,8 +33,8 @@ guest and writes nothing outside a temporary folder.
     policy id before and after the shift equal to the expected one, which is the pushed one; the start command changed
     by on -T alone; the LWFC_SUPER_PID marker pid equal to lwfc_super's START pid, both lines equal to the first such
     lines of controller/super.ndjson; the type snapshot read from pidin's own lines: 7 of 7 LWFC processes of type
-    lwfc_t, each the first process lwfc_super spawned for its role, after every READY; no problem; and the LF SHA-256
-    of runtime/lwfc/policy_shift.py in this checkout;
+    lwfc_t, each the first process lwfc_super spawned for its role, after every READY, and no other row (every line a
+    pidin row, each pid once); no problem; and the LF SHA-256 of runtime/lwfc/policy_shift.py in this checkout;
   * host UTC stamps (push record, policy.json, run.json, check.json) in order along the session, and nothing more;
   * the policy texts that the push compiled: each against the session's manifest, and the policy floor's two texts
     against its compile receipt (results/lwfc-policy/compile-receipt.json);
@@ -195,6 +195,30 @@ def snapshot_rows(lines):
         if m:
             rows[int(m.group(1))] = (m.group(2), m.group(3))
     return rows
+
+
+def snapshot_table(lines):
+    """([(pid, type, path)] of every line that is a pidin row, in order, and the number of lines that are not)."""
+    table, other = [], 0
+    for line in lines:
+        m = policy_shift.TYPE_ROW.fullmatch(line)
+        if m:
+            table.append((int(m.group(1)), m.group(2), m.group(3)))
+        else:
+            other += 1
+    return table, other
+
+
+def snapshot_problem(lines, wanted):
+    """Why the type snapshot's lines are not exactly one pidin row for each pid of wanted, or None."""
+    table, other = snapshot_table(lines)
+    pids = [pid for pid, _, _ in table]
+    want = [pid for _, pid in wanted]
+    extra, missing = sorted(set(pids) - set(want)), sorted(set(want) - set(pids))
+    twice = sorted({pid for pid in pids if pids.count(pid) > 1})
+    if not (extra or missing or twice or other):
+        return None
+    return "other pids %s, missing %s, pids listed twice %s, %d lines that are not pidin rows" % (extra, missing, twice, other)
 
 
 def is_start(line):
@@ -593,6 +617,11 @@ def check_policy_record(folder, base, item, manifest, receipt, check, policy, li
     typed = sum(1 for _, pid in wanted if rows.get(pid, ("",))[0] == TYPE)
     report.check(typed == len(wanted) == len(PROCESSES), where_p,
                  "the type snapshot shows %d of %d LWFC processes of type %s" % (typed, len(wanted), TYPE))
+    # `grep lwfc_` keeps only lines that name an LWFC binary: they must be the rows of these pids and nothing else, so that
+    # the README's counts of rows are counts of the LWFC processes
+    problem = snapshot_problem(types.get("lines") or [], wanted)
+    report.check(problem is None, where_p, "the type snapshot's rows are not exactly those of lwfc_super's START pid and "
+                 "the first pid of each role: %s" % problem)
     names = [PurePosixPath(rows.get(pid, ("", ""))[1]).name for _, pid in wanted]
     report.check(names == [name.split(".")[0] for name, _ in wanted], where_p,
                  "the snapshot's rows name %s, not the binaries of the roles" % names)
@@ -666,7 +695,7 @@ def gather(folder, tree, manifest):
         lines = [row["line"] for row in folder.jsonl(base + "controller/super.ndjson")]
         events = dev_guest.lwfc_lines("\n".join(lines))
         runs.append(dict(item=item, receipt=receipt, check=check, policy=policy, events=events,
-                         rows=snapshot_rows(policy["types"]["lines"])))
+                         rows=snapshot_rows(policy["types"]["lines"]), table=snapshot_table(policy["types"]["lines"])[0]))
         F["dates"] |= {policy["started_utc"][:10], policy["finished_utc"][:10]}
     F["runs"] = runs
     return F
@@ -772,17 +801,16 @@ def claims(F):
     @claim("runs-table")
     def _():
         lines = ["| Run (`runs/<run>/`) | Shift file | Fault case | Plant steps of %d ms | `secpol -Q` before and after "
-                 "the shift | lwfc_super pid (marker and `START`) | Of type `%s` in the type snapshot |" % (run_shift.STEP_MS, TYPE),
-                 "|---|---|---|---:|---|---:|---|"]
+                 "the shift | lwfc_super pid (marker and `START`) | Rows of type `%s` in the type snapshot |" % (
+                     run_shift.STEP_MS, TYPE), "|---|---|---|---:|---|---:|---|"]
         for r in runs:
             pol, pids = r["policy"]["policy"], r["policy"]["pids"]
             pid = ("%d" % pids["marker_pid"] if pids["marker_pid"] == pids["start_pid"] else
                    "%s and %s" % (pids["marker_pid"], pids["start_pid"]))
-            wanted = [pids["start_pid"]] + [first_spawns(r["events"]).get(role) for role in contract.ROLES]
-            typed = sum(1 for pid_ in wanted if r["rows"].get(pid_, ("",))[0] == TYPE)
+            typed = sum(1 for _, kind, _ in r["table"] if kind == TYPE)  # every row of pidin's lines, counted as listed
             lines.append("| `%s` | `%s` | %s | %d | `%s`, `%s` | %s | %d of %d |" % (
                 r["item"]["run"], r["receipt"]["shift"]["path"], "`%s`" % r["item"]["fault"] if r["item"]["fault"] else "none",
-                r["receipt"]["plant"]["steps"], pol["before"]["policy_id"], pol["after"]["policy_id"], pid, typed, len(wanted)))
+                r["receipt"]["plant"]["steps"], pol["before"]["policy_id"], pol["after"]["policy_id"], pid, typed, len(r["table"])))
         return "\n".join(lines)
 
     @claim("files-table")
@@ -871,8 +899,9 @@ def claims(F):
     @claim("single-type")
     def _():
         declared = TYPE_DECLARATION.findall(F["texts"]["lwfc-single.secpol"])
-        processes = sum(len(PROCESSES) for _ in runs)
-        typed = sum(1 for r in runs for t, _ in r["rows"].values() if t == TYPE)
+        # both counts from the rows themselves; check_policy_record requires the rows to be the LWFC processes
+        processes = sum(len(r["table"]) for r in runs)
+        typed = sum(1 for r in runs for _, t, _ in r["table"] if t == TYPE)
         what = ("declares one type, `%s`" % declared[0] if len(declared) == 1 else "declares the types %s" % words(
             "`%s`" % t for t in declared))
         return "`lwfc-single.secpol` %s, and %s %d LWFC processes of the %s type snapshots are of type `%s`" % (
@@ -1176,6 +1205,12 @@ def negative_cases(tree):
     def respawned_in_snapshot(p):
         p["types"]["lines"].append(" %d %s           tmp/lwfc-%s/lwfc_traffic" % (respawn_pid, TYPE, faulted))
 
+    def extra_row(kind, path_):
+        """A row that `grep lwfc_` would keep, for a pid that is neither lwfc_super's nor a first spawn."""
+        def edit(p):
+            p["types"]["lines"].append(" 4000000 %-16s %s" % (kind, path_))
+        return edit
+
     def unordered(p):
         p["policy"]["after"]["host_utc"] = "2026-01-01T00:00:00Z"
 
@@ -1301,6 +1336,16 @@ def negative_cases(tree):
          "%s: policy.json: the type snapshot is not" % smoke),
         ("a type snapshot taken after the plant paired", edited_json(policy(full), lambda p: p["types"].update(
             when="after the plant paired")), "%s: policy.json: the type snapshot is not" % full),
+        ("an extra untyped LWFC row in the type snapshot", edited_json(policy(smoke), extra_row(
+            UNTYPED, "tmp/lwfc-%s/lwfc_traffic" % smoke)), "%s: policy.json: the type snapshot's rows are not exactly" % smoke),
+        ("an extra lwfc_probe_t row in the type snapshot", edited_json(policy(smoke), extra_row("lwfc_probe_t", "proc/boot/cat")),
+         "%s: policy.json: the type snapshot's rows are not exactly" % smoke),
+        ("an extra lwfc_t row in the type snapshot", edited_json(policy(full), extra_row(TYPE, "tmp/lwfc-%s/lwfc_gw" % full)),
+         "%s: policy.json: the type snapshot's rows are not exactly" % full),
+        ("a type snapshot row listed twice", edited_json(policy(full), lambda p: p["types"]["lines"].append(
+            p["types"]["lines"][1])), "%s: policy.json: the type snapshot's rows are not exactly" % full),
+        ("a type snapshot line that is not a pidin row", edited_json(policy(smoke), lambda p: p["types"]["lines"].append(
+            "grep: write error")), "%s: policy.json: the type snapshot's rows are not exactly" % smoke),
         ("a start with -U", edited_json(policy(smoke), with_user),
          "%s: policy.json: lwfc_super was started with -U" % smoke),
         ("a run.json of another machine", edited_json("runs/%s/run.json" % full, lambda r: r["controller"]["identity"].update(

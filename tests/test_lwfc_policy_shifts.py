@@ -70,7 +70,8 @@ class TheFolder(unittest.TestCase):
         # the kinds of change the task names, each among the cases
         for name in ("a changed file", "a wrong policy id after the shift", "a type snapshot with one process untyped",
                      "a marker/START mismatch", "a missing run", "a README figure changed", "an address",
-                     "a changed journal"):
+                     "a changed journal", "an extra untyped LWFC row in the type snapshot",
+                     "an extra lwfc_probe_t row in the type snapshot", "an extra lwfc_t row in the type snapshot"):
             self.assertIn(name, {n for n, _, _ in cases})
         for name, changes, reason in cases:
             with self.subTest(name):
@@ -132,6 +133,22 @@ class TheFolder(unittest.TestCase):
             self.assertEqual(item["argv"], check.expected_argv(item, m["push"]["policy_id"]))
             self.assertIn(item["argv"][item["argv"].index("--shift") + 1], (
                 "tests/lwfc/shift_smoke.json", "results/lwfc/shift-a.json", "results/lwfc/shift-f.json"))
+
+    def test_each_type_snapshot_lists_exactly_the_lwfc_processes(self):
+        """The rows of pidin's lines are lwfc_super's START pid and the first SPAWN of each role, and nothing else: the
+        README's counts of rows are then counts of the LWFC processes."""
+        for item in self.manifest["runs"]:
+            folder = FOLDER / "runs" / item["run"]
+            policy = json.loads((folder / "policy.json").read_text(encoding="utf-8"))
+            lines = [json.loads(row)["line"] for row in (folder / "controller/super.ndjson").read_text(encoding="utf-8").splitlines()]
+            spawned = check.first_spawns(dev_guest.lwfc_lines("\n".join(lines)))
+            wanted = [("lwfc_super", policy["pids"]["start_pid"])] + [(role, spawned[role]) for role in check.contract.ROLES]
+            self.assertIsNone(check.snapshot_problem(policy["types"]["lines"], wanted), item["run"])
+            table, other = check.snapshot_table(policy["types"]["lines"])
+            self.assertEqual((len(table), other, {kind for _, kind, _ in table}), (7, 0, {"lwfc_t"}), item["run"])
+            for extra in (" 4000000 -                tmp/x/lwfc_traffic", " 4000001 lwfc_probe_t     proc/boot/cat",
+                          policy["types"]["lines"][1], "not a pidin row"):
+                self.assertIsNotNone(check.snapshot_problem(policy["types"]["lines"] + [extra], wanted), extra)
 
     def test_each_run_folder_is_run_shift_output_and_policy_json(self):
         for item in self.manifest["runs"]:
