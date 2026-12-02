@@ -123,3 +123,7 @@ These passages described the film before the review and were corrected before th
 - This page, How it was made, Edit: "Captions use the display text, split at sentence ends."
 - This page, Files here, `SHA256SUMS`: "SHA-256 of every file here except this README; check with `sha256sum --check SHA256SUMS` in this folder".
 - This page, How it is checked, Integrity: "Every page filmed must be unchanged."
+
+The confirmation review of these corrections found that the corrected `submission/REVIEW.md` sentence named two of the three runs and still said that every cut was labelled, that `scripts/check_lwfc_film.py` stopped with a traceback where git was not installed, and that the known limits held numbers that no script checked. These passages were replaced after it and are kept verbatim:
+
+- `submission/REVIEW.md`, as first corrected after the review: "For the QNX process set itself, watch the 2:50 LWFC film: the orders, leases and ESTOP of the registered shift-a run, then a `kill -9` of the traffic manager and its respawn from the journal in a registered shift-f run, each cut labelled as recorded guest output, host runner, host plant or checker, then the independent check with the batch-1 FAIL and the limits."
