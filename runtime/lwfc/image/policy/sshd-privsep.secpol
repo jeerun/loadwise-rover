@@ -1,0 +1,27 @@
+# sshd add-on for the policy development guest loadwise-lwfc-dev only. QNX SDP 8.0 security policy language.
+#
+# Status: demonstration, not registered. It is compiled after default-permissive.secpol, which declares type default.
+#
+# Once any policy is in force, the preauth child of the QNX 8.0 sshd switches to the type derived from sshd's own
+# type with the name privsep (QNX 8.0 sshd page: "derive_type sshd_type privsep new_type"). Without such a rule it
+# logs "unable to resolve privilege separation type:Security type invalid [preauth]" and every new SSH login fails.
+# That happened on 2026-12-01 after the push of p1-single-mutable (policy id 78e57ccd) at checkpoint A. On this
+# --secpol=no image sshd runs without a type (type default), so the rule derives from default.
+#
+# procmgr_set_type_id() refuses a type that is not the source type of at least one allow, allow_attach or allow_link
+# rule (ESECTYPEINVAL, QNX 8.0 procmgr_set_type_id page). With the derive rule alone, the second push (policy id
+# 1250f1cf) failed with "procmgr_set_type_id failed:Security type invalid [preauth]". The connect rule below restates
+# what the policy language already allows every type (to connect to channels of type default), so it grants nothing.
+#
+# After the type switch the child still drops to the privilege separation user sshd (uid 15, gid 15 in this image's
+# passwd and group files), and a typed process holds only the abilities its policy grants. The third push (policy id
+# 00425593) failed with "setgroups: Operation not permitted [preauth]". The ability rule grants setgid and setuid for
+# that one user and group only, and only while the process is root (no nonroot).
+
+type sshd_privsep_t;
+derive_type default privsep sshd_privsep_t;
+allow sshd_privsep_t default:channel connect;
+allow sshd_privsep_t self:ability {
+    setgid: 15
+    setuid: 15
+};

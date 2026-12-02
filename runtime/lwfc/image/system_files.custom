@@ -1,0 +1,11 @@
+# local/snippets/system_files.custom - LoadWise LWFC development guest: demonstration, not registered.
+# Copied unchanged by runtime/lwfc/lwfc_image.py prepare from runtime/lwfc/image/system_files.custom.
+#
+# The five LWFC executables of the registered build (results/lwfc/plan.json, registered_build), unchanged, in
+# /system/bin, readable and executable by root only. prepare copies them to local/loadwise in the image folder
+# after comparing every SHA-256 digest with the plan; mkqnximage resolves the host paths from the image folder.
+[uid=0 gid=0 perms=0500] bin/lwfc_super=local/loadwise/lwfc_super
+[uid=0 gid=0 perms=0500] bin/lwfc_traffic=local/loadwise/lwfc_traffic
+[uid=0 gid=0 perms=0500] bin/lwfc_cell=local/loadwise/lwfc_cell
+[uid=0 gid=0 perms=0500] bin/lwfc_gw=local/loadwise/lwfc_gw
+[uid=0 gid=0 perms=0500] bin/lwfc_statusd=local/loadwise/lwfc_statusd

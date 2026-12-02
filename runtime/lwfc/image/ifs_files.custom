@@ -1,0 +1,10 @@
+# local/snippets/ifs_files.custom - LoadWise LWFC development guest: demonstration, not registered.
+# Copied unchanged by runtime/lwfc/lwfc_image.py prepare from runtime/lwfc/image/ifs_files.custom.
+#
+# An image built with mkqnximage --secpol=no carries neither secpolpush nor secpol. The two lines below put them
+# into the IFS (/proc/boot, on the PATH of every shell), so that a compiled policy can be pushed into procnto at
+# runtime (secpolpush) and the policy in force queried (secpol -Q). They are the same two lines that the option
+# script opt_scripts/opt_secpol of the QNX SDP 8.0 mkqnximage adds for every other --secpol value; the image
+# search path finds both in the bin folder of the SDP target tree.
+bin/secpol
+bin/secpolpush
