@@ -1,6 +1,6 @@
 # Policy shift: one LWFC pilot under a QNX security policy
 
-**Demonstration, development pilot under a security policy, not registered.** Everything this tool produces on the policy development guest is a demonstration, not registered evidence.
+**Demonstration, not registered.** Everything this tool produces is a development pilot under a security policy on the policy development guest: a demonstration, not registered evidence.
 
 ## Purpose
 
@@ -49,7 +49,7 @@ Each SSH login of the tool is given 30 s. These one-shot commands do not appear 
 
 `policy.json` is never overwritten. It records:
 
-- schema `loadwise-lwfc-policy-shift/1` and the label "demonstration, development pilot under a security policy, not registered";
+- schema `loadwise-lwfc-policy-shift/1`, the label "demonstration, not registered" (the label of every record from the development guest) and the purpose, which begins "development pilot under a security policy";
 - the type;
 - the policy id before and after the shift, and the expected id;
 - the start command as run_shift.py built it and as it was sent, with the guest's address replaced by a placeholder;

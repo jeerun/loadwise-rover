@@ -44,6 +44,9 @@ PROC = {"lwfc_traffic": "TRAFFIC", "lwfc_gw": "GW", "lwfc_statusd": "STATUSD"}  
 POLICY, OTHER_POLICY = "policy id:5eed0001", "policy id:5eed0002"  # made-up ids for these tests
 SHELL, POLICY_COMMAND, TYPES_COMMAND = policy_shift.SHELL_COMMAND, policy_shift.POLICY_COMMAND, policy_shift.TYPES_COMMAND
 PILOTS = policy_shift.PILOTS  # read before any test patches it (world() points it to a temporary folder)
+# The policy development guest's host name and the project's label for everything from it, as the push records of
+# lwfc_image.py and the owner configuration that lwfc_image.py pin writes carry them (branch lwfc/policy-image).
+DEV_GUEST, DEV_GUEST_LABEL = "loadwise-lwfc-dev", "demonstration, not registered"
 
 
 class NoProcesses:
@@ -72,7 +75,7 @@ class NoSleep:
 class FakeGuest:
     """Answers on the host what run_shift.py and policy_shift.py would send to a guest, and records all of it."""
 
-    def __init__(self, start_pid=MARKER_PID, ready=True, policies=(POLICY, POLICY), hostname=policy_shift.DEV_HOSTNAME,
+    def __init__(self, start_pid=MARKER_PID, ready=True, policies=(POLICY, POLICY), hostname=DEV_GUEST,
                  types_by_pid=None, policy_exit=0, stderr=""):
         self.start_pid, self.ready, self.policies = start_pid, ready, list(policies)
         self.hostname, self.types_by_pid, self.policy_exit, self.stderr = hostname, dict(types_by_pid or {}), policy_exit, stderr
@@ -215,7 +218,7 @@ def world(test, folder=policy_shift.DEV_FOLDER, **owner):
     identity.write_text("not a key (test)\n", encoding="utf-8")
     known.write_text("no host entry (test)\n", encoding="utf-8")
     config = dict(guest=LOOPBACK, user="root", ssh_port=22, identity_file=str(identity), known_hosts=str(known),
-                  hostname=policy_shift.DEV_HOSTNAME, label=policy_shift.DEV_LABEL)
+                  hostname=DEV_GUEST, label=DEV_GUEST_LABEL)
     config.update(owner)
     path = session / "owner-config.json"  # the tool checks the folder's name, not the file's
     path.write_text(json.dumps({k: v for k, v in config.items() if v is not None}), encoding="utf-8")
@@ -355,7 +358,8 @@ class AgainstTheUnchangedRunner(unittest.TestCase):
         self.assertTrue((w.out / "frames.ndjson.gz").is_file(), "the plant ran")
         # policy.json
         r, text = record(w)
-        self.assertEqual((r["schema"], r["label"], r["type"]), (policy_shift.SCHEMA, policy_shift.LABEL, "lwfc_t"))
+        self.assertEqual((r["schema"], r["label"], r["type"]), ("loadwise-lwfc-policy-shift/1", DEV_GUEST_LABEL, "lwfc_t"))
+        self.assertTrue(r["purpose"].startswith("development pilot under a security policy: "), r["purpose"])
         self.assertEqual(r["start_command"]["sent"], typed.streams[i].replace(LOOPBACK, policy_shift.ADDRESS))
         self.assertEqual(r["start_command"]["run_shift"], plain.streams[i].replace(LOOPBACK, policy_shift.ADDRESS))
         self.assertEqual((r["start_command"]["rewrites"], r["start_command"]["shell_streams_unchanged"]), (1, 2))
@@ -365,7 +369,7 @@ class AgainstTheUnchangedRunner(unittest.TestCase):
         self.assertEqual(r["policy"]["expected_id"], "0x5eed0001")
         self.assertEqual((r["policy"]["before"]["policy_id"], r["policy"]["after"]["policy_id"]), ("0x5eed0001", "0x5eed0001"))
         self.assertTrue(r["policy"]["unchanged"])
-        self.assertEqual(r["policy"]["before"]["hostname"], policy_shift.DEV_HOSTNAME)
+        self.assertEqual(r["policy"]["before"]["hostname"], DEV_GUEST)
         self.assertTrue(r["types"]["all_ready"])
         self.assertEqual((r["types"]["of_type"], len(r["types"]["processes"])), (1 + len(contract.ROLES), 1 + len(contract.ROLES)))
         self.assertEqual([p["pid"] for p in r["types"]["processes"]], [MARKER_PID] + [CHILD_PIDS[role] for role in contract.ROLES])
@@ -956,6 +960,16 @@ class Document(unittest.TestCase):
         allowed = {"%g" % policy_shift.START_WAIT_S, "%g" % policy_shift.READY_WAIT_S, "%g" % policy_shift.QUERY_TIMEOUT_S,
                    str(policy_shift.EXIT_POLICY_RECORD), "0"}
         self.assertEqual(numbers - allowed, set(), "a number in POLICY_SHIFT.md that the tool does not define")
+
+    def test_label(self):
+        """The label of everything from the development guest, in the document's first statement, in policy.json and in
+        the owner configuration the tool requires."""
+        doc = DOC.read_text(encoding="utf-8")
+        self.assertTrue(doc.splitlines()[2].startswith("**Demonstration, not registered.** "), doc.splitlines()[2])
+        self.assertIn('the label "%s" (the label of every record from the development guest)' % DEV_GUEST_LABEL, doc)
+        self.assertIn('the purpose, which begins "development pilot under a security policy"', doc)
+        self.assertEqual((policy_shift.LABEL, policy_shift.DEV_LABEL), (DEV_GUEST_LABEL, DEV_GUEST_LABEL))
+        self.assertTrue(policy_shift.PURPOSE.startswith("development pilot under a security policy: "))
 
 
 if __name__ == "__main__":

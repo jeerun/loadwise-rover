@@ -1,6 +1,6 @@
 """One development pilot shift of runtime/lwfc/run_shift.py, unchanged, with lwfc_super under a QNX security type.
 
-DEMONSTRATION, DEVELOPMENT PILOT UNDER A SECURITY POLICY, NOT REGISTERED. It runs only on the separate policy
+DEMONSTRATION, NOT REGISTERED: a development pilot under a security policy. It runs only on the separate policy
 development guest loadwise-lwfc-dev, whose owner configuration runtime/lwfc/lwfc_image.py pin (branch
 lwfc/policy-image) writes into the session folder lwfc-policy-dev-v1. The registered runs of results/lwfc/plan.json ran
 on another guest without a policy and remain the evidence; nothing here touches them.
@@ -67,9 +67,12 @@ from runtime.lwfc import model as site_model  # noqa: E402
 from runtime.lwfc import run_shift  # noqa: E402
 
 SCHEMA = "loadwise-lwfc-policy-shift/1"
-LABEL = "demonstration, development pilot under a security policy, not registered"
-PURPOSE = ("one development pilot shift of runtime/lwfc/run_shift.py (unchanged, --pilot) on the policy development "
-           "guest loadwise-lwfc-dev, with lwfc_super started under a security type; not registered evidence")
+# The project's label for everything from the development guest: lwfc_image.py's push records and the owner
+# configuration that lwfc_image.py pin writes (DEV_LABEL) carry the same one.
+LABEL = "demonstration, not registered"
+PURPOSE = ("development pilot under a security policy: one shift of runtime/lwfc/run_shift.py (unchanged, --pilot) on "
+           "the policy development guest loadwise-lwfc-dev, with lwfc_super started under a security type; not "
+           "registered evidence")
 DEFAULT_TYPE = "lwfc_t"
 TYPE_NAME = re.compile(r"[a-z][a-z0-9_]{0,62}")
 # The development guest: runtime/lwfc/lwfc_image.py pin (branch lwfc/policy-image) writes the owner configuration into
