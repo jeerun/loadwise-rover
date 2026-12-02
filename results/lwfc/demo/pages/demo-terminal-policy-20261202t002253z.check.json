@@ -1,0 +1,619 @@
+{
+ "schema": "loadwise-lwfc-demo-terminal-browser/1",
+ "purpose": "demonstration session, not registered",
+ "scope": "Offline browser check of a demonstration terminal page over file:// with http, https, ws and wss blocked. Expected rows come from the session folder, read independently of the exporter. It exercises browser JavaScript and layout only; nothing runs on QNX here.",
+ "started_utc": "2026-12-02T05:42:56.249Z",
+ "finished_utc": "2026-12-02T05:42:59.084Z",
+ "verdict": "PASS",
+ "page": {
+  "path": "results/lwfc/demo/pages/demo-terminal-policy-20261202t002253z.html",
+  "bytes": 36344,
+  "sha256": "8de2f7e9f3f61b9b377972ed04053ba2e7eef4338012376fc8526559e2437180"
+ },
+ "session": {
+  "id": "policy-20261202t002253z",
+  "folder": "results/lwfc/demo/policy-20261202t002253z",
+  "stand_in": false,
+  "status": "completed",
+  "session_jsonl_sha256": "4c49057ecc05d8f88ed846245db22f35071cd9276ff332f1e6dbeefd94237a12",
+  "receipt_sha256": "81a1624b83365583ec523cb9c6b206fba14c4b1e06328ffc1f2a0db6a8dbd3c1",
+  "records": 221,
+  "end_ns": 35848448600
+ },
+ "header_expected": "QNX 8.0 guest · demonstration session policy-20261202t002253z · recorded 2026-12-02 · not registered",
+ "seek_points_ns": [
+  -1,
+  0,
+  1189399,
+  1189400,
+  1303799,
+  1303800,
+  1342999,
+  1343000,
+  1606096443,
+  3195438137,
+  3231946993,
+  4642811700,
+  4832365066,
+  6649389500,
+  6806965868,
+  8653665700,
+  8801173999,
+  8801174000,
+  9245780688,
+  10804719000,
+  11811332683,
+  12818174700,
+  13082254614,
+  14827437000,
+  15366455358,
+  16834361900,
+  18841385200,
+  20850388200,
+  20850493799,
+  20850493800,
+  22859622300,
+  23024433252,
+  24866854300,
+  26881075300,
+  26901998710,
+  27729436148,
+  27874098385,
+  29344217347,
+  29431453500,
+  29441789499,
+  29441789500,
+  31442289300,
+  32292756484,
+  33450149800,
+  35467674046,
+  35591698900,
+  35848394699,
+  35848394700,
+  35848448599,
+  35848448600,
+  36848448600
+ ],
+ "views": {
+  "film": {
+   "viewport": {
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1
+   },
+   "console_errors": [],
+   "exceptions": [],
+   "network_requests": [],
+   "max_overflow_px": 0,
+   "seeks": [
+    {
+     "ns": -1,
+     "shown": 0,
+     "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+     "ns": 0,
+     "shown": 0,
+     "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+     "ns": 1189399,
+     "shown": 0,
+     "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+     "ns": 1189400,
+     "shown": 1,
+     "rows_sha256": "192c99208e8cd4a603d6381fc345916c67ad60ccf4a772350bc153cb6e882251"
+    },
+    {
+     "ns": 1303799,
+     "shown": 1,
+     "rows_sha256": "192c99208e8cd4a603d6381fc345916c67ad60ccf4a772350bc153cb6e882251"
+    },
+    {
+     "ns": 1303800,
+     "shown": 2,
+     "rows_sha256": "6bfca017a9efe35e37085c21ff65a064768ff6f279cd789c741698d35a373624"
+    },
+    {
+     "ns": 1342999,
+     "shown": 2,
+     "rows_sha256": "6bfca017a9efe35e37085c21ff65a064768ff6f279cd789c741698d35a373624"
+    },
+    {
+     "ns": 1343000,
+     "shown": 3,
+     "rows_sha256": "ff57cf6fd9fc18b080ac426d27b202d6a5815a3dbd752c82cebbd238daaf1345"
+    },
+    {
+     "ns": 1606096443,
+     "shown": 19,
+     "rows_sha256": "b341b2df272c851dbf0b85d34a67983b77a941e548bf5b1103d3375a8ead6a44"
+    },
+    {
+     "ns": 3195438137,
+     "shown": 30,
+     "rows_sha256": "3cb4b4b009ffe919ee3a8014f69960fa032271346b927a9b392fec566e8cd901"
+    },
+    {
+     "ns": 3231946993,
+     "shown": 30,
+     "rows_sha256": "3cb4b4b009ffe919ee3a8014f69960fa032271346b927a9b392fec566e8cd901"
+    },
+    {
+     "ns": 4642811700,
+     "shown": 31,
+     "rows_sha256": "c7dabd82b830d76dd4d3c82dc5feeda18231b50730f56c559e28f6b626d3f3cf"
+    },
+    {
+     "ns": 4832365066,
+     "shown": 34,
+     "rows_sha256": "b16d55ebdb6e485e0c2ca92212449d52b2d0b8886554fb5c18876f1bd345382b"
+    },
+    {
+     "ns": 6649389500,
+     "shown": 35,
+     "rows_sha256": "801b1efa4689fbd4d4cef1556fc7679ac03a7b7d2595bcff8f2d6c530bcb9459"
+    },
+    {
+     "ns": 6806965868,
+     "shown": 38,
+     "rows_sha256": "117247277ab616154fea34f03926a0e0d1fe9a4b5fa66c9a48bc2c0cb541baaf"
+    },
+    {
+     "ns": 8653665700,
+     "shown": 39,
+     "rows_sha256": "6652c144b663dd3f34bbb92e8374869ed468ab0471cb34e39192cea11eae85c8"
+    },
+    {
+     "ns": 8801173999,
+     "shown": 55,
+     "rows_sha256": "654d6fa62dad7dfe42910a8baee56b2f21a577e72b4ecdcd6cf056def16ca521"
+    },
+    {
+     "ns": 8801174000,
+     "shown": 56,
+     "rows_sha256": "b2d425a0cc3f0fb3c2df917670687e6a48025a365a3dfcadb7a6f19f5abf3822"
+    },
+    {
+     "ns": 9245780688,
+     "shown": 60,
+     "rows_sha256": "3ae8000a82fc4c864cea7aa77ad205d8abaa43f92e583285281814bc4a6f62a9"
+    },
+    {
+     "ns": 10804719000,
+     "shown": 61,
+     "rows_sha256": "40bb3c20542763749d0f92c86d52f206426f5390aeaa014eda71f620e523951d"
+    },
+    {
+     "ns": 11811332683,
+     "shown": 73,
+     "rows_sha256": "0da1a0ac000e6b2efb5a8737fc70434354440c42db4a8f6b28031c2b7c4a34fa"
+    },
+    {
+     "ns": 12818174700,
+     "shown": 74,
+     "rows_sha256": "0dbc647cca48cad8ff0826b546e8aeef2d4c4efb69ff7da1b280de9f4c172556"
+    },
+    {
+     "ns": 13082254614,
+     "shown": 83,
+     "rows_sha256": "37aa800f46d46ef41da5485ea2d6757c6cfa3b91a959d3efb76384c9443d13ea"
+    },
+    {
+     "ns": 14827437000,
+     "shown": 84,
+     "rows_sha256": "5b2d1f2cfcb4a348f8ad3ffba093d3649889a74724ba6d7a2b20afed0467aff1"
+    },
+    {
+     "ns": 15366455358,
+     "shown": 91,
+     "rows_sha256": "cdeb5b150973b816d4df1425b8440468c243d215e2b51e5551e2afee42a8b485"
+    },
+    {
+     "ns": 16834361900,
+     "shown": 92,
+     "rows_sha256": "7553a057b6a3bebaacd6bb7fdb61a544159fb311e0ce45f75296b4e837163927"
+    },
+    {
+     "ns": 18841385200,
+     "shown": 106,
+     "rows_sha256": "120a119092ef39982b97a210cedb87d40bcf6ab05e0aa3184f7787f22e86ff7d"
+    },
+    {
+     "ns": 20850388200,
+     "shown": 110,
+     "rows_sha256": "42e3434cb507f9438868ca274015742ce1b95b8284a55ff03a80e716c435883c"
+    },
+    {
+     "ns": 20850493799,
+     "shown": 110,
+     "rows_sha256": "42e3434cb507f9438868ca274015742ce1b95b8284a55ff03a80e716c435883c"
+    },
+    {
+     "ns": 20850493800,
+     "shown": 111,
+     "rows_sha256": "344419fa0fd571e1a1809ee4a0ddbf8f3cb028938ab3495a128e6edd76bea304"
+    },
+    {
+     "ns": 22859622300,
+     "shown": 119,
+     "rows_sha256": "803a1c5ba6062ff0703b9edbe529b8abbe310f80856dbb8783a6831422e798db"
+    },
+    {
+     "ns": 23024433252,
+     "shown": 122,
+     "rows_sha256": "feea41c2b5189a631c54a1a2b5d9c4deee5ac19ebb69aa33dd947e8c1a78d7a1"
+    },
+    {
+     "ns": 24866854300,
+     "shown": 123,
+     "rows_sha256": "064ae7ebd804e0daa298ad6f96714a1f626fac966f7756e4b32ee103b032baf8"
+    },
+    {
+     "ns": 26881075300,
+     "shown": 138,
+     "rows_sha256": "14f73cd3f3859b29b76cab740dcf5d30a16e94415d554baf4872304f1c070602"
+    },
+    {
+     "ns": 26901998710,
+     "shown": 144,
+     "rows_sha256": "298c77da968d5f29c55b2c1dccfa922e69d8e1b7e0a9552483067780e93eac17"
+    },
+    {
+     "ns": 27729436148,
+     "shown": 149,
+     "rows_sha256": "c3d571643f1ef13ca2c7391e08468408ba742911ce778f15f62862e140889115"
+    },
+    {
+     "ns": 27874098385,
+     "shown": 149,
+     "rows_sha256": "c3d571643f1ef13ca2c7391e08468408ba742911ce778f15f62862e140889115"
+    },
+    {
+     "ns": 29344217347,
+     "shown": 153,
+     "rows_sha256": "53ef1cabb3d6c639581afec1ebba6f9982e76cf1cb169713a812c3c31bc58e3b"
+    },
+    {
+     "ns": 29431453500,
+     "shown": 154,
+     "rows_sha256": "7e4863d1fce299b9504a08d6a7977abd773bc8036d33cbed1143afe70b198630"
+    },
+    {
+     "ns": 29441789499,
+     "shown": 165,
+     "rows_sha256": "2d406be40debcfc3e018a361880ca0d77147a87f398fb6ea2c96b2ccd00ced9b"
+    },
+    {
+     "ns": 29441789500,
+     "shown": 166,
+     "rows_sha256": "a17e6baafd4d2cc526008042778b88f812b66e64aa1d0aa5d63e970153417593"
+    },
+    {
+     "ns": 31442289300,
+     "shown": 167,
+     "rows_sha256": "0e5ae26508f5a77c535f84be18aa1af58786cb3543bb9a4170adf09439df6b45"
+    },
+    {
+     "ns": 32292756484,
+     "shown": 176,
+     "rows_sha256": "dfc4728ae8e3f2cbed5580948bca87024c322918c3ade12a7225dcc73e40a1bf"
+    },
+    {
+     "ns": 33450149800,
+     "shown": 177,
+     "rows_sha256": "620ff00ea6c46da4c4071845517d0b32e653b186c5b14b1db90857e956c63ddc"
+    },
+    {
+     "ns": 35467674046,
+     "shown": 202,
+     "rows_sha256": "7ef3c99fe209df2e5967bc1f1027ee054005c5214c1457bdd4168e704d4f7b3e"
+    },
+    {
+     "ns": 35591698900,
+     "shown": 203,
+     "rows_sha256": "797f8f4720ebe5bf5bde386d979f2e2256fbce050c854cc5768ba4f55ec6a045"
+    },
+    {
+     "ns": 35848394699,
+     "shown": 219,
+     "rows_sha256": "5951005972b8c35f4d027797bf504c481d4c43192f67968dbfbd3a461a555508"
+    },
+    {
+     "ns": 35848394700,
+     "shown": 220,
+     "rows_sha256": "4e85ca6a4d9a3cce5bfb5a5e0e4d64344aec0774dbb04681485b134ee10b5e31"
+    },
+    {
+     "ns": 35848448599,
+     "shown": 220,
+     "rows_sha256": "4e85ca6a4d9a3cce5bfb5a5e0e4d64344aec0774dbb04681485b134ee10b5e31"
+    },
+    {
+     "ns": 35848448600,
+     "shown": 221,
+     "rows_sha256": "eadb7e701b8dd30e122db7f2931d012c08deefcd35c49960d4c70700f6cf424b"
+    },
+    {
+     "ns": 36848448600,
+     "shown": 221,
+     "rows_sha256": "eadb7e701b8dd30e122db7f2931d012c08deefcd35c49960d4c70700f6cf424b"
+    }
+   ],
+   "rows_compared": 5039
+  },
+  "capture": {
+   "viewport": {
+    "width": 1536,
+    "height": 864,
+    "deviceScaleFactor": 1.25
+   },
+   "console_errors": [],
+   "exceptions": [],
+   "network_requests": [],
+   "max_overflow_px": 0,
+   "seeks": [
+    {
+     "ns": -1,
+     "shown": 0,
+     "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+     "ns": 0,
+     "shown": 0,
+     "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+     "ns": 1189399,
+     "shown": 0,
+     "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+     "ns": 1189400,
+     "shown": 1,
+     "rows_sha256": "192c99208e8cd4a603d6381fc345916c67ad60ccf4a772350bc153cb6e882251"
+    },
+    {
+     "ns": 1303799,
+     "shown": 1,
+     "rows_sha256": "192c99208e8cd4a603d6381fc345916c67ad60ccf4a772350bc153cb6e882251"
+    },
+    {
+     "ns": 1303800,
+     "shown": 2,
+     "rows_sha256": "6bfca017a9efe35e37085c21ff65a064768ff6f279cd789c741698d35a373624"
+    },
+    {
+     "ns": 1342999,
+     "shown": 2,
+     "rows_sha256": "6bfca017a9efe35e37085c21ff65a064768ff6f279cd789c741698d35a373624"
+    },
+    {
+     "ns": 1343000,
+     "shown": 3,
+     "rows_sha256": "ff57cf6fd9fc18b080ac426d27b202d6a5815a3dbd752c82cebbd238daaf1345"
+    },
+    {
+     "ns": 1606096443,
+     "shown": 19,
+     "rows_sha256": "b341b2df272c851dbf0b85d34a67983b77a941e548bf5b1103d3375a8ead6a44"
+    },
+    {
+     "ns": 3195438137,
+     "shown": 30,
+     "rows_sha256": "3cb4b4b009ffe919ee3a8014f69960fa032271346b927a9b392fec566e8cd901"
+    },
+    {
+     "ns": 3231946993,
+     "shown": 30,
+     "rows_sha256": "3cb4b4b009ffe919ee3a8014f69960fa032271346b927a9b392fec566e8cd901"
+    },
+    {
+     "ns": 4642811700,
+     "shown": 31,
+     "rows_sha256": "c7dabd82b830d76dd4d3c82dc5feeda18231b50730f56c559e28f6b626d3f3cf"
+    },
+    {
+     "ns": 4832365066,
+     "shown": 34,
+     "rows_sha256": "b16d55ebdb6e485e0c2ca92212449d52b2d0b8886554fb5c18876f1bd345382b"
+    },
+    {
+     "ns": 6649389500,
+     "shown": 35,
+     "rows_sha256": "801b1efa4689fbd4d4cef1556fc7679ac03a7b7d2595bcff8f2d6c530bcb9459"
+    },
+    {
+     "ns": 6806965868,
+     "shown": 38,
+     "rows_sha256": "117247277ab616154fea34f03926a0e0d1fe9a4b5fa66c9a48bc2c0cb541baaf"
+    },
+    {
+     "ns": 8653665700,
+     "shown": 39,
+     "rows_sha256": "6652c144b663dd3f34bbb92e8374869ed468ab0471cb34e39192cea11eae85c8"
+    },
+    {
+     "ns": 8801173999,
+     "shown": 55,
+     "rows_sha256": "654d6fa62dad7dfe42910a8baee56b2f21a577e72b4ecdcd6cf056def16ca521"
+    },
+    {
+     "ns": 8801174000,
+     "shown": 56,
+     "rows_sha256": "b2d425a0cc3f0fb3c2df917670687e6a48025a365a3dfcadb7a6f19f5abf3822"
+    },
+    {
+     "ns": 9245780688,
+     "shown": 60,
+     "rows_sha256": "3ae8000a82fc4c864cea7aa77ad205d8abaa43f92e583285281814bc4a6f62a9"
+    },
+    {
+     "ns": 10804719000,
+     "shown": 61,
+     "rows_sha256": "40bb3c20542763749d0f92c86d52f206426f5390aeaa014eda71f620e523951d"
+    },
+    {
+     "ns": 11811332683,
+     "shown": 73,
+     "rows_sha256": "0da1a0ac000e6b2efb5a8737fc70434354440c42db4a8f6b28031c2b7c4a34fa"
+    },
+    {
+     "ns": 12818174700,
+     "shown": 74,
+     "rows_sha256": "0dbc647cca48cad8ff0826b546e8aeef2d4c4efb69ff7da1b280de9f4c172556"
+    },
+    {
+     "ns": 13082254614,
+     "shown": 83,
+     "rows_sha256": "37aa800f46d46ef41da5485ea2d6757c6cfa3b91a959d3efb76384c9443d13ea"
+    },
+    {
+     "ns": 14827437000,
+     "shown": 84,
+     "rows_sha256": "5b2d1f2cfcb4a348f8ad3ffba093d3649889a74724ba6d7a2b20afed0467aff1"
+    },
+    {
+     "ns": 15366455358,
+     "shown": 91,
+     "rows_sha256": "cdeb5b150973b816d4df1425b8440468c243d215e2b51e5551e2afee42a8b485"
+    },
+    {
+     "ns": 16834361900,
+     "shown": 92,
+     "rows_sha256": "7553a057b6a3bebaacd6bb7fdb61a544159fb311e0ce45f75296b4e837163927"
+    },
+    {
+     "ns": 18841385200,
+     "shown": 106,
+     "rows_sha256": "120a119092ef39982b97a210cedb87d40bcf6ab05e0aa3184f7787f22e86ff7d"
+    },
+    {
+     "ns": 20850388200,
+     "shown": 110,
+     "rows_sha256": "42e3434cb507f9438868ca274015742ce1b95b8284a55ff03a80e716c435883c"
+    },
+    {
+     "ns": 20850493799,
+     "shown": 110,
+     "rows_sha256": "42e3434cb507f9438868ca274015742ce1b95b8284a55ff03a80e716c435883c"
+    },
+    {
+     "ns": 20850493800,
+     "shown": 111,
+     "rows_sha256": "344419fa0fd571e1a1809ee4a0ddbf8f3cb028938ab3495a128e6edd76bea304"
+    },
+    {
+     "ns": 22859622300,
+     "shown": 119,
+     "rows_sha256": "803a1c5ba6062ff0703b9edbe529b8abbe310f80856dbb8783a6831422e798db"
+    },
+    {
+     "ns": 23024433252,
+     "shown": 122,
+     "rows_sha256": "feea41c2b5189a631c54a1a2b5d9c4deee5ac19ebb69aa33dd947e8c1a78d7a1"
+    },
+    {
+     "ns": 24866854300,
+     "shown": 123,
+     "rows_sha256": "064ae7ebd804e0daa298ad6f96714a1f626fac966f7756e4b32ee103b032baf8"
+    },
+    {
+     "ns": 26881075300,
+     "shown": 138,
+     "rows_sha256": "14f73cd3f3859b29b76cab740dcf5d30a16e94415d554baf4872304f1c070602"
+    },
+    {
+     "ns": 26901998710,
+     "shown": 144,
+     "rows_sha256": "298c77da968d5f29c55b2c1dccfa922e69d8e1b7e0a9552483067780e93eac17"
+    },
+    {
+     "ns": 27729436148,
+     "shown": 149,
+     "rows_sha256": "c3d571643f1ef13ca2c7391e08468408ba742911ce778f15f62862e140889115"
+    },
+    {
+     "ns": 27874098385,
+     "shown": 149,
+     "rows_sha256": "c3d571643f1ef13ca2c7391e08468408ba742911ce778f15f62862e140889115"
+    },
+    {
+     "ns": 29344217347,
+     "shown": 153,
+     "rows_sha256": "53ef1cabb3d6c639581afec1ebba6f9982e76cf1cb169713a812c3c31bc58e3b"
+    },
+    {
+     "ns": 29431453500,
+     "shown": 154,
+     "rows_sha256": "7e4863d1fce299b9504a08d6a7977abd773bc8036d33cbed1143afe70b198630"
+    },
+    {
+     "ns": 29441789499,
+     "shown": 165,
+     "rows_sha256": "2d406be40debcfc3e018a361880ca0d77147a87f398fb6ea2c96b2ccd00ced9b"
+    },
+    {
+     "ns": 29441789500,
+     "shown": 166,
+     "rows_sha256": "a17e6baafd4d2cc526008042778b88f812b66e64aa1d0aa5d63e970153417593"
+    },
+    {
+     "ns": 31442289300,
+     "shown": 167,
+     "rows_sha256": "0e5ae26508f5a77c535f84be18aa1af58786cb3543bb9a4170adf09439df6b45"
+    },
+    {
+     "ns": 32292756484,
+     "shown": 176,
+     "rows_sha256": "dfc4728ae8e3f2cbed5580948bca87024c322918c3ade12a7225dcc73e40a1bf"
+    },
+    {
+     "ns": 33450149800,
+     "shown": 177,
+     "rows_sha256": "620ff00ea6c46da4c4071845517d0b32e653b186c5b14b1db90857e956c63ddc"
+    },
+    {
+     "ns": 35467674046,
+     "shown": 202,
+     "rows_sha256": "7ef3c99fe209df2e5967bc1f1027ee054005c5214c1457bdd4168e704d4f7b3e"
+    },
+    {
+     "ns": 35591698900,
+     "shown": 203,
+     "rows_sha256": "797f8f4720ebe5bf5bde386d979f2e2256fbce050c854cc5768ba4f55ec6a045"
+    },
+    {
+     "ns": 35848394699,
+     "shown": 219,
+     "rows_sha256": "5951005972b8c35f4d027797bf504c481d4c43192f67968dbfbd3a461a555508"
+    },
+    {
+     "ns": 35848394700,
+     "shown": 220,
+     "rows_sha256": "4e85ca6a4d9a3cce5bfb5a5e0e4d64344aec0774dbb04681485b134ee10b5e31"
+    },
+    {
+     "ns": 35848448599,
+     "shown": 220,
+     "rows_sha256": "4e85ca6a4d9a3cce5bfb5a5e0e4d64344aec0774dbb04681485b134ee10b5e31"
+    },
+    {
+     "ns": 35848448600,
+     "shown": 221,
+     "rows_sha256": "eadb7e701b8dd30e122db7f2931d012c08deefcd35c49960d4c70700f6cf424b"
+    },
+    {
+     "ns": 36848448600,
+     "shown": 221,
+     "rows_sha256": "eadb7e701b8dd30e122db7f2931d012c08deefcd35c49960d4c70700f6cf424b"
+    }
+   ],
+   "rows_compared": 5039
+  }
+ },
+ "failures": [],
+ "browser": "Chrome/158.0.8127.89"
+}

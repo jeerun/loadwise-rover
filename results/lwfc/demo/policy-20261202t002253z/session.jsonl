@@ -1,0 +1,221 @@
+{"host_ns":1189400,"stream":"note","text":"# LoadWise Factory Control - demonstration session policy-20261202t002253z - not registered","exit":null}
+{"host_ns":1303800,"stream":"note","text":"# no plant: the vehicles stay at their home nodes; host_ns is the host's perf_counter clock, LWFC1 lines carry the guest's CLOCK_MONOTONIC ms","exit":null}
+{"host_ns":1343000,"stream":"note","text":"# step 1: deploy the five registered ELFs to /tmp/lwfc-demo-<session>/ and read them back","exit":null}
+{"host_ns":1382100,"stream":"cmd","text":"uname -s && uname -r && uname -m","exit":null}
+{"host_ns":179787500,"stream":"out","text":"QNX","exit":null}
+{"host_ns":181369000,"stream":"out","text":"8.0.0","exit":null}
+{"host_ns":181384600,"stream":"out","text":"x86pc","exit":null}
+{"host_ns":181398700,"stream":"exit","text":"[exit 0]","exit":0}
+{"host_ns":185020100,"stream":"cmd","text":"pidin -F '%a %b %N %p %J %B' | grep lwfc_","exit":null}
+{"host_ns":357580500,"stream":"exit","text":"[exit 1]","exit":1}
+{"host_ns":357717700,"stream":"note","text":"# no LWFC process runs on the guest; deploying the five registered ELFs to /tmp/lwfc-demo-policy-20261202t002253z","exit":null}
+{"host_ns":358626500,"stream":"cmd","text":"umask 077 && mkdir /tmp/lwfc-demo-policy-20261202t002253z","exit":null}
+{"host_ns":518721000,"stream":"exit","text":"[exit 0]","exit":0}
+{"host_ns":518839900,"stream":"note","text":"# host: scp lwfc_super /tmp/lwfc-demo-policy-20261202t002253z/lwfc_super","exit":null}
+{"host_ns":710773400,"stream":"note","text":"# host: scp lwfc_traffic /tmp/lwfc-demo-policy-20261202t002253z/lwfc_traffic","exit":null}
+{"host_ns":908801500,"stream":"note","text":"# host: scp lwfc_cell /tmp/lwfc-demo-policy-20261202t002253z/lwfc_cell","exit":null}
+{"host_ns":1106653100,"stream":"note","text":"# host: scp lwfc_gw /tmp/lwfc-demo-policy-20261202t002253z/lwfc_gw","exit":null}
+{"host_ns":1301893300,"stream":"note","text":"# host: scp lwfc_statusd /tmp/lwfc-demo-policy-20261202t002253z/lwfc_statusd","exit":null}
+{"host_ns":1493473200,"stream":"note","text":"# host: scp /tmp/lwfc-demo-policy-20261202t002253z/lwfc_super to the host","exit":null}
+{"host_ns":1686655000,"stream":"note","text":"# host: scp /tmp/lwfc-demo-policy-20261202t002253z/lwfc_traffic to the host","exit":null}
+{"host_ns":1888293500,"stream":"note","text":"# host: scp /tmp/lwfc-demo-policy-20261202t002253z/lwfc_cell to the host","exit":null}
+{"host_ns":2079229900,"stream":"note","text":"# host: scp /tmp/lwfc-demo-policy-20261202t002253z/lwfc_gw to the host","exit":null}
+{"host_ns":2275418200,"stream":"note","text":"# host: scp /tmp/lwfc-demo-policy-20261202t002253z/lwfc_statusd to the host","exit":null}
+{"host_ns":2463011200,"stream":"cmd","text":"chmod 700 /tmp/lwfc-demo-policy-20261202t002253z/lwfc_super /tmp/lwfc-demo-policy-20261202t002253z/lwfc_traffic /tmp/lwfc-demo-policy-20261202t002253z/lwfc_cell /tmp/lwfc-demo-policy-20261202t002253z/lwfc_gw /tmp/lwfc-demo-policy-20261202t002253z/lwfc_statusd","exit":null}
+{"host_ns":2642172400,"stream":"exit","text":"[exit 0]","exit":0}
+{"host_ns":2642270000,"stream":"note","text":"# lwfc_super   sha256 2f550787aed1fd8facbbe96a80aad7e083c7f6f9f552d8599d2668ec3f69029a  local = guest read-back = plan.json registered_build: yes","exit":null}
+{"host_ns":2642307900,"stream":"note","text":"# lwfc_traffic sha256 57f3b89df83678ae64e67b6a22c487095ea69c428a4166604bfe4976766af97f  local = guest read-back = plan.json registered_build: yes","exit":null}
+{"host_ns":2642345100,"stream":"note","text":"# lwfc_cell    sha256 f5438faadb50090a2a5383dc42f44dfb45d75d7a0fd85ac5d36f035ca52788b9  local = guest read-back = plan.json registered_build: yes","exit":null}
+{"host_ns":2642379200,"stream":"note","text":"# lwfc_gw      sha256 41a4bd6b7ed260382dc4168d70f0c6dab7d6922c1793bfa486a4f8caaef62f01  local = guest read-back = plan.json registered_build: yes","exit":null}
+{"host_ns":2642412300,"stream":"note","text":"# lwfc_statusd sha256 3f35cff1eaf3370d815fb7e8ebcb83d4199c088d556baa3d6bbd2e2c58befef0  local = guest read-back = plan.json registered_build: yes","exit":null}
+{"host_ns":4642811700,"stream":"note","text":"# step 2: the guest's system name and release","exit":null}
+{"host_ns":4642949500,"stream":"cmd","text":"uname -sr","exit":null}
+{"host_ns":4648559900,"stream":"out","text":"QNX 8.0.0","exit":null}
+{"host_ns":4648886300,"stream":"exit","text":"[exit 0]","exit":0}
+{"host_ns":6649389500,"stream":"note","text":"# step 2a: the pushed security policy's id (most significant bit set: immutable) (optional)","exit":null}
+{"host_ns":6649482500,"stream":"cmd","text":"secpol -Q","exit":null}
+{"host_ns":6652836400,"stream":"out","text":"policy id:2e60b298","exit":null}
+{"host_ns":6653042300,"stream":"exit","text":"[exit 0]","exit":0}
+{"host_ns":8653665700,"stream":"note","text":"# step 3: start lwfc_super under the security type lwfc_t (on -T): START, LOCKDOWN, SPAWN, READY and ROSTER","exit":null}
+{"host_ns":8654201900,"stream":"cmd","text":"cd /tmp/lwfc-demo-policy-20261202t002253z && echo LWFC_SUPER_PID $$ && exec on -T lwfc_t ./lwfc_super --run-id demo-policy-20261202t002253z --bin-dir /tmp/lwfc-demo-policy-20261202t002253z --run-dir /tmp/lwfc-demo-policy-20261202t002253z --port 47210 --bind <ipv4> --duration-s 900","exit":null}
+{"host_ns":8782228700,"stream":"super","text":"LWFC_SUPER_PID 1609754","exit":null}
+{"host_ns":8788968600,"stream":"super","text":"LWFC1 SUPER 113737 START lwfc_super 1609754 run=demo-policy-20261202t002253z,sched=RR30,priority_set=1,death_notify=1,death_errno=0,sweep_ms=100,record_inputs=1,sync=w,user=root,sigchld_default=1,stdout_nonblocking=1,port=47210","exit":null}
+{"host_ns":8789107200,"stream":"super","text":"LWFC1 SUPER 113737 LOCKDOWN lwfc_super 1609754 denied_root_abilities=23,kept=spawn,setuid,setgid,priority,signal,settypeid,result=0,mlockall_rc=0","exit":null}
+{"host_ns":8795865100,"stream":"super","text":"LWFC1 SUPER 113738 SPAWN lwfc_traffic 1622043 binary=lwfc_traffic,policy=RR,priority=22,attempt=1,pgroup=own","exit":null}
+{"host_ns":8796603000,"stream":"super","text":"LWFC1 SUPER 113739 SPAWN lwfc_cell.door_f 1622044 binary=lwfc_cell,policy=RR,priority=20,attempt=1,pgroup=own","exit":null}
+{"host_ns":8796743500,"stream":"super","text":"LWFC1 SUPER 113740 SPAWN lwfc_cell.lift_w 1622045 binary=lwfc_cell,policy=RR,priority=20,attempt=1,pgroup=own","exit":null}
+{"host_ns":8796861800,"stream":"super","text":"LWFC1 CELL 113744 READY lwfc_cell.door_f 1622044 sched=RR20,chid=1,service=lwfc_cell_door_f,period_ms=20,watchdog_ms=250,mlockall_rc=0,abilities=root_locked,uid=0","exit":null}
+{"host_ns":8796973900,"stream":"super","text":"LWFC1 CELL 113744 READY lwfc_cell.lift_w 1622045 sched=RR20,chid=1,service=lwfc_cell_lift_w,period_ms=20,watchdog_ms=250,mlockall_rc=0,abilities=root_locked,uid=0","exit":null}
+{"host_ns":8797177200,"stream":"super","text":"LWFC1 TRAFFIC 113744 READY lwfc_traffic 1622043 sched=RR22,chid=1,period_ms=50,journal=/tmp/lwfc-demo-policy-20261202t002253z/traffic.journal,recovered_lines=0,recovery=COMPLETE,torn_tail_cut=0,incarnation=1,record_inputs=1,sync=w,mlockall_rc=0,abilities=root_locked,uid=0,parent=1609754","exit":null}
+{"host_ns":8799393600,"stream":"super","text":"LWFC1 SUPER 113745 SPAWN lwfc_cell.conveyor_b 1622046 binary=lwfc_cell,policy=RR,priority=18,attempt=1,pgroup=own","exit":null}
+{"host_ns":8799489800,"stream":"super","text":"LWFC1 SUPER 113746 SPAWN lwfc_gw 1622047 binary=lwfc_gw,policy=RR,priority=15,attempt=1,pgroup=own","exit":null}
+{"host_ns":8799609800,"stream":"super","text":"LWFC1 CELL 113747 READY lwfc_cell.conveyor_b 1622046 sched=RR18,chid=1,service=lwfc_cell_conveyor_b,period_ms=20,watchdog_ms=250,mlockall_rc=0,abilities=root_locked,uid=0","exit":null}
+{"host_ns":8800879400,"stream":"super","text":"LWFC1 GW 113749 READY lwfc_gw 1622047 sched=RR15,udp_port=47210,bind=one_interface,run=demo-policy-20261202t002253z,owner_timeout_ms=10,mlockall_rc=0,abilities=root_locked,uid=0","exit":null}
+{"host_ns":8800984600,"stream":"super","text":"LWFC1 SUPER 113749 SPAWN lwfc_statusd 1622048 binary=lwfc_statusd,policy=RR,priority=10,attempt=1,pgroup=own","exit":null}
+{"host_ns":8801048600,"stream":"super","text":"LWFC1 SUPER 113749 ROSTER lwfc_traffic 1622043 generation=6,incarnation=1,lost_cells=0","exit":null}
+{"host_ns":8801174000,"stream":"super","text":"LWFC1 TRAFFIC 113749 ROSTER lwfc_traffic 1622043 generation=6,door_f=1622044,lift_w=1622045,conveyor_b=1622046,gw=1622047,statusd=1622048,lost=0","exit":null}
+{"host_ns":8803961400,"stream":"super","text":"LWFC1 STATUSD 113752 READY lwfc_statusd 1622048 sched=RR10,paths=/dev/lwfc/{fleet,cells,orders,control},timeout_ms=50,parent_watch=1,mlockall_rc=0,abilities=root_locked,uid=0","exit":null}
+{"host_ns":8816708700,"stream":"super","text":"LWFC1 CELL 113765 TRAFFIC_BACK lwfc_cell.door_f 1622044 traffic_pid=1622043","exit":null}
+{"host_ns":8816819100,"stream":"super","text":"LWFC1 CELL 113765 TRAFFIC_BACK lwfc_cell.lift_w 1622045 traffic_pid=1622043","exit":null}
+{"host_ns":8819142500,"stream":"super","text":"LWFC1 CELL 113768 TRAFFIC_BACK lwfc_cell.conveyor_b 1622046 traffic_pid=1622043","exit":null}
+{"host_ns":10804719000,"stream":"note","text":"# step 4: the LWFC processes in pidin: pid, thread, name, priority, state","exit":null}
+{"host_ns":10804832200,"stream":"cmd","text":"pidin -F '%a %b %N %p %J %B' | grep lwfc_","exit":null}
+{"host_ns":10816078900,"stream":"out","text":" 1609754   1 lwfc_super          30r RECEIVE        1                           ","exit":null}
+{"host_ns":10816171200,"stream":"out","text":" 1622043   1 lwfc_traffic        22r RECEIVE        1                           ","exit":null}
+{"host_ns":10816253700,"stream":"out","text":" 1622044   1 lwfc_cell           20r RECEIVE        1                           ","exit":null}
+{"host_ns":10816294800,"stream":"out","text":" 1622044   2 lwfc_cell           20r CONDVAR        (0x4b6c2f0798)              ","exit":null}
+{"host_ns":10816329300,"stream":"out","text":" 1622045   1 lwfc_cell           20r RECEIVE        1                           ","exit":null}
+{"host_ns":10816402100,"stream":"out","text":" 1622045   2 lwfc_cell           20r CONDVAR        (0x3222ec36f8)              ","exit":null}
+{"host_ns":10816475500,"stream":"out","text":" 1622046   1 lwfc_cell           18r RECEIVE        1                           ","exit":null}
+{"host_ns":10816525700,"stream":"out","text":" 1622046   2 lwfc_cell           18r CONDVAR        (0x1ce198d7e8)              ","exit":null}
+{"host_ns":10816559400,"stream":"out","text":" 1622047   1 lwfc_gw             15r SIGWAITINFO                                ","exit":null}
+{"host_ns":10816589800,"stream":"out","text":" 1622048   1 lwfc_statusd        10r RECEIVE        1                           ","exit":null}
+{"host_ns":10817702700,"stream":"exit","text":"[exit 0]","exit":0}
+{"host_ns":12818174700,"stream":"note","text":"# step 4a: the security type of each LWFC process (pidin -f a_n: pid, type, path) (optional)","exit":null}
+{"host_ns":12818275600,"stream":"cmd","text":"pidin -f a_n | grep lwfc_","exit":null}
+{"host_ns":12825932500,"stream":"out","text":" 1609754 lwfc_t           ./lwfc_super                                                                     ","exit":null}
+{"host_ns":12826158500,"stream":"out","text":" 1622043 lwfc_t           tmp/lwfc-demo-policy-20261202t002253z/lwfc_traffic                               ","exit":null}
+{"host_ns":12826206000,"stream":"out","text":" 1622044 lwfc_t           tmp/lwfc-demo-policy-20261202t002253z/lwfc_cell                                  ","exit":null}
+{"host_ns":12826291900,"stream":"out","text":" 1622045 lwfc_t           tmp/lwfc-demo-policy-20261202t002253z/lwfc_cell                                  ","exit":null}
+{"host_ns":12826336500,"stream":"out","text":" 1622046 lwfc_t           tmp/lwfc-demo-policy-20261202t002253z/lwfc_cell                                  ","exit":null}
+{"host_ns":12826376500,"stream":"out","text":" 1622047 lwfc_t           tmp/lwfc-demo-policy-20261202t002253z/lwfc_gw                                    ","exit":null}
+{"host_ns":12826817800,"stream":"out","text":" 1622048 lwfc_t           tmp/lwfc-demo-policy-20261202t002253z/lwfc_statusd                               ","exit":null}
+{"host_ns":12827170000,"stream":"exit","text":"[exit 0]","exit":0}
+{"host_ns":14827437000,"stream":"note","text":"# step 5: the resource manager's files","exit":null}
+{"host_ns":14827532200,"stream":"cmd","text":"ls -l /dev/lwfc","exit":null}
+{"host_ns":14833405400,"stream":"out","text":"total 0","exit":null}
+{"host_ns":14833492100,"stream":"out","text":"nr--r--r--  1 root root 0 2026-12-02 00:23 cells","exit":null}
+{"host_ns":14833646800,"stream":"out","text":"n-w-------  1 root root 0 2026-12-02 00:23 control","exit":null}
+{"host_ns":14833778300,"stream":"out","text":"nr--r--r--  1 root root 0 2026-12-02 00:23 fleet","exit":null}
+{"host_ns":14833849600,"stream":"out","text":"nr--r--r--  1 root root 0 2026-12-02 00:23 orders","exit":null}
+{"host_ns":14833918100,"stream":"exit","text":"[exit 0]","exit":0}
+{"host_ns":16834361900,"stream":"note","text":"# step 6: the fleet table, read through lwfc_statusd","exit":null}
+{"host_ns":16834471500,"stream":"cmd","text":"cat /dev/lwfc/fleet","exit":null}
+{"host_ns":16840343700,"stream":"out","text":"# id class node edge progress synced stale motion end reason route_version task order step load zones","exit":null}
+{"host_ns":16840429000,"stream":"out","text":"CV1 carrier - - 0 0 - HOLD - UNLOCATED 0 NONE - - - -","exit":null}
+{"host_ns":16840461600,"stream":"out","text":"CV2 carrier - - 0 0 - HOLD - UNLOCATED 0 NONE - - - -","exit":null}
+{"host_ns":16840491600,"stream":"out","text":"FL1 forklift - - 0 0 - HOLD - UNLOCATED 0 NONE - - - -","exit":null}
+{"host_ns":16840519100,"stream":"out","text":"FL2 forklift - - 0 0 - HOLD - UNLOCATED 0 NONE - - - -","exit":null}
+{"host_ns":16840542100,"stream":"out","text":"SC1 scout - - 0 0 - HOLD - UNLOCATED 0 NONE - - - -","exit":null}
+{"host_ns":16840815100,"stream":"exit","text":"[exit 0]","exit":0}
+{"host_ns":18501883200,"stream":"super","text":"LWFC1 CELL 123745 STATS lwfc_cell.door_f 1622044 period_ms=20,ticks=500,p50_us=20150,p95_us=24130,max_us=30021,min_us=9753,overruns=2,work_p50_us=8,work_p95_us=10,work_max_us=238,state=UNKNOWN,observations=0,refused=0,disconnects=0,foreign_pulses=0,bad_replies=0,reports=491,report_timeouts=0,report_failures=0,report_p95_us=242,report_max_us=661,untrusted=0,unanswered=0,untimely_readings=0,say_dropped=0","exit":null}
+{"host_ns":18502099400,"stream":"super","text":"LWFC1 CELL 123745 STATS lwfc_cell.lift_w 1622045 period_ms=20,ticks=500,p50_us=20150,p95_us=24130,max_us=30041,min_us=9742,overruns=2,work_p50_us=4,work_p95_us=10,work_max_us=463,state=UNKNOWN,observations=0,refused=0,disconnects=0,foreign_pulses=0,bad_replies=0,reports=491,report_timeouts=0,report_failures=0,report_p95_us=182,report_max_us=471,untrusted=0,unanswered=0,untimely_readings=0,say_dropped=0","exit":null}
+{"host_ns":18503933200,"stream":"super","text":"LWFC1 TRAFFIC 123748 STATS lwfc_traffic 1622043 period_ms=50,ticks=200,p50_us=50020,p95_us=51240,max_us=53776,min_us=46266,overruns=0,work_p50_us=86,work_p95_us=150,work_max_us=2700,journal_lines=487,journal_syncs=1,sync_max_us=4096,sync_failures=0,refused=1,disconnects=0,foreign_pulses=0,orders=0,done=0,estop=0,all_synced=0,journal_bytes=21274,say_dropped=0","exit":null}
+{"host_ns":18504364500,"stream":"super","text":"LWFC1 CELL 123748 STATS lwfc_cell.conveyor_b 1622046 period_ms=20,ticks=500,p50_us=20130,p95_us=23630,max_us=30840,min_us=8577,overruns=2,work_p50_us=6,work_p95_us=52,work_max_us=268,state=UNKNOWN,observations=0,refused=0,disconnects=0,foreign_pulses=0,bad_replies=0,reports=491,report_timeouts=0,report_failures=0,report_p95_us=126,report_max_us=428,untrusted=0,unanswered=0,untimely_readings=0,say_dropped=0","exit":null}
+{"host_ns":18524755500,"stream":"super","text":"LWFC1 GW 123769 STATS lwfc_gw 1622047 rx=0,tx=0,tx_failed=0,paired=0,dropped=0,to_traffic_sent=10,to_traffic_timeouts=0,to_traffic_p50_us=34,to_traffic_p95_us=91,to_traffic_max_us=91,to_cells_sent=0,to_cells_timeouts=0,to_cells_p50_us=0,to_cells_p95_us=0,to_cells_max_us=0,takeovers=0,say_dropped=0","exit":null}
+{"host_ns":18841385200,"stream":"note","text":"# step 6a: probe: the same read as lwfc_probe_t, a type without a connect rule (expected: refused) (optional)","exit":null}
+{"host_ns":18841522600,"stream":"cmd","text":"on -T lwfc_probe_t cat /dev/lwfc/fleet","exit":null}
+{"host_ns":18848944800,"stream":"out","text":"cat: /dev/lwfc/fleet: Operation not permitted","exit":null}
+{"host_ns":18849568400,"stream":"exit","text":"[exit 1]","exit":1}
+{"host_ns":20850388200,"stream":"note","text":"# step 6b: control: the same read as lwfc_probe_peer_t, a type the policy lets connect (expected: answered) (optional)","exit":null}
+{"host_ns":20850493800,"stream":"cmd","text":"on -T lwfc_probe_peer_t cat /dev/lwfc/fleet","exit":null}
+{"host_ns":20858335800,"stream":"out","text":"# id class node edge progress synced stale motion end reason route_version task order step load zones","exit":null}
+{"host_ns":20858421200,"stream":"out","text":"CV1 carrier - - 0 0 - HOLD - UNLOCATED 0 NONE - - - -","exit":null}
+{"host_ns":20858457000,"stream":"out","text":"CV2 carrier - - 0 0 - HOLD - UNLOCATED 0 NONE - - - -","exit":null}
+{"host_ns":20858484900,"stream":"out","text":"FL1 forklift - - 0 0 - HOLD - UNLOCATED 0 NONE - - - -","exit":null}
+{"host_ns":20858511300,"stream":"out","text":"FL2 forklift - - 0 0 - HOLD - UNLOCATED 0 NONE - - - -","exit":null}
+{"host_ns":20858537000,"stream":"out","text":"SC1 scout - - 0 0 - HOLD - UNLOCATED 0 NONE - - - -","exit":null}
+{"host_ns":20859025600,"stream":"exit","text":"[exit 0]","exit":0}
+{"host_ns":22859622300,"stream":"note","text":"# step 6c: probe: the same read as an ordinary user, uid 732 (expected under the policy: refused) (optional)","exit":null}
+{"host_ns":22859737000,"stream":"cmd","text":"on -u 732:732 cat /dev/lwfc/fleet","exit":null}
+{"host_ns":22865841400,"stream":"out","text":"cat: /dev/lwfc/fleet: Operation not permitted","exit":null}
+{"host_ns":22866354300,"stream":"exit","text":"[exit 1]","exit":1}
+{"host_ns":24866854300,"stream":"note","text":"# step 7: ESTOP into the control file, the fleet table, RESUME","exit":null}
+{"host_ns":24866968200,"stream":"cmd","text":"echo ESTOP > /dev/lwfc/control","exit":null}
+{"host_ns":24871777900,"stream":"super","text":"LWFC1 TRAFFIC 130309 OP lwfc_traffic 1622043 from=dev_lwfc_control,sender=1622048,result=ACCEPTED,reason=ESTOP,line=ESTOP","exit":null}
+{"host_ns":24871924700,"stream":"exit","text":"[exit 0]","exit":0}
+{"host_ns":24872016500,"stream":"cmd","text":"cat /dev/lwfc/fleet","exit":null}
+{"host_ns":24876729800,"stream":"out","text":"# id class node edge progress synced stale motion end reason route_version task order step load zones","exit":null}
+{"host_ns":24876795800,"stream":"out","text":"CV1 carrier - - 0 0 - STOP - ESTOP 0 NONE - - - -","exit":null}
+{"host_ns":24876873900,"stream":"out","text":"CV2 carrier - - 0 0 - STOP - ESTOP 0 NONE - - - -","exit":null}
+{"host_ns":24876932900,"stream":"out","text":"FL1 forklift - - 0 0 - STOP - ESTOP 0 NONE - - - -","exit":null}
+{"host_ns":24876981600,"stream":"out","text":"FL2 forklift - - 0 0 - STOP - ESTOP 0 NONE - - - -","exit":null}
+{"host_ns":24877014500,"stream":"out","text":"SC1 scout - - 0 0 - STOP - ESTOP 0 NONE - - - -","exit":null}
+{"host_ns":24877113500,"stream":"exit","text":"[exit 0]","exit":0}
+{"host_ns":24877163600,"stream":"cmd","text":"echo RESUME > /dev/lwfc/control","exit":null}
+{"host_ns":24880496100,"stream":"super","text":"LWFC1 TRAFFIC 130319 OP lwfc_traffic 1622043 from=dev_lwfc_control,sender=1622048,result=ACCEPTED,reason=RESUME,line=RESUME","exit":null}
+{"host_ns":24880572300,"stream":"exit","text":"[exit 0]","exit":0}
+{"host_ns":26881075300,"stream":"note","text":"# step 8: kill -9 the door cell; lwfc_super prints DEATH, SPAWN and READY","exit":null}
+{"host_ns":26881197400,"stream":"cmd","text":"kill -9 1622044","exit":null}
+{"host_ns":26882964900,"stream":"exit","text":"[exit 0]","exit":0}
+{"host_ns":26883500200,"stream":"super","text":"LWFC1 SUPER 132382 DEATH lwfc_cell.door_f 1622044 status=signal:9,uptime_ms=18643,deaths_60s=1,consecutive=1,action=respawn,backoff_ms=500","exit":null}
+{"host_ns":26883617400,"stream":"super","text":"LWFC1 SUPER 132382 ROSTER lwfc_traffic 1622043 generation=7,incarnation=1,lost_cells=1","exit":null}
+{"host_ns":26883807600,"stream":"super","text":"LWFC1 TRAFFIC 132382 ROSTER lwfc_traffic 1622043 generation=7,door_f=0,lift_w=1622045,conveyor_b=1622046,gw=1622047,statusd=1622048,lost=1","exit":null}
+{"host_ns":26883887800,"stream":"super","text":"LWFC1 TRAFFIC 132382 CELL_LOST lwfc_traffic 1622043 cell=door_f,state_reported=UNKNOWN","exit":null}
+{"host_ns":27427703600,"stream":"super","text":"LWFC1 SUPER 132943 SPAWN lwfc_cell.door_f 1720348 binary=lwfc_cell,policy=RR,priority=20,attempt=2,pgroup=own","exit":null}
+{"host_ns":27427811900,"stream":"super","text":"LWFC1 SUPER 132943 ROSTER lwfc_traffic 1622043 generation=8,incarnation=1,lost_cells=0","exit":null}
+{"host_ns":27427883000,"stream":"super","text":"LWFC1 TRAFFIC 132943 ROSTER lwfc_traffic 1622043 generation=8,door_f=1720348,lift_w=1622045,conveyor_b=1622046,gw=1622047,statusd=1622048,lost=0","exit":null}
+{"host_ns":27430768300,"stream":"super","text":"LWFC1 CELL 132946 READY lwfc_cell.door_f 1720348 sched=RR20,chid=1,service=lwfc_cell_door_f,period_ms=20,watchdog_ms=250,mlockall_rc=0,abilities=root_locked,uid=0","exit":null}
+{"host_ns":27454009300,"stream":"super","text":"LWFC1 CELL 132970 TRAFFIC_BACK lwfc_cell.door_f 1720348 traffic_pid=1622043","exit":null}
+{"host_ns":28205862400,"stream":"super","text":"LWFC1 TRAFFIC 133745 STATS lwfc_traffic 1622043 period_ms=50,ticks=400,p50_us=50020,p95_us=51410,max_us=54602,min_us=45405,overruns=0,work_p50_us=84,work_p95_us=150,work_max_us=2700,journal_lines=972,journal_syncs=3,sync_max_us=4096,sync_failures=0,refused=1,disconnects=1,foreign_pulses=0,orders=0,done=0,estop=0,all_synced=0,journal_bytes=42550,say_dropped=0","exit":null}
+{"host_ns":28208748200,"stream":"super","text":"LWFC1 CELL 133748 STATS lwfc_cell.conveyor_b 1622046 period_ms=20,ticks=1000,p50_us=20100,p95_us=23470,max_us=30840,min_us=8577,overruns=2,work_p50_us=6,work_p95_us=52,work_max_us=268,state=UNKNOWN,observations=0,refused=0,disconnects=0,foreign_pulses=0,bad_replies=0,reports=991,report_timeouts=0,report_failures=0,report_p95_us=130,report_max_us=1621,untrusted=0,unanswered=0,untimely_readings=0,say_dropped=0","exit":null}
+{"host_ns":28224791000,"stream":"super","text":"LWFC1 CELL 133764 STATS lwfc_cell.lift_w 1622045 period_ms=20,ticks=1001,p50_us=20170,p95_us=24020,max_us=30041,min_us=9742,overruns=2,work_p50_us=6,work_p95_us=10,work_max_us=463,state=UNKNOWN,observations=0,refused=0,disconnects=0,foreign_pulses=0,bad_replies=0,reports=991,report_timeouts=0,report_failures=0,report_p95_us=192,report_max_us=2613,untrusted=0,unanswered=0,untimely_readings=0,say_dropped=0","exit":null}
+{"host_ns":28254773200,"stream":"super","text":"LWFC1 GW 133795 STATS lwfc_gw 1622047 rx=0,tx=0,tx_failed=0,paired=0,dropped=0,to_traffic_sent=20,to_traffic_timeouts=0,to_traffic_p50_us=34,to_traffic_p95_us=82,to_traffic_max_us=91,to_cells_sent=0,to_cells_timeouts=0,to_cells_p50_us=0,to_cells_p95_us=0,to_cells_max_us=0,takeovers=0,say_dropped=0","exit":null}
+{"host_ns":29431453500,"stream":"note","text":"# step 9: pidin again: the door cell runs with a new pid","exit":null}
+{"host_ns":29431569600,"stream":"cmd","text":"pidin -F '%a %b %N %p %J %B' | grep lwfc_","exit":null}
+{"host_ns":29440344900,"stream":"out","text":" 1609754   1 lwfc_super          30r RECEIVE        1                           ","exit":null}
+{"host_ns":29440397400,"stream":"out","text":" 1622043   1 lwfc_traffic        22r RECEIVE        1                           ","exit":null}
+{"host_ns":29440434600,"stream":"out","text":" 1622045   1 lwfc_cell           20r RECEIVE        1                           ","exit":null}
+{"host_ns":29440472900,"stream":"out","text":" 1622045   2 lwfc_cell           20r CONDVAR        (0x3222ec36f8)              ","exit":null}
+{"host_ns":29440506800,"stream":"out","text":" 1622046   1 lwfc_cell           18r RECEIVE        1                           ","exit":null}
+{"host_ns":29440675500,"stream":"out","text":" 1622046   2 lwfc_cell           18r CONDVAR        (0x1ce198d7e8)              ","exit":null}
+{"host_ns":29440722300,"stream":"out","text":" 1622047   1 lwfc_gw             15r SIGWAITINFO                                ","exit":null}
+{"host_ns":29440755700,"stream":"out","text":" 1622048   1 lwfc_statusd        10r RECEIVE        1                           ","exit":null}
+{"host_ns":29440785200,"stream":"out","text":" 1720348   1 lwfc_cell           20r RECEIVE        1                           ","exit":null}
+{"host_ns":29440814700,"stream":"out","text":" 1720348   2 lwfc_cell           20r CONDVAR        (0x2bf731d888)              ","exit":null}
+{"host_ns":29441789500,"stream":"exit","text":"[exit 0]","exit":0}
+{"host_ns":31442289300,"stream":"note","text":"# step 9a: the respawned door cell's security type (optional)","exit":null}
+{"host_ns":31442405400,"stream":"cmd","text":"pidin -f a_n | grep lwfc_","exit":null}
+{"host_ns":31447853200,"stream":"out","text":" 1609754 lwfc_t           ./lwfc_super                                                                     ","exit":null}
+{"host_ns":31447954200,"stream":"out","text":" 1622043 lwfc_t           tmp/lwfc-demo-policy-20261202t002253z/lwfc_traffic                               ","exit":null}
+{"host_ns":31448395600,"stream":"out","text":" 1622045 lwfc_t           tmp/lwfc-demo-policy-20261202t002253z/lwfc_cell                                  ","exit":null}
+{"host_ns":31448474700,"stream":"out","text":" 1622046 lwfc_t           tmp/lwfc-demo-policy-20261202t002253z/lwfc_cell                                  ","exit":null}
+{"host_ns":31448576400,"stream":"out","text":" 1622047 lwfc_t           tmp/lwfc-demo-policy-20261202t002253z/lwfc_gw                                    ","exit":null}
+{"host_ns":31448689100,"stream":"out","text":" 1622048 lwfc_t           tmp/lwfc-demo-policy-20261202t002253z/lwfc_statusd                               ","exit":null}
+{"host_ns":31448749400,"stream":"out","text":" 1720348 lwfc_t           tmp/lwfc-demo-policy-20261202t002253z/lwfc_cell                                  ","exit":null}
+{"host_ns":31449896200,"stream":"exit","text":"[exit 0]","exit":0}
+{"host_ns":33450149800,"stream":"note","text":"# step 10: kill lwfc_super: STOP, EXIT and END; pidin then prints no lwfc_ line","exit":null}
+{"host_ns":33450287800,"stream":"cmd","text":"kill 1609754","exit":null}
+{"host_ns":33451883100,"stream":"super","text":"LWFC1 SUPER 139151 STOP lwfc_statusd 1622048 signal=TERM","exit":null}
+{"host_ns":33452010700,"stream":"exit","text":"[exit 0]","exit":0}
+{"host_ns":33452205800,"stream":"super","text":"LWFC1 STATUSD 139151 STOP lwfc_statusd 1622048 reads=3,writes=2,lines_accepted=2,lines_rejected=0,unavailable=0,to_traffic_p95_us=3153,to_traffic_max_us=3153,untrusted=0,say_dropped=0","exit":null}
+{"host_ns":33472146400,"stream":"super","text":"LWFC1 SUPER 139172 EXIT lwfc_statusd 1622048 status=exit:0,uptime_ms=25423","exit":null}
+{"host_ns":33472250800,"stream":"super","text":"LWFC1 SUPER 139172 STOP lwfc_gw 1622047 signal=TERM","exit":null}
+{"host_ns":33472462200,"stream":"super","text":"LWFC1 GW 139172 STOP lwfc_gw 1622047 rx=0,tx=0,tx_failed=0,paired=0,dropped=0,to_traffic_sent=25,to_traffic_timeouts=0,to_traffic_p50_us=34,to_traffic_p95_us=82,to_traffic_max_us=91,to_cells_sent=0,to_cells_timeouts=0,to_cells_p50_us=0,to_cells_p95_us=0,to_cells_max_us=0,takeovers=0,say_dropped=0","exit":null}
+{"host_ns":33495292800,"stream":"super","text":"LWFC1 SUPER 139195 EXIT lwfc_gw 1622047 status=exit:0,uptime_ms=25449","exit":null}
+{"host_ns":33495387800,"stream":"super","text":"LWFC1 SUPER 139195 STOP lwfc_cell.conveyor_b 1622046 signal=TERM","exit":null}
+{"host_ns":33495539400,"stream":"super","text":"LWFC1 CELL 139195 STOP lwfc_cell.conveyor_b 1622046 period_ms=20,ticks=1272,p50_us=20090,p95_us=23310,max_us=30840,min_us=8577,overruns=2,work_p50_us=6,work_p95_us=52,work_max_us=268,state=UNKNOWN,observations=0,refused=0,disconnects=0,foreign_pulses=0,bad_replies=0,reports=1271,report_timeouts=0,report_failures=0,report_p95_us=126,report_max_us=1621,untrusted=0,unanswered=0,untimely_readings=0,say_dropped=0","exit":null}
+{"host_ns":33516142600,"stream":"super","text":"LWFC1 SUPER 139217 EXIT lwfc_cell.conveyor_b 1622046 status=exit:0,uptime_ms=25472","exit":null}
+{"host_ns":33516240400,"stream":"super","text":"LWFC1 SUPER 139217 STOP lwfc_cell.lift_w 1622045 signal=TERM","exit":null}
+{"host_ns":33516523200,"stream":"super","text":"LWFC1 CELL 139217 STOP lwfc_cell.lift_w 1622045 period_ms=20,ticks=1273,p50_us=20160,p95_us=23890,max_us=30041,min_us=9742,overruns=2,work_p50_us=6,work_p95_us=52,work_max_us=472,state=UNKNOWN,observations=0,refused=0,disconnects=0,foreign_pulses=0,bad_replies=0,reports=1271,report_timeouts=0,report_failures=0,report_p95_us=192,report_max_us=2613,untrusted=0,unanswered=0,untimely_readings=0,say_dropped=0","exit":null}
+{"host_ns":33536402200,"stream":"super","text":"LWFC1 SUPER 139238 EXIT lwfc_cell.lift_w 1622045 status=exit:0,uptime_ms=25498","exit":null}
+{"host_ns":33536491300,"stream":"super","text":"LWFC1 SUPER 139238 STOP lwfc_cell.door_f 1720348 signal=TERM","exit":null}
+{"host_ns":33537051300,"stream":"super","text":"LWFC1 CELL 139238 STOP lwfc_cell.door_f 1720348 period_ms=20,ticks=314,p50_us=20080,p95_us=23240,max_us=25940,min_us=14721,overruns=0,work_p50_us=6,work_p95_us=10,work_max_us=228,state=UNKNOWN,observations=0,refused=0,disconnects=0,foreign_pulses=0,bad_replies=0,reports=311,report_timeouts=0,report_failures=0,report_p95_us=130,report_max_us=289,untrusted=0,unanswered=0,untimely_readings=0,say_dropped=0","exit":null}
+{"host_ns":33557461400,"stream":"super","text":"LWFC1 SUPER 139259 EXIT lwfc_cell.door_f 1720348 status=exit:0,uptime_ms=6316","exit":null}
+{"host_ns":33557543900,"stream":"super","text":"LWFC1 SUPER 139259 STOP lwfc_traffic 1622043 signal=TERM","exit":null}
+{"host_ns":33557666000,"stream":"super","text":"LWFC1 TRAFFIC 139259 STOP lwfc_traffic 1622043 period_ms=50,ticks=510,p50_us=50020,p95_us=51410,max_us=54602,min_us=45405,overruns=0,work_p50_us=82,work_p95_us=148,work_max_us=2700,journal_lines=1238,journal_syncs=3,sync_max_us=4096,sync_failures=0,refused=1,disconnects=6,foreign_pulses=0,orders=0,done=0,estop=0,all_synced=0,journal_bytes=54435,say_dropped=0","exit":null}
+{"host_ns":33578468700,"stream":"super","text":"LWFC1 SUPER 139280 EXIT lwfc_traffic 1622043 status=exit:0,uptime_ms=25542","exit":null}
+{"host_ns":33578582900,"stream":"super","text":"LWFC1 SUPER 139280 END lwfc_super 1609754 uptime_ms=25543,death_notices=15,foreign_pulses=0,roster_sends=3,roster_failures=0,say_dropped=0","exit":null}
+{"host_ns":33580651800,"stream":"note","text":"# lwfc_super: the SSH stream ended","exit":null}
+{"host_ns":33581503500,"stream":"exit","text":"[exit 0]","exit":0}
+{"host_ns":33581561700,"stream":"cmd","text":"pidin -F '%a %b %N %p %J %B' | grep lwfc_","exit":null}
+{"host_ns":33590954700,"stream":"exit","text":"[exit 1]","exit":1}
+{"host_ns":35591698900,"stream":"note","text":"# step 11: fetch the journal and this session's slog2 lines","exit":null}
+{"host_ns":35591798500,"stream":"cmd","text":"slog2info","exit":null}
+{"host_ns":35630228000,"stream":"exit","text":"[exit 0]","exit":0}
+{"host_ns":35632019500,"stream":"note","text":"# slog2info: 36 lines of this session's processes kept in slog2info.txt; not kept: 25 lwfc lines of other processes and every other buffer set","exit":null}
+{"host_ns":35632102000,"stream":"cmd","text":"ls -1 /tmp/lwfc-demo-policy-20261202t002253z","exit":null}
+{"host_ns":35637118700,"stream":"out","text":"lwfc_cell","exit":null}
+{"host_ns":35637195100,"stream":"out","text":"lwfc_gw","exit":null}
+{"host_ns":35637217800,"stream":"out","text":"lwfc_statusd","exit":null}
+{"host_ns":35637233000,"stream":"out","text":"lwfc_super","exit":null}
+{"host_ns":35637247200,"stream":"out","text":"lwfc_traffic","exit":null}
+{"host_ns":35637262100,"stream":"out","text":"traffic.journal","exit":null}
+{"host_ns":35637697600,"stream":"exit","text":"[exit 0]","exit":0}
+{"host_ns":35638444000,"stream":"note","text":"# host: scp /tmp/lwfc-demo-policy-20261202t002253z/traffic.journal to the host","exit":null}
+{"host_ns":35837393500,"stream":"cmd","text":"rm -rf /tmp/lwfc-demo-policy-20261202t002253z && echo removed","exit":null}
+{"host_ns":35844100000,"stream":"out","text":"removed","exit":null}
+{"host_ns":35844240400,"stream":"exit","text":"[exit 0]","exit":0}
+{"host_ns":35847662500,"stream":"note","text":"# guest shell: the SSH stream ended","exit":null}
+{"host_ns":35848394700,"stream":"note","text":"# guest shell closed (exit 0)","exit":null}
+{"host_ns":35848448600,"stream":"note","text":"# session completed: 17 of 17 steps as expected; every process of the session stopped; guest folder removed","exit":null}

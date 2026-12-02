@@ -1,0 +1,1060 @@
+{
+ "schema": "loadwise-lwfc-demo/1",
+ "session": "policy-20261202t002253z",
+ "run_id": "demo-policy-20261202t002253z",
+ "purpose": "demonstration session, not registered",
+ "label": "demonstration session on a QNX guest, not registered evidence",
+ "status": "completed",
+ "error": null,
+ "started_utc": "2026-12-02T00:22:53Z",
+ "finished_utc": "2026-12-02T00:23:29Z",
+ "stand_in": null,
+ "guest": {
+  "class": "policy-development-guest",
+  "class_description": "the separate QNX 8.0 development guest (hostname loadwise-lwfc-dev) built with mkqnximage --secpol=no for the security-policy work",
+  "class_source": "declared with --guest-class and tied to the owner configuration, which must lie in the guest's folder lwfc-policy-dev-v1; the hostname is not read",
+  "location": {
+   "class": "policy-development-guest",
+   "guest_folder": "lwfc-policy-dev-v1",
+   "owner_config_in_guest_folder": true,
+   "ssh_key_in_guest_folder": true,
+   "host_key_pin_in_guest_folder": true
+  },
+  "protected": "never touched: the guest that holds the native and registered evidence (loadwise-rover, rover-8.0.6-v1); an owner configuration or SSH file in a folder of that name is refused",
+  "identity": {
+   "system": "QNX",
+   "release": "8.0.0",
+   "machine": "x86pc"
+  },
+  "address": "from the owner configuration; not recorded",
+  "hostname": "not read (uname -n is never run)"
+ },
+ "plant": "none: no plant connects. lwfc_gw listens only on the guest's loopback interface, the vehicles stay at their home nodes and no motion is claimed",
+ "script": {
+  "path": "runtime/lwfc/demo/g2-policy-dev.json",
+  "id": "g2-policy-dev",
+  "title": "LWFC demonstration on the policy development guest: the G2 steps plus optional security-policy steps",
+  "sha256": "c58d02ab1a2abd03c171eb4a5ac030e9508e1acb1c395fa3e037625ae0ae816e",
+  "sha256_lf": "c58d02ab1a2abd03c171eb4a5ac030e9508e1acb1c395fa3e037625ae0ae816e"
+ },
+ "tool": {
+  "path": "runtime/lwfc/demo_terminal.py",
+  "sha256_lf": "fbac17deaf5972f00d2b25b8aefd062f8a58e0958a59318bd49b26dc8813caa4",
+  "reused_sha256_lf": {
+   "runtime/lwfc/guest.py": "a141174275caffde1743c2832a4eeeea059346eb1110b953b67f79c588e7d545",
+   "runtime/lwfc/contract.py": "b069b4829f864d450657acdae891b8d14df6cf03e7bcacbe2ea544cbc0ed2776",
+   "runtime/lwfc/run_shift.py": "5143e8be1956b9957aba63104f8c0cb047898bd3d016c095e5b6f96ecfd81fd7"
+  },
+  "reuse_note": "guest.py: Guest, Shell, Stream, deploy, redact, has_address, safe_error; contract.py; run_shift.py: run_pids and slog2_for_run only, imported and never run"
+ },
+ "elf": {
+  "plan": "results/lwfc/plan.json",
+  "plan_sha256": "7a47c4cd81de82d42a86fded68a23522467add035d0b3ce069e139666d780779",
+  "plan_registered_utc": "2026-12-01T12:02:11Z",
+  "bundle": "(outside the checkout) lwfc",
+  "build_receipt_sha256": "1ad01f4581c0f8de10bef7eea518ad7dbbffaf05d57aca55014ddda409cc2206",
+  "plan_build_receipt_sha256": "1ad01f4581c0f8de10bef7eea518ad7dbbffaf05d57aca55014ddda409cc2206",
+  "check": "the local ELFs before deployment and the guest read-back after it, each against plan.json registered_build.elf_sha256",
+  "binaries": {
+   "lwfc_super": {
+    "plan_sha256": "2f550787aed1fd8facbbe96a80aad7e083c7f6f9f552d8599d2668ec3f69029a",
+    "local_sha256": "2f550787aed1fd8facbbe96a80aad7e083c7f6f9f552d8599d2668ec3f69029a",
+    "guest_roundtrip_sha256": "2f550787aed1fd8facbbe96a80aad7e083c7f6f9f552d8599d2668ec3f69029a",
+    "equal": true
+   },
+   "lwfc_traffic": {
+    "plan_sha256": "57f3b89df83678ae64e67b6a22c487095ea69c428a4166604bfe4976766af97f",
+    "local_sha256": "57f3b89df83678ae64e67b6a22c487095ea69c428a4166604bfe4976766af97f",
+    "guest_roundtrip_sha256": "57f3b89df83678ae64e67b6a22c487095ea69c428a4166604bfe4976766af97f",
+    "equal": true
+   },
+   "lwfc_cell": {
+    "plan_sha256": "f5438faadb50090a2a5383dc42f44dfb45d75d7a0fd85ac5d36f035ca52788b9",
+    "local_sha256": "f5438faadb50090a2a5383dc42f44dfb45d75d7a0fd85ac5d36f035ca52788b9",
+    "guest_roundtrip_sha256": "f5438faadb50090a2a5383dc42f44dfb45d75d7a0fd85ac5d36f035ca52788b9",
+    "equal": true
+   },
+   "lwfc_gw": {
+    "plan_sha256": "41a4bd6b7ed260382dc4168d70f0c6dab7d6922c1793bfa486a4f8caaef62f01",
+    "local_sha256": "41a4bd6b7ed260382dc4168d70f0c6dab7d6922c1793bfa486a4f8caaef62f01",
+    "guest_roundtrip_sha256": "41a4bd6b7ed260382dc4168d70f0c6dab7d6922c1793bfa486a4f8caaef62f01",
+    "equal": true
+   },
+   "lwfc_statusd": {
+    "plan_sha256": "3f35cff1eaf3370d815fb7e8ebcb83d4199c088d556baa3d6bbd2e2c58befef0",
+    "local_sha256": "3f35cff1eaf3370d815fb7e8ebcb83d4199c088d556baa3d6bbd2e2c58befef0",
+    "guest_roundtrip_sha256": "3f35cff1eaf3370d815fb7e8ebcb83d4199c088d556baa3d6bbd2e2c58befef0",
+    "equal": true
+   }
+  }
+ },
+ "remote_dir": "/tmp/lwfc-demo-policy-20261202t002253z",
+ "clock": {
+  "host": {
+   "source": "time.perf_counter_ns",
+   "implementation": "QueryPerformanceCounter()",
+   "resolution_s": 1e-07,
+   "monotonic": true,
+   "adjustable": false,
+   "python": "3.12.10",
+   "platform": "win32",
+   "host_ns": "perf_counter_ns() minus its value when the session started; one clock for every record of session.jsonl and every *_ns field of this receipt"
+  },
+  "guest": "LWFC1 lines carry the guest's CLOCK_MONOTONIC in ms as the guest printed them; they are never subtracted from host_ns",
+  "utc": "started_utc and finished_utc come from the host's wall clock, for the date only"
+ },
+ "pause_s": 2.0,
+ "super_command": "lwfc_super as the registered runner starts it, bound to the guest's loopback interface and with --duration-s 900 as a bound if the session is lost",
+ "not_claimed": [
+  "registered evidence of any kind",
+  "motion, a plant or any vehicle behaviour",
+  "timing figures: the session's numbers are never cited or compared with registered runs",
+  "anything about a security policy beyond the recorded output of the optional steps"
+ ],
+ "host_span_ns": 35848448600,
+ "records": 221,
+ "steps": [
+  {
+   "id": "1",
+   "kind": "deploy",
+   "title": "deploy the five registered ELFs to /tmp/lwfc-demo-<session>/ and read them back",
+   "optional": false,
+   "note": null,
+   "started_ns": 1343000,
+   "finished_ns": 2642456300,
+   "ok": true,
+   "detail": {
+    "identity": {
+     "system": "QNX",
+     "release": "8.0.0",
+     "machine": "x86pc"
+    },
+    "remote_dir": "/tmp/lwfc-demo-policy-20261202t002253z",
+    "elf_equal": true
+   }
+  },
+  {
+   "id": "2",
+   "kind": "shell",
+   "title": "the guest's system name and release",
+   "optional": false,
+   "note": null,
+   "started_ns": 4642811700,
+   "finished_ns": 4648952700,
+   "ok": true,
+   "detail": {
+    "commands": [
+     {
+      "command": "uname -sr",
+      "expect": 0,
+      "exit": 0,
+      "error": null,
+      "expectation_met": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "2a",
+   "kind": "shell",
+   "title": "the pushed security policy's id (most significant bit set: immutable)",
+   "optional": true,
+   "note": null,
+   "started_ns": 6649389500,
+   "finished_ns": 6653112600,
+   "ok": true,
+   "detail": {
+    "commands": [
+     {
+      "command": "secpol -Q",
+      "expect": "any",
+      "exit": 0,
+      "error": null,
+      "expectation_met": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "3",
+   "kind": "start_super",
+   "title": "start lwfc_super under the security type lwfc_t (on -T): START, LOCKDOWN, SPAWN, READY and ROSTER",
+   "optional": false,
+   "note": null,
+   "started_ns": 8653665700,
+   "finished_ns": 8804075200,
+   "ok": true,
+   "detail": {
+    "super_pid": 1609754,
+    "security_type": "lwfc_t",
+    "spawned": [
+     {
+      "role": "lwfc_traffic",
+      "pid": 1622043
+     },
+     {
+      "role": "lwfc_cell.door_f",
+      "pid": 1622044
+     },
+     {
+      "role": "lwfc_cell.lift_w",
+      "pid": 1622045
+     },
+     {
+      "role": "lwfc_cell.conveyor_b",
+      "pid": 1622046
+     },
+     {
+      "role": "lwfc_gw",
+      "pid": 1622047
+     },
+     {
+      "role": "lwfc_statusd",
+      "pid": 1622048
+     }
+    ]
+   }
+  },
+  {
+   "id": "4",
+   "kind": "shell",
+   "title": "the LWFC processes in pidin: pid, thread, name, priority, state",
+   "optional": false,
+   "note": null,
+   "started_ns": 10804719000,
+   "finished_ns": 10817787800,
+   "ok": true,
+   "detail": {
+    "commands": [
+     {
+      "command": "pidin -F '%a %b %N %p %J %B' | grep lwfc_",
+      "expect": 0,
+      "exit": 0,
+      "error": null,
+      "expectation_met": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "4a",
+   "kind": "shell",
+   "title": "the security type of each LWFC process (pidin -f a_n: pid, type, path)",
+   "optional": true,
+   "note": null,
+   "started_ns": 12818174700,
+   "finished_ns": 12827221700,
+   "ok": true,
+   "detail": {
+    "commands": [
+     {
+      "command": "pidin -f a_n | grep lwfc_",
+      "expect": 0,
+      "exit": 0,
+      "error": null,
+      "expectation_met": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "5",
+   "kind": "shell",
+   "title": "the resource manager's files",
+   "optional": false,
+   "note": null,
+   "started_ns": 14827437000,
+   "finished_ns": 14833948200,
+   "ok": true,
+   "detail": {
+    "commands": [
+     {
+      "command": "ls -l /dev/lwfc",
+      "expect": 0,
+      "exit": 0,
+      "error": null,
+      "expectation_met": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "6",
+   "kind": "shell",
+   "title": "the fleet table, read through lwfc_statusd",
+   "optional": false,
+   "note": null,
+   "started_ns": 16834361900,
+   "finished_ns": 16840842700,
+   "ok": true,
+   "detail": {
+    "commands": [
+     {
+      "command": "cat /dev/lwfc/fleet",
+      "expect": 0,
+      "exit": 0,
+      "error": null,
+      "expectation_met": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "6a",
+   "kind": "shell",
+   "title": "probe: the same read as lwfc_probe_t, a type without a connect rule (expected: refused)",
+   "optional": true,
+   "note": null,
+   "started_ns": 18841385200,
+   "finished_ns": 18849776800,
+   "ok": true,
+   "detail": {
+    "commands": [
+     {
+      "command": "on -T lwfc_probe_t cat /dev/lwfc/fleet",
+      "expect": "nonzero",
+      "exit": 1,
+      "error": null,
+      "expectation_met": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "6b",
+   "kind": "shell",
+   "title": "control: the same read as lwfc_probe_peer_t, a type the policy lets connect (expected: answered)",
+   "optional": true,
+   "note": null,
+   "started_ns": 20850388200,
+   "finished_ns": 20859124100,
+   "ok": true,
+   "detail": {
+    "commands": [
+     {
+      "command": "on -T lwfc_probe_peer_t cat /dev/lwfc/fleet",
+      "expect": 0,
+      "exit": 0,
+      "error": null,
+      "expectation_met": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "6c",
+   "kind": "shell",
+   "title": "probe: the same read as an ordinary user, uid 732 (expected under the policy: refused)",
+   "optional": true,
+   "note": null,
+   "started_ns": 22859622300,
+   "finished_ns": 22866420800,
+   "ok": true,
+   "detail": {
+    "commands": [
+     {
+      "command": "on -u 732:732 cat /dev/lwfc/fleet",
+      "expect": "nonzero",
+      "exit": 1,
+      "error": null,
+      "expectation_met": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "7",
+   "kind": "shell",
+   "title": "ESTOP into the control file, the fleet table, RESUME",
+   "optional": false,
+   "note": null,
+   "started_ns": 24866854300,
+   "finished_ns": 24880625500,
+   "ok": true,
+   "detail": {
+    "commands": [
+     {
+      "command": "echo ESTOP > /dev/lwfc/control",
+      "expect": 0,
+      "exit": 0,
+      "error": null,
+      "expectation_met": true
+     },
+     {
+      "command": "cat /dev/lwfc/fleet",
+      "expect": 0,
+      "exit": 0,
+      "error": null,
+      "expectation_met": true
+     },
+     {
+      "command": "echo RESUME > /dev/lwfc/control",
+      "expect": 0,
+      "exit": 0,
+      "error": null,
+      "expectation_met": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "8",
+   "kind": "kill_child",
+   "title": "kill -9 the door cell; lwfc_super prints DEATH, SPAWN and READY",
+   "optional": false,
+   "note": null,
+   "started_ns": 26881075300,
+   "finished_ns": 27430839300,
+   "ok": true,
+   "detail": {
+    "role": "lwfc_cell.door_f",
+    "pid": 1622044,
+    "kill_exit": 0,
+    "death_seen": true,
+    "new_pid": 1720348
+   }
+  },
+  {
+   "id": "9",
+   "kind": "shell",
+   "title": "pidin again: the door cell runs with a new pid",
+   "optional": false,
+   "note": null,
+   "started_ns": 29431453500,
+   "finished_ns": 29441912100,
+   "ok": true,
+   "detail": {
+    "commands": [
+     {
+      "command": "pidin -F '%a %b %N %p %J %B' | grep lwfc_",
+      "expect": 0,
+      "exit": 0,
+      "error": null,
+      "expectation_met": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "9a",
+   "kind": "shell",
+   "title": "the respawned door cell's security type",
+   "optional": true,
+   "note": null,
+   "started_ns": 31442289300,
+   "finished_ns": 31449949600,
+   "ok": true,
+   "detail": {
+    "commands": [
+     {
+      "command": "pidin -f a_n | grep lwfc_",
+      "expect": 0,
+      "exit": 0,
+      "error": null,
+      "expectation_met": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "10",
+   "kind": "stop_super",
+   "title": "kill lwfc_super: STOP, EXIT and END; pidin then prints no lwfc_ line",
+   "optional": false,
+   "note": null,
+   "started_ns": 33450149800,
+   "finished_ns": 33591047900,
+   "ok": true,
+   "detail": {
+    "kill_exit": 0,
+    "end_seen": true,
+    "pidin_answered": true,
+    "stop_confirmed_in_pidin": true,
+    "session_pids_left": [],
+    "foreign_lwfc_pids": [],
+    "no_lwfc_line": true
+   }
+  },
+  {
+   "id": "11",
+   "kind": "fetch",
+   "title": "fetch the journal and this session's slog2 lines",
+   "optional": false,
+   "note": null,
+   "started_ns": 35591698900,
+   "finished_ns": 35837292900,
+   "ok": true,
+   "detail": {
+    "slog2": {
+     "exit": 0,
+     "kept_lines": 36,
+     "dropped_other_lwfc_lines": 25,
+     "pids": [
+      1609754,
+      1622043,
+      1622044,
+      1622045,
+      1622046,
+      1622047,
+      1622048,
+      1720348
+     ],
+     "filter": "run_shift.slog2_for_run: the lwfc.<pid> buffer sets of lwfc_super and of every pid in its SPAWN lines; every other line of the dump is not kept",
+     "file": "slog2info.txt"
+    },
+    "guest_files": {
+     "traffic.journal": {
+      "sha256": "7811934c57158e7ee8c7d600bceba40bc8a39c86b0331202b8fa95490fbb8357",
+      "bytes": 54435,
+      "stored_as": "traffic.journal.gz"
+     }
+    }
+   }
+  }
+ ],
+ "commands": [
+  {
+   "n": 1,
+   "step": "1",
+   "via": "ssh",
+   "command": "uname -s && uname -r && uname -m",
+   "sent_ns": 1382100,
+   "done_ns": 181398700,
+   "exit": 0,
+   "error": null,
+   "optional": false,
+   "expect": null
+  },
+  {
+   "n": 2,
+   "step": "1",
+   "via": "shell",
+   "command": "pidin -F '%a %b %N %p %J %B' | grep lwfc_",
+   "sent_ns": 185020100,
+   "done_ns": 357580500,
+   "exit": 1,
+   "error": null,
+   "optional": false,
+   "expect": "nonzero",
+   "expectation_met": true
+  },
+  {
+   "n": 3,
+   "step": "1",
+   "via": "ssh",
+   "command": "umask 077 && mkdir /tmp/lwfc-demo-policy-20261202t002253z",
+   "sent_ns": 358626500,
+   "done_ns": 518721000,
+   "exit": 0,
+   "error": null,
+   "optional": false,
+   "expect": null
+  },
+  {
+   "n": 4,
+   "step": "1",
+   "via": "scp",
+   "command": "scp lwfc_super /tmp/lwfc-demo-policy-20261202t002253z/lwfc_super",
+   "sent_ns": 518839900,
+   "done_ns": 710673900,
+   "exit": 0,
+   "error": null,
+   "optional": false,
+   "expect": null
+  },
+  {
+   "n": 5,
+   "step": "1",
+   "via": "scp",
+   "command": "scp lwfc_traffic /tmp/lwfc-demo-policy-20261202t002253z/lwfc_traffic",
+   "sent_ns": 710773400,
+   "done_ns": 908670800,
+   "exit": 0,
+   "error": null,
+   "optional": false,
+   "expect": null
+  },
+  {
+   "n": 6,
+   "step": "1",
+   "via": "scp",
+   "command": "scp lwfc_cell /tmp/lwfc-demo-policy-20261202t002253z/lwfc_cell",
+   "sent_ns": 908801500,
+   "done_ns": 1106568300,
+   "exit": 0,
+   "error": null,
+   "optional": false,
+   "expect": null
+  },
+  {
+   "n": 7,
+   "step": "1",
+   "via": "scp",
+   "command": "scp lwfc_gw /tmp/lwfc-demo-policy-20261202t002253z/lwfc_gw",
+   "sent_ns": 1106653100,
+   "done_ns": 1301804200,
+   "exit": 0,
+   "error": null,
+   "optional": false,
+   "expect": null
+  },
+  {
+   "n": 8,
+   "step": "1",
+   "via": "scp",
+   "command": "scp lwfc_statusd /tmp/lwfc-demo-policy-20261202t002253z/lwfc_statusd",
+   "sent_ns": 1301893300,
+   "done_ns": 1491292800,
+   "exit": 0,
+   "error": null,
+   "optional": false,
+   "expect": null
+  },
+  {
+   "n": 9,
+   "step": "1",
+   "via": "scp",
+   "command": "scp /tmp/lwfc-demo-policy-20261202t002253z/lwfc_super to the host",
+   "sent_ns": 1493473200,
+   "done_ns": 1686396300,
+   "exit": 0,
+   "error": null,
+   "optional": false,
+   "expect": null
+  },
+  {
+   "n": 10,
+   "step": "1",
+   "via": "scp",
+   "command": "scp /tmp/lwfc-demo-policy-20261202t002253z/lwfc_traffic to the host",
+   "sent_ns": 1686655000,
+   "done_ns": 1887941000,
+   "exit": 0,
+   "error": null,
+   "optional": false,
+   "expect": null
+  },
+  {
+   "n": 11,
+   "step": "1",
+   "via": "scp",
+   "command": "scp /tmp/lwfc-demo-policy-20261202t002253z/lwfc_cell to the host",
+   "sent_ns": 1888293500,
+   "done_ns": 2078965200,
+   "exit": 0,
+   "error": null,
+   "optional": false,
+   "expect": null
+  },
+  {
+   "n": 12,
+   "step": "1",
+   "via": "scp",
+   "command": "scp /tmp/lwfc-demo-policy-20261202t002253z/lwfc_gw to the host",
+   "sent_ns": 2079229900,
+   "done_ns": 2275137500,
+   "exit": 0,
+   "error": null,
+   "optional": false,
+   "expect": null
+  },
+  {
+   "n": 13,
+   "step": "1",
+   "via": "scp",
+   "command": "scp /tmp/lwfc-demo-policy-20261202t002253z/lwfc_statusd to the host",
+   "sent_ns": 2275418200,
+   "done_ns": 2461876100,
+   "exit": 0,
+   "error": null,
+   "optional": false,
+   "expect": null
+  },
+  {
+   "n": 14,
+   "step": "1",
+   "via": "ssh",
+   "command": "chmod 700 /tmp/lwfc-demo-policy-20261202t002253z/lwfc_super /tmp/lwfc-demo-policy-20261202t002253z/lwfc_traffic /tmp/lwfc-demo-policy-20261202t002253z/lwfc_cell /tmp/lwfc-demo-policy-20261202t002253z/lwfc_gw /tmp/lwfc-demo-policy-20261202t002253z/lwfc_statusd",
+   "sent_ns": 2463011200,
+   "done_ns": 2642172400,
+   "exit": 0,
+   "error": null,
+   "optional": false,
+   "expect": null
+  },
+  {
+   "n": 15,
+   "step": "2",
+   "via": "shell",
+   "command": "uname -sr",
+   "sent_ns": 4642949500,
+   "done_ns": 4648886300,
+   "exit": 0,
+   "error": null,
+   "optional": false,
+   "expect": 0,
+   "expectation_met": true
+  },
+  {
+   "n": 16,
+   "step": "2a",
+   "via": "shell",
+   "command": "secpol -Q",
+   "sent_ns": 6649482500,
+   "done_ns": 6653042300,
+   "exit": 0,
+   "error": null,
+   "optional": true,
+   "expect": "any",
+   "expectation_met": true
+  },
+  {
+   "n": 17,
+   "step": "3",
+   "via": "stream",
+   "command": "cd /tmp/lwfc-demo-policy-20261202t002253z && echo LWFC_SUPER_PID $$ && exec on -T lwfc_t ./lwfc_super --run-id demo-policy-20261202t002253z --bin-dir /tmp/lwfc-demo-policy-20261202t002253z --run-dir /tmp/lwfc-demo-policy-20261202t002253z --port 47210 --bind <ipv4> --duration-s 900",
+   "sent_ns": 8654201900,
+   "done_ns": 33581503500,
+   "exit": 0,
+   "error": null,
+   "optional": false,
+   "expect": null
+  },
+  {
+   "n": 18,
+   "step": "4",
+   "via": "shell",
+   "command": "pidin -F '%a %b %N %p %J %B' | grep lwfc_",
+   "sent_ns": 10804832200,
+   "done_ns": 10817702700,
+   "exit": 0,
+   "error": null,
+   "optional": false,
+   "expect": 0,
+   "expectation_met": true
+  },
+  {
+   "n": 19,
+   "step": "4a",
+   "via": "shell",
+   "command": "pidin -f a_n | grep lwfc_",
+   "sent_ns": 12818275600,
+   "done_ns": 12827170000,
+   "exit": 0,
+   "error": null,
+   "optional": true,
+   "expect": 0,
+   "expectation_met": true
+  },
+  {
+   "n": 20,
+   "step": "5",
+   "via": "shell",
+   "command": "ls -l /dev/lwfc",
+   "sent_ns": 14827532200,
+   "done_ns": 14833918100,
+   "exit": 0,
+   "error": null,
+   "optional": false,
+   "expect": 0,
+   "expectation_met": true
+  },
+  {
+   "n": 21,
+   "step": "6",
+   "via": "shell",
+   "command": "cat /dev/lwfc/fleet",
+   "sent_ns": 16834471500,
+   "done_ns": 16840815100,
+   "exit": 0,
+   "error": null,
+   "optional": false,
+   "expect": 0,
+   "expectation_met": true
+  },
+  {
+   "n": 22,
+   "step": "6a",
+   "via": "shell",
+   "command": "on -T lwfc_probe_t cat /dev/lwfc/fleet",
+   "sent_ns": 18841522600,
+   "done_ns": 18849568400,
+   "exit": 1,
+   "error": null,
+   "optional": true,
+   "expect": "nonzero",
+   "expectation_met": true
+  },
+  {
+   "n": 23,
+   "step": "6b",
+   "via": "shell",
+   "command": "on -T lwfc_probe_peer_t cat /dev/lwfc/fleet",
+   "sent_ns": 20850493800,
+   "done_ns": 20859025600,
+   "exit": 0,
+   "error": null,
+   "optional": true,
+   "expect": 0,
+   "expectation_met": true
+  },
+  {
+   "n": 24,
+   "step": "6c",
+   "via": "shell",
+   "command": "on -u 732:732 cat /dev/lwfc/fleet",
+   "sent_ns": 22859737000,
+   "done_ns": 22866354300,
+   "exit": 1,
+   "error": null,
+   "optional": true,
+   "expect": "nonzero",
+   "expectation_met": true
+  },
+  {
+   "n": 25,
+   "step": "7",
+   "via": "shell",
+   "command": "echo ESTOP > /dev/lwfc/control",
+   "sent_ns": 24866968200,
+   "done_ns": 24871924700,
+   "exit": 0,
+   "error": null,
+   "optional": false,
+   "expect": 0,
+   "expectation_met": true
+  },
+  {
+   "n": 26,
+   "step": "7",
+   "via": "shell",
+   "command": "cat /dev/lwfc/fleet",
+   "sent_ns": 24872016500,
+   "done_ns": 24877113500,
+   "exit": 0,
+   "error": null,
+   "optional": false,
+   "expect": 0,
+   "expectation_met": true
+  },
+  {
+   "n": 27,
+   "step": "7",
+   "via": "shell",
+   "command": "echo RESUME > /dev/lwfc/control",
+   "sent_ns": 24877163600,
+   "done_ns": 24880572300,
+   "exit": 0,
+   "error": null,
+   "optional": false,
+   "expect": 0,
+   "expectation_met": true
+  },
+  {
+   "n": 28,
+   "step": "8",
+   "via": "shell",
+   "command": "kill -9 1622044",
+   "sent_ns": 26881197400,
+   "done_ns": 26882964900,
+   "exit": 0,
+   "error": null,
+   "optional": false,
+   "expect": 0,
+   "expectation_met": true
+  },
+  {
+   "n": 29,
+   "step": "9",
+   "via": "shell",
+   "command": "pidin -F '%a %b %N %p %J %B' | grep lwfc_",
+   "sent_ns": 29431569600,
+   "done_ns": 29441789500,
+   "exit": 0,
+   "error": null,
+   "optional": false,
+   "expect": 0,
+   "expectation_met": true
+  },
+  {
+   "n": 30,
+   "step": "9a",
+   "via": "shell",
+   "command": "pidin -f a_n | grep lwfc_",
+   "sent_ns": 31442405400,
+   "done_ns": 31449896200,
+   "exit": 0,
+   "error": null,
+   "optional": true,
+   "expect": 0,
+   "expectation_met": true
+  },
+  {
+   "n": 31,
+   "step": "10",
+   "via": "shell",
+   "command": "kill 1609754",
+   "sent_ns": 33450287800,
+   "done_ns": 33452010700,
+   "exit": 0,
+   "error": null,
+   "optional": false,
+   "expect": 0,
+   "expectation_met": true
+  },
+  {
+   "n": 32,
+   "step": "10",
+   "via": "shell",
+   "command": "pidin -F '%a %b %N %p %J %B' | grep lwfc_",
+   "sent_ns": 33581561700,
+   "done_ns": 33590954700,
+   "exit": 1,
+   "error": null,
+   "optional": false,
+   "expect": "nonzero",
+   "expectation_met": true
+  },
+  {
+   "n": 33,
+   "step": "11",
+   "via": "shell",
+   "command": "slog2info",
+   "sent_ns": 35591798500,
+   "done_ns": 35630228000,
+   "exit": 0,
+   "error": null,
+   "optional": false,
+   "expect": 0,
+   "expectation_met": true
+  },
+  {
+   "n": 34,
+   "step": "11",
+   "via": "shell",
+   "command": "ls -1 /tmp/lwfc-demo-policy-20261202t002253z",
+   "sent_ns": 35632102000,
+   "done_ns": 35637697600,
+   "exit": 0,
+   "error": null,
+   "optional": false,
+   "expect": 0,
+   "expectation_met": true
+  },
+  {
+   "n": 35,
+   "step": "11",
+   "via": "scp",
+   "command": "scp /tmp/lwfc-demo-policy-20261202t002253z/traffic.journal to the host",
+   "sent_ns": 35638444000,
+   "done_ns": 35831700700,
+   "exit": 0,
+   "error": null,
+   "optional": false,
+   "expect": null
+  },
+  {
+   "n": 36,
+   "step": "cleanup",
+   "via": "shell",
+   "command": "rm -rf /tmp/lwfc-demo-policy-20261202t002253z && echo removed",
+   "sent_ns": 35837393500,
+   "done_ns": 35844240400,
+   "exit": 0,
+   "error": null,
+   "optional": false,
+   "expect": 0,
+   "expectation_met": true
+  }
+ ],
+ "processes": {
+  "super_pid": 1609754,
+  "security_type": "lwfc_t",
+  "spawned": [
+   {
+    "role": "lwfc_traffic",
+    "pid": 1622043
+   },
+   {
+    "role": "lwfc_cell.door_f",
+    "pid": 1622044
+   },
+   {
+    "role": "lwfc_cell.lift_w",
+    "pid": 1622045
+   },
+   {
+    "role": "lwfc_cell.conveyor_b",
+    "pid": 1622046
+   },
+   {
+    "role": "lwfc_gw",
+    "pid": 1622047
+   },
+   {
+    "role": "lwfc_statusd",
+    "pid": 1622048
+   },
+   {
+    "role": "lwfc_cell.door_f",
+    "pid": 1720348
+   }
+  ],
+  "killed": [
+   {
+    "role": "lwfc_cell.door_f",
+    "pid": 1622044,
+    "signal": "KILL",
+    "exit": 0,
+    "step": "8"
+   },
+   {
+    "role": "lwfc_super",
+    "pid": 1609754,
+    "signal": "TERM",
+    "exit": 0,
+    "step": "10"
+   }
+  ],
+  "session_pids_left_after_stop": [],
+  "stop_confirmed_in_pidin": true,
+  "kill_rule": "lwfc_super (pid from its START line) only while its stream is open; a child its SPAWN lines name only once pidin lists that pid under its name; after the stop, kill -9 for a pid of the session that pidin still lists; nothing else"
+ },
+ "remote_dir_created": true,
+ "remote_dir_removed": true,
+ "cleanup_notes": [],
+ "slog2": {
+  "exit": 0,
+  "kept_lines": 36,
+  "dropped_other_lwfc_lines": 25,
+  "pids": [
+   1609754,
+   1622043,
+   1622044,
+   1622045,
+   1622046,
+   1622047,
+   1622048,
+   1720348
+  ],
+  "filter": "run_shift.slog2_for_run: the lwfc.<pid> buffer sets of lwfc_super and of every pid in its SPAWN lines; every other line of the dump is not kept",
+  "file": "slog2info.txt"
+ },
+ "guest_files": {
+  "traffic.journal": {
+   "sha256": "7811934c57158e7ee8c7d600bceba40bc8a39c86b0331202b8fa95490fbb8357",
+   "bytes": 54435,
+   "stored_as": "traffic.journal.gz"
+  }
+ },
+ "guest_residue": {
+  "data_partition": "the five ELFs and the journal were written into /tmp/lwfc-demo-policy-20261202t002253z/, which was removed at the end. In images made by mkqnximage (default --union=yes) /tmp links to /data/var/tmp on the guest's persistent data partition, which a boot does not clean (var/tmp/keep_files)",
+  "slog2_buffer_sets": "slogger2 keeps any lwfc.<pid> buffer set that the session's processes (pids 1609754, 1622043, 1622044, 1622045, 1622046, 1622047, 1622048, 1720348) opened after they exit (run_shift.slog2_for_run); this tool removes none",
+  "not_inspected": "the guest's own records of the SSH logins, if it keeps any"
+ },
+ "files_sha256": {
+  "session.jsonl": "4c49057ecc05d8f88ed846245db22f35071cd9276ff332f1e6dbeefd94237a12",
+  "slog2info.txt": "d1733bce15e2b4b28b18389d4308f65322d5fef70f89eb0e3959d426c80535a8",
+  "traffic.journal.gz": "84504c74cb7ea1e79b514f9d6c4935a1b521c48f65b270256cb1dfa49e2e7999"
+ }
+}

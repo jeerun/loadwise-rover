@@ -1,0 +1,36 @@
+Dec 02 00:23:03.693                   lwfc.1609754                super*     0  lwfc_super 1609754 supervises run demo-policy-20261202t002253z (RR30)
+Dec 02 00:23:03.694                   lwfc.1609754                super      0  spawned lwfc_traffic as pid 1622043 at SCHED_RR 22 (attempt 1)
+Dec 02 00:23:03.694                   lwfc.1609754                super      0  spawned lwfc_cell.door_f as pid 1622044 at SCHED_RR 20 (attempt 1)
+Dec 02 00:23:03.695                   lwfc.1609754                super      0  spawned lwfc_cell.lift_w as pid 1622045 at SCHED_RR 20 (attempt 1)
+Dec 02 00:23:03.699                   lwfc.1622044               door_f*     0  process 1622044 stays root with its abilities denied and locked
+Dec 02 00:23:03.699                   lwfc.1622044               door_f      0  lwfc_cell.door_f 1622044 ready (RR20), 20 ms period
+Dec 02 00:23:03.700                   lwfc.1622043              traffic*     0  process 1622043 stays root with its abilities denied and locked
+Dec 02 00:23:03.700                   lwfc.1622045               lift_w*     0  process 1622045 stays root with its abilities denied and locked
+Dec 02 00:23:03.700                   lwfc.1622045               lift_w      0  lwfc_cell.lift_w 1622045 ready (RR20), 20 ms period
+Dec 02 00:23:03.700                   lwfc.1622043              traffic      0  lwfc_traffic 1622043 ready (RR22): 0 journal lines recovered, incarnation 1
+Dec 02 00:23:03.701                   lwfc.1609754                super      0  spawned lwfc_cell.conveyor_b as pid 1622046 at SCHED_RR 18 (attempt 1)
+Dec 02 00:23:03.702                   lwfc.1609754                super      0  spawned lwfc_gw as pid 1622047 at SCHED_RR 15 (attempt 1)
+Dec 02 00:23:03.703                   lwfc.1622046           conveyor_b*     0  process 1622046 stays root with its abilities denied and locked
+Dec 02 00:23:03.703                   lwfc.1622046           conveyor_b      0  lwfc_cell.conveyor_b 1622046 ready (RR18), 20 ms period
+Dec 02 00:23:03.705                   lwfc.1622047                   gw*     0  process 1622047 stays root with its abilities denied and locked
+Dec 02 00:23:03.705                   lwfc.1622047                   gw      0  lwfc_gw 1622047 ready (RR15) on UDP port 47210, uid 0
+Dec 02 00:23:03.705                   lwfc.1609754                super      0  spawned lwfc_statusd as pid 1622048 at SCHED_RR 10 (attempt 1)
+Dec 02 00:23:03.705                   lwfc.1622043              traffic      0  devctl 0x318 from pid 1609754 answered ENOSYS
+Dec 02 00:23:03.705                   lwfc.1622043              traffic      0  refused a system message: type 0x106, 16 bytes from pid 1609754 (1 refused so far)
+Dec 02 00:23:03.708                   lwfc.1622048              statusd*     0  process 1622048 stays root with its abilities denied and locked
+Dec 02 00:23:03.708                   lwfc.1622048              statusd      0  lwfc_statusd 1622048 serves /dev/lwfc as user 0
+Dec 02 00:23:20.265                   lwfc.1622043              traffic      0  operator line from pid 1622048: 'ESTOP' -> ACCEPTED ESTOP
+Dec 02 00:23:20.265                   lwfc.1622048              statusd      0  /dev/lwfc/control: 'ESTOP' accepted: ESTOP
+Dec 02 00:23:20.274                   lwfc.1622043              traffic      0  operator line from pid 1622048: 'RESUME' -> ACCEPTED RESUME
+Dec 02 00:23:20.274                   lwfc.1622048              statusd      0  /dev/lwfc/control: 'RESUME' accepted: RESUME
+Dec 02 00:23:22.338                   lwfc.1609754                super      0  lwfc_cell.door_f (pid 1622044) ended with signal:9 after 18643 ms
+Dec 02 00:23:22.338                   lwfc.1622043              traffic      0  cell door_f lost its process: its state is UNKNOWN until the new process reports
+Dec 02 00:23:22.899                   lwfc.1609754                super      0  spawned lwfc_cell.door_f as pid 1720348 at SCHED_RR 20 (attempt 2)
+Dec 02 00:23:22.902                   lwfc.1720348               door_f*     0  process 1720348 stays root with its abilities denied and locked
+Dec 02 00:23:22.902                   lwfc.1720348               door_f      0  lwfc_cell.door_f 1720348 ready (RR20), 20 ms period
+Dec 02 00:23:29.127                   lwfc.1622047                   gw      0  lwfc_gw 1622047 stopping after 0 datagrams
+Dec 02 00:23:29.151                   lwfc.1622046           conveyor_b      0  lwfc_cell.conveyor_b 1622046 stopping
+Dec 02 00:23:29.173                   lwfc.1622045               lift_w      0  lwfc_cell.lift_w 1622045 stopping
+Dec 02 00:23:29.194                   lwfc.1720348               door_f      0  lwfc_cell.door_f 1720348 stopping
+Dec 02 00:23:29.215                   lwfc.1622043              traffic      0  lwfc_traffic 1622043 stopping after 510 ticks
+Dec 02 00:23:29.236                   lwfc.1609754                super      0  lwfc_super 1609754 stopped the set
