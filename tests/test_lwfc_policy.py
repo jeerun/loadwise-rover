@@ -36,6 +36,7 @@ Two parts need more than the sources:
     (GitHub CI has no SDP). They compile every variant twice, comparing the outputs with each other and the receipt,
     and repeat the compiler probes whose results the receipt records.
 """
+import bisect
 import collections
 import hashlib
 import json
@@ -226,20 +227,45 @@ PATH_LITERALS = {
     "runtime/lwfc/lwfc_super.cpp": (["/", "/"], 0),  # bin_dir + "/" + binary
     "runtime/lwfc/lwfc_traffic.cpp": (["/traffic.journal"], 0),  # run_dir + "/traffic.journal"
 }
-# Every other use of a sensitive name, file by file: a declaration or definition (TYPE name(...)), the name not followed
-# by "(", outside a member access, or a string literal that spells the name. None of these is the function: each is a
-# member function, variable, member or type of the same name. A new one, for example the address of a listed function
-# (&ThreadCtl), its name passed on, a call behind a macro word or an asm label, fails like a new call.
+# Every other use of a sensitive name, file by file, with the statement it stands in (comment-free, its literals
+# emptied, its white space collapsed): a declaration or definition (TYPE name(...)), the name not followed by "(", or a
+# string literal that spells the name. None of these is the function: each is a member function, variable, member or
+# type of the same name, which its statement shows. A new use, for example the address of a listed function
+# (&ThreadCtl), its name passed on, a call behind a macro word or an asm label, fails like a new call, and so does a
+# reviewed use that moves to another statement.
 NON_CALLS = {
-    "include/lwfc/cells.hpp": {"open": 4},  # door(): a local bool, the door is wanted open
-    "include/lwfc/qnx/qnx.hpp": {"open": 1},  # the definition of the member function qnx::NamedChannel::open
-    # order(): a local count of the orders not done; the definition of the traffic model's member function wait()
-    "include/lwfc/traffic.hpp": {"open": 3, "wait": 1},
-    # Args::bind, the --bind address; a local poll() timeout in ms named wait
-    "runtime/lwfc/lwfc_gw.cpp": {"bind": 1, "wait": 2},
-    "runtime/lwfc/lwfc_statusd.cpp": {"mount": 3},  # the resource manager's iofunc_mount_t named mount
-    # Args::bind; the type of the spawn attributes; the definition of main's lambda spawn; Child::spawns, a counter
-    "runtime/lwfc/lwfc_super.cpp": {"bind": 1, "posix_spawnattr_t": 1, "spawn": 1, "spawns": 1},
+    # door(): a local bool, the door is wanted open
+    "include/lwfc/cells.hpp": {"open": (
+        "bool open = want_ == Want::OPEN, close = want_ == Want::CLOSE;",
+        'else if (open) to(now, CellState::OPENING, "");',
+        'else if (open) to(now, CellState::OPENING, "");',
+        "if (jam_clear_since_ >= 0 && now - jam_clear_since_ >= t_.jam_clear_ms) "
+        'to(now, open ? CellState::OPEN_LOCKED : CellState::CLOSING, "");',
+    )},
+    # the definition of the member function qnx::NamedChannel::open
+    "include/lwfc/qnx/qnx.hpp": {"open": ("bool open(const char* name, unsigned flags) {",)},
+    "include/lwfc/traffic.hpp": {
+        # order(): a local count of the orders not done
+        "open": ("int open = 0;", "open += o.state != OrderState::DONE;",
+                 "if (open >= cfg_.max_orders || int(orders_.size()) >= cfg_.max_book) return {"),
+        # the definition of the traffic model's member function wait()
+        "wait": ("void wait(Vehicle& v, const std::string& reason, int on) {",),
+    },
+    "runtime/lwfc/lwfc_gw.cpp": {
+        "bind": ('std::string run, bind = "";',),  # Args::bind, the --bind address
+        # a local poll() timeout in ms named wait
+        "wait": ("int wait = int(std::max<Ms>(0, std::min<Ms>(next_status - qnx::mono_ms(), kStatusEveryMs)));",
+                 "int ready = poll(&pfd, 1, wait);"),
+    },
+    # the resource manager's iofunc_mount_t named mount
+    "runtime/lwfc/lwfc_statusd.cpp": {"mount": (
+        "static iofunc_mount_t mount{", "mount.funcs = &reader_funcs;", "attrs[k].mount = &mount;")},
+    "runtime/lwfc/lwfc_super.cpp": {
+        "bind": ('std::string run, bin_dir, run_dir, bind = "", port = "", user_text;',),  # Args::bind
+        "posix_spawnattr_t": ("posix_spawnattr_t attr;",),  # the type of the spawn attributes
+        "spawn": ("auto spawn = [&](Child& c) {",),  # the definition of main's lambda spawn
+        "spawns": ("int spawns = 0;",),  # Child::spawns, a counter
+    },
 }
 # Every use of an LWFC wrapper (WRAPPER), file by file: a new channel, client or member call, or a new call of
 # drop_root(), lock_abilities(), parent_of() or start_timer(), fails until the policy has been reviewed for it. Like
@@ -365,13 +391,13 @@ def decomment(text):
     return "".join(out)
 
 
-def cpp_code(text):
-    """C++ text without comments and #include lines, read as the compiler reads it (decomment): (the code with every
-    string literal replaced by "", the string literals, adjacent ones joined as the compiler joins them). A name must be
-    spelled as written: a backslash outside a literal (a universal character name) and the digraph %: (for # and ##)
-    are refused."""
+def scan(text):
+    """(code, literals) of C++ text: decomment() without its #include lines, every string literal replaced by "", and
+    the literals as [(position in code, text)], adjacent ones joined as the compiler joins them. A name must be spelled
+    as written: a backslash outside a literal (a universal character name) and the digraph %: (for # and ##) are
+    refused."""
     text = "\n".join("" if INCLUDE_LINE.match(line) else line for line in decomment(text).splitlines())
-    out, literals, i, n, joinable = [], [], 0, len(text), False
+    out, literals, size, i, n, joinable = [], [], 0, 0, len(text), False
     while i < n:
         c = text[i]
         if c == '"':
@@ -381,51 +407,80 @@ def cpp_code(text):
                 chars.append(text[j:j + step])
                 j += step
             if joinable:
-                literals[-1] += "".join(chars)
+                literals[-1] = (literals[-1][0], literals[-1][1] + "".join(chars))
             else:
-                literals.append("".join(chars))
+                literals.append((size, "".join(chars)))
                 out.append('""')
+                size += 2
             joinable, i = True, j + 1
         elif c == "'":
             j = i + 1
             while text[j] != "'":
                 j += 2 if text[j] == "\\" else 1
             out.append("' '")
+            size += 3
             joinable, i = False, j + 1
         else:
             need(c != "\\", "a backslash outside a literal (a universal character name), which this test cannot read")
             need(not text.startswith("%:", i), "the digraph %:, which this test cannot read")
             out.append(c)
+            size += 1
             joinable = joinable and c.isspace()
             i += 1
     return "".join(out), literals
 
 
+def cpp_code(text):
+    """C++ text without comments and #include lines, read as the compiler reads it (scan): (the code with every string
+    literal replaced by "", the string literals)."""
+    code, literals = scan(text)
+    return code, [s for _, s in literals]
+
+
+def statement_bounds(code):
+    """The places where the statements of code begin and end: after every ; { or } outside parentheses and brackets,
+    and around every directive line."""
+    bounds, depth = set(), 0
+    for m in re.finditer(r"^[ \t]*#.*$", code, re.M):
+        bounds.update((m.start(), m.end()))
+    for i, c in enumerate(code):
+        if c in "([":
+            depth += 1
+        elif c in ")]":
+            depth = max(0, depth - 1)
+        elif c in ";{}" and depth == 0:
+            bounds.add(i + 1)
+    return sorted(bounds)
+
+
+def statement_at(code, bounds, position):
+    """The statement of code that holds position, its white space collapsed."""
+    k = bisect.bisect_right(bounds, position)
+    start, end = (bounds[k - 1] if k else 0), (bounds[k] if k < len(bounds) else len(code))
+    return " ".join(code[start:end].split())
+
+
 def uses_in(code, literals=()):
-    """({function: calls}, {name: other uses}) of the sensitive names in code, so that every use of such a name is
-    counted once: as a call, or as another use. A name followed by "(" is a call, except right after a word that is not
-    in NOT_A_TYPE ("TYPE name(...)" declares or defines name, another use). A call of a lambda counts like any other
-    call, so a lambda named like a listed function is listed in CALLS with its reason (a call of the function itself
-    would otherwise hide among the lambda's calls). C++ file streams and file buffers count as the function "fstream",
-    since they open a path too. A string literal of literals that spells a sensitive name (an asm label, a weak
-    reference, a name for dlsym()) is another use of the name."""
-    calls, others = collections.Counter(), collections.Counter()
+    """({function: [positions of its calls]}, {name: [positions of its other uses]}) of the sensitive names in code, so
+    that every use of such a name is counted once: as a call, or as another use. A name followed by "(" is a call, except
+    right after a word that is not in NOT_A_TYPE ("TYPE name(...)" declares or defines name, another use). A call of a
+    lambda counts like any other call, so a lambda named like a listed function is listed in CALLS with its reason (a
+    call of the function itself would otherwise hide among the lambda's calls). C++ file streams and file buffers count
+    as the function "fstream", since they open a path too. A literal of [(position, text)] that spells a sensitive name
+    (an asm label, a weak reference, a name for dlsym()) is another use of the name."""
+    calls, others = collections.defaultdict(list), collections.defaultdict(list)
     for m in NAME.finditer(code):
         qualifier, name = m.groups()
         if not sensitive(name):
             continue
         before = re.search(r"(\w+)\s*$", code[max(0, m.start() - 64):m.start()])
         declared = not qualifier and before and before.group(1) not in NOT_A_TYPE
-        if FOLLOWED_BY_CALL.match(code, m.end()) and not declared:
-            calls[name] += 1
-        else:
-            others[name] += 1
-    streams = len(re.findall(r"\b(?:std::)?(?:basic_)?(?:[io]?fstream|filebuf)\b", code))
-    if streams:
-        calls["fstream"] += streams
-    for literal in literals:
+        (calls if FOLLOWED_BY_CALL.match(code, m.end()) and not declared else others)[name].append(m.start(2))
+    for m in re.finditer(r"\b(?:std::)?(?:basic_)?(?:[io]?fstream|filebuf)\b", code):
+        calls["fstream"].append(m.start())
+    for position, literal in literals:
         if re.fullmatch(r"\w+", literal) and sensitive(literal):
-            others[literal] += 1
+            others[literal].append(position)
     return dict(calls), dict(others)
 
 
@@ -540,20 +595,22 @@ def path_literals(literals):
 
 
 def inventory(sources):
-    """The calls, the other uses of sensitive names, the uses of the LWFC wrappers and the path literals of {file: C++
-    text}, in the form of CALLS, NON_CALLS, WRAPPERS and PATH_LITERALS."""
+    """The calls ({file: {function: count}}), the other uses with their statements ({file: {name: [statement]}}), the
+    uses of the LWFC wrappers and the path literals of {file: C++ text}, in the form of CALLS, NON_CALLS, WRAPPERS and
+    PATH_LITERALS."""
     calls, others, wrappers, paths = {}, {}, {}, {}
     for name, text in sorted(sources.items()):
-        code, literals = cpp_code(text)
+        code, literals = scan(text)
         called, used = uses_in(code, literals)
         if called:
-            calls[name] = called
+            calls[name] = {function: len(at) for function, at in called.items()}
         if used:
-            others[name] = used
+            bounds = statement_bounds(code)
+            others[name] = {u: sorted(statement_at(code, bounds, p) for p in at) for u, at in used.items()}
         wrapped = wrapper_uses(code)
         if wrapped:
             wrappers[name] = wrapped
-        bare, rest = path_literals(literals)
+        bare, rest = path_literals([s for _, s in literals])
         if bare or rest:
             paths[name] = (bare, rest)
     return calls, others, wrappers, paths
@@ -573,10 +630,14 @@ def inventory_problems(sources):
     for name in sorted(set(others) | set(NON_CALLS)):
         have, want = others.get(name, {}), NON_CALLS.get(name, {})
         for used in sorted(set(have) | set(want)):
-            if have.get(used, 0) != want.get(used, 0):
-                found.append("%s uses the name %s %d time(s) other than in a call, the reviewed inventory lists %d: if it is "
-                             "the function (its address, an alias, a declaration, a literal that spells it), review the "
-                             "policy for it; then NON_CALLS" % (name, used, have.get(used, 0), want.get(used, 0)))
+            new = collections.Counter(have.get(used, ())) - collections.Counter(want.get(used, ()))
+            gone = collections.Counter(want.get(used, ())) - collections.Counter(have.get(used, ()))
+            if new or gone:
+                found.append("%s uses the name %s %d time(s) other than in a call, the reviewed inventory lists %d (not "
+                             "reviewed: %s; reviewed but gone: %s): if it is the function (its address, an alias, a "
+                             "declaration, a literal that spells it), review the policy for it; then NON_CALLS"
+                             % (name, used, len(have.get(used, ())), len(want.get(used, ())), sorted(new.elements()),
+                                sorted(gone.elements())))
     for name in sorted(set(wrappers) | set(WRAPPERS)):
         have, want = wrappers.get(name, {}), WRAPPERS.get(name, {})
         for wrapper in sorted(set(have) | set(want)):
@@ -1287,8 +1348,8 @@ class Negative(unittest.TestCase):
         """The changes that passed the check in the second confirmation review of lwfc/policy-floor, made to in-memory
         copies of the sources: code after a comment that ends on a line starting with #include, an #include after or
         inside a comment, a listed function under another name (a namespace alias, a using-directive, an asm label, a
-        weak reference, #pragma weak), new uses of the LWFC wrappers, and a macro that changes a pinned priority or a
-        checked spawn flag. The check names each."""
+        weak reference, #pragma weak), new uses of the LWFC wrappers, a macro that changes a pinned priority or a checked
+        spawn flag, and uses of a name moved to another statement, their number unchanged. The check names each."""
         c = code()
         anchor = "    const int mlock_rc = qnx::lock_memory();"
         main = "int main(int argc, char** argv) {"
@@ -1353,6 +1414,13 @@ class Negative(unittest.TestCase):
             (((sup, wait_h, wait_h + "\n\nconstexpr auto kLwfcSigDef = POSIX_SPAWN_SETSIGDEF;\n#undef POSIX_SPAWN_SETSIGDEF\n"
                                      "#define POSIX_SPAWN_SETSIGDEF (kLwfcSigDef | POSIX_SPAWN_SETSID)"),),
              (sup + ": the macros differ from the reviewed ones",)),
+            # the three uses of mount in lwfc_statusd moved to another statement, their number unchanged
+            (((statusd, "    static iofunc_mount_t mount{};", "    static iofunc_mount_t mnt{};"),
+              (statusd, "    mount.funcs = &reader_funcs;", "    mnt.funcs = &reader_funcs;"),
+              (statusd, "        attrs[k].mount = &mount;", "        attrs[k].mount = &mnt;"),
+              (statusd, anchor, "    { void* const m[] = {(void*)&::mount, (void*)&::mount, (void*)&::mount}; (void)m; }\n"
+                                + anchor)),
+             (statusd + " uses the name mount 3 time(s) other than in a call, the reviewed inventory lists 3",)),
         )
         for edits, expected in cases:
             with self.subTest(change=edits[-1][2]):
