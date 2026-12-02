@@ -1,0 +1,81 @@
+# LWFC security policy, per-role variant (P2). QNX SDP 8.0 security policy language.
+#
+# Status: designed and compiled on the host; never pushed to a guest; enforcement not tested.
+# Receipt, threat model and limits: results/lwfc-policy/README.md. tests/test_lwfc_policy.py reads the unchanged
+# sources and fails when a rule here has no counterpart in the code or a connection in the code has no rule.
+#
+# One type per process role: the role name of include/lwfc/qnx/msg.hpp (role_names, and lwfc_super) with "." replaced
+# by "_" and "_t" appended. The derive name of a role is its role name without "lwfc_", with "." replaced by "_".
+#
+# Intended route (none of it has run): an image built with mkqnximage --secpol=no, this file compiled immutable,
+# placed at /proc/boot/secpol.bin and pushed with secpolpush before the set starts; lwfc_super started with
+# on -T lwfc_super_t; every child spawned into its role type with secpol_posix_spawnattr_settypeid() and the
+# derive_type rules below. That spawn call does not exist: the registered lwfc_super calls posix_spawn() without a
+# type, so under this file every child would inherit lwfc_super_t and could not attach its name or its paths. The
+# unchanged ELFs can use lwfc-single.secpol only.
+#
+# Outside this policy: processes without a type (type 0: every service started before the push, the root console and
+# the SSH shells) keep root's default abilities, channel_connect and settypeid included. This file has no rule for
+# type default, so after a push no untyped process may attach a path or make a procmgr link (P2);
+# default-permissive.secpol (P1) adds those two rules back. Abilities are granted to root only (no nonroot): every
+# registered run ran the set as uid 0.
+
+attribute lwfc_set;
+type lwfc_super_t, lwfc_set;
+type lwfc_traffic_t, lwfc_set;
+type lwfc_cell_door_f_t, lwfc_set;
+type lwfc_cell_lift_w_t, lwfc_set;
+type lwfc_cell_conveyor_b_t, lwfc_set;
+type lwfc_gw_t, lwfc_set;
+type lwfc_statusd_t, lwfc_set;
+
+# ---- abilities --------------------------------------------------------------------------------------------------
+# Every process: the dynamic loader maps its shared libraries (qnx::lock_abilities keeps PROT_EXEC and MAP_FIXED for
+# it), and qnx::lock_memory() calls mlockall().
+allow lwfc_set self:ability { prot_exec map_fixed mem_lock };
+
+# lwfc_super: posix_spawn() of the static table (include/lwfc/qnx/supervision.hpp) with POSIX_SPAWN_SETPGROUP, each
+# child into its role type. Its own LOCKDOWN keeps SETTYPEID; none of the root abilities it denies is granted here.
+allow lwfc_super_t self:ability {
+    spawn
+    pgrp
+    settypeid: lwfc_traffic_t, lwfc_cell_door_f_t, lwfc_cell_lift_w_t, lwfc_cell_conveyor_b_t, lwfc_gw_t, lwfc_statusd_t
+};
+derive_type lwfc_super_t traffic lwfc_traffic_t;
+derive_type lwfc_super_t cell_door_f lwfc_cell_door_f_t;
+derive_type lwfc_super_t cell_lift_w lwfc_cell_lift_w_t;
+derive_type lwfc_super_t cell_conveyor_b lwfc_cell_conveyor_b_t;
+derive_type lwfc_super_t gw lwfc_gw_t;
+derive_type lwfc_super_t statusd lwfc_statusd_t;
+
+# The named servers: qnx::NamedChannel creates a public channel (no _NTO_CHF_PRIVATE) and calls name_attach(), which
+# needs no pathspace ability.
+allow { lwfc_traffic_t lwfc_cell_door_f_t lwfc_cell_lift_w_t lwfc_cell_conveyor_b_t } self:ability { public_channel };
+# The resource manager: dispatch_create() makes a public channel, and resmgr_attach() adds its /dev/lwfc paths.
+allow lwfc_statusd_t self:ability { public_channel pathspace };
+# lwfc_gw creates no channel and binds an unprivileged UDP port: nothing beyond lwfc_set.
+
+# ---- path space -------------------------------------------------------------------------------------------------
+# name_attach() registers /dev/name/local/<name>. The rules carry no file-type prefix, so each covers _FTYPE_ANY;
+# lwfc_statusd calls resmgr_attach() with _FTYPE_ANY.
+allow_attach lwfc_traffic_t /dev/name/local/lwfc_traffic;
+allow_attach lwfc_cell_door_f_t /dev/name/local/lwfc_cell_door_f;
+allow_attach lwfc_cell_lift_w_t /dev/name/local/lwfc_cell_lift_w;
+allow_attach lwfc_cell_conveyor_b_t /dev/name/local/lwfc_cell_conveyor_b;
+allow_attach lwfc_statusd_t {
+    /dev/lwfc/fleet
+    /dev/lwfc/cells
+    /dev/lwfc/orders
+    /dev/lwfc/control
+};
+
+# ---- channels ---------------------------------------------------------------------------------------------------
+# Every client goes through qnx::Client (name_open, then MsgSend under TimerTimeout). Nothing else connects to an LWFC
+# channel: lwfc_super's own channel is _NTO_CHF_PRIVATE, and the timer side channels and lwfc_statusd's
+# message_connect() connect a process to its own channel, which needs no rule. Channels of untyped system servers
+# (procnto for /proc and /dev/name, slogger2, io-sock, the file system of the run folder) have type default, which
+# any type may connect to.
+allow lwfc_super_t lwfc_traffic_t:channel connect;
+allow { lwfc_cell_door_f_t lwfc_cell_lift_w_t lwfc_cell_conveyor_b_t } lwfc_traffic_t:channel connect;
+allow lwfc_gw_t { lwfc_traffic_t lwfc_cell_door_f_t lwfc_cell_lift_w_t lwfc_cell_conveyor_b_t }:channel connect;
+allow lwfc_statusd_t lwfc_traffic_t:channel connect;

@@ -1,0 +1,381 @@
+{
+  "schema": "loadwise-lwfc-policy-compile/1",
+  "status": "designed and compiled on the host; never pushed to a guest; enforcement not tested",
+  "evidence": "Host only: the Windows build host compiled the policy text with the QNX SDP 8.0 secpolcompile. No QNX guest was contacted; nothing was pushed to, started on or measured on a QNX target.",
+  "created_utc": "2026-12-01T19:33:49Z",
+  "clock": "host UTC (the build host's wall clock); no QNX or plant time appears here",
+  "host": {
+    "platform": "win32",
+    "python": "3.12.10"
+  },
+  "environment": {
+    "QNX_HOST": "not set",
+    "QNX_TARGET": "not set",
+    "QNX_CONFIGURATION": "not set"
+  },
+  "tool": {
+    "name": "secpolcompile",
+    "found_by": "the default SDP 8.0 folder in the home folder",
+    "bytes": 859498,
+    "sha256": "a4fd116353bfdbd33afccc752ad3f8c44ce1dc63b8cc609231c46ca70caddba1",
+    "file": "host/win64/x86_64/usr/bin/secpolcompile.exe",
+    "package": {
+      "id": "com.qnx.qnx800.host.win.x86_64.secpol",
+      "version": "0.6.0.06031T202610011839L",
+      "build_version": "8.0.6031",
+      "marketing_version": "8.0 Build 6031 - October 1, 2026"
+    },
+    "package_size_matches": true,
+    "package_sha512_matches": true
+  },
+  "licence_check": "passed: every compile below got past the licence check (exit 129-133 would stop the receipt)",
+  "procedure": "Each variant was compiled twice. Each compile ran in a new temporary folder that held only LF copies of the variant's sources, with argv as recorded ({out} written there); the outputs were hashed and the folder deleted. No compiled policy is kept or committed.",
+  "sources": {
+    "runtime/lwfc/policy/lwfc.secpol": {
+      "bytes_lf": 5165,
+      "sha256_lf": "cad9ff271e917d0dd12b5b81559b5a66265b9c403bb368142831c12a53e931f4"
+    },
+    "runtime/lwfc/policy/lwfc-single.secpol": {
+      "bytes_lf": 2814,
+      "sha256_lf": "f4a86986c1772b7decbdc8455cf52979e85f6ee907d27c115acf8c821eb7a0d4"
+    },
+    "runtime/lwfc/policy/default-permissive.secpol": {
+      "bytes_lf": 958,
+      "sha256_lf": "04669acff3ad15e3fe72952942c7a3811d670d17f47b17900c02ab67dce3c3fd"
+    }
+  },
+  "variants": [
+    {
+      "id": "p2-per-role",
+      "sources": [
+        "runtime/lwfc/policy/lwfc.secpol"
+      ],
+      "mutable": false,
+      "argv": [
+        "secpolcompile",
+        "-o",
+        "p2-per-role.bin",
+        "lwfc.secpol"
+      ],
+      "compiles": [
+        {
+          "exit": 0,
+          "stdout": "",
+          "stderr": "",
+          "bytes": 1600,
+          "sha256": "c16534ffb531fc2daf0e66c722832b64eb49f56c6490fd63670c478bd13221ad"
+        },
+        {
+          "exit": 0,
+          "stdout": "",
+          "stderr": "",
+          "bytes": 1600,
+          "sha256": "c16534ffb531fc2daf0e66c722832b64eb49f56c6490fd63670c478bd13221ad"
+        }
+      ],
+      "identical": true,
+      "bytes": 1600,
+      "sha256": "c16534ffb531fc2daf0e66c722832b64eb49f56c6490fd63670c478bd13221ad"
+    },
+    {
+      "id": "p1-per-role",
+      "sources": [
+        "runtime/lwfc/policy/default-permissive.secpol",
+        "runtime/lwfc/policy/lwfc.secpol"
+      ],
+      "mutable": false,
+      "argv": [
+        "secpolcompile",
+        "-o",
+        "p1-per-role.bin",
+        "default-permissive.secpol",
+        "lwfc.secpol"
+      ],
+      "compiles": [
+        {
+          "exit": 0,
+          "stdout": "",
+          "stderr": "",
+          "bytes": 1728,
+          "sha256": "4330b13c0a5c09c6ccada8b0a7f03ea0b51920669751d046d9fe7b6c9ee3214c"
+        },
+        {
+          "exit": 0,
+          "stdout": "",
+          "stderr": "",
+          "bytes": 1728,
+          "sha256": "4330b13c0a5c09c6ccada8b0a7f03ea0b51920669751d046d9fe7b6c9ee3214c"
+        }
+      ],
+      "identical": true,
+      "bytes": 1728,
+      "sha256": "4330b13c0a5c09c6ccada8b0a7f03ea0b51920669751d046d9fe7b6c9ee3214c"
+    },
+    {
+      "id": "p2-single",
+      "sources": [
+        "runtime/lwfc/policy/lwfc-single.secpol"
+      ],
+      "mutable": false,
+      "argv": [
+        "secpolcompile",
+        "-o",
+        "p2-single.bin",
+        "lwfc-single.secpol"
+      ],
+      "compiles": [
+        {
+          "exit": 0,
+          "stdout": "",
+          "stderr": "",
+          "bytes": 640,
+          "sha256": "735e3803ce6ed980eb0c2f6db67434384de3dcc538bdee3e312c385cbdba5107"
+        },
+        {
+          "exit": 0,
+          "stdout": "",
+          "stderr": "",
+          "bytes": 640,
+          "sha256": "735e3803ce6ed980eb0c2f6db67434384de3dcc538bdee3e312c385cbdba5107"
+        }
+      ],
+      "identical": true,
+      "bytes": 640,
+      "sha256": "735e3803ce6ed980eb0c2f6db67434384de3dcc538bdee3e312c385cbdba5107"
+    },
+    {
+      "id": "p1-single",
+      "sources": [
+        "runtime/lwfc/policy/default-permissive.secpol",
+        "runtime/lwfc/policy/lwfc-single.secpol"
+      ],
+      "mutable": false,
+      "argv": [
+        "secpolcompile",
+        "-o",
+        "p1-single.bin",
+        "default-permissive.secpol",
+        "lwfc-single.secpol"
+      ],
+      "compiles": [
+        {
+          "exit": 0,
+          "stdout": "",
+          "stderr": "",
+          "bytes": 768,
+          "sha256": "edc94d0297b2e1d3165243c46513c1704338d34b77efb5ad1205df6607a5750b"
+        },
+        {
+          "exit": 0,
+          "stdout": "",
+          "stderr": "",
+          "bytes": 768,
+          "sha256": "edc94d0297b2e1d3165243c46513c1704338d34b77efb5ad1205df6607a5750b"
+        }
+      ],
+      "identical": true,
+      "bytes": 768,
+      "sha256": "edc94d0297b2e1d3165243c46513c1704338d34b77efb5ad1205df6607a5750b"
+    },
+    {
+      "id": "p2-per-role-mutable",
+      "sources": [
+        "runtime/lwfc/policy/lwfc.secpol"
+      ],
+      "mutable": true,
+      "argv": [
+        "secpolcompile",
+        "-m",
+        "-o",
+        "p2-per-role-mutable.bin",
+        "lwfc.secpol"
+      ],
+      "compiles": [
+        {
+          "exit": 0,
+          "stdout": "",
+          "stderr": "",
+          "bytes": 1600,
+          "sha256": "3b8bcd08d60d1fb308452f8ffed7583334b4ee00e52a20f1fc7674e0845de1e1"
+        },
+        {
+          "exit": 0,
+          "stdout": "",
+          "stderr": "",
+          "bytes": 1600,
+          "sha256": "3b8bcd08d60d1fb308452f8ffed7583334b4ee00e52a20f1fc7674e0845de1e1"
+        }
+      ],
+      "identical": true,
+      "bytes": 1600,
+      "sha256": "3b8bcd08d60d1fb308452f8ffed7583334b4ee00e52a20f1fc7674e0845de1e1"
+    },
+    {
+      "id": "p1-per-role-mutable",
+      "sources": [
+        "runtime/lwfc/policy/default-permissive.secpol",
+        "runtime/lwfc/policy/lwfc.secpol"
+      ],
+      "mutable": true,
+      "argv": [
+        "secpolcompile",
+        "-m",
+        "-o",
+        "p1-per-role-mutable.bin",
+        "default-permissive.secpol",
+        "lwfc.secpol"
+      ],
+      "compiles": [
+        {
+          "exit": 0,
+          "stdout": "",
+          "stderr": "",
+          "bytes": 1728,
+          "sha256": "6ab829e5782365fe23ecbc478163a4016febf8777480b50738ae9699fd0707c8"
+        },
+        {
+          "exit": 0,
+          "stdout": "",
+          "stderr": "",
+          "bytes": 1728,
+          "sha256": "6ab829e5782365fe23ecbc478163a4016febf8777480b50738ae9699fd0707c8"
+        }
+      ],
+      "identical": true,
+      "bytes": 1728,
+      "sha256": "6ab829e5782365fe23ecbc478163a4016febf8777480b50738ae9699fd0707c8"
+    },
+    {
+      "id": "p2-single-mutable",
+      "sources": [
+        "runtime/lwfc/policy/lwfc-single.secpol"
+      ],
+      "mutable": true,
+      "argv": [
+        "secpolcompile",
+        "-m",
+        "-o",
+        "p2-single-mutable.bin",
+        "lwfc-single.secpol"
+      ],
+      "compiles": [
+        {
+          "exit": 0,
+          "stdout": "",
+          "stderr": "",
+          "bytes": 640,
+          "sha256": "bd6f96f2f6870e08ce1263425668f2a8d29f68834c2c4b1479adb732a1990ef8"
+        },
+        {
+          "exit": 0,
+          "stdout": "",
+          "stderr": "",
+          "bytes": 640,
+          "sha256": "bd6f96f2f6870e08ce1263425668f2a8d29f68834c2c4b1479adb732a1990ef8"
+        }
+      ],
+      "identical": true,
+      "bytes": 640,
+      "sha256": "bd6f96f2f6870e08ce1263425668f2a8d29f68834c2c4b1479adb732a1990ef8"
+    },
+    {
+      "id": "p1-single-mutable",
+      "sources": [
+        "runtime/lwfc/policy/default-permissive.secpol",
+        "runtime/lwfc/policy/lwfc-single.secpol"
+      ],
+      "mutable": true,
+      "argv": [
+        "secpolcompile",
+        "-m",
+        "-o",
+        "p1-single-mutable.bin",
+        "default-permissive.secpol",
+        "lwfc-single.secpol"
+      ],
+      "compiles": [
+        {
+          "exit": 0,
+          "stdout": "",
+          "stderr": "",
+          "bytes": 768,
+          "sha256": "93735841e2b1d22176e626213918ae6dcf18efe03b60ca0e4c8bc1ad836838eb"
+        },
+        {
+          "exit": 0,
+          "stdout": "",
+          "stderr": "",
+          "bytes": 768,
+          "sha256": "93735841e2b1d22176e626213918ae6dcf18efe03b60ca0e4c8bc1ad836838eb"
+        }
+      ],
+      "identical": true,
+      "bytes": 768,
+      "sha256": "93735841e2b1d22176e626213918ae6dcf18efe03b60ca0e4c8bc1ad836838eb"
+    }
+  ],
+  "observations": {
+    "name-prefix": {
+      "source": "type probe_t;\nallow_attach probe_t name:/dev/name/local/probe;\n",
+      "argv": [
+        "secpolcompile",
+        "probe.secpol"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "probe.secpol:2:22: error: unknown prefix 'name:'\n1 error, 0 warnings\n"
+    },
+    "name-plus-prefix": {
+      "source": "type probe_t;\nallow_attach probe_t name+:/dev/name/local/probe;\n",
+      "argv": [
+        "secpolcompile",
+        "probe.secpol"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "probe.secpol:2:22: error: unknown prefix 'name+:'\n1 error, 0 warnings\n"
+    },
+    "crlf-source": {
+      "note": "lwfc.secpol with CRLF line endings instead of LF",
+      "argv": [
+        "secpolcompile",
+        "-o",
+        "crlf.bin",
+        "lwfc.secpol"
+      ],
+      "same_sha256_as": "p2-per-role",
+      "same": true,
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "bytes": 1600,
+      "sha256": "c16534ffb531fc2daf0e66c722832b64eb49f56c6490fd63670c478bd13221ad"
+    },
+    "addon-last": {
+      "note": "the add-on compiled after lwfc.secpol instead of before",
+      "argv": [
+        "secpolcompile",
+        "-o",
+        "late.bin",
+        "lwfc.secpol",
+        "default-permissive.secpol"
+      ],
+      "same_sha256_as": "p1-per-role",
+      "same": false,
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "bytes": 1728,
+      "sha256": "26f09de75d65cedeb6025cded7122482d46012c8071d31358f042ffc3edaabf7"
+    }
+  },
+  "not_done": [
+    "never pushed to a guest: no secpolpush, no /proc/boot/secpol.bin on any QNX system",
+    "enforcement not tested: no connection, attach or ability was refused or granted by a policy",
+    "the compiled policies are not in the repository; only their digests are"
+  ],
+  "checked_by": [
+    "tests/test_lwfc_policy.py",
+    "python runtime/lwfc/policy/compile_policy.py --check"
+  ]
+}

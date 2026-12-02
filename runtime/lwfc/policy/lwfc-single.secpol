@@ -1,0 +1,52 @@
+# LWFC security policy, single-type variant (P2). QNX SDP 8.0 security policy language.
+#
+# Status: designed and compiled on the host; never pushed to a guest; enforcement not tested.
+# Receipt, threat model and limits: results/lwfc-policy/README.md. tests/test_lwfc_policy.py reads the unchanged
+# sources and fails when a rule here has no counterpart in the code or a connection in the code has no rule.
+#
+# The variant for the unchanged, registered ELFs: start lwfc_super with on -T lwfc_t. lwfc_super calls posix_spawn()
+# without a type, so every child inherits lwfc_t. The kernel would then confine the set as a whole, with no
+# separation between roles: every LWFC process holds the union of the abilities, attach rules and connect rules of
+# lwfc.secpol, and any LWFC process may connect to any other LWFC process's channel.
+#
+# Outside this policy: processes without a type (type 0: every service started before the push, the root console and
+# the SSH shells) keep root's default abilities, channel_connect and settypeid included. This file has no rule for
+# type default, so after a push no untyped process may attach a path or make a procmgr link (P2);
+# default-permissive.secpol (P1) adds those two rules back. Abilities are granted to root only (no nonroot): every
+# registered run ran the set as uid 0.
+
+type lwfc_t;
+
+# ---- abilities --------------------------------------------------------------------------------------------------
+allow lwfc_t self:ability {
+    # every process: the dynamic loader (qnx::lock_abilities keeps PROT_EXEC and MAP_FIXED) and mlockall()
+    prot_exec
+    map_fixed
+    mem_lock
+    # lwfc_super: posix_spawn() with POSIX_SPAWN_SETPGROUP; its LOCKDOWN keeps SETTYPEID, which the System Security
+    # Guide ties to spawning, so the range names the one type a child can have here
+    spawn
+    pgrp
+    settypeid: lwfc_t
+    # lwfc_traffic and the cells (qnx::NamedChannel, name_attach) and lwfc_statusd (dispatch_create)
+    public_channel
+    # lwfc_statusd: resmgr_attach() of its /dev/lwfc paths
+    pathspace
+};
+
+# ---- path space -------------------------------------------------------------------------------------------------
+# name_attach() of lwfc_traffic and of each cell, and resmgr_attach() of lwfc_statusd (_FTYPE_ANY, no prefix).
+allow_attach lwfc_t {
+    /dev/name/local/lwfc_traffic
+    /dev/name/local/lwfc_cell_door_f
+    /dev/name/local/lwfc_cell_lift_w
+    /dev/name/local/lwfc_cell_conveyor_b
+    /dev/lwfc/fleet
+    /dev/lwfc/cells
+    /dev/lwfc/orders
+    /dev/lwfc/control
+};
+
+# ---- channels ---------------------------------------------------------------------------------------------------
+# lwfc_super, the cells, lwfc_gw and lwfc_statusd to lwfc_traffic, and lwfc_gw to the cells: all lwfc_t to lwfc_t.
+allow lwfc_t self:channel connect;
