@@ -63,6 +63,8 @@ jobs:
             results/endurance-v2/west-apron-study
             results/endurance-v2/west-freight-transfer
             results/lwfc
+            results/lwfc-policy
+            results/lwfc-dev-guest
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -113,6 +115,18 @@ jobs:
           python runtime/lwfc/build_lwfc.py --host
           python -m unittest discover -s tests -p "test_lwfc_*.py" -v
           python -m unittest -v scripts.test_recheck_lwfc_pilots
+      - name: Check the LWFC security-policy records offline (policy floor and development guest; demonstration, not registered; no guest, no SDP)
+        run: |
+          # results/lwfc-policy (in the sparse checkout above) lets tests/test_lwfc_policy.py, run by the LWFC step,
+          # check the policy floor's receipt and README as well as its sources; its compile check needs the QNX SDP and
+          # skips here. results/lwfc-dev-guest holds the redacted records of the policy development guest session
+          # (seven policy pushes, checkpoint A, smoke-1, smoke-2, control-1). check_dev_guest.py chains every policy
+          # reading along that session's timeline, binds every README figure to the files and fails on addresses,
+          # link-layer identifiers, workstation paths, fingerprints and key material; its recompile of the pushed
+          # policies needs the SDP and is reported as skipped. --negative requires each tampered copy to fail.
+          (cd results/lwfc-dev-guest && sha256sum --check --quiet SHA256SUMS)
+          python runtime/lwfc/image/check_dev_guest.py --check
+          python runtime/lwfc/image/check_dev_guest.py --negative
       - name: Preserve finite-plant diagnostics when a core check fails
         if: failure()
         uses: actions/upload-artifact@v4
@@ -411,6 +425,19 @@ jobs:
             shift-f-stale-vobs-20261201t130733z shift-f-door-obstruction-20261201t131038z shift-f-forged-20261201t131342z \
             --negative shift-a-20261201t120305z --negative shift-f-traffic-kill-20261201t122225z \
             --negative shift-a-20261201t124203z --negative shift-f-gw-kill-20261201t130428z
+      - name: Check the LWFC film record that the edit's --check leaves out (host only; no ffmpeg, no guest)
+        run: |
+          # results/lwfc/film: the traffic-kill run's film-source page against source/pages.json and the take receipts,
+          # both SHA256SUMS lists and that each lists every file, the living-document marker, the known limits and the
+          # paragraph on the cut tags of the film README (each number, in digits or words, and each quotation in them
+          # must lie inside a statement derived from the film's record and the cited files), and the after-review records
+          # against operator_ui/check_factory_control.mjs; --negative requires each tampered in-memory copy to fail. This
+          # job checks out depth 1, so the film's build commit is not in the clone: the two provenance steps are skipped
+          # and the report says why. The unit test needs only HEAD. The film itself, its captions and the edit's digests
+          # are checked by the kit step (lwfc_film_evidence); scripts/capture_lwfc_edit.py --check needs ffmpeg and
+          # ffprobe and does not run in CI.
+          python -m scripts.check_lwfc_film --check --negative
+          python -m unittest -v scripts.test_check_lwfc_film
       - name: Verify the offline page sweep, the five-minute judge path and the published-release record
         run: |
           # The Factory Control page replays a recorded LWFC guest run; its browser check compared it with the run's raw files.

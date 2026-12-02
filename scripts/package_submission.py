@@ -72,7 +72,10 @@ CORE_EVIDENCE_DIRS = ("results/native-recheck-20261124/", "results/qnx-route-obs
 # (plan, registered runs, pilots, campaign, frozen replay core, sources and tests), about 14 MB.
 FACTORY_CONTROL = "submission/Factory-Control.html"
 FACTORY_CONTROL_RECEIPT = "results/lwfc/web/factory-control.json"
-LWFC_DIRS = ("results/lwfc/", "runtime/lwfc/", "include/lwfc/", "tests/lwfc/")
+# results/lwfc-policy/ holds the policy floor's compile receipt and README, results/lwfc-dev-guest/ the records of the
+# policy development guest session (demonstration, not registered); runtime/lwfc/ holds their texts and checkers.
+LWFC_DIRS = ("results/lwfc/", "runtime/lwfc/", "include/lwfc/", "tests/lwfc/", "results/lwfc-policy/",
+             "results/lwfc-dev-guest/")
 # The film of three registered LWFC runs, shift-a and two of shift-f (scripts/capture_lwfc_edit.py); not the recommended
 # film until the owner says so.
 LWFC_FILM = "LoadWise-Factory-Control"
@@ -660,10 +663,12 @@ def expanded_assets(archive,prefix=""):
             studio_code+=tuple("submission/"+film+ext for ext in (".mp4",".json",".srt"))+(producer,)
     if prefix+"submission/"+LWFC_FILM+".mp4" in archive.namelist():
         # The LWFC film's recorder, page wrapper, the edit's imports, the startup snippet it quotes and the check of what the
-        # edit's --check leaves out; its takes, figure table and receipts are under results/lwfc/ (LWFC_DIRS).
+        # edit's --check leaves out, with its unit test; its takes, figure table and receipts are under results/lwfc/
+        # (LWFC_DIRS).
         studio_code+=("operator_ui/capture_lwfc_film.mjs","operator_ui/export_lwfc_film_pages.py","scripts/capture_dispatch_edit.py",
                       "scripts/capture_endurance_film.py","operator_ui/narrate.ps1","runtime/image/post_start.custom",
-                      *(name for name in ("scripts/check_lwfc_film.py",) if prefix+name in archive.namelist()))
+                      *(name for name in ("scripts/check_lwfc_film.py","scripts/test_check_lwfc_film.py")
+                        if prefix+name in archive.namelist()))
     if prefix+"operator_ui/square_fleet_cargo.py" in archive.namelist():
         studio_code+=("operator_ui/square_fleet_cargo.py","operator_ui/static/square_fleet_orders.js",
                       "operator_ui/check_fleet_orders.mjs")

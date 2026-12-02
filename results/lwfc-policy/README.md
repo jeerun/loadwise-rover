@@ -2,6 +2,8 @@
 
 **Status: designed and compiled on the host; never pushed to a guest; enforcement not tested.**
 
+> **After this receipt.** The status line above and the paragraph below describe the policy floor as its compile receipt recorded it, and the receipt-bound files keep that wording. Later, on the separate policy development guest `loadwise-lwfc-dev`, the guest-session owner pushed this floor's `p1-single-mutable` build at runtime (the same bytes as the receipt's) and then, with development add-ons, ran the unchanged registered ELFs under `on -T lwfc_t` with the kernel enforcing the policy. That guest is a demonstration, not registered evidence: [its session records](../lwfc-dev-guest/README.md) and [the development shifts under the policy](../lwfc-policy-shift/README.md). It also showed that a policy pushed to a `--secpol=no` image needs an add-on for sshd's privilege separation, and that this floor has no rule for io-sock's `network/jailroot`, which `lwfc_gw` needs to open its socket. The registered LWFC runs still ran without any security policy.
+
 Host evidence only. The Windows build host compiled a QNX 8.0 security policy for the LWFC process set with the SDP's `secpolcompile`. No QNX guest was contacted, no policy was pushed anywhere, and nothing in this folder was started or measured on a QNX target. The registered LWFC runs ([plan and runs](../lwfc/README.md)) ran without any security policy and remain the evidence for the control behaviour; this folder changes none of their files. No security policy is enforced on any LoadWise guest.
 
 ## What exists
