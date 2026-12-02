@@ -10,8 +10,11 @@ results/lwfc/plan.json is refused; the snippets and prepared.json are written as
 are exactly the specified ones (never --secpol=open or secure); each check of the generated files fails the build on
 its own fault; --dry-run runs and writes nothing; the owner
 configuration loads with runtime/lwfc/guest.py's own Guest; the push takes the policy id from the compiled file, checks
-the declaration against it, records every command with redacted output and requires secpol -Q to report that id; and no
-printed or written file names an address except the owner configuration. Host test, standard library only:
+the declaration against it, records every command with redacted output and requires secpol -Q to report that id; an ssh
+or scp exit 255 reads as a failed SSH login, which stops the push before secpolpush and, after it, is recorded as a
+push whose policy could not be read back (the development guest's records in results/lwfc-dev-guest/pushes read the
+same way); and no printed or written file names an address except the owner configuration. Host test, standard library
+only:
 
   python -m unittest discover -s tests -p test_lwfc_image.py -v
 """
@@ -88,6 +91,7 @@ class FakeSystem:
         self.link_exit = 0
         self.timeout_on = None
         self.corrupt_readback = False
+        self.scp_exit = {}  # "put" or "get": that scp's exit status (raised as CalledProcessError when check=True)
         self.getip = (0, ADDRESS + "\n")
         self.faults = {}
         self.build_output = "Generating output/build/ifs.build\nBuilding disk\n"
@@ -202,13 +206,19 @@ class FakeSystem:
     def scp(self, argv, kw):
         source, destination = argv[-2], argv[-1]
         prefix = "root@%s:" % ADDRESS
-        if destination.startswith(prefix):
+        direction = "put" if destination.startswith(prefix) else "get" if source.startswith(prefix) else None
+        if direction is None:
+            raise AssertionError("scp without the guest: %r" % (argv,))
+        code = self.scp_exit.get(direction, 0)
+        if code:
+            if kw.get("check"):
+                raise subprocess.CalledProcessError(code, argv)
+            return subprocess.CompletedProcess(argv, code, b"", b"")
+        if direction == "put":
             self.guest_files[destination[len(prefix):]] = Path(source).read_bytes()
-        elif source.startswith(prefix):
+        else:
             data = self.guest_files[source[len(prefix):]]
             Path(destination).write_bytes(data + b"x" if self.corrupt_readback else data)
-        else:
-            raise AssertionError("scp without the guest: %r" % (argv,))
         return subprocess.CompletedProcess(argv, 0, b"", b"")
 
 
@@ -965,6 +975,93 @@ class Push(Case):
         self.assertEqual(code, 1)
         self.assertEqual(record["steps"][-1]["error"], "no answer within the timeout")
         self.assertTrue(record["result"]["outcome"].startswith("stopped at push"))
+
+    def test_a_failed_ssh_login_after_the_push_is_reported_as_such(self):
+        """As on the development guest: secpolpush exits 0, then the next SSH login fails (ssh exit 255). The record
+        says that the policy in force could not be read over SSH, not that secpol -Q answered in another format."""
+        self.pinned()
+        self.fake.ssh_answers["secpol -Q"] = [(1, "Failed to query policy id:stand-in error\n"), (255, "")]
+        code, record = self.push()
+        self.assertEqual(code, 1)
+        self.assertEqual(self.fake.policy, MUTABLE_ID, "secpolpush ran on the fake guest")
+        after = self.step(record, "policy after")
+        self.assertEqual((after["exit"], after["error"], after["policy_id"], after["immutable"]),
+                         (255, "SSH login failed (exit 255)", None, None))
+        outcome = ("pushed; the next SSH login failed (ssh exit 255), so the policy now in force could not be read "
+                   "over SSH")
+        self.assertEqual(lwfc_image.AFTER_LOGIN_FAILED, outcome)
+        self.assertEqual(record["result"], dict(outcome=outcome, policy_id=None, expected_policy_id="0x4fd7c41a",
+                                                matches_file=None, immutable=None, matches_declaration=None,
+                                                in_force_before=None))
+        printed = self.printed[-1]
+        self.assertIn("policy after  exit 255: SSH login failed (exit 255)", printed)
+        self.assertIn("result: " + outcome, printed)
+        self.assertIn("read secpol -Q on the guest's console", printed)
+        self.assertNotIn("format", printed)
+
+    def test_a_failed_ssh_login_stops_the_push_at_that_step(self):
+        """An ssh or scp exit 255 before secpolpush stops the push there, also at the step that otherwise only reports
+        (secpol -Q before the push); other failures keep their own wording."""
+        self.pinned()
+        uname = "uname -s && uname -r && uname -m && uname -n"
+        link = "ln -sPf /tmp/p1-single-mutable.bin /proc/boot/secpol.bin"
+        steps = ["identity", "copy", "read back", "policy before", "link", "push", "policy after"]
+        sent_before = {"identity": [uname], "copy": [uname], "read back": [uname], "policy before": [uname, "secpol -Q"],
+                       "link": [uname, "secpol -Q", link], "push": [uname, "secpol -Q", link, "secpolpush"]}
+        for n, (step, ssh, scp) in enumerate((("identity", {uname: [(255, "")]}, {}),
+                                              ("copy", {}, {"put": 255}),
+                                              ("read back", {}, {"get": 255}),
+                                              ("policy before", {"secpol -Q": [(255, "")]}, {}),
+                                              ("link", {link: [(255, "")]}, {}),
+                                              ("push", {"secpolpush": [(255, "")]}, {}))):
+            self.fake.ssh_answers = {uname: [(0, "QNX\n8.0.0\nx86pc\nloadwise-lwfc-dev\n")], **ssh}
+            self.fake.scp_exit, self.fake.policy, self.fake.linked, self.fake.guest_files = scp, None, None, {}
+            sent = len(self.fake.calls)
+            code, record = self.push(out=self.tmp / ("records/login-%d.json" % n))
+            self.assertEqual((code, record["result"]["outcome"]), (1, "stopped at %s: SSH login failed (exit 255)" % step))
+            self.assertEqual([s["step"] for s in record["steps"]], steps[:steps.index(step) + 1])
+            self.assertEqual((record["steps"][-1]["exit"], record["steps"][-1]["error"]), (255, "SSH login failed (exit 255)"))
+            self.assertIsNone(self.fake.policy, "nothing was pushed")
+            self.assertEqual([argv[-1] for argv, kw in self.fake.calls[sent:] if argv[0] == "ssh"], sent_before[step],
+                             "nothing after the failed step reached the guest")
+            self.assertIn("result: stopped at %s: SSH login failed (exit 255)" % step, self.printed[-1])
+        # scp's other exit statuses keep the generic description.
+        self.fake.ssh_answers, self.fake.scp_exit = {uname: [(0, "QNX\n8.0.0\nx86pc\nloadwise-lwfc-dev\n")]}, {"put": 1}
+        code, record = self.push(out=self.tmp / "records/copy-1.json")
+        self.assertEqual((code, record["result"]["outcome"]),
+                         (1, "stopped at copy: CalledProcessError while accessing the configured QNX guest"))
+
+    def test_other_failures_after_the_push_are_not_a_format_complaint(self):
+        self.pinned()
+        failed = "Failed to query policy id:stand-in error\n"
+        self.fake.ssh_answers["secpol -Q"] = [(1, failed), (1, failed)]
+        code, record = self.push(out=self.tmp / "records/exit-1.json")
+        self.assertEqual((code, record["result"]["outcome"]),
+                         (1, "pushed; secpol -Q after the push failed (exit 1), so it reported no policy id"))
+        self.assertNotIn("error", self.step(record, "policy after"))
+        del self.fake.ssh_answers["secpol -Q"]
+        self.fake.timeout_on = "secpol -Q"
+        code, record = self.push(out=self.tmp / "records/timeout.json")
+        self.assertEqual(record["result"]["outcome"],
+                         "pushed; secpol -Q after the push failed (no answer within the timeout), so it reported no policy id")
+        self.assertEqual(code, 1)
+        self.assertEqual([s["step"] for s in record["steps"]][-3:], ["link", "push", "policy after"],
+                         "secpol -Q before the push only reports; its timeout does not stop the push")
+
+    def test_push_outcome_of_recorded_steps(self):
+        """push_outcome reads only the last step; a genuine format mismatch is still called one."""
+        def steps(**after):
+            return [dict(step="policy before", exit=0, policy_id="0x00000000"), dict(step="policy after", **after)]
+        want = "0x4fd7c41a"
+        for after, outcome in ((dict(exit=0, policy_id=want), "pushed"),
+                               (dict(exit=0, policy_id=None, output="policy id: 4fd7c41a"),
+                                "pushed; secpol -Q reported no policy id in the SDP 8.0 format"),
+                               (dict(exit=0, policy_id="0x00000007"),
+                                "pushed; secpol -Q reports policy id 0x00000007, not the file's 0x4fd7c41a"),
+                               (dict(exit=255, policy_id=None, output=""), lwfc_image.AFTER_LOGIN_FAILED),
+                               (dict(exit=2, policy_id=None), "pushed; secpol -Q after the push failed (exit 2), so it "
+                                                              "reported no policy id")):
+            self.assertEqual(lwfc_image.push_outcome(steps(**after), want), outcome)
 
     def test_push_confirms_the_policy_id_that_secpol_reports(self):
         self.pinned()

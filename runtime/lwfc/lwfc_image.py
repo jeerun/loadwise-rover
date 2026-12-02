@@ -39,6 +39,8 @@ build/lwfc-dev/<run>/), as pin prints. push reads the policy id that secpolcompi
 and refuses a declaration (--mutable or --immutable) that its most significant bit contradicts. It then copies the file
 into the guest's /tmp, reads it back, links it to /proc/boot/secpol.bin, pushes it with secpolpush and queries it with
 secpol -Q, which must report exactly that id, recording every command and its redacted output in the file --out names.
+An ssh or scp exit 255 (OpenSSH: the connection or the login failed) stops the push at that step as a failed SSH login;
+after secpolpush it is recorded as a push whose policy could not be read back because the next login failed.
 Every guest-facing subcommand first prints what it will run and runs nothing with --dry-run.
 
 DIR is a private folder outside Git. Clocks: host UTC wall-clock time in the receipts and, in push records, host
@@ -110,6 +112,13 @@ IMMUTABLE_BIT = 0x80000000  # secpol -Q: a 32-bit policy id whose most significa
 # printf("policy id:%x%s\n", id, id < 0 ? " (immutable)" : ""), the id in hex without 0x and " (immutable)" when its most
 # significant bit is set; when the query fails, "Failed to query policy id:<strerror>" on stderr and exit 1.
 POLICY_QUERY = re.compile(r"^policy id:([0-9A-Fa-f]{1,8})( \(immutable\))?\r?$", re.M)
+# OpenSSH's ssh and scp exit 255 when the connection or the login fails (ssh also passes on a remote command's own exit
+# status 255). On the development guest a pushed policy that sshd's privilege separation child could not use turned every
+# new login into ssh exit 255 while secpolpush itself had exited 0 (results/lwfc-dev-guest/README.md).
+SSH_FAILED = 255
+LOGIN_FAILED = "SSH login failed (exit %d)" % SSH_FAILED
+AFTER_LOGIN_FAILED = ("pushed; the next SSH login failed (ssh exit %d), so the policy now in force could not be read "
+                      "over SSH" % SSH_FAILED)
 NEWLINE = "\n"
 
 
@@ -781,6 +790,32 @@ def push_steps(remote):
             ("policy after", "ssh", "secpol -Q", False)]
 
 
+def step_failure(entry):
+    """Why a recorded push step failed, or None when it exited 0. An exit 255 of ssh or scp is a failed SSH login."""
+    code = entry.get("exit")
+    if code == 0:
+        return None
+    if code == SSH_FAILED:
+        return LOGIN_FAILED
+    return entry.get("error") or "exit %s" % code
+
+
+def push_outcome(steps, want):
+    """The outcome of a push whose steps all ran, read from its last step, secpol -Q after the push. Only an answer
+    that exited 0 without a policy id in the SDP 8.0 format is called a format mismatch."""
+    after = next(step for step in steps if step["step"] == "policy after")
+    failure = step_failure(after)
+    if failure == LOGIN_FAILED:
+        return AFTER_LOGIN_FAILED
+    if failure is not None:
+        return "pushed; secpol -Q after the push failed (%s), so it reported no policy id" % failure
+    if after.get("policy_id") is None:
+        return "pushed; secpol -Q reported no policy id in the SDP 8.0 format"
+    if after["policy_id"] != want:
+        return "pushed; secpol -Q reports policy id %s, not the file's %s" % (after["policy_id"], want)
+    return "pushed"
+
+
 def push(args):
     session, image, identity = session_dirs(args.session)
     check_image(image, booting=True)
@@ -882,17 +917,17 @@ def push(args):
             except (subprocess.CalledProcessError, OSError) as exc:
                 entry.update(exit=getattr(exc, "returncode", None), error=guest_mod.safe_error(exc))
             entry["done_ns"] = time.monotonic_ns() - t0
-            failure = None
-            if entry.get("exit") != 0:
-                failure = entry.get("error") or "exit %s" % entry.get("exit")
-            elif name == "identity":
+            failure = step_failure(entry)
+            if failure == LOGIN_FAILED:
+                entry["error"] = LOGIN_FAILED  # for scp in place of the exception's generic description
+            elif failure is None and name == "identity":
                 words = entry["output"].split()
                 if (len(words) != 4 or words[0] != contract.GUEST_SYSTEM
                         or not (words[1] == contract.GUEST_RELEASE_PREFIX or words[1].startswith(contract.GUEST_RELEASE_PREFIX + "."))):
                     failure = "the guest does not identify as QNX %s" % contract.GUEST_RELEASE_PREFIX
                 elif words[3] != HOSTNAME:
                     failure = "the guest is %s, not %s" % (words[3], HOSTNAME)
-            elif name == "read back" and not entry["equal"]:
+            elif failure is None and name == "read back" and not entry["equal"]:
                 failure = "the copy on the guest differs from the policy file"
             if name.startswith("policy "):
                 value = policy_id(entry.get("output", "")) if entry.get("exit") == 0 else None
@@ -902,18 +937,14 @@ def push(args):
             if entry.get("output"):
                 say("    " + entry["output"].replace(NEWLINE, NEWLINE + "    "))
             save()
-            if failure and gate:
+            # A failed SSH login stops the push at every step before secpolpush has run; after it, push_outcome says so.
+            if failure and (gate or (failure == LOGIN_FAILED and name != "policy after")):
                 outcome = "stopped at %s: %s" % (name, failure)
                 break
     reported = {s["step"]: s.get("policy_id") for s in record["steps"] if s["step"].startswith("policy ")}
     after, before, want = reported.get("policy after"), reported.get("policy before"), hex_id(expected)
     if outcome is None:
-        if after is None:
-            outcome = "pushed; secpol -Q reported no policy id in the SDP 8.0 format"
-        elif after != want:
-            outcome = "pushed; secpol -Q reports policy id %s, not the file's %s" % (after, want)
-        else:
-            outcome = "pushed"
+        outcome = push_outcome(record["steps"], want)
     immutable = None if after is None else bool(int(after, 16) & IMMUTABLE_BIT)
     record["result"] = dict(outcome=outcome, policy_id=after, expected_policy_id=want,
                             matches_file=None if after is None else after == want, immutable=immutable,
@@ -922,6 +953,10 @@ def push(args):
     record["finished_utc"] = utc()
     save()
     say("result: %s" % outcome)
+    if outcome == AFTER_LOGIN_FAILED:
+        say("secpolpush exited 0, but no SSH login succeeded after it: read secpol -Q on the guest's console. The image "
+            "carries no policy of its own (push refuses one built with --policy-in-image), so stop and run boot it "
+            "without a policy")
     if after is not None:
         say("secpol -Q after the push: policy id %s, %s; the file holds %s%s" % (
             after, "immutable" if immutable else "mutable", want, "" if after == want else " (DIFFERENT)"))
