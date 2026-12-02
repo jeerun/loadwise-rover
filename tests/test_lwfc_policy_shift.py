@@ -1147,6 +1147,32 @@ class Document(unittest.TestCase):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, doc)
 
+    def test_statements_that_other_tests_hold(self):
+        """Statements of POLICY_SHIFT.md, each with the test that holds the tool to it."""
+        doc = DOC.read_text(encoding="utf-8")
+        for phrase, test in (
+                ("an `--out` that is not a new folder under `build/lwfc-dev/` of this checkout",
+                 "Refusals.test_out_only_below_the_pilot_folder_of_this_checkout"),
+                ("without `--out`, a `build/lwfc-dev/<run-id>` that exists", "Refusals.test_pilot_folder_of_the_run_id_exists"),
+                ("The dry run makes every check that needs no guest", "Refusals.refused"),
+                ("what run_shift.py itself refuses before its own first guest contact", "RunShiftRules.assertAgree"),
+                ("When the pids differ, the tool hands `abort()` the START pid, so the signal reaches `lwfc_super`.",
+                 "AgainstTheUnchangedRunner.test_pid_mismatch_stops_the_run_through_run_shift"),
+                ("When there is no START line, `abort()` signals the marker pid, the only one known.",
+                 "AgainstTheUnchangedRunner.test_missing_start_line_stops_the_run"),
+                ("run_shift.py writes that stdout to `controller/super.ndjson` only when the run completes, so after a stop these "
+                 "two lines are kept only in `policy.json`", "AgainstTheUnchangedRunner.test_pid_mismatch_stops_the_run_through_run_shift"),
+                ("The `super_start` entry of `actions.ndjson` shows `./lwfc_super` without `on -T`, and run.json's "
+                 "`controller.super_args`, written only when the run completes, holds only `lwfc_super`'s argument template.",
+                 "AgainstTheUnchangedRunner.test_only_the_start_command_changes"),
+                ("An address or a workstation path in this copied text is redacted and reported as a problem",
+                 "Record.test_text_copied_from_run_json_is_redacted"),
+                ("A record that would still hold one is not written at all", "Record.test_the_last_guard_keeps_every_address_out")):
+            with self.subTest(test=test):
+                self.assertIn(phrase, doc)
+                cls, name = test.split(".")
+                self.assertTrue(callable(getattr(globals()[cls], name, None)), test)
+
     def test_the_policy_id_and_its_record(self):
         doc = DOC.read_text(encoding="utf-8")
         ids = re.findall(r"\[--expect-policy-id ([0-9a-f]{8})\]", doc)
