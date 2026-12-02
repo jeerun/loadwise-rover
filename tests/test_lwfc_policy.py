@@ -20,11 +20,14 @@ member or type of the same name, and so also the address of the function); and e
 "/" or names /dev or /proc, each with the reason the policy needs no further rule for it. A new one fails until the
 policy has been reviewed for it. A #define whose body names such a function or pastes tokens fails outright, and every
 #include must resolve, as the QNX build's -Iinclude resolves it, to a file the test reads or, for a name in angle
-brackets, to a header outside the repository. Outside the check stay a path or name that reaches the code at run time
-(an argument, the environment), a changed argument of a reviewed call, a listed function called inside a library or a
-system header, where its name does not appear in these sources, and any function the inventory does not list. The
-registered runs' recorded user, priorities and UDP port are checked as well. The negative cases tamper with in-memory
-copies of the policy text and of the sources and require the check to name each change.
+brackets, to a header outside the repository. PINNED fixes the statements that give lwfc_super's two scheduling calls
+their priorities and lwfc_gw's bind() its port, so the values checked here are the ones these calls use. Outside the
+check stay a path or name that reaches the code at run time (an argument, the environment), any other argument of a
+reviewed call (for example a timer tolerance), a value that reaches the pinned calls in another way, a listed
+function called inside a library or a system header, where its name does not appear in these sources, and any
+function the inventory does not list. The registered runs' recorded user, priorities and UDP port are checked as
+well. The negative cases tamper with in-memory copies of the policy text and of the sources and require the check to
+name each change.
 
 Two parts need more than the sources:
   * results/lwfc-policy/ (the compile receipt and the README) is outside the sparse checkout of CI's core job, so
@@ -181,7 +184,8 @@ CALLS = {
         "posix_spawn": 1, "posix_spawnattr_init": 1, "posix_spawnattr_setflags": 1, "posix_spawnattr_setschedpolicy": 1,
         "posix_spawnattr_setschedparam": 1, "posix_spawnattr_setsigmask": 1, "posix_spawnattr_setsigdefault": 1,
         "posix_spawnattr_setpgroup": 1, "posix_spawnattr_destroy": 1,
-        # main's lambda spawn(Child&), which makes the posix_spawn() above, called twice; not the QNX spawn()
+        # main's lambda spawn(Child&), which makes the posix_spawn() above; called as spawn(c) twice (PINNED), not the
+        # QNX spawn()
         "spawn": 2,
         # SIGTERM, then SIGKILL, and reaping: its own children, of the same user ID (no signal or wait ability)
         "kill": 2, "waitpid": 2,
@@ -214,6 +218,31 @@ NON_CALLS = {
     # Args::bind; the type of the spawn attributes; the definition of main's lambda spawn; Child::spawns, a counter
     "runtime/lwfc/lwfc_super.cpp": {"bind": 1, "posix_spawnattr_t": 1, "spawn": 1, "spawns": 1},
 }
+# The statements that give a reviewed call the values on which the README's ability claims rest (no priority ability,
+# no network ability). Each entry must occur the given number of times in its file, its statements directly after each
+# other (white space and comments aside), so no other statement can change the value between them. The values
+# themselves are checked in Sources: kSuperPriority and the priorities of the spawn table, the default port, and the
+# ports the registered runs recorded.
+PINNED = {
+    "runtime/lwfc/lwfc_super.cpp": (
+        # its own priority, set right before its one sched_setscheduler()
+        (("sched_param sp{};", "sp.sched_priority = super::kSuperPriority;",
+          "bool prio_ok = sched_setscheduler(0, SCHED_RR, &sp) != -1;"), 1),
+        # each child's priority: the spawn-table row of the child, set right before the attribute that carries it
+        (("children[std::size_t(k)].entry = &super::table[k];",), 1),
+        (("const super::Entry& e = *c.entry;",), 1),
+        (("sched_param p{};", "p.sched_priority = e.priority;", "posix_spawnattr_setschedparam(&attr, &p);"), 1),
+        # the two calls of main's lambda spawn(Child&), so that neither of the two spawn calls in CALLS is QNX spawn()
+        (("spawn(c);",), 2),
+    ),
+    "runtime/lwfc/lwfc_gw.cpp": (
+        # the port of its one bind(): --port or the default (both checked)
+        (("addr.sin_port = htons(std::uint16_t(args.port));",), 1),
+        (("bind(fd, reinterpret_cast<sockaddr*>(&addr), sizeof addr)",), 1),
+    ),
+}
+# The fields that a pinned statement sets and that the file assigns nowhere else: {file: {field: assignments}}.
+ASSIGNED = {"runtime/lwfc/lwfc_gw.cpp": {"sin_port": 1}}
 # lwfc_super's spawn flags: no POSIX_SPAWN_SETUID, SETGID or type change, which the policy does not grant.
 SPAWN_FLAGS = {"POSIX_SPAWN_SETSCHEDULER", "POSIX_SPAWN_SETSCHEDPARAM", "POSIX_SPAWN_SETSIGMASK", "POSIX_SPAWN_SETSIGDEF",
                "POSIX_SPAWN_SETPGROUP"}
@@ -332,6 +361,40 @@ def include_problems(sources):
     return found
 
 
+def pinned_pattern(statements):
+    """A regex for statements that follow each other directly, white space aside."""
+    parts = []
+    for statement in statements:
+        tokens = re.findall(r"\w+|[^\w\s]", statement)
+        regex = re.escape(tokens[0])
+        for left, right in zip(tokens, tokens[1:]):
+            regex += (r"\s+" if re.match(r"\w", left[-1]) and re.match(r"\w", right[0]) else r"\s*") + re.escape(right)
+        parts.append(regex)
+    return re.compile(r"(?<![\w.])(?<!->)(?<!::)" + r"\s*".join(parts))
+
+
+def pinned_problems(sources):
+    """Every pinned statement that does not occur as often as PINNED says, and every field of ASSIGNED that its file
+    assigns more or less often."""
+    found = []
+    for name in sorted(set(PINNED) | set(ASSIGNED)):
+        if name not in sources:
+            found.append("%s is missing: PINNED and ASSIGNED name it" % name)
+            continue
+        code = cpp_code(sources[name])[0]
+        for statements, times in PINNED.get(name, ()):
+            have = len(pinned_pattern(statements).findall(code))
+            if have != times:
+                found.append("%s: the pinned statements %s occur %d time(s), PINNED expects %d: review the policy for the "
+                             "change, then PINNED" % (name, " ".join(statements), have, times))
+        for field, times in ASSIGNED.get(name, {}).items():
+            have = len(re.findall(r"(?<!\w)%s\s*(?:[-+*/%%&|^]|<<|>>)?=(?!=)" % re.escape(field), code))
+            if have != times:
+                found.append("%s assigns %s %d time(s), ASSIGNED expects %d: review the policy for the change, then "
+                             "ASSIGNED" % (name, field, have, times))
+    return found
+
+
 def path_literals(literals):
     """(the bare paths, the number of other literals) among the literals that start with / or name /dev or /proc."""
     named = [s for s in literals if re.search(r"^/|/(?:dev|proc)\b", s)]
@@ -357,8 +420,8 @@ def inventory(sources):
 
 
 def inventory_problems(sources):
-    """Every difference between {file: C++ text} and the reviewed inventory and the macro and include rules (empty when
-    everything matches)."""
+    """Every difference between {file: C++ text} and the reviewed inventory, the macro and include rules and the pinned
+    statements (empty when everything matches)."""
     calls, others, paths = inventory(sources)
     found = []
     for name in sorted(set(calls) | set(CALLS)):
@@ -376,7 +439,7 @@ def inventory_problems(sources):
                              % (name, used, have.get(used, 0), want.get(used, 0)))
     for name, text in sorted(sources.items()):
         found += macro_problems(name, cpp_code(text)[0])
-    found += include_problems(sources)
+    found += include_problems(sources) + pinned_problems(sources)
     for name in sorted(set(paths) | set(PATH_LITERALS)):
         (bare, rest), (want_bare, want_rest) = paths.get(name, ([], 0)), PATH_LITERALS.get(name, ([], 0))
         for path in sorted(set(bare) | set(want_bare)):
@@ -982,8 +1045,8 @@ class Negative(unittest.TestCase):
 
     def test_routes_around_the_inventory_are_named(self):
         """The changes that passed the inventory in the confirmation review of lwfc/policy-floor (QNX spawn() beside a
-        lambda of that name, a macro alias), and the other routes to a listed function that the rules close, each made
-        to an in-memory copy of one file: the check names each."""
+        lambda of that name, a changed priority or port at a reviewed call, a macro alias), and the other routes to a
+        listed function that the rules close, each made to an in-memory copy of one file: the check names each."""
         c = code()
         anchor = "    const int mlock_rc = qnx::lock_memory();"
         main = "int main(int argc, char** argv) {"
@@ -995,6 +1058,17 @@ class Negative(unittest.TestCase):
                         "    inh.flags = SPAWN_EXPLICIT_SCHED;\n    inh.policy = SCHED_RR;\n    inh.param.sched_priority = 70;\n"
                         "    return spawn(av[0], 0, nullptr, &inh, av, environ);\n}\n\n" + main,
              (sup + " calls spawn 3 time(s), the reviewed inventory lists 2",)),
+            # a changed argument at a reviewed call: the priorities of lwfc_super's two scheduling calls and the port
+            (sup, "sp.sched_priority = super::kSuperPriority;", "sp.sched_priority = 70;",
+             (sup + ": the pinned statements sched_param sp{};",)),
+            (sup, "p.sched_priority = e.priority;", "p.sched_priority = e.priority + 50;",
+             (sup + ": the pinned statements sched_param p{};",)),
+            (sup, "const super::Entry& e = *c.entry;", "super::Entry e = *c.entry; e.priority += 50;",
+             (sup + ": the pinned statements const super::Entry& e = *c.entry;",)),
+            (gw, "addr.sin_port = htons(std::uint16_t(args.port));", "addr.sin_port = htons(80);",
+             (gw + ": the pinned statements addr.sin_port",)),
+            (gw, "    const bool any =", "    addr.sin_port = htons(80);\n    const bool any =",
+             (gw + " assigns sin_port 2 time(s)",)),
             # a macro alias of ThreadCtl (io ability), and the other ways to reach it without a call by its name
             (cell, anchor, "#define LWFC_IO_PRIVITY ThreadCtl\n    LWFC_IO_PRIVITY(_NTO_TCTL_IO, 0);\n" + anchor,
              (cell + ": the macro LWFC_IO_PRIVITY names ThreadCtl", cell + " uses the name ThreadCtl 1 time(s)")),
