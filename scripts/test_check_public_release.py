@@ -96,6 +96,30 @@ class ReleaseRecord(unittest.TestCase):
         self.assertEqual(len(problems), 1)
         self.assertIn("submission/Fleet-Orders.html", problems[0])
 
+    def test_redaction_keeps_the_original_measurements_and_digest(self):
+        alias = "https://historical.invalid"
+        receipt = self.online / "publication.json"
+        name = receipt.relative_to(self.root).as_posix()
+        original = json.dumps({"url": OLD, "observed": 12}).encode()
+        copy = original.replace(OLD.encode(), alias.encode())
+        receipt.write_bytes(copy)
+        release = {"url": alias, "publication_record": receipt.name, "origin_redaction": "origin.json", "observed_by": {}}
+        hashes = {"original_sha256": sha(original), "copy_sha256": sha(copy)}
+        info = {"schema": "loadwise-origin-redaction/1", "source_revision": "a" * 40, "alias": alias,
+                "origin_sha256": sha(OLD.encode()), "files": {name: hashes}}
+        record = self.online / release["origin_redaction"]
+        record.write_text(json.dumps(info), encoding="utf-8")
+        with mock.patch.object(cpr, "at_revision", return_value=original):
+            cpr.check_redacted_origin(release, compare_originals=True)
+            altered = copy.replace(b'"observed": 12', b'"observed": 13')
+            receipt.write_bytes(altered)
+            with self.assertRaisesRegex(SystemExit, "redacted copy differs"):
+                cpr.check_redacted_origin(release)
+            hashes["copy_sha256"] = sha(altered)
+            record.write_text(json.dumps(info), encoding="utf-8")
+            with self.assertRaisesRegex(SystemExit, "origin-only redaction"):
+                cpr.check_redacted_origin(release, compare_originals=True)
+
     def test_add_release_records_the_verified_deployment_and_its_receipts(self):
         (self.online / "release.json").write_text(json.dumps(self.record(self.old)), encoding="utf-8")
         folder = self.online / "releases/pages-2"

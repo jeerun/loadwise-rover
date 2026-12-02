@@ -13,7 +13,7 @@ the site serves now. Each release records:
 - the Git revision whose pages carry the same SHA-256 digests (`repository_revision`);
 - the application digest of every page the receipts bind, and the served `/manifest.json` digests that the
   receipts read (`manifest_observed`);
-- optionally its publication record (`publication_record`, `publication.json` for the chatgpt.site release)
+- optionally its publication record (`publication_record`, `publication.json` for the November archive)
   and its Pages verification (`verification`, with the served manifest digest `manifest_sha256`);
 - the receipts that observed it (`observed_by`) and the check that verifies each one.
 
@@ -23,7 +23,7 @@ receipt; the recorders refuse and ask for the release's own folder.
 
 The online modes of the browser checks verify every registered receipt against the release that lists it:
 
-| Receipt of the chatgpt.site release | Check |
+| Receipt of the November archive | Check |
 | --- | --- |
 | `twin-mobile-pick/first-visit/online/browser.json` | `node operator_ui/check_first_visit.mjs --check-public` |
 | `factory-square/usability/online/browser.json` | `node operator_ui/check_pallet_quick.mjs --check-public` |
@@ -77,9 +77,19 @@ the deployed commit checked out, `SITE=https://<owner>.github.io/loadwise-rover/
    `python -m scripts.check_public_release --require-current`, which passes once the newest release serves
    this checkout.
 
-## Current state (2026-11-28)
+## Reading the November archive
 
-The record holds one release, `chatgpt-site`, and the hosted site is stale. The newest online receipts were
-recorded on 2026-11-27 and bind Fleet-Orders.html `a5a9f346…`, revision `9211cd06cae1`. The checkout's
-Fleet-Orders.html is the factory control room (`d07bbf6a…` on November 28, `0732194b…` since December 1), which no online receipt has observed, so
-`--require-current` fails. No GitHub Pages deployment exists yet.
+`archive-20261127` identifies the earlier deployment. Its browser records use
+`https://archive-20261127.invalid` as a non-resolving alias. The original browser visited the
+host preserved in Git history. Only the origin string was substituted in the 25 JSON copies listed
+in [the redaction record](origin-redaction-20261127.json). Paths, fragments, measurements and
+application digests retain their recorded values.
+
+`python -m scripts.check_public_release` checks each copy's SHA-256. Add `--history` in a full
+clone to restore the original origin from commit `771cd639ad1892e14f8543e05796bdc65160f06c`,
+verify every archived original's SHA-256, apply the substitution, and compare the result byte for byte.
+To read an original directly, run `git show 771cd639:<repository-relative path>`.
+
+These November observations bind Fleet-Orders.html `a5a9f346…` at revision `9211cd06cae1`.
+The current public location is [GitHub Pages](https://jeerun.github.io/loadwise-rover/).
+The registry can verify the current Pages release once its own online recordings have been added.

@@ -135,6 +135,10 @@ def validate(record):
         if publication and "qnx_coverage_evidence" in publication:
             need(online_path(publication["qnx_coverage_evidence"]) in release["observed_by"],
                  f"release {rid}: its publication cites an unregistered coverage receipt")
+        if release["url"].endswith(".invalid") or release.get("origin_redaction"):
+            need(release.get("origin_redaction") == "origin-redaction-20261127.json",
+                 f"release {rid}: unknown or missing historical origin-redaction record")
+            check_redacted_origin(release)
     return releases
 
 
@@ -144,7 +148,36 @@ def at_revision(revision, path):
     return result.stdout
 
 
+def check_redacted_origin(release, *, compare_originals=False):
+    """Check published archive copies; a history check also verifies the exact origin-only edit."""
+    info = load(ONLINE / release["origin_redaction"])
+    need(info["schema"] == "loadwise-origin-redaction/1"
+         and info["alias"] == release["url"] and info["alias"].endswith(".invalid"),
+         "the historical deployment needs its documented non-resolving alias")
+    revision = info["source_revision"]
+    need(re.fullmatch(r"[0-9a-f]{40}", revision) and HEX.fullmatch(info["origin_sha256"]),
+         "invalid original revision or origin digest")
+    pub = online_path(release["publication_record"])
+    need({pub, *release["observed_by"]} <= info["files"].keys(), "incomplete redacted origin inventory")
+    alias = info["alias"].encode("ascii")
+    if compare_originals:
+        origin = json.loads(at_revision(revision, pub))["url"].encode("ascii")
+        need(sha(origin) == info["origin_sha256"], "original origin differs from its recorded SHA-256")
+    for name, hashes in info["files"].items():
+        need(name.startswith("results/endurance-review/") and ".." not in Path(name).parts
+             and Path(name).suffix == ".json", f"invalid archived receipt path: {name}")
+        copy = (ROOT / name).read_bytes()
+        need(alias in copy and sha(copy) == hashes["copy_sha256"] and HEX.fullmatch(hashes["original_sha256"]),
+             f"redacted copy differs: {name}")
+        if compare_originals:
+            original = at_revision(revision, name)
+            need(sha(original) == hashes["original_sha256"] and alias not in original
+                 and original.replace(origin, alias) == copy, f"origin-only redaction cannot be reproduced: {name}")
+
+
 def history(release):
+    if release.get("origin_redaction"):
+        check_redacted_origin(release, compare_originals=True)
     revision = release["repository_revision"]
     present = subprocess.run(["git", "cat-file", "-e", revision + "^{commit}"], cwd=ROOT, capture_output=True)
     need(present.returncode == 0, f"revision {revision[:12]} is not in this clone; fetch it or use a full clone")
