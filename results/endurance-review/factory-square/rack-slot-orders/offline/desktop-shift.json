@@ -2,7 +2,7 @@
   "schema": "loadwise-shift-log/1",
   "source_map_sha256": "8a48f5feae3eabb6baeee75c2d9f847d16e4fad77c4b3b75058b85af930b66c7",
   "clock": "browser_simulation_seconds",
-  "captured_sim_s": 406.7548000000155,
+  "captured_sim_s": 410.1847999999855,
   "orders": [
     {
       "order": 1,
@@ -35,9 +35,9 @@
         "completion_event": "station_arrival"
       },
       "timeline": {
-        "requested_s": 2.228799999999999,
-        "loaded_s": 6.228799999999999,
-        "arrived_s": 42.18388387096775,
+        "requested_s": 2.4427999999999983,
+        "loaded_s": 6.442799999999998,
+        "arrived_s": 42.41908387096774,
         "placement_started_s": null,
         "placed_s": null,
         "cancelled_s": null
@@ -48,7 +48,7 @@
   "station_inventory": [],
   "rack_workcell": {
     "scope": "browser workcell",
-    "time_s": 406.7548000000155,
+    "time_s": 410.1847999999855,
     "revision": 20,
     "vehicle_id": "F-RT",
     "catalog_id": "shipping-f-parts-shift-v1",
@@ -1604,16 +1604,16 @@
         "from": "F-N1-L1-B1",
         "to": "F-STAND-1",
         "status": "completed",
-        "requested_s": 4.522400000000001,
-        "started_s": 4.522400000000001,
-        "picked_s": 36.36830909090909,
-        "completed_s": 53.55469004745453,
+        "requested_s": 4.894399999999997,
+        "started_s": 4.894399999999997,
+        "picked_s": 36.74030909090908,
+        "completed_s": 53.92669004745453,
         "cancelled_s": null,
         "duration_s": 49.03229004745453,
-        "eta_s": 53.55469004745453,
+        "eta_s": 53.92669004745453,
         "phase": "complete",
-        "progress": 0.9999999999999999,
-        "phase_progress": 0.9999999999999887,
+        "progress": 1,
+        "phase_progress": 1,
         "remaining_s": 0,
         "cargo_center_xyz_m": [
           46.05,
@@ -1624,7 +1624,7 @@
           46.05,
           4.5649999999999995
         ],
-        "mast_m": 0.33000000000000146
+        "mast_m": 0.33
       },
       {
         "id": "F-RT-2",
@@ -1643,16 +1643,16 @@
         "from": "F-N2-L3-B5",
         "to": "F-STAND-2",
         "status": "completed",
-        "requested_s": 55.33759999999997,
-        "started_s": 55.33759999999997,
-        "picked_s": 128.67896363636362,
-        "completed_s": 171.94227966072725,
+        "requested_s": 56.845599999999656,
+        "started_s": 56.845599999999656,
+        "picked_s": 130.18696363636332,
+        "completed_s": 173.45027966072695,
         "cancelled_s": null,
         "duration_s": 116.60467966072729,
-        "eta_s": 171.94227966072725,
+        "eta_s": 173.45027966072695,
         "phase": "complete",
-        "progress": 0.9999999999999999,
-        "phase_progress": 0.9999999999999772,
+        "progress": 1,
+        "phase_progress": 1,
         "remaining_s": 0,
         "cargo_center_xyz_m": [
           51.47,
@@ -1663,7 +1663,7 @@
           51.47,
           4.5649999999999995
         ],
-        "mast_m": 0.33000000000000285
+        "mast_m": 0.33
       },
       {
         "id": "F-RT-3",
@@ -1682,16 +1682,16 @@
         "from": "F-STAND-1",
         "to": "F-N2-L3-B5",
         "status": "completed",
-        "requested_s": 173.88800000000353,
-        "started_s": 173.88800000000353,
-        "picked_s": 206.86800000000352,
-        "completed_s": 280.94691459836713,
+        "requested_s": 175.84000000000412,
+        "started_s": 175.84000000000412,
+        "picked_s": 208.82000000000411,
+        "completed_s": 282.89891459836775,
         "cancelled_s": null,
         "duration_s": 107.05891459836363,
-        "eta_s": 280.94691459836713,
+        "eta_s": 282.89891459836775,
         "phase": "complete",
-        "progress": 0.9999999999999998,
-        "phase_progress": 0.9999999999999545,
+        "progress": 1,
+        "phase_progress": 1,
         "remaining_s": 0,
         "cargo_center_xyz_m": [
           53.09000000000001,
@@ -1702,7 +1702,7 @@
           53.089999999999996,
           6.455
         ],
-        "mast_m": 2.700000000000006
+        "mast_m": 2.7
       },
       {
         "id": "F-RT-4",
@@ -1721,13 +1721,13 @@
         "from": "F-STAND-2",
         "to": "F-N1-L1-B1",
         "status": "completed",
-        "requested_s": 281.806000000009,
-        "started_s": 281.806000000009,
-        "picked_s": 355.1473636363727,
-        "completed_s": 403.7538614789181,
+        "requested_s": 284.04560000000595,
+        "started_s": 284.04560000000595,
+        "picked_s": 357.3869636363696,
+        "completed_s": 405.99346147891504,
         "cancelled_s": null,
         "duration_s": 121.94786147890909,
-        "eta_s": 403.7538614789181,
+        "eta_s": 405.99346147891504,
         "phase": "complete",
         "progress": 1,
         "phase_progress": 1,

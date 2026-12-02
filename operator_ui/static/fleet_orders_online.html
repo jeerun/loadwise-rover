@@ -46,7 +46,7 @@
   }
   try {
     const original = new URL("Pallet-Fleet.html", location.href);
-    const response = await fetch(original, {credentials: "same-origin", mode: "same-origin", redirect: "follow"});
+    const response = await fetch(original, {mode: "same-origin"});
     const resolved = new URL(response.url);
     if (!response.ok || resolved.origin !== original.origin ||
         (resolved.pathname !== original.pathname && resolved.pathname + ".html" !== original.pathname)) {

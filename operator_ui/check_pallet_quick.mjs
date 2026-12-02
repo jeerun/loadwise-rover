@@ -338,8 +338,8 @@ async function verify(record) {
       assert.equal(sha(Buffer.concat([signed.subarray(0,end),extension,signed.subarray(end)])),appHash,
         release ? "The recorded base, hooks and controls must reproduce the published map"
           : "The recorded base, hooks and controls must reproduce the entire current map");
-      // The loader template is versioned: the chatgpt-site release served the loader of November 27, kept byte for byte.
-      const templateFile = release?.id === "chatgpt-site" ? "operator_ui/static/fleet_orders_online-20261127.html" : "operator_ui/static/fleet_orders_online.html";
+      // The November archive served an earlier loader. Rebuild its recorded bytes using that template.
+      const templateFile = release?.id === "archive-20261127" ? "operator_ui/static/fleet_orders_online-20261127.html" : "operator_ui/static/fleet_orders_online.html";
       const template = (await readFile(source(templateFile), "utf8")).replaceAll("\r\n","\n");
       if (transport.gzip_base64) assert.deepEqual(gunzipSync(Buffer.from(transport.gzip_base64,"base64")),extension);
       const encoded = transport.gzip_base64 ? "gz." + transport.gzip_base64 : extension.toString("base64");
@@ -378,6 +378,13 @@ async function verify(record) {
     const view = record.views[name];
     checkHandoffs(view.handoffs, mobile);
     const tour = view.handoffs.tour;
+    // Older online receipts describe a published map that predates named pins.
+    if (!release || appHash === deskHash || tour.assigned_pins) {
+      assert.deepEqual(tour.assigned_pins, [
+        {vehicle:"forklift", painted_name:'"Forklift 01"', visible:true},
+        {vehicle:"forklift-2", painted_name:'"Forklift 02"', visible:true}
+      ], name + " selected map pins after each delivery");
+    }
     assert.deepEqual(tour.available, {label:"Take a tour", visible:true, closed:true, orders:0});
     assert.deepEqual(tour.skip, {closed:true, focus:"tourStart", orders:0, tagged:0, marker_visible:false});
     assert.deepEqual(tour.guidance.map(s => [s.heading, s.focus, s.orders]), [
@@ -427,6 +434,15 @@ async function verify(record) {
     assert.deepEqual(view.orders.map(o => o.manifest.source_sha256), cargoHashes);
     assert.deepEqual(view.orders.map(o => o.manifest.source_run_id), [pallet.run_id, raisedShelf.run_id]);
     assert.notEqual(view.orders[0].vehicle, view.orders[1].vehicle);
+    if (!release || appHash === deskHash || view.locate) {
+      assert.equal(view.locate.length, 2);
+      view.locate.forEach((sample, i) => {
+        assert.equal(sample.focused_on_map_after_send, false, "Dispatch unexpectedly moved focus to the map");
+        assert.equal(sample.before, i === 0 ? "A" : "F");
+        assert.deepEqual([sample.after, sample.selected, sample.focused_vehicle],
+          [null, view.orders[i].vehicle, view.orders[i].vehicle], "Find on map must reveal and focus the assigned vehicle");
+      });
+    }
     for (const o of [view.baseline.order, ...view.orders]) {
       const admitted = routes.cases.find(r => r.seq === o.seq);
       assert.ok(admitted);
@@ -589,6 +605,18 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, onEve
   async function waitOrder(count) {
     return untilMoment(async () => {const jobs = await history(); return jobs.length === count ? jobs : false;}, count + " dispatched orders");
   }
+  async function locateFromSection(section, mobile) {
+    const focusedOnMap = await evaluate("document.getElementById('map').contains(document.activeElement)");
+    await choose("fleetSection", section);
+    const before = await evaluate("squareFleetInspection().section");
+    if (mobile) await press("deliveryLocate", true);
+    else { await tabTo("deliveryLocate"); await key("Enter", "Enter", 13); }
+    const result = await evaluate(`(() => {
+      const s = squareFleetInspection();
+      return {after:s.section, selected:s.selected, focused_vehicle:document.activeElement.dataset.fleetActor || null};
+    })()`);
+    return {before, focused_on_map_after_send:focusedOnMap, ...result};
+  }
   async function downloadShiftLog() {
     const folder=await mkdtemp(path.join(tmpdir(),'loadwise-shift-download-'));
     const filename='loadwise-shift-log.json', file=path.join(folder,filename);
@@ -696,14 +724,24 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, onEve
         if(b)window.handoffInputs.push({order:Number(b.dataset.handoffOrder),type:e.type,trusted:e.isTrusted});
       },{capture:true,passive:true});`);
     await showControl();
+    async function selectedPinAfterOrder(count) {
+      await waitOrder(count);
+      return evaluate(`(() => {
+        const pin = document.querySelector('#fleetLayer .fleetCarPin[aria-pressed="true"]');
+        if (!pin) return null;
+        const label = getComputedStyle(pin, '::before');
+        return {vehicle:pin.dataset.fleetActor, painted_name:label.content,
+          visible:pin.checkVisibility() && label.display !== 'none' && label.visibility === 'visible'};
+      })()`);
+    }
     await activate('deliverySend');
-    await waitOrder(1);
+    tour.assigned_pins = [await selectedPinAfterOrder(1)];
     tour.highlights.push(await sampleMarker("deliveryTo"));
     await showControl();
     await choose('deliveryTo','packing');
     tour.highlights.push(await sampleMarker("deliverySend"));
     await activate('deliverySend');
-    await waitOrder(2);
+    tour.assigned_pins.push(await selectedPinAfterOrder(2));
     tour.highlights.push(await sampleMarker("deliveryLiftLink"));
     await showControl();
     tour.source = await evaluate(`(()=>{const a=document.getElementById('deliveryLiftLink');return {
@@ -912,6 +950,7 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, onEve
     else { current.tab_stops_to_send = await tabTo("deliverySend"); await key("Enter", "Enter", 13); }
     current.current_actions = ["Send order"];
     await waitOrder(1);
+    current.locate = [await locateFromSection("A", mobile)];
     current.upper_shelf_actions = [];
     assert.notEqual(await readValue("deliveryLoad"), "parts-case");
     await choose("deliveryLoad", "parts-case");
@@ -922,6 +961,7 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, onEve
     await press("deliverySend", mobile);
     current.upper_shelf_actions.push("Send order");
     current.orders = await waitOrder(2);
+    current.locate.push(await locateFromSection("F", mobile));
     current.feedback = await evaluate("document.getElementById('deliveryFeedback').innerText");
     await evaluate("scrollTo({top:0,behavior:'instant'})");
     await screenshot(name + "-assigned.jpg");

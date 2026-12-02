@@ -1,6 +1,6 @@
 {
   "schema": "loadwise-fleet-first-order/1",
-  "page_sha256": "0732194bd180c704a5c5f76ed392c6d37500018934a2af34fee32044515a6af9",
+  "page_sha256": "84b87ae1d75e92db4d0729576f429bd31e3f3c5f76132b378893f92e6b43537c",
   "baseline_sha256": "8a48f5feae3eabb6baeee75c2d9f847d16e4fad77c4b3b75058b85af930b66c7",
   "views": {
     "desktop": {
@@ -46,7 +46,7 @@
             "source_href": "Forklift-Replay.html",
             "completion_event": "station_arrival"
           },
-          "requested_at": 1.0262999999999993
+          "requested_at": 1.3066999999999998
         }
       },
       "entry": {
@@ -64,6 +64,22 @@
       "tab_stops_to_send": 12,
       "current_actions": [
         "Send order"
+      ],
+      "locate": [
+        {
+          "before": "A",
+          "focused_on_map_after_send": false,
+          "after": null,
+          "selected": "forklift",
+          "focused_vehicle": "forklift"
+        },
+        {
+          "before": "F",
+          "focused_on_map_after_send": false,
+          "after": null,
+          "selected": "carrier-2",
+          "focused_vehicle": "carrier-2"
+        }
       ],
       "upper_shelf_actions": [
         "Select Parts case",
@@ -98,7 +114,7 @@
             "source_href": "Forklift-Replay.html",
             "completion_event": "station_arrival"
           },
-          "requested_at": 0.5879000000000002
+          "requested_at": 0.5721000000000003
         },
         {
           "order": 2,
@@ -127,7 +143,7 @@
             "source_href": "index.html#shelftransfer",
             "completion_event": "station_arrival"
           },
-          "requested_at": 2.2779999999999982
+          "requested_at": 3.850899999999996
         }
       ],
       "feedback": "Order 2 · Endurance 02 · Loading · Storage A · upper shelf (679 mm).",
@@ -194,9 +210,9 @@
               "source_href": "Forklift-Replay.html",
               "completion_event": "station_arrival"
             },
-            "requested_at": 0.5840999999999998,
-            "loaded_at": 4.584099999999999,
-            "arrived_at": 40.530383870967725
+            "requested_at": 0.6231,
+            "loaded_at": 4.6231,
+            "arrived_at": 40.563883870967736
           },
           {
             "order": 2,
@@ -225,9 +241,9 @@
               "source_href": "Forklift-Replay.html",
               "completion_event": "station_arrival"
             },
-            "requested_at": 2.308399999999998,
-            "loaded_at": 6.308399999999998,
-            "arrived_at": 25.181915053763415
+            "requested_at": 2.4768999999999983,
+            "loaded_at": 6.476899999999999,
+            "arrived_at": 25.34071505376342
           }
         ],
         "ready": [
@@ -279,11 +295,11 @@
                 "source_href": "Forklift-Replay.html",
                 "completion_event": "station_arrival"
               },
-              "requested_at": 0.5840999999999998,
-              "loaded_at": 4.584099999999999,
-              "arrived_at": 40.530383870967725,
-              "placement_started_at": 40.805200000000895,
-              "placed_at": 44.405200000000896,
+              "requested_at": 0.6231,
+              "loaded_at": 4.6231,
+              "arrived_at": 40.563883870967736,
+              "placement_started_at": 40.92820000000054,
+              "placed_at": 44.52820000000054,
               "placed_height_m": 0
             },
             "state": "Placed",
@@ -324,11 +340,11 @@
                 "source_href": "Forklift-Replay.html",
                 "completion_event": "station_arrival"
               },
-              "requested_at": 2.308399999999998,
-              "loaded_at": 6.308399999999998,
-              "arrived_at": 25.181915053763415,
-              "placement_started_at": 44.5010000000012,
-              "placed_at": 48.1010000000012,
+              "requested_at": 2.4768999999999983,
+              "loaded_at": 6.476899999999999,
+              "arrived_at": 25.34071505376342,
+              "placement_started_at": 44.644500000000725,
+              "placed_at": 48.24450000000073,
               "placed_height_m": 0
             },
             "state": "Placed",
@@ -406,6 +422,7 @@
               "disabled": false,
               "clickable": true,
               "descriptions": [
+                "deliveryFeedback",
                 "tourInstruction"
               ],
               "border_px": 3,
@@ -490,6 +507,7 @@
               "disabled": false,
               "clickable": true,
               "descriptions": [
+                "deliveryFeedback",
                 "tourInstruction"
               ],
               "border_px": 3,
@@ -552,6 +570,18 @@
             "tagged": 0,
             "marker_visible": false
           },
+          "assigned_pins": [
+            {
+              "vehicle": "forklift",
+              "painted_name": "\"Forklift 01\"",
+              "visible": true
+            },
+            {
+              "vehicle": "forklift-2",
+              "painted_name": "\"Forklift 02\"",
+              "visible": true
+            }
+          ],
           "source": {
             "href": "Twin-Mobile-Pick.html?case=offset",
             "target": "_blank",
@@ -791,13 +821,13 @@
             "source_href": "Forklift-Replay.html",
             "completion_event": "station_arrival"
           },
-          "requested_at": 1.0557
+          "requested_at": 1.1826999999999992
         }
       },
       "entry": {
-        "submit_y": 335.5625,
-        "submit_bottom": 379.5625,
-        "viewport_controls": 32,
+        "submit_y": 328.65625,
+        "submit_bottom": 372.65625,
+        "viewport_controls": 31,
         "horizontal_overflow": 0,
         "map_height": 405.109375
       },
@@ -808,6 +838,22 @@
       },
       "current_actions": [
         "Send order"
+      ],
+      "locate": [
+        {
+          "before": "A",
+          "focused_on_map_after_send": false,
+          "after": null,
+          "selected": "forklift",
+          "focused_vehicle": "forklift"
+        },
+        {
+          "before": "F",
+          "focused_on_map_after_send": false,
+          "after": null,
+          "selected": "carrier-2",
+          "focused_vehicle": "carrier-2"
+        }
       ],
       "upper_shelf_actions": [
         "Select Parts case",
@@ -842,7 +888,7 @@
             "source_href": "Forklift-Replay.html",
             "completion_event": "station_arrival"
           },
-          "requested_at": 0.3298
+          "requested_at": 0.33640000000000003
         },
         {
           "order": 2,
@@ -871,7 +917,7 @@
             "source_href": "index.html#shelftransfer",
             "completion_event": "station_arrival"
           },
-          "requested_at": 1.9833999999999998
+          "requested_at": 2.162399999999999
         }
       ],
       "feedback": "Order 2 · Endurance 02 · Loading · Storage A · upper shelf (679 mm).",
@@ -943,9 +989,9 @@
               "source_href": "Forklift-Replay.html",
               "completion_event": "station_arrival"
             },
-            "requested_at": 0.6799,
-            "loaded_at": 4.6799,
-            "arrived_at": 40.61878387096773
+            "requested_at": 0.7391,
+            "loaded_at": 4.7391,
+            "arrived_at": 40.675383870967735
           },
           {
             "order": 2,
@@ -974,9 +1020,9 @@
               "source_href": "Forklift-Replay.html",
               "completion_event": "station_arrival"
             },
-            "requested_at": 1.0174,
-            "loaded_at": 5.0174,
-            "arrived_at": 23.88331505376343
+            "requested_at": 1.1527999999999998,
+            "loaded_at": 5.1528,
+            "arrived_at": 24.019215053763435
           }
         ],
         "ready": [
@@ -1028,11 +1074,11 @@
                 "source_href": "Forklift-Replay.html",
                 "completion_event": "station_arrival"
               },
-              "requested_at": 1.0174,
-              "loaded_at": 5.0174,
-              "arrived_at": 23.88331505376343,
-              "placement_started_at": 40.88190000000093,
-              "placed_at": 44.481900000000934,
+              "requested_at": 1.1527999999999998,
+              "loaded_at": 5.1528,
+              "arrived_at": 24.019215053763435,
+              "placement_started_at": 40.91930000000071,
+              "placed_at": 44.51930000000071,
               "placed_height_m": 0
             },
             "state": "Placed",
@@ -1073,11 +1119,11 @@
                 "source_href": "Forklift-Replay.html",
                 "completion_event": "station_arrival"
               },
-              "requested_at": 0.6799,
-              "loaded_at": 4.6799,
-              "arrived_at": 40.61878387096773,
-              "placement_started_at": 44.69060000000112,
-              "placed_at": 48.29060000000112,
+              "requested_at": 0.7391,
+              "loaded_at": 4.7391,
+              "arrived_at": 40.675383870967735,
+              "placement_started_at": 44.676500000000885,
+              "placed_at": 48.27650000000089,
               "placed_height_m": 0
             },
             "state": "Placed",
@@ -1129,21 +1175,21 @@
               "step": "1",
               "target_box": [
                 16,
-                472.546875,
+                465.640625,
                 374,
-                516.546875
+                509.640625
               ],
               "ring_box": [
                 11,
-                467.546875,
+                460.640625,
                 379,
-                521.546875
+                514.640625
               ],
               "badge_box": [
                 343,
-                468.546875,
+                461.640625,
                 366,
-                491.546875
+                484.640625
               ],
               "badge_over_other_controls": [],
               "viewport": [
@@ -1155,6 +1201,7 @@
               "disabled": false,
               "clickable": true,
               "descriptions": [
+                "deliveryFeedback",
                 "tourInstruction"
               ],
               "border_px": 3,
@@ -1171,21 +1218,21 @@
               "step": "2",
               "target_box": [
                 181.5,
-                367.84375,
+                367.9375,
                 374,
-                411.84375
+                411.9375
               ],
               "ring_box": [
                 176.5,
-                362.84375,
+                362.9375,
                 379,
-                416.84375
+                416.9375
               ],
               "badge_box": [
                 343,
-                363.84375,
+                363.9375,
                 366,
-                386.84375
+                386.9375
               ],
               "badge_over_other_controls": [],
               "viewport": [
@@ -1193,7 +1240,7 @@
                 844
               ],
               "focus": "",
-              "scroll_y": 73,
+              "scroll_y": 66,
               "disabled": false,
               "clickable": true,
               "descriptions": [
@@ -1213,21 +1260,21 @@
               "step": "2",
               "target_box": [
                 16,
-                451.84375,
+                451.9375,
                 374,
-                495.84375
+                495.9375
               ],
               "ring_box": [
                 11,
-                446.84375,
+                446.9375,
                 379,
-                500.84375
+                500.9375
               ],
               "badge_box": [
                 343,
-                447.84375,
+                447.9375,
                 366,
-                470.84375
+                470.9375
               ],
               "badge_over_other_controls": [],
               "viewport": [
@@ -1235,10 +1282,11 @@
                 844
               ],
               "focus": "deliveryTo",
-              "scroll_y": 41,
+              "scroll_y": 34,
               "disabled": false,
               "clickable": true,
               "descriptions": [
+                "deliveryFeedback",
                 "tourInstruction"
               ],
               "border_px": 3,
@@ -1255,21 +1303,21 @@
               "step": "3",
               "target_box": [
                 22,
-                511.84375,
+                535.78125,
                 242.953125,
-                555.84375
+                579.78125
               ],
               "ring_box": [
                 17,
-                506.84375,
+                530.78125,
                 247.953125,
-                560.84375
+                584.78125
               ],
               "badge_box": [
                 211.953125,
-                507.84375,
+                531.78125,
                 234.953125,
-                530.84375
+                554.78125
               ],
               "badge_over_other_controls": [],
               "viewport": [
@@ -1277,7 +1325,7 @@
                 844
               ],
               "focus": "",
-              "scroll_y": 93,
+              "scroll_y": 86,
               "disabled": false,
               "clickable": true,
               "descriptions": [
@@ -1299,21 +1347,21 @@
             "step": "1",
             "target_box": [
               16,
-              424.546875,
+              417.640625,
               374,
-              468.546875
+              461.640625
             ],
             "ring_box": [
               11,
-              419.546875,
+              412.640625,
               379,
-              473.546875
+              466.640625
             ],
             "badge_box": [
               343,
-              420.546875,
+              413.640625,
               366,
-              443.546875
+              436.640625
             ],
             "badge_over_other_controls": [],
             "viewport": [
@@ -1325,6 +1373,7 @@
             "disabled": false,
             "clickable": true,
             "descriptions": [
+              "deliveryFeedback",
               "tourInstruction"
             ],
             "border_px": 3,
@@ -1343,6 +1392,18 @@
             "tagged": 0,
             "marker_visible": false
           },
+          "assigned_pins": [
+            {
+              "vehicle": "forklift",
+              "painted_name": "\"Forklift 01\"",
+              "visible": true
+            },
+            {
+              "vehicle": "forklift-2",
+              "painted_name": "\"Forklift 02\"",
+              "visible": true
+            }
+          ],
           "source": {
             "href": "Twin-Mobile-Pick.html?case=offset",
             "target": "_blank",
@@ -1536,17 +1597,17 @@
     }
   },
   "images": {
-    "desktop-intro.jpg": "85848edf4d72ef506ded4928a354e75fc79a155f80a4f9b31ad1ec14a6fd0378",
-    "desktop-ready.jpg": "eeb3c03a37c52d8f7b4af3598b475b74ed581c97952bfa2b97b64453893a17e4",
-    "desktop-assigned.jpg": "8ab7c100db6a2bb593bb4e012fdec834b003ab154175ebc8e3676b80d8572774",
-    "desktop-tour.jpg": "b1626b3c10ee1c01dc8b7914c4740dfb441c32fee14fa56f9f6839676d7de015",
-    "desktop-handoffs.jpg": "9ad69fc3da952126817c26101d2fcaaee344df6430031c15ef30584fdecc1e64",
-    "phone-ready.jpg": "33382048e2ce51f224c8b78c20ee8da8c5338be105476fd35bb9ba2f1035fdd2",
-    "phone-assigned.jpg": "ab7248c20394eec983a77204bff4694ddaa7a21d043e777db3ee7b4b9ee80943",
-    "phone-tour.jpg": "ba94d9254ea9bd507e4e3a8f98bab5a08499fb3f109845345e18014a6817482f",
-    "phone-handoffs.jpg": "bd018a6cea45784932e802cd36b0bd86bfe396536910b60c4ecb297be8abd72e"
+    "desktop-intro.jpg": "d8611afd16f633e052396efe4d66fc9391b661ef7a7b64481e93847ad30e29a3",
+    "desktop-ready.jpg": "4cb7a372226d0b5b62d26f76ac0e85bec559097ca70664481b330e2cfeccdd41",
+    "desktop-assigned.jpg": "5ccd445d1cd63c86d72677ddbc624a75fe734959e3603fdcd9f3d883b3845246",
+    "desktop-tour.jpg": "34b1042d29a9a6730ee6476d2a7bdd58f0f05a5221cfcfcce2bf43a16c736d55",
+    "desktop-handoffs.jpg": "3e0c21e98ec40d2d745f822ef3bfdbe53de6914dfec87213b84e6f8ebf8a843c",
+    "phone-ready.jpg": "583b3eeb9b66eae877e8cbe994db7c327cb773b37abbfe1cfee325e315cfbbc7",
+    "phone-assigned.jpg": "1e4ecf06f9b83d7fb33ce1631358f4354c57d30da79e806cd0b8c1929cdd9b33",
+    "phone-tour.jpg": "cc718f10836b737c15a85e559a5c814e89cbab4b147949277f86062bb847aa34",
+    "phone-handoffs.jpg": "1454d274c61b711fbb1bbcfe0b4fed81e9a2e4560b521823191e4430559ff5bf"
   },
-  "browser": "Chrome/158.0.8127.38",
+  "browser": "Chrome/158.0.8127.91",
   "intro": {
     "wordmark": "LoadWise Rover",
     "stripes": 3,
@@ -1558,13 +1619,13 @@
     "intercepts_pointer": false,
     "initial_key": null,
     "entry": "offline fleet map",
-    "natural_ms": 3944.5,
+    "natural_ms": 3941,
     "return_key": "1",
     "mounts_on_return": 0,
     "reduced_motion": true,
     "mounts_with_reduced_motion": 0,
     "escape_pressed": true,
-    "escape_ms": 32.19999999925494
+    "escape_ms": 24.900000005960464
   },
   "placement": {
     "order": {
@@ -1594,11 +1655,11 @@
         "source_href": "Forklift-Replay.html",
         "completion_event": "station_arrival"
       },
-      "requested_at": 0.23290000000000013,
-      "loaded_at": 4.2329,
-      "arrived_at": 40.20488387096774,
-      "placement_started_at": 45.383800000000065,
-      "placed_at": 48.983800000000066,
+      "requested_at": 0.2269000000000001,
+      "loaded_at": 4.2269000000000005,
+      "arrived_at": 40.23788387096774,
+      "placement_started_at": 44.84080000000001,
+      "placed_at": 48.44080000000001,
       "placed_height_m": 0
     },
     "fork_state": "Placed",
@@ -1609,7 +1670,7 @@
         "schema": "loadwise-shift-log/1",
         "source_map_sha256": "8a48f5feae3eabb6baeee75c2d9f847d16e4fad77c4b3b75058b85af930b66c7",
         "clock": "browser_simulation_seconds",
-        "captured_sim_s": 41.824600000000025,
+        "captured_sim_s": 42.6112,
         "orders": [
           {
             "order": 1,
@@ -1642,9 +1703,9 @@
               "completion_event": "station_arrival"
             },
             "timeline": {
-              "requested_s": 0.23290000000000013,
-              "loaded_s": 4.2329,
-              "arrived_s": 40.20488387096774,
+              "requested_s": 0.2269000000000001,
+              "loaded_s": 4.2269000000000005,
+              "arrived_s": 40.23788387096774,
               "placement_started_s": null,
               "placed_s": null,
               "cancelled_s": null
@@ -1655,7 +1716,7 @@
         "station_inventory": [],
         "rack_workcell": {
           "scope": "browser workcell",
-          "time_s": 41.824600000000025,
+          "time_s": 42.6112,
           "revision": 0,
           "vehicle_id": "F-RT",
           "catalog_id": "shipping-f-parts-shift-v1",
@@ -3319,9 +3380,9 @@
             "source_href": "Forklift-Replay.html",
             "completion_event": "station_arrival"
           },
-          "requested_at": 0.23290000000000013,
-          "loaded_at": 4.2329,
-          "arrived_at": 40.20488387096774
+          "requested_at": 0.2269000000000001,
+          "loaded_at": 4.2269000000000005,
+          "arrived_at": 40.23788387096774
         }
       ]
     }
@@ -3330,7 +3391,7 @@
     "task_label": "Scout visit · route only",
     "target_label": "Visit station",
     "send_label": "Send Scout",
-    "preview": "Service Scout will travel empty from Narrow service bay · C.",
+    "preview": "Service Scout will travel empty from Narrow service bay · C to Packing D.",
     "order": {
       "order": 2,
       "vehicle": "scout",
@@ -3358,8 +3419,8 @@
         "source_href": null,
         "completion_event": "station_arrival"
       },
-      "requested_at": 52.43860000000013,
-      "arrived_at": 77.81002857142872
+      "requested_at": 52.10920000000005,
+      "arrived_at": 77.48062857142864
     },
     "freight_aboard": null,
     "completion": "Order 2 · Service Scout · Visit complete at Packing D.",
@@ -3367,7 +3428,7 @@
   },
   "shift_export": {
     "filename": "loadwise-shift-log.json",
-    "sha256": "4f01d7692e74b5290d817cc08b2a5f010b3c7481f483e03d7c2d64fb7ef4e46a"
+    "sha256": "c99fb468745e78878b630ab533077de4c2f8e21040e259893b89dd9a5f20f766"
   },
   "exceptions": []
 }
