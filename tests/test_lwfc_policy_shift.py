@@ -290,6 +290,12 @@ def working_folder(path):
         os.chdir(saved)
 
 
+def never(args):
+    """run_shift.run for tests that must stop before it: should the tool reach it, it writes nothing (some of these tests
+    name folders in this checkout, results/lwfc among them) and the test fails."""
+    raise AssertionError("run_shift.run() was reached")
+
+
 def attributes():
     return (sys.argv, run_shift.run, run_shift.GuestController, guest.Stream)
 
@@ -558,7 +564,7 @@ class Refusals(unittest.TestCase):
                 fake = FakeGuest()
                 with fake.installed():
                     before = attributes()
-                    code, printed = call(list(argv) + list(extra))
+                    code, printed = call(list(argv) + list(extra), original_run=never)
                     for was, now in zip(before, attributes()):
                         self.assertIs(now, was)
                 self.assertIsInstance(code, str)
@@ -914,7 +920,7 @@ class Pilot(unittest.TestCase):
         argv = ["--owner-config", str(w.owner), "--shift", str(SMOKE), "--run-id", RUN_ID, "--bundle", str(w.bundle),
                 "--allow-coarse-clock", "--dry-run", "--expect-policy-id", "5eed0001"]
         with fake.installed():
-            code, printed = call(argv)
+            code, printed = call(argv, original_run=never)
         self.assertEqual(code, 0, printed)
         self.assertEqual((fake.streams, fake.one_shots, fake.calls), ([], [], []))
         self.assertFalse((policy_shift.PILOTS / RUN_ID).exists())
@@ -931,7 +937,7 @@ class Pilot(unittest.TestCase):
         out = PILOTS / ("policy-shift-dry-run-%d" % os.getpid())
         fake = FakeGuest()
         with fake.installed(), mock.patch.object(policy_shift, "PILOTS", PILOTS):
-            code, printed = call(arguments(w, "--dry-run", out=out))
+            code, printed = call(arguments(w, "--dry-run", out=out), original_run=never)
         self.assertEqual(code, 0, printed)
         self.assertIn("then build/lwfc-dev/%s/policy.json in this checkout" % out.name, printed)
         self.assertEqual((fake.streams, fake.one_shots, fake.calls), ([], [], []))
