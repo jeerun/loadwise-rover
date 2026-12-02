@@ -128,14 +128,28 @@ SENSITIVE_PREFIXES = ("MsgSend", "posix_spawn", "procmgr_", "pathmgr_", "secpol_
 # "TYPE name(...)", and counted as another use, not as a call.
 NOT_A_TYPE = frozenset(("return", "else", "case", "do", "throw", "new", "delete", "sizeof", "decltype", "noexcept", "not",
                         "and", "or", "co_return", "co_await", "co_yield"))
-# A name with its qualifier. Not a member (. or ->); only a name of OWN_NAMESPACES (unqualified, :: or std::) counts, not
-# one in another namespace. It is called when FOLLOWED_BY_CALL matches right after it.
+# A name with its qualifier, outside a member access (. or ->). Every qualifier counts, not only :: and std::: a
+# namespace alias, a namespace that a using-directive fills or an inline namespace names the function as well. It is
+# called when FOLLOWED_BY_CALL matches right after it.
 NAME = re.compile(r"(?<![\w.])(?<!->)(?<!::)((?:::)?(?:\w+::)*)([A-Za-z_]\w*)\b")
 FOLLOWED_BY_CALL = re.compile(r"\s*\(")
-OWN_NAMESPACES = ("", "::", "std::", "::std::")
 # A line that includes a file: #include, and the forms this test refuses (#include_next, #import).
 INCLUDE_LINE = re.compile(r"\s*#\s*(?:include\w*|import)\b")
 LWFC_PATH = re.compile(r"/dev/(?:lwfc|name)(?:/|$)")
+# The directives this test reads: #include (include_problems), #define and #undef (macro_problems), the conditionals (it
+# reads every branch), #error, and #pragma once. Any other directive is refused.
+DIRECTIVES = frozenset(("include", "define", "undef", "if", "ifdef", "ifndef", "elif", "else", "endif", "error"))
+# Words refused wherever they stand outside a literal, also with leading or trailing underscores (__asm__, __weakref__):
+# each calls or names a function in a way this test cannot read.
+REFUSED = {
+    "asm": "an asm statement or label can make a kernel call or give a function another name",
+    "_Pragma": "the _Pragma operator writes a directive as a string",
+    "alias": "the attribute alias gives a function another name",
+    "weakref": "the attribute weakref gives a function another name",
+    "ifunc": "the attribute ifunc chooses a function at load time",
+    "symver": "the attribute symver gives a function another symbol",
+}
+REFUSED_WORD = re.compile(r"(?<![\w$])_*(%s)_*(?![\w$])" % "|".join(REFUSED))
 
 # The reviewed inventory, file by file: every call of a sensitive function, and why the policy needs no rule for it
 # beyond those derived from the code (Code) or why the set does not use it under the registered conditions. A call
@@ -193,20 +207,21 @@ CALLS = {
     # traffic.journal in the run folder (the file system, type default)
     "runtime/lwfc/lwfc_traffic.cpp": {"open": 3},
 }
-# Every string literal that starts with "/" or names /dev or /proc, file by file: (the bare paths, the number of the
-# other literals that mention a path, which are log text in the reviewed sources). A bare path is a literal of path
-# characters only.
+# Every string literal that starts with "/", names /dev or /proc, or holds dev/, proc/ or lwfc/ (a path written in
+# parts), file by file: (the bare paths, the number of the other literals that mention a path, which are log text in
+# the reviewed sources). A bare path is a literal of path characters only.
 PATH_LITERALS = {
-    "include/lwfc/qnx/qnx.hpp": (["/proc/%d/ctl"], 0),  # parent_of
+    # parent_of; the text of its #error names the header's own path
+    "include/lwfc/qnx/qnx.hpp": (["/proc/%d/ctl"], 1),
     # kPaths, the paths of its resmgr_attach(); six lines of log text name /dev/lwfc
     "runtime/lwfc/lwfc_statusd.cpp": (["/dev/lwfc/cells", "/dev/lwfc/control", "/dev/lwfc/fleet", "/dev/lwfc/orders"], 6),
     "runtime/lwfc/lwfc_super.cpp": (["/", "/"], 0),  # bin_dir + "/" + binary
     "runtime/lwfc/lwfc_traffic.cpp": (["/traffic.journal"], 0),  # run_dir + "/traffic.journal"
 }
-# Every other use of a sensitive name, file by file: a declaration or definition (TYPE name(...)), or the name not
-# followed by "(", outside a member access and outside another namespace. None of these is the function: each is a
+# Every other use of a sensitive name, file by file: a declaration or definition (TYPE name(...)), the name not followed
+# by "(", outside a member access, or a string literal that spells the name. None of these is the function: each is a
 # member function, variable, member or type of the same name. A new one, for example the address of a listed function
-# (&ThreadCtl), its name passed on or a call behind a macro word, fails like a new call.
+# (&ThreadCtl), its name passed on, a call behind a macro word or an asm label, fails like a new call.
 NON_CALLS = {
     "include/lwfc/cells.hpp": {"open": 4},  # door(): a local bool, the door is wanted open
     "include/lwfc/qnx/qnx.hpp": {"open": 1},  # the definition of the member function qnx::NamedChannel::open
@@ -326,17 +341,18 @@ def cpp_code(text):
     return "".join(out), literals
 
 
-def uses_in(code):
+def uses_in(code, literals=()):
     """({function: calls}, {name: other uses}) of the sensitive names in code, so that every use of such a name is
     counted once: as a call, or as another use. A name followed by "(" is a call, except right after a word that is not
     in NOT_A_TYPE ("TYPE name(...)" declares or defines name, another use). A call of a lambda counts like any other
     call, so a lambda named like a listed function is listed in CALLS with its reason (a call of the function itself
-    would otherwise hide among the lambda's calls). C++ file streams count as the function "fstream", since they open a
-    path too."""
+    would otherwise hide among the lambda's calls). C++ file streams and file buffers count as the function "fstream",
+    since they open a path too. A string literal of literals that spells a sensitive name (an asm label, a weak
+    reference, a name for dlsym()) is another use of the name."""
     calls, others = collections.Counter(), collections.Counter()
     for m in NAME.finditer(code):
         qualifier, name = m.groups()
-        if qualifier not in OWN_NAMESPACES or not sensitive(name):
+        if not sensitive(name):
             continue
         before = re.search(r"(\w+)\s*$", code[max(0, m.start() - 64):m.start()])
         declared = not qualifier and before and before.group(1) not in NOT_A_TYPE
@@ -344,10 +360,24 @@ def uses_in(code):
             calls[name] += 1
         else:
             others[name] += 1
-    streams = len(re.findall(r"\b(?:std::)?(?:basic_)?[io]?fstream\b", code))
+    streams = len(re.findall(r"\b(?:std::)?(?:basic_)?(?:[io]?fstream|filebuf)\b", code))
     if streams:
         calls["fstream"] += streams
+    for literal in literals:
+        if re.fullmatch(r"\w+", literal) and sensitive(literal):
+            others[literal] += 1
     return dict(calls), dict(others)
+
+
+def form_problems(name, code):
+    """The forms this test refuses outright: the words of REFUSED, and every directive but those of DIRECTIVES and
+    #pragma once."""
+    found = ["%s: %s is refused: %s" % (name, m.group(0), REFUSED[m.group(1)]) for m in REFUSED_WORD.finditer(code)]
+    for m in re.finditer(r"^[ \t]*#[ \t]*(\w*)(.*)$", code, re.M):
+        directive, rest = m.group(1), m.group(2).strip()
+        if directive and directive not in DIRECTIVES and (directive, rest) != ("pragma", "once"):
+            found.append("%s: the directive #%s %s, which this test does not read" % (name, directive, rest))
+    return found
 
 
 def macro_problems(name, code):
@@ -355,7 +385,7 @@ def macro_problems(name, code):
     tokens (##) can make a name that appears nowhere: both are refused outright."""
     found = []
     for m in re.finditer(r"^[ \t]*#[ \t]*define[ \t]+(\w+)(\([^)]*\))?(.*)$", code, re.M):
-        named = sorted({n for q, n in NAME.findall(m.group(3)) if q in OWN_NAMESPACES and sensitive(n)})
+        named = sorted({n for _, n in NAME.findall(m.group(3)) if sensitive(n)})
         if named:
             found.append("%s: the macro %s names %s, so the inventory cannot count its uses: call the function directly"
                          % (name, m.group(1), ", ".join(named)))
@@ -425,8 +455,9 @@ def pinned_problems(sources):
 
 
 def path_literals(literals):
-    """(the bare paths, the number of other literals) among the literals that start with / or name /dev or /proc."""
-    named = [s for s in literals if re.search(r"^/|/(?:dev|proc)\b", s)]
+    """(the bare paths, the number of other literals) among the literals that start with /, name /dev or /proc, or hold
+    dev/, proc/ or lwfc/."""
+    named = [s for s in literals if re.search(r"^/|/(?:dev|proc)\b|(?:dev|proc|lwfc)/", s)]
     bare = sorted(s for s in named if re.fullmatch(r"/[\w./%+-]*", s))
     return bare, len(named) - len(bare)
 
@@ -437,7 +468,7 @@ def inventory(sources):
     calls, others, paths = {}, {}, {}
     for name, text in sorted(sources.items()):
         code, literals = cpp_code(text)
-        called, used = uses_in(code)
+        called, used = uses_in(code, literals)
         if called:
             calls[name] = called
         if used:
@@ -449,8 +480,8 @@ def inventory(sources):
 
 
 def inventory_problems(sources):
-    """Every difference between {file: C++ text} and the reviewed inventory, the macro and include rules and the pinned
-    statements (empty when everything matches)."""
+    """Every difference between {file: C++ text} and the reviewed inventory, the refused forms, the macro and include
+    rules and the pinned statements (empty when everything matches)."""
     calls, others, paths = inventory(sources)
     found = []
     for name in sorted(set(calls) | set(CALLS)):
@@ -464,10 +495,11 @@ def inventory_problems(sources):
         for used in sorted(set(have) | set(want)):
             if have.get(used, 0) != want.get(used, 0):
                 found.append("%s uses the name %s %d time(s) other than in a call, the reviewed inventory lists %d: if it is "
-                             "the function (its address, an alias, a declaration), review the policy for it; then NON_CALLS"
-                             % (name, used, have.get(used, 0), want.get(used, 0)))
+                             "the function (its address, an alias, a declaration, a literal that spells it), review the "
+                             "policy for it; then NON_CALLS" % (name, used, have.get(used, 0), want.get(used, 0)))
     for name, text in sorted(sources.items()):
-        found += macro_problems(name, cpp_code(text)[0])
+        code = cpp_code(text)[0]
+        found += form_problems(name, code) + macro_problems(name, code)
     found += include_problems(sources) + pinned_problems(sources)
     for name in sorted(set(paths) | set(PATH_LITERALS)):
         (bare, rest), (want_bare, want_rest) = paths.get(name, ([], 0)), PATH_LITERALS.get(name, ([], 0))
@@ -1154,10 +1186,12 @@ class Negative(unittest.TestCase):
 
     def test_routes_of_the_second_review_are_named(self):
         """The changes that passed the check in the second confirmation review of lwfc/policy-floor, made to in-memory
-        copies of the sources: code after a comment that ends on a line starting with #include, and an #include after or
-        inside a comment. The check names each."""
+        copies of the sources: code after a comment that ends on a line starting with #include, an #include after or
+        inside a comment, and a listed function under another name (a namespace alias, a using-directive, an asm label, a
+        weak reference, #pragma weak). The check names each."""
         c = code()
         anchor = "    const int mlock_rc = qnx::lock_memory();"
+        main = "int main(int argc, char** argv) {"
         include = '#include "lwfc/qnx/qnx.hpp"'
         gw, cell, sup = ("runtime/lwfc/%s.cpp" % b for b in ("lwfc_gw", "lwfc_cell", "lwfc_super"))
         sp = "    sp.sched_priority = super::kSuperPriority;"
@@ -1175,6 +1209,24 @@ class Negative(unittest.TestCase):
              (gw + " includes include/loadwise/scout_status.hpp, which this test does not read",)),
             (((gw, include, include + '\n#/**/include "guardianlab/governor.hpp"'),),
              (gw + " includes include/guardianlab/governor.hpp, which this test does not read",)),
+            # a listed function under another qualifier: a namespace alias of std (once with a path written in parts),
+            # and a namespace that a using-directive fills
+            (((gw, anchor, '    { namespace s = std; (void)s::system("slay -f lwfc_traffic"); }\n' + anchor),),
+             (gw + " calls system 1 time(s)",)),
+            (((gw, anchor, "    { namespace s = std; const s::string p = s::string(1, '/') + \"dev/lwfc/control\"; "
+                           's::FILE* f = s::fopen(p.c_str(), "w"); if (f != nullptr) s::fclose(f); }\n' + anchor),),
+             (gw + " calls fopen 1 time(s)", gw + " has 1 literal(s) that mention a path")),
+            (((gw, "}  // namespace\n\nint main", "namespace lwfc_io { using namespace std; }\n}  // namespace\n\nint main"),
+              (gw, anchor, '    { std::FILE* f = lwfc_io::fopen("x", "w"); (void)f; }\n' + anchor)),
+             (gw + " calls fopen 1 time(s)",)),
+            # another name for ThreadCtl: an asm label, a weak reference and #pragma weak
+            (((cell, main, 'extern "C" int lwfc_io_ctl(int cmd, void* data) __asm__("ThreadCtl");\n\n' + main),
+              (cell, anchor, "    (void)lwfc_io_ctl(_NTO_TCTL_IO, nullptr);\n" + anchor)),
+             (cell + ": __asm__ is refused", cell + " uses the name ThreadCtl 1 time(s)")),
+            (((cell, main, 'static int lwfc_tc(int, void*) __attribute__((weakref("ThreadCtl")));\n\n' + main),),
+             (cell + ": weakref is refused", cell + " uses the name ThreadCtl 1 time(s)")),
+            (((cell, main, "#pragma weak lwfc_tc = ThreadCtl\n" + main),),
+             (cell + ": the directive #pragma weak", cell + " uses the name ThreadCtl 1 time(s)")),
         )
         for edits, expected in cases:
             with self.subTest(change=edits[-1][2]):
