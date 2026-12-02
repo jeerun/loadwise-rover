@@ -20,7 +20,14 @@ const json = async path => JSON.parse(await readFile(path));
 const camera = {aligned: await json(join(suite, "native/camera.json")), offset: await json(join(suite, "native-offset/camera.json"))};
 const plan = await json("results/endurance-v2/twin-mobile-pick/plan.json");
 const pairHash = sha(await readFile(pairFile));
-const schema = "loadwise-map-first-visit/2";
+// /3: the entrance leaves the logo to the map, which plays it once per tab on a first visit unless the browser asks
+// for reduced motion; the visit waits for it to finish. /2 receipts observed the earlier entrance, which marked the
+// logo as seen before redirecting, so none of their first visits showed it. Stored online /2 receipts keep that
+// expectation against the release they observed; a receipt of this checkout's entrance must be /3.
+const schema = "loadwise-map-first-visit/3";
+const earlierSchema = "loadwise-map-first-visit/2";
+// How long a visit waits for the logo after the map is ready. With reduced motion, the logo must not start in this time.
+const logoStartMs = 10000;
 
 // These observations run inside the reviewed page and return only visible operator-facing copy.
 function elementBox(id) {
@@ -67,7 +74,8 @@ function observe(observed) {
     film:release.application(filmFile)};
 }
 async function verify(r) {
-  assert.equal(r.schema, schema);
+  assert.ok(r.schema === schema || (published && r.schema === earlierSchema), "Unexpected first-visit schema " + r.schema);
+  const logoPlays = r.schema === schema;
   assert.equal(r.scope.includes("touch emulation"),true);
   assert.equal(r.source.startsWith("https://"), online);
   if (release) assert.ok(release.contains(r.source), "Online receipt from another site than release " + release.id);
@@ -93,7 +101,10 @@ async function verify(r) {
     assert.deepEqual(v.viewport,[w,h]);
     assert.equal(v.input,name==="desktop"?"keyboard":"emulated touch");
     assert.equal(v.reduced_motion,name==="phone");
-    assert.equal(v.saw_first_visit_logo,false);
+    assert.equal(v.saw_first_visit_logo,logoPlays && !v.reduced_motion,
+      name+(logoPlays && !v.reduced_motion?": the first visit must play the logo":": the first visit must not show the logo"));
+    if(logoPlays)assert.ok(v.saw_first_visit_logo?v.first_visit_logo_ms>0 && v.first_visit_logo_ms<logoStartMs:v.first_visit_logo_ms===null,
+      name+": logo duration "+v.first_visit_logo_ms);
     assert.equal(v.saw_opening_hero,false);
     assert.ok(v.home_fits && v.send.visible && v.send.hit && v.send.enabled);
     assert.equal(v.before_orders,0);
@@ -119,7 +130,7 @@ async function verify(r) {
     }
     verifySample(v.offset,"offset");
     verifySample(v.aligned,"aligned");
-    for(const state of ["home","dispatched","offset","aligned"]){
+    for(const state of [...(logoPlays && v.saw_first_visit_logo?["logo"]:[]),"home","dispatched","offset","aligned"]){
       const file=name+"-"+state+".jpg";
       assert.equal(sha(await readFile(join(out,file))),r.screenshots[file]);
     }
@@ -148,7 +159,7 @@ if(!online)assert.ok(["localhost","127.0.0.1","[::1]"].includes(homepage.hostnam
 else (await publishedReleases()).guardOutput(join(out,"browser.json"));
 // The site's own entry, at the server root or under a project path such as /loadwise-rover/.
 const entryPath=new URL(".",homepage).pathname;
-const report={schema,scope:"Scripted first visits to the factory dispatch map. Chrome uses keyboard or touch emulation on a workstation. Timings measure map readiness and navigation, not human comprehension.", source:online?homepage.href:"loopback staged release",map_application_sha256:mapHash,paired_application_sha256:pairHash,views:{},screenshots:{}};
+const report={schema,scope:"Scripted first visits to the factory dispatch map. Chrome uses keyboard or touch emulation on a workstation. Without reduced motion the map first plays the LoadWise logo once, and the visit waits for it to finish. Timings measure map readiness, the logo and navigation, not human comprehension.", source:online?homepage.href:"loopback staged release",map_application_sha256:mapHash,paired_application_sha256:pairHash,views:{},screenshots:{}};
 await mkdir(out,{recursive:true});
 await withBrowser(python, chrome, async ({cdp:mainCDP,evaluate:mainEvaluate,info,exceptions,onEvent})=>{
   report.browser=info.product;
@@ -201,13 +212,18 @@ await withBrowser(python, chrome, async ({cdp:mainCDP,evaluate:mainEvaluate,info
   }
   await cdp("Network.enable");
   await cdp("Network.setCacheDisabled", {cacheDisabled:true});
-// Clear the opt-in splash history only at the original entry, before its redirect sets it.
+  // Clear the logo's once-per-tab history only at the original entry, so each view is a first visit.
+  // (Until /3 the entrance then marked the logo as seen before redirecting.)
   await cdp("Page.addScriptToEvaluateOnNewDocument",{source:`
     if(location.pathname===${JSON.stringify(entryPath)} || location.pathname===${JSON.stringify(entryPath+"index.html")}){ try{sessionStorage.clear()}catch{} }
     window.firstVisitLogoSeen=false;
+    window.firstVisitLogoStart=null;
+    window.firstVisitLogoEnd=null;
     window.firstVisitHeroSeen=false;
     new MutationObserver(()=>{
-      if(document.querySelector('[data-loadwise-intro]'))window.firstVisitLogoSeen=true;
+      const logo=document.querySelector('[data-loadwise-intro]');
+      if(logo && firstVisitLogoStart===null){window.firstVisitLogoSeen=true;window.firstVisitLogoStart=performance.now();}
+      if(!logo && firstVisitLogoStart!==null && firstVisitLogoEnd===null)window.firstVisitLogoEnd=performance.now();
       if(document.getElementById('pairedOpening'))window.firstVisitHeroSeen=true;
     }).observe(document,{subtree:true,childList:true});
   `});
@@ -261,6 +277,17 @@ await withBrowser(python, chrome, async ({cdp:mainCDP,evaluate:mainEvaluate,info
     await cdp("Page.navigate",{url:homepage.href});
     await until(()=>evaluate("!!window.squareFleetInspection && !!document.getElementById('mapPickupReplay') && !document.getElementById('deliverySend').disabled"),"ready factory map",30000);
     v.home_to_entry_ms=Math.round(performance.now()-start);
+    // The logo starts after the map has painted. Wait for it, photograph its complete lockup and let it finish by
+    // itself before the visit continues; with reduced motion, observe that it does not start in the same time.
+    const logoWait=performance.now()+logoStartMs;
+    while(!await evaluate("firstVisitLogoSeen") && performance.now()<logoWait)await new Promise(r=>setTimeout(r,100));
+    if(await evaluate("firstVisitLogoSeen")){
+      // loadwise_ident.html draws the word and mark by 2.43 s and starts to wipe the logo away at 3.04 s.
+      await evaluate("new Promise(r=>setTimeout(r,Math.max(0,firstVisitLogoStart+2500-performance.now())))");
+      assert.ok(await evaluate("!!document.querySelector('[data-loadwise-intro]')"),"The first-visit logo left before its lockup was drawn");
+      await screenshot(name+"-logo.jpg");
+      await until(()=>evaluate("firstVisitLogoEnd!==null && !document.querySelector('[data-loadwise-intro]')"),"first-visit logo finished",logoStartMs);
+    }
     const initial=await evaluate(`(()=>{
       const map=document.getElementById("map"),r=map.getBoundingClientRect();
       const drawn=[...map.querySelectorAll("canvas,img")].some(c=>c.getBoundingClientRect().width>100 && c.width>0 && c.height>0);
@@ -268,7 +295,8 @@ await withBrowser(python, chrome, async ({cdp:mainCDP,evaluate:mainEvaluate,info
       return {map:{width:r.width,height:r.height,visible_height:Math.max(0,Math.min(innerHeight,r.bottom)-Math.max(0,r.top)),drawn},
         operator_path:url.pathname, before_orders:squareFleetInspection().history.length,
         reduced_motion:matchMedia("(prefers-reduced-motion:reduce)").matches,home_fits:document.documentElement.scrollWidth<=innerWidth+1,
-        saw_first_visit_logo:firstVisitLogoSeen,saw_opening_hero:firstVisitHeroSeen};})()`);
+        saw_first_visit_logo:firstVisitLogoSeen,saw_opening_hero:firstVisitHeroSeen,
+        first_visit_logo_ms:firstVisitLogoSeen?Math.round(firstVisitLogoEnd-firstVisitLogoStart):null};})()`);
     Object.assign(v,initial);
     assert.match(v.operator_path,/\/submission\/Fleet-Orders(?:\.html)?\/?$/i);
     v.send=await box("deliverySend");

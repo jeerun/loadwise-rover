@@ -14,10 +14,7 @@
   const target = new URL(page, location.href);
   target.search = location.search;
   target.hash = location.hash;
-  if (page !== "showroom.html") {
-    // The public operator entrance goes straight to work. Explicit logo replay still works.
-    try { sessionStorage.setItem("loadwise.ident.seen", "1"); } catch {}
-  }
+  // The map plays the LoadWise logo once per tab on a first visit, unless the browser asks for reduced motion.
   location.replace(target.href);
 </script>
 </head>
