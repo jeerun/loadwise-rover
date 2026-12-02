@@ -41,7 +41,8 @@ checkout (build/lwfc-dev/<run>/, or --out there), never in results/. In order:
 5. After run_shift returns or fails: `uname -n && secpol -Q` again, then <run folder>/policy.json, which is never
    overwritten: schema loadwise-lwfc-policy-shift/1, label "demonstration, not registered", the policy ids, the start
    command as sent (the address replaced), the two pids with the two lines of lwfc_super's stdout that give them, the
-   type snapshot and this file's LF SHA-256. No address is written.
+   type snapshot and this file's LF SHA-256. No address or workstation path is written: in text copied from run.json
+   or check.json one is redacted and reported as a problem, and a record that would still hold one is not written.
 
 --dry-run makes every check of step 1, prints these steps and contacts nothing. Exit status: run_shift.py's, except
 that a problem in the policy record (policy changed or unreadable after the shift, a process not of the type, no
@@ -654,15 +655,25 @@ class PolicyShift:
         receipt_path, check_path = out / "run.json", out / "check.json"
         receipt = json.loads(receipt_path.read_text(encoding="utf-8")) if receipt_path.is_file() else {}
         check = json.loads(check_path.read_text(encoding="utf-8")) if check_path.is_file() else None
+        # Text copied from run_shift.py's records: an address or workstation path in it is redacted here and reported.
+        copied = {}
+        for source, data, key in (("run.json", receipt, "status"), ("run.json", receipt, "purpose"),
+                                  ("run.json", receipt, "label"), ("check.json", check or {}, "verdict")):
+            value = data.get(key)
+            if isinstance(value, str) and scrub(value) != value:
+                value = scrub(value)
+                self.problems.append("%s's %s held an address or a workstation path; policy.json has it redacted"
+                                     % (source, key))
+            copied[key] = value
         record = dict(
             schema=SCHEMA, label=LABEL, purpose=PURPOSE, started_utc=self.started_utc, finished_utc=utc(), clocks=CLOCKS,
             guest=dict(hostname=DEV_HOSTNAME, owner_config_folder=DEV_FOLDER, owner_config_label=DEV_LABEL,
                        address="from the owner configuration (not recorded)"),
             run=dict(run_id=self.run_id, folder=place(out), run_shift_exit=code if failure is None else None,
                      run_shift_error=failure_text(failure) if failure is not None else None,
-                     status=receipt.get("status"), purpose=receipt.get("purpose"), label=receipt.get("label"),
+                     status=copied["status"], purpose=copied["purpose"], label=copied["label"],
                      sha256=run_shift.sha256(receipt_path) if receipt_path.is_file() else None,
-                     check_verdict=check.get("verdict") if check else None,
+                     check_verdict=copied["verdict"] if check else None,
                      check_sha256=run_shift.sha256(check_path) if check else None),
             type=self.type,
             start_command=dict(self.commands or dict(run_shift=None, sent=None), rewrites=self.rewrites,

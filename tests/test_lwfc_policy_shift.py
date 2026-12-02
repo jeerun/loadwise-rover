@@ -11,6 +11,7 @@ library only:
   python -m unittest discover -s tests -p test_lwfc_policy_shift.py
 """
 import contextlib
+import inspect
 import io
 import ipaddress
 import json
@@ -42,7 +43,12 @@ MARKER_PID = 40961
 CHILD_PIDS = {role: 41000 + n for n, role in enumerate(contract.ROLES)}
 PROC = {"lwfc_traffic": "TRAFFIC", "lwfc_gw": "GW", "lwfc_statusd": "STATUSD"}  # the cells print CELL
 POLICY, OTHER_POLICY = "policy id:5eed0001", "policy id:5eed0002"  # made-up ids for these tests
-SHELL, POLICY_COMMAND, TYPES_COMMAND = policy_shift.SHELL_COMMAND, policy_shift.POLICY_COMMAND, policy_shift.TYPES_COMMAND
+# The commands as the fakes recognise them, written out here (not taken from the tool), so that a change in the tool
+# shows: guest.Shell's stream, and the tool's two one-shot commands.
+SHELL, POLICY_COMMAND, TYPES_COMMAND = "exec /bin/sh", "uname -n && secpol -Q", "pidin -f a_n | grep lwfc_"
+RUN_SHIFT_PILOT_PURPOSE = "guest development pilot (not registered evidence)"  # run.json purpose of a --pilot run
+# The last push record of the orchestrator's policy session (branch lwfc/policy-image), named by POLICY_SHIFT.md.
+PUSH_RECORD = "results/lwfc-dev-guest/pushes/push-p1-single-sshd3-probes-gw-mutable-20261202t002138z.json"
 PILOTS = policy_shift.PILOTS  # read before any test patches it (world() points it to a temporary folder)
 # The policy development guest's host name and the project's label for everything from it, as the push records of
 # lwfc_image.py and the owner configuration that lwfc_image.py pin writes carry them (branch lwfc/policy-image).
@@ -76,10 +82,12 @@ class FakeGuest:
     """Answers on the host what run_shift.py and policy_shift.py would send to a guest, and records all of it."""
 
     def __init__(self, start_pid=MARKER_PID, ready=True, policies=(POLICY, POLICY), hostname=DEV_GUEST,
-                 types_by_pid=None, policy_exit=0, stderr=""):
+                 types_by_pid=None, policy_exit=0, stderr="", hostnames=None, ready_delay_s=0.0):
         self.start_pid, self.ready, self.policies = start_pid, ready, list(policies)
         self.hostname, self.types_by_pid, self.policy_exit, self.stderr = hostname, dict(types_by_pid or {}), policy_exit, stderr
-        self.streams, self.writes, self.one_shots, self.calls = [], [], [], []
+        self.hostnames = list(hostnames) if hostnames is not None else None  # one per policy query, else hostname
+        self.ready_delay_s = ready_delay_s  # the READY lines come this much later than lwfc_super's other lines
+        self.streams, self.writes, self.one_shots, self.calls, self.timeouts = [], [], [], [], []
 
     @contextlib.contextmanager
     def installed(self):
@@ -92,8 +100,15 @@ class FakeGuest:
                 side.writes.append([])
                 self.lines, self.captured = queue.Queue(), []
                 if command != SHELL:
-                    for line in side.super_lines():
-                        self.emit(line)
+                    lines = side.super_lines()
+                    late = [line for line in lines if " READY " in line] if side.ready_delay_s else []
+                    for line in lines:
+                        if line not in late:
+                            self.emit(line)
+                    if late:
+                        timer = threading.Timer(side.ready_delay_s, lambda: [self.emit(line) for line in late])
+                        timer.daemon = True
+                        timer.start()
 
             def emit(self, line):
                 ns = time.monotonic_ns()
@@ -159,9 +174,11 @@ class FakeGuest:
 
     def run(self, command, timeout=20, check=True):
         self.one_shots.append(command)
+        self.timeouts.append(timeout)
         if command == POLICY_COMMAND:
             line = self.policies.pop(0) if self.policies else POLICY
-            out = "" if self.policy_exit else "%s\n%s\n" % (self.hostname, line)
+            name = self.hostnames.pop(0) if self.hostnames else self.hostname
+            out = "" if self.policy_exit else "%s\n%s\n" % (name, line)
             return subprocess.CompletedProcess(["ssh"], self.policy_exit, stdout=out, stderr=self.stderr)
         if command == TYPES_COMMAND:
             rows = [(self.start_pid, contract.SUPER)] + [(CHILD_PIDS[role], role.split(".")[0]) for role in contract.ROLES]
@@ -285,7 +302,7 @@ def short_run(args, after_prepare=None, seen=None):
     out = Path(args.out)
     out.mkdir(parents=True)
     actions = run_shift.Actions(out / "actions.ndjson")
-    receipt = dict(schema=run_shift.SCHEMA, run_id=args.run_id, status="started", purpose="guest development pilot (not registered evidence)")
+    receipt = dict(schema=run_shift.SCHEMA, run_id=args.run_id, status="started", purpose=RUN_SHIFT_PILOT_PURPOSE)
     controller = None
     try:
         controller = run_shift.GuestController(args.owner_config, args.bundle, out, args.run_id, args.port or contract.UDP_PORT,
@@ -341,6 +358,7 @@ class AgainstTheUnchangedRunner(unittest.TestCase):
         self.assertEqual(typed.calls, plain.calls, "identity, deploy and copies are the runner's own")
         self.assertEqual(plain.one_shots, [])
         self.assertEqual(typed.one_shots, [POLICY_COMMAND, TYPES_COMMAND, POLICY_COMMAND])
+        self.assertEqual(typed.timeouts, [30.0] * 3, "each SSH login of the tool is given QUERY_TIMEOUT_S")
         self.assertTrue(any(t.startswith("{ echo 'ORDER S01") for t in plain.writes[0]), "the shift's operator line was sent")
         # run_shift.py's own records are the same in both runs
         folders = dict(plain=w.base / "plain", run=w.out)
@@ -377,7 +395,8 @@ class AgainstTheUnchangedRunner(unittest.TestCase):
         self.assertEqual([p["pid"] for p in r["types"]["processes"]], [MARKER_PID] + [CHILD_PIDS[role] for role in contract.ROLES])
         self.assertTrue(r["types"]["all_of_type"])
         self.assertEqual((r["run"]["status"], r["run"]["run_shift_exit"], r["run"]["run_id"]), ("completed", 0, RUN_ID))
-        self.assertEqual(r["run"]["purpose"], "guest development pilot (not registered evidence)")
+        self.assertEqual(r["run"]["purpose"], RUN_SHIFT_PILOT_PURPOSE)
+        self.assertEqual(receipts["plain"]["purpose"], RUN_SHIFT_PILOT_PURPOSE, "run_shift.py's own purpose of a pilot")
         self.assertEqual(r["run"]["folder"], "run", "outside the checkout only the folder name is recorded")
         self.assertEqual(r["run"]["sha256"], run_shift.sha256(w.out / "run.json"))
         self.assertEqual((r["ok"], r["problems"]), (True, []))
@@ -501,6 +520,21 @@ class Rewrite(unittest.TestCase):
         self.assertEqual(len(made), 2)
         self.assertEqual(session.shells, 1)
 
+    def test_start_command_in_another_folder_than_the_deployed_one(self):
+        session = policy_shift.PolicyShift()
+        session.controller = types.SimpleNamespace(remote=contract.REMOTE_DIR.format(run="pilot-other"))
+        made = []
+        stream = session.stream_factory(lambda guest_obj, command, stdin=True: made.append(command) or command)
+        target = types.SimpleNamespace(address=LOOPBACK)
+        with self.assertRaises(policy_shift.Refused) as caught:
+            stream(target, self.COMMAND)
+        self.assertIn("the start command's folder is not the folder this run deployed; nothing was sent", str(caught.exception))
+        self.assertEqual((made, session.rewrites, session.commands), ([], 0, None))
+        session.controller = types.SimpleNamespace(remote=REMOTE)
+        typed = self.COMMAND.replace("exec ./", "exec on -T lwfc_t ./")
+        self.assertEqual(stream(target, self.COMMAND), typed)
+        self.assertEqual(made, [typed])
+
 
 class SuperStdout(unittest.TestCase):
     def test_marker_and_start_lines(self):
@@ -540,6 +574,12 @@ class Refusals(unittest.TestCase):
     def test_owner_configuration_outside_the_development_folder(self):
         w = world(self, folder="lwfc-policy-dev-v2")
         self.refused(w, arguments(w), "outside a folder named lwfc-policy-dev-v1")
+
+    def test_owner_configuration_without_key_files(self):
+        for key, what in (("identity_file", "identity file"), ("known_hosts", "known_hosts file")):
+            with self.subTest(key=key):
+                w = world(self, **{key: None})
+                self.refused(w, arguments(w), "the owner configuration names no " + what)
 
     def test_owner_configuration_without_hostname_or_label(self):
         for change in (dict(hostname=None), dict(hostname="loadwise-rover"), dict(label=None), dict(label="registered")):
@@ -834,6 +874,17 @@ class PolicyIds(unittest.TestCase):
         self.assertEqual(code, policy_shift.EXIT_POLICY_RECORD)
         self.assertIn("the policy query after the shift gave no policy id", record(w)[0]["problems"])
 
+    def test_other_host_after_the_shift(self):
+        w = world(self)
+        with FakeGuest(hostnames=[DEV_GUEST, "loadwise-other"]).installed():
+            code, printed = call(arguments(w), original_run=short_run)
+        self.assertEqual(code, policy_shift.EXIT_POLICY_RECORD)
+        r, text = record(w)
+        self.assertIn("the guest did not print loadwise-lwfc-dev for uname -n after the shift", r["problems"])
+        self.assertEqual((r["policy"]["before"]["hostname_matches"], r["policy"]["after"]["hostname_matches"]), (True, False))
+        self.assertNotIn("loadwise-other", text)
+        self.assertFalse(r["ok"])
+
 
 class Pilot(unittest.TestCase):
     def test_pilot_is_forced(self):
@@ -907,6 +958,78 @@ class Record(unittest.TestCase):
         self.assertFalse(r["types"]["all_ready"])
         self.assertIn("not every LWFC process printed READY before the type snapshot", r["problems"])
 
+    def test_type_snapshot_waits_for_every_ready_line(self):
+        w = world(self)
+        fake = FakeGuest(ready_delay_s=0.5)
+        with fake.installed():
+            code, printed = call(arguments(w), original_run=short_run, ready_wait_s=10.0)
+        self.assertEqual(code, 0, printed)
+        r, _ = record(w)
+        self.assertTrue(r["types"]["all_ready"])
+        self.assertEqual((r["types"]["all_of_type"], r["problems"]), (True, []))
+
+    def test_run_that_never_started_lwfc_super(self):
+        w = world(self)
+
+        def no_start(args):
+            out = Path(args.out)
+            out.mkdir(parents=True)
+            actions = run_shift.Actions(out / "actions.ndjson")
+            run_shift.GuestController(args.owner_config, args.bundle, out, args.run_id, contract.UDP_PORT, args.super_args, actions)
+            actions.close()
+            return 0
+        fake = FakeGuest()
+        with fake.installed():
+            code, printed = call(arguments(w), original_run=no_start)
+        self.assertEqual(code, policy_shift.EXIT_POLICY_RECORD)
+        self.assertEqual(fake.streams, [])
+        self.assertIn("lwfc_super's start command was rewritten 0 times, not once", record(w)[0]["problems"])
+
+    def test_text_copied_from_run_json_is_redacted(self):
+        """status, purpose and label of run.json and the verdict of check.json are copied into policy.json: an address or
+        a workstation path there is redacted and reported as a problem."""
+        w = world(self)
+        home = "/".join(["", "home", "someone", "x"])  # assembled at run time: no home folder in the repository
+        planted = dict(label="QNX guest at %s" % LOOPBACK, purpose="pilot in %s/run" % home)
+
+        def plant(args):
+            code = short_run(args)
+            receipt = json.loads((Path(args.out) / "run.json").read_text(encoding="utf-8"))
+            receipt.update(planted)
+            (Path(args.out) / "run.json").write_text(json.dumps(receipt), encoding="utf-8")
+            return code
+        with FakeGuest().installed():
+            code, printed = call(arguments(w), original_run=plant)
+        self.assertEqual(code, policy_shift.EXIT_POLICY_RECORD)
+        r, text = record(w)
+        self.assertEqual((r["run"]["label"], r["run"]["purpose"]), ("QNX guest at <ipv4>", "pilot in <home>/x/run"))
+        for key in ("purpose", "label"):
+            self.assertIn("run.json's %s held an address or a workstation path; policy.json has it redacted" % key, r["problems"])
+        self.assertNotIn(LOOPBACK, text)
+        self.assertNotIn(home, text)
+        self.assertFalse(guest.has_address(text))
+        self.assertIsNone(policy_shift.WORKSTATION.search(text))
+        self.assertFalse(r["ok"])
+
+    def test_the_last_guard_keeps_every_address_out(self):
+        """Should a redaction miss one, the record that would hold an address or a workstation path is not written."""
+        home = "/".join(["", "home", "someone", "x"])
+        for planted in ("QNX guest at %s" % LOOPBACK, "pilot in %s/run" % home):
+            with self.subTest(planted=planted.split()[0]):
+                w = world(self)
+
+                def plant(args, planted=planted):
+                    code = short_run(args)
+                    receipt = json.loads((Path(args.out) / "run.json").read_text(encoding="utf-8"))
+                    receipt["label"] = planted
+                    (Path(args.out) / "run.json").write_text(json.dumps(receipt), encoding="utf-8")
+                    return code
+                with FakeGuest().installed(), mock.patch.object(policy_shift, "scrub", str):
+                    code, printed = call(arguments(w), original_run=plant)
+                self.assertEqual(code, policy_shift.EXIT_POLICY_RECORD)
+                self.assertFalse((w.out / "policy.json").exists())
+                self.assertIn("policy.json not written: the record would hold an address or a workstation path", printed)
+
     def test_policy_json_is_never_overwritten(self):
         w = world(self)
         planted = '{"planted": true}\n'
@@ -950,8 +1073,76 @@ class Record(unittest.TestCase):
         self.assertIn("no run folder for policy.json", printed)
 
 
+class Figures(unittest.TestCase):
+    """The tool's names, commands and waits, written out here and tied to the files they come from where those are in
+    the checkout (the tests elsewhere use these literals, not the tool's constants)."""
+
+    def test_names_commands_and_waits(self):
+        self.assertEqual(policy_shift.SCHEMA, "loadwise-lwfc-policy-shift/1")
+        self.assertEqual((policy_shift.DEV_HOSTNAME, policy_shift.DEV_FOLDER), (DEV_GUEST, "lwfc-policy-dev-v1"))
+        self.assertEqual((policy_shift.SHELL_COMMAND, policy_shift.POLICY_COMMAND, policy_shift.TYPES_COMMAND),
+                         (SHELL, POLICY_COMMAND, TYPES_COMMAND))
+        self.assertEqual(policy_shift.DEFAULT_TYPE, "lwfc_t")
+        self.assertEqual((policy_shift.START_WAIT_S, policy_shift.READY_WAIT_S, policy_shift.QUERY_TIMEOUT_S), (10.0, 20.0, 30.0))
+        main = inspect.signature(policy_shift.main).parameters
+        self.assertEqual((main["start_wait_s"].default, main["ready_wait_s"].default), (10.0, 20.0), "the waits of the command")
+        self.assertEqual(policy_shift.EXIT_POLICY_RECORD, 3)
+
+    def test_guests_that_hold_evidence(self):
+        """The evidence guest: host name in docs/QNX_VM_WINDOWS.md, session folder in docs/SETUP.md; the scout guest:
+        host name and session folder in runtime/scout_image.py."""
+        self.assertEqual(policy_shift.PROTECTED, ("rover-8.0.6-v1", "loadwise-rover", "scout-service-v1", "loadwise-scout"))
+        for name, source in (("rover-8.0.6-v1", "docs/SETUP.md"), ("loadwise-rover", "docs/QNX_VM_WINDOWS.md"),
+                             ("scout-service-v1", "runtime/scout_image.py"), ("loadwise-scout", "runtime/scout_image.py")):
+            with self.subTest(name=name):
+                self.assertIn(name, (ROOT / source).read_text(encoding="utf-8"))
+
+    def test_values_of_lwfc_image(self):
+        """runtime/lwfc/lwfc_image.py (branch lwfc/policy-image) writes the owner configuration and the push records:
+        its host name, label and session folder are the tool's. Checked when that file is in the checkout."""
+        source = ROOT / "runtime/lwfc/lwfc_image.py"
+        if not source.is_file():
+            self.skipTest("runtime/lwfc/lwfc_image.py (branch lwfc/policy-image) is not in this checkout")
+        text = source.read_text(encoding="utf-8")
+        self.assertIn('\nHOSTNAME = "%s"\n' % DEV_GUEST, text)
+        self.assertIn('\nLABEL = "%s"\n' % DEV_GUEST_LABEL, text)
+        self.assertIn("qnx-vm/lwfc-policy-dev-v1", text)
+
+    def test_push_record_holds_the_documented_policy_id(self):
+        """POLICY_SHIFT.md's policy id is result.policy_id of the push record it names. Checked when that record (branch
+        lwfc/policy-image) is in the checkout."""
+        ids = re.findall(r"\[--expect-policy-id ([0-9a-f]{8})\]", DOC.read_text(encoding="utf-8"))
+        path = ROOT / PUSH_RECORD
+        if not path.is_file():
+            self.skipTest(PUSH_RECORD + " (branch lwfc/policy-image) is not in this checkout")
+        push = json.loads(path.read_text(encoding="utf-8"))
+        self.assertEqual((push["schema"], push["hostname"], push["label"]), ("loadwise-lwfc-policy-push/1", DEV_GUEST, DEV_GUEST_LABEL))
+        self.assertEqual((push["result"]["outcome"], push["result"]["policy_id"]), ("pushed", "0x" + ids[0]))
+        self.assertEqual(policy_shift.policy_id(push["steps"][-1]["output"]), (int(ids[0], 16), False))
+
+
 class Document(unittest.TestCase):
     """runtime/lwfc/POLICY_SHIFT.md states the tool's own values; every other number in it is a name."""
+
+    def test_names_and_commands(self):
+        doc = DOC.read_text(encoding="utf-8")
+        for phrase in ("on the separate policy development guest `%s`" % DEV_GUEST,
+                       "the session folder `lwfc-policy-dev-v1`",
+                       '`"hostname": "%s"` and `"label": "%s"`' % (DEV_GUEST, DEV_GUEST_LABEL),
+                       "`rover-8.0.6-v1`, `loadwise-rover`, `scout-service-v1` or `loadwise-scout`, the guests that hold evidence",
+                       "2. It sends `%s` in one SSH login through `guest.Guest`" % POLICY_COMMAND,
+                       "It then sends `%s` (pid, security type and path) in one SSH login" % TYPES_COMMAND,
+                       "5. After run_shift.py returns or fails, it sends `%s` again" % POLICY_COMMAND,
+                       'run.json `purpose` is "%s"' % RUN_SHIFT_PILOT_PURPOSE):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, doc)
+
+    def test_the_policy_id_and_its_record(self):
+        doc = DOC.read_text(encoding="utf-8")
+        ids = re.findall(r"\[--expect-policy-id ([0-9a-f]{8})\]", doc)
+        self.assertEqual(len(ids), 1)
+        self.assertIn("`%s` is the policy id that `secpol -Q` printed after the last push" % ids[0], doc)
+        self.assertIn("`result.policy_id` of the push record `%s`" % PUSH_RECORD, doc)
 
     def test_numbers_come_from_the_tool(self):
         doc = DOC.read_text(encoding="utf-8")
@@ -972,7 +1163,7 @@ class Document(unittest.TestCase):
                 self.assertIn(phrase, doc)
                 self.assertTrue(holds)
         names = [policy_shift.SCHEMA, "loadwise-lwfc-policy-push/1", policy_shift.TYPE_NAME.pattern, "SHA-256", "2e60b298",
-                 *policy_shift.PROTECTED, policy_shift.DEV_FOLDER]
+                 *policy_shift.PROTECTED, policy_shift.DEV_FOLDER, PUSH_RECORD]
         rest = re.sub(r"(?m)^\s*[0-9]+\. ", " ", doc)  # the numbers of ordered list items
         for name in sorted(names, key=len, reverse=True):
             rest = rest.replace(name, " ")
