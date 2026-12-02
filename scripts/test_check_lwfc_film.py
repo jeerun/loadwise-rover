@@ -13,6 +13,7 @@ quotation that the check does not derive, or an item repeated, left out or out o
 The tests need the Python standard library only (no ffmpeg, no git) and the files of the film record; the tests that need
 git skip, with the reason, where it or the repository is missing.
 """
+import gzip
 import json
 import os
 import re
@@ -79,6 +80,9 @@ class CheckLwfcFilm(unittest.TestCase):
             "an invalid deflate block in the shift-a plant log": ({film.PLANT_A: film.bad_deflate(plant)},
                                                                   f"  {film.PLANT_A} is unreadable: not a whole gzip", True),
             "a truncated shift-a plant log": ({film.PLANT_A: plant[:4096]}, f"  {film.PLANT_A} is unreadable: not a whole gzip", True),
+            "a shift-a plant log with a vehicle line that is not JSON":
+                ({film.PLANT_A: gzip.compress(b'{"kind":"veh",\n' + gzip.decompress(plant), mtime=0)},
+                 f"  {film.PLANT_A} is unreadable: line 1 is not JSON", True),
             "a receipt that is not JSON": ({film.RECEIPT: receipt[:100]}, f"  {film.RECEIPT} is unreadable: not JSON", True),
             "a README that is not UTF-8": ({film.README: film.swap(readme, "–".encode(), b"\x96")}, f"  {film.README} is unreadable: not UTF-8", True),
             "a receipt with frame_rate 0": ({film.RECEIPT: film.swap(receipt, b'"frame_rate": 25', b'"frame_rate": 0')},
@@ -93,6 +97,15 @@ class CheckLwfcFilm(unittest.TestCase):
                     self.assertTrue(any(s.startswith(first) for s in lines), lines)
                     if negative and not made:
                         self.assertTrue(lines[-1].startswith(f"FAIL negative: the tampered copies cannot be made: {gz} is unreadable: not a whole gzip"), lines)
+
+    def test_any_other_error_is_a_fail_line_naming_this_script(self):
+        problems = film.run_check(lambda tree, report: json.loads("{"), film.Tree())
+        self.assertEqual(len(problems), 1, problems)
+        self.assertRegex(problems[0], r"^JSONDecodeError: .* \(check_lwfc_film\.py line \d+\)$")
+        receipt = json.loads(film.Tree().read(film.RECEIPT))
+        del receipt["cuts"]
+        problems = film.run_check(film.check_limits, film.Tree(film.ROOT, {film.RECEIPT: json.dumps(receipt).encode()}))
+        self.assertRegex(problems[0], r"^KeyError: 'cuts' \(check_lwfc_film\.py line \d+\)$")
 
     def test_each_check_is_reported_as_it_finishes(self):
         class Interrupted(film.Tree):

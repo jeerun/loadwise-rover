@@ -672,9 +672,12 @@ def limit_claims(t):
     seg4 = next(s for s in receipt4["segments"] if s["name"] == "slowed")
     lo, hi = seg4["start_ns"] / 1e6, seg4["end_ns"] / 1e6     # plant time is in ms after the shift start
     movers = set()
-    for s in t.gunzip(PLANT_A, text=True).split("\n"):
+    for k, s in enumerate(t.gunzip(PLANT_A, text=True).split("\n"), 1):
         if '"kind":"veh"' in s:
-            d = json.loads(s)
+            try:
+                d = json.loads(s)
+            except ValueError:
+                raise Unreadable(PLANT_A, f"line {k} is not JSON") from None
             if lo <= d["t"] <= hi and d["v"] > 0:
                 movers.add(d["id"])
     mover = movers.pop() if len(movers) == 1 else None
@@ -1065,7 +1068,8 @@ def describe(error):
     if isinstance(error, Unreadable):
         return f"{error.args[0]} is unreadable: {error.args[1]}"
     frames = traceback.extract_tb(error.__traceback__)
-    return f"{type(error).__name__}: {error}" + (f" ({Path(frames[-1].filename).name} line {frames[-1].lineno})" if frames else "")
+    here = [f for f in frames if Path(f.filename).name == Path(__file__).name] or frames     # the last line of this script
+    return f"{type(error).__name__}: {error}" + (f" ({Path(here[-1].filename).name} line {here[-1].lineno})" if here else "")
 
 
 def run_check(check, tree, report=None, **options):
