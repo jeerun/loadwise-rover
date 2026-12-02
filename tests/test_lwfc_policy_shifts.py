@@ -88,7 +88,8 @@ class TheFolder(unittest.TestCase):
                      "a check.json of another run", "a run.json super_pid that is not the marker's",
                      "a super.ndjson without lwfc_gw's READY", "a snapshot row of another binary",
                      "a fault in the run.json of a fault-free run", "run.json's journal digest not the journal's",
-                     "run.json core digests that are not the build receipt's", "a claim that cannot be rendered"):
+                     "run.json core digests that are not the build receipt's", "a claim that cannot be rendered",
+                     "a policy.json note that is not policy_shift.py's"):
             self.assertIn(name, {n for n, _, _ in cases})
         for name, changes, reason in cases:
             with self.subTest(name):

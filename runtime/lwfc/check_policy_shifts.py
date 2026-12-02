@@ -34,7 +34,8 @@ guest and writes nothing outside a temporary folder.
     by on -T alone; the LWFC_SUPER_PID marker pid equal to lwfc_super's START pid, both lines equal to the first such
     lines of controller/super.ndjson; the type snapshot read from pidin's own lines: 7 of 7 LWFC processes of type
     lwfc_t, each the first process lwfc_super spawned for its role, after every READY, and no other row (every line a
-    pidin row, each pid once); no problem; and the LF SHA-256 of runtime/lwfc/policy_shift.py in this checkout;
+    pidin row, each pid once); no problem; policy_shift.py's own clocks, note and pids.source texts; and the LF
+    SHA-256 of runtime/lwfc/policy_shift.py in this checkout;
   * host UTC stamps (push record, policy.json, run.json, check.json) in order along the session, and nothing more;
   * the policy texts that the push compiled: each against the session's manifest, and the policy floor's two texts
     against its compile receipt (results/lwfc-policy/compile-receipt.json);
@@ -681,6 +682,10 @@ def check_policy_record(folder, base, item, manifest, receipt, check, policy, li
                  "the processes it lists are not pidin's lines for lwfc_super's START pid and the first pid of each role")
     report.check((policy.get("stopped"), policy.get("problems"), policy.get("ok")) == (None, [], True), where_p,
                  "it records a stop or problems %s" % policy.get("problems"))
+    # the fixed texts that policy_shift.py writes into every record (the tool's digest is checked below)
+    report.check((policy.get("clocks"), policy.get("note"), pids.get("source")) ==
+                 (policy_shift.CLOCKS, policy_shift.NOTE, policy_shift.PIDS_SOURCE), where_p,
+                 "its clocks, note or pids.source text is not policy_shift.py's")
     tool = policy.get("tool") or {}
     data = folder.tree.read(TOOL)
     report.check((tool.get("file"), tool.get("sha256_lf")) == (TOOL, lf_sha(data) if data is not None else None), where_p,
@@ -1758,6 +1763,11 @@ def negative_cases(tree):
          "%s: policy.json: the start command sent is not run_shift.py's" % smoke),
         ("a problem recorded", edited_json(policy(smoke), lambda p: p.update(problems=["x"], ok=False)),
          "%s: policy.json: it records a stop or problems" % smoke),
+        ("a policy.json note that is not policy_shift.py's", edited_json(policy(smoke), lambda p: p.update(note="edited")),
+         "%s: policy.json: its clocks, note or pids.source text is not policy_shift.py's" % smoke),
+        ("a policy.json clocks text that is not policy_shift.py's", edited_json(policy(faulted), lambda p: p.update(
+            clocks=p["clocks"].replace("No guest time is compared with a host time. ", ""))),
+         "%s: policy.json: its clocks, note or pids.source text is not policy_shift.py's" % faulted),
         ("another version of the tool", edited_json(policy(smoke), lambda p: p["tool"].update(sha256_lf="0" * 64)),
          "%s: policy.json: tool: runtime/lwfc/policy_shift.py with LF SHA-256 %s" % (smoke, "0" * 64)),
         ("a tool that differs from this checkout", {TOOL: tree.read(TOOL) + b"# x\n"},
