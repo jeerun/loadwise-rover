@@ -645,21 +645,17 @@ class Refusals(unittest.TestCase):
         self.refused(w, argv, "build/lwfc-dev/%s exists" % RUN_ID)
 
     def test_pilot_folder_is_run_shifts_own(self):
-        """run_shift.py puts a --pilot run without --out into PILOTS/<run-id>: with that folder present it stops at its
-        mkdir. The folder is made in this checkout's build/lwfc-dev/ (ignored by Git) and removed afterwards."""
+        """run_shift.py puts a --pilot run without --out into build/lwfc-dev/<run-id> of its checkout, which is the
+        tool's: with run_shift.ROOT pointed to a temporary checkout that holds that folder, it stops at its mkdir."""
+        self.assertEqual((run_shift.ROOT, PILOTS), (policy_shift.ROOT, policy_shift.ROOT / "build" / "lwfc-dev"))
         w = world(self)
-        made = not PILOTS.exists()
-        PILOTS.mkdir(parents=True, exist_ok=True)
-        if made:
-            self.addCleanup(lambda: PILOTS.rmdir() if PILOTS.is_dir() and not any(PILOTS.iterdir()) else None)
-        present = PILOTS / ("policy-shift-test-%d-%d" % (os.getpid(), time.monotonic_ns() % 1000000))
-        present.mkdir()
-        self.addCleanup(present.rmdir)
+        checkout = w.base / "checkout"
+        present = checkout / PILOTS.relative_to(policy_shift.ROOT) / RUN_ID
+        present.mkdir(parents=True)
         argv = arguments(w, "--pilot")
         del argv[argv.index("--out"):argv.index("--out") + 2]
-        argv[argv.index("--run-id") + 1] = present.name
         fake = FakeGuest()
-        with fake.installed():
+        with fake.installed(), mock.patch.object(run_shift, "ROOT", checkout):
             self.assertEqual(run_shift_alone(argv), PAST_ITS_CHECKS)
         self.assertEqual((fake.streams, fake.one_shots, fake.calls), ([], [], []))
         self.assertEqual(list(present.iterdir()), [])
