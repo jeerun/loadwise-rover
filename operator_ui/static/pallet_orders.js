@@ -99,10 +99,11 @@
       <div class="deliveryTitle"><h2 id="deliveryTitle">New delivery</h2></div>
       <label>Task<select id="deliveryLoad"></select></label>
       <label><span id="deliveryTargetLabel">Deliver to</span><select id="deliveryTo"></select></label>
-      <button id="deliverySend" type="submit">Send delivery</button>
+      <button id="deliverySend" type="submit" aria-describedby="deliveryFeedback">Send delivery</button>
     </form><div id="deliveryMessage">
       <span id="deliveryFeedback" role="status" aria-live="polite"></span>
       <button type="button" id="deliveryPlace" hidden></button>
+      <button type="button" id="deliveryLocate" aria-controls="map" hidden>Find on map</button>
       <button type="button" id="deliveryAnother" hidden>New order</button>
     </div><span id="deliveryHandoffStatus" class="fleetSr" role="status" aria-live="polite" aria-atomic="true"></span>
     <section id="deliveryHandoffs" aria-labelledby="deliveryHandoffTitle" hidden>
@@ -238,6 +239,9 @@
       const actor = latest && state.vehicles.find(v => v.id === latest.vehicle);
       const row = latest?.order == null ? null : state.history.find(h => h.order === latest.order && h.vehicle === latest.vehicle);
       const again = $("deliveryAnother"), send = $("deliverySend");
+      const locate = $("deliveryLocate");
+      locate.hidden = !(committed && row && actor);
+      if (!locate.hidden) locate.setAttribute("aria-label", "Find " + vehicleName(actor.id) + " on the map");
       send.disabled = submission || committed || !next;
       setCopy(send, submission ? "Requesting route…" : committed ? "Order sent" : visit ? "Send Scout" : "Send delivery");
       again.hidden = !committed || submission;
@@ -278,10 +282,13 @@
         else if (row.cancelled_at != null) message = prefix + "Cancelled.";
         else if (row.decision === "HOLD") message = prefix + "QNX held the route.";
         else if (row.arrived_at != null) message = prefix + (visit ? "Visit complete at " : "Arrived at ") + latest.label + ".";
-        else if (actor.wait_for) message = prefix + "Waiting for " + vehicleName(actor.wait_for) + ".";
+        else if (actor.wait_for) message = prefix + "Waiting for " + vehicleName(actor.wait_for) + " on the way to " + latest.label + ".";
         else message = prefix + actor.state + " · " + latest.label + ".";
       } else if (next) {
-        message = vehicleName(next.id) + (visit ? " will travel empty from " : " will collect at ") + compact(next.station) + ".";
+        const origin = compact(next.station);
+        message = vehicleName(next.id) + (visit
+          ? " will travel empty from " + origin + " to " + dest.label + "."
+          : " will collect at " + origin + " and deliver to " + dest.label + ".");
       } else {
         message = "No available vehicle has an approved route to this destination. Choose another destination or use manual controls.";
       }
@@ -309,6 +316,15 @@
       selectDestinations(); beginChoice();
     };
     picker.onchange = beginChoice;
+    $("deliveryLocate").onclick = () => {
+      if (!latest) return;
+      const pin = document.querySelector('#fleetLayer .fleetCarPin[data-fleet-actor="' + CSS.escape(latest.vehicle) + '"]');
+      if (!pin) return;
+      $("whole").click();
+      if (snapshot().selected !== latest.vehicle) setField("fleetVehicle", latest.vehicle);
+      pin.focus({preventScroll:true});
+      $("map").scrollIntoView({block:"center", behavior:"instant"});
+    };
     $("deliveryAnother").onclick = () => { beginChoice(); loadField.focus(); };
     $("deliveryForm").onsubmit = async event => {
       event.preventDefault();

@@ -28,7 +28,7 @@
     const mast = document.querySelector(".fleetMast");
     mast.querySelector("h1 .dispatchOn").textContent = "Factory control room";
     mast.querySelector(".fleetDirections").textContent =
-      "Choose a task and destination. After you send the order, look for the assigned vehicle’s name on the map.";
+      "Choose a task and destination. The fleet picks an available vehicle.";
 
     const room = element("section", {id: "controlRoom", "aria-labelledby": "controlRoomProduct"});
     const product = element("p", {id: "controlRoomProduct", class: "crProduct"},
