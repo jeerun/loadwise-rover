@@ -143,7 +143,7 @@
     "step": "native_operator_chrome",
     "started_utc": "2026-11-23T11:30:56+00:00",
     "cwd": "<clone>",
-    "command": "\"C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1119-907-0_26.1119.907.0_x64__3k8sg7r9htsxt\\dependencies\\node\\bin\\node.EXE\" operator_ui/check_target.mjs \"<clone>\\.venv\\Scripts\\python.exe\" \"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe\" build/candidate-browser",
+    "command": "\"<node.exe>\" operator_ui/check_target.mjs \"<clone>\\.venv\\Scripts\\python.exe\" \"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe\" build/candidate-browser",
     "timeout_s": 150,
     "exit": 0,
     "output": "{\"utc\":\"2026-11-23T11:30:57.580Z\",\"browser\":\"Chrome/157.0.8103.80\",\"session\":\"qnx_native/trial04/proof.json\",\"session_sha256\":\"56d9bfc432609d5bef2d857467cab1e642910bdbc4ff298b5c36fecea8ec9e8c\",\"session_status\":\"passed\",\"screens\":[\"hello.png\",\"reply-timeout.png\",\"native-dock.png\",\"native-gazebo.png\"],\"dock\":\"qnx_native/trial04/dock\",\"physical\":\"operator/20261123T111141Z_ecf72517/raised_centered__2000us__354e4c781182\",\"external_windows_control\":\"gazebo_network/raised_centered__2000us__311b4c942019\"}",
