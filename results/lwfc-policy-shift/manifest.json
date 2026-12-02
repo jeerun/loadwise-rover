@@ -1,0 +1,58 @@
+{
+ "schema": "loadwise-lwfc-policy-shifts/1",
+ "label": "demonstration, development pilot under a security policy, not registered",
+ "purpose": "the records of one session on the policy development guest loadwise-lwfc-dev: one push of a mutable QNX 8.0 security policy, then three shifts of runtime/lwfc/run_shift.py, unchanged, run as --pilot through runtime/lwfc/policy_shift.py with lwfc_super started under the security type lwfc_t; not registered evidence, and never compared with the registered runs of results/lwfc",
+ "guest": {
+  "hostname": "loadwise-lwfc-dev",
+  "vm": "the VirtualBox VM of results/lwfc-dev-guest, separate from the evidence guest rover-8.0.6-v1 (loadwise-rover) and the scout guest, which were not used; booted before the push, which read no policy before it",
+  "session_owner": "the integration orchestrator, the single guest-session owner, ran every command and staged these records; this folder holds them byte for byte",
+  "has_address": false
+ },
+ "push": {
+  "record": "push/push-p1-single-sshd3-probes-gw-mutable-20261202t061322z.json",
+  "tool": "runtime/lwfc/lwfc_image.py push",
+  "file": "p1-single-sshd3-probes-gw-mutable.bin",
+  "bytes": 1216,
+  "sha256": "854a258918b973fcb2bd3e20502025f01100fcad01d423400018bb8649a2757d",
+  "policy_id": "0x2e60b298",
+  "mutable": true,
+  "same_file_as_pushes": [6, 7],
+  "session_manifest": "results/lwfc-dev-guest/manifest.json"
+ },
+ "tool": {
+  "file": "runtime/lwfc/policy_shift.py",
+  "sha256_lf": "a55498d720921c966cb63f88c891dfec523be5162ec1a2fb6aafc90d4001a066"
+ },
+ "runs": [
+  {
+   "run": "pilot-shift-smoke-20261202t061334z",
+   "folder": "runs/pilot-shift-smoke-20261202t061334z/",
+   "shift": "tests/lwfc/shift_smoke.json",
+   "fault": null,
+   "argv": ["--owner-config", "<the dev guest's operator-local.json>", "--shift", "tests/lwfc/shift_smoke.json", "--expect-policy-id", "2e60b298"]
+  },
+  {
+   "run": "pilot-shift-a-20261202t061416z",
+   "folder": "runs/pilot-shift-a-20261202t061416z/",
+   "shift": "results/lwfc/shift-a.json",
+   "fault": null,
+   "argv": ["--owner-config", "<the dev guest's operator-local.json>", "--shift", "results/lwfc/shift-a.json", "--expect-policy-id", "2e60b298"]
+  },
+  {
+   "run": "pilot-shift-f-traffic-kill-20261202t062446z",
+   "folder": "runs/pilot-shift-f-traffic-kill-20261202t062446z/",
+   "shift": "results/lwfc/shift-f.json",
+   "fault": "traffic-kill",
+   "argv": ["--owner-config", "<the dev guest's operator-local.json>", "--shift", "results/lwfc/shift-f.json", "--fault", "traffic-kill", "--expect-policy-id", "2e60b298"]
+  }
+ ],
+ "command": "python -B -m runtime.lwfc.policy_shift <argv of the run>, from a checkout of release/rc3 (the guest-session owner's account; policy.json records the LF SHA-256 of the tool, run.json those of the runner's sources); run_shift.py deployed the QNX build of build/gcc_ntox86_64/lwfc and wrote the run folder into build/lwfc-dev/<run>/",
+ "files": "each run folder holds run_shift.py's own output, gzipped by run_shift.py where large, and policy_shift.py's policy.json, byte for byte as written on the host. check.json is the one that check_lwfc.py wrote when the run ended; check_lwfc.py writes check.json into the folder it checks, so a re-check checks a copy. SHA256SUMS lists the raw SHA-256 of every file here",
+ "clocks": {
+  "host_utc": "started_utc and finished_utc of the push record, of policy.json and of run.json, host_utc of policy.json's guest queries, checked_utc of check.json: one-second stamps of the host's wall clock",
+  "host_monotonic": "sent_ns and done_ns of the push record; ns of frames.ndjson.gz, actions.ndjson and controller/super.ndjson, and the plant's step times, after each shift's start (run.json clocks.host)",
+  "plant": "the plant runs in real time on the host monotonic clock, one step every 20 ms; no simulated time",
+  "guest_monotonic_ms": "the third field of every LWFC1 line of controller/super.ndjson and policy.json, the journal's ms and STATUS guest_ms: the guest's CLOCK_MONOTONIC",
+  "rule": "no time of one clock is subtracted from a time of another or compared with it; host UTC stamps are only put in order; no time here is quoted as a result"
+ }
+}
