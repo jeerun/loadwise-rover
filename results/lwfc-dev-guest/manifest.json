@@ -1,0 +1,697 @@
+{
+ "schema": "loadwise-lwfc-dev-guest/1",
+ "label": "demonstration, not registered",
+ "purpose": "the redacted records of one session on the policy development guest loadwise-lwfc-dev: seven pushes of a mutable QNX 8.0 security policy at runtime, checkpoint A and three starts of the LWFC set; not registered evidence and never compared with the registered runs of results/lwfc",
+ "guest": {
+  "hostname": "loadwise-lwfc-dev",
+  "vm": "VirtualBox VM loadwise-lwfc-dev, separate from the evidence guest rover-8.0.6-v1 (loadwise-rover) and the scout guest, which were not used",
+  "image": "built by runtime/lwfc/lwfc_image.py at commit 7c43863 (mkqnximage --secpol=no, no policy in the image); prepare, build and pin receipts stay in the session folder outside Git",
+  "session_owner": "the integration orchestrator, the single guest-session owner, ran every command",
+  "has_address": false
+ },
+ "clocks": {
+  "host_utc": "started_utc and finished_utc of the push records, host_utc of commands.jsonl",
+  "host_monotonic": "sent_ns and done_ns of the push records; host_ns_since_start, ssh_ms and scp_ms of normal-use.jsonl; host_seconds of commands.jsonl",
+  "host_cpu": "vbox_cpu_s_before and vbox_cpu_s_after of normal-use.jsonl: host CPU seconds of the VM's process",
+  "guest_utc": "date, saved-utc.txt, pidin info's BootTime and the slog2 time stamps",
+  "guest_monotonic_ms": "the third field of every LWFC1 line of super.out (CLOCK_MONOTONIC in ms)",
+  "rule": "no time of one clock is subtracted from a time of another; host UTC stamps are only put in order"
+ },
+ "redaction": "the guest-session owner's filter replaced IPv4 addresses with <ipv4> and SSH key fingerprints with <fingerprint> before the files were staged; it left dhcpcd's DUID and IAID in both slog2 captures, which carry the link-layer (MAC) address of the guest's virtual network card, and this branch then masked every hex digit of those values as x, one for one, so the uncompressed sizes stand (masked_from_sha256 is the SHA-256 of the filter's copy); check_dev_guest.py checks every file here for addresses, link-layer addresses, workstation paths, SSH key fingerprints and key material",
+ "compile": {
+  "tool": "secpolcompile of the QNX SDP 8.0; no SDP file and no compiled policy is in the repository",
+  "by_session_owner": "each pushed policy compiled twice on the host, to identical bytes, before the push",
+  "argv": "as check_dev_guest.py --check runs it in a temporary folder holding LF copies of the sources under these names, base texts first, then the push's add-ons"
+ },
+ "sources": {
+  "default-permissive.secpol": {
+   "path": "runtime/lwfc/policy/default-permissive.secpol",
+   "bytes_lf": 958,
+   "sha256_lf": "04669acff3ad15e3fe72952942c7a3811d670d17f47b17900c02ab67dce3c3fd",
+   "branch": "lwfc/policy-floor"
+  },
+  "lwfc-single.secpol": {
+   "path": "runtime/lwfc/policy/lwfc-single.secpol",
+   "bytes_lf": 2814,
+   "sha256_lf": "f4a86986c1772b7decbdc8455cf52979e85f6ee907d27c115acf8c821eb7a0d4",
+   "branch": "lwfc/policy-floor"
+  },
+  "sshd-privsep.v1.secpol": {
+   "path": "results/lwfc-dev-guest/policy-history/sshd-privsep.v1.secpol",
+   "bytes_lf": 889,
+   "sha256_lf": "9e88f67f5d96c6de71364248ce9d86814a37c5256d083aee80db7fe20b90f13a"
+  },
+  "sshd-privsep.v2.secpol": {
+   "path": "results/lwfc-dev-guest/policy-history/sshd-privsep.v2.secpol",
+   "bytes_lf": 1412,
+   "sha256_lf": "b7933c609466535795defd9a917fa11966a04b545aec4bef9a5aeb866e989eb3"
+  },
+  "sshd-privsep.secpol": {
+   "path": "runtime/lwfc/image/policy/sshd-privsep.secpol",
+   "bytes_lf": 1865,
+   "sha256_lf": "137f3966438d8f10bdcbf09035e19a5d4187e57c83e408a9acf0c584bf66858c"
+  },
+  "lwfc-probes.secpol": {
+   "path": "runtime/lwfc/image/policy/lwfc-probes.secpol",
+   "bytes_lf": 1070,
+   "sha256_lf": "a0e3a7753060ded1bfa63da0b28e3727323867aaa0b6fe6cec23fafd998b9948"
+  },
+  "lwfc-gw-socket.secpol": {
+   "path": "runtime/lwfc/image/policy/lwfc-gw-socket.secpol",
+   "bytes_lf": 1326,
+   "sha256_lf": "76ba731af3b4d2b6caf1e02e102224383b0fd42f02e49d51ca3381609868f4eb"
+  }
+ },
+ "policy_floor_receipt": {
+  "path": "results/lwfc-policy/compile-receipt.json",
+  "branch": "lwfc/policy-floor",
+  "variant": "p1-single-mutable"
+ },
+ "pushes": [
+  {
+   "push": 1,
+   "record": "pushes/push-p1-single-mutable-20261201t235718z.json",
+   "file": "p1-single-mutable.bin",
+   "bytes": 768,
+   "sha256": "93735841e2b1d22176e626213918ae6dcf18efe03b60ca0e4c8bc1ad836838eb",
+   "policy_id": "0x78e57ccd",
+   "mutable": true,
+   "sources": [
+    {
+     "text": "default-permissive.secpol",
+     "path": "runtime/lwfc/policy/default-permissive.secpol",
+     "sha256_lf": "04669acff3ad15e3fe72952942c7a3811d670d17f47b17900c02ab67dce3c3fd"
+    },
+    {
+     "text": "lwfc-single.secpol",
+     "path": "runtime/lwfc/policy/lwfc-single.secpol",
+     "sha256_lf": "f4a86986c1772b7decbdc8455cf52979e85f6ee907d27c115acf8c821eb7a0d4"
+    }
+   ],
+   "argv": [
+    "secpolcompile",
+    "-m",
+    "-o",
+    "p1-single-mutable.bin",
+    "default-permissive.secpol",
+    "lwfc-single.secpol"
+   ],
+   "policy_before": "0x00000000",
+   "after_exit": 255,
+   "policy_after": null,
+   "outcome": "pushed; secpol -Q reported no policy id in the SDP 8.0 format",
+   "console": {
+    "source": "checkpoint-a/secpol-Q.txt, written on the guest through the VM console (SSH was refused) and fetched after the reboot",
+    "file": "checkpoint-a/secpol-Q.txt"
+   },
+   "policy_floor_variant": "p1-single-mutable"
+  },
+  {
+   "push": 2,
+   "record": "pushes/push-p1-single-sshd-mutable-20261202t000312z.json",
+   "file": "p1-single-sshd-mutable.bin",
+   "bytes": 864,
+   "sha256": "55ef0cd551efedd50c4eca35522858aa65f550b31238da3e554e311960f3f9b8",
+   "policy_id": "0x1250f1cf",
+   "mutable": true,
+   "sources": [
+    {
+     "text": "default-permissive.secpol",
+     "path": "runtime/lwfc/policy/default-permissive.secpol",
+     "sha256_lf": "04669acff3ad15e3fe72952942c7a3811d670d17f47b17900c02ab67dce3c3fd"
+    },
+    {
+     "text": "lwfc-single.secpol",
+     "path": "runtime/lwfc/policy/lwfc-single.secpol",
+     "sha256_lf": "f4a86986c1772b7decbdc8455cf52979e85f6ee907d27c115acf8c821eb7a0d4"
+    },
+    {
+     "text": "sshd-privsep.v1.secpol",
+     "path": "results/lwfc-dev-guest/policy-history/sshd-privsep.v1.secpol",
+     "sha256_lf": "9e88f67f5d96c6de71364248ce9d86814a37c5256d083aee80db7fe20b90f13a"
+    }
+   ],
+   "argv": [
+    "secpolcompile",
+    "-m",
+    "-o",
+    "p1-single-sshd-mutable.bin",
+    "default-permissive.secpol",
+    "lwfc-single.secpol",
+    "sshd-privsep.v1.secpol"
+   ],
+   "policy_before": "0x00000000",
+   "after_exit": 255,
+   "policy_after": null,
+   "outcome": "pushed; secpol -Q reported no policy id in the SDP 8.0 format",
+   "console": {
+    "source": "transcribed by the guest-session owner from a screenshot of the VM console, kept outside Git because it shows host-only addresses",
+    "lines": [
+     "policy id:1250f1cf",
+     "fatal: procmgr_set_type_id failed:Security type invalid [preauth]"
+    ]
+   }
+  },
+  {
+   "push": 3,
+   "record": "pushes/push-p1-single-sshd2-mutable-20261202t000429z.json",
+   "file": "p1-single-sshd2-mutable.bin",
+   "bytes": 928,
+   "sha256": "c7bd5dfe8f2d7d4f7f4ad2e0d5e08aa39aea67f3dc8da6ce29ccb3b11cbf0b07",
+   "policy_id": "0x00425593",
+   "mutable": true,
+   "sources": [
+    {
+     "text": "default-permissive.secpol",
+     "path": "runtime/lwfc/policy/default-permissive.secpol",
+     "sha256_lf": "04669acff3ad15e3fe72952942c7a3811d670d17f47b17900c02ab67dce3c3fd"
+    },
+    {
+     "text": "lwfc-single.secpol",
+     "path": "runtime/lwfc/policy/lwfc-single.secpol",
+     "sha256_lf": "f4a86986c1772b7decbdc8455cf52979e85f6ee907d27c115acf8c821eb7a0d4"
+    },
+    {
+     "text": "sshd-privsep.v2.secpol",
+     "path": "results/lwfc-dev-guest/policy-history/sshd-privsep.v2.secpol",
+     "sha256_lf": "b7933c609466535795defd9a917fa11966a04b545aec4bef9a5aeb866e989eb3"
+    }
+   ],
+   "argv": [
+    "secpolcompile",
+    "-m",
+    "-o",
+    "p1-single-sshd2-mutable.bin",
+    "default-permissive.secpol",
+    "lwfc-single.secpol",
+    "sshd-privsep.v2.secpol"
+   ],
+   "policy_before": "0x00000000",
+   "after_exit": 255,
+   "policy_after": null,
+   "outcome": "pushed; secpol -Q reported no policy id in the SDP 8.0 format",
+   "console": {
+    "source": "transcribed by the guest-session owner from a screenshot of the VM console, kept outside Git because it shows host-only addresses",
+    "lines": [
+     "policy id:425593",
+     "fatal: setgroups: Operation not permitted [preauth]"
+    ]
+   }
+  },
+  {
+   "push": 4,
+   "record": "pushes/push-p1-single-sshd3-mutable-20261202t000537z.json",
+   "file": "p1-single-sshd3-mutable.bin",
+   "bytes": 976,
+   "sha256": "e96d13e57522cd7239af5f076f548725265c4beff1ef0cbf3dcc1d41d32bea42",
+   "policy_id": "0x58b11708",
+   "mutable": true,
+   "sources": [
+    {
+     "text": "default-permissive.secpol",
+     "path": "runtime/lwfc/policy/default-permissive.secpol",
+     "sha256_lf": "04669acff3ad15e3fe72952942c7a3811d670d17f47b17900c02ab67dce3c3fd"
+    },
+    {
+     "text": "lwfc-single.secpol",
+     "path": "runtime/lwfc/policy/lwfc-single.secpol",
+     "sha256_lf": "f4a86986c1772b7decbdc8455cf52979e85f6ee907d27c115acf8c821eb7a0d4"
+    },
+    {
+     "text": "sshd-privsep.secpol",
+     "path": "runtime/lwfc/image/policy/sshd-privsep.secpol",
+     "sha256_lf": "137f3966438d8f10bdcbf09035e19a5d4187e57c83e408a9acf0c584bf66858c"
+    }
+   ],
+   "argv": [
+    "secpolcompile",
+    "-m",
+    "-o",
+    "p1-single-sshd3-mutable.bin",
+    "default-permissive.secpol",
+    "lwfc-single.secpol",
+    "sshd-privsep.secpol"
+   ],
+   "policy_before": "0x00000000",
+   "after_exit": 0,
+   "policy_after": "0x58b11708",
+   "outcome": "pushed"
+  },
+  {
+   "push": 5,
+   "record": "pushes/push-p1-single-sshd3-probes-mutable-20261202t001635z.json",
+   "file": "p1-single-sshd3-probes-mutable.bin",
+   "bytes": 1184,
+   "sha256": "59d4c3e6c9ec6e80206640e325264aeffb548e8fa0dc6aa45df39012053a71e8",
+   "policy_id": "0x5a15c85e",
+   "mutable": true,
+   "sources": [
+    {
+     "text": "default-permissive.secpol",
+     "path": "runtime/lwfc/policy/default-permissive.secpol",
+     "sha256_lf": "04669acff3ad15e3fe72952942c7a3811d670d17f47b17900c02ab67dce3c3fd"
+    },
+    {
+     "text": "lwfc-single.secpol",
+     "path": "runtime/lwfc/policy/lwfc-single.secpol",
+     "sha256_lf": "f4a86986c1772b7decbdc8455cf52979e85f6ee907d27c115acf8c821eb7a0d4"
+    },
+    {
+     "text": "sshd-privsep.secpol",
+     "path": "runtime/lwfc/image/policy/sshd-privsep.secpol",
+     "sha256_lf": "137f3966438d8f10bdcbf09035e19a5d4187e57c83e408a9acf0c584bf66858c"
+    },
+    {
+     "text": "lwfc-probes.secpol",
+     "path": "runtime/lwfc/image/policy/lwfc-probes.secpol",
+     "sha256_lf": "a0e3a7753060ded1bfa63da0b28e3727323867aaa0b6fe6cec23fafd998b9948"
+    }
+   ],
+   "argv": [
+    "secpolcompile",
+    "-m",
+    "-o",
+    "p1-single-sshd3-probes-mutable.bin",
+    "default-permissive.secpol",
+    "lwfc-single.secpol",
+    "sshd-privsep.secpol",
+    "lwfc-probes.secpol"
+   ],
+   "policy_before": "0x58b11708",
+   "after_exit": 0,
+   "policy_after": "0x5a15c85e",
+   "outcome": "pushed"
+  },
+  {
+   "push": 6,
+   "record": "pushes/push-p1-single-sshd3-probes-gw-mutable-20261202t001834z.json",
+   "file": "p1-single-sshd3-probes-gw-mutable.bin",
+   "bytes": 1216,
+   "sha256": "854a258918b973fcb2bd3e20502025f01100fcad01d423400018bb8649a2757d",
+   "policy_id": "0x2e60b298",
+   "mutable": true,
+   "sources": [
+    {
+     "text": "default-permissive.secpol",
+     "path": "runtime/lwfc/policy/default-permissive.secpol",
+     "sha256_lf": "04669acff3ad15e3fe72952942c7a3811d670d17f47b17900c02ab67dce3c3fd"
+    },
+    {
+     "text": "lwfc-single.secpol",
+     "path": "runtime/lwfc/policy/lwfc-single.secpol",
+     "sha256_lf": "f4a86986c1772b7decbdc8455cf52979e85f6ee907d27c115acf8c821eb7a0d4"
+    },
+    {
+     "text": "sshd-privsep.secpol",
+     "path": "runtime/lwfc/image/policy/sshd-privsep.secpol",
+     "sha256_lf": "137f3966438d8f10bdcbf09035e19a5d4187e57c83e408a9acf0c584bf66858c"
+    },
+    {
+     "text": "lwfc-probes.secpol",
+     "path": "runtime/lwfc/image/policy/lwfc-probes.secpol",
+     "sha256_lf": "a0e3a7753060ded1bfa63da0b28e3727323867aaa0b6fe6cec23fafd998b9948"
+    },
+    {
+     "text": "lwfc-gw-socket.secpol",
+     "path": "runtime/lwfc/image/policy/lwfc-gw-socket.secpol",
+     "sha256_lf": "76ba731af3b4d2b6caf1e02e102224383b0fd42f02e49d51ca3381609868f4eb"
+    }
+   ],
+   "argv": [
+    "secpolcompile",
+    "-m",
+    "-o",
+    "p1-single-sshd3-probes-gw-mutable.bin",
+    "default-permissive.secpol",
+    "lwfc-single.secpol",
+    "sshd-privsep.secpol",
+    "lwfc-probes.secpol",
+    "lwfc-gw-socket.secpol"
+   ],
+   "policy_before": "0x5a15c85e",
+   "after_exit": 0,
+   "policy_after": "0x2e60b298",
+   "outcome": "pushed"
+  },
+  {
+   "push": 7,
+   "record": "pushes/push-p1-single-sshd3-probes-gw-mutable-20261202t002138z.json",
+   "file": "p1-single-sshd3-probes-gw-mutable.bin",
+   "bytes": 1216,
+   "sha256": "854a258918b973fcb2bd3e20502025f01100fcad01d423400018bb8649a2757d",
+   "policy_id": "0x2e60b298",
+   "mutable": true,
+   "sources": [
+    {
+     "text": "default-permissive.secpol",
+     "path": "runtime/lwfc/policy/default-permissive.secpol",
+     "sha256_lf": "04669acff3ad15e3fe72952942c7a3811d670d17f47b17900c02ab67dce3c3fd"
+    },
+    {
+     "text": "lwfc-single.secpol",
+     "path": "runtime/lwfc/policy/lwfc-single.secpol",
+     "sha256_lf": "f4a86986c1772b7decbdc8455cf52979e85f6ee907d27c115acf8c821eb7a0d4"
+    },
+    {
+     "text": "sshd-privsep.secpol",
+     "path": "runtime/lwfc/image/policy/sshd-privsep.secpol",
+     "sha256_lf": "137f3966438d8f10bdcbf09035e19a5d4187e57c83e408a9acf0c584bf66858c"
+    },
+    {
+     "text": "lwfc-probes.secpol",
+     "path": "runtime/lwfc/image/policy/lwfc-probes.secpol",
+     "sha256_lf": "a0e3a7753060ded1bfa63da0b28e3727323867aaa0b6fe6cec23fafd998b9948"
+    },
+    {
+     "text": "lwfc-gw-socket.secpol",
+     "path": "runtime/lwfc/image/policy/lwfc-gw-socket.secpol",
+     "sha256_lf": "76ba731af3b4d2b6caf1e02e102224383b0fd42f02e49d51ca3381609868f4eb"
+    }
+   ],
+   "argv": [
+    "secpolcompile",
+    "-m",
+    "-o",
+    "p1-single-sshd3-probes-gw-mutable.bin",
+    "default-permissive.secpol",
+    "lwfc-single.secpol",
+    "sshd-privsep.secpol",
+    "lwfc-probes.secpol",
+    "lwfc-gw-socket.secpol"
+   ],
+   "policy_before": "0x00000000",
+   "after_exit": 0,
+   "policy_after": "0x2e60b298",
+   "outcome": "pushed"
+  }
+ ],
+ "reboots": [
+  {
+   "after_push": 1,
+   "before_push": 2,
+   "how": "mkqnximage --stop, then --run (the guest-session owner)",
+   "note": "after the console capture of checkpoint-a"
+  },
+  {
+   "after_push": 2,
+   "before_push": 3,
+   "how": "mkqnximage --stop, then --run (the guest-session owner)"
+  },
+  {
+   "after_push": 3,
+   "before_push": 4,
+   "how": "mkqnximage --stop, then --run (the guest-session owner)"
+  },
+  {
+   "after_push": 6,
+   "before_push": 7,
+   "how": "mkqnximage --stop, then --run (the guest-session owner)",
+   "note": "after smoke-2, before control-1"
+  }
+ ],
+ "timeline": [
+  {
+   "event": "boot",
+   "note": "the guest as built: no policy in force"
+  },
+  {
+   "event": "push",
+   "push": 1
+  },
+  {
+   "event": "console",
+   "push": 1,
+   "note": "checkpoint-a/saved-utc.txt, secpol-Q.txt, pidin-types.txt and slog2info.txt written on the guest through the VM console"
+  },
+  {
+   "event": "reboot",
+   "how": "mkqnximage --stop, then --run (the guest-session owner)"
+  },
+  {
+   "event": "push",
+   "push": 2
+  },
+  {
+   "event": "console",
+   "push": 2,
+   "note": "transcribed by the guest-session owner from a screenshot of the VM console, kept outside Git because it shows host-only addresses"
+  },
+  {
+   "event": "reboot",
+   "how": "mkqnximage --stop, then --run (the guest-session owner)"
+  },
+  {
+   "event": "push",
+   "push": 3
+  },
+  {
+   "event": "console",
+   "push": 3,
+   "note": "transcribed by the guest-session owner from a screenshot of the VM console, kept outside Git because it shows host-only addresses"
+  },
+  {
+   "event": "reboot",
+   "how": "mkqnximage --stop, then --run (the guest-session owner)"
+  },
+  {
+   "event": "push",
+   "push": 4
+  },
+  {
+   "event": "normal-use",
+   "file": "checkpoint-a/normal-use.jsonl"
+  },
+  {
+   "event": "push",
+   "push": 5
+  },
+  {
+   "event": "run",
+   "run": "smoke-1",
+   "commands": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "event": "push",
+   "push": 6,
+   "note": "while smoke-1's set ran"
+  },
+  {
+   "event": "run",
+   "run": "smoke-1",
+   "commands": [
+    3,
+    4
+   ]
+  },
+  {
+   "event": "run",
+   "run": "smoke-2",
+   "commands": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "event": "reboot",
+   "how": "mkqnximage --stop, then --run (the guest-session owner)"
+  },
+  {
+   "event": "run",
+   "run": "control-1",
+   "commands": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "event": "push",
+   "push": 7
+  },
+  {
+   "event": "elsewhere",
+   "note": "the G2 demonstration session followed on this guest: runtime/lwfc/demo_terminal.py on branch film/demo-terminal (commit d320222), results/lwfc/demo/policy-20261202t002253z/ there; not part of this folder"
+  }
+ ],
+ "runs": [
+  {
+   "run": "checkpoint-a",
+   "folder": "checkpoint-a/",
+   "files": [
+    {
+     "file": "checkpoint-a/secpol-Q.txt",
+     "gzip": false,
+     "bytes": 19,
+     "sha256": "3e9de7d63c28ee2e1ce9eca0b959e3d755753342c1d44d8341ddcee93d61c52e",
+     "kind": "guest file, fetched and passed through the redaction filter",
+     "guest_sha256_prefix": "3e9de7d6",
+     "prefix_equal": true,
+     "equal_to_guest": null
+    },
+    {
+     "file": "checkpoint-a/saved-utc.txt",
+     "gzip": false,
+     "bytes": 29,
+     "sha256": "8fc66b2b2d5dc444a05850b02c34b16f9bc484d5114f998befa772d4feb5fe9e",
+     "kind": "guest file, fetched and passed through the redaction filter",
+     "guest_sha256_prefix": "8fc66b2b",
+     "prefix_equal": true,
+     "equal_to_guest": null
+    },
+    {
+     "file": "checkpoint-a/pidin-types.txt",
+     "gzip": false,
+     "bytes": 2376,
+     "sha256": "0d9bc448a0589dfeccea6473645a0759c9c6814e16172653efa68e569a5a9065",
+     "kind": "guest file, fetched and passed through the redaction filter",
+     "guest_sha256_prefix": "0d9bc448",
+     "prefix_equal": true,
+     "equal_to_guest": null
+    },
+    {
+     "file": "checkpoint-a/slog2info.txt.gz",
+     "gzip": true,
+     "bytes": 145840,
+     "sha256": "a89e8f10013feed970f83e8bf7aa463eba21b8b3f14e87ada045ed359899fd14",
+     "masked_from_sha256": "00123a8deac8d3bb435763cf94b7a38c3dda400cff241ce6a4016dc20b05c1ba",
+     "kind": "guest file, fetched and passed through the redaction filter; on this branch the hex digits of dhcpcd's DUID and IAID were then masked as x, one for one",
+     "guest_sha256_prefix": "feca2969",
+     "prefix_equal": false,
+     "equal_to_guest": false
+    },
+    {
+     "file": "checkpoint-a/normal-use.jsonl",
+     "gzip": false,
+     "bytes": 11494,
+     "sha256": "a64af280b5d49f73ef8c3e0b5ba0802c0ca05b837e1edaf75c90115c43811781",
+     "kind": "host record of the guest-session owner (commands and their redacted output)"
+    }
+   ]
+  },
+  {
+   "run": "smoke-1",
+   "folder": "smoke-1/",
+   "files": [
+    {
+     "file": "smoke-1/commands.jsonl",
+     "gzip": false,
+     "bytes": 16118,
+     "sha256": "68e768f4e4060bf9dcbf64f2425b41caed8a7378713a8ba8d5f4991009947504",
+     "kind": "host record of the guest-session owner (commands and their redacted output)"
+    },
+    {
+     "file": "smoke-1/super.out",
+     "gzip": false,
+     "bytes": 31654,
+     "sha256": "d502543e07da0f92b3d647e3c7645b49e913f7fefb4460e606c8ba25f3c880cf",
+     "kind": "guest file, fetched and passed through the redaction filter",
+     "guest_sha256": "d502543e07da0f92b3d647e3c7645b49e913f7fefb4460e606c8ba25f3c880cf",
+     "equal_to_guest": true,
+     "guest_bytes": 31654,
+     "guest_listing": {
+      "file": "smoke-1/commands.jsonl",
+      "command": 4
+     }
+    },
+    {
+     "file": "smoke-1/traffic.journal.gz",
+     "gzip": true,
+     "bytes": 312624,
+     "sha256": "d79a270d52da4c7994e3a2aedc14d94edf4d65c4ed8739ac694f9145f1ceb0ce",
+     "kind": "guest file, fetched and passed through the redaction filter",
+     "guest_sha256": "d79a270d52da4c7994e3a2aedc14d94edf4d65c4ed8739ac694f9145f1ceb0ce",
+     "equal_to_guest": true,
+     "guest_bytes": 312624,
+     "guest_listing": {
+      "file": "smoke-1/commands.jsonl",
+      "command": 4
+     }
+    }
+   ]
+  },
+  {
+   "run": "smoke-2",
+   "folder": "smoke-2/",
+   "files": [
+    {
+     "file": "smoke-2/commands.jsonl",
+     "gzip": false,
+     "bytes": 9865,
+     "sha256": "ba3be093f044c5c2214e678ee78bd813a35f9799963828c1ea04dbeb64a8b89e",
+     "kind": "host record of the guest-session owner (commands and their redacted output)"
+    },
+    {
+     "file": "smoke-2/super.out",
+     "gzip": false,
+     "bytes": 22018,
+     "sha256": "0c935432c150b46a69d81f0ddf8f21dd9ae4079da5cb6ae26f37a720a3a9f061",
+     "kind": "guest file, fetched and passed through the redaction filter",
+     "guest_sha256": "0c935432c150b46a69d81f0ddf8f21dd9ae4079da5cb6ae26f37a720a3a9f061",
+     "equal_to_guest": true,
+     "guest_bytes": 22018,
+     "guest_listing": {
+      "file": "smoke-2/commands.jsonl",
+      "command": 3
+     }
+    },
+    {
+     "file": "smoke-2/traffic.journal.gz",
+     "gzip": true,
+     "bytes": 182444,
+     "sha256": "a8f9fe0777b0ac17d7527543d5e4330e63ebcf39f6d26b9f4371f867cff62dc5",
+     "kind": "guest file, fetched and passed through the redaction filter",
+     "guest_sha256": "a8f9fe0777b0ac17d7527543d5e4330e63ebcf39f6d26b9f4371f867cff62dc5",
+     "equal_to_guest": true,
+     "guest_bytes": 182444,
+     "guest_listing": {
+      "file": "smoke-2/commands.jsonl",
+      "command": 3
+     }
+    },
+    {
+     "file": "smoke-2/slog2info.txt.gz",
+     "gzip": true,
+     "bytes": 155218,
+     "sha256": "e674d5f5ef5581bb68a59a377c13e8f9849071c879def4abaab5fecad9d2edad",
+     "masked_from_sha256": "77ed8664688773db4694046c2a38223991a7fabfbe574988f95d74c3fd32629f",
+     "kind": "guest file, fetched and passed through the redaction filter; on this branch the hex digits of dhcpcd's DUID and IAID were then masked as x, one for one",
+     "guest_sha256": "97865a14366aad371019e92dfe0d601f1741e8eb53190fb6eaf70947035e65d7",
+     "equal_to_guest": false,
+     "guest_bytes": 155380,
+     "guest_listing": {
+      "file": "smoke-2/commands.jsonl",
+      "command": 3
+     }
+    }
+   ]
+  },
+  {
+   "run": "control-1",
+   "folder": "control-1/",
+   "files": [
+    {
+     "file": "control-1/commands.jsonl",
+     "gzip": false,
+     "bytes": 2579,
+     "sha256": "e757558e52ded3cdd203c2cdb78cfe4939db792abb1ea1bbb901b9bc6e20a55e",
+     "kind": "host record of the guest-session owner (commands and their redacted output)"
+    },
+    {
+     "file": "control-1/super.out",
+     "gzip": false,
+     "bytes": 7355,
+     "sha256": "9e3121028629d129b75f1fbab19c25caaa795764b7c76d72fc1995d87284e1f7",
+     "kind": "guest file, fetched and passed through the redaction filter",
+     "guest_sha256": "9e3121028629d129b75f1fbab19c25caaa795764b7c76d72fc1995d87284e1f7",
+     "equal_to_guest": true
+    }
+   ]
+  }
+ ]
+}

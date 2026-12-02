@@ -11,10 +11,11 @@ are exactly the specified ones (never --secpol=open or secure); each check of th
 its own fault; --dry-run runs and writes nothing; the owner
 configuration loads with runtime/lwfc/guest.py's own Guest; the push takes the policy id from the compiled file, checks
 the declaration against it, records every command with redacted output and requires secpol -Q to report that id; an ssh
-or scp exit 255 reads as a failed SSH login, which stops the push before secpolpush and, after it, is recorded as a
-push whose policy could not be read back (the development guest's records in results/lwfc-dev-guest/pushes read the
-same way); and no printed or written file names an address except the owner configuration. Host test, standard library
-only:
+or scp exit 255 reads as a failed SSH login, which stops the push before secpolpush (at secpolpush itself with a hint
+that the policy may already be in force) and, after it, is recorded as a push whose policy could not be read back (the
+development guest's records in results/lwfc-dev-guest/pushes read the same way); the identity and the read-back copy
+are judged only when their step exited 0; and no printed or written file names an address except the owner
+configuration. Host test, standard library only:
 
   python -m unittest discover -s tests -p test_lwfc_image.py -v
 """
@@ -996,7 +997,9 @@ class Push(Case):
         printed = self.printed[-1]
         self.assertIn("policy after  exit 255: SSH login failed (exit 255)", printed)
         self.assertIn("result: " + outcome, printed)
-        self.assertIn("read secpol -Q on the guest's console", printed)
+        self.assertIn("no SSH login succeeded after it: read secpol -Q on the guest's console", printed)
+        self.assertIn("so `stop` and then `run` boot it again without a policy", printed)
+        self.assertNotIn("may already be in force", printed)
         self.assertNotIn("format", printed)
 
     def test_a_failed_ssh_login_stops_the_push_at_that_step(self):
@@ -1025,11 +1028,30 @@ class Push(Case):
             self.assertEqual([argv[-1] for argv, kw in self.fake.calls[sent:] if argv[0] == "ssh"], sent_before[step],
                              "nothing after the failed step reached the guest")
             self.assertIn("result: stopped at %s: SSH login failed (exit 255)" % step, self.printed[-1])
+            # Only at secpolpush can the policy already be in force: the console hint is printed there alone.
+            hint = "so the policy may already be in force: read secpol -Q on the guest's console"
+            (self.assertIn if step == "push" else self.assertNotIn)(hint, self.printed[-1])
         # scp's other exit statuses keep the generic description.
         self.fake.ssh_answers, self.fake.scp_exit = {uname: [(0, "QNX\n8.0.0\nx86pc\nloadwise-lwfc-dev\n")]}, {"put": 1}
         code, record = self.push(out=self.tmp / "records/copy-1.json")
         self.assertEqual((code, record["result"]["outcome"]),
                          (1, "stopped at copy: CalledProcessError while accessing the configured QNX guest"))
+
+    def test_a_failed_read_back_or_identity_keeps_its_own_failure(self):
+        """The checks of a step's output (the identity words, the read-back copy) run only when the step exited 0: an
+        scp exit 1 at read back and an identity exit 1 stop the push with their own failure, not with a check's."""
+        self.pinned()
+        self.fake.scp_exit = {"get": 1}
+        code, record = self.push(out=self.tmp / "records/get-1.json")
+        self.assertEqual((code, record["result"]["outcome"]),
+                         (1, "stopped at read back: CalledProcessError while accessing the configured QNX guest"))
+        self.assertNotIn("equal", self.step(record, "read back"), "no copy came back to compare")
+        self.assertIsNone(self.fake.policy, "nothing was pushed")
+        uname = "uname -s && uname -r && uname -m && uname -n"
+        self.fake.scp_exit, self.fake.ssh_answers = {}, {uname: [(1, "")]}
+        code, record = self.push(out=self.tmp / "records/identity-1.json")
+        self.assertEqual((code, record["result"]["outcome"]), (1, "stopped at identity: exit 1"))
+        self.assertEqual([s["step"] for s in record["steps"]], ["identity"])
 
     def test_other_failures_after_the_push_are_not_a_format_complaint(self):
         self.pinned()
@@ -1192,6 +1214,30 @@ class Push(Case):
                     compiled_policy(1, pma=b"PMX1"), good[:-8], bytes(into_table), bytes(other_magic),
                     good.replace(b"PMR1", b"PMA1")):
             self.assertIsNone(lwfc_image.compiled_policy_id(bad))
+
+
+needs_records = unittest.skipUnless((ROOT / "results/lwfc-dev-guest/pushes").is_dir(),
+                                    "results/lwfc-dev-guest is not in this checkout (CI's core job checks out a sparse tree)")
+
+
+@needs_records
+class RecordedPushes(unittest.TestCase):
+    def test_the_development_guest_records_read_with_the_current_wording(self):
+        """The records of the development guest session, written by this tool at commit 7c43863: where secpol -Q after
+        the push exited 255, push_outcome now says that the next SSH login failed; the others read as recorded."""
+        records = [json.loads(p.read_text(encoding="utf-8"))
+                   for p in sorted((ROOT / "results/lwfc-dev-guest/pushes").glob("push-*.json"))]
+        failed = [r for r in records if r["steps"][-1]["exit"] == lwfc_image.SSH_FAILED]
+        self.assertTrue(failed and len(failed) < len(records))
+        for record in records:
+            now = lwfc_image.push_outcome(record["steps"], record["result"]["expected_policy_id"])
+            if record in failed:
+                self.assertEqual(record["result"]["outcome"], "pushed; secpol -Q reported no policy id in the SDP 8.0 format")
+                self.assertEqual(now, lwfc_image.AFTER_LOGIN_FAILED)
+                self.assertEqual(lwfc_image.step_failure(record["steps"][-1]), "SSH login failed (exit 255)")
+            else:
+                self.assertEqual(now, record["result"]["outcome"])
+                self.assertEqual(now, "pushed")
 
 
 class NoAddressAnywhere(Case):

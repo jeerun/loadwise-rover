@@ -1,0 +1,13 @@
+# sshd add-on for the policy development guest loadwise-lwfc-dev only. QNX SDP 8.0 security policy language.
+#
+# Status: demonstration, not registered. It is compiled after default-permissive.secpol, which declares type default.
+#
+# Once any policy is in force, the preauth child of the QNX 8.0 sshd switches to the type derived from sshd's own
+# type with the name privsep (QNX 8.0 sshd page: "derive_type sshd_type privsep new_type"). Without such a rule it
+# logs "unable to resolve privilege separation type:Security type invalid [preauth]" and every new SSH login fails.
+# That happened on 2026-12-01 after the push of p1-single-mutable (policy id 78e57ccd) at checkpoint A. On this
+# --secpol=no image sshd runs without a type (type default), so the rule derives from default. The new type gets
+# no rule of its own.
+
+type sshd_privsep_t;
+derive_type default privsep sshd_privsep_t;

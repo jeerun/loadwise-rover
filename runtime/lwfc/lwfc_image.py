@@ -119,6 +119,9 @@ SSH_FAILED = 255
 LOGIN_FAILED = "SSH login failed (exit %d)" % SSH_FAILED
 AFTER_LOGIN_FAILED = ("pushed; the next SSH login failed (ssh exit %d), so the policy now in force could not be read "
                       "over SSH" % SSH_FAILED)
+PUSH_LOGIN_FAILED = "stopped at push: " + LOGIN_FAILED
+CONSOLE_HINT = ("read secpol -Q on the guest's console. The image carries no policy of its own (push refuses one built "
+                "with --policy-in-image), so `stop` and then `run` boot it again without a policy")
 NEWLINE = "\n"
 
 
@@ -954,9 +957,10 @@ def push(args):
     save()
     say("result: %s" % outcome)
     if outcome == AFTER_LOGIN_FAILED:
-        say("secpolpush exited 0, but no SSH login succeeded after it: read secpol -Q on the guest's console. The image "
-            "carries no policy of its own (push refuses one built with --policy-in-image), so stop and run boot it "
-            "without a policy")
+        say("secpolpush exited 0, but no SSH login succeeded after it: " + CONSOLE_HINT)
+    elif outcome == PUSH_LOGIN_FAILED:
+        say("ssh exited %d at secpolpush: the connection or the login failed, before or while secpolpush ran, so the "
+            "policy may already be in force: %s" % (SSH_FAILED, CONSOLE_HINT))
     if after is not None:
         say("secpol -Q after the push: policy id %s, %s; the file holds %s%s" % (
             after, "immutable" if immutable else "mutable", want, "" if after == want else " (DIFFERENT)"))

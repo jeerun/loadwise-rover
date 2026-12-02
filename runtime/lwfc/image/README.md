@@ -62,7 +62,7 @@ python runtime/lwfc/lwfc_image.py --session %S% info
 python runtime/lwfc/lwfc_image.py --session %S% stop
 ```
 
-The policy texts are not part of this branch. Examples are `default-permissive.secpol` (P1) and `lwfc-single.secpol` of the policy-floor work under `runtime/lwfc/policy/`.
+The base texts are those of the policy floor: `default-permissive.secpol` (P1) and `lwfc-single.secpol` under `runtime/lwfc/policy/` on branch lwfc/policy-floor. On this guest every new SSH login needs the sshd add-on in [policy/](policy/) once any policy is in force; see [Add-ons and compile order](#add-ons-and-compile-order). *Earlier text (before the development guest session):* "The policy texts are not part of this branch. Examples are `default-permissive.secpol` (P1) and `lwfc-single.secpol` of the policy-floor work under `runtime/lwfc/policy/`."
 
 Before anything runs, `push` reads the policy id that `secpolcompile` wrote into the file (see the notes from the SDP below). The id's most significant bit marks an immutable policy, and the declaration must agree with it:
 
@@ -94,9 +94,33 @@ It stops at the first failed step that matters, so a policy that was not linked 
 - the policy ids that `secpol -Q` reported before and after the push;
 - whether the id after the push is the file's, and whether its immutable bit matches the declaration.
 
-The push counts as done (`"outcome": "pushed"`, exit 0) only when `secpol -Q` reports exactly the file's id after it. That procnto reports the id stored in the file is what the SDP's `secpol` suggests; it has not been observed on a guest yet. Any other id, or output in another format, is recorded as it came and exits 1.
+The push counts as done (`"outcome": "pushed"`, exit 0) only when `secpol -Q` reports exactly the file's id after it. On the development guest it did so after every push whose next SSH login worked: procnto reported the id stored in the file. Any other id, or output in another format, is recorded as it came and exits 1. *Earlier text (before the development guest session):* "That procnto reports the id stored in the file is what the SDP's `secpol` suggests; it has not been observed on a guest yet."
+
+An ssh or scp exit status 255 (OpenSSH: the connection or the login failed) is recorded as `SSH login failed (exit 255)`. Before `secpolpush` it stops the push at that step, `secpol -Q` before the push included: `stopped at <step>: SSH login failed (exit 255)`. At the `secpolpush` step itself the connection may have failed after the policy went in, so the tool then also says that the policy may already be in force and that the guest's console shows `secpol -Q`. After `secpolpush`, the outcome reads `pushed; the next SSH login failed (ssh exit 255), so the policy now in force could not be read over SSH` and the push exits 1: that is how a policy that sshd's privilege separation child cannot use shows itself, and the guest's console still shows `secpol -Q`. Any other failure of `secpol -Q` after the push is named as such; only an answer that exits 0 without an id in the SDP 8.0 format is called a format mismatch.
 
 Then use the guest normally for ten minutes, as the plan's checkpoint A says. If the guest stops answering, power it off with `stop` and keep the record. The tool does not start the LWFC set under a type after a push; any such start is a manual demonstration step.
+
+### The development guest session
+
+**Demonstration, not registered.** The guest-session owner ran this sequence on `loadwise-lwfc-dev` in one session. Its redacted records, with a manifest and every figure, are in [results/lwfc-dev-guest](../../../results/lwfc-dev-guest/README.md), and [check_dev_guest.py](check_dev_guest.py) checks them; the figures live there, not here. In short:
+
+- With the two base texts alone, `secpolpush` succeeded but every new SSH login failed, because sshd's privilege separation child takes the type that a `derive_type <sshd's type> privsep <type>` rule names. Two more pushes failed on the next two causes: the derived type needs a rule of its own, and then setuid and setgid for sshd's user and group. The third version of [sshd-privsep.secpol](policy/sshd-privsep.secpol) works, and the guest's console showed that the kernel held each pushed policy.
+- Checkpoint A passed under that policy: ten minutes of new SSH logins and scp round trips, each reading the pushed policy id, with the VM's process far below one busy host processor.
+- A mutable policy was then replaced at runtime, with [lwfc-probes.secpol](policy/lwfc-probes.secpol) added. The set ran under `on -T lwfc_t`; lwfc_gw could not open its socket until [lwfc-gw-socket.secpol](policy/lwfc-gw-socket.secpol) granted io-sock's `network/jailroot`, and only a set started after that push could use it. A probe type without a rule to connect to `lwfc_t` was refused, and so was an untyped non-root process, which a run without a policy then let through.
+
+### Add-ons and compile order
+
+[policy/](policy/) holds, byte for byte as pushed, the three add-ons of the development guest; results/lwfc-dev-guest keeps the first two versions of the sshd add-on in `policy-history/`. They are development add-ons for this guest only, not part of the policy floor. Every pushed policy was compiled with `-m` after the policy floor's two base texts, with the add-ons in this order (each push used the add-ons it needed, in this order; the manifest of results/lwfc-dev-guest records each argv):
+
+```bat
+secpolcompile -m -o <file> default-permissive.secpol lwfc-single.secpol sshd-privsep.secpol lwfc-probes.secpol lwfc-gw-socket.secpol
+```
+
+| Add-on | Rules | Why |
+|---|---|---|
+| [sshd-privsep.secpol](policy/sshd-privsep.secpol) | `type sshd_privsep_t;`, `derive_type default privsep sshd_privsep_t;`, a connect rule for channels of type `default`, and setgid and setuid for sshd's user and group, root only | With any policy in force, sshd's privilege separation child takes the derived type; on this `--secpol=no` image sshd itself has none. |
+| [lwfc-probes.secpol](policy/lwfc-probes.secpol) | `lwfc_probe_t` (no rule to connect to `lwfc_t`) and `lwfc_probe_peer_t` (may connect), each with `prot_exec` and `map_fixed` only | Probe types for stock tools started with `on -T`, to show the kernel deciding a connection to an LWFC channel. |
+| [lwfc-gw-socket.secpol](policy/lwfc-gw-socket.secpol) | `ability network/jailroot;` and `allow lwfc_t self:ability { network/jailroot };` | io-sock refuses a root client's socket without its custom ability `network/jailroot`, and the policy floor has no rule for it. In the single-type policy every LWFC process gets it. |
 
 ### Optional: start the set at boot
 
@@ -114,7 +138,7 @@ python runtime/lwfc/lwfc_image.py --session %S% pin --identity %S%\keys\operator
 - `super.out`, the lines of `lwfc_super` with guest CLOCK_MONOTONIC ms;
 - the traffic journal.
 
-A folder left by an earlier boot is renamed, never overwritten. Fetch these files over the owner configuration and keep them as recorded.
+A folder left by an earlier boot is renamed, never overwritten. Fetch these files over the owner configuration and keep them as recorded. Unless its text carries the sshd add-on of [policy/](policy/), a policy pushed at boot would refuse every new SSH login, so these files could not be fetched over the owner configuration: in the development guest session, each runtime push whose text lacked the working version of that add-on was followed by a failed SSH login. No policy was pushed at boot in that session. `pin`, `run` and `stop` do not log in over SSH (`pin` reads the image's host key and runs `mkqnximage --getip`), and `push` refuses an image built with `--policy-in-image`. *Earlier text (before the review of the development guest records):* "A policy pushed at boot refuses every new SSH login, `pin` and `push` included, unless its text carries the sshd add-on of [policy/](policy/), as the development guest session showed."
 
 ## What is recorded where
 
@@ -139,7 +163,10 @@ Never commit the session folder, keys or `operator-local.json`. A compiled polic
 - **There is no separation between roles.** The registered `lwfc_super` spawns its children without a type, so they inherit its type. Only a single-type policy, or a `default_spawn_type` rule (untested), fits the unchanged ELFs. Per-role types need code changes, which are outside this demonstration.
 - **A policy compiled into the image is immutable.** It stays in force until the guest reboots. P2 (no rules for type `default`) also blocks `ln -sP` and untyped path attaches after the push. Re-pushing during development therefore needs a mutable build with the P1 add-on, or a reboot.
 - **At boot no plant is paired.** `lwfc_gw` listens on every interface, the vehicles stay at home, and the cells report stale observations while idle. `--duration-s` bounds the run and the journal on `/data`.
-- **The VM's behaviour under a policy is untested.** Nobody knows yet whether a push or an enforced policy makes this VirtualBox VM spin a virtual processor, as the `--secpol=open` image did. Checkpoint A tests that.
+- **The VM under a policy was seen in one session only.** In checkpoint A of the development guest session, ten minutes of normal use under a pushed policy left the VM's process far below one busy host processor: it did not spin a virtual processor as the `--secpol=open` image did ([results/lwfc-dev-guest](../../../results/lwfc-dev-guest/README.md)). One session of light use on a single-processor VM says nothing about other loads. *Earlier text (before the development guest session):* "**The VM's behaviour under a policy is untested.** Nobody knows yet whether a push or an enforced policy makes this VirtualBox VM spin a virtual processor, as the `--secpol=open` image did. Checkpoint A tests that."
+- **A re-push needs a restart of the set.** The abilities of `lwfc_super` are fixed when it takes its type with `on -T`, and its children inherit them. A policy pushed while the set runs does not reach it: in the session, `lwfc_gw` respawned after the push that granted `network/jailroot` was still refused, and only a set started after that push could open its socket. Stop the set and start it again after every push.
+- **The policy floor misses `network/jailroot`.** The receipt-bound texts of `runtime/lwfc/policy/` (branch lwfc/policy-floor) have no rule for io-sock's custom ability, so `lwfc_gw` cannot open its socket under them alone. [lwfc-gw-socket.secpol](policy/lwfc-gw-socket.secpol) adds it for the development guest only.
+- **The add-ons are development add-ons.** The three texts in [policy/](policy/) were written for this `--secpol=no` guest and are not part of the policy floor.
 
 ## Notes from the SDP 8.0 mkqnximage scripts
 
@@ -159,8 +186,9 @@ These scripts were read, not run, under `%USERPROFILE%\qnx800\host\common\mkqnxi
 ## Host checks of this tool
 
 - `python -m unittest discover -s tests -p test_lwfc_image.py -v` runs [tests/test_lwfc_image.py](../../../tests/test_lwfc_image.py) with a mocked subprocess, a fake mkqnximage and a fake image folder.
+- `python runtime/lwfc/image/check_dev_guest.py --check` and `--negative` check the records of the development guest session in [results/lwfc-dev-guest](../../../results/lwfc-dev-guest/README.md), with [tests/test_lwfc_dev_guest.py](../../../tests/test_lwfc_dev_guest.py). Where the QNX SDP 8.0 `secpolcompile` is installed, `--check` also compiles each pushed policy again from the texts and compares bytes and policy id; without it, or without the policy floor's texts in the checkout (`--sources-root` names another checkout), it says that it skipped that.
 - The three snippets, `post_start.custom` filled in, were passed through the SDP's own `ntox86_64-cpp -traditional-cpp` the way `preprocess` calls it. They came out byte for byte unchanged.
 - A hashed `known_hosts` entry made like `pin`'s, for a documentation address, was found by `ssh-keygen -F` of Windows OpenSSH 9.5 and of Git's OpenSSH.
 - The SDP's `secpolcompile` compiled a four-line stand-in policy on the host, in a scratch folder outside Git, and `push`'s reader took the ids from the files. With `-m` the id was 0x1ece992d, the same in a second compilation. Without `-m` it was 0x9ece992d: the same id with the top bit set. With `-p 7` the ids were 0x00000007 (`-m`) and 0x80000007; with `-p 0` they were 0 and 0x80000000.
 
-No mkqnximage, VirtualBox or guest command was run for these checks. Neither the image nor the push has run on a guest yet.
+No mkqnximage, VirtualBox or guest command was run for these host checks. The image and the push have since run on the development guest, in the session that results/lwfc-dev-guest records. *Earlier text (before the development guest session):* "No mkqnximage, VirtualBox or guest command was run for these checks. Neither the image nor the push has run on a guest yet."
