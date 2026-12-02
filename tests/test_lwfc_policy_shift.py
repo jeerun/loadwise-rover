@@ -14,6 +14,7 @@ import contextlib
 import io
 import ipaddress
 import json
+import os
 from pathlib import Path
 import queue
 import re
@@ -42,6 +43,7 @@ CHILD_PIDS = {role: 41000 + n for n, role in enumerate(contract.ROLES)}
 PROC = {"lwfc_traffic": "TRAFFIC", "lwfc_gw": "GW", "lwfc_statusd": "STATUSD"}  # the cells print CELL
 POLICY, OTHER_POLICY = "policy id:5eed0001", "policy id:5eed0002"  # made-up ids for these tests
 SHELL, POLICY_COMMAND, TYPES_COMMAND = policy_shift.SHELL_COMMAND, policy_shift.POLICY_COMMAND, policy_shift.TYPES_COMMAND
+PILOTS = policy_shift.PILOTS  # read before any test patches it (world() points it to a temporary folder)
 
 
 class NoProcesses:
@@ -197,8 +199,10 @@ class FakeGateway:
 
 
 def world(test, folder=policy_shift.DEV_FOLDER, **owner):
-    """A temporary owner configuration (loopback address, dummy key files) outside the checkout, and a bundle of five
-    dummy binaries in the checkout's build/ folder (ignored by Git), where GuestController.finish() expects it."""
+    """A temporary owner configuration (loopback address, dummy key files) outside the checkout, a bundle of five
+    dummy binaries in the checkout's build/ folder (ignored by Git), where GuestController.finish() expects it, and a
+    temporary folder that stands for build/lwfc-dev/: policy_shift.PILOTS points to it until the test ends, so the run
+    folder w.out lies below it."""
     tmp = tempfile.TemporaryDirectory(prefix="lwfc-policy-shift-")
     test.addCleanup(tmp.cleanup)
     base = Path(tmp.name)
@@ -222,7 +226,11 @@ def world(test, folder=policy_shift.DEV_FOLDER, **owner):
         (bundle / name).write_bytes(b"not an ELF: " + name.encode())
         elf[name] = guest.sha256(bundle / name)
     (bundle / "build.json").write_text(json.dumps(dict(elf_sha256=elf, source_sha256_lf={})), encoding="utf-8")
-    return types.SimpleNamespace(base=base, owner=path, bundle=bundle, out=base / "run")
+    pilots = base / "pilots"
+    patcher = mock.patch.object(policy_shift, "PILOTS", pilots)
+    patcher.start()
+    test.addCleanup(patcher.stop)
+    return types.SimpleNamespace(base=base, owner=path, bundle=bundle, pilots=pilots, out=pilots / "run")
 
 
 def arguments(w, *extra, out=None):
@@ -244,6 +252,22 @@ def run_shift_alone(argv):
             run_shift.main()
         except SystemExit as exc:
             return exc.code
+
+
+# run_shift.run() checks its arguments, then makes the run folder with mkdir(exist_ok=False) before it builds the guest
+# controller. With that folder present, the unchanged runner stops right there with this message: it accepted every
+# argument it checks before then, and nothing was contacted or written.
+PAST_ITS_CHECKS = "run_shift: FileExistsError while accessing the configured QNX guest"
+
+
+@contextlib.contextmanager
+def working_folder(path):
+    saved = os.getcwd()
+    os.chdir(path)
+    try:
+        yield
+    finally:
+        os.chdir(saved)
 
 
 def attributes():
@@ -316,13 +340,14 @@ class AgainstTheUnchangedRunner(unittest.TestCase):
         self.assertEqual(typed.one_shots, [POLICY_COMMAND, TYPES_COMMAND, POLICY_COMMAND])
         self.assertTrue(any(t.startswith("{ echo 'ORDER S01") for t in plain.writes[0]), "the shift's operator line was sent")
         # run_shift.py's own records are the same in both runs
-        acts = {name: [json.loads(line) for line in (w.base / name / "actions.ndjson").read_text(encoding="utf-8").splitlines()]
-                for name in ("plain", "run")}
+        folders = dict(plain=w.base / "plain", run=w.out)
+        acts = {name: [json.loads(line) for line in (folder / "actions.ndjson").read_text(encoding="utf-8").splitlines()]
+                for name, folder in folders.items()}
         self.assertEqual([a["kind"] for a in acts["run"]], [a["kind"] for a in acts["plain"]])
         start = {name: next(a for a in a_list if a["kind"] == "super_start") for name, a_list in acts.items()}
         self.assertEqual(start["run"], start["plain"])
         self.assertNotIn("on -T", start["run"]["command"])
-        receipts = {name: json.loads((w.base / name / "run.json").read_text(encoding="utf-8")) for name in ("plain", "run")}
+        receipts = {name: json.loads((folder / "run.json").read_text(encoding="utf-8")) for name, folder in folders.items()}
         for key in ("status", "purpose", "mode"):
             self.assertEqual(receipts["run"][key], receipts["plain"][key])
         self.assertEqual(receipts["run"]["status"], "completed")
@@ -515,23 +540,60 @@ class Refusals(unittest.TestCase):
             with self.subTest(flag=flag):
                 self.refused(w, arguments(w, flag), "always a development pilot")
 
-    def test_out_under_results_lwfc(self):
-        self.assertEqual(policy_shift.REGISTERED, ROOT / "results" / "lwfc")
-        self.assertTrue(policy_shift.inside(ROOT / "results/lwfc/pilot-x", policy_shift.REGISTERED))
-        self.assertFalse(policy_shift.inside(ROOT / "build/lwfc-dev/pilot-x", policy_shift.REGISTERED))
+    def test_out_only_below_the_pilot_folder_of_this_checkout(self):
+        """Refused: results/lwfc and every other results folder, build/lwfc-dev/ itself, a path that climbs out of it,
+        another checkout (also as a path relative to the working folder there) and any folder outside the checkout."""
+        self.assertEqual(PILOTS, ROOT / "build" / "lwfc-dev")
         w = world(self)
-        registered = w.base / "results" / "lwfc"
-        with mock.patch.object(policy_shift, "REGISTERED", registered):
-            for out in (registered / "pilot-x", registered):
-                with self.subTest(out=out.name):
-                    self.refused(w, arguments(w, out=out), "--out lies under results/lwfc")
-        self.assertFalse(registered.exists())
+        other = w.base / "other-checkout"
+        (other / "results" / "lwfc").mkdir(parents=True)
+        (other / "results" / "lwfc" / "plan.json").write_text("{}\n", encoding="utf-8")
+        refusal = "--out must name a new folder under build/lwfc-dev/ of this checkout"
+        cases = (ROOT / "results" / "lwfc" / "pilot-x", ROOT / "results" / "lwfc", ROOT / "results" / "endurance-v2" / "pilot-x",
+                 PILOTS, PILOTS / ".." / ".." / "results" / "lwfc" / "pilot-x", other / "results" / "lwfc" / "pilot-x",
+                 other / "build" / "lwfc-dev" / "pilot-x", w.base / "pilot-x")
+        with mock.patch.object(policy_shift, "PILOTS", PILOTS):
+            for out in cases:
+                with self.subTest(out=out):
+                    existed = out.exists()
+                    self.refused(w, arguments(w, out=out), refusal)
+                    self.assertEqual(out.exists(), existed)
+            with working_folder(other):
+                self.refused(w, arguments(w, out=Path("results", "lwfc", "pilot-x")), refusal)
+        self.assertEqual(sorted(p.name for p in (other / "results" / "lwfc").iterdir()), ["plan.json"])
 
     def test_out_exists(self):
         w = world(self)
-        existing = w.base / "existing"
-        existing.mkdir()
+        existing = w.pilots / "existing"
+        existing.mkdir(parents=True)
         self.refused(w, arguments(w, out=existing), "--out exists")
+
+    def test_pilot_folder_of_the_run_id_exists(self):
+        w = world(self)
+        (w.pilots / RUN_ID).mkdir(parents=True)
+        argv = arguments(w)
+        del argv[argv.index("--out"):argv.index("--out") + 2]
+        self.refused(w, argv, "build/lwfc-dev/%s exists" % RUN_ID)
+
+    def test_pilot_folder_is_run_shifts_own(self):
+        """run_shift.py puts a --pilot run without --out into PILOTS/<run-id>: with that folder present it stops at its
+        mkdir. The folder is made in this checkout's build/lwfc-dev/ (ignored by Git) and removed afterwards."""
+        w = world(self)
+        made = not PILOTS.exists()
+        PILOTS.mkdir(parents=True, exist_ok=True)
+        if made:
+            self.addCleanup(lambda: PILOTS.rmdir() if PILOTS.is_dir() and not any(PILOTS.iterdir()) else None)
+        present = PILOTS / ("policy-shift-test-%d-%d" % (os.getpid(), time.monotonic_ns() % 1000000))
+        present.mkdir()
+        self.addCleanup(present.rmdir)
+        argv = arguments(w, "--pilot")
+        del argv[argv.index("--out"):argv.index("--out") + 2]
+        argv[argv.index("--run-id") + 1] = present.name
+        fake = FakeGuest()
+        with fake.installed():
+            self.assertEqual(run_shift_alone(argv), PAST_ITS_CHECKS)
+        self.assertEqual((fake.streams, fake.one_shots, fake.calls), ([], [], []))
+        self.assertEqual(list(present.iterdir()), [])
 
     def test_type_names(self):
         w = world(self)
@@ -641,10 +703,21 @@ class Pilot(unittest.TestCase):
         self.assertIn("--pilot --owner-config <owner configuration> --shift", printed)
         self.assertIn("exec on -T lwfc_t ./lwfc_super --run-id %s --bin-dir %s" % (RUN_ID, REMOTE), printed)
         self.assertIn("--bind " + policy_shift.ADDRESS, printed)
-        self.assertIn("then build/lwfc-dev/%s/policy.json" % RUN_ID, printed)
+        self.assertIn("then build/lwfc-dev/%s/policy.json in this checkout" % RUN_ID, printed)
         self.assertIn("equal to 0x5eed0001", printed)
         self.assertNotIn(str(w.base), printed)
         self.assertFalse(guest.has_address(printed))
+
+    def test_dry_run_with_a_new_folder_below_the_pilot_folder(self):
+        w = world(self)
+        out = PILOTS / ("policy-shift-dry-run-%d" % os.getpid())
+        fake = FakeGuest()
+        with fake.installed(), mock.patch.object(policy_shift, "PILOTS", PILOTS):
+            code, printed = call(arguments(w, "--dry-run", out=out))
+        self.assertEqual(code, 0, printed)
+        self.assertIn("then build/lwfc-dev/%s/policy.json in this checkout" % out.name, printed)
+        self.assertEqual((fake.streams, fake.one_shots, fake.calls), ([], [], []))
+        self.assertFalse(out.exists())
 
 
 class Record(unittest.TestCase):

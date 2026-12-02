@@ -9,14 +9,15 @@ on another guest without a policy and remain the evidence; nothing here touches 
                                         [--type lwfc_t] [--expect-policy-id HEX] [--dry-run] [run_shift.py arguments]
 
 Every argument except --type, --expect-policy-id and --dry-run goes unchanged to run_shift.py's own entry
-(run_shift.main()), with --pilot added: the run is a development pilot in build/lwfc-dev/<run>/ (or --out), never in
-results/lwfc. In order:
+(run_shift.main()), with --pilot added: the run is a development pilot in a new folder under build/lwfc-dev/ of this
+checkout (build/lwfc-dev/<run>/, or --out there), never in results/. In order:
 
-1. Before any guest contact it refuses --stand-in, --no-pilot or --registered, an --out under results/lwfc or one that
-   exists, a type name other than [a-z][a-z0-9_]{0,62}, an owner configuration outside a folder named
-   lwfc-policy-dev-v1 or without "hostname": "loadwise-lwfc-dev" and "label": "demonstration, not registered", and an
-   owner configuration, identity file or known_hosts whose path names rover-8.0.6-v1, loadwise-rover,
-   scout-service-v1 or loadwise-scout (the guests that hold evidence).
+1. Before any guest contact it refuses --stand-in, --no-pilot or --registered; an --out that is not a new folder under
+   build/lwfc-dev/ of this checkout (a relative --out is taken from the working folder, as run_shift.py takes it), and
+   a build/lwfc-dev/<run-id> that exists; a type name other than [a-z][a-z0-9_]{0,62}; an owner configuration outside
+   a folder named lwfc-policy-dev-v1 or without "hostname": "loadwise-lwfc-dev" and "label": "demonstration, not
+   registered"; and an owner configuration, identity file or known_hosts whose path names rover-8.0.6-v1,
+   loadwise-rover, scout-service-v1 or loadwise-scout (the guests that hold evidence).
 2. One SSH login through guest.Guest over that owner configuration: `uname -n && secpol -Q`. The guest must call itself
    loadwise-lwfc-dev and report a policy id other than 0, equal to --expect-policy-id when that is given.
 3. run_shift.main() runs the shift. One command changes. GuestController.prepare starts lwfc_super with
@@ -72,7 +73,7 @@ DEV_FOLDER = "lwfc-policy-dev-v1"
 DEV_HOSTNAME = "loadwise-lwfc-dev"
 DEV_LABEL = "demonstration, not registered"
 PROTECTED = ("rover-8.0.6-v1", "loadwise-rover", "scout-service-v1", "loadwise-scout")
-REGISTERED = ROOT / "results/lwfc"
+# run_shift.py puts a --pilot run into build/lwfc-dev/<run>/ of its checkout; this tool accepts no other place for one.
 PILOTS = ROOT / "build/lwfc-dev"
 # guest.Shell's stream, and the start command of GuestController.prepare in run_shift.py (unchanged).
 SHELL_COMMAND = "exec /bin/sh"
@@ -165,9 +166,9 @@ def protected_name(*paths):
     return None
 
 
-def inside(path, folder):
-    path, folder = Path(path).resolve(), Path(folder).resolve()
-    return path == folder or folder in path.parents
+def below(path, folder):
+    """True when path lies strictly below folder, both resolved (a relative path is taken from the working folder)."""
+    return Path(folder).resolve() in Path(path).resolve().parents
 
 
 def place(path):
@@ -346,9 +347,10 @@ class PolicyShift:
         if not args.pilot:
             raise Refused("--pilot is not set; a policy shift is always a development pilot")
         if args.out is not None:
-            if inside(args.out, REGISTERED):
-                raise Refused("--out lies under results/lwfc, where registered runs go; a policy shift is a development "
-                              "pilot (default build/lwfc-dev/<run>/)")
+            if not below(args.out, PILOTS):
+                raise Refused("--out must name a new folder under build/lwfc-dev/ of this checkout (a relative --out is "
+                              "taken from the working folder); a policy shift is a development pilot and is never "
+                              "written into results/ or into another checkout (default build/lwfc-dev/<run>/)")
             if Path(args.out).exists():
                 raise Refused("--out exists; run_shift.py writes every run into a new folder")
         elif args.run_id and (PILOTS / args.run_id).exists():
@@ -371,7 +373,7 @@ class PolicyShift:
         say("   instead of run_shift.py's:  cd %s && echo LWFC_SUPER_PID $$ && exec ./%s %s" % (remote, contract.SUPER, template))
         say("4. after prepare(): the START pid must equal the LWFC_SUPER_PID pid; once all %d LWFC processes are READY, "
             "one SSH login: %s" % (1 + len(contract.ROLES), TYPES_COMMAND))
-        say("5. after run_shift.py: one SSH login: %s; then %s/policy.json (run id %s)"
+        say("5. after run_shift.py: one SSH login: %s; then %s/policy.json in this checkout (run id %s)"
             % (POLICY_COMMAND, folder, args.run_id or "as run_shift.py chooses it"))
 
     # ---- one-shot guest queries (guest.Guest; not run_shift.py's records or timing) --------------------------------

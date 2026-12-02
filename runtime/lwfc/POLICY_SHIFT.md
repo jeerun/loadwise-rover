@@ -34,7 +34,8 @@ python -m runtime.lwfc.policy_shift --owner-config <dev guest operator-local.jso
 1. **Before any guest contact**, it refuses:
    - `--stand-in`;
    - `--no-pilot` or `--registered`;
-   - an `--out` under `results/lwfc`, or one that exists;
+   - an `--out` that is not a new folder under `build/lwfc-dev/` of this checkout, for example one under `results/lwfc`, under another results folder or in another checkout (a relative `--out` is taken from the working folder, as run_shift.py takes it);
+   - without `--out`, a `build/lwfc-dev/<run-id>` that exists;
    - a type name that does not match `[a-z][a-z0-9_]{0,62}`;
    - an owner configuration outside a folder named `lwfc-policy-dev-v1`, or one without `"hostname": "loadwise-lwfc-dev"` and `"label": "demonstration, not registered"`;
    - an owner configuration, identity file or known_hosts whose path names `rover-8.0.6-v1`, `loadwise-rover`, `scout-service-v1` or `loadwise-scout`, the guests that hold evidence.
@@ -64,7 +65,7 @@ The exit status is run_shift.py's. When run_shift.py succeeded but the policy re
 
 ## Result
 
-The result is a development pilot in `build/lwfc-dev/<run>/`, or in `--out`, but never under `results/lwfc`. The folder is run_shift.py's run folder, unchanged in format: run.json `purpose` is "guest development pilot (not registered evidence)". The folder also holds `policy.json`.
+The result is a development pilot in a new folder under `build/lwfc-dev/` of this checkout: `build/lwfc-dev/<run>/`, or the folder given with `--out`. It is never under `results/`. The folder is run_shift.py's run folder, unchanged in format: run.json `purpose` is "guest development pilot (not registered evidence)". The folder also holds `policy.json`.
 
 run_shift.py runs `runtime/lwfc/check_lwfc.py` on the folder at the end of the run, unless `--no-check` is given. To check a pilot again, check a copy: `check_lwfc.py` writes `check.json` into the folder it checks, and `policy.json` records the digest of the first one. The checker's replay needs a host build of the same core as the deployed build (runtime/lwfc/README.md, "Checker").
 
