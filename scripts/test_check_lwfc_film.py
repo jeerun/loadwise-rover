@@ -231,6 +231,8 @@ class CheckLwfcFilm(unittest.TestCase):
             "a fraction": readme.replace("The chip's own figures are unaffected.", "The chip's own figures are ½ covered."),
             "a quotation without digits": readme.replace("serve any local process that the file modes allow", 'serve "only the supervisor"'),
             "a curly quotation": readme.replace("serve any local process that the file modes allow", "serve “only the supervisor”"),
+            "a single-quoted quotation": readme.replace("serve any local process that the file modes allow", "serve 'only the supervisor'"),
+            "a curly single-quoted quotation": readme.replace("serve any local process that the file modes allow", "serve ‘only the supervisor’"),
         }
         for what, text in cases.items():
             with self.subTest(case=what):

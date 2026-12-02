@@ -402,8 +402,9 @@ NUMBER_WORDS = CARDINALS + (
 # number word.
 NUMBER = re.compile(r"\d+(?:[.,]\d+)*|[²³¹¼-¾⁰-⁹₀-₉⅐-⅞]|\b(?:"
                     + "|".join(NUMBER_WORDS) + r")\b", re.I)
-# A quotation in a known limit: straight or curly double quotes.
-QUOTATION = re.compile(r'"[^"]*"|“[^”]*”')
+# A quotation in a known limit: straight or curly double quotes, or single quotes that open after a space or a bracket and
+# close before one (an apostrophe, as in "S4's" or "fdatasync'd", sits between letters and opens or closes nothing).
+QUOTATION = re.compile(r'"[^"]*"|“[^”]*”|(?<![\w\'])\'(?=\S)[^\'\n]*?(?<=\S)\'(?![\w\'])|‘[^’]*’')
 PRONOUNS = ("where one is drawn", "subtracted from one another")       # "one" as a pronoun, not a number
 ORDINALS = {1: "first", 2: "second", 3: "third"}
 TAG_PARAGRAPH = "Each cut carries one tag"          # how the README's paragraph on the cut tags starts
