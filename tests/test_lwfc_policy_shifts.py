@@ -3,12 +3,17 @@
 Demonstration, development pilot under a security policy, not registered. Checked: the folder passes the checker
 (SHA256SUMS, privacy, the manifest, the push record against results/lwfc-dev-guest, each run's run.json, check.json and
 policy.json, host UTC in order, the policy texts and every README figure); each negative case, an in-memory copy with
-one change, fails for its own reason; a digit in the README outside every claim fails; the checker writes nothing; the
-fault case is read as run_shift.py reads it; the re-check accepts a copy only when it reproduces the committed
-check.json, with nothing but the fields recheck_lwfc_pilots.py allows to differ. With the host replay build of the
-registered build's core (build/lwfc-host-8a62ad5, from python runtime/lwfc/build_lwfc.py --replay-core
-results/lwfc/replay-cores/8a62ad5) a copy of the smoke run is re-checked as recorded and tampered copies are rejected;
-without it those tests skip. The folder is outside the sparse checkout of CI's core job, where the folder's tests skip.
+one change, fails for its own reason, and a copy whose digests are only refitted passes; each type snapshot lists
+exactly the LWFC processes; in the README a digit, a number word or a run name of results/lwfc-dev-guest outside every
+claim fails, and so does a name with a digit that no path or record holds; the claims the review found wrong render
+from the records as now written; the checker writes nothing; the fault case is read as run_shift.py reads it; a
+journal line keeps its checksum when its time is shifted; the re-check accepts a copy only when it reproduces the
+committed check.json, with nothing but the fields recheck_lwfc_pilots.py allows to differ. With the host replay build of
+the registered build's core (build/lwfc-host-8a62ad5, from python runtime/lwfc/build_lwfc.py --replay-core
+results/lwfc/replay-cores/8a62ad5) a copy of the smoke run is re-checked as recorded and tampered copies are rejected,
+and a copy whose journal lines are all a millisecond later is reproduced by the re-check and rejected by --check;
+without the build those tests skip. The folder is outside the sparse checkout of CI's core job, where the folder's
+tests skip.
 Host test, standard library only:
 
   python -m unittest discover -s tests -p test_lwfc_policy_shifts.py -v
@@ -213,6 +218,16 @@ class TheFolder(unittest.TestCase):
             self.assertNotIn(b"\r", data if path.suffix != ".gz" else gzip.decompress(data), path)
 
 
+class JournalRows(unittest.TestCase):
+    def test_a_journal_line_keeps_its_checksum_and_shifts_its_time(self):
+        row = "LWJ1 1 28126 W BOOT 1 0 *49e1b5a1"
+        self.assertEqual(check.journal_row(row, lambda fields: None), row)
+        later = check.journal_row(row, check.later(1))
+        self.assertEqual(later.split(" ")[:3], ["LWJ1", "1", "28127"])
+        body = later[:later.rfind(" *")]
+        self.assertEqual(later[-8:], "%08x" % check_lwfc.fnv1a(body.encode("ascii")))
+
+
 class FaultCase(unittest.TestCase):
     def test_the_fault_case_is_read_as_run_shift_reads_it(self):
         raw = (ROOT / check.FAULTS).read_bytes()
@@ -329,6 +344,12 @@ class Recheck(unittest.TestCase):
                                                                      "to fit: verdict FAIL, recorded PASS")], lines)
         self.assertTrue([line for line in lines if line.startswith("ok   a committed check.json the copy does not reproduce: "
                                                                      "checks.wire_vs_journal.compared: recorded")], lines)
+        self.assertTrue([line for line in lines if line.startswith("ok   a journal decision 1 ms later, run.json's digests made "
+                                                                     "to fit: verdict FAIL, recorded PASS")], lines)
+        # where the replay stops binding the journal, as the README says: its times as such
+        self.assertTrue([line for line in lines if line.startswith(
+            "ok   every journal line 1 ms later, run.json's digests made to fit: the re-check reproduces check.json") and
+            "--check rejects it: %s: policy.json: it names run.json SHA-256" % smoke in line], lines)
 
 
 if __name__ == "__main__":

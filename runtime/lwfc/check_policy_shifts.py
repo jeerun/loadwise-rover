@@ -54,10 +54,15 @@ its run.json, pass, and reproduce its committed check.json: the same verdict, ev
 Only the fields of recheck_lwfc_pilots.LEGITIMATE may differ (when the check ran, and the replay build's path and
 digest, which must be the one the build's build.json records); the replay provenance must hold, the build's core must
 be the run's, and the committed folders must be unchanged afterwards.
+The replay binds the journal's records to what the core makes of its input records, not the journal's guest
+CLOCK_MONOTONIC times as such: every line 1 ms later replays equal, and only the digests (run.json, policy.json's digest
+of run.json, SHA256SUMS) and Git bind those times.
 --negative runs the checks of --check on in-memory copies with one change each and requires each to fail for its own
 reason. With --recheck it also re-checks tampered copies in a temporary folder (check_lwfc.py's own cases on each run, a
-journal decision changed with run.json's digests made to fit, and a committed check.json that the copy does not
-reproduce) and requires each to be rejected. --print-claims prints the README claims as rendered from the files.
+journal decision changed and a decision 1 ms later, each with run.json's digests made to fit, and a committed check.json
+that the copy does not reproduce) and requires each to be rejected; and it requires a copy whose every journal line is
+1 ms later, digests made to fit, to be reproduced by the re-check and rejected by --check (policy.json's digest of
+run.json). --print-claims prints the README claims as rendered from the files.
 Clocks are kept apart: host UTC stamps are only put in order; the host monotonic, plant and guest CLOCK_MONOTONIC times
 of the records are neither compared with each other nor quoted as results. Python 3.12 standard library and repository
 modules only.
@@ -1933,15 +1938,64 @@ def negative(tree):
     return 1 if missed else 0
 
 
+def journal_row(row, change):
+    """A journal line `LWJ1 <seq> <ms> <class> ... *<fnv1a>` with its fields changed by change(fields), and its checksum
+    recomputed as the guest's lwfc_traffic writes it."""
+    fields = row[:row.rfind(" *")].split(" ")
+    change(fields)
+    body = " ".join(fields)
+    return body + " *%08x" % check_lwfc.fnv1a(body.encode("ascii"))
+
+
+def later(delta_ms):
+    """A change of a journal line's guest CLOCK_MONOTONIC ms (its third field) by delta_ms."""
+    def change(fields):
+        fields[2] = str(int(fields[2]) + delta_ms)
+    return change
+
+
 def recheck_negatives(host_build=HOST_BUILD, runs=None, root=ROOT, say=print):
     """Tampered copies in a temporary folder, each of which the re-check must reject: check_lwfc.py's own negative
-    cases on a copy of each run (or of the runs named); a journal decision changed in a copy of the smoke run whose
-    run.json digests are made to fit it, so that only the replay can see it; and a committed check.json that a copy of
-    the smoke run does not reproduce. Returns the number of tampered copies not rejected (1 without the build)."""
+    cases on a copy of each run (or of the runs named); in a copy of the smoke run whose run.json digests are made to fit
+    the journal, so that only the replay can see the change, a journal decision changed and a decision made 1 ms later;
+    and a committed check.json that a copy of the smoke run does not reproduce. One more copy shows where the replay
+    stops binding the journal: every journal line 1 ms later, digests made to fit, must be reproduced by the re-check,
+    and --check must reject the same copy by policy.json's digest of run.json (the README says so). Returns the number of
+    cases not as required (1 without the build)."""
     folder = Path(root) / FOLDER / "runs"
     every = sorted(p.name for p in folder.iterdir() if p.is_dir())
     names = runs or every
     smoke = next(n for n in every if "smoke" in n)
+
+    def tampered(tmp, label, edit):
+        """A copy of the smoke run with its journal's lines edited (edit(rows) -> rows) and run.json's digests of the
+        journal made to fit: (the copy's folder, the changes that make the same tamper in memory for --check)."""
+        retained = Path(tmp) / label / smoke
+        shutil.copytree(folder / smoke, retained)
+        journal = retained / "controller" / "guest" / "traffic.journal.gz"
+        plain = "\n".join(edit(gzip.decompress(journal.read_bytes()).decode("ascii").split("\n"))).encode("ascii")
+        packed = gzip.compress(plain, mtime=0)
+        journal.write_bytes(packed)
+        receipt = json.loads((retained / "run.json").read_text(encoding="utf-8"))
+        receipt["files_sha256"]["controller/guest/traffic.journal.gz"] = sha(packed)
+        receipt["controller"]["guest_files"]["traffic.journal"]["sha256"] = sha(plain)
+        raw = (json.dumps(receipt, indent=2) + "\n").encode("utf-8")
+        (retained / "run.json").write_bytes(raw)
+        base = "%s/runs/%s/" % (FOLDER, smoke)
+        tree = Tree(Path(root))
+        return retained, resummed(tree, {base + "controller/guest/traffic.journal.gz": packed, base + "run.json": raw})
+
+    def first(test, change):
+        def edit(rows):
+            at = next(i for i, row in enumerate(rows) if test(row))
+            return rows[:at] + [journal_row(rows[at], change)] + rows[at + 1:]
+        return edit
+
+    def every_line(change):
+        return lambda rows: [journal_row(row, change) if row else row for row in rows]
+
+    def hold(fields):
+        fields[fields.index("GO")] = "HOLD"
 
     def action(host_receipt):
         missed = 0
@@ -1957,25 +2011,27 @@ def recheck_negatives(host_build=HOST_BUILD, runs=None, root=ROOT, say=print):
                 say("%-4s %s: %d of %d of check_lwfc.py's tampered copies rejected" % (
                     "ok" if cases and rejected == len(cases) else "MISS", name, rejected, len(cases)))
                 missed += not (cases and rejected == len(cases))
-            # a journal decision changed, with run.json's digests of the journal made to fit
-            retained = Path(tmp) / "fitted" / smoke
-            shutil.copytree(folder / smoke, retained)
-            journal = retained / "controller" / "guest" / "traffic.journal.gz"
-            rows = gzip.decompress(journal.read_bytes()).decode("ascii").split("\n")
-            at = next(i for i, row in enumerate(rows) if " D PERMIT " in row and " GO " in row)
-            body = rows[at][:rows[at].rfind(" *")].replace(" GO ", " HOLD ", 1)
-            rows[at] = body + " *%08x" % check_lwfc.fnv1a(body.encode("ascii"))
-            plain = "\n".join(rows).encode("ascii")
-            journal.write_bytes(gzip.compress(plain, mtime=0))
-            receipt = json.loads((retained / "run.json").read_text(encoding="utf-8"))
-            receipt["files_sha256"]["controller/guest/traffic.journal.gz"] = sha(journal.read_bytes())
-            receipt["controller"]["guest_files"]["traffic.journal"]["sha256"] = sha(plain)
-            (retained / "run.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8", newline="\n")
-            accepted, problems, _ = recheck_run(retained, Path(tmp) / "fitted-copy", host_receipt, lambda line: None)
-            intact = not [p for p in problems if p.startswith("the copy against its run.json")]
-            hit = not accepted and intact and any(p.startswith("verdict FAIL, recorded PASS") for p in problems)
-            say("%-4s a journal decision changed, run.json's digests made to fit: %s" % (
-                "ok" if hit else "MISS", "; ".join(problems[:3]) if problems else "accepted"))
+            # journal changes with run.json's digests of the journal made to fit: the replay must reject them
+            for label, what, edit in (
+                    ("fitted", "a journal decision changed", first(lambda row: " D PERMIT " in row and " GO " in row, hold)),
+                    ("later-decision", "a journal decision 1 ms later", first(lambda row: " D PERMIT " in row, later(1)))):
+                retained, _ = tampered(tmp, label, edit)
+                accepted, problems, _ = recheck_run(retained, Path(tmp) / (label + "-copy"), host_receipt, lambda line: None)
+                intact = not [p for p in problems if p.startswith("the copy against its run.json")]
+                hit = not accepted and intact and any(p.startswith("verdict FAIL, recorded PASS") for p in problems)
+                say("%-4s %s, run.json's digests made to fit: %s" % (
+                    "ok" if hit else "MISS", what, "; ".join(problems[:3]) if problems else "accepted"))
+                missed += not hit
+            # where the replay stops: the journal's times as such (README, Check); the digests must reject the copy
+            retained, changes = tampered(tmp, "later-everything", every_line(later(1)))
+            accepted, problems, _ = recheck_run(retained, Path(tmp) / "later-everything-copy", host_receipt, lambda line: None)
+            failures = run_checks(Tree(Path(root)).changed(changes)).failures
+            digest = [line for line in failures if line.startswith("%s: policy.json: it names run.json SHA-256" % smoke)]
+            hit = accepted and bool(digest)
+            say("%-4s every journal line 1 ms later, run.json's digests made to fit: the re-check %s; --check %s" % (
+                "ok" if hit else "MISS", "reproduces check.json (the replay does not bind the journal's times as such)" if
+                accepted else "rejects it: " + "; ".join(problems[:2]),
+                "rejects it: " + digest[0] if digest else "does not reject it by policy.json's digest of run.json"))
             missed += not hit
             # a committed check.json that the copy does not reproduce
             retained = Path(tmp) / "recorded" / smoke
