@@ -61,7 +61,7 @@ For the release build it printed `PASS LoadWise-Factory-Control.mp4 170.0 s, 17 
 
 `scripts/package_submission.py` (`lwfc_film_evidence`) checks the film, its producer, cuts, takes, reference frames and figure table again in the kit.
 
-**What `--check` leaves out.** The independent review found that `--check` passes with the film-source page replaced by another gzip: it re-hashes only pages whose path ends in `.html`, and the five traffic-kill takes recorded the `.html.gz`. The edit is bound to the film by its digest and stays unchanged, so the missing checks are in `python -m scripts.check_lwfc_film --check --negative` (Python 3.12, no ffmpeg):
+**What `--check` leaves out.** The independent review found that `--check` passes with the film-source page replaced by another gzip: it re-hashes only pages whose path ends in `.html`, and the five traffic-kill takes recorded the `.html.gz`. The edit is bound to the film by its digest and stays unchanged, so the missing checks are in `python -m scripts.check_lwfc_film --check --negative` (the Python 3.12 standard library, no ffmpeg; git is optional, see below):
 
 - **pages**: every take receipt's page equals the page that the take plan and the film receipt name; the `.html.gz` is gunzipped, and its gzip and page digests and sizes must equal `source/pages.json`, the take receipts and `after-review/source-pages.json`; a `.html` page must equal its digest; the browser-check folders keep their files;
 - **sums**: `SHA256SUMS` and `after-review/SHA256SUMS` hold, and each lists every file of its part of this folder;
@@ -69,7 +69,9 @@ For the release build it printed `PASS LoadWise-Factory-Control.mp4 170.0 s, 17 
 - **limits**: the [known limits](#known-limits-kept-in-the-film) below still describe the film's record;
 - **--negative**: a forged or recompressed film-source page, a changed reference frame, unlisted files, a living document without its phrase, a marker with another build digest and a caption cue that no longer ends mid-sentence must each fail the check that covers it.
 
-`python -m unittest -v scripts.test_check_lwfc_film` runs the same checks and also removes each phrase of `living-sources.json` from its document in memory, requiring the edit's own figure to change. Since the review, `lwfc_film_evidence` also compares the film-source page with `source/pages.json` and the take receipts, checks both `SHA256SUMS` lists against the kit, and reads the living documents' exemption from `after-review/living-sources.json`.
+With git, a repository and the build commit in the clone, **living** also compares each living document at that commit with its build digest; without git, in an extracted kit (no `.git`) or in a shallow clone, it skips this step and says why. A file that a check needs and that is missing or unreadable is a FAIL line of that check.
+
+`python -m unittest -v scripts.test_check_lwfc_film` runs in a repository checkout, or in a kit that ships `scripts/test_check_lwfc_film.py`. It runs the same checks, also with a missing file, without git and without a repository. It also removes each phrase of `living-sources.json` from its document in memory, requiring the edit's own figure to change. Since the review, `lwfc_film_evidence` also compares the film-source page with `source/pages.json` and the take receipts, checks both `SHA256SUMS` lists against the kit, and reads the living documents' exemption from `after-review/living-sources.json`.
 
 ## Deviations from the film plan, kept visible
 
@@ -127,3 +129,5 @@ These passages described the film before the review and were corrected before th
 The confirmation review of these corrections found that the corrected `submission/REVIEW.md` sentence named two of the three runs and still said that every cut was labelled, that `scripts/check_lwfc_film.py` stopped with a traceback where git was not installed, and that the known limits held numbers that no script checked. These passages were replaced after it and are kept verbatim:
 
 - `submission/REVIEW.md`, as first corrected after the review: "For the QNX process set itself, watch the 2:50 LWFC film: the orders, leases and ESTOP of the registered shift-a run, then a `kill -9` of the traffic manager and its respawn from the journal in a registered shift-f run, each cut labelled as recorded guest output, host runner, host plant or checker, then the independent check with the batch-1 FAIL and the limits."
+- This page, How it is checked, what `--check` leaves out: "The edit is bound to the film by its digest and stays unchanged, so the missing checks are in `python -m scripts.check_lwfc_film --check --negative` (Python 3.12, no ffmpeg):"
+- This page, How it is checked, the unit test: "`python -m unittest -v scripts.test_check_lwfc_film` runs the same checks and also removes each phrase of `living-sources.json` from its document in memory, requiring the edit's own figure to change."

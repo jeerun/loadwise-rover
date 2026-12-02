@@ -3,7 +3,8 @@
 The film, submission/LoadWise-Factory-Control.{mp4,srt,json}, is bound to its edit by digest, so the edit and its --check
 stay as they made the film. The independent review of the film (2026-12-01/02) found that --check re-hashes only filmed
 pages whose path ends in .html: the film-source page of the traffic-kill run, a .html.gz that takes T08-T12 filmed, could
-be replaced and --check still printed PASS. This script adds what it leaves out (Python 3.12, no ffmpeg, no Pillow):
+be replaced and --check still printed PASS. This script adds what it leaves out (the Python 3.12 standard library; no
+ffmpeg, no Pillow; git is optional):
 
   pages   every take receipt's page equals the page its take plan and the film receipt name. A .html.gz page is gunzipped:
           its gzip and page digests and sizes must equal results/lwfc/film/source/pages.json, the take receipts and
@@ -18,10 +19,15 @@ be replaced and --check still printed PASS. This script adds what it leaves out 
           files it cites: runs per cut, two narrated generalisations, the S4 and S12 tags, the S8 label, the S11 chip,
           captions and chapters.
 
+With git, a repository and the build commit in this clone, living also compares each living document at the build commit
+with the build digest. Without git, without a repository (an extracted kit) or without the commit (a shallow clone) that
+step is skipped and the report says why. A file that a check needs and that is missing or unreadable is a FAIL line of
+that check, not a traceback.
+
   python -m scripts.check_lwfc_film --check [--negative]
       --negative also tampers with in-memory copies (a forged or recompressed film-source page, a changed reference frame,
       unlisted files, a living document without its phrase, a wrong build digest, a caption that no longer breaks
-      mid-sentence) and requires the check that covers each to fail. Nothing on disk is changed.
+      mid-sentence, a missing review record) and requires the check that covers each to fail. Nothing on disk is changed.
 """
 import argparse
 import gzip
@@ -53,19 +59,33 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-class Tree:
-    """The checkout as files. overrides replace a file's bytes (or remove it, with None) in memory only."""
+class Missing(FileNotFoundError):
+    """A file of the record that is not there; its argument is the path relative to the checkout."""
 
-    def __init__(self, root=ROOT, overrides=None):
+
+class Tree:
+    """The checkout as files. overrides replace a file's bytes (or remove it, with None) in memory only; git is the git
+    executable that the provenance steps run."""
+
+    def __init__(self, root=ROOT, overrides=None, git="git"):
         self.root = Path(root)
         self.overrides = dict(overrides or {})
+        self.git = git
 
     def read(self, rel):
         if rel in self.overrides:
             if self.overrides[rel] is None:
-                raise FileNotFoundError(rel)
+                raise Missing(rel)
             return self.overrides[rel]
-        return (self.root / rel).read_bytes()
+        try:
+            return (self.root / rel).read_bytes()
+        except FileNotFoundError:
+            raise Missing(rel) from None
+
+    def exists(self, rel):
+        if rel in self.overrides:
+            return self.overrides[rel] is not None
+        return (self.root / rel).exists()
 
     def json(self, rel):
         return json.loads(self.read(rel))
@@ -81,6 +101,27 @@ class Tree:
         found = {p.relative_to(self.root).as_posix() for p in (self.root / folder).rglob("*") if p.is_file()}
         found |= {k for k, v in self.overrides.items() if v is not None and k.startswith(folder + "/")}
         return sorted(found - {k for k, v in self.overrides.items() if v is None})
+
+
+def git(t, *args):
+    """git in this checkout: (stdout, None), or (None, why it did not run or what it said when it failed)."""
+    if not t.exists(".git"):
+        return None, "no git repository here"
+    try:
+        done = subprocess.run([t.git, "-C", str(t.root), *args], capture_output=True)
+    except OSError:
+        return None, "git not found"
+    if done.returncode:
+        return None, (done.stderr.decode("utf-8", "replace").strip().splitlines() or [f"git exited {done.returncode}"])[0]
+    return done.stdout, None
+
+
+def skip_provenance(t, commit):
+    """None when this clone holds the commit; otherwise why the provenance steps for it are skipped."""
+    _, why = git(t, "cat-file", "-e", f"{commit}^{{commit}}")
+    if why and re.search(r"(?i)not a valid object name|invalid object name|unknown revision|bad object", why):
+        return "not in this clone"
+    return why
 
 
 # ---- pages ----------------------------------------------------------------------------------------------------------------
@@ -253,11 +294,15 @@ def check_living(t, report=None, provenance=False):
         now = sha(t.read(path))
         states.append(f"{path} {'unchanged since the build' if now == doc['build_sha256'] else 'changed since the build'}")
         if provenance:
-            shown = subprocess.run(["git", "-C", str(t.root), "show", f"{doc['build_commit']}:{path}"], capture_output=True)
-            if shown.returncode:
+            why = skip_provenance(t, doc["build_commit"])
+            if why == "not in this clone":
                 states[-1] += f" (commit {doc['build_commit'][:7]} not in this clone)"
-            elif sha(shown.stdout) != doc["build_sha256"]:
-                out.append(f"{path} at {doc['build_commit'][:7]} is not {doc['build_sha256'][:12]}")
+            elif why:
+                states[-1] += f" (provenance not checked: {why})"
+            else:
+                shown, failed = git(t, "show", f"{doc['build_commit']}:{path}")
+                if failed or sha(shown) != doc["build_sha256"]:
+                    out.append(f"{path} at {doc['build_commit'][:7]} is not {doc['build_sha256'][:12]}" + (f" ({failed})" if failed else ""))
     if report is not None:
         report.append(f"{len(documents)} documents bound by text, {sum(len(c) for c in cited.values())} figures, {phrases} phrases present; "
                       + "; ".join(states))
@@ -372,6 +417,18 @@ def check_limits(t, report=None):
 CHECKS = (("pages", check_pages), ("sums", check_sums), ("living", check_living), ("limits", check_limits))
 
 
+def describe(error):
+    return f"{error.args[0]} is missing" if isinstance(error, Missing) else f"{type(error).__name__}: {error}"
+
+
+def run_check(check, tree, report=None, **options):
+    """The problems one check finds; a file it needs that is missing or unreadable is one problem, not a traceback."""
+    try:
+        return check(tree, report, **options)
+    except (OSError, ValueError, KeyError, IndexError, TypeError, AttributeError, StopIteration) as error:
+        return [describe(error)]
+
+
 # ---- negative checks --------------------------------------------------------------------------------------------------------
 def negatives(t):
     """(what, overrides, check) triples: each tampered copy must make its check fail."""
@@ -393,7 +450,29 @@ def negatives(t):
         ("a living-document marker with another build digest", {LIVING: json.dumps(marker).encode()}, check_living),
         ("a caption cue that no longer ends mid-sentence",
          {SRT: srt.replace(b"timer reports no overruns; the", b"timer reports no overruns.")}, check_limits),
+        ("a missing review record", {PAGES_REVIEW: None}, check_pages),
     ]
+
+
+def run(tree, negative=False, provenance=True):
+    """The report lines of every check (and, with negative, of each tampered copy) and whether anything failed."""
+    lines, failed = [], False
+    for name, check in CHECKS:
+        report = []
+        problems = run_check(check, tree, report, **({"provenance": provenance} if check is check_living else {}))
+        lines.append(("PASS " if not problems else "FAIL ") + name + ": " + ("; ".join(report) if not problems else f"{len(problems)} problem(s)"))
+        lines += ["  " + p for p in problems]
+        failed |= bool(problems)
+    if negative:
+        try:
+            cases = negatives(tree)
+        except (OSError, ValueError, KeyError, IndexError, TypeError) as error:
+            return lines + [f"FAIL negative: the tampered copies cannot be made: {describe(error)}"], True
+        for what, overrides, check in cases:
+            problems = run_check(check, Tree(tree.root, {**tree.overrides, **overrides}, tree.git))
+            lines.append(("REJECTED " if problems else "NOT REJECTED ") + what + (": " + problems[0] if problems else ""))
+            failed |= not problems
+    return lines, failed
 
 
 def main():
@@ -403,19 +482,9 @@ def main():
     args = cli.parse_args()
     if not args.check:
         cli.error("use --check")
-    tree, failed = Tree(), False
-    for name, check in CHECKS:
-        report = []
-        problems = check(tree, report, provenance=True) if check is check_living else check(tree, report)
-        print(("PASS " if not problems else "FAIL ") + name + ": " + ("; ".join(report) if not problems else f"{len(problems)} problem(s)"))
-        for p in problems:
-            print("  " + p)
-        failed |= bool(problems)
-    if args.negative:
-        for what, overrides, check in negatives(tree):
-            problems = check(Tree(ROOT, overrides))
-            print(("REJECTED " if problems else "NOT REJECTED ") + what + (": " + problems[0] if problems else ""))
-            failed |= not problems
+    sys.stdout.reconfigure(errors="backslashreplace")      # a quoted line may hold characters the console cannot show
+    lines, failed = run(Tree(), args.negative)
+    print("\n".join(lines))
     sys.exit(1 if failed else 0)
 
 
