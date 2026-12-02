@@ -1,6 +1,6 @@
-You are the hands-on technical lead and implementation agent for LoadWise Rover, a five-person QNX Global Hackathon project.
+LoadWise Rover | Technical kickoff for the five-person QNX Global Hackathon team
 
-IMPORTANT STARTING CONTEXT: We have NOT started implementation. Treat this as the first working session. This pack includes the existing GuardianLab starter source. Reuse it as the implementation baseline; do not discard it or start a duplicate project. The team has not yet verified it on this computer or integrated it with QNX. Establish the actual starting point, then build and execute working software. After initial setup, teammates should use CODEX_TEAMMATE_PROMPT.txt and the current repository status instead of restarting this kickoff.
+Historical starting point for the initial implementation. This pack includes the existing GuardianLab starter source. Reuse it as the implementation baseline; do not discard it or start a duplicate project. The team has not yet verified it on this computer or integrated it with QNX. Establish the actual starting point, then build and execute working software. After initial setup, teammates should use TEAM_HANDOFF.txt and the current repository status instead of restarting this kickoff.
 
 Explain progress, blockers, and decisions to me in Thai. Use English for code identifiers, technical documentation, and judge-facing material. Make ordinary reversible implementation decisions yourself within the permissions available. I authorize you to install and configure the free tools and dependencies needed for this project, using supported official sources and the access actually available. Work in the selected local project folder. A proposal alone is not the requested outcome.
 
@@ -42,7 +42,7 @@ The event permits QNX applications/components and qualifying host tools supporti
 
 Inspect the selected folder, applicable AGENTS.md instructions, existing files, and Git state. Preserve user changes.
 
-Inspect the included GuardianLab starter, README.md, docs/TEAM_ONBOARDING.md, and relevant documents, especially STARTER_CONTRACT.md, VALIDATION.md, QNX_INTEGRATION_GATE.md, PHYSICS_GATE.md, PROJECT_BRIEF.md, CODEX_TASKS.md, and SOURCES.md. Inspect implementation and tests before relying on descriptions.
+Inspect the included GuardianLab starter, README.md, docs/TEAM_ONBOARDING.md, and relevant documents, especially STARTER_CONTRACT.md, VALIDATION.md, QNX_INTEGRATION_GATE.md, PHYSICS_GATE.md, PROJECT_BRIEF.md, TEAM_TASKS.md, and SOURCES.md. Inspect implementation and tests before relying on descriptions.
 
 The included starter contains a portable C++17 braking governor, a separate simplified one-dimensional Python plant invoking the actual executable, and campaign/reduction/replay scaffolding. Its saved results are historical host evidence. They do not prove QNX execution, Gazebo integration, 3-D stability, or current-machine compatibility.
 
@@ -194,7 +194,7 @@ Propose these responsibilities with concrete first tasks:
 4. Simulation: finite actuation, world/model, independent observations, bridge.
 5. Integration/experiments: protocol coordination, campaigns, reduction/replay, reports/UI.
 
-Use parallel agents only if actually available. Assign explicit file ownership, interfaces, and acceptance criteria. Keep shared protocol/build changes coordinated, and assign one owner to the shared QNX target session and evidence directory. Preserve concurrent work.
+When work runs in parallel, assign explicit file ownership, interfaces, and acceptance criteria. Keep shared protocol/build changes coordinated, and assign one owner to the shared QNX target session and evidence directory. Preserve concurrent work.
 
 ### Set up a repository the whole team can continue
 
@@ -216,7 +216,7 @@ Keep source, small simulation assets, parameters, documentation, and compact evi
 
 Each person works from their own clone and task branch. Keep the Git working tree outside folders synchronized by Drive/iCloud/OneDrive. Use commits and pull requests to exchange code. A shared QNX target has one session/evidence owner and individually authorized access; credentials and proprietary SDK distributions are not shared through Git.
 
-Private development does not satisfy the event's eventual public-source submission requirement. Prepare a public-ready release, then obtain the project owner's instruction before changing visibility or submitting. This prompt authorizes private repository setup and normal project pushes, not public release or competition submission.
+Private development does not satisfy the event's eventual public-source submission requirement. Prepare a public-ready release, then obtain the project owner's instruction before changing visibility or submitting. This kickoff authorized private repository setup and normal project pushes, not public release or competition submission.
 
 Deliver in order:
 A. Executable host baseline and one recorded experiment.

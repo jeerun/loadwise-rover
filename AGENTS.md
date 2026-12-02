@@ -20,7 +20,7 @@ Continue LoadWise Rover from the current checkout. The supplied GuardianLab C++ 
 The first 48-hour physics and QNX integration gates passed for one flat route and three known rigid payload profiles. Preserve the frozen criteria, historical failures, restricted operating assumptions and original initiation time in future work.
 
 ## Working rules
-- Inspect current source and `docs/STATUS.md` before treating the starter snapshot below as the latest state. Read `CODEX_MASTER_PROMPT.txt` for the owner's first kickoff and `CODEX_TEAMMATE_PROMPT.txt` for an assigned teammate continuation.
+- Inspect current source and `docs/STATUS.md` before treating the starter snapshot below as the latest state. Read `PROJECT_KICKOFF.txt` for the owner's first kickoff and `TEAM_HANDOFF.txt` for an assigned teammate continuation.
 - Keep scope to one mobile robot, one environment, reproducible fault schedules, and a clearly measured motion governor. Implement each module before adding optional features.
 - Preserve public interfaces in `docs/STARTER_CONTRACT.md`; discuss changes with the integration owner before editing a shared interface.
 - Keep all units explicit. Validate finite values and physically meaningful ranges. Invalid or stale input must request a stop and explain why.

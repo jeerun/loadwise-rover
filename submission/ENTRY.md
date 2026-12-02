@@ -93,7 +93,7 @@ The registered build's core passed 18,322 of 18,322 core checks and 203 of 203 p
 
 *Note added on December 1, not part of the earlier text: the hosted site was last observed on November 27 and is stale ([release record](../results/endurance-review/factory-square/online/release.json)).*
 
-[Drive the factory online](https://loadwise-factory-drive.biggersole5.chatgpt.site)
+[Drive the factory online](https://jeerun.github.io/loadwise-rover/)
 
 Judges can assign loads to five simulated factory vehicles, choose receiving stations and inspect what each robot does at the handoff. For heavy freight, follow a 120 kg pallet between two side bays on the factory floor. Select the occupied doorway and inspect the QNX decision, the braking response and the resumed delivery. Each workcell identifies its own recording and physical scope. [Interactive judge entry](Factory-Photographs.html) · [Follow the pallet](Ground-Freight.html)
 
@@ -171,7 +171,7 @@ LoadWise Rover lets the engineer select a known rigid payload, inspect its geome
 
 In the three-dimensional replay, the blue chassis, four wheels and cargo follow Gazebo's measured poses. The team also supplies four editable STEP assemblies, including the empty rover used for calibration. The 30 kg box center moves from 0.34 m to 0.96 m above the floor. The offset configuration shifts the box 0.13 m to the right.
 
-The team extended the supplied GuardianLab C++17 braking baseline with native QNX services, Gazebo wheel dynamics, profile-aware control, CAD export and an operator console. Codex assisted implementation, experiments and documentation. The motion decisions come from the declared control equations.
+The team extended the supplied GuardianLab C++17 braking baseline with native QNX services, Gazebo wheel dynamics, profile-aware control, CAD export and an operator console. AI tools assisted implementation, experiments and documentation. The motion decisions come from the declared control equations.
 
 ## Try the decision yourself
 

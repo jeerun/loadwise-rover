@@ -1,4 +1,4 @@
-# LoadWise Rover — bounded Codex tasks for a five-person team
+# LoadWise Rover team assignments
 
 Assign one bounded task per owner. Require evidence from the executing QNX or Gazebo environment before marking a platform task verified.
 
@@ -12,11 +12,11 @@ Read `AGENTS.md`, `docs/STARTER_CONTRACT.md`, and `docs/PROJECT_BRIEF.md` before
 - Do not change shared interfaces without the integration owner's agreement. First propose a small contract change and its consumers.
 - Write tests for meaningful failure/physics behavior, not copies of the implementation. Retain failing scenarios.
 - If the QNX SDK, authorized image, Gazebo runtime, or relevant hardware is unavailable, say so. Produce reviewable source or instructions, clearly marked unverified, without inventing runs.
-- The owner's kickoff in `CODEX_MASTER_PROMPT.txt` authorizes private GitHub setup and ordinary project pushes. Teammates continue that existing remote under their granted access. Public release, competition submission, organizer contact and paid provisioning are separate actions.
+- The owner's kickoff in `PROJECT_KICKOFF.txt` authorizes private GitHub setup and ordinary project pushes. Teammates continue that existing remote under their granted access. Public release, competition submission, organizer contact and paid provisioning are separate actions.
 
-## Integration kickoff — first Codex task
+## Integration kickoff
 
-Use the complete `CODEX_MASTER_PROMPT.txt` at the repository root for the initial session. It adds automatic dependency setup, private GitHub creation and verified teammate onboarding. The bounded integration task below can be used after that setup is underway.
+Use the complete `PROJECT_KICKOFF.txt` at the repository root for the initial session. It adds automatic dependency setup, private GitHub creation and verified teammate onboarding. The bounded integration task below can be used after that setup is underway.
 
 ```text
 Read AGENTS.md, README.md, docs/STARTER_CONTRACT.md, docs/VALIDATION.md and
@@ -59,7 +59,7 @@ Owners 2 and 4 jointly define a minimal versioned transport before implementing 
 
 **Acceptance:** dimensions and support geometry use SI units; mass and inertia have documented provenance; the three rigid profiles are low/centered, raised/centered, and raised/offset; collision shapes are simple. Unavailable measurements are assumptions. Stability control is a separate post-gate task, not a claim about the current starter.
 
-**Codex prompt**
+**Work instructions**
 
 ```text
 Read AGENTS.md, docs/STARTER_CONTRACT.md and docs/PROJECT_BRIEF.md.
@@ -85,7 +85,7 @@ or control software. Return modified paths, checks run, and missing mechanical d
 
 **Acceptance:** report exact SDK/toolchain/target/host versions, actual commands, target output for known inputs, and the remaining difference from host tests. No redistribution of proprietary SDK/runtime images.
 
-**Codex prompt**
+**Work instructions**
 
 ```text
 Read AGENTS.md, docs/STARTER_CONTRACT.md and docs/PROJECT_BRIEF.md.
@@ -110,7 +110,7 @@ Stop after governor execution is established or a concrete environment blocker i
 
 **Acceptance:** finite conservative output on invalid inputs; correct declared adaptive/conservative policy; finite stopping-distance model; no guarantee outside assumptions. Tests must cover zero clearance, stale data, force-limited versus traction-limited braking, and infeasible states without inventing a passing outcome.
 
-**Codex prompt**
+**Work instructions**
 
 ```text
 Read AGENTS.md and docs/STARTER_CONTRACT.md first. Inspect the existing C++ governor.
@@ -133,7 +133,7 @@ Return a small patch plus the exact executed validation commands and results.
 
 **Acceptance:** actual installed versions recorded; no automatic compatibility assumptions; model takes nonzero time/distance to stop; sensor and command paths are observable; the chosen actuation model's relation to payload is explicit.
 
-**Codex prompt**
+**Work instructions**
 
 ```text
 Read AGENTS.md, docs/STARTER_CONTRACT.md and docs/PROJECT_BRIEF.md.
@@ -160,7 +160,7 @@ Return runnable instructions, actual checks and explicit unimplemented bridge pi
 
 **Acceptance:** all sampled scenarios are exported; all modes use equal initial conditions and fault schedules; reduction preserves the same predicate; normal and infeasible cases remain visible; every reported number can be traced to executed data. A reduced case is not a proof of global minimality.
 
-**Codex prompt**
+**Work instructions**
 
 ```text
 Read AGENTS.md, docs/STARTER_CONTRACT.md and docs/PROJECT_BRIEF.md.
@@ -190,7 +190,7 @@ Activate these tasks only after the joint QNX/physics gate in `PROJECT_BRIEF.md`
 | 4 — simulation | Validate finite actuation and independent contact/body outcomes on the fixed route | Analytic warning, contact loss, collision and rollover are separate observations |
 | 5 — experiments | Search/reduce/replay profile-motion-fault scenarios with a valid conservative baseline | Full scenarios and failures retained; measurements/clock domains traceable; no required winner |
 
-**Owner 1 Codex prompt**
+**Owner 1 assignment**
 
 ```text
 After the joint 48-hour gate has passed, inspect the three implemented rigid payload
@@ -201,7 +201,7 @@ only owned mechanical parameter/export files. Do not invent measurements, implem
 live CoM sensing, or claim arbitrary CAD import. Record actual checks and uncertainties.
 ```
 
-**Owner 2 Codex prompt**
+**Owner 2 assignment**
 
 ```text
 After the joint gate and shared-interface review, integrate the approved profile-aware
@@ -212,7 +212,7 @@ On lost inputs request a bounded stopping policy and require fresh health checks
 resume. Run actual target cases; clearly mark any path not executed. Do not add ballast.
 ```
 
-**Owner 3 Codex prompt**
+**Owner 3 assignment**
 
 ```text
 After the joint QNX/physics gate passes, implement a separate small flat-ground rigid-body
@@ -227,7 +227,7 @@ or use the controller's own margin as independent evidence of physical stability
 Test meaningful boundary/infeasible cases and report actual executed results.
 ```
 
-**Owner 4 Codex prompt**
+**Owner 4 assignment**
 
 ```text
 After the joint gate, validate the fixed flat route and three known rigid profiles using
@@ -239,7 +239,7 @@ Test a controlled excitation that can contradict the analytic model and retain f
 Do not make an animation stand in for physics, add terrain/swarm, or add movable ballast.
 ```
 
-**Owner 5 Codex prompt**
+**Owner 5 assignment**
 
 ```text
 After the joint gate, extend GuardianLab's scenario runner for the fixed flat route and
