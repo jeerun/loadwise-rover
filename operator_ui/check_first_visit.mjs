@@ -20,14 +20,21 @@ const json = async path => JSON.parse(await readFile(path));
 const camera = {aligned: await json(join(suite, "native/camera.json")), offset: await json(join(suite, "native-offset/camera.json"))};
 const plan = await json("results/endurance-v2/twin-mobile-pick/plan.json");
 const pairHash = sha(await readFile(pairFile));
-// /3: the entrance leaves the logo to the map, which plays it once per tab on a first visit unless the browser asks
-// for reduced motion; the visit waits for it to finish. /2 receipts observed the earlier entrance, which marked the
-// logo as seen before redirecting, so none of their first visits showed it. Stored online /2 receipts keep that
-// expectation against the release they observed; a receipt of this checkout's entrance must be /3.
-const schema = "loadwise-map-first-visit/3";
+// /4: the entrance (the site root) plays the LoadWise logo itself on every visit, also when the browser asks for
+// reduced motion (the owner's decision of December 2), with a Skip button; Skip or any key, click, tap or wheel opens
+// the map at once, and the map does not play the logo again. /2 receipts observed the earlier entrance, which marked
+// the logo as seen and redirected at once, so none of their visits showed it; stored online /2 receipts keep that
+// expectation against the release they observed. A receipt of this checkout's entrance must be /4. (/3, recorded
+// only at 134832c on December 2, left the logo to the map once per tab; no /3 receipt is kept.)
+const schema = "loadwise-map-first-visit/4";
 const earlierSchema = "loadwise-map-first-visit/2";
-// How long a visit waits for the logo after the map is ready. With reduced motion, the logo must not start in this time.
-const logoStartMs = 10000;
+// After the map is ready, how long a visit watches for the map's own logo, which must not play.
+const mapLogoQuietMs = 4000;
+// A page that replaces itself makes an evaluation fail while the next document loads; such a poll tries again.
+const tolerant = fn => async () => {
+  try { return await fn(); }
+  catch (error) { if (/context|navigat/i.test(error.message)) return null; throw error; }
+};
 
 // These observations run inside the reviewed page and return only visible operator-facing copy.
 function elementBox(id) {
@@ -61,6 +68,18 @@ function verifySample(sample, key) {
   }
 }
 
+function verifyEntrance(e, name) {
+  assert.ok(e, name + ": no record of the entrance logo");
+  assert.equal(e.reduced_motion, name === "phone");
+  assert.ok(e.running_animations > 0, name + ": the entrance logo must animate, also with reduced motion");
+  assert.ok(e.photo_ms >= 2500 && e.photo_ms < 3000, name + ": the logo photograph must show the drawn lockup");
+  assert.ok(e.skip.visible && e.skip.hit && e.skip.enabled && /skip/i.test(e.skip.text), name + ": a visible Skip button");
+  assert.equal(e.skipped, name === "narrow");
+  if (e.skipped) assert.ok(e.left_ms >= e.skip_input_ms && e.left_ms - e.skip_input_ms < 1000 && e.left_ms < 3800,
+    name + ": Skip must open the map at once (" + e.left_ms + " ms)");
+  else assert.ok(e.left_ms >= 3800 && e.left_ms <= 6000, name + ": the logo must play to its end (" + e.left_ms + " ms)");
+}
+
 const entryHash = sha((await readFile("operator_ui/static/factory_entry.html","utf8")).replaceAll("\r\n","\n"));
 const mapHash = sha(await readFile("submission/Fleet-Orders.html"));
 // A stored online receipt describes the published release it observed: check it against that release's
@@ -75,7 +94,7 @@ function observe(observed) {
 }
 async function verify(r) {
   assert.ok(r.schema === schema || (published && r.schema === earlierSchema), "Unexpected first-visit schema " + r.schema);
-  const logoPlays = r.schema === schema;
+  const entrance = r.schema === schema;
   assert.equal(r.scope.includes("touch emulation"),true);
   assert.equal(r.source.startsWith("https://"), online);
   if (release) assert.ok(release.contains(r.source), "Online receipt from another site than release " + release.id);
@@ -86,6 +105,8 @@ async function verify(r) {
   assert.equal(r.public_pair_identity.application_html_sha256,expected.pair);
   assert.equal(r.tour_bookmark.request,"?tour=1");
   assert.ok(r.tour_bookmark.visible);
+  if(entrance)assert.ok(r.tour_bookmark.entrance?.skipped_by==="Escape" && r.tour_bookmark.entrance.left_ms<3800,
+    "A key must skip the entrance logo");
   assert.match(r.tour_bookmark.destination,/\/submission\/Fleet-Orders(?:\.html)?\/?$/i);
   assert.match(r.showroom_url,/\/showroom(?:\.html)?#shipping$/);
   assert.equal(r.film.file, filmFile);
@@ -101,10 +122,8 @@ async function verify(r) {
     assert.deepEqual(v.viewport,[w,h]);
     assert.equal(v.input,name==="desktop"?"keyboard":"emulated touch");
     assert.equal(v.reduced_motion,name==="phone");
-    assert.equal(v.saw_first_visit_logo,logoPlays && !v.reduced_motion,
-      name+(logoPlays && !v.reduced_motion?": the first visit must play the logo":": the first visit must not show the logo"));
-    if(logoPlays)assert.ok(v.saw_first_visit_logo?v.first_visit_logo_ms>0 && v.first_visit_logo_ms<logoStartMs:v.first_visit_logo_ms===null,
-      name+": logo duration "+v.first_visit_logo_ms);
+    assert.equal(v.saw_first_visit_logo,false,name+": the map must not play the logo"+(entrance?" again":""));
+    if(entrance)verifyEntrance(v.entrance,name);
     assert.equal(v.saw_opening_hero,false);
     assert.ok(v.home_fits && v.send.visible && v.send.hit && v.send.enabled);
     assert.equal(v.before_orders,0);
@@ -130,7 +149,7 @@ async function verify(r) {
     }
     verifySample(v.offset,"offset");
     verifySample(v.aligned,"aligned");
-    for(const state of [...(logoPlays && v.saw_first_visit_logo?["logo"]:[]),"home","dispatched","offset","aligned"]){
+    for(const state of [...(entrance?["logo"]:[]),"home","dispatched","offset","aligned"]){
       const file=name+"-"+state+".jpg";
       assert.equal(sha(await readFile(join(out,file))),r.screenshots[file]);
     }
@@ -159,7 +178,7 @@ if(!online)assert.ok(["localhost","127.0.0.1","[::1]"].includes(homepage.hostnam
 else (await publishedReleases()).guardOutput(join(out,"browser.json"));
 // The site's own entry, at the server root or under a project path such as /loadwise-rover/.
 const entryPath=new URL(".",homepage).pathname;
-const report={schema,scope:"Scripted first visits to the factory dispatch map. Chrome uses keyboard or touch emulation on a workstation. Without reduced motion the map first plays the LoadWise logo once, and the visit waits for it to finish. Timings measure map readiness, the logo and navigation, not human comprehension.", source:online?homepage.href:"loopback staged release",map_application_sha256:mapHash,paired_application_sha256:pairHash,views:{},screenshots:{}};
+const report={schema,scope:"Scripted first visits to the factory dispatch map. Chrome uses keyboard or touch emulation on a workstation. The site root first plays the LoadWise logo, also with reduced motion; the narrow visit skips it with its Skip button, the bookmarked tour with a key. Timings measure the logo, map readiness and navigation, not human comprehension.", source:online?homepage.href:"loopback staged release",map_application_sha256:mapHash,paired_application_sha256:pairHash,views:{},screenshots:{}};
 await mkdir(out,{recursive:true});
 await withBrowser(python, chrome, async ({cdp:mainCDP,evaluate:mainEvaluate,info,exceptions,onEvent})=>{
   report.browser=info.product;
@@ -212,21 +231,39 @@ await withBrowser(python, chrome, async ({cdp:mainCDP,evaluate:mainEvaluate,info
   }
   await cdp("Network.enable");
   await cdp("Network.setCacheDisabled", {cacheDisabled:true});
-  // Clear the logo's once-per-tab history only at the original entry, so each view is a first visit.
-  // (Until /3 the entrance then marked the logo as seen before redirecting.)
+  // Clear the logo's once-per-tab history only at the original entry, so each view is a first visit. The entrance
+  // notes on its own clock when it hands over to the map; the map reads that note from the tab's session storage.
   await cdp("Page.addScriptToEvaluateOnNewDocument",{source:`
-    if(location.pathname===${JSON.stringify(entryPath)} || location.pathname===${JSON.stringify(entryPath+"index.html")}){ try{sessionStorage.clear()}catch{} }
+    if(location.pathname===${JSON.stringify(entryPath)} || location.pathname===${JSON.stringify(entryPath+"index.html")}){
+      try{sessionStorage.clear()}catch{}
+      addEventListener('pagehide',()=>{try{sessionStorage.setItem('firstVisitEntrance',JSON.stringify({left_ms:Math.round(performance.now())}))}catch{}},{capture:true});
+    }
     window.firstVisitLogoSeen=false;
-    window.firstVisitLogoStart=null;
-    window.firstVisitLogoEnd=null;
     window.firstVisitHeroSeen=false;
     new MutationObserver(()=>{
-      const logo=document.querySelector('[data-loadwise-intro]');
-      if(logo && firstVisitLogoStart===null){window.firstVisitLogoSeen=true;window.firstVisitLogoStart=performance.now();}
-      if(!logo && firstVisitLogoStart!==null && firstVisitLogoEnd===null)window.firstVisitLogoEnd=performance.now();
+      if(document.querySelector('[data-loadwise-intro]'))window.firstVisitLogoSeen=true;
       if(document.getElementById('pairedOpening'))window.firstVisitHeroSeen=true;
     }).observe(document,{subtree:true,childList:true});
   `});
+  const entranceNote=()=>evaluate("JSON.parse(sessionStorage.getItem('firstVisitEntrance')||'null')");
+  // The site root plays the logo before it opens the map. Photograph the drawn lockup at 2.5 s on the entrance's
+  // clock (loadwise_ident.html draws the word and mark by 2.43 s and starts to wipe the logo away at 3.04 s);
+  // on the narrow view, then press Skip.
+  async function entranceVisit(name,touch){
+    const shown=await until(tolerant(()=>evaluate(`(()=>{const logo=document.querySelector('[data-loadwise-intro][data-entrance]');
+      return logo?{path:location.pathname,reduced_motion:matchMedia('(prefers-reduced-motion:reduce)').matches}:null})()`)),"entrance logo",15000);
+    await evaluate("new Promise(r=>setTimeout(r,Math.max(0,2500-performance.now())))");
+    const state=await evaluate(`(()=>{const logo=document.querySelector('[data-loadwise-intro][data-entrance]');
+      return {photo_ms:Math.round(performance.now()),running_animations:logo.getAnimations({subtree:true}).filter(a=>a.playState==='running').length}})()`);
+    await screenshot(name+"-logo.jpg");
+    const e={...shown,...state,skip:await box("skipIntro"),skipped:false};
+    if(name==="narrow"){
+      e.skip_input_ms=Math.round(await evaluate("performance.now()"));
+      await activate("skipIntro",touch);
+      e.skipped=true;
+    }
+    return e;
+  }
   const optional=new Set();
   onEvent("Network.requestWillBeSent",({request})=>{
     const url=new URL(request.url);
@@ -275,19 +312,13 @@ await withBrowser(python, chrome, async ({cdp:mainCDP,evaluate:mainEvaluate,info
     optional.clear();
     const start=performance.now();
     await cdp("Page.navigate",{url:homepage.href});
-    await until(()=>evaluate("!!window.squareFleetInspection && !!document.getElementById('mapPickupReplay') && !document.getElementById('deliverySend').disabled"),"ready factory map",30000);
+    v.entrance=await entranceVisit(name,touch);
+    await until(tolerant(()=>evaluate("!!window.squareFleetInspection && !!document.getElementById('mapPickupReplay') && !document.getElementById('deliverySend').disabled")),"ready factory map",30000);
     v.home_to_entry_ms=Math.round(performance.now()-start);
-    // The logo starts after the map has painted. Wait for it, photograph its complete lockup and let it finish by
-    // itself before the visit continues; with reduced motion, observe that it does not start in the same time.
-    const logoWait=performance.now()+logoStartMs;
-    while(!await evaluate("firstVisitLogoSeen") && performance.now()<logoWait)await new Promise(r=>setTimeout(r,100));
-    if(await evaluate("firstVisitLogoSeen")){
-      // loadwise_ident.html draws the word and mark by 2.43 s and starts to wipe the logo away at 3.04 s.
-      await evaluate("new Promise(r=>setTimeout(r,Math.max(0,firstVisitLogoStart+2500-performance.now())))");
-      assert.ok(await evaluate("!!document.querySelector('[data-loadwise-intro]')"),"The first-visit logo left before its lockup was drawn");
-      await screenshot(name+"-logo.jpg");
-      await until(()=>evaluate("firstVisitLogoEnd!==null && !document.querySelector('[data-loadwise-intro]')"),"first-visit logo finished",logoStartMs);
-    }
+    Object.assign(v.entrance,await entranceNote());
+    // The map must not play the logo again: watch for it for a while after the map is ready.
+    const quiet=performance.now()+mapLogoQuietMs;
+    while(!await evaluate("firstVisitLogoSeen") && performance.now()<quiet)await new Promise(r=>setTimeout(r,100));
     const initial=await evaluate(`(()=>{
       const map=document.getElementById("map"),r=map.getBoundingClientRect();
       const drawn=[...map.querySelectorAll("canvas,img")].some(c=>c.getBoundingClientRect().width>100 && c.width>0 && c.height>0);
@@ -295,8 +326,7 @@ await withBrowser(python, chrome, async ({cdp:mainCDP,evaluate:mainEvaluate,info
       return {map:{width:r.width,height:r.height,visible_height:Math.max(0,Math.min(innerHeight,r.bottom)-Math.max(0,r.top)),drawn},
         operator_path:url.pathname, before_orders:squareFleetInspection().history.length,
         reduced_motion:matchMedia("(prefers-reduced-motion:reduce)").matches,home_fits:document.documentElement.scrollWidth<=innerWidth+1,
-        saw_first_visit_logo:firstVisitLogoSeen,saw_opening_hero:firstVisitHeroSeen,
-        first_visit_logo_ms:firstVisitLogoSeen?Math.round(firstVisitLogoEnd-firstVisitLogoStart):null};})()`);
+        saw_first_visit_logo:firstVisitLogoSeen,saw_opening_hero:firstVisitHeroSeen};})()`);
     Object.assign(v,initial);
     assert.match(v.operator_path,/\/submission\/Fleet-Orders(?:\.html)?\/?$/i);
     v.send=await box("deliverySend");
@@ -347,11 +377,15 @@ await withBrowser(python, chrome, async ({cdp:mainCDP,evaluate:mainEvaluate,info
   }
   await viewport(1440,900,false);
   await cdp("Page.navigate",{url:new URL("?tour=1",homepage).href});
-  await until(()=>evaluate("!!window.squareFleetInspection && document.getElementById('deliveryTour') && !document.getElementById('deliveryTour').hidden"),"bookmarked tour opens",30000);
+  // Any key skips the entrance logo: press Escape as soon as it shows.
+  await until(tolerant(()=>evaluate("!!document.querySelector('[data-loadwise-intro][data-entrance]')")),"entrance logo before the tour",15000);
+  await key("Escape",27);
+  await until(tolerant(()=>evaluate("!!window.squareFleetInspection && document.getElementById('deliveryTour') && !document.getElementById('deliveryTour').hidden")),"bookmarked tour opens",30000);
   report.tour_bookmark=await evaluate("({destination:location.pathname,visible:document.getElementById('deliveryTour').getBoundingClientRect().height>0})");
   report.tour_bookmark.request="?tour=1";
+  report.tour_bookmark.entrance={skipped_by:"Escape",...await entranceNote()};
   await cdp("Page.navigate",{url:new URL("#shipping",homepage).href});
-  await until(()=>evaluate("!!document.getElementById('pairedFilm') && !!document.getElementById('shipping')"),"legacy gallery bookmark",30000);
+  await until(tolerant(()=>evaluate("!!document.getElementById('pairedFilm') && !!document.getElementById('shipping')")),"legacy gallery bookmark",30000);
   report.showroom_url=await evaluate("location.pathname+location.hash");
   await until(()=>evaluate("!document.querySelector('[data-loadwise-intro]')"),"optional gallery is interactive",12000);
   await evaluate("scrollTo(0,0)");
