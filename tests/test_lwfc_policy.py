@@ -12,22 +12,30 @@ and the procmgr_ability() calls. From these call forms it builds the IPC graph, 
 every process, and it fails when a policy rule has no counterpart in them or when a connection, attach or ability it
 derives from them has no rule.
 
-It cannot derive a use from a call form it does not recognise, so it also pins a reviewed inventory (CALLS, NON_CALLS
-and PATH_LITERALS): every call in the set's sources of a function that the QNX 8.0 abilities page ties to an ability, of
-an equivalent that page does not name, of a call that reaches a server by name, path, socket or connection ID, or of a
-call that loads code or looks a function up by name; every other use of such a name (a declaration, or a variable,
-member or type of the same name, and so also the address of the function); and every string literal that starts with
-"/" or names /dev or /proc, each with the reason the policy needs no further rule for it. A new one fails until the
-policy has been reviewed for it. A #define whose body names such a function or pastes tokens fails outright, and every
-#include must resolve, as the QNX build's -Iinclude resolves it, to a file the test reads or, for a name in angle
-brackets, to a header outside the repository. PINNED fixes the statements that give lwfc_super's two scheduling calls
-their priorities and lwfc_gw's bind() its port, so the values checked here are the ones these calls use. Outside the
-check stay a path or name that reaches the code at run time (an argument, the environment), any other argument of a
-reviewed call (for example a timer tolerance), a value that reaches the pinned calls in another way, a listed
-function reached without its name in these sources, because a library or a system header calls it or returns a pointer
-to it, and any function the inventory does not list. The registered runs' recorded user, priorities, UDP port and
-lockdown are checked as well. The negative cases tamper with in-memory copies of the policy text and of the sources and
-require the check to name each change.
+It cannot derive a use from a call form it does not recognise, so it binds the sources and reviews them. The C++ files
+it reads must be byte for byte (LF) those of plan.json's registered_build: the build receipt that every registered run
+carries (controller/qnx-build.json) records their SHA-256 and the command that built each ELF from its one .cpp with
+-Iinclude, and a change to any of them fails the test until the policy has been reviewed for it. It also pins a reviewed
+inventory of what its reading of them finds, each entry with the reason the policy needs no further rule for it: every
+call of a function that the QNX 8.0 abilities page ties to an ability, of an equivalent that page does not name, of a
+call that reaches a server by name, path, socket or connection ID, or of a call that loads code or looks a function up
+by name (CALLS); every other use of such a name, with the statement it stands in (NON_CALLS); every use of the LWFC
+wrappers of such calls (WRAPPERS); every #define and #undef (MACROS); and every string literal that starts with "/",
+names /dev or /proc, or holds dev/, proc/ or lwfc/ (PATH_LITERALS). PINNED fixes the statements that give lwfc_super's
+two scheduling calls their priorities, lwfc_gw's bind() its port and lwfc_statusd's sends their client. The reading
+removes comments before it looks for directives, as the compiler does; it counts a listed name under every qualifier,
+and a string literal that spells one; it refuses asm, _Pragma, the attributes that give a function another name,
+decltype, typeof, token pasting, every directive but #include, #define, #undef, #error, the conditionals and
+#pragma once, and every #include that does not resolve, as -Iinclude resolves it, to a file it reads or to a header
+outside the repository. It is a lexical reading, not a compiler: in changed sources it can miss a use, for example a
+call moved to another statement with the counts unchanged or a type that a template deduces, so a change fails at the
+binding first. Outside the check stay a path or name that reaches the code at run time (an argument, the environment),
+a listed function reached without its name in these sources, because a library or a system header calls it, returns a
+pointer to it or exports it under another name, and any function the inventory does not list; each reason in the
+inventory is a review, which the test checks for some (the priorities, the port, the spawn flags, lwfc_statusd's client,
+the connections to a process's own channel) and not for others (the flags of the timers). The registered runs' recorded
+user, priorities, UDP port and lockdown are checked as well. The negative cases tamper with in-memory copies of the
+policy text and of the sources and require the check to name each change.
 
 Two parts need more than the sources:
   * results/lwfc-policy/ (the compile receipt and the README) is outside the sparse checkout of CI's core job, so
@@ -1591,7 +1599,11 @@ class Receipt(unittest.TestCase):
                        "`opt_secpol`", "### What the derivation cannot see", "`CALLS` and `PATH_LITERALS`",
                        # and the rules its confirmation review added; only two of the three policy headers carry the quote
                        "(`NON_CALLS`)", "`PINNED` fixes", "`ASSIGNED` requires", "pastes tokens fails outright",
-                       "The headers of `lwfc.secpol` and `lwfc-single.secpol`, which the receipt binds"):
+                       "The headers of `lwfc.secpol` and `lwfc-single.secpol`, which the receipt binds",
+                       # and the rules and the binding of its second confirmation review
+                       "with the statement it stands in", "(`MACROS`)", "(`WRAPPERS`)", "This reading is lexical, not a compiler",
+                       "binds the sources it reads to the registered build", "`registered_build`",
+                       "`controller/qnx-build.json`", "fails the test, whatever its form"):
             self.assertIn(phrase, self.readme)
         quote = "a connection in the code has no rule"
         self.assertEqual([n for n in compile_policy.SOURCES if quote in (POLICY / n).read_text(encoding="utf-8")],
