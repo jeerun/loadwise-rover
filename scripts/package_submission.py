@@ -73,7 +73,8 @@ CORE_EVIDENCE_DIRS = ("results/native-recheck-20261124/", "results/qnx-route-obs
 FACTORY_CONTROL = "submission/Factory-Control.html"
 FACTORY_CONTROL_RECEIPT = "results/lwfc/web/factory-control.json"
 LWFC_DIRS = ("results/lwfc/", "runtime/lwfc/", "include/lwfc/", "tests/lwfc/")
-# The film of one registered LWFC shift (scripts/capture_lwfc_edit.py); not the recommended film until the owner says so.
+# The film of three registered LWFC runs, shift-a and two of shift-f (scripts/capture_lwfc_edit.py); not the recommended
+# film until the owner says so.
 LWFC_FILM = "LoadWise-Factory-Control"
 EXPANDED = (
     FACTORY_PAGE, FACTORY_MOVIE, "submission/Factory-Transfer.srt",

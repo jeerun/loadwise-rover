@@ -35,7 +35,7 @@ foreach ($edition in "jury","tour") {
 }
 ```
 
-The 2:50 LWFC film follows one registered QNX shift and has its own producers. It shows recorded guest output only and does not contact a guest. [LoadWise Factory Control](../submission/LoadWise-Factory-Control.mp4) · [Film record](../results/lwfc/film/README.md)
+The 2:50 LWFC film follows three registered QNX runs (shift-a, then the traffic-kill and forged runs of shift-f) and has its own producers. It shows recorded guest output only and does not contact a guest. [LoadWise Factory Control](../submission/LoadWise-Factory-Control.mp4) · [Film record](../results/lwfc/film/README.md)
 
 To check it, run `python -m scripts.capture_lwfc_edit --check --ffmpeg $ffmpeg`. Every producer refuses existing outputs, so a remake needs new output names and a new take folder. Never use `operator_ui/capture_dispatch_film.mjs` or `scripts/capture_dispatch_edit.py` for this film: they rewrite the Rack-Dispatch takes and films. Never run `operator_ui/export_factory_control.py` without `--check`: it rewrites `submission/Factory-Control.html`. The recipe used for it:
 

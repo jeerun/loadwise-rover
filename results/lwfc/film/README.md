@@ -1,6 +1,6 @@
 # LWFC film: LoadWise Factory Control on QNX 8.0
 
-[`submission/LoadWise-Factory-Control.mp4`](../../../submission/LoadWise-Factory-Control.mp4) runs 170.0 s (2:50): 1920 x 1080, 25 fps (4,250 frames), H.264 with English narration, selectable English captions ([SRT](../../../submission/LoadWise-Factory-Control.srt)) and 17 chapters. It follows one registered factory shift of LoadWise Factory Control (LWFC). Plain-text orders reach QNX through a resource manager, every move runs on a lease, an ESTOP stops the fleet, and after a `kill -9` of the traffic manager `lwfc_super` respawns it from its journal. The film then shows the security work (marked partial), a startup snippet from a separate image, the independent check with the batch-1 FAIL, the limits and a product line. Its receipt is [`submission/LoadWise-Factory-Control.json`](../../../submission/LoadWise-Factory-Control.json); the cut midpoints are in [`preview.jpg`](preview.jpg).
+[`submission/LoadWise-Factory-Control.mp4`](../../../submission/LoadWise-Factory-Control.mp4) runs 170.0 s (2:50): 1920 x 1080, 25 fps (4,250 frames), H.264 with English narration, selectable English captions ([SRT](../../../submission/LoadWise-Factory-Control.srt)) and 17 chapters. It follows three registered batch-2 runs of LoadWise Factory Control (LWFC) from two shifts. In the shift-a run, plain-text orders reach QNX through a resource manager, every move runs on a lease and an ESTOP stops the fleet. In the traffic-kill run of shift-f, a `kill -9` hits the traffic manager and `lwfc_super` respawns it from its journal; the forged run of shift-f gives the forged-frame result. The film then shows the security work (marked partial), a startup snippet from a separate image, the independent check with the batch-1 FAIL, the limits and a product line. Its receipt is [`submission/LoadWise-Factory-Control.json`](../../../submission/LoadWise-Factory-Control.json); the cut midpoints are in [`preview.jpg`](preview.jpg).
 
 **What is on screen.** Every QNX frame is recorded output kept in this repository. Nothing ran on the guest for the film (variant G0):
 
@@ -83,3 +83,14 @@ The film uses the defaults until the owner says otherwise:
 - no G2 demonstration session; S1 shows the recorded `pidin info`, and a later take T00 can replace it.
 
 The film is linked beside the existing films; it is not the primary "Video for review", and `recommended_film()` in `scripts/package_submission.py` still names Rack-Dispatch. Making it primary changes three places: that function, the "Video for review" paragraph of [submission/ENTRY.md](../../../submission/ENTRY.md), and the film named in [docs/JUDGES.md](../../../docs/JUDGES.md). The YouTube upload of exactly this receipted MP4 (SHA-256 in its receipt) belongs to the owner.
+
+## Earlier text (corrected after the independent review of the film, 2026-12-02)
+
+These passages described the film before the review and were corrected before the film branch was merged. They are kept verbatim. `README.md` and `submission/ENTRY.md` keep their earlier text in place.
+
+- This page, opening paragraph: "It follows one registered factory shift of LoadWise Factory Control (LWFC). Plain-text orders reach QNX through a resource manager, every move runs on a lease, an ESTOP stops the fleet, and after a `kill -9` of the traffic manager `lwfc_super` respawns it from its journal."
+- `docs/DEMO.md`: "The 2:50 LWFC film follows one registered QNX shift and has its own producers."
+- `submission/REVIEW.md`: "For the QNX process set itself, watch the 2:50 LWFC film: one registered shift's orders, leases, ESTOP and a `kill -9` of the traffic manager with its respawn from the journal, each cut labelled as recorded guest output, host runner, host plant or checker, then the independent check with the batch-1 FAIL and the limits."
+- `submission/HANDOFF.md`: "The 170-second LWFC film shows one registered factory shift decided on QNX 8.0, from recorded guest output, with its batch-1 FAIL and limits."
+- `docs/JUDGES.md`, the registered factory shift's row: "[Film of the shift, 2:50]".
+- `scripts/package_submission.py`, the comment on `LWFC_FILM`: "The film of one registered LWFC shift (scripts/capture_lwfc_edit.py); not the recommended film until the owner says so."
