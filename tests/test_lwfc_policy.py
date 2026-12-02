@@ -162,7 +162,8 @@ WRAPPER = re.compile(r"(?<!\w)(NamedChannel|Client|Owner|drop_root|lock_abilitie
 
 # The reviewed inventory, file by file: every call of a sensitive function, and why the policy needs no rule for it
 # beyond those derived from the code (Code) or why the set does not use it under the registered conditions. A call
-# more or fewer, or a new function, fails the test: review the policy for it first, then this table.
+# more or fewer, or a new function, fails the test: review the policy for it first, then this table. The counts do not
+# tell one call of a function from another (Sources.test_the_sources_are_those_of_the_registered_build does).
 CALLS = {
     "include/lwfc/qnx/qnx.hpp": {
         # qnx::NamedChannel::open: a public channel (public_channel), dispatch over it, and its name (the attach rules)
@@ -842,6 +843,49 @@ def registered_runs():
     return runs
 
 
+def registered_build():
+    """(plan.json's registered_build, {run: SHA-256 of the build receipt the run carries}, that receipt): every registered
+    run keeps the build receipt of its ELFs byte for byte as controller/qnx-build.json (results/lwfc, in CI's core
+    cone)."""
+    build = json.loads((ROOT / "results" / "lwfc" / "plan.json").read_text(encoding="utf-8"))["registered_build"]
+    carried, receipt = {}, None
+    for run, _, _ in registered_runs():
+        data = (run / "controller" / "qnx-build.json").read_bytes()
+        carried[run.name] = hashlib.sha256(data).hexdigest()
+        receipt = json.loads(data.decode("utf-8"))
+    return build, carried, receipt
+
+
+def registered_source_problems(sources, receipt, binaries):
+    """Every difference between {file: C++ text} and the sources of a build, as its build receipt records them: the same
+    C++ files with the receipt's LF SHA-256, and each of binaries built by one command from its own .cpp alone, with
+    _QNX_SOURCE as the only macro and -Iinclude as the only include path, as MACROS and include_problems assume."""
+    found = []
+    recorded = {p: d for p, d in receipt["source_sha256_lf"].items() if p.endswith((".hpp", ".h", ".inc", ".cpp"))}
+    for path in sorted(set(recorded) | set(sources)):
+        if path not in sources:
+            found.append("%s is a source of the registered build that this test does not read" % path)
+        elif path not in recorded:
+            found.append("%s is read by this test but is no source of the registered build" % path)
+        elif hashlib.sha256(sources[path].replace("\r\n", "\n").encode("utf-8")).hexdigest() != recorded[path]:
+            found.append("%s differs from the registered build (LF SHA-256 %s...): the policy was reviewed for the "
+                         "registered sources; review it for the change, then bind this test to the reviewed sources"
+                         % (path, recorded[path][:8]))
+    options = [f for f in receipt["flags"] if f.startswith(("-D", "-U", "-I", "-i", "-Wp,", "-X"))]
+    if options != ["-D_QNX_SOURCE", "-Iinclude"]:
+        found.append("the build's preprocessor options %s are not -D_QNX_SOURCE -Iinclude, which this test assumes" % options)
+    if sorted(receipt["commands"]) != sorted(binaries):
+        found.append("the build makes %s, the spawn table names %s" % (sorted(receipt["commands"]), sorted(binaries)))
+    for binary, command in sorted(receipt["commands"].items()):
+        libraries = receipt["libraries"].get(binary, [])
+        want = ([receipt["compiler"]] + receipt["flags"] + ["runtime/lwfc/%s.cpp" % binary, "-o",
+                "build/gcc_ntox86_64/lwfc/%s" % binary] + libraries)
+        if command != want or not all(re.fullmatch(r"-l\w+", x) for x in libraries):
+            found.append("the build command of %s is not one compile of runtime/lwfc/%s.cpp with the build's flags and "
+                         "its libraries: %s" % (binary, binary, " ".join(command)))
+    return found
+
+
 class Policy:
     """The statements of QNX 8.0 security policy texts that this floor uses, expanded to plain rules. Any other kind
     of statement, and any undeclared type, is refused, so a new kind of rule cannot pass unchecked."""
@@ -1070,6 +1114,19 @@ class Sources(unittest.TestCase):
             self.assertNotIn(kept, c.denied_by_super)
         for role, binary, _ in c.children:
             self.assertIn("qnx::lock_abilities(", c.cpp[binary], role)
+
+    def test_the_sources_are_those_of_the_registered_build(self):
+        """The C++ files this test reads are byte for byte (LF) the sources of the registered ELFs: plan.json's
+        registered_build names the SHA-256 of their build receipt, every registered run carries that receipt
+        (controller/qnx-build.json), and the receipt names the ELFs, the LF SHA-256 of every source and the command that
+        built each ELF. So the rules and the reviewed inventory are those of the registered ELFs, and a change to any of
+        these sources fails here, whatever its form, until the policy has been reviewed for it."""
+        c = code()
+        build, carried, receipt = registered_build()
+        self.assertTrue(carried)
+        self.assertEqual(set(carried.values()), {build["build_receipt_sha256"]}, carried)
+        self.assertEqual(receipt["elf_sha256"], build["elf_sha256"])
+        self.assertEqual(registered_source_problems(c.sources, receipt, set(c.binary.values())), [])
 
     def test_every_sensitive_call_and_path_is_reviewed(self):
         """The inventory: no call or path literal that the derived rules cannot see, beyond the reviewed ones."""
@@ -1450,6 +1507,31 @@ class Negative(unittest.TestCase):
                 sources[cell] = self.swap(sources[cell], anchor, inserted + anchor)
                 with self.assertRaises(AssertionError):
                     Code(sources)
+
+    def test_changes_leave_the_registered_build(self):
+        """In-memory copies of the sources and of the registered build receipt: a source changed in its white space only,
+        a source left out, a file added, another include path and a second source in a build command are each named."""
+        c = code()
+        _, _, receipt = registered_build()
+        binaries = set(c.binary.values())
+        gw, types = "runtime/lwfc/lwfc_gw.cpp", "include/lwfc/types.hpp"
+        self.assertEqual(registered_source_problems(c.sources, receipt, binaries), [])
+        changed, missing, added = dict(c.sources), dict(c.sources), dict(c.sources)
+        changed[gw] = self.swap(changed[gw], "int port = ", "int port  = ")
+        del missing[types]
+        added["include/lwfc/qnx/extra.hpp"] = "#pragma once\n"
+        flags, command = json.loads(json.dumps(receipt)), json.loads(json.dumps(receipt))
+        flags["flags"].append("-Iinclude/loadwise")
+        command["commands"]["lwfc_gw"].insert(-4, "runtime/lwfc/lwfc_extra.cpp")
+        for sources, tampered, expected in (
+                (changed, receipt, gw + " differs from the registered build"),
+                (missing, receipt, types + " is a source of the registered build that this test does not read"),
+                (added, receipt, "include/lwfc/qnx/extra.hpp is read by this test but is no source of the registered build"),
+                (c.sources, flags, "the build's preprocessor options"),
+                (c.sources, command, "the build command of lwfc_gw is not one compile of runtime/lwfc/lwfc_gw.cpp")):
+            with self.subTest(expected=expected):
+                found = registered_source_problems(sources, tampered, binaries)
+                self.assertTrue(any(expected in f for f in found), found)
 
 
 @unittest.skipUnless(STUDY.is_dir(), "results/lwfc-policy is not in this checkout (CI's core job checks out a sparse tree)")
