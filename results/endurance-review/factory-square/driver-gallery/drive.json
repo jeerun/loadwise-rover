@@ -1,7 +1,7 @@
 {
   "schema": "loadwise-onboard-round-trip/1",
   "source": "submission/Fleet-Orders.html",
-  "app_sha256": "0732194bd180c704a5c5f76ed392c6d37500018934a2af34fee32044515a6af9",
+  "app_sha256": "84b87ae1d75e92db4d0729576f429bd31e3f3c5f76132b378893f92e6b43537c",
   "optics_sha256": "ba1565ee18c75d043e89551b9c9cac14d3fe2659b41eeebe390814b4d95d8220",
   "width": 1280,
   "height": 720,
@@ -9,8 +9,8 @@
     "front": {
       "start_x_m": 39.6,
       "end_x_m": 46.255,
-      "moving_samples": 59,
-      "samples_with_optics": 59,
+      "moving_samples": 58,
+      "samples_with_optics": 58,
       "stations": [
         "start-front",
         "approach-front",
@@ -21,8 +21,8 @@
       ],
       "observed_states": [
         {
-          "x": 39.634,
-          "speed": 0.285,
+          "x": 39.658,
+          "speed": 0.374,
           "camera": "onboard-front",
           "heading": 0,
           "mode": "auto",
@@ -30,18 +30,18 @@
             "active": true,
             "stations": "start-front,approach-front,gate-front",
             "weights": [
-              0.902535173241545,
-              0.07728577051622874,
-              0.020179056242226174
+              0.8991756700495,
+              0.08018199481294369,
+              0.02064233513755627
             ],
-            "frames": 23,
+            "frames": 34,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 39.673,
-          "speed": 0.422,
+          "x": 39.704,
+          "speed": 0.504,
           "camera": "onboard-front",
           "heading": 0,
           "mode": "auto",
@@ -49,18 +49,18 @@
             "active": true,
             "stations": "start-front,approach-front,gate-front",
             "weights": [
-              0.8966235421385209,
-              0.08236959478678922,
-              0.021006863074689876
+              0.8907882077772313,
+              0.08734986171787534,
+              0.021861930504893358
             ],
-            "frames": 40,
+            "frames": 49,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 39.728,
-          "speed": 0.559,
+          "x": 39.769,
+          "speed": 0.644,
           "camera": "onboard-front",
           "heading": 0,
           "mode": "auto",
@@ -68,18 +68,18 @@
             "active": true,
             "stations": "start-front,approach-front,gate-front",
             "weights": [
-              0.8854282847937718,
-              0.09191117885745995,
-              0.022660536348768388
+              0.8744577336394979,
+              0.10123685904389729,
+              0.02430540731660476
             ],
-            "frames": 55,
+            "frames": 65,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 39.794,
-          "speed": 0.692,
+          "x": 39.842,
+          "speed": 0.773,
           "camera": "onboard-front",
           "heading": 0,
           "mode": "auto",
@@ -87,18 +87,18 @@
             "active": true,
             "stations": "start-front,approach-front,gate-front",
             "weights": [
-              0.8663583503875284,
-              0.10812534116628808,
-              0.025516308446183637
+              0.848755339320276,
+              0.12312979713254467,
+              0.028114863547179198
             ],
-            "frames": 70,
+            "frames": 80,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 39.88,
-          "speed": 0.831,
+          "x": 39.931,
+          "speed": 0.904,
           "camera": "onboard-front",
           "heading": 0,
           "mode": "auto",
@@ -106,18 +106,18 @@
             "active": true,
             "stations": "start-front,approach-front,gate-front",
             "weights": [
-              0.8324039211926567,
-              0.13712089354019458,
-              0.030475185267148663
+              0.8067472057986844,
+              0.15919060203454447,
+              0.034062192166771116
             ],
-            "frames": 86,
+            "frames": 95,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 39.971,
-          "speed": 0.958,
+          "x": 40.032,
+          "speed": 1.034,
           "camera": "onboard-front",
           "heading": 0,
           "mode": "auto",
@@ -125,18 +125,18 @@
             "active": true,
             "stations": "start-front,approach-front,gate-front",
             "weights": [
-              0.7831734307783886,
-              0.17959812218686094,
-              0.03722844703475051
+              0.743375991374787,
+              0.2143326015938229,
+              0.04229140703139001
             ],
-            "frames": 101,
+            "frames": 110,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 40.077,
-          "speed": 1.088,
+          "x": 40.148,
+          "speed": 1.165,
           "camera": "onboard-front",
           "heading": 0,
           "mode": "auto",
@@ -144,17 +144,17 @@
             "active": true,
             "stations": "start-front,approach-front,gate-front",
             "weights": [
-              0.7098458397017797,
-              0.24387057138878582,
-              0.04628358890943446
+              0.6525256472164724,
+              0.2949436982734999,
+              0.05253065451002766
             ],
-            "frames": 116,
+            "frames": 125,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 40.2,
+          "x": 40.273,
           "speed": 1.2,
           "camera": "onboard-front",
           "heading": 0,
@@ -163,36 +163,17 @@
             "active": true,
             "stations": "start-front,approach-front,gate-front",
             "weights": [
-              0.6068914788992976,
-              0.3361313646449799,
-              0.05697715645572241
+              0.5391805407434662,
+              0.3981370716225851,
+              0.06268238763394868
             ],
-            "frames": 131,
+            "frames": 140,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 40.324,
-          "speed": 1.2,
-          "camera": "onboard-front",
-          "heading": 0,
-          "mode": "auto",
-          "optics": {
-            "active": true,
-            "stations": "start-front,approach-front,gate-front",
-            "weights": [
-              0.4905597786973493,
-              0.44335690068260375,
-              0.0660833206200468
-            ],
-            "frames": 146,
-            "ground": true,
-            "errors": []
-          }
-        },
-        {
-          "x": 40.457,
+          "x": 40.406,
           "speed": 1.2,
           "camera": "onboard-front",
           "heading": 0,
@@ -201,17 +182,17 @@
             "active": true,
             "stations": "approach-front,start-front,gate-front",
             "weights": [
-              0.5600808818915969,
-              0.36819636084550617,
-              0.07172275726289683
+              0.5163524178840084,
+              0.4134846303399151,
+              0.07016295177607654
             ],
-            "frames": 162,
+            "frames": 156,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 40.58,
+          "x": 40.541,
           "speed": 1.2,
           "camera": "onboard-front",
           "heading": 0,
@@ -220,17 +201,17 @@
             "active": true,
             "stations": "approach-front,start-front,gate-front",
             "weights": [
-              0.6600404593519732,
-              0.2674350488581325,
-              0.07252449178989437
+              0.629606182106167,
+              0.29768034222899237,
+              0.07271347566484056
             ],
-            "frames": 177,
+            "frames": 172,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 40.716,
+          "x": 40.672,
           "speed": 1.2,
           "camera": "onboard-front",
           "heading": 0,
@@ -239,17 +220,17 @@
             "active": true,
             "stations": "approach-front,start-front,gate-front",
             "weights": [
-              0.749935864585402,
-              0.18053569764528823,
-              0.06952843776930978
+              0.7238485475739459,
+              0.20536771878899737,
+              0.07078373363705663
             ],
-            "frames": 193,
+            "frames": 188,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 40.842,
+          "x": 40.806,
           "speed": 1.2,
           "camera": "onboard-front",
           "heading": 0,
@@ -258,17 +239,17 @@
             "active": true,
             "stations": "approach-front,start-front,gate-front",
             "weights": [
-              0.8103258371284426,
-              0.12402197298195344,
-              0.06565218988960403
+              0.7954145042740673,
+              0.1379091945812674,
+              0.0666763011446652
             ],
-            "frames": 208,
+            "frames": 204,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 40.974,
+          "x": 40.932,
           "speed": 1.2,
           "camera": "onboard-front",
           "heading": 0,
@@ -277,17 +258,17 @@
             "active": true,
             "stations": "approach-front,start-front,gate-front",
             "weights": [
-              0.8478841547458882,
-              0.08775309400638714,
-              0.06436275124772481
+              0.8387331742045802,
+              0.09707085407967687,
+              0.06419597171574293
             ],
-            "frames": 224,
+            "frames": 219,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 41.098,
+          "x": 41.066,
           "speed": 1.2,
           "camera": "onboard-front",
           "heading": 0,
@@ -296,17 +277,17 @@
             "active": true,
             "stations": "approach-front,start-front,gate-front",
             "weights": [
-              0.8596455821567404,
-              0.07036582197538327,
-              0.06998859586787634
+              0.8587990262407635,
+              0.07353907027279198,
+              0.06766190348644442
             ],
-            "frames": 239,
+            "frames": 235,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 41.234,
+          "x": 41.2,
           "speed": 1.2,
           "camera": "onboard-front",
           "heading": 0,
@@ -315,17 +296,17 @@
             "active": true,
             "stations": "approach-front,gate-front,start-front",
             "weights": [
-              0.8464216363042315,
-              0.0892976711839011,
-              0.06428069251186744
+              0.8522323812673094,
+              0.08292906807334643,
+              0.06483855065934407
             ],
-            "frames": 256,
+            "frames": 251,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 41.359,
+          "x": 41.335,
           "speed": 1.2,
           "camera": "onboard-front",
           "heading": 0,
@@ -334,17 +315,17 @@
             "active": true,
             "stations": "approach-front,gate-front,start-front",
             "weights": [
-              0.8099833921289618,
-              0.12434133392089083,
-              0.06567527395014748
+              0.8188452730934033,
+              0.1160577902893663,
+              0.06509693661723037
             ],
-            "frames": 271,
+            "frames": 267,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 41.491,
+          "x": 41.459,
           "speed": 1.2,
           "camera": "onboard-front",
           "heading": 0,
@@ -353,17 +334,17 @@
             "active": true,
             "stations": "approach-front,gate-front,start-front",
             "weights": [
-              0.7462442700225438,
-              0.18403078421382976,
-              0.06972494576362642
+              0.7641741775646564,
+              0.16711062386894962,
+              0.06871519856639392
             ],
-            "frames": 287,
+            "frames": 282,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 41.615,
+          "x": 41.584,
           "speed": 1.2,
           "camera": "onboard-front",
           "heading": 0,
@@ -372,17 +353,17 @@
             "active": true,
             "stations": "approach-front,gate-front,start-front",
             "weights": [
-              0.6634962290709754,
-              0.264026151263706,
-              0.07247761966531861
+              0.6861331289709444,
+              0.24182839853605473,
+              0.07203847249300092
             ],
-            "frames": 303,
+            "frames": 297,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 41.745,
+          "x": 41.718,
           "speed": 1.2,
           "camera": "onboard-front",
           "heading": 0,
@@ -391,17 +372,36 @@
             "active": true,
             "stations": "approach-front,gate-front,start-front",
             "weights": [
-              0.5588004274348902,
-              0.3695125872519272,
-              0.07168698531318257
+              0.5816906464076435,
+              0.3460760102972739,
+              0.0722333432950826
             ],
-            "frames": 319,
+            "frames": 313,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 41.876,
+          "x": 41.843,
+          "speed": 1.2,
+          "camera": "onboard-front",
+          "heading": 0,
+          "mode": "auto",
+          "optics": {
+            "active": true,
+            "stations": "approach-front,gate-front,start-front",
+            "weights": [
+              0.47224894587084637,
+              0.45983990863916946,
+              0.06791114548998413
+            ],
+            "frames": 328,
+            "ground": true,
+            "errors": []
+          }
+        },
+        {
+          "x": 41.978,
           "speed": 1.2,
           "camera": "onboard-front",
           "heading": 0,
@@ -410,36 +410,17 @@
             "active": true,
             "stations": "gate-front,approach-front,start-front",
             "weights": [
-              0.49106230702989534,
-              0.44288639222449266,
-              0.06605130074561208
+              0.5862678399418751,
+              0.35490220498153713,
+              0.05882995507658772
             ],
-            "frames": 335,
+            "frames": 344,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 42.007,
-          "speed": 1.2,
-          "camera": "onboard-front",
-          "heading": 0,
-          "mode": "auto",
-          "optics": {
-            "active": true,
-            "stations": "gate-front,approach-front,start-front",
-            "weights": [
-              0.6129844648741631,
-              0.33060461310351547,
-              0.05641092202232149
-            ],
-            "frames": 351,
-            "ground": true,
-            "errors": []
-          }
-        },
-        {
-          "x": 42.141,
+          "x": 42.062,
           "speed": 1.2,
           "camera": "onboard-front",
           "heading": 0,
@@ -448,17 +429,17 @@
             "active": true,
             "stations": "gate-front,approach-front,shipping-front",
             "weights": [
-              0.7187161849933231,
-              0.23007237015064655,
-              0.051211444856030255
+              0.6599698335611027,
+              0.287427063169449,
+              0.052603103269448226
             ],
-            "frames": 360,
+            "frames": 354,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 42.269,
+          "x": 42.263,
           "speed": 1.2,
           "camera": "onboard-front",
           "heading": 0,
@@ -467,17 +448,17 @@
             "active": true,
             "stations": "gate-front,approach-front,shipping-front",
             "weights": [
-              0.7955373117175175,
-              0.15692593539157795,
-              0.04753675289090447
+              0.7923727175143271,
+              0.15989839904541664,
+              0.047728883440256345
             ],
-            "frames": 376,
+            "frames": 370,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 42.391,
+          "x": 42.388,
           "speed": 1.2,
           "camera": "onboard-front",
           "heading": 0,
@@ -486,17 +467,17 @@
             "active": true,
             "stations": "gate-front,approach-front,shipping-front",
             "weights": [
-              0.8454586259042824,
-              0.1102298065035785,
-              0.04431156759213908
+              0.8442975649162489,
+              0.11132111146218458,
+              0.04438132362156638
             ],
-            "frames": 391,
+            "frames": 385,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 42.523,
+          "x": 42.514,
           "speed": 1.2,
           "camera": "onboard-front",
           "heading": 0,
@@ -505,17 +486,17 @@
             "active": true,
             "stations": "gate-front,approach-front,shipping-front",
             "weights": [
-              0.875078425104616,
-              0.08106466823086164,
-              0.043856906664522334
+              0.8738341676320803,
+              0.082436027484179,
+              0.043729804883740724
             ],
-            "frames": 407,
+            "frames": 400,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 42.646,
+          "x": 42.638,
           "speed": 1.2,
           "camera": "onboard-front",
           "heading": 0,
@@ -524,17 +505,17 @@
             "active": true,
             "stations": "gate-front,approach-front,shipping-front",
             "weights": [
-              0.8821483278754083,
-              0.06884710897056263,
-              0.04900456315402914
+              0.8822531446034922,
+              0.06924956427793591,
+              0.04849729111857174
             ],
-            "frames": 422,
+            "frames": 415,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 42.781,
+          "x": 42.773,
           "speed": 1.2,
           "camera": "onboard-front",
           "heading": 0,
@@ -543,17 +524,17 @@
             "active": true,
             "stations": "gate-front,approach-front,shipping-front",
             "weights": [
-              0.8690264532231035,
-              0.06685244347755936,
-              0.06412110329933715
+              0.870385716969813,
+              0.06673259039616614,
+              0.06288169263402085
             ],
-            "frames": 439,
+            "frames": 431,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 42.91,
+          "x": 42.898,
           "speed": 1.2,
           "camera": "onboard-front",
           "heading": 0,
@@ -562,17 +543,17 @@
             "active": true,
             "stations": "gate-front,shipping-front,approach-front",
             "weights": [
-              0.8375921296061998,
-              0.0910299339490898,
-              0.07137793644471041
+              0.8414392912328004,
+              0.08778483231499042,
+              0.07077587645220922
             ],
-            "frames": 455,
+            "frames": 446,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 43.043,
+          "x": 43.039,
           "speed": 1.2,
           "camera": "onboard-front",
           "heading": 0,
@@ -581,17 +562,17 @@
             "active": true,
             "stations": "gate-front,shipping-front,approach-front",
             "weights": [
-              0.7873412853759127,
-              0.13420049004715104,
-              0.07845822457693614
+              0.7889480846168192,
+              0.13278991542253754,
+              0.07826199996064329
             ],
-            "frames": 471,
+            "frames": 463,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 43.176,
+          "x": 43.17,
           "speed": 1.2,
           "camera": "onboard-front",
           "heading": 0,
@@ -600,17 +581,17 @@
             "active": true,
             "stations": "gate-front,shipping-front,approach-front",
             "weights": [
-              0.71920030396986,
-              0.195972608346959,
-              0.08482708768318087
+              0.722898335200693,
+              0.19252610583322408,
+              0.084575558966083
             ],
-            "frames": 487,
+            "frames": 479,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 43.26,
+          "x": 43.262,
           "speed": 1.2,
           "camera": "onboard-front",
           "heading": 0,
@@ -619,17 +600,17 @@
             "active": true,
             "stations": "gate-front,shipping-front,receiver-front",
             "weights": [
-              0.6673277757297329,
-              0.24397060651331967,
-              0.08870161775694746
+              0.6657234217973874,
+              0.24522186013233918,
+              0.08905471807027358
             ],
-            "frames": 497,
+            "frames": 490,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 43.447,
+          "x": 43.472,
           "speed": 1.2,
           "camera": "onboard-front",
           "heading": 0,
@@ -638,17 +619,17 @@
             "active": true,
             "stations": "gate-front,shipping-front,receiver-front",
             "weights": [
-              0.5181357266642923,
-              0.3633941946768806,
-              0.11847007865882717
+              0.4975855556746807,
+              0.38038208435136234,
+              0.12203235997395696
             ],
-            "frames": 513,
+            "frames": 507,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 43.585,
+          "x": 43.597,
           "speed": 1.2,
           "camera": "onboard-front",
           "heading": 0,
@@ -657,17 +638,17 @@
             "active": true,
             "stations": "shipping-front,gate-front,receiver-front",
             "weights": [
-              0.458077017135908,
-              0.4059519449350475,
-              0.13597103792904447
+              0.46637579279302693,
+              0.3964072986662202,
+              0.13721690854075275
             ],
-            "frames": 530,
+            "frames": 522,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 43.716,
+          "x": 43.723,
           "speed": 1.2,
           "camera": "onboard-front",
           "heading": 0,
@@ -676,17 +657,17 @@
             "active": true,
             "stations": "shipping-front,gate-front,receiver-front",
             "weights": [
-              0.5457682485798601,
-              0.30775921031955616,
-              0.1464725411005837
+              0.5506446332170775,
+              0.30248337429516586,
+              0.1468719924877567
             ],
-            "frames": 546,
+            "frames": 537,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 43.836,
+          "x": 43.847,
           "speed": 1.2,
           "camera": "onboard-front",
           "heading": 0,
@@ -695,17 +676,17 @@
             "active": true,
             "stations": "shipping-front,gate-front,receiver-front",
             "weights": [
-              0.6197418001591105,
-              0.23011730124699384,
-              0.15014089859389568
+              0.6263312307324886,
+              0.22346630976088386,
+              0.15020245950662747
             ],
-            "frames": 561,
+            "frames": 552,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 43.97,
+          "x": 43.973,
           "speed": 1.2,
           "camera": "onboard-front",
           "heading": 0,
@@ -714,17 +695,17 @@
             "active": true,
             "stations": "shipping-front,gate-front,receiver-front",
             "weights": [
-              0.6914441653466886,
-              0.16036997661859181,
-              0.1481858580347195
+              0.6930664389702438,
+              0.15886172866918027,
+              0.14807183236057586
             ],
-            "frames": 577,
+            "frames": 567,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 44.09,
+          "x": 44.102,
           "speed": 1.2,
           "camera": "onboard-front",
           "heading": 0,
@@ -733,17 +714,17 @@
             "active": true,
             "stations": "shipping-front,receiver-front,gate-front",
             "weights": [
-              0.7440709377228507,
-              0.14289782858277697,
-              0.11303123369437222
+              0.7486310245695864,
+              0.14229891408617257,
+              0.10907006134424103
             ],
-            "frames": 592,
+            "frames": 582,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 44.227,
+          "x": 44.237,
           "speed": 1.2,
           "camera": "onboard-front",
           "heading": 0,
@@ -752,17 +733,17 @@
             "active": true,
             "stations": "shipping-front,receiver-front,gate-front",
             "weights": [
-              0.7870543576743926,
-              0.1370946397330719,
-              0.07585100259253551
+              0.7893644547434673,
+              0.13685266719370257,
+              0.07378287806283008
             ],
-            "frames": 609,
+            "frames": 598,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 44.36,
+          "x": 44.362,
           "speed": 1.2,
           "camera": "onboard-front",
           "heading": 0,
@@ -771,9 +752,28 @@
             "active": true,
             "stations": "shipping-front,receiver-front,gate-front",
             "weights": [
-              0.8077697371549981,
-              0.1383929663404574,
-              0.05383729650454448
+              0.807902372356047,
+              0.13852095804048303,
+              0.05357666960346992
+            ],
+            "frames": 613,
+            "ground": true,
+            "errors": []
+          }
+        },
+        {
+          "x": 44.463,
+          "speed": 1.2,
+          "camera": "onboard-front",
+          "heading": 0,
+          "mode": "auto",
+          "optics": {
+            "active": true,
+            "stations": "shipping-front,receiver-front,dock-front",
+            "weights": [
+              0.8044932797809727,
+              0.15019873631739156,
+              0.045307983901635776
             ],
             "frames": 625,
             "ground": true,
@@ -781,7 +781,7 @@
           }
         },
         {
-          "x": 44.466,
+          "x": 44.664,
           "speed": 1.2,
           "camera": "onboard-front",
           "heading": 0,
@@ -790,17 +790,17 @@
             "active": true,
             "stations": "shipping-front,receiver-front,dock-front",
             "weights": [
-              0.8037746613613261,
-              0.15084355719019443,
-              0.04538178144847942
+              0.722003300222608,
+              0.22101731153449478,
+              0.056979388242897236
             ],
-            "frames": 638,
+            "frames": 641,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 44.654,
+          "x": 44.788,
           "speed": 1.2,
           "camera": "onboard-front",
           "heading": 0,
@@ -809,17 +809,17 @@
             "active": true,
             "stations": "shipping-front,receiver-front,dock-front",
             "weights": [
-              0.7285331079313553,
-              0.21544458850874926,
-              0.05602230355989561
+              0.6226407538295732,
+              0.30651777388085705,
+              0.07084147228956976
             ],
-            "frames": 654,
+            "frames": 656,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 44.786,
+          "x": 44.922,
           "speed": 1.2,
           "camera": "onboard-front",
           "heading": 0,
@@ -828,36 +828,17 @@
             "active": true,
             "stations": "shipping-front,receiver-front,dock-front",
             "weights": [
-              0.624202590179019,
-              0.3051618170072772,
-              0.07063559281370373
+              0.484897290184869,
+              0.4277702224508177,
+              0.08733248736431332
             ],
-            "frames": 670,
+            "frames": 672,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 44.919,
-          "speed": 1.2,
-          "camera": "onboard-front",
-          "heading": 0,
-          "mode": "auto",
-          "optics": {
-            "active": true,
-            "stations": "shipping-front,receiver-front,dock-front",
-            "weights": [
-              0.4884980693948047,
-              0.4245582291505889,
-              0.08694370145460646
-            ],
-            "frames": 686,
-            "ground": true,
-            "errors": []
-          }
-        },
-        {
-          "x": 45.041,
+          "x": 45.055,
           "speed": 1.2,
           "camera": "onboard-front",
           "heading": 0,
@@ -866,17 +847,17 @@
             "active": true,
             "stations": "receiver-front,shipping-front,dock-front",
             "weights": [
-              0.5401350733571202,
-              0.3603607570170625,
-              0.09950416962581733
+              0.5526420788191728,
+              0.34663298193528985,
+              0.10072493924553723
             ],
-            "frames": 701,
+            "frames": 688,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 45.172,
+          "x": 45.19,
           "speed": 1.2,
           "camera": "onboard-front",
           "heading": 0,
@@ -885,18 +866,18 @@
             "active": true,
             "stations": "receiver-front,shipping-front,dock-front",
             "weights": [
-              0.6416268633591315,
-              0.24855171783533062,
-              0.10982141880553788
+              0.6528357450860603,
+              0.23588510249157757,
+              0.11127915242236215
             ],
-            "frames": 717,
+            "frames": 704,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 45.292,
-          "speed": 1.119,
+          "x": 45.304,
+          "speed": 1.106,
           "camera": "onboard-front",
           "heading": 0,
           "mode": "auto",
@@ -904,18 +885,18 @@
             "active": true,
             "stations": "receiver-front,shipping-front,dock-front",
             "weights": [
-              0.6994558041569511,
-              0.17877077635485292,
-              0.12177341948819591
+              0.7028205494796624,
+              0.1738481479631311,
+              0.12333130255720637
             ],
-            "frames": 732,
+            "frames": 718,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 45.404,
-          "speed": 0.994,
+          "x": 45.411,
+          "speed": 0.985,
           "camera": "onboard-front",
           "heading": 0,
           "mode": "auto",
@@ -923,9 +904,28 @@
             "active": true,
             "stations": "receiver-front,dock-front,shipping-front",
             "weights": [
-              0.7162941244443218,
-              0.14273884018230446,
-              0.1409670353733736
+              0.71612378975288,
+              0.14481002895197015,
+              0.1390661812951497
+            ],
+            "frames": 733,
+            "ground": true,
+            "errors": []
+          }
+        },
+        {
+          "x": 45.506,
+          "speed": 0.88,
+          "camera": "onboard-front",
+          "heading": 0,
+          "mode": "auto",
+          "optics": {
+            "active": true,
+            "stations": "receiver-front,dock-front,shipping-front",
+            "weights": [
+              0.700013668608235,
+              0.1779730214729538,
+              0.1220133099188113
             ],
             "frames": 748,
             "ground": true,
@@ -933,8 +933,8 @@
           }
         },
         {
-          "x": 45.5,
-          "speed": 0.886,
+          "x": 45.598,
+          "speed": 0.778,
           "camera": "onboard-front",
           "heading": 0,
           "mode": "auto",
@@ -942,9 +942,9 @@
             "active": true,
             "stations": "receiver-front,dock-front,shipping-front",
             "weights": [
-              0.7017953936238472,
-              0.17537799504746265,
-              0.12282661132869016
+              0.6597473154696265,
+              0.22797535721459417,
+              0.11227732731577937
             ],
             "frames": 764,
             "ground": true,
@@ -952,8 +952,8 @@
           }
         },
         {
-          "x": 45.593,
-          "speed": 0.783,
+          "x": 45.679,
+          "speed": 0.688,
           "camera": "onboard-front",
           "heading": 0,
           "mode": "auto",
@@ -961,18 +961,18 @@
             "active": true,
             "stations": "receiver-front,dock-front,shipping-front",
             "weights": [
-              0.6628531024302405,
-              0.22438901066257363,
-              0.11275788690718584
+              0.6061342725882415,
+              0.2879335274926315,
+              0.10593219991912696
             ],
-            "frames": 781,
+            "frames": 780,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 45.667,
-          "speed": 0.702,
+          "x": 45.747,
+          "speed": 0.613,
           "camera": "onboard-front",
           "heading": 0,
           "mode": "auto",
@@ -980,18 +980,18 @@
             "active": true,
             "stations": "receiver-front,dock-front,shipping-front",
             "weights": [
-              0.6151776958318421,
-              0.27796441707137926,
-              0.10685788709677864
+              0.5506370462758655,
+              0.34883275320829854,
+              0.10053020051583597
             ],
-            "frames": 796,
+            "frames": 795,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 45.735,
-          "speed": 0.626,
+          "x": 45.814,
+          "speed": 0.539,
           "camera": "onboard-front",
           "heading": 0,
           "mode": "auto",
@@ -999,37 +999,18 @@
             "active": true,
             "stations": "receiver-front,dock-front,shipping-front",
             "weights": [
-              0.561154719821001,
-              0.33729658261352513,
-              0.10154869756547404
+              0.48910042768164336,
+              0.4166068528271901,
+              0.09429271949116655
             ],
-            "frames": 811,
+            "frames": 812,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 45.801,
-          "speed": 0.553,
-          "camera": "onboard-front",
-          "heading": 0,
-          "mode": "auto",
-          "optics": {
-            "active": true,
-            "stations": "receiver-front,dock-front,shipping-front",
-            "weights": [
-              0.5013340435446072,
-              0.40308247386610246,
-              0.09558348258929035
-            ],
-            "frames": 828,
-            "ground": true,
-            "errors": []
-          }
-        },
-        {
-          "x": 45.854,
-          "speed": 0.495,
+          "x": 45.867,
+          "speed": 0.48,
           "camera": "onboard-front",
           "heading": 0,
           "mode": "auto",
@@ -1037,9 +1018,28 @@
             "active": true,
             "stations": "dock-front,receiver-front,shipping-front",
             "weights": [
-              0.4590578275135708,
-              0.4508851133856785,
-              0.09005705910075064
+              0.47316225426013886,
+              0.4382537366779233,
+              0.0885840090619379
+            ],
+            "frames": 827,
+            "ground": true,
+            "errors": []
+          }
+        },
+        {
+          "x": 45.917,
+          "speed": 0.425,
+          "camera": "onboard-front",
+          "heading": 0,
+          "mode": "auto",
+          "optics": {
+            "active": true,
+            "stations": "dock-front,receiver-front,shipping-front",
+            "weights": [
+              0.5261927232776245,
+              0.39106951930600675,
+              0.0827377574163687
             ],
             "frames": 843,
             "ground": true,
@@ -1047,8 +1047,8 @@
           }
         },
         {
-          "x": 45.903,
-          "speed": 0.44,
+          "x": 45.961,
+          "speed": 0.376,
           "camera": "onboard-front",
           "heading": 0,
           "mode": "auto",
@@ -1056,9 +1056,9 @@
             "active": true,
             "stations": "dock-front,receiver-front,shipping-front",
             "weights": [
-              0.5117878437333988,
-              0.40383769232856265,
-              0.08437446393803856
+              0.5724446398060106,
+              0.35031983764345537,
+              0.07723552255053417
             ],
             "frames": 859,
             "ground": true,
@@ -1066,8 +1066,8 @@
           }
         },
         {
-          "x": 45.945,
-          "speed": 0.393,
+          "x": 45.998,
+          "speed": 0.335,
           "camera": "onboard-front",
           "heading": 0,
           "mode": "auto",
@@ -1075,9 +1075,9 @@
             "active": true,
             "stations": "dock-front,receiver-front,shipping-front",
             "weights": [
-              0.5558498768440069,
-              0.3648971534599089,
-              0.07925296969608427
+              0.6088171845633016,
+              0.31853718844126794,
+              0.0726456269954306
             ],
             "frames": 874,
             "ground": true,
@@ -1085,8 +1085,8 @@
           }
         },
         {
-          "x": 45.983,
-          "speed": 0.352,
+          "x": 46.032,
+          "speed": 0.297,
           "camera": "onboard-front",
           "heading": 0,
           "mode": "auto",
@@ -1094,18 +1094,18 @@
             "active": true,
             "stations": "dock-front,receiver-front,shipping-front",
             "weights": [
-              0.5943208001227912,
-              0.3311767708890626,
-              0.0745024289881462
+              0.6411624734847929,
+              0.29046389988541166,
+              0.0683736266297955
             ],
-            "frames": 889,
+            "frames": 890,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 46.016,
-          "speed": 0.315,
+          "x": 46.062,
+          "speed": 0.264,
           "camera": "onboard-front",
           "heading": 0,
           "mode": "auto",
@@ -1113,30 +1113,11 @@
             "active": true,
             "stations": "dock-front,receiver-front,shipping-front",
             "weights": [
-              0.6261637384254901,
-              0.30345976791649815,
-              0.07037649365801159
+              0.6665943532316123,
+              0.26851222657035606,
+              0.06489342019803153
             ],
-            "frames": 904,
-            "ground": true,
-            "errors": []
-          }
-        },
-        {
-          "x": 46.049,
-          "speed": 0.278,
-          "camera": "onboard-front",
-          "heading": 0,
-          "mode": "auto",
-          "optics": {
-            "active": true,
-            "stations": "dock-front,receiver-front,shipping-front",
-            "weights": [
-              0.6561124545116576,
-              0.27754715867556945,
-              0.066340386812773
-            ],
-            "frames": 921,
+            "frames": 905,
             "ground": true,
             "errors": []
           }
@@ -1158,8 +1139,8 @@
       ],
       "observed_states": [
         {
-          "x": 46.203,
-          "speed": -0.354,
+          "x": 46.205,
+          "speed": -0.347,
           "camera": "onboard-rear",
           "heading": 0,
           "mode": "auto",
@@ -1167,18 +1148,18 @@
             "active": true,
             "stations": "dock-rear,receiver-rear,shipping-rear",
             "weights": [
-              0.760418964541552,
-              0.1882618609859477,
-              0.05131917447250029
+              0.7612599649602525,
+              0.1875446544597954,
+              0.05119538057995212
             ],
-            "frames": 1193,
+            "frames": 1158,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 46.16,
-          "speed": -0.483,
+          "x": 46.158,
+          "speed": -0.487,
           "camera": "onboard-rear",
           "heading": 0,
           "mode": "auto",
@@ -1186,18 +1167,18 @@
             "active": true,
             "stations": "dock-rear,receiver-rear,shipping-rear",
             "weights": [
-              0.7370443454489342,
-              0.20818588902218166,
-              0.05476976552888417
+              0.7358715126255027,
+              0.2091858454035643,
+              0.054942641970932966
             ],
-            "frames": 1208,
+            "frames": 1174,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 46.104,
-          "speed": -0.61,
+          "x": 46.096,
+          "speed": -0.626,
           "camera": "onboard-rear",
           "heading": 0,
           "mode": "auto",
@@ -1205,18 +1186,18 @@
             "active": true,
             "stations": "dock-rear,receiver-rear,shipping-rear",
             "weights": [
-              0.6996445166990989,
-              0.2401332482192939,
-              0.060222235081607275
+              0.693809844721477,
+              0.24513190997359527,
+              0.06105824530492765
             ],
-            "frames": 1224,
+            "frames": 1190,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 46.033,
-          "speed": -0.74,
+          "x": 46.014,
+          "speed": -0.77,
           "camera": "onboard-rear",
           "heading": 0,
           "mode": "auto",
@@ -1224,17 +1205,17 @@
             "active": true,
             "stations": "dock-rear,receiver-rear,shipping-rear",
             "weights": [
-              0.6421928409569093,
-              0.28957249429901627,
-              0.06823466474407451
+              0.6248468645141254,
+              0.3046025901392423,
+              0.07055054534663238
             ],
-            "frames": 1240,
+            "frames": 1207,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 45.95,
+          "x": 45.931,
           "speed": -0.8,
           "camera": "onboard-rear",
           "heading": 0,
@@ -1243,36 +1224,17 @@
             "active": true,
             "stations": "dock-rear,receiver-rear,shipping-rear",
             "weights": [
-              0.561132777436545,
-              0.36025125638559025,
-              0.07861596617786476
+              0.5409192016335329,
+              0.37805406724930113,
+              0.08102673111716596
             ],
-            "frames": 1256,
+            "frames": 1222,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 45.862,
-          "speed": -0.8,
-          "camera": "onboard-rear",
-          "heading": 0,
-          "mode": "auto",
-          "optics": {
-            "active": true,
-            "stations": "dock-rear,receiver-rear,shipping-rear",
-            "weights": [
-              0.46780774541062625,
-              0.44304504698989877,
-              0.08914720759947484
-            ],
-            "frames": 1273,
-            "ground": true,
-            "errors": []
-          }
-        },
-        {
-          "x": 45.78,
+          "x": 45.841,
           "speed": -0.8,
           "camera": "onboard-rear",
           "heading": 0,
@@ -1281,17 +1243,17 @@
             "active": true,
             "stations": "receiver-rear,dock-rear,shipping-rear",
             "weights": [
-              0.5209719670497721,
-              0.3814305834701082,
-              0.09759744948011972
+              0.4633074773833196,
+              0.44522304691542924,
+              0.09146947570125112
             ],
-            "frames": 1289,
+            "frames": 1238,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 45.691,
+          "x": 45.756,
           "speed": -0.8,
           "camera": "onboard-rear",
           "heading": 0,
@@ -1300,17 +1262,17 @@
             "active": true,
             "stations": "receiver-rear,dock-rear,shipping-rear",
             "weights": [
-              0.5968878355501588,
-              0.2981013723618079,
-              0.10501079208803321
+              0.5425068571699647,
+              0.35775626639655683,
+              0.09973687643347844
             ],
-            "frames": 1306,
+            "frames": 1253,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 45.606,
+          "x": 45.667,
           "speed": -0.8,
           "camera": "onboard-rear",
           "heading": 0,
@@ -1319,17 +1281,17 @@
             "active": true,
             "stations": "receiver-rear,dock-rear,shipping-rear",
             "weights": [
-              0.6553489061760854,
-              0.23301929924004267,
-              0.1116317945838718
+              0.6149592679082383,
+              0.2782055670299975,
+              0.10683516506176423
             ],
-            "frames": 1323,
+            "frames": 1269,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 45.525,
+          "x": 45.586,
           "speed": -0.8,
           "camera": "onboard-rear",
           "heading": 0,
@@ -1338,17 +1300,17 @@
             "active": true,
             "stations": "receiver-rear,dock-rear,shipping-rear",
             "weights": [
-              0.693651247378036,
-              0.1867469764651126,
-              0.1196017761568515
+              0.6662930566791008,
+              0.22038916736305017,
+              0.11331777595784906
             ],
-            "frames": 1339,
+            "frames": 1284,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 45.443,
+          "x": 45.503,
           "speed": -0.8,
           "camera": "onboard-rear",
           "heading": 0,
@@ -1357,17 +1319,36 @@
             "active": true,
             "stations": "receiver-rear,dock-rear,shipping-rear",
             "weights": [
-              0.7136281632743204,
-              0.1541089786048489,
-              0.13226285812083055
+              0.7009853701551247,
+              0.1765671511106821,
+              0.12244747873419322
             ],
-            "frames": 1355,
+            "frames": 1299,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 45.357,
+          "x": 45.413,
+          "speed": -0.8,
+          "camera": "onboard-rear",
+          "heading": 0,
+          "mode": "auto",
+          "optics": {
+            "active": true,
+            "stations": "receiver-rear,dock-rear,shipping-rear",
+            "weights": [
+              0.7160646664452955,
+              0.1452603712209926,
+              0.13867496233371188
+            ],
+            "frames": 1315,
+            "ground": true,
+            "errors": []
+          }
+        },
+        {
+          "x": 45.329,
           "speed": -0.8,
           "camera": "onboard-rear",
           "heading": 0,
@@ -1376,17 +1357,17 @@
             "active": true,
             "stations": "receiver-rear,shipping-rear,dock-rear",
             "weights": [
-              0.7136088065395166,
-              0.15415859458776215,
-              0.13223259887272126
+              0.7090477273200378,
+              0.16368617133598123,
+              0.127266101343981
             ],
-            "frames": 1372,
+            "frames": 1330,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 45.269,
+          "x": 45.246,
           "speed": -0.8,
           "camera": "onboard-rear",
           "heading": 0,
@@ -1395,17 +1376,17 @@
             "active": true,
             "stations": "receiver-rear,shipping-rear,dock-rear",
             "weights": [
-              0.6913462077126039,
-              0.18978555922682727,
-              0.11886823306056885
+              0.6821199564315351,
+              0.2014618175113812,
+              0.11641822605708363
             ],
-            "frames": 1389,
+            "frames": 1345,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 45.185,
+          "x": 45.157,
           "speed": -0.8,
           "camera": "onboard-rear",
           "heading": 0,
@@ -1414,17 +1395,17 @@
             "active": true,
             "stations": "receiver-rear,shipping-rear,dock-rear",
             "weights": [
-              0.6501887785351825,
-              0.2388921963412311,
-              0.11091902512358631
+              0.6319843359785062,
+              0.25933401569180214,
+              0.10868164832969172
             ],
-            "frames": 1405,
+            "frames": 1361,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 45.094,
+          "x": 45.077,
           "speed": -0.8,
           "camera": "onboard-rear",
           "heading": 0,
@@ -1433,17 +1414,17 @@
             "active": true,
             "stations": "receiver-rear,shipping-rear,dock-rear",
             "weights": [
-              0.5852021711797819,
-              0.31092875337303993,
-              0.10386907544717817
+              0.5710717814423888,
+              0.32642352895717486,
+              0.10250468960043639
             ],
-            "frames": 1422,
+            "frames": 1375,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 45.01,
+          "x": 44.982,
           "speed": -0.8,
           "camera": "onboard-rear",
           "heading": 0,
@@ -1452,17 +1433,17 @@
             "active": true,
             "stations": "receiver-rear,shipping-rear,dock-rear",
             "weights": [
-              0.5120305369370496,
-              0.391280657495348,
-              0.0966888055676025
+              0.48566896173324053,
+              0.42040575576063394,
+              0.09392528250612545
             ],
-            "frames": 1438,
+            "frames": 1392,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 44.929,
+          "x": 44.894,
           "speed": -0.8,
           "camera": "onboard-rear",
           "heading": 0,
@@ -1471,17 +1452,17 @@
             "active": true,
             "stations": "shipping-rear,receiver-rear,dock-rear",
             "weights": [
-              0.4770090836075556,
-              0.43481455354941473,
-              0.08817636284302972
+              0.5151739964869949,
+              0.4008329983706612,
+              0.08399300514234381
             ],
-            "frames": 1454,
+            "frames": 1408,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 44.839,
+          "x": 44.805,
           "speed": -0.8,
           "camera": "onboard-rear",
           "heading": 0,
@@ -1490,9 +1471,66 @@
             "active": true,
             "stations": "shipping-rear,receiver-rear,dock-rear",
             "weights": [
-              0.5728636913823921,
-              0.34995235580745776,
-              0.07718395281015018
+              0.606091694718741,
+              0.32091081732918686,
+              0.07299748795207199
+            ],
+            "frames": 1424,
+            "ground": true,
+            "errors": []
+          }
+        },
+        {
+          "x": 44.722,
+          "speed": -0.8,
+          "camera": "onboard-rear",
+          "heading": 0,
+          "mode": "auto",
+          "optics": {
+            "active": true,
+            "stations": "shipping-rear,receiver-rear,dock-rear",
+            "weights": [
+              0.6802907523016987,
+              0.25673221489571757,
+              0.06297703280258375
+            ],
+            "frames": 1439,
+            "ground": true,
+            "errors": []
+          }
+        },
+        {
+          "x": 44.637,
+          "speed": -0.8,
+          "camera": "onboard-rear",
+          "heading": 0,
+          "mode": "auto",
+          "optics": {
+            "active": true,
+            "stations": "shipping-rear,receiver-rear,dock-rear",
+            "weights": [
+              0.7389284351132304,
+              0.20657966763513438,
+              0.05449189725163522
+            ],
+            "frames": 1455,
+            "ground": true,
+            "errors": []
+          }
+        },
+        {
+          "x": 44.542,
+          "speed": -0.8,
+          "camera": "onboard-rear",
+          "heading": 0,
+          "mode": "auto",
+          "optics": {
+            "active": true,
+            "stations": "shipping-rear,receiver-rear,dock-rear",
+            "weights": [
+              0.7830799857290135,
+              0.16888358918575622,
+              0.04803642508523035
             ],
             "frames": 1472,
             "ground": true,
@@ -1500,7 +1538,7 @@
           }
         },
         {
-          "x": 44.752,
+          "x": 44.459,
           "speed": -0.8,
           "camera": "onboard-rear",
           "heading": 0,
@@ -1509,74 +1547,17 @@
             "active": true,
             "stations": "shipping-rear,receiver-rear,dock-rear",
             "weights": [
-              0.6550633818779795,
-              0.2784523736948848,
-              0.06648424442713567
+              0.8050989686166184,
+              0.1496532310992593,
+              0.04524780028412228
             ],
-            "frames": 1489,
+            "frames": 1487,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 44.662,
-          "speed": -0.8,
-          "camera": "onboard-rear",
-          "heading": 0,
-          "mode": "auto",
-          "optics": {
-            "active": true,
-            "stations": "shipping-rear,receiver-rear,dock-rear",
-            "weights": [
-              0.723480762945845,
-              0.2197560645583085,
-              0.05676317249584653
-            ],
-            "frames": 1506,
-            "ground": true,
-            "errors": []
-          }
-        },
-        {
-          "x": 44.578,
-          "speed": -0.8,
-          "camera": "onboard-rear",
-          "heading": 0,
-          "mode": "auto",
-          "optics": {
-            "active": true,
-            "stations": "shipping-rear,receiver-rear,dock-rear",
-            "weights": [
-              0.7688593438881992,
-              0.18105963827490545,
-              0.050081017836895336
-            ],
-            "frames": 1522,
-            "ground": true,
-            "errors": []
-          }
-        },
-        {
-          "x": 44.49,
-          "speed": -0.8,
-          "camera": "onboard-rear",
-          "heading": 0,
-          "mode": "auto",
-          "optics": {
-            "active": true,
-            "stations": "shipping-rear,receiver-rear,dock-rear",
-            "weights": [
-              0.798616091108463,
-              0.15541530403814838,
-              0.04596860485338858
-            ],
-            "frames": 1539,
-            "ground": true,
-            "errors": []
-          }
-        },
-        {
-          "x": 44.443,
+          "x": 44.379,
           "speed": -0.8,
           "camera": "onboard-rear",
           "heading": 0,
@@ -1585,17 +1566,17 @@
             "active": true,
             "stations": "shipping-rear,receiver-rear,gate-rear",
             "weights": [
-              0.8072903015056959,
-              0.1471211679868978,
-              0.04558853050740637
+              0.8087120557233565,
+              0.1397295895345739,
+              0.05155835474206979
             ],
-            "frames": 1548,
+            "frames": 1493,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 44.311,
+          "x": 44.285,
           "speed": -0.8,
           "camera": "onboard-rear",
           "heading": 0,
@@ -1604,17 +1585,17 @@
             "active": true,
             "stations": "shipping-rear,receiver-rear,gate-rear",
             "weights": [
-              0.802969775691856,
-              0.13656963327881264,
-              0.06046059102933139
+              0.7989516735803635,
+              0.13630889348252656,
+              0.06473943293711
             ],
-            "frames": 1565,
+            "frames": 1509,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 44.228,
+          "x": 44.199,
           "speed": -0.8,
           "camera": "onboard-rear",
           "heading": 0,
@@ -1623,17 +1604,17 @@
             "active": true,
             "stations": "shipping-rear,receiver-rear,gate-rear",
             "weights": [
-              0.7871980915763472,
-              0.13707884873236725,
-              0.07572305969128552
+              0.7799104798280369,
+              0.1379665513184133,
+              0.08212296885354971
             ],
-            "frames": 1581,
+            "frames": 1527,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 44.139,
+          "x": 44.11,
           "speed": -0.8,
           "camera": "onboard-rear",
           "heading": 0,
@@ -1642,17 +1623,17 @@
             "active": true,
             "stations": "shipping-rear,receiver-rear,gate-rear",
             "weights": [
-              0.7616888647605923,
-              0.14050186827593475,
-              0.09780926696347306
+              0.7514172262888837,
+              0.14192459705492327,
+              0.10665817665619297
             ],
-            "frames": 1598,
+            "frames": 1546,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 44.051,
+          "x": 44.023,
           "speed": -0.8,
           "camera": "onboard-rear",
           "heading": 0,
@@ -1661,17 +1642,17 @@
             "active": true,
             "stations": "shipping-rear,receiver-rear,gate-rear",
             "weights": [
-              0.7282661385234445,
-              0.14481786977640723,
-              0.12691599170014822
+              0.7163511646035127,
+              0.1460842253247625,
+              0.13756461007172477
             ],
-            "frames": 1615,
+            "frames": 1564,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 43.968,
+          "x": 43.933,
           "speed": -0.8,
           "camera": "onboard-rear",
           "heading": 0,
@@ -1680,17 +1661,17 @@
             "active": true,
             "stations": "shipping-rear,gate-rear,receiver-rear",
             "weights": [
-              0.6905864205313211,
-              0.16116872165911586,
-              0.14824485780956295
+              0.6729739163480757,
+              0.17776583691665657,
+              0.14926024673526772
             ],
-            "frames": 1631,
+            "frames": 1580,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 43.88,
+          "x": 43.843,
           "speed": -0.8,
           "camera": "onboard-rear",
           "heading": 0,
@@ -1699,17 +1680,17 @@
             "active": true,
             "stations": "shipping-rear,gate-rear,receiver-rear",
             "weights": [
-              0.6447485957538099,
-              0.20512692177892,
-              0.15012448246727012
+              0.6241555284047522,
+              0.22565721256819626,
+              0.15018725902705143
             ],
-            "frames": 1648,
+            "frames": 1597,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 43.794,
+          "x": 43.759,
           "speed": -0.8,
           "camera": "onboard-rear",
           "heading": 0,
@@ -1718,17 +1699,17 @@
             "active": true,
             "stations": "shipping-rear,gate-rear,receiver-rear",
             "weights": [
-              0.5951972939866307,
-              0.2552891583990393,
-              0.14951354761432992
+              0.5732488003507977,
+              0.278306484461829,
+              0.14844471518737337
             ],
-            "frames": 1664,
+            "frames": 1612,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 43.706,
+          "x": 43.678,
           "speed": -0.8,
           "camera": "onboard-rear",
           "heading": 0,
@@ -1737,17 +1718,17 @@
             "active": true,
             "stations": "shipping-rear,gate-rear,receiver-rear",
             "weights": [
-              0.5395798844709356,
-              0.3144843692904563,
-              0.14593574623860803
+              0.5212041054868862,
+              0.3346462526403469,
+              0.14414964187276685
             ],
-            "frames": 1681,
+            "frames": 1627,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 43.622,
+          "x": 43.593,
           "speed": -0.8,
           "camera": "onboard-rear",
           "heading": 0,
@@ -1756,17 +1737,17 @@
             "active": true,
             "stations": "shipping-rear,gate-rear,receiver-rear",
             "weights": [
-              0.483220051274367,
-              0.3771886525028013,
-              0.1395912962228317
+              0.46343372448399384,
+              0.39978538693377524,
+              0.13678088858223098
             ],
-            "frames": 1697,
+            "frames": 1643,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 43.534,
+          "x": 43.509,
           "speed": -0.8,
           "camera": "onboard-rear",
           "heading": 0,
@@ -1775,17 +1756,17 @@
             "active": true,
             "stations": "gate-rear,shipping-rear,receiver-rear",
             "weights": [
-              0.4472317222693284,
-              0.42265620246327684,
-              0.13011207526739485
+              0.46708058142119313,
+              0.4058771121890694,
+              0.12704230638973732
             ],
-            "frames": 1714,
+            "frames": 1658,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 43.448,
+          "x": 43.415,
           "speed": -0.8,
           "camera": "onboard-rear",
           "heading": 0,
@@ -1794,17 +1775,17 @@
             "active": true,
             "stations": "gate-rear,shipping-rear,receiver-rear",
             "weights": [
-              0.5172479877682669,
-              0.364125062904383,
-              0.11862694932735016
+              0.5442465362553875,
+              0.34201357671008215,
+              0.11373988703453028
             ],
-            "frames": 1730,
+            "frames": 1675,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 43.361,
+          "x": 43.332,
           "speed": -0.8,
           "camera": "onboard-rear",
           "heading": 0,
@@ -1813,17 +1794,17 @@
             "active": true,
             "stations": "gate-rear,shipping-rear,receiver-rear",
             "weights": [
-              0.5886909667096446,
-              0.30611156064922707,
-              0.10519747264112825
+              0.6118492093611441,
+              0.28763479214181875,
+              0.10051599849703724
             ],
-            "frames": 1747,
+            "frames": 1690,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 43.273,
+          "x": 43.243,
           "speed": -0.8,
           "camera": "onboard-rear",
           "heading": 0,
@@ -1832,17 +1813,17 @@
             "active": true,
             "stations": "gate-rear,shipping-rear,receiver-rear",
             "weights": [
-              0.6574720617442283,
-              0.251667750434428,
-              0.09086018782134367
+              0.6801310798538391,
+              0.23400892179833876,
+              0.0858599983478221
             ],
-            "frames": 1764,
+            "frames": 1706,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 43.185,
+          "x": 43.153,
           "speed": -0.8,
           "camera": "onboard-rear",
           "heading": 0,
@@ -1851,17 +1832,17 @@
             "active": true,
             "stations": "gate-rear,shipping-rear,approach-rear",
             "weights": [
-              0.7138749580247501,
-              0.2009536383623999,
-              0.08517140361285006
+              0.7321459887879243,
+              0.18395275077021034,
+              0.08390126044186536
             ],
-            "frames": 1772,
+            "frames": 1713,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 43.099,
+          "x": 43.069,
           "speed": -0.8,
           "camera": "onboard-rear",
           "heading": 0,
@@ -1870,17 +1851,17 @@
             "active": true,
             "stations": "gate-rear,shipping-rear,approach-rear",
             "weights": [
-              0.7606612940892997,
-              0.1579382879125441,
-              0.0814004179981562
+              0.775204548667647,
+              0.14492507452410325,
+              0.07987037680824982
             ],
-            "frames": 1789,
+            "frames": 1728,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 43.017,
+          "x": 42.985,
           "speed": -0.8,
           "camera": "onboard-rear",
           "heading": 0,
@@ -1889,17 +1870,17 @@
             "active": true,
             "stations": "gate-rear,shipping-rear,approach-rear",
             "weights": [
-              0.7985650459222432,
-              0.12439242437642177,
-              0.07704252970133495
+              0.8113980194694101,
+              0.11330429021602097,
+              0.07529769031456889
             ],
-            "frames": 1804,
+            "frames": 1743,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 42.93,
+          "x": 42.896,
           "speed": -0.8,
           "camera": "onboard-rear",
           "heading": 0,
@@ -1908,9 +1889,85 @@
             "active": true,
             "stations": "gate-rear,shipping-rear,approach-rear",
             "weights": [
-              0.831285128281274,
-              0.09635871508634362,
-              0.07235615663238239
+              0.841979430210182,
+              0.08732935911565652,
+              0.07069121067416163
+            ],
+            "frames": 1759,
+            "ground": true,
+            "errors": []
+          }
+        },
+        {
+          "x": 42.813,
+          "speed": -0.8,
+          "camera": "onboard-rear",
+          "heading": 0,
+          "mode": "auto",
+          "optics": {
+            "active": true,
+            "stations": "gate-rear,shipping-rear,approach-rear",
+            "weights": [
+              0.8629960270811279,
+              0.06945890623255041,
+              0.0675450666863217
+            ],
+            "frames": 1774,
+            "ground": true,
+            "errors": []
+          }
+        },
+        {
+          "x": 42.723,
+          "speed": -0.8,
+          "camera": "onboard-rear",
+          "heading": 0,
+          "mode": "auto",
+          "optics": {
+            "active": true,
+            "stations": "gate-rear,approach-rear,shipping-rear",
+            "weights": [
+              0.8771833486776611,
+              0.06658396339050994,
+              0.05623268793182893
+            ],
+            "frames": 1790,
+            "ground": true,
+            "errors": []
+          }
+        },
+        {
+          "x": 42.634,
+          "speed": -0.8,
+          "camera": "onboard-rear",
+          "heading": 0,
+          "mode": "auto",
+          "optics": {
+            "active": true,
+            "stations": "gate-rear,approach-rear,shipping-rear",
+            "weights": [
+              0.8822858465492275,
+              0.069519061195568,
+              0.04819509225520458
+            ],
+            "frames": 1806,
+            "ground": true,
+            "errors": []
+          }
+        },
+        {
+          "x": 42.55,
+          "speed": -0.8,
+          "camera": "onboard-rear",
+          "heading": 0,
+          "mode": "auto",
+          "optics": {
+            "active": true,
+            "stations": "gate-rear,approach-rear,shipping-rear",
+            "weights": [
+              0.8783544788955105,
+              0.0771985329443436,
+              0.044446988160145744
             ],
             "frames": 1821,
             "ground": true,
@@ -1918,26 +1975,7 @@
           }
         },
         {
-          "x": 42.841,
-          "speed": -0.8,
-          "camera": "onboard-rear",
-          "heading": 0,
-          "mode": "auto",
-          "optics": {
-            "active": true,
-            "stations": "gate-rear,shipping-rear,approach-rear",
-            "weights": [
-              0.8567687099246325,
-              0.07481660039808213,
-              0.06841468967728544
-            ],
-            "frames": 1838,
-            "ground": true,
-            "errors": []
-          }
-        },
-        {
-          "x": 42.753,
+          "x": 42.467,
           "speed": -0.8,
           "camera": "onboard-rear",
           "heading": 0,
@@ -1946,17 +1984,17 @@
             "active": true,
             "stations": "gate-rear,approach-rear,shipping-rear",
             "weights": [
-              0.8734213707655866,
-              0.06654590566505479,
-              0.060032723569358605
+              0.8654189416342006,
+              0.09110171125798033,
+              0.04347934710781898
             ],
-            "frames": 1855,
+            "frames": 1836,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 42.672,
+          "x": 42.379,
           "speed": -0.8,
           "camera": "onboard-rear",
           "heading": 0,
@@ -1965,17 +2003,17 @@
             "active": true,
             "stations": "gate-rear,approach-rear,shipping-rear",
             "weights": [
-              0.8812476216940781,
-              0.06768938633446639,
-              0.05106299197145564
+              0.8415323848367947,
+              0.11391606464700278,
+              0.04455155051620251
             ],
-            "frames": 1871,
+            "frames": 1852,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 42.586,
+          "x": 42.295,
           "speed": -0.8,
           "camera": "onboard-rear",
           "heading": 0,
@@ -1984,17 +2022,17 @@
             "active": true,
             "stations": "gate-rear,approach-rear,shipping-rear",
             "weights": [
-              0.8810833153958659,
-              0.07326933111434107,
-              0.045647353489792986
+              0.8080285017220326,
+              0.14522077281963502,
+              0.04675072545833237
             ],
-            "frames": 1887,
+            "frames": 1867,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 42.496,
+          "x": 42.206,
           "speed": -0.8,
           "camera": "onboard-rear",
           "heading": 0,
@@ -2003,17 +2041,17 @@
             "active": true,
             "stations": "gate-rear,approach-rear,shipping-rear",
             "weights": [
-              0.8709822296916879,
-              0.0854653964949424,
-              0.04355237381336969
+              0.7605606667320237,
+              0.18996562236789663,
+              0.04947371090007967
             ],
-            "frames": 1904,
+            "frames": 1883,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 42.409,
+          "x": 42.122,
           "speed": -0.8,
           "camera": "onboard-rear",
           "heading": 0,
@@ -2022,93 +2060,17 @@
             "active": true,
             "stations": "gate-rear,approach-rear,shipping-rear",
             "weights": [
-              0.8507599228159768,
-              0.10522972636313517,
-              0.04401035082088805
+              0.7056267234079071,
+              0.24274850995487263,
+              0.05162476663722023
             ],
-            "frames": 1921,
+            "frames": 1898,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 42.326,
-          "speed": -0.8,
-          "camera": "onboard-rear",
-          "heading": 0,
-          "mode": "auto",
-          "optics": {
-            "active": true,
-            "stations": "gate-rear,approach-rear,shipping-rear",
-            "weights": [
-              0.8212872996075324,
-              0.13283299654634773,
-              0.04587970384611976
-            ],
-            "frames": 1937,
-            "ground": true,
-            "errors": []
-          }
-        },
-        {
-          "x": 42.239,
-          "speed": -0.8,
-          "camera": "onboard-rear",
-          "heading": 0,
-          "mode": "auto",
-          "optics": {
-            "active": true,
-            "stations": "gate-rear,approach-rear,shipping-rear",
-            "weights": [
-              0.7796177103074914,
-              0.1719116478654002,
-              0.0484706418271085
-            ],
-            "frames": 1953,
-            "ground": true,
-            "errors": []
-          }
-        },
-        {
-          "x": 42.159,
-          "speed": -0.8,
-          "camera": "onboard-rear",
-          "heading": 0,
-          "mode": "auto",
-          "optics": {
-            "active": true,
-            "stations": "gate-rear,approach-rear,shipping-rear",
-            "weights": [
-              0.7310430180933675,
-              0.21819097792125222,
-              0.0507660039853803
-            ],
-            "frames": 1969,
-            "ground": true,
-            "errors": []
-          }
-        },
-        {
-          "x": 42.067,
-          "speed": -0.8,
-          "camera": "onboard-rear",
-          "heading": 0,
-          "mode": "auto",
-          "optics": {
-            "active": true,
-            "stations": "gate-rear,approach-rear,shipping-rear",
-            "weights": [
-              0.6640399822913542,
-              0.2834158172985357,
-              0.05254420041011012
-            ],
-            "frames": 1987,
-            "ground": true,
-            "errors": []
-          }
-        },
-        {
-          "x": 41.98,
+          "x": 42.039,
           "speed": -0.8,
           "camera": "onboard-rear",
           "heading": 0,
@@ -2117,17 +2079,17 @@
             "active": true,
             "stations": "gate-rear,approach-rear,start-rear",
             "weights": [
-              0.5883701464844951,
-              0.35298422664284107,
-              0.0586456268726639
+              0.6411563904286638,
+              0.30516102414623214,
+              0.0536825854251041
             ],
-            "frames": 1995,
+            "frames": 1913,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 41.896,
+          "x": 41.899,
           "speed": -0.8,
           "camera": "onboard-rear",
           "heading": 0,
@@ -2136,17 +2098,17 @@
             "active": true,
             "stations": "gate-rear,approach-rear,start-rear",
             "weights": [
-              0.5101727899677058,
-              0.4250428242717752,
-              0.06478438576051901
+              0.5127250076968103,
+              0.4226669841869828,
+              0.06460800811620702
             ],
-            "frames": 2011,
+            "frames": 1929,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 41.807,
+          "x": 41.816,
           "speed": -0.8,
           "camera": "onboard-rear",
           "heading": 0,
@@ -2155,17 +2117,17 @@
             "active": true,
             "stations": "approach-rear,gate-rear,start-rear",
             "weights": [
-              0.5044779712730968,
-              0.42589990213867346,
-              0.0696221265882296
+              0.49655754391217644,
+              0.43420814078155234,
+              0.06923431530627133
             ],
-            "frames": 2028,
+            "frames": 1944,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 41.717,
+          "x": 41.732,
           "speed": -0.8,
           "camera": "onboard-rear",
           "heading": 0,
@@ -2174,17 +2136,17 @@
             "active": true,
             "stations": "approach-rear,gate-rear,start-rear",
             "weights": [
-              0.5821866896353134,
-              0.34557033688133365,
-              0.07224297348335285
+              0.5700859082014222,
+              0.3579329521512391,
+              0.07198113964733854
             ],
-            "frames": 2045,
+            "frames": 1959,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 41.635,
+          "x": 41.643,
           "speed": -0.8,
           "camera": "onboard-rear",
           "heading": 0,
@@ -2193,17 +2155,17 @@
             "active": true,
             "stations": "approach-rear,gate-rear,start-rear",
             "weights": [
-              0.6486111972633293,
-              0.27874659875770824,
-              0.07264220397896251
+              0.6425325168936501,
+              0.28478574259987377,
+              0.07268174050647619
             ],
-            "frames": 2061,
+            "frames": 1975,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 41.549,
+          "x": 41.559,
           "speed": -0.8,
           "camera": "onboard-rear",
           "heading": 0,
@@ -2212,17 +2174,17 @@
             "active": true,
             "stations": "approach-rear,gate-rear,start-rear",
             "weights": [
-              0.7097984184346423,
-              0.21887288535809277,
-              0.07132869620726486
+              0.7035115706272523,
+              0.2249458049064498,
+              0.07154262446629789
             ],
-            "frames": 2078,
+            "frames": 1990,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 41.459,
+          "x": 41.469,
           "speed": -0.8,
           "camera": "onboard-rear",
           "heading": 0,
@@ -2231,17 +2193,17 @@
             "active": true,
             "stations": "approach-rear,gate-rear,start-rear",
             "weights": [
-              0.7642111744288436,
-              0.16707585001124695,
-              0.06871297555990954
+              0.7584193123295263,
+              0.1725264780001471,
+              0.06905420967032662
             ],
-            "frames": 2096,
+            "frames": 2006,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 41.378,
+          "x": 41.385,
           "speed": -0.8,
           "camera": "onboard-rear",
           "heading": 0,
@@ -2250,17 +2212,17 @@
             "active": true,
             "stations": "approach-rear,gate-rear,start-rear",
             "weights": [
-              0.8023075659849207,
-              0.13149206492848722,
-              0.06620036908659198
+              0.7993651282581196,
+              0.13423127744755364,
+              0.06640359429432675
             ],
-            "frames": 2111,
+            "frames": 2021,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 41.284,
+          "x": 41.291,
           "speed": -0.8,
           "camera": "onboard-rear",
           "heading": 0,
@@ -2269,17 +2231,17 @@
             "active": true,
             "stations": "approach-rear,gate-rear,start-rear",
             "weights": [
-              0.8346653836832219,
-              0.10103915579989531,
-              0.06429546051688291
+              0.8328076826373297,
+              0.10283083037116934,
+              0.0643614869915009
             ],
-            "frames": 2129,
+            "frames": 2038,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 41.2,
+          "x": 41.207,
           "speed": -0.8,
           "camera": "onboard-rear",
           "heading": 0,
@@ -2288,17 +2250,17 @@
             "active": true,
             "stations": "approach-rear,gate-rear,start-rear",
             "weights": [
-              0.8523486920818165,
-              0.08279330901194455,
-              0.06485799890623889
+              0.8511439837352954,
+              0.08417883037985212,
+              0.06467718588485241
             ],
-            "frames": 2145,
+            "frames": 2053,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 41.114,
+          "x": 41.124,
           "speed": -0.8,
           "camera": "onboard-rear",
           "heading": 0,
@@ -2307,17 +2269,17 @@
             "active": true,
             "stations": "approach-rear,gate-rear,start-rear",
             "weights": [
-              0.8594983556951749,
-              0.07148278452878339,
-              0.06901885977604168
+              0.8592095264409876,
+              0.07250280596828344,
+              0.06828766759072905
             ],
-            "frames": 2162,
+            "frames": 2068,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 41.026,
+          "x": 41.035,
           "speed": -0.8,
           "camera": "onboard-rear",
           "heading": 0,
@@ -2326,17 +2288,17 @@
             "active": true,
             "stations": "approach-rear,start-rear,gate-rear",
             "weights": [
-              0.8556133460530676,
-              0.07872711873562908,
-              0.06565953521130323
+              0.8565362259370425,
+              0.07743690386565769,
+              0.06602687019729976
             ],
-            "frames": 2179,
+            "frames": 2084,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 40.94,
+          "x": 40.952,
           "speed": -0.8,
           "camera": "onboard-rear",
           "heading": 0,
@@ -2345,17 +2307,17 @@
             "active": true,
             "stations": "approach-rear,start-rear,gate-rear",
             "weights": [
-              0.8406622439588585,
-              0.09516118354926892,
-              0.06417657249187257
+              0.8434317658111434,
+              0.09237748349894419,
+              0.06419075068991233
             ],
-            "frames": 2195,
+            "frames": 2099,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 40.852,
+          "x": 40.863,
           "speed": -0.8,
           "camera": "onboard-rear",
           "heading": 0,
@@ -2364,17 +2326,17 @@
             "active": true,
             "stations": "approach-rear,start-rear,gate-rear",
             "weights": [
-              0.8140605903195545,
-              0.12053580827660326,
-              0.06540360140384231
+              0.8182315528718912,
+              0.11663313006106767,
+              0.06513531706704116
             ],
-            "frames": 2212,
+            "frames": 2115,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 40.766,
+          "x": 40.77,
           "speed": -0.8,
           "camera": "onboard-rear",
           "heading": 0,
@@ -2383,17 +2345,17 @@
             "active": true,
             "stations": "approach-rear,start-rear,gate-rear",
             "weights": [
-              0.7770799733842108,
-              0.15501165282358528,
-              0.06790837379220403
+              0.7786891798149888,
+              0.1535071237952868,
+              0.06780369638972453
             ],
-            "frames": 2228,
+            "frames": 2132,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 40.68,
+          "x": 40.686,
           "speed": -0.8,
           "camera": "onboard-rear",
           "heading": 0,
@@ -2402,11 +2364,11 @@
             "active": true,
             "stations": "approach-rear,start-rear,gate-rear",
             "weights": [
-              0.7285958301284322,
-              0.20082545961467715,
-              0.07057871025689061
+              0.7321873365378392,
+              0.19739604701450236,
+              0.07041661644765834
             ],
-            "frames": 2245,
+            "frames": 2147,
             "ground": true,
             "errors": []
           }
@@ -2421,17 +2383,17 @@
             "active": true,
             "stations": "approach-rear,start-rear,gate-rear",
             "weights": [
-              0.6692091109491795,
-              0.25840237069755057,
-              0.07238851835326988
+              0.6687779456161304,
+              0.25882630402856605,
+              0.07239575035530364
             ],
-            "frames": 2262,
+            "frames": 2164,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 40.511,
+          "x": 40.508,
           "speed": -0.8,
           "camera": "onboard-rear",
           "heading": 0,
@@ -2440,17 +2402,17 @@
             "active": true,
             "stations": "approach-rear,start-rear,gate-rear",
             "weights": [
-              0.6060390319510592,
-              0.3213684364732594,
-              0.07259253157568134
+              0.6031964103835151,
+              0.3242409029889953,
+              0.07256268662748953
             ],
-            "frames": 2278,
+            "frames": 2179,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 40.423,
+          "x": 40.425,
           "speed": -0.8,
           "camera": "onboard-rear",
           "heading": 0,
@@ -2459,17 +2421,17 @@
             "active": true,
             "stations": "approach-rear,start-rear,gate-rear",
             "weights": [
-              0.5304978705540858,
-              0.3987594021347962,
-              0.07074272731111798
+              0.5322959404947767,
+              0.3968927199912823,
+              0.07081133951394109
             ],
-            "frames": 2295,
+            "frames": 2194,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 40.334,
+          "x": 40.341,
           "speed": -0.8,
           "camera": "onboard-rear",
           "heading": 0,
@@ -2478,18 +2440,18 @@
             "active": true,
             "stations": "start-rear,approach-rear,gate-rear",
             "weights": [
-              0.4812006253106096,
-              0.45213202815402975,
-              0.0666673465353606
+              0.47509231587051476,
+              0.4578718907273698,
+              0.06703579340211563
             ],
-            "frames": 2312,
+            "frames": 2209,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 40.249,
-          "speed": -0.719,
+          "x": 40.251,
+          "speed": -0.721,
           "camera": "onboard-rear",
           "heading": 0,
           "mode": "auto",
@@ -2497,18 +2459,18 @@
             "active": true,
             "stations": "start-rear,approach-rear,gate-rear",
             "weights": [
-              0.5612292387711529,
-              0.3778258270344809,
-              0.06094493419436622
+              0.5601254816320564,
+              0.378839797395842,
+              0.06103472097210145
             ],
-            "frames": 2329,
+            "frames": 2226,
             "ground": true,
             "errors": []
           }
         },
         {
-          "x": 40.176,
-          "speed": -0.638,
+          "x": 40.18,
+          "speed": -0.643,
           "camera": "onboard-rear",
           "heading": 0,
           "mode": "auto",
@@ -2516,9 +2478,142 @@
             "active": true,
             "stations": "start-rear,approach-rear,gate-rear",
             "weights": [
-              0.6281023549340454,
-              0.31692839432296505,
-              0.054969250742989535
+              0.6247644323255156,
+              0.31994352062519393,
+              0.05529204704929044
+            ],
+            "frames": 2241,
+            "ground": true,
+            "errors": []
+          }
+        },
+        {
+          "x": 40.117,
+          "speed": -0.573,
+          "camera": "onboard-rear",
+          "heading": 0,
+          "mode": "auto",
+          "optics": {
+            "active": true,
+            "stations": "start-rear,approach-rear,gate-rear",
+            "weights": [
+              0.6785626101171462,
+              0.27165382664404103,
+              0.04978356323881275
+            ],
+            "frames": 2256,
+            "ground": true,
+            "errors": []
+          }
+        },
+        {
+          "x": 40.061,
+          "speed": -0.51,
+          "camera": "onboard-rear",
+          "heading": 0,
+          "mode": "auto",
+          "optics": {
+            "active": true,
+            "stations": "start-rear,approach-rear,gate-rear",
+            "weights": [
+              0.7225425284139323,
+              0.23265626164491468,
+              0.04480120994115309
+            ],
+            "frames": 2271,
+            "ground": true,
+            "errors": []
+          }
+        },
+        {
+          "x": 40.01,
+          "speed": -0.455,
+          "camera": "onboard-rear",
+          "heading": 0,
+          "mode": "auto",
+          "optics": {
+            "active": true,
+            "stations": "start-rear,approach-rear,gate-rear",
+            "weights": [
+              0.7581424696980781,
+              0.20140344181831596,
+              0.040454088483605904
+            ],
+            "frames": 2286,
+            "ground": true,
+            "errors": []
+          }
+        },
+        {
+          "x": 39.968,
+          "speed": -0.408,
+          "camera": "onboard-rear",
+          "heading": 0,
+          "mode": "auto",
+          "optics": {
+            "active": true,
+            "stations": "start-rear,approach-rear,gate-rear",
+            "weights": [
+              0.7850025442384849,
+              0.17801021957620425,
+              0.0369872361853107
+            ],
+            "frames": 2300,
+            "ground": true,
+            "errors": []
+          }
+        },
+        {
+          "x": 39.928,
+          "speed": -0.364,
+          "camera": "onboard-rear",
+          "heading": 0,
+          "mode": "auto",
+          "optics": {
+            "active": true,
+            "stations": "start-rear,approach-rear,gate-rear",
+            "weights": [
+              0.8081415902028528,
+              0.15798740459611382,
+              0.03387100520103337
+            ],
+            "frames": 2315,
+            "ground": true,
+            "errors": []
+          }
+        },
+        {
+          "x": 39.89,
+          "speed": -0.322,
+          "camera": "onboard-rear",
+          "heading": 0,
+          "mode": "auto",
+          "optics": {
+            "active": true,
+            "stations": "start-rear,approach-rear,gate-rear",
+            "weights": [
+              0.8273963701017595,
+              0.1414169559306499,
+              0.031186673967590495
+            ],
+            "frames": 2331,
+            "ground": true,
+            "errors": []
+          }
+        },
+        {
+          "x": 39.859,
+          "speed": -0.287,
+          "camera": "onboard-rear",
+          "heading": 0,
+          "mode": "auto",
+          "optics": {
+            "active": true,
+            "stations": "start-rear,approach-rear,gate-rear",
+            "weights": [
+              0.8418789594383719,
+              0.12900681099384553,
+              0.02911422956778247
             ],
             "frames": 2346,
             "ground": true,
@@ -2526,8 +2621,8 @@
           }
         },
         {
-          "x": 40.113,
-          "speed": -0.568,
+          "x": 39.829,
+          "speed": -0.253,
           "camera": "onboard-rear",
           "heading": 0,
           "mode": "auto",
@@ -2535,125 +2630,11 @@
             "active": true,
             "stations": "start-rear,approach-rear,gate-rear",
             "weights": [
-              0.6819866192237226,
-              0.2686023141251459,
-              0.049411066651131375
+              0.8540495681850583,
+              0.1186113462512295,
+              0.027339085563712104
             ],
-            "frames": 2363,
-            "ground": true,
-            "errors": []
-          }
-        },
-        {
-          "x": 40.055,
-          "speed": -0.504,
-          "camera": "onboard-rear",
-          "heading": 0,
-          "mode": "auto",
-          "optics": {
-            "active": true,
-            "stations": "start-rear,approach-rear,gate-rear",
-            "weights": [
-              0.7268310441312565,
-              0.2288765133810794,
-              0.04429244248766404
-            ],
-            "frames": 2380,
-            "ground": true,
-            "errors": []
-          }
-        },
-        {
-          "x": 40.004,
-          "speed": -0.448,
-          "camera": "onboard-rear",
-          "heading": 0,
-          "mode": "auto",
-          "optics": {
-            "active": true,
-            "stations": "start-rear,approach-rear,gate-rear",
-            "weights": [
-              0.7623100354993948,
-              0.19776321617722167,
-              0.039926748323383596
-            ],
-            "frames": 2397,
-            "ground": true,
-            "errors": []
-          }
-        },
-        {
-          "x": 39.958,
-          "speed": -0.396,
-          "camera": "onboard-rear",
-          "heading": 0,
-          "mode": "auto",
-          "optics": {
-            "active": true,
-            "stations": "start-rear,approach-rear,gate-rear",
-            "weights": [
-              0.7912453941910494,
-              0.17259628625601361,
-              0.03615831955293696
-            ],
-            "frames": 2414,
-            "ground": true,
-            "errors": []
-          }
-        },
-        {
-          "x": 39.917,
-          "speed": -0.351,
-          "camera": "onboard-rear",
-          "heading": 0,
-          "mode": "auto",
-          "optics": {
-            "active": true,
-            "stations": "start-rear,approach-rear,gate-rear",
-            "weights": [
-              0.8141130794295296,
-              0.15283959503031044,
-              0.03304732554015991
-            ],
-            "frames": 2431,
-            "ground": true,
-            "errors": []
-          }
-        },
-        {
-          "x": 39.88,
-          "speed": -0.311,
-          "camera": "onboard-rear",
-          "heading": 0,
-          "mode": "auto",
-          "optics": {
-            "active": true,
-            "stations": "start-rear,approach-rear,gate-rear",
-            "weights": [
-              0.8320745690924897,
-              0.13740328322561607,
-              0.030522147681894287
-            ],
-            "frames": 2448,
-            "ground": true,
-            "errors": []
-          }
-        },
-        {
-          "x": 39.849,
-          "speed": -0.276,
-          "camera": "onboard-rear",
-          "heading": 0,
-          "mode": "auto",
-          "optics": {
-            "active": true,
-            "stations": "start-rear,approach-rear,gate-rear",
-            "weights": [
-              0.8458698807721197,
-              0.1255947402088589,
-              0.028535379019021544
-            ],
-            "frames": 2465,
+            "frames": 2362,
             "ground": true,
             "errors": []
           }
@@ -2661,16 +2642,16 @@
       ]
     }
   },
-  "browser": "Chrome/158.0.8127.38",
-  "callbacks": 923,
+  "browser": "Chrome/158.0.8127.91",
+  "callbacks": 926,
   "out_of_order_callbacks": 0,
   "identical_timestamps": 0,
-  "composited_frames": 923,
-  "elapsed_s": 18.416336059570312,
+  "composited_frames": 926,
+  "elapsed_s": 18.54044008255005,
   "movie": {
     "file": "onboard-drive.mp4",
-    "sha256": "4d2bd3fa1ed81323560544544a409ef68fcf7306e639b0ff391013b289fb154c",
-    "duration_s": 18.433008,
+    "sha256": "7c0035219855c89a6eb749d00b7e16a2af2c6f92f6001336d614c5f701aa59c5",
+    "duration_s": 18.6,
     "codec": "h264"
   }
 }
