@@ -71,7 +71,11 @@ class TheFolder(unittest.TestCase):
         for name in ("a changed file", "a wrong policy id after the shift", "a type snapshot with one process untyped",
                      "a marker/START mismatch", "a missing run", "a README figure changed", "an address",
                      "a changed journal", "an extra untyped LWFC row in the type snapshot",
-                     "an extra lwfc_probe_t row in the type snapshot", "an extra lwfc_t row in the type snapshot"):
+                     "an extra lwfc_probe_t row in the type snapshot", "an extra lwfc_t row in the type snapshot",
+                     "a number word outside every claim", "a README count written as a word changed",
+                     "a run of results/lwfc-dev-guest named outside every claim", "a guest name that no path or record holds",
+                     "smoke-1 under another push", "smoke-2's untyped root shell refused", "a READY line of lwfc_super",
+                     "the per-role floor text names network/jailroot"):
             self.assertIn(name, {n for n, _, _ in cases})
         for name, changes, reason in cases:
             with self.subTest(name):
@@ -101,23 +105,50 @@ class TheFolder(unittest.TestCase):
     def test_a_digit_outside_every_claim_fails(self):
         readme = (FOLDER / "README.md").read_text(encoding="utf-8")
         digest = self.manifest["push"]["sha256"][:-1] + ("0" if self.manifest["push"]["sha256"][-1] != "0" else "1")
-        for added, flagged in (("See commit 8a62ad5, QNX 8.0 and runs/pilot-shift-a-20261202t061416z/run.json on x86pc.", False),
-                               ("See push 3.", True), ("The VM used 601.0 s.", True), ("Digest `%s`." % digest, True),
-                               ("Digest `%s`." % digest.upper(), True), ("About 94 lines.", True),
-                               ("The pid was 1392669.", True)):
+        figure, name, run, word = ("a figure outside every claim", "is neither a path of this checkout nor a word of the records",
+                                   "names a run of results/lwfc-dev-guest outside every claim", "a number word outside every claim")
+        for added, flagged in (("See commit 8a62ad5, QNX 8.0 and runs/pilot-shift-a-20261202t061416z/run.json on x86pc.", None),
+                               ("The guest booted from `prepared_sha256`, as `loadwise-lwfc-policy-push/1` and `slog2info.txt` say.",
+                                None),
+                               ("See `lwfc-single.secpol` and `p1-single-sshd3-probes-gw-mutable.bin`.", None),
+                               ("See push 3.", figure), ("The VM used 601.0 s.", figure), ("Digest `%s`." % digest, figure),
+                               ("Digest `%s`." % digest.upper(), figure), ("About 94 lines.", figure),
+                               ("The pid was 1392669.", figure), ("The guest rover-8.0.7-v1 was not used.", name),
+                               ("Its schema is loadwise-lwfc-policy-push/2.", name), ("See release/rc4.", name),
+                               ("See results/lwfc-dev-guest smoke-2.", run), ("And control-1.", run),
+                               ("The set started twice.", word), ("Three shifts ran.", word), ("Both ran.", word),
+                               ("The first run.", word), ("A single policy.", word), ("Half of them.", word)):
             changes = check.resummed(self.tree, {check.FOLDER + "/README.md": (readme + "\n" + added + "\n").encode("utf-8")})
             failures = check.run_checks(self.tree.changed(changes)).failures
-            self.assertEqual([line for line in failures if "a figure outside every claim" in line] != [], flagged, added)
-            self.assertEqual([line for line in failures if "a figure outside every claim" not in line], [], added)
+            self.assertEqual(sorted({kind for kind in (figure, name, run, word) for line in failures if kind in line}),
+                             [flagged] if flagged else [], (added, failures))
+            self.assertEqual([line for line in failures if not any(kind in line for kind in (figure, name, run, word))], [],
+                             added)
 
     def test_every_claim_is_in_the_readme(self):
         folder = check.Folder(self.tree)
         rendered = check.claims(check.gather(folder, self.tree, self.manifest))
         readme = (FOLDER / "README.md").read_text(encoding="utf-8")
-        self.assertGreaterEqual(len(rendered), 25)
+        self.assertGreaterEqual(len(rendered), 45)
         for name, claim, error in rendered:
             self.assertIsNone(error, name)
             self.assertIn(claim, readme, name)
+        claims = dict((name, claim) for name, claim, _ in rendered)
+        # the statements the review found wrong, as the records now render them
+        self.assertIn("all three deployed the QNX build that results/lwfc/plan.json registered for those runs", claims["shared"])
+        self.assertEqual(claims["floor-texts"], "Its receipt-bound texts are `lwfc.secpol`, `lwfc-single.secpol` and "
+                                                "`default-permissive.secpol`")
+        self.assertTrue(claims["jailroot"].startswith("none of them names `network/jailroot`"), claims["jailroot"])
+        self.assertIn("`START` line and the `READY` line of each of its six children", claims["snapshot-when"])
+        self.assertIn("no `controller/super.ndjson` of the three runs holds a `READY` line of `lwfc_super`", claims["super-ready"])
+        self.assertIn("without `lwfc-gw-socket.secpol`), io-sock refused lwfc_gw `network/jailroot` (smoke-1)", claims["smoke-1"])
+        self.assertIn("the untyped root shell of smoke-2 read `/dev/lwfc/fleet` (`exit=0`)", claims["smoke-2"])
+
+    def test_a_refit_alone_changes_nothing_the_check_sees(self):
+        """refitted() with no edit passes, so a negative case built on it fails only because of its own edit."""
+        for item in self.manifest["runs"]:
+            changes = check.refitted(self.tree, item["run"])
+            self.assertEqual(check.run_checks(self.tree.changed(changes)).failures, [], item["run"])
 
     def test_the_manifest_names_the_folders(self):
         m = self.manifest

@@ -38,9 +38,13 @@ guest and writes nothing outside a temporary folder.
   * host UTC stamps (push record, policy.json, run.json, check.json) in order along the session, and nothing more;
   * the policy texts that the push compiled: each against the session's manifest, and the policy floor's two texts
     against its compile receipt (results/lwfc-policy/compile-receipt.json);
-  * every figure of README.md: each claim of claims() is rendered from the files and must appear word for word, and a
-    digit outside every claim fails unless it belongs to a name (but no token that looks like a digest in either case),
-    to commit 8a62ad5 or to QNX 8.0, SDP 8.0 or Python 3.12.
+  * every figure of README.md: each claim of claims() is rendered from the files (this folder's, the policy floor's
+    receipt and texts, and results/lwfc-dev-guest's records as check_dev_guest.py reads them) and must appear word for
+    word. Outside every claim a digit fails unless it belongs to commit 8a62ad5, to QNX 8.0, SDP 8.0 or Python 3.12, or
+    to a name (no token that looks like a digest in either case) that is a file or folder of this checkout, the name of
+    a file of this folder, a word of the JSON records the README describes or a tool of TOOLS; a run name of
+    results/lwfc-dev-guest (smoke-N, control-N) fails; and a number word (three, six, both, once, first, ...) fails
+    unless it is part of such a name (lwfc-single.secpol).
 --recheck copies each run folder into a temporary folder (without policy.json, which check_lwfc.py does not read and
 run.json's files_sha256 does not list) and runs runtime/lwfc/check_lwfc.py on the copy, as the evidence job's re-check
 of the registered runs does (scripts/recheck_lwfc_pilots.py, whose functions it reuses unchanged), with the host replay
@@ -88,7 +92,8 @@ SCHEMA = "loadwise-lwfc-policy-shifts/1"
 LABEL = "demonstration, development pilot under a security policy, not registered"
 PLAN = "results/lwfc/plan.json"
 FAULTS = "results/lwfc/faults.json"
-DEV_MANIFEST = "results/lwfc-dev-guest/manifest.json"
+DEV_FOLDER = "results/lwfc-dev-guest"
+DEV_MANIFEST = DEV_FOLDER + "/manifest.json"
 FLOOR_RECEIPT = "results/lwfc-policy/compile-receipt.json"
 TOOL = "runtime/lwfc/policy_shift.py"
 POLICY = "policy.json"
@@ -110,12 +115,28 @@ EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 UTC = re.compile(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ")
 TYPE_DECLARATION = re.compile(r"(?m)^\s*type\s+([A-Za-z_][A-Za-z0-9_]*)\s*;")
 ABILITY_DECLARATION = re.compile(r"(?m)^\s*ability\s+([A-Za-z_][A-Za-z0-9_/]*)\s*;")
-# README: a digit outside every claim is allowed only inside a name (a token that starts with a letter, unless it looks
-# like a digest in either case), commit 8a62ad5 (the registered build's commit) and these product names.
-NAME, HEXLIKE = dev_guest.NAME, dev_guest.HEXLIKE
+DERIVE_TYPE = re.compile(r"(?m)^\s*derive_type\s+(\S+)\s+(\S+)\s+(\S+)\s*;")
+TRAFFIC = "lwfc_traffic"
+# README: a digit outside every claim is allowed only in commit 8a62ad5 (the registered build's commit), in these
+# product names, and in a name (a token that starts with a letter, unless it looks like a digest in either case) that
+# is a file or folder of this checkout, the name of a file of this folder, a word of the JSON records the README
+# describes, or one of these tools. A run name of results/lwfc-dev-guest (smoke-N, control-N) is allowed only inside a
+# claim, which binds what the README says of that run to the session's records.
+NAME, HEXLIKE, RUN_NAME = dev_guest.NAME, dev_guest.HEXLIKE, dev_guest.RUN_NAME
 COMMITS = ("8a62ad5",)
 PRODUCTS = ("QNX 8.0", "SDP 8.0", "Python 3.12")
+TOOLS = ("sha256sum",)
 NUMBER_WORDS = dev_guest.NUMBER_WORDS
+# README: a number word, too, is allowed only inside a claim or inside such a name (lwfc-single.secpol): the cardinals,
+# ordinals, multiplicatives and the like that scripts/check_lwfc_film.py counts in the film's README.
+CARDINALS = ("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
+             "seventeen eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand million "
+             "billion").split()
+README_NUMBER_WORDS = CARDINALS + (
+    "zeros zeroes tens dozen dozens hundreds thousands millions billions first second third fourth fifth sixth seventh "
+    "eighth ninth tenth eleventh twelfth half halves quarter quarters thirds once twice thrice single double triple "
+    "quadruple twofold threefold pair pairs couple both dual").split()
+NUMBER_WORD = re.compile(r"(?i)\b(?:%s)\b" % "|".join(README_NUMBER_WORDS))
 ERRORS = dev_guest.ERRORS
 Bad = dev_guest.Bad
 Report = dev_guest.Report
@@ -141,6 +162,11 @@ def words(items):
 
 def count_word(n):
     return NUMBER_WORDS[n] if 0 <= n < len(NUMBER_WORDS) else str(n)
+
+
+def all_of(n):
+    """'both' for two, 'all three' for three, and so on."""
+    return "both" if n == 2 else "all %s" % count_word(n)
 
 
 def number(value):
@@ -680,9 +706,20 @@ def gather(folder, tree, manifest):
     F["sources"] = [(s["text"], s["path"]) for s in same[0]["sources"]]
     F["compiler"] = same[0]["argv"][:same[0]["argv"].index("-o")]
     F["texts"] = {text: (tree.read(path) or b"").replace(b"\r\n", b"\n").decode("utf-8", "replace") for text, path in F["sources"]}
-    receipt_sources = read_json(tree, FLOOR_RECEIPT).get("sources", {})
-    F["floor_bound"] = all(receipt_sources.get(path, {}).get("sha256_lf") == lf_sha(tree.read(path) or b"")
-                           for text, path in F["sources"] if text in dev_guest.BASE)
+    # the policy floor: every text that its compile receipt binds (runtime/lwfc/policy/), with its LF text and whether
+    # its LF SHA-256 is the bound one
+    F["floor"] = [(path, lf_sha(tree.read(path) or b"") == source.get("sha256_lf"),
+                   (tree.read(path) or b"").replace(b"\r\n", b"\n").decode("utf-8", "replace"))
+                  for path, source in read_json(tree, FLOOR_RECEIPT)["sources"].items()]
+    # the session of results/lwfc-dev-guest, read by its own checker: the push in force at each run, smoke-1's io-sock
+    # rejections, smoke-2's probes and every pidin table
+    dev_folder = dev_guest.Folder(tree)
+    F["dev_manifest"] = dev
+    F["dev"] = dev_guest.gather(dev_folder, tree, dev, dev_guest.load_records(dev_folder, dev, Report()))
+    F["dev_tables"] = [table for run in F["dev"]["runs"].values() for command in run["commands"]
+                       for table in dev_guest.pidin_tables(command.get("stdout", ""))]
+    F["dev_tables"] += dev_guest.pidin_tables(dev_folder.text("checkpoint-a/pidin-types.txt"))
+    F["n_push_records"] = len([name for name in folder.tree.listing(FOLDER) if name.startswith("push/")])
     plan = read_json(tree, PLAN)
     F["plan"] = plan
     F["registered"] = len(dev_guest.registered_runs(tree))
@@ -694,11 +731,55 @@ def gather(folder, tree, manifest):
         receipt, check, policy = folder.json(base + "run.json"), folder.json(base + "check.json"), folder.json(base + POLICY)
         lines = [row["line"] for row in folder.jsonl(base + "controller/super.ndjson")]
         events = dev_guest.lwfc_lines("\n".join(lines))
+        spawned = first_spawns(events)
+        ready = {(e["name"], e["pid"]) for e in events if e["event"] == "READY"}
+        wanted = [(contract.SUPER, policy["pids"]["start_pid"])] + [(role, spawned.get(role)) for role in contract.ROLES]
         runs.append(dict(item=item, receipt=receipt, check=check, policy=policy, events=events,
-                         rows=snapshot_rows(policy["types"]["lines"]), table=snapshot_table(policy["types"]["lines"])[0]))
+                         rows=snapshot_rows(policy["types"]["lines"]), table=snapshot_table(policy["types"]["lines"])[0],
+                         first_marker=next((line for line in lines if policy_shift.MARKER.fullmatch(line)), None),
+                         first_start=next((line for line in lines if is_start(line)), None),
+                         ready_ok=all(role in spawned and (role, spawned[role]) in ready for role in contract.ROLES),
+                         snapshot_problem=snapshot_problem(policy["types"]["lines"], wanted),
+                         slog=folder.text(base + "controller/slog2info.txt"),
+                         own_headers=[pidin_header(folder.text(name)) for name in folder.tree.listing(FOLDER) if
+                                      name.startswith(base + "controller/snapshot-") and name.endswith(".txt")]))
         F["dates"] |= {policy["started_utc"][:10], policy["finished_utc"][:10]}
     F["runs"] = runs
+    F["known"] = record_words(folder, tree, manifest)
     return F
+
+
+def pidin_header(text):
+    """The column names of the `pidin` section of one of run_shift.py's snapshot-*.txt, or None without one."""
+    rows = text.split("\n")
+    at = rows.index("# --- pidin") if "# --- pidin" in rows else None
+    return rows[at + 1].split() if at is not None and at + 1 < len(rows) else None
+
+
+def record_words(folder, tree, manifest):
+    """The names (NAME tokens) of the JSON records the README describes: this folder's manifest.json, push record, and
+    each run's run.json and policy.json, results/lwfc/plan.json and results/lwfc-dev-guest/manifest.json."""
+    found = set()
+    raws = [folder.raw("manifest.json"), folder.raw(manifest["push"]["record"]), tree.read(PLAN), tree.read(DEV_MANIFEST)]
+    for item in manifest["runs"]:
+        raws += [folder.raw("runs/%s/run.json" % item["run"]), folder.raw("runs/%s/%s" % (item["run"], POLICY))]
+    for raw in raws:
+        if raw is not None:
+            found.update(NAME.findall(raw.decode("utf-8", "replace")))
+    return found
+
+
+def known_name(tree, words_, token):
+    """A name that the README may hold outside every claim although it has a digit: a word of the records (words_), a
+    tool of TOOLS, a file or folder of this checkout (from the repository root, from results/ or from this folder) or
+    the name of a file of this folder."""
+    if token in words_ or token in TOOLS:
+        return True
+    rel = token.rstrip("/")
+    for candidate in (rel, "results/" + rel, FOLDER + "/" + rel):
+        if tree.read(candidate) is not None or (tree.root / candidate).is_dir():
+            return True
+    return any(PurePosixPath(name).name == rel for name in tree.listing(FOLDER))
 
 
 def claims(F):
@@ -720,9 +801,34 @@ def claims(F):
     def _():
         return F["label"]
 
+    @claim("title")
+    def _():
+        return "%s development pilots under a QNX security policy" % count_word(len(runs))
+
+    @claim("session")
+    def _():
+        n = F["n_push_records"]
+        return "it pushed %s security polic%s, then ran %s shift%s of" % (
+            count_word(n), "y" if n == 1 else "ies", count_word(len(runs)), "" if len(runs) == 1 else "s")
+
     @claim("registered-runs")
     def _():
         return "the %d registered runs of results/lwfc" % F["registered"]
+
+    @claim("shared")
+    def _():
+        # what the pilots share with the registered runs: the plan-bound shift and fault files, and the registered build
+        bound, build = F["plan"]["registered_sha256"], F["plan"]["registered_build"]
+        files = [r for r in runs if bound.get(r["receipt"]["shift"]["path"]) == r["receipt"]["shift"]["sha256"] and (
+            not r["receipt"]["fault"] or bound.get(FAULTS) == r["receipt"]["fault"]["faults_sha256"])]
+        deployed = [r for r in runs if r["receipt"]["controller"]["build_receipt_sha256"] == build["build_receipt_sha256"]
+                    and sorted(r["receipt"]["controller"]["binaries"]) == sorted(build["elf_sha256"]) and all(
+                        b["local_sha256"] == b["guest_roundtrip_sha256"] == build["elf_sha256"][name]
+                        for name, b in r["receipt"]["controller"]["binaries"].items())]
+        return ("%s of the pilots ran the shift and fault files that those runs ran, and %s deployed the QNX build that "
+                "results/lwfc/plan.json registered for those runs" % (
+                    count_word(len(files)).capitalize(),
+                    all_of(len(runs)) if len(deployed) == len(runs) else "%s of them" % count_word(len(deployed))))
 
     @claim("date")
     def _():
@@ -813,6 +919,49 @@ def claims(F):
                 r["receipt"]["plant"]["steps"], pol["before"]["policy_id"], pol["after"]["policy_id"], pid, typed, len(r["table"])))
         return "\n".join(lines)
 
+    @claim("pids")
+    def _():
+        equal = all(r["policy"]["pids"]["marker_pid"] == r["policy"]["pids"]["start_pid"] for r in runs)
+        first = all(r["policy"]["pids"]["lines"] == [r["first_marker"], r["first_start"]] for r in runs)
+        if equal and first:
+            return ("They are equal in every run, so `on -T` ran `lwfc_super` in place, and both lines are the first such "
+                    "lines of `controller/super.ndjson`")
+        return "They are %sequal in every run, and the lines are %sthe first such lines of `controller/super.ndjson`" % (
+            "" if equal else "not ", "" if first else "not ")
+
+    @claim("snapshot-when")
+    def _():
+        if all(r["ready_ok"] and r["first_start"] and r["policy"]["types"]["all_ready"] is True and
+               r["policy"]["types"]["when"].endswith("before the plant paired") for r in runs):
+            return ("taken in each run after `lwfc_super`'s `START` line and the `READY` line of each of its %s children, "
+                    "and before the plant paired" % count_word(len(contract.ROLES)))
+        return "not taken in every run after the `READY` line of each child and before the plant paired"
+
+    @claim("snapshot-rows")
+    def _():
+        if all(r["snapshot_problem"] is None for r in runs):
+            return ("Its rows are those of `lwfc_super` and of the first process that `lwfc_super` spawned for each role, "
+                    "and no other")
+        return "Its rows are not just those of `lwfc_super` and of the first process that `lwfc_super` spawned for each role"
+
+    @claim("when-text")
+    def _():
+        texts = {r["policy"]["types"]["when"] for r in runs}
+        return "`%s`" % texts.pop() if len(texts) == 1 else "texts that differ between the runs"
+
+    @claim("super-ready")
+    def _():
+        n = sum(1 for r in runs for e in r["events"] if e["event"] == "READY" and e["name"] == contract.SUPER)
+        if n == 0 and all(r["first_start"] for r in runs):
+            return ("`lwfc_super` itself prints a `START` line, and no `controller/super.ndjson` of the %s runs holds a "
+                    "`READY` line of `lwfc_super`" % count_word(len(runs)))
+        return "%d `READY` lines of `lwfc_super` are in the runs' `controller/super.ndjson`" % n
+
+    @claim("list-only")
+    def _():
+        return ("the type snapshots list only the LWFC processes" if all(r["snapshot_problem"] is None for r in runs) else
+                "the type snapshots list more than the LWFC processes")
+
     @claim("files-table")
     def _():
         bound = F["plan"]["registered_sha256"]
@@ -886,6 +1035,13 @@ def claims(F):
             death["name"], death["pid"], "the process the fault killed" if killed_in else "not the process the fault killed",
             respawn["pid"], "in a snapshot" if new_in else "in no snapshot")
 
+    @claim("own-snapshots")
+    def _():
+        headers = [h for r in runs for h in r["own_headers"]]
+        if headers and all(h and "pid" in h and "type" not in h for h in headers):
+            return "run_shift.py's own `pidin` snapshots (`controller/snapshot-*.txt`) print no types"
+        return "run_shift.py's own `pidin` snapshots (`controller/snapshot-*.txt`) do not all lack a type column"
+
     @claim("uid")
     def _():
         ready = [e for r in runs for e in r["events"] if e["event"] == "READY"]
@@ -907,28 +1063,102 @@ def claims(F):
         return "`lwfc-single.secpol` %s, and %s %d LWFC processes of the %s type snapshots are of type `%s`" % (
             what, "all" if typed == processes else "%d of the" % typed, processes, count_word(len(runs)), TYPE)
 
+    @claim("incarnations")
+    def _():
+        r = next(r for r in runs if r["item"]["fault"])
+        c = r["check"]["checks"]
+        n, m = c["journal"]["incarnations"], c["replay"]["incarnations"]
+        ready = sum(1 for e in r["events"] if e["event"] == "READY" and e["name"] == TRAFFIC)
+        if n == m == ready == 2 and c["replay"]["result"] == "MATCH":
+            return "The journal holds both incarnations, and both replay"
+        return "The journal holds %s incarnations of the %s that printed `READY`, and the replay ran %s with `%s`" % (
+            count_word(n), count_word(ready), count_word(m), c["replay"]["result"])
+
+    @claim("refusal")
+    def _():
+        rejections = sum(r["slog"].count("check_ability") for r in runs)
+        errors = sum(1 for r in runs for e in r["events"] if e["event"] == "ERROR")
+        if not rejections and not errors:
+            return ("The runs do not show a refusal by the policy: no `controller/slog2info.txt` holds a `check_ability` "
+                    "line, and no `controller/super.ndjson` an `ERROR` line")
+        return "The runs' records hold %d `check_ability` and %d `ERROR` lines" % (rejections, errors)
+
+    @claim("sshd-type")
+    def _():
+        rules = [(text, m.groups()) for text, _ in F["sources"] for m in DERIVE_TYPE.finditer(F["texts"][text])]
+        if len(rules) == 1 and rules[0][1][1] == "privsep":
+            text, (source, name, new) = rules[0]
+            return ("of the pushed texts only `%s` has a `derive_type` rule, `derive_type %s %s %s;`, by which sshd's "
+                    "privilege separation child takes the type `%s` at each SSH login" % (text, source, name, new, new))
+        return "the pushed texts hold %d `derive_type` rules" % len(rules)
+
+    @claim("dev-untyped")
+    def _():
+        rows = [row for table in F["dev_tables"] for row in table if "lwfc_" not in row[2]]
+        if rows and all(row[1] == UNTYPED for row in rows):
+            return "in every `pidin` capture of results/lwfc-dev-guest the processes outside the LWFC set had no type"
+        return "in the `pidin` captures of results/lwfc-dev-guest %d processes outside the LWFC set had a type" % sum(
+            1 for row in rows if row[1] != UNTYPED)
+
+    @claim("smoke-2")
+    def _():
+        dev = F["dev"]
+        number_ = dev["order"]["in_force"]["smoke-2"]
+        same = next(p for p in F["dev_manifest"]["pushes"] if p["push"] == number_)["sha256"] == push["policy"]["sha256"]
+        _, lines, codes = next(s for s in dev["s2"]["probes"] if s[0] == "untyped root shell")
+        read = any(line.startswith(dev_guest.TABLE_HEADER) for line in lines) and codes.get("exit") == 0
+        return "push %d of results/lwfc-dev-guest, %s, the untyped root shell of smoke-2 %s `/dev/lwfc/fleet` (`exit=%s`)" % (
+            number_, "the file of this push" if same else "another file than this push's", "read" if read else
+            "did not read", codes.get("exit"))
+
+    @claim("smoke-1")
+    def _():
+        dev = F["dev"]
+        number_ = dev["order"]["in_force"]["smoke-1"]
+        p = next(q for q in F["dev_manifest"]["pushes"] if q["push"] == number_)
+        texts = dev_guest.names(p)
+        base = [t for t in texts if t in dev_guest.BASE]
+        addons = [t for t in texts if t not in dev_guest.BASE]
+        without = [t for t, _ in F["sources"] if t not in texts]
+        return ("push %d of results/lwfc-dev-guest (`%s`: the floor's %s with the add-ons %s, without %s), io-sock %s "
+                "lwfc_gw `%s` (smoke-1)" % (
+                    number_, p["policy_id"], " and ".join("`%s`" % t for t in base), words("`%s`" % t for t in addons),
+                    words("`%s`" % t for t in without) if without else "none of this push's texts",
+                    "refused" if dev["s1"]["rejected_before"] else "did not refuse", JAILROOT))
+
+    @claim("floor-texts")
+    def _():
+        return "Its receipt-bound texts are %s" % words("`%s`" % PurePosixPath(path).name for path, _, _ in F["floor"])
+
+    @claim("floor-bound")
+    def _():
+        bound = sum(1 for _, ok, _ in F["floor"] if ok)
+        if bound == len(F["floor"]):
+            return "%s have the LF SHA-256 that results/lwfc-policy/compile-receipt.json binds" % all_of(bound)
+        return "%d of the %d have the LF SHA-256 that results/lwfc-policy/compile-receipt.json binds" % (bound, len(F["floor"]))
+
     @claim("jailroot")
     def _():
-        base = [t for t, _ in F["sources"] if t in dev_guest.BASE]
-        naming = [t for t in base if JAILROOT in F["texts"][t]]
+        floor = [PurePosixPath(path).name for path, _, _ in F["floor"]]
+        naming = [PurePosixPath(path).name for path, _, text in F["floor"] if JAILROOT in text]
+        pushed = [t for t, _ in F["sources"] if t in floor]
+        other = [t for t in floor if t not in pushed]
         gw = F["texts"].get("lwfc-gw-socket.secpol", "")
         declares = JAILROOT in ABILITY_DECLARATION.findall(gw)
         grants = bool(re.search(r"allow\s+%s\s+self:ability\s*\{[^}]*%s" % (TYPE, re.escape(JAILROOT)), gw))
         # Each outcome in its own words, so that no rendering is part of another (the claim is found as a substring).
-        both = " and ".join("`%s`" % t for t in base)
-        if not naming:
-            found = "neither %s names `%s`" % (" nor ".join("`%s`" % t for t in base), JAILROOT)
-        elif len(naming) == len(base):
-            found = "both %s name `%s`" % (both, JAILROOT)
-        else:
-            found = "of %s, only %s names `%s`" % (both, words("`%s`" % t for t in naming), JAILROOT)
-        return "%s; `lwfc-gw-socket.secpol` %s" % (
-            found, "declares it and grants it to `%s`" % TYPE if declares and grants else "does not both declare and grant it")
+        found = ("none of them names `%s`" % JAILROOT if not naming else
+                 "%s of them, %s, name `%s`" % (count_word(len(naming)), words("`%s`" % t for t in naming), JAILROOT))
+        return "%s; this push compiled %s of them, not %s, and `lwfc-gw-socket.secpol` %s" % (
+            found, " and ".join("`%s`" % t for t in pushed), words("`%s`" % t for t in other) if other else "every one",
+            "declares it and grants it to `%s`" % TYPE if declares and grants else "does not both declare and grant it")
 
-    @claim("floor-bound")
+    @claim("addons-not-floor")
     def _():
-        return ("both have the LF SHA-256 that results/lwfc-policy/compile-receipt.json binds" if F["floor_bound"] else
-                "their LF SHA-256 differs from results/lwfc-policy/compile-receipt.json")
+        floor = {path for path, _, _ in F["floor"]}
+        inside = [path for text, path in F["sources"] if text not in dev_guest.BASE and path in floor]
+        return ("They are not part of the policy floor: results/lwfc-policy/compile-receipt.json binds none of them" if not
+                inside else "results/lwfc-policy/compile-receipt.json binds %s" % words(inside))
 
     @claim("kinds")
     def _():
@@ -941,9 +1171,10 @@ def claims(F):
     return out
 
 
-def check_readme(folder, rendered, report):
-    """Each claim word for word; no digit outside a claim, a name, a commit or a product name (a token that looks like a
-    digest in either case is no name)."""
+def check_readme(folder, rendered, report, known=lambda token: False):
+    """Each claim word for word. Outside every claim: a run name of results/lwfc-dev-guest fails; a digit fails unless it
+    belongs to commit 8a62ad5, a product name or a name that known() accepts (a token that looks like a digest in either
+    case is no name); and a number word fails unless it lies inside such a name."""
     try:
         text = folder.text("README.md")
     except Bad as exc:
@@ -953,6 +1184,9 @@ def check_readme(folder, rendered, report):
 
     def cover(start, end):
         covered[start:end] = b"\x01" * (end - start)
+
+    def line(at):
+        return text.count("\n", 0, at) + 1
 
     for name, claim, error in rendered:
         if claim is None:
@@ -969,13 +1203,32 @@ def check_readme(folder, rendered, report):
             cover(m.start(), m.end())
     for m in re.finditer(r"\b(?:%s)\b" % "|".join(COMMITS), text):
         cover(m.start(), m.end())
-    for m in NAME.finditer(text):
-        if not HEXLIKE.fullmatch(m.group()):
+    # a run of results/lwfc-dev-guest only inside a claim, which binds what is said of it to that session's records
+    for m in RUN_NAME.finditer(text):
+        if not all(covered[m.start():m.end()]):
+            report.fail("README", "line %d: %s names a run of results/lwfc-dev-guest outside every claim" % (
+                line(m.start()), m.group()))
+            cover(m.start(), m.end())
+    # a name whose digits no claim, commit or product covers must be a path, a file of this folder, a record's word or a tool
+    names_ = [m for m in NAME.finditer(text) if not HEXLIKE.fullmatch(m.group())]
+    for m in names_:
+        if any(text[i].isdigit() and not covered[i] for i in range(m.start(), m.end())):
+            if not known(m.group()):
+                report.fail("README", "line %d: the name %r is neither a path of this checkout nor a word of the records "
+                            "it describes" % (line(m.start()), m.group()))
             cover(m.start(), m.end())
     for m in re.finditer(r"[0-9]+", text):
         if not all(covered[m.start():m.end()]):
             report.fail("README", "line %d: a figure outside every claim: %r" % (
-                text.count("\n", 0, m.start()) + 1, text[max(0, m.start() - 30):m.end() + 10]))
+                line(m.start()), text[max(0, m.start() - 30):m.end() + 10]))
+    # a number word only inside a claim, or inside a longer name that known() accepts (lwfc-single.secpol)
+    for m in NUMBER_WORD.finditer(text):
+        if all(covered[m.start():m.end()]):
+            continue
+        inside = next((n for n in names_ if n.start() <= m.start() and m.end() <= n.end() and n.group() != m.group()), None)
+        if inside is None or not known(inside.group()):
+            report.fail("README", "line %d: a number word outside every claim: %r" % (
+                line(m.start()), text[max(0, m.start() - 30):m.end() + 10]))
 
 
 # --------------------------------------------------------------------------------------------------------- --check
@@ -1011,7 +1264,7 @@ def run_checks(tree):
     except (Bad,) + ERRORS as exc:
         report.fail("README", "the figures cannot be read from the files: %s: %s" % (type(exc).__name__, exc))
     else:
-        check_readme(folder, claims(figures), report)
+        check_readme(folder, claims(figures), report, lambda token: known_name(tree, figures["known"], token))
     return report
 
 
@@ -1132,6 +1385,34 @@ def resummed(tree, changes):
     return {**changes, FOLDER + "/" + SUMS: "".join(lines).encode("ascii")}
 
 
+def refitted(tree, run, run_edit=None, check_edit=None, files=None, policy_edit=None):
+    """Changes that edit a run's files, run.json, check.json or policy.json and make run.json files_sha256, policy.json's
+    digests of run.json and check.json and SHA256SUMS fit them, so that only the check aimed at can fail (with no edit,
+    the changes only re-serialise the three JSON records, and the folder still passes)."""
+    folder, base = Folder(tree), "runs/%s/" % run
+    changes = {}
+    receipt = json.loads(json.dumps(folder.json(base + "run.json")))
+    for name, edit in (files or {}).items():
+        new = edit(folder.raw(base + name))
+        changes[FOLDER + "/" + base + name] = new
+        if new is not None and name in receipt.get("files_sha256", {}):
+            receipt["files_sha256"][name] = sha(new)
+    if run_edit:
+        run_edit(receipt)
+    run_raw = (json.dumps(receipt, indent=2) + "\n").encode("utf-8")
+    check = json.loads(json.dumps(folder.json(base + "check.json")))
+    if check_edit:
+        check_edit(check)
+    check_raw = (json.dumps(check, indent=2) + "\n").encode("utf-8")
+    record = json.loads(json.dumps(folder.json(base + POLICY)))
+    if policy_edit:
+        policy_edit(record)
+    record["run"].update(sha256=sha(run_raw), check_sha256=sha(check_raw))
+    changes.update({FOLDER + "/" + base + "run.json": run_raw, FOLDER + "/" + base + "check.json": check_raw,
+                    FOLDER + "/" + base + POLICY: (json.dumps(record, indent=1) + "\n").encode("utf-8")})
+    return resummed(tree, changes)
+
+
 def negative_cases(tree):
     """[(name, changes, the reason the check must name)]. Each change is made on an in-memory copy."""
     folder = Folder(tree)
@@ -1210,6 +1491,51 @@ def negative_cases(tree):
         def edit(p):
             p["types"]["lines"].append(" 4000000 %-16s %s" % (kind, path_))
         return edit
+
+    def fitted(run, **edits):
+        return refitted(tree, run, **edits)
+
+    def insert_after(test, new_row):
+        def edit(raw):
+            rows = raw.decode("utf-8").split("\n")
+            at = next(i for i, row in enumerate(rows) if test(row))
+            return "\n".join(rows[:at + 1] + [new_row(rows[at])] + rows[at + 1:]).encode("utf-8")
+        return edit
+
+    def super_ready(row):
+        """lwfc_super's START line as a READY line of lwfc_super."""
+        data = json.loads(row)
+        data["line"] = re.sub(r" START (lwfc_super \d+) .*", r" READY \1 uid=0", data["line"])
+        return json.dumps(data)
+
+    def pidin_type_column(raw):
+        rows = raw.decode("utf-8").split("\n")
+        at = rows.index("# --- pidin") + 1
+        rows[at] = rows[at].replace(" tid ", " type ", 1)
+        return "\n".join(rows).encode("utf-8")
+
+    def dev_file(name, edit):
+        """A file of results/lwfc-dev-guest changed in memory (its own SHA256SUMS is check_dev_guest.py's business)."""
+        return {DEV_FOLDER + "/" + name: edit(tree.read(DEV_FOLDER + "/" + name))}
+
+    def dev_jsonl(name, index, edit):
+        def change(raw):
+            rows = [json.loads(row) for row in raw.decode("utf-8").splitlines() if row.strip()]
+            edit(rows[index])
+            return "".join(json.dumps(row) + "\n" for row in rows).encode("utf-8")
+        return dev_file(name, change)
+
+    def dev_manifest(edit):
+        def change(raw):
+            data = json.loads(raw)
+            edit(data)
+            return (json.dumps(data, indent=1) + "\n").encode("utf-8")
+        return dev_file("manifest.json", change)
+
+    def smoke_1_after(m):
+        """The timeline with push 4 in force when smoke-1 started."""
+        at = next(i for i, e in enumerate(m["timeline"]) if e.get("event") == "run" and e.get("run") == "smoke-1")
+        m["timeline"][at - 1] = {"event": "push", "push": 4}
 
     def unordered(p):
         p["policy"]["after"]["host_utc"] = "2026-01-01T00:00:00Z"
@@ -1390,6 +1716,44 @@ def negative_cases(tree):
          "README: claim uid is not in README.md"),
         ("a README without its label", text("README.md", LABEL, LABEL.replace("not registered", "registered")),
          "README: claim label is not in README.md"),
+        # number words, names with digits and the runs of results/lwfc-dev-guest in the README
+        ("a number word outside every claim", text("README.md", "The `-U` path of `lwfc_super` was not exercised.",
+                                                   "The `-U` path of `lwfc_super` was not exercised; the set started twice."),
+         "a number word outside every claim"),
+        ("a README count written as a word changed", text("README.md", "each of its six children", "each of its five children"),
+         "README: claim snapshot-when is not in README.md"),
+        ("a run of results/lwfc-dev-guest named outside every claim", text(
+            "README.md", "keep root's default abilities", "keep root's default abilities (smoke-2)"),
+         "smoke-2 names a run of results/lwfc-dev-guest outside every claim"),
+        ("a guest name that no path or record holds", text("README.md", "rover-8.0.6-v1", "rover-8.0.7-v1"),
+         "the name 'rover-8.0.7-v1' is neither a path of this checkout nor a word of the records"),
+        ("a schema that no record holds", text("README.md", "loadwise-lwfc-policy-push/1", "loadwise-lwfc-policy-push/2"),
+         "the name 'loadwise-lwfc-policy-push/2' is neither a path of this checkout nor a word of the records"),
+        # the statements of the README that the claims bind to the records
+        ("a pilot that deployed another build", fitted(full, run_edit=lambda r: r["controller"]["binaries"]["lwfc_gw"].update(
+            local_sha256="0" * 64)), "README: claim shared is not in README.md"),
+        ("a READY line of lwfc_super", fitted(smoke, files={"controller/super.ndjson": insert_after(
+            lambda row: " START lwfc_super " in row, super_ready)}), "README: claim super-ready is not in README.md"),
+        ("a journal of one incarnation", fitted(faulted, check_edit=lambda c: c["checks"]["journal"].update(incarnations=1)),
+         "README: claim incarnations is not in README.md"),
+        ("a check_ability line in a run's slog2", fitted(full, files={"controller/slog2info.txt": lambda raw: raw + (
+            b"Dec 02 06:20:00.000 io_sock check_ability: client pid=2297890 rejected for ability=network/jailroot\n")}),
+         "README: claim refusal is not in README.md"),
+        ("a run_shift.py snapshot with a type column", fitted(full, files={"controller/snapshot-t000500.txt": pidin_type_column}),
+         "README: claim own-snapshots is not in README.md"),
+        ("a derive_type rule in another pushed text", {
+            "runtime/lwfc/image/policy/lwfc-probes.secpol": tree.read("runtime/lwfc/image/policy/lwfc-probes.secpol") +
+            b"derive_type default probe lwfc_probe_t;\n"}, "README: claim sshd-type is not in README.md"),
+        ("the per-role floor text names network/jailroot", {"runtime/lwfc/policy/lwfc.secpol": tree.read(
+            "runtime/lwfc/policy/lwfc.secpol") + b"allow lwfc_gw_t self:ability { network/jailroot };\n"},
+         "README: claim jailroot is not in README.md"),
+        ("smoke-1 under another push", dev_manifest(smoke_1_after), "README: claim smoke-1 is not in README.md"),
+        ("smoke-2's untyped root shell refused", dev_jsonl("smoke-2/commands.jsonl", 1, lambda c: c.update(
+            stdout=c["stdout"].replace("exit=0", "exit=1", 1))), "README: claim smoke-2 is not in README.md"),
+        ("a typed system process in a pidin capture of results/lwfc-dev-guest", dev_file(
+            "checkpoint-a/pidin-types.txt", lambda raw: raw.replace(b" -                /proc/boot/procnto",
+                                                                    b" sshd_privsep_t   /proc/boot/procnto", 1)),
+         "README: claim dev-untyped is not in README.md"),
     ]
 
 
