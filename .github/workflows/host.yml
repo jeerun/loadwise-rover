@@ -452,10 +452,12 @@ jobs:
           # against operator_ui/check_factory_control.mjs; --negative requires each tampered in-memory copy to fail. This
           # job checks out depth 1, so the film's build commit is not in the clone: the two provenance steps are skipped
           # and the report says why. The unit test needs only HEAD. The film itself, its captions and the edit's digests
-          # are checked by the kit step (lwfc_film_evidence); scripts/capture_lwfc_edit.py --check needs ffmpeg and
-          # ffprobe and does not run in CI.
+          # are also checked by the kit step (lwfc_film_evidence). scripts/capture_lwfc_edit.py --check without --ffmpeg
+          # re-hashes the film and captions against the receipt and re-reads the 103 figures from their files, with the
+          # standard library alone; its media probes (ffmpeg and ffprobe) run only on a workstation with --ffmpeg.
           python -m scripts.check_lwfc_film --check --negative
           python -m unittest -v scripts.test_check_lwfc_film
+          python -m scripts.capture_lwfc_edit --check
       - name: Verify the offline page sweep, the five-minute judge path and the published-release record
         run: |
           # The Factory Control page replays a recorded LWFC guest run; its browser check compared it with the run's raw files.

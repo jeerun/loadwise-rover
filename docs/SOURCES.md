@@ -235,7 +235,7 @@ Read in a browser on December 1, 2026 (QNX SDP 8.0 documentation; the first page
 
 ## QNX references for the LWFC security policy floor · read 2026-12-01
 
-Read on December 1, 2026 in the help installed with the QNX SDP 8.0 on the build host, and in its `mkqnximage` option script; the links give the same pages on qnx.com. Each line states what the project took from the page. Nothing from the SDP is copied into the repository.
+Read on December 1, 2026 in the help installed with the QNX SDP 8.0 on the build host, and in its `mkqnximage` option script; the links are the qnx.com paths of those pages and were not opened online. Each line states what the project took from the page. Nothing from the SDP is copied into the repository.
 
 - **Abilities.** `channel_connect`, `pathspace`, `mem_lock`, `priority`, `settypeid`, `io` and `high_resolution_timer` are privileged, and so are `signal` and the `xprocess_*` abilities. `public_channel`, `spawn` and `pgrp` are not. What each one covers:
   - `channel_connect`: connecting to another process's channel whose type ID is not 0.
@@ -244,11 +244,11 @@ Read on December 1, 2026 in the help installed with the QNX SDP 8.0 on the build
   - `settypeid`: a type identifier given to `posix_spawn()`.
   - `io`: I/O privileges through `ThreadCtl()`.
   - `high_resolution_timer`: a timer tolerance between 0 and the clock period.
-  - `signal` and `xprocess_*`: apply only to processes of another user ID.
+  - `signal`: sending signals (`kill()`, `sigqueue()`) to a process of another user ID. `xprocess_debug`, `xprocess_mem_read` and `xprocess_query`: opening the `/proc/<pid>` files of a process of another user ID. The page gives `xprocess_able`, and the `ThreadCtlExt()` and clock and timer uses of `signal`, `xprocess_debug` and `xprocess_query`, for any other process, with no user-ID condition.
   - io-sock's `network/privport`: binding a privileged port.
   [Abilities, System Security Guide](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.security.system/topic/manual/abilities.html)
 - **The policy language.** Types, ability grants (to root only unless `nonroot` is given), `channel connect` rules, `allow_attach` with an optional file-type prefix such as `mount:`, `allow_link` and `derive_type`. [Security policy language](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.security.system/topic/manual/secpol_language.html)
-- **Untyped processes.** There is no default security policy. Processes started from the IFS start-up script appear to have type ID 0 and keep only the abilities that the OS assigns by default. A channel has the type of the process that creates it. [Using security policies](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.security.system/topic/manual/using_security_policies.html)
+- **Untyped processes.** There is no default security policy. Processes started from the IFS start-up script appear to have type ID 0 and keep only the abilities that the OS assigns by default. By default a channel has the type of the process that creates it; an `allow_attach` rule can give a channel attached to a path another type. [Using security policies](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.security.system/topic/manual/using_security_policies.html)
 - **The tools.** `secpolcompile` runs on the host. Its `-m` option makes a mutable policy that can be pushed more than once; without it the policy is immutable. `secpolpush` puts a compiled policy into effect, and the policy must be at `/proc/boot/secpol.bin`. `secpol -Q` queries the current policy identifier. `on -T` starts a process with a type. [secpolcompile](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/s/secpolcompile.html) · [secpolpush](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/s/secpolpush.html) · [secpol](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/s/secpol.html) · [on](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/o/on.html)
 - **A policy pushed after boot.** The `secpolmonitor` example compiles a policy after the system boots and installs it with `secpolpush`. Its rules include `type default; allow_attach default /...; allow_link default /...;`. [secpolmonitor](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/s/secpolmonitor.html)
 - **The image option.** The SDP's `mkqnximage` option script `opt_secpol` adds `secpol` and `secpolpush` to the image, and a `secpolpush` to its start, only when `--secpol` is not `no`. This was read from the installed script `host/common/mkqnximage/opt_scripts/opt_secpol`, not from a web page.
@@ -272,6 +272,8 @@ Read on December 1, 2026 in the help installed with the QNX SDP 8.0 on the build
   [procnto](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/p/procnto.html)
 - **/proc.** A process of the same user ID with POSIX access has unrestricted access to another process's `/proc` files. Root has unrestricted POSIX access but needs abilities for processes of other user IDs, and the `xprocess_*` abilities grant that access selectively. [Controlling processes via the /proc filesystem](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.prog/topic/process_proc_filesystem.html) · [The /proc filesystem](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.security.system/topic/manual/proc_directory.html)
 - **A name rule without a prefix.** The minimum rules for `secpolgenerate` on a secure system attach `/dev/name/local/_tracelog` with no file-type prefix. [System monitoring using secpolgenerate](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.security.system/topic/manual/using_secpolgenerate_secure_system.html)
+
+*Earlier text of three passages of this section (pushed at `ed6c9d0`, corrected against the local pages after an independent review):* "the links give the same pages on qnx.com"; "`signal` and `xprocess_*`: apply only to processes of another user ID."; "A channel has the type of the process that creates it."
 
 ## QNX references for the LWFC policy development guest · read 2026-12-01 and 2026-12-02
 

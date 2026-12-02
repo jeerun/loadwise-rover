@@ -17,7 +17,7 @@ For the duration of the run the tool replaces `guest.Stream` with a wrapper that
 
 ## Command
 
-Only the orchestrator runs it, as the single owner of the guest session. The guest must run with a policy pushed by `runtime/lwfc/lwfc_image.py push` (branch `lwfc/policy-image`), and `build/gcc_ntox86_64/lwfc/` must hold the QNX build that run_shift.py deploys.
+Only the orchestrator runs it, as the single owner of the guest session. The guest must run with a policy pushed by `runtime/lwfc/lwfc_image.py push`, and `build/gcc_ntox86_64/lwfc/` must hold the QNX build that run_shift.py deploys.
 
 ```sh
 python -m runtime.lwfc.policy_shift --owner-config <dev guest operator-local.json> --shift <shift file> [--expect-policy-id 2e60b298] [--type lwfc_t] [other run_shift.py arguments]
@@ -26,7 +26,7 @@ python -m runtime.lwfc.policy_shift --owner-config <dev guest operator-local.jso
 - Run it first with `--dry-run`. The dry run makes every check that needs no guest (the refusals before any guest contact, below), prints every step and contacts nothing.
 - `<dev guest operator-local.json>` is the owner configuration that `lwfc_image.py pin` wrote into the session folder `lwfc-policy-dev-v1`.
 - `<shift file>` is any shift that run_shift.py accepts, for example the smoke shift `tests/lwfc/shift_smoke.json` or `results/lwfc/shift-a.json`.
-- `2e60b298` is the policy id that `secpol -Q` printed after the last push of the orchestrator's policy session: `result.policy_id` of the push record `results/lwfc-dev-guest/pushes/push-p1-single-sshd3-probes-gw-mutable-20261202t002138z.json` (schema `loadwise-lwfc-policy-push/1`), which branch `lwfc/policy-image` adds. `tests/test_lwfc_policy_shift.py` compares the two whenever that record is in the checkout. Give the id of the policy in force. The tool refuses to start the shift when `secpol -Q` reports a different id.
+- `2e60b298` is the policy id that `secpol -Q` printed after the last push of the orchestrator's policy session: `result.policy_id` of the push record `results/lwfc-dev-guest/pushes/push-p1-single-sshd3-probes-gw-mutable-20261202t002138z.json` (schema `loadwise-lwfc-policy-push/1`). `tests/test_lwfc_policy_shift.py` compares the two whenever that record is in the checkout. *Earlier text (on branch `lwfc/policy-shift`, before the tool and the record were merged into `release/rc3`):* this file named the branch `lwfc/policy-image` after `lwfc_image.py push` and after the push record. Give the id of the policy in force. The tool refuses to start the shift when `secpol -Q` reports a different id.
 - run_shift.py refuses a guest run when the host monotonic clock is too coarse. The tool applies the same rule before any guest contact, and its message names the remedy. `--allow-coarse-clock` is for development only; run.json records the clock.
 
 ## What it does and records

@@ -38,8 +38,8 @@ user, priorities, UDP port and lockdown are checked as well. The negative cases 
 policy text and of the sources and require the check to name each change.
 
 Two parts need more than the sources:
-  * results/lwfc-policy/ (the compile receipt and the README) is outside the sparse checkout of CI's core job, so
-    those checks are skipped where the folder is absent;
+  * results/lwfc-policy/ (the compile receipt and the README) is in the sparse checkout of CI's core job since
+    release/rc3 (it was outside it before); those checks are skipped where the folder is absent;
   * the compile checks need the QNX SDP 8.0 secpolcompile and its licence; they are skipped where the tool is absent
     (GitHub CI has no SDP). They compile every variant twice, comparing the outputs with each other and the receipt,
     and repeat the compiler probes whose results the receipt records.
