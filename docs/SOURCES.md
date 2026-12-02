@@ -232,3 +232,52 @@ Read in a browser on December 1, 2026 (QNX SDP 8.0 documentation; the first page
 
 - **System processes.** Every OS service runs as a standard process except those of procnto, which the page calls "the mandatory microkernel/process manager module". The page lists a native network manager and TCP/IP among such services and says device drivers can be started and stopped as standard processes. The film labels `procnto-smp-instr` as the microkernel and process manager and says that even the network stack is an ordinary process. [QNX 8.0 System Architecture: System processes](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.sys_arch/topic/intro_System_processes.html)
 - **io-sock.** The page belongs to the High-Performance Networking Stack (io-sock) User's Guide and calls it "the io-sock networking stack": the `io-sock` command starts it, creates `/dev/socket`, and loads network drivers. The film labels the `io-sock` process in `pidin` as the QNX networking stack. [QNX 8.0 io-sock: Starting io-sock and Driver Management](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.io_sock/topic/start_io-sock.html)
+
+## QNX references for the LWFC security policy floor · read 2026-12-01
+
+Read on December 1, 2026 in the help installed with the QNX SDP 8.0 on the build host, and in its `mkqnximage` option script; the links give the same pages on qnx.com. Each line states what the project took from the page. Nothing from the SDP is copied into the repository.
+
+- **Abilities.** `channel_connect`, `pathspace`, `mem_lock`, `priority`, `settypeid`, `io` and `high_resolution_timer` are privileged, and so are `signal` and the `xprocess_*` abilities. `public_channel`, `spawn` and `pgrp` are not. What each one covers:
+  - `channel_connect`: connecting to another process's channel whose type ID is not 0.
+  - `pathspace`: registering names with `resmgr_attach()`.
+  - `priority`: a priority above the unprivileged range.
+  - `settypeid`: a type identifier given to `posix_spawn()`.
+  - `io`: I/O privileges through `ThreadCtl()`.
+  - `high_resolution_timer`: a timer tolerance between 0 and the clock period.
+  - `signal` and `xprocess_*`: apply only to processes of another user ID.
+  - io-sock's `network/privport`: binding a privileged port.
+  [Abilities, System Security Guide](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.security.system/topic/manual/abilities.html)
+- **The policy language.** Types, ability grants (to root only unless `nonroot` is given), `channel connect` rules, `allow_attach` with an optional file-type prefix such as `mount:`, `allow_link` and `derive_type`. [Security policy language](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.security.system/topic/manual/secpol_language.html)
+- **Untyped processes.** There is no default security policy. Processes started from the IFS start-up script appear to have type ID 0 and keep only the abilities that the OS assigns by default. A channel has the type of the process that creates it. [Using security policies](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.security.system/topic/manual/using_security_policies.html)
+- **The tools.** `secpolcompile` runs on the host. Its `-m` option makes a mutable policy that can be pushed more than once; without it the policy is immutable. `secpolpush` puts a compiled policy into effect, and the policy must be at `/proc/boot/secpol.bin`. `secpol -Q` queries the current policy identifier. `on -T` starts a process with a type. [secpolcompile](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/s/secpolcompile.html) · [secpolpush](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/s/secpolpush.html) · [secpol](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/s/secpol.html) · [on](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/o/on.html)
+- **A policy pushed after boot.** The `secpolmonitor` example compiles a policy after the system boots and installs it with `secpolpush`. Its rules include `type default; allow_attach default /...; allow_link default /...;`. [secpolmonitor](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/s/secpolmonitor.html)
+- **The image option.** The SDP's `mkqnximage` option script `opt_secpol` adds `secpol` and `secpolpush` to the image, and a `secpolpush` to its start, only when `--secpol` is not `no`. This was read from the installed script `host/common/mkqnximage/opt_scripts/opt_secpol`, not from a web page.
+- **Names and connections.**
+  - `name_attach()` registers a name under `/dev/name/local/`. That path space needs no `PROCMGR_AID_PATHSPACE`, but a public channel needs `PROCMGR_AID_PUBLIC_CHANNEL`.
+  - `ConnectAttach()` fails with `EPERM` when the channel is private or the process lacks `PROCMGR_AID_CHANNEL_CONNECT`.
+
+  [name_attach()](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/n/name_attach.html) · [ConnectAttach()](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/c/connectattach.html)
+- **Types and abilities at spawn.**
+  - A child that gets its type by inheritance also inherits its parent's procmgr abilities.
+  - `posix_spawnattr_settypeid()` resets them to those the policy gives the type.
+  - `secpol_posix_spawnattr_settypeid()` derives the child's type from the parent's type and a name.
+  - A `procmgr_ability()` change is not inherited across a spawn by default (`PROCMGR_AOP_INHERIT_NO`).
+
+  [posix_spawnattr_settypeid()](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/p/posix_spawnattr_settypeid.html) · [secpol_posix_spawnattr_settypeid()](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.security.system/topic/secpol_posix_spawnattr_settypeid.html) · [procmgr_ability()](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/p/procmgr_ability.html)
+- **procnto.**
+  - `-P` sets the upper end of the unprivileged priority range; above it a process needs `PROCMGR_AID_PRIORITY`.
+  - With the default `-bl`, a `procmgr_ability()` call on a locked ability does not fail.
+  - `-d` and `-u` set the file-creation masks of the `/proc/<pid>` files.
+
+  [procnto](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/p/procnto.html)
+- **/proc.** A process of the same user ID with POSIX access has unrestricted access to another process's `/proc` files. Root has unrestricted POSIX access but needs abilities for processes of other user IDs, and the `xprocess_*` abilities grant that access selectively. [Controlling processes via the /proc filesystem](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.prog/topic/process_proc_filesystem.html) · [The /proc filesystem](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.security.system/topic/manual/proc_directory.html)
+- **A name rule without a prefix.** The minimum rules for `secpolgenerate` on a secure system attach `/dev/name/local/_tracelog` with no file-type prefix. [System monitoring using secpolgenerate](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.security.system/topic/manual/using_secpolgenerate_secure_system.html)
+
+## QNX references for the LWFC policy development guest · read 2026-12-01 and 2026-12-02
+
+Read on December 1 and 2, 2026 in the help installed with the QNX SDP 8.0 on the build host, while the policy development guest `loadwise-lwfc-dev` was set up; the links are the qnx.com paths of those pages and were not opened online. Each line states what the project took from the page. Nothing from the SDP is copied into the repository.
+
+- **sshd under a policy.** With a security policy in force, sshd's privilege-separation child switches to a type derived from sshd's own type with the rule `derive_type sshd_type privsep new_type`. The development guest's sshd add-on (`runtime/lwfc/image/policy/sshd-privsep.secpol`) derives that type from `default`, the type of sshd on a `--secpol=no` image. [sshd](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/s/sshd.html)
+- **Changing a process's type.** `procmgr_set_type_id()` fails with `ESECTYPEINVAL` for a type that is not the source type of at least one `allow`, `allow_attach` or `allow_link` rule, and after the change the process's abilities are entirely those its policy type grants. That is why the add-on gives the derived type one rule and the `setgid` and `setuid` abilities for the image's sshd user. [procmgr_set_type_id()](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/p/procmgr_set_type_id.html)
+- **Connecting to typed channels.** By default a process of any type may connect only to channels of type `default`, and a custom ability must be declared in the policy before a rule can grant it. [Security policy language](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.security.system/topic/manual/secpol_language.html)
+- **io-sock's abilities.** io-sock's privileged operations are protected by procmgr abilities, preferably configured by the system integrator's security policy; the abilities page lists `network/privport`, `network/rawsocket`, `network/reuseport`, `network/ipsec` and `network/admin`. The ability `network/jailroot`, which the guest's io-sock required for `lwfc_gw`'s socket, is not on that page: its name comes from io-sock's own log lines on the guest (`results/lwfc-dev-guest/smoke-1/commands.jsonl` and `smoke-2/slog2info.txt.gz`). [Privilege control, io-sock](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.io_sock/topic/overview_Abilities.html) · [Abilities, System Security Guide](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.security.system/topic/manual/abilities.html)
