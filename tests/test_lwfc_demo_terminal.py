@@ -935,10 +935,10 @@ class PolicyVariant(unittest.TestCase):
         self.assertEqual((probe["exit"], probe["expectation_met"]), (1, True))
         self.assertEqual(steps["6b"]["detail"]["commands"][0]["exit"], 0)
         self.assertTrue(all(s["ok"] for s in steps.values()))
-        self.assertEqual(r["processes"]["security_type"], "lwfc_super_t")
+        self.assertEqual(r["processes"]["security_type"], "lwfc_t")
         cmds = [x["text"] for x in records(self.folder) if x["stream"] == "cmd"]
-        self.assertTrue(any("exec on -T lwfc_super_t ./lwfc_super --run-id demo-policy-standin" in c for c in cmds))
-        typed = [x["text"] for x in records(self.folder) if x["stream"] == "out" and " lwfc_super_t " in x["text"]]
+        self.assertTrue(any("exec on -T lwfc_t ./lwfc_super --run-id demo-policy-standin" in c for c in cmds))
+        typed = [x["text"] for x in records(self.folder) if x["stream"] == "out" and " lwfc_t " in x["text"]]
         self.assertTrue(typed, "pidin -f a_n rows")
 
     def test_the_start_pid_is_used_when_on_runs_lwfc_super_as_a_child(self):
