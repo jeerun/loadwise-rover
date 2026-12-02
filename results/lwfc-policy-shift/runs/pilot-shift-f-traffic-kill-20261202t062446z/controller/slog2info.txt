@@ -1,0 +1,45 @@
+Dec 02 06:24:48.878                   lwfc.3424285                super*     0  lwfc_super 3424285 supervises run pilot-shift-f-traffic-kill-20261202t062446z (RR30)
+Dec 02 06:24:48.878                   lwfc.3424285                super      0  spawned lwfc_traffic as pid 3436574 at SCHED_RR 22 (attempt 1)
+Dec 02 06:24:48.879                   lwfc.3424285                super      0  spawned lwfc_cell.door_f as pid 3436575 at SCHED_RR 20 (attempt 1)
+Dec 02 06:24:48.879                   lwfc.3424285                super      0  spawned lwfc_cell.lift_w as pid 3436576 at SCHED_RR 20 (attempt 1)
+Dec 02 06:24:48.883                   lwfc.3436575               door_f*     0  process 3436575 stays root with its abilities denied and locked
+Dec 02 06:24:48.883                   lwfc.3436575               door_f      0  lwfc_cell.door_f 3436575 ready (RR20), 20 ms period
+Dec 02 06:24:48.883                   lwfc.3436576               lift_w*     0  process 3436576 stays root with its abilities denied and locked
+Dec 02 06:24:48.883                   lwfc.3436576               lift_w      0  lwfc_cell.lift_w 3436576 ready (RR20), 20 ms period
+Dec 02 06:24:48.887                   lwfc.3436574              traffic*     0  process 3436574 stays root with its abilities denied and locked
+Dec 02 06:24:48.887                   lwfc.3436574              traffic      0  lwfc_traffic 3436574 ready (RR22): 0 journal lines recovered, incarnation 1
+Dec 02 06:24:48.888                   lwfc.3424285                super      0  spawned lwfc_cell.conveyor_b as pid 3436577 at SCHED_RR 18 (attempt 1)
+Dec 02 06:24:48.889                   lwfc.3424285                super      0  spawned lwfc_gw as pid 3436578 at SCHED_RR 15 (attempt 1)
+Dec 02 06:24:48.891                   lwfc.3424285                super      0  spawned lwfc_statusd as pid 3436579 at SCHED_RR 10 (attempt 1)
+Dec 02 06:24:48.891                   lwfc.3436574              traffic      0  devctl 0x318 from pid 3424285 answered ENOSYS
+Dec 02 06:24:48.891                   lwfc.3436574              traffic      0  refused a system message: type 0x106, 16 bytes from pid 3424285 (1 refused so far)
+Dec 02 06:24:49.328                   lwfc.3436575               door_f      0  lwfc_cell.door_f: UNKNOWN -> CLOSED (SENSED)
+Dec 02 06:24:49.328                   lwfc.3436576               lift_w      0  lwfc_cell.lift_w: UNKNOWN -> HOME_LOCKED (SENSED)
+Dec 02 06:24:50.333                   lwfc.3436574              traffic      0  operator line from pid 3436579: 'ORDER F01 dispatch shipping case' -> ACCEPTED QUEUED
+Dec 02 06:24:51.334                   lwfc.3436574              traffic      0  operator line from pid 3436579: 'ORDER F02 conveyor dispatch case' -> ACCEPTED QUEUED
+Dec 02 06:24:52.335                   lwfc.3436574              traffic      0  operator line from pid 3436579: 'ORDER F03 packing shipping pallet' -> ACCEPTED QUEUED
+Dec 02 06:24:53.337                   lwfc.3436574              traffic      0  operator line from pid 3436579: 'ORDER F04 storage packing pallet' -> ACCEPTED QUEUED
+Dec 02 06:24:53.665                   lwfc.3436575               door_f      0  lwfc_cell.door_f: CLOSED -> OPENING (DEMAND_OPEN)
+Dec 02 06:24:56.739                   lwfc.3436575               door_f      0  lwfc_cell.door_f: OPENING -> OPEN_LOCKED (OPEN)
+Dec 02 06:25:07.222                   lwfc.3436575               door_f      0  lwfc_cell.door_f: OPEN_LOCKED -> CLOSING (DEMAND_CLOSE)
+Dec 02 06:25:10.259                   lwfc.3436575               door_f      0  lwfc_cell.door_f: CLOSING -> CLOSED (CLOSED)
+Dec 02 06:25:14.380                   lwfc.3424285                super      0  lwfc_traffic (pid 3436574) ended with signal:9 after 25501 ms
+Dec 02 06:25:14.382                   lwfc.3436575               door_f      0  lwfc_cell.door_f: report to lwfc_traffic failed (errno 9); keeping the last adopted demand
+Dec 02 06:25:14.384                   lwfc.3436576               lift_w      0  lwfc_cell.lift_w: report to lwfc_traffic failed (errno 9); keeping the last adopted demand
+Dec 02 06:25:14.981                   lwfc.3424285                super      0  spawned lwfc_traffic as pid 3559454 at SCHED_RR 22 (attempt 2)
+Dec 02 06:25:14.989                   lwfc.3559454              traffic*     0  process 3559454 stays root with its abilities denied and locked
+Dec 02 06:25:14.989                   lwfc.3559454              traffic      0  lwfc_traffic 3559454 ready (RR22): 2563 journal lines recovered, incarnation 2
+Dec 02 06:25:15.003                   lwfc.3559454              traffic      0  refused an unregistered sender: type 0x4c04, 200 bytes from pid 3436575 (1 refused so far)
+Dec 02 06:25:15.003                   lwfc.3559454              traffic      0  refused an unregistered sender: type 0x4c04, 200 bytes from pid 3436576 (2 refused so far)
+Dec 02 06:25:15.037                   lwfc.3559454              traffic      0  refused an unregistered sender: type 0x4c04, 200 bytes from pid 3436577 (3 refused so far)
+Dec 02 06:25:15.067                   lwfc.3559454              traffic      0  refused an unregistered sender: type 0x4c02, 72 bytes from pid 3436578 (4 refused so far)
+Dec 02 06:25:15.067                   lwfc.3559454              traffic      0  refused an unregistered sender: type 0x4c02, 72 bytes from pid 3436578 (5 refused so far)
+Dec 02 06:25:15.067                   lwfc.3559454              traffic      0  refused an unregistered sender: type 0x4c02, 72 bytes from pid 3436578 (6 refused so far)
+Dec 02 06:25:15.067                   lwfc.3559454              traffic      0  refused an unregistered sender: type 0x4c02, 72 bytes from pid 3436578 (7 refused so far)
+Dec 02 06:25:15.067                   lwfc.3559454              traffic      0  refused an unregistered sender: type 0x4c02, 72 bytes from pid 3436578 (8 refused so far)
+Dec 02 06:25:15.083                   lwfc.3559454              traffic      0  devctl 0x318 from pid 3424285 answered ENOSYS
+Dec 02 06:25:15.083                   lwfc.3559454              traffic      0  refused a system message: type 0x106, 16 bytes from pid 3424285 (9 refused so far)
+Dec 02 06:27:49.802                   lwfc.3436576               lift_w      0  lwfc_cell.lift_w 3436576 stopping
+Dec 02 06:27:49.824                   lwfc.3436575               door_f      0  lwfc_cell.door_f 3436575 stopping
+Dec 02 06:27:49.845                   lwfc.3559454              traffic      0  lwfc_traffic 3559454 stopping after 3097 ticks
+Dec 02 06:27:49.867                   lwfc.3424285                super      0  lwfc_super 3424285 stopped the set
