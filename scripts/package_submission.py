@@ -73,6 +73,10 @@ CORE_EVIDENCE_DIRS = ("results/native-recheck-20261124/", "results/qnx-route-obs
 FACTORY_CONTROL = "submission/Factory-Control.html"
 FACTORY_CONTROL_RECEIPT = "results/lwfc/web/factory-control.json"
 LWFC_DIRS = ("results/lwfc/", "runtime/lwfc/", "include/lwfc/", "tests/lwfc/")
+# The film of three registered LWFC runs, shift-a and two of shift-f (scripts/capture_lwfc_edit.py); not the recommended
+# film until the owner says so.
+LWFC_FILM = "LoadWise-Factory-Control"
+LWFC_FILM_DIR = "results/lwfc/film/"
 EXPANDED = (
     FACTORY_PAGE, FACTORY_MOVIE, "submission/Factory-Transfer.srt",
     "sim/factory_destinations.json", "sim/endurance-v2.json", "docs/ENDURANCE_NATIVE.md",
@@ -650,9 +654,16 @@ def expanded_assets(archive,prefix=""):
             studio_code+=("operator_ui/lwfc_registered.py",)
     for film,producer in (("LoadWise-First-Look","scripts/capture_factory_trailer.py"),
                           ("LoadWise-Rack-Dispatch","scripts/capture_dispatch_edit.py"),
-                          ("LoadWise-Factory-Tour","scripts/capture_dispatch_edit.py")):
+                          ("LoadWise-Factory-Tour","scripts/capture_dispatch_edit.py"),
+                          ("LoadWise-Factory-Control","scripts/capture_lwfc_edit.py")):
         if prefix+"submission/"+film+".mp4" in archive.namelist():
             studio_code+=tuple("submission/"+film+ext for ext in (".mp4",".json",".srt"))+(producer,)
+    if prefix+"submission/"+LWFC_FILM+".mp4" in archive.namelist():
+        # The LWFC film's recorder, page wrapper, the edit's imports, the startup snippet it quotes and the check of what the
+        # edit's --check leaves out; its takes, figure table and receipts are under results/lwfc/ (LWFC_DIRS).
+        studio_code+=("operator_ui/capture_lwfc_film.mjs","operator_ui/export_lwfc_film_pages.py","scripts/capture_dispatch_edit.py",
+                      "scripts/capture_endurance_film.py","operator_ui/narrate.ps1","runtime/image/post_start.custom",
+                      *(name for name in ("scripts/check_lwfc_film.py",) if prefix+name in archive.namelist()))
     if prefix+"operator_ui/square_fleet_cargo.py" in archive.namelist():
         studio_code+=("operator_ui/square_fleet_cargo.py","operator_ui/static/square_fleet_orders.js",
                       "operator_ui/check_fleet_orders.mjs")
@@ -1708,6 +1719,72 @@ def private_edit_evidence(archive,files):
                       and len(frames)==len({f["chapter"] for f in frames})==6
                       and all(chapters[f["chapter"]]["start_s"]<=f["time_s"]<chapters[f["chapter"]]["end_s"] for f in frames),
                       "The judge-cut contact sheet differs from its six registered chapter frames")
+    lwfc_film_evidence(archive,files)
+
+
+def lwfc_film_evidence(archive,files):
+    """The LWFC film (scripts/capture_lwfc_edit.py): film, captions, producer, cuts, takes, references and figure table."""
+    path="submission/"+LWFC_FILM
+    movie=path+".mp4"
+    if movie not in files:
+        return
+    cut=json.loads(archive.read(path+".json"))
+    seconds=video_duration(archive.read(movie))
+    producer="scripts/capture_lwfc_edit.py"
+    check(cut["schema"]=="loadwise-lwfc-film/1" and cut["film"]==LWFC_FILM+".mp4" and cut["sha256"]==files[movie]["sha256"]
+          and cut["bytes"]==files[movie]["bytes"] and cut["captions_sha256"]==files[path+".srt"]["sha256"] and cut["frame_rate"]==25
+          and cut["source_sha256_lf"]==sha(archive.read(producer).replace(b"\r\n",b"\n"))
+          and abs(seconds-cut["seconds"])<.13 and seconds<180,"The LWFC film differs from its receipt")
+    for name,digest in cut["imports"].items():
+        check(name in files and sha(archive.read(name).replace(b"\r\n",b"\n"))==digest,"The LWFC film's edit imports changed: "+name)
+    cursor=0.
+    for c in cut["cuts"]:
+        check(abs(c["start_s"]-cursor)<.001 and c["end_s"]>c["start_s"] and 0<c["voice_s"]<c["end_s"]-c["start_s"]
+              and all(files[t["file"]]["sha256"]==t["sha256"] for t in c["takes"])
+              and files[c["reference"]["file"]]["sha256"]==c["reference"]["sha256"] and c["reference"]["ssim"]>=.97,
+              "LWFC film cut differs from its takes or reference frame: "+c["id"])
+        cursor=c["end_s"]
+    check(len(cut["cuts"])==17 and abs(cursor-seconds)<.13,"The LWFC film's cuts and the film differ")
+    for name,take in cut["takes"].items():
+        check(files[take["receipt"]]["sha256"]==take["receipt_sha256"] and take["result"]=="PASS"
+              and all(files[o["file"]]["sha256"]==o["sha256"] for o in take["outputs"].values()),"LWFC film take differs: "+name)
+    check(files[cut["figures"]]["sha256"]==cut["figures_sha256"] and files[cut["takes_plan"]]["sha256"]==cut["takes_plan_sha256"]
+          and files[cut["preview"]["path"]]["sha256"]==cut["preview"]["sha256"],"The LWFC film's figure table, take plan or preview differs")
+    # The film-source page of takes T08-T12 (a gzip beside the film record), which the edit's --check does not re-hash: its
+    # gzip and the page in it must equal source/pages.json and every take receipt that names it.
+    pages={p["file"]:p for p in json.loads(archive.read(LWFC_FILM_DIR+"source/pages.json"))["pages"]}
+    for name,take in cut["takes"].items():
+        page=json.loads(archive.read(take["receipt"]))["page"]
+        check(page["path"]==take["page"] and page["sha256"]==take["page_sha256"],"LWFC film take names another page: "+name)
+        if page["path"].endswith(".html.gz"):
+            entry=pages.get(page["path"],{})
+            check(page["path"] in files and files[page["path"]]["sha256"]==entry.get("gzip_sha256")
+                  and sha(gzip.decompress(archive.read(page["path"])))==entry.get("page_sha256")==page["sha256"],
+                  "The LWFC film-source page differs from its takes: "+name)
+    # The film record's digest lists: the release build's and the one added after the independent review.
+    for sums in (LWFC_FILM_DIR+"SHA256SUMS",LWFC_FILM_DIR+"after-review/SHA256SUMS"):
+        folder=sums.rsplit("/",1)[0]+"/"
+        for line in archive.read(sums).decode("ascii").splitlines():
+            digest,name=line.split(None,1)
+            check(files.get(folder+name.strip().lstrip("*"),{}).get("sha256")==digest,"An LWFC film record differs from "+sums+": "+name)
+    # Living documents (the entry, the sources list, the reports) change after the film. The receipt keeps their build-time
+    # digests as provenance only; their claims are bound by text, which after-review/living-sources.json states in data.
+    living=("submission/ENTRY.md","docs/SOURCES.md","results/lwfc/README.md","results/scout-boot/README.md")
+    marker={d["path"]:d for d in json.loads(archive.read(LWFC_FILM_DIR+"after-review/living-sources.json"))["documents"]}
+    check(sorted(marker)==sorted(living) and all(d["binding"]=="content" for d in marker.values()),
+          "The LWFC film's living-document marker lists other documents")
+    for figure in cut["figure_table"]:
+        check(figure["observed"]==figure["expect"]
+              and all((source in living and digest==marker[source]["build_sha256"]
+                       and figure["id"] in {f["id"] for f in marker[source]["figures"]})
+                      or (source not in living and source in files and files[source]["sha256"]==digest)
+                      for source,digest in figure["sources"].items()),
+              "An LWFC film figure no longer matches its file: "+figure["id"])
+    for source,document in marker.items():
+        body=archive.read(source).decode("utf-8") if source in files else ""
+        check(all(any(all(p in line for p in f["phrases"]) for line in body.split("\n")) if f.get("same_line")
+                  else all(p in body for p in f["phrases"]) for f in document["figures"]),
+              "An LWFC film claim is no longer in "+source)
 
 
 def onboard_drive_evidence(archive, files, directory, manifest, atlas, app):

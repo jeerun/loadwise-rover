@@ -1,0 +1,147 @@
+{
+  "schema": "loadwise-lwfc-film-living/1",
+  "written_utc": "2026-12-02T00:19:55Z",
+  "note": "The LWFC film's receipt (submission/LoadWise-Factory-Control.json, figure_table[].sources) and results/lwfc/film/figures.json (source_sha256) record a SHA-256 for every source file of every figure. For the four documents below that digest is the file in the tree of the film's commit (build_commit) and is provenance only, not a binding: these documents keep changing (the entry gains the film's public address, the reports gain sections). scripts/capture_lwfc_edit.py (LIVING) binds the film's claims in them by their text, the phrases below, and its --check and the kit check (scripts/package_submission.py, lwfc_film_evidence) do not compare their digests. Until this file, the exemption was only in that code. The receipt and figures.json stay as made. scripts/check_lwfc_film.py checks that this file lists exactly the receipt's figures that cite these documents, with the digests the receipt recorded, and that every phrase is in the document now and in the edit's source. A same_line figure needs all its phrases on one line.",
+  "documents": [
+    {
+      "path": "submission/ENTRY.md",
+      "binding": "content",
+      "build_sha256": "c53ea2d0357099d71eb3270f78e9eb649cda109ef0bc4db7e5ae0f91c6ece6be",
+      "build_commit": "c115f532db889bbde153cc4aadbb922ddbff3fa2",
+      "figures": [
+        {
+          "id": "c_ai",
+          "phrases": [
+            "assisted implementation, experiments and documentation"
+          ]
+        },
+        {
+          "id": "c_control_room",
+          "phrases": [
+            "the factory control room"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "docs/SOURCES.md",
+      "binding": "content",
+      "build_sha256": "f2254f947a6aadb99099149c2b5ab6ac4eb3a901e3cfd75ba9e39c8bfb564c45",
+      "build_commit": "c115f532db889bbde153cc4aadbb922ddbff3fa2",
+      "figures": [
+        {
+          "id": "ifr_117500",
+          "phrases": [
+            "The International Federation of Robotics counts 117,500 professional service robots sold for transportation and logistics in 2025"
+          ]
+        },
+        {
+          "id": "not_certified",
+          "phrases": [
+            "This project uses the freely licensed QNX SDP 8.0, which is a different product and is not claimed to be certified here."
+          ]
+        },
+        {
+          "id": "sysproc_doc",
+          "phrases": [
+            "intro_System_processes.html",
+            "start_io-sock.html",
+            "## QNX references for the LWFC film \u00b7 read 2026-12-01"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "results/lwfc/README.md",
+      "binding": "content",
+      "build_sha256": "be7542089fa848110262d936add54ad5134862385921d8c6ebde37699a34fd64",
+      "build_commit": "c115f532db889bbde153cc4aadbb922ddbff3fa2",
+      "figures": [
+        {
+          "id": "c_grants",
+          "phrases": [
+            "QNX grants every motion and handling permission"
+          ]
+        },
+        {
+          "id": "c_not_hard_rt",
+          "phrases": [
+            "Timing is not hard real time"
+          ]
+        },
+        {
+          "id": "c_supervised_set",
+          "phrases": [
+            "from one supervised QNX process set"
+          ]
+        },
+        {
+          "id": "fault_list",
+          "phrases": [
+            "A `kill -9` of a cell, of `lwfc_traffic` or of `lwfc_gw`",
+            "With `lwfc_traffic` stopped for 2 s",
+            "An obstruction while the door was closing",
+            "The plant sent 7 forged frames",
+            "The host stopped reporting FL1 for 1 s"
+          ]
+        },
+        {
+          "id": "fault_runs_4of4",
+          "phrases": [
+            "Every fault run completed 4 of 4 orders in both batches, the failed batch-1 gw-kill run included."
+          ],
+          "also": "and the edit recounts 4 of 4 orders in the 16 registered fault runs' check.json"
+        },
+        {
+          "id": "one_site_day",
+          "phrases": [
+            "The registered results cover one site (Transfer Court), two shifts, eight fault cases and 18 runs on one guest on one day."
+          ]
+        },
+        {
+          "id": "overrun_paragraph",
+          "phrases": [
+            "Three runs had irregular cell timers",
+            "403\u2013651 overruns",
+            "0\u201396 overru",
+            "not identified"
+          ],
+          "same_line": true
+        },
+        {
+          "id": "runner_20e7fbd",
+          "phrases": [
+            "20e7fbd"
+          ]
+        },
+        {
+          "id": "tick_15625",
+          "phrases": [
+            "which advances in 15.625 ms steps"
+          ]
+        },
+        {
+          "id": "vm_not_hw",
+          "phrases": [
+            "The guest is a QNX 8.0.0 virtual machine",
+            "**There is no hardware.**"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "results/scout-boot/README.md",
+      "binding": "content",
+      "build_sha256": "21cd69939186b5aa7c3a7ed7634ed4aaa5fbc368f2743fe146860691014ac4ed",
+      "build_commit": "c115f532db889bbde153cc4aadbb922ddbff3fa2",
+      "figures": [
+        {
+          "id": "no_policy",
+          "phrases": [
+            "An image with an enforced security policy could not be produced on this virtual machine"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+LWFC film: re-verification of the browser-check receipts of the film-source page
+
+Recorded on 2026-12-02 UTC for the independent review of the film. Host validation on the Windows workstation, Node
+v24.14.0 and CPython 3.12. The check's --check mode reads the saved receipt, the page and the run folder; it starts no
+browser. Nothing contacted the QNX guest.
+
+Tree. A scratch export of commit fbb1ecf outside the repository, called <scratch> below:
+
+  git archive fbb1ecf -- operator_ui scripts runtime include results/lwfc results/scout-boot docs/SOURCES.md
+      submission/Factory-Control.html submission/LoadWise-Factory-Control.mp4 submission/LoadWise-Factory-Control.srt
+      submission/LoadWise-Factory-Control.json submission/ENTRY.md .gitattributes | tar -x -C <scratch>
+
+Its submission/Factory-Control.html (the committed shift-a page) was deleted, and the film-source page was extracted in its
+place by the scratch tree's own wrapper, which compares the gzip and the page with pages.json first:
+
+  $ rm submission/Factory-Control.html
+  $ python -m operator_ui.export_lwfc_film_pages --extract results/lwfc/film/source/Factory-Control-shift-f-traffic-kill-20261201t130124z.html.gz --to submission/Factory-Control.html
+  wrote Factory-Control.html 752975 bytes e4bce714aa4b9ccd87c144e2e94e1ee6c8e5c3d2283ef8a10f33fb4a336efae8
+
+operator_ui/check_factory_control.mjs reads its page from the fixed path submission/Factory-Control.html (pagePath, line
+35). Both kept receipts therefore name that path, with the film-source page's digest e4bce714..., not the committed page's
+f65e9186.... The check writes factory-control.json (line 558) before it verifies it (line 563), so a failure of that
+verification leaves "failures": [] in the receipt; the exit status and the assertion below are the FAIL.
+
+<scratch-dedup> is a copy of <scratch> in which line 214 of operator_ui/check_factory_control.mjs was replaced by the line
+of results/lwfc/film/source/check-traffic-kill-dedup/check_factory_control.dedup.diff (the expected raw-file names made
+unique). Its LF SHA-256 is 5b0bb9031c680e100af2b49ee2de28ad8b14c600164acea8063ea8cfa922aa4c, the digest pages.json records
+for the dedup check. The unchanged check's is 0aa68bd46987da984d16bb28648b8243e7cb0a94910fe3ad25cd7909ee3a095a, as committed.
+
+Each command ran from a directory outside both trees; the check resolves the receipt folder against its own tree.
+
+== 1. The unchanged check on the kept FAIL receipt
+$ node <scratch>/operator_ui/check_factory_control.mjs --check results/lwfc/film/source/check-traffic-kill
+[exit status 1]
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: desktop raw-file links
++ actual - expected
+... Skipped lines
+
+  [
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/actions.ndjson',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/check.json',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/guest/traffic.journal.gz',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/pidin-info.txt',
+...
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/fault.json',
+-   'results/lwfc/shift-f-traffic-kill-20261201t130124z/fault.json',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/frames.ndjson.gz',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/host-load.ndjson',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/plant.ndjson.gz',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/run.json',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/shift.json'
+
+    at verify (file:///<scratch>/operator_ui/check_factory_control.mjs:297:12)
+    at async file:///<scratch>/operator_ui/check_factory_control.mjs:318:13 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: [
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/actions.ndjson',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/check.json',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/guest/traffic.journal.gz',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/pidin-info.txt',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/qnx-build.json',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/slog2info.txt',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/snapshot-boot.txt',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/snapshot-end.txt',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/snapshot-t000500.txt',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/snapshot-t175000.txt',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/super.ndjson',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/fault.json',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/frames.ndjson.gz',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/host-load.ndjson',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/plant.ndjson.gz',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/run.json',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/shift.json'
+  ],
+  expected: [
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/actions.ndjson',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/check.json',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/guest/traffic.journal.gz',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/pidin-info.txt',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/qnx-build.json',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/slog2info.txt',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/snapshot-boot.txt',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/snapshot-end.txt',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/snapshot-t000500.txt',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/snapshot-t175000.txt',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/super.ndjson',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/fault.json',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/fault.json',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/frames.ndjson.gz',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/host-load.ndjson',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/plant.ndjson.gz',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/run.json',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/shift.json'
+  ],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.14.0
+
+== 2. The unchanged check on the dedup receipt
+$ node <scratch>/operator_ui/check_factory_control.mjs --check results/lwfc/film/source/check-traffic-kill-dedup
+[exit status 1]
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: desktop raw-file links
++ actual - expected
+... Skipped lines
+
+  [
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/actions.ndjson',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/check.json',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/guest/traffic.journal.gz',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/pidin-info.txt',
+...
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/fault.json',
+-   'results/lwfc/shift-f-traffic-kill-20261201t130124z/fault.json',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/frames.ndjson.gz',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/host-load.ndjson',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/plant.ndjson.gz',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/run.json',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/shift.json'
+
+    at verify (file:///<scratch>/operator_ui/check_factory_control.mjs:297:12)
+    at async file:///<scratch>/operator_ui/check_factory_control.mjs:318:13 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: [
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/actions.ndjson',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/check.json',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/guest/traffic.journal.gz',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/pidin-info.txt',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/qnx-build.json',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/slog2info.txt',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/snapshot-boot.txt',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/snapshot-end.txt',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/snapshot-t000500.txt',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/snapshot-t175000.txt',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/super.ndjson',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/fault.json',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/frames.ndjson.gz',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/host-load.ndjson',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/plant.ndjson.gz',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/run.json',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/shift.json'
+  ],
+  expected: [
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/actions.ndjson',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/check.json',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/guest/traffic.journal.gz',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/pidin-info.txt',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/qnx-build.json',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/slog2info.txt',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/snapshot-boot.txt',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/snapshot-end.txt',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/snapshot-t000500.txt',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/snapshot-t175000.txt',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/super.ndjson',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/fault.json',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/fault.json',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/frames.ndjson.gz',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/host-load.ndjson',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/plant.ndjson.gz',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/run.json',
+    'results/lwfc/shift-f-traffic-kill-20261201t130124z/shift.json'
+  ],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.14.0
+
+== 3. The deduplicated check on the dedup receipt
+$ node <scratch-dedup>/operator_ui/check_factory_control.mjs --check results/lwfc/film/source/check-traffic-kill-dedup
+[exit status 0]
+PASS saved factory-control check: 214 rows and 75 sampled plant times on desktop and phone match run shift-f-traffic-kill-20261201t130124z
+
+== 4. The deduplicated check on the kept FAIL receipt
+$ node <scratch-dedup>/operator_ui/check_factory_control.mjs --check results/lwfc/film/source/check-traffic-kill
+[exit status 0]
+PASS saved factory-control check: 214 rows and 75 sampled plant times on desktop and phone match run shift-f-traffic-kill-20261201t130124z
+
+Reading. The kept FAIL receipt holds a complete check of the film-source page (214 rows and 75 plant times on desktop and
+phone). Its only failure is the check's own expectation of fault.json twice in the raw-file list of a fault run (line 214
+joins run.json files_sha256, which lists fault.json, with the extra names run.json, check.json and fault.json); the page
+links it once. With that list made unique, both receipts verify.

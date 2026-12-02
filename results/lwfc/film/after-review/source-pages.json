@@ -1,0 +1,77 @@
+{
+  "schema": "loadwise-lwfc-film-pages-review/1",
+  "written_utc": "2026-12-02T00:19:55Z",
+  "note": "Added after the independent review of the LWFC film (2026-12-01/02). results/lwfc/film/source/pages.json is listed in results/lwfc/film/SHA256SUMS and stays as written; this file states what its entry leaves unclear: which page each kept browser-check receipt actually checked, why the FAIL receipt lists no failure, and how both re-verify. scripts/check_lwfc_film.py checks it against pages.json, the take plan and the take receipts.",
+  "pages": [
+    {
+      "file": "results/lwfc/film/source/Factory-Control-shift-f-traffic-kill-20261201t130124z.html.gz",
+      "gzip_sha256": "75740aea5c50c2882a672df1ed797f8c426aff055258b388bbfd6fc9ef3b969c",
+      "page_sha256": "e4bce714aa4b9ccd87c144e2e94e1ee6c8e5c3d2283ef8a10f33fb4a336efae8",
+      "page_bytes": 752975,
+      "run": "shift-f-traffic-kill-20261201t130124z",
+      "filmed_by": [
+        "T08-kill-a",
+        "T09-kill-b",
+        "T10-kill-c",
+        "T11-kill-d",
+        "T12-slog2"
+      ],
+      "checked_by": "scripts/check_lwfc_film.py --check (pages) and scripts/package_submission.py (lwfc_film_evidence) compare the gzip and the page with pages.json and with every take receipt that names it. scripts/capture_lwfc_edit.py --check re-hashes only filmed pages whose path ends in .html, so it does not cover this page.",
+      "browser_checks": [
+        {
+          "folder": "results/lwfc/film/source/check-traffic-kill",
+          "outcome": "FAIL",
+          "receipt_page": {
+            "path": "submission/Factory-Control.html",
+            "sha256": "e4bce714aa4b9ccd87c144e2e94e1ee6c8e5c3d2283ef8a10f33fb4a336efae8",
+            "bytes": 752975
+          },
+          "page_checked": {
+            "file": "results/lwfc/film/source/Factory-Control-shift-f-traffic-kill-20261201t130124z.html.gz",
+            "page_sha256": "e4bce714aa4b9ccd87c144e2e94e1ee6c8e5c3d2283ef8a10f33fb4a336efae8",
+            "how": "operator_ui/check_factory_control.mjs reads its page from the fixed path submission/Factory-Control.html; in the scratch export that path held the film-source page"
+          },
+          "committed_page_at_that_path": {
+            "path": "submission/Factory-Control.html",
+            "sha256": "f65e918693de80b5614ffb4a1d88eab3937b021889e499bd2cac497e8ed1170d"
+          },
+          "receipt_failures": "[] in the receipt: the check writes factory-control.json (line 558) before it verifies it (line 563), and that verification threw. The FAIL is the exit status and the assertion.",
+          "failure": "AssertionError [ERR_ASSERTION]: desktop raw-file links. The expected list (line 214) joins run.json files_sha256, which lists fault.json, with the extra names run.json, check.json and fault.json, so it holds results/lwfc/shift-f-traffic-kill-20261201t130124z/fault.json twice; the page links it once.",
+          "script_sha256_lf": "0aa68bd46987da984d16bb28648b8243e7cb0a94910fe3ad25cd7909ee3a095a",
+          "reverify": "node operator_ui/check_factory_control.mjs --check results/lwfc/film/source/check-traffic-kill, in a scratch export of the tree outside the repository whose submission/Factory-Control.html holds the film-source page (python -m operator_ui.export_lwfc_film_pages --extract results/lwfc/film/source/Factory-Control-shift-f-traffic-kill-20261201t130124z.html.gz --to <scratch>/submission/Factory-Control.html)",
+          "reverified": {
+            "utc_date": "2026-12-02",
+            "exit_status": 1,
+            "transcript": "results/lwfc/film/after-review/check-traffic-kill-reverify.txt"
+          }
+        },
+        {
+          "folder": "results/lwfc/film/source/check-traffic-kill-dedup",
+          "outcome": "PASS",
+          "receipt_page": {
+            "path": "submission/Factory-Control.html",
+            "sha256": "e4bce714aa4b9ccd87c144e2e94e1ee6c8e5c3d2283ef8a10f33fb4a336efae8",
+            "bytes": 752975
+          },
+          "page_checked": {
+            "file": "results/lwfc/film/source/Factory-Control-shift-f-traffic-kill-20261201t130124z.html.gz",
+            "page_sha256": "e4bce714aa4b9ccd87c144e2e94e1ee6c8e5c3d2283ef8a10f33fb4a336efae8",
+            "how": "as for the FAIL record, with the scratch copy of the check that check_factory_control.dedup.diff describes"
+          },
+          "committed_page_at_that_path": {
+            "path": "submission/Factory-Control.html",
+            "sha256": "f65e918693de80b5614ffb4a1d88eab3937b021889e499bd2cac497e8ed1170d"
+          },
+          "script_sha256_lf": "5b0bb9031c680e100af2b49ee2de28ad8b14c600164acea8063ea8cfa922aa4c",
+          "reverify": "node <scratch-dedup>/operator_ui/check_factory_control.mjs --check results/lwfc/film/source/check-traffic-kill-dedup, in a scratch export of the tree outside the repository whose submission/Factory-Control.html holds the film-source page (python -m operator_ui.export_lwfc_film_pages --extract results/lwfc/film/source/Factory-Control-shift-f-traffic-kill-20261201t130124z.html.gz --to <scratch>/submission/Factory-Control.html) and line 214 of the check replaced as check_factory_control.dedup.diff shows",
+          "reverified": {
+            "utc_date": "2026-12-02",
+            "exit_status": 0,
+            "transcript": "results/lwfc/film/after-review/check-traffic-kill-reverify.txt",
+            "also": "the deduplicated check also passes the kept FAIL receipt (exit 0), and the unchanged check fails this receipt with the same assertion (exit 1)"
+          }
+        }
+      ]
+    }
+  ]
+}

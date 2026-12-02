@@ -1,0 +1,161 @@
+1
+00:00:00,500 --> 00:00:06,718
+LoadWise Factory Control: seven processes on
+QNX 8, recorded on a virtual machine.
+
+2
+00:00:08,300 --> 00:00:13,619
+Over a hundred thousand transport and
+logistics robots were sold in 2025.
+
+3
+00:00:13,619 --> 00:00:17,407
+When their software fails,
+what should the floor do?
+
+4
+00:00:17,407 --> 00:00:19,447
+Here, QNX grants every move.
+
+5
+00:00:21,300 --> 00:00:26,033
+Orders arrive as plain text in a QNX
+device file; here they are scripted.
+
+6
+00:00:26,033 --> 00:00:29,858
+A resource manager passes each
+line to the traffic manager.
+
+7
+00:00:32,300 --> 00:00:36,266
+Traffic leases each vehicle a
+corridor no one else may enter.
+
+8
+00:00:36,266 --> 00:00:41,403
+Each go-ahead lasts 300 milliseconds;
+without the next one, the vehicle brakes.
+
+9
+00:00:43,300 --> 00:00:47,089
+Mid-shift, ESTOP goes
+into the control file.
+
+10
+00:00:47,089 --> 00:00:52,084
+QNX journals it first, then sets
+all five permits to STOP.
+
+11
+00:00:52,084 --> 00:00:55,787
+At rest within 0.7
+seconds; the limit, 1.5.
+
+12
+00:00:57,300 --> 00:00:59,871
+Ask QNX directly: all five at STOP.
+
+13
+00:00:59,871 --> 00:01:04,280
+Its fifty-millisecond traffic
+timer reports no overruns; the
+
+14
+00:01:04,280 --> 00:01:06,043
+door cell's reports two.
+
+15
+00:01:08,300 --> 00:01:12,389
+On QNX, even the network stack
+is an ordinary process.
+
+16
+00:01:12,389 --> 00:01:15,873
+Ours are seven more, each
+at a fixed priority.
+
+17
+00:01:17,300 --> 00:01:22,404
+Inside, they talk through native message
+passing, and every send carries a timeout.
+
+18
+00:01:24,300 --> 00:01:29,174
+Now, kill the traffic manager outright:
+the process that plans every route.
+
+19
+00:01:30,300 --> 00:01:32,080
+QNX tells the supervisor.
+
+20
+00:01:32,080 --> 00:01:37,703
+The others keep running, but no lease is
+renewed, so the moving carrier brakes.
+
+21
+00:01:39,300 --> 00:01:44,233
+On the guest's clock, a new traffic
+manager is ready 585 milliseconds after
+
+22
+00:01:44,233 --> 00:01:46,403
+the death, its journal recovered.
+
+23
+00:01:48,300 --> 00:01:54,041
+On the host clock: at rest within 1.1
+seconds, moving again within 1.4.
+
+24
+00:01:54,041 --> 00:01:56,063
+All four orders finished.
+
+25
+00:01:57,300 --> 00:02:01,314
+Each process locks away the root
+abilities it does not need, and
+
+26
+00:02:01,314 --> 00:02:03,321
+answers only registered senders.
+
+27
+00:02:03,321 --> 00:02:05,893
+Seven forged network frames got no reply.
+
+28
+00:02:09,300 --> 00:02:12,704
+A separate boot image starts a
+status service at startup.
+
+29
+00:02:14,300 --> 00:02:18,993
+A separate checker rebuilt eighteen
+registered runs from raw files: every
+
+30
+00:02:18,993 --> 00:02:24,071
+order done, over four hundred thousand
+journal lines replayed, zero mismatches.
+
+31
+00:02:24,071 --> 00:02:28,057
+Batch one had one failure, on a
+coarse host clock. We kept it.
+
+32
+00:02:30,300 --> 00:02:35,688
+Limits: a virtual machine and a simulated
+floor, no hardware, and not hard real time.
+
+33
+00:02:39,300 --> 00:02:44,753
+As a product, LoadWise would be one control
+room and one QNX supervisor per floor.
+
+34
+00:02:44,753 --> 00:02:47,878
+In every registered fault,
+the orders finished.

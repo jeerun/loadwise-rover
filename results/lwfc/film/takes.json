@@ -1,0 +1,1323 @@
+{
+  "schema": "loadwise-lwfc-film-takes/1",
+  "note": "Screen takes of the LWFC film, recorded by operator_ui/capture_lwfc_film.mjs. Plant times are host monotonic ns after the shift start. The viewport has the page's desktop width (1536 CSS px) and is taller than the page, so every clip is inside it at window scroll 0. A clip's scale is output pixels per CSS pixel; 'at' is its top-left corner in the film's 1920 x 968 picture area above the caption band (scripts/capture_lwfc_edit.py places it there without rescaling). Each take reloads its page.",
+  "viewport": {
+    "width": 1536,
+    "height": 4400,
+    "device_scale_factor": 1.25
+  },
+  "pages": {
+    "shift-a": {
+      "path": "submission/Factory-Control.html",
+      "sha256": "f65e918693de80b5614ffb4a1d88eab3937b021889e499bd2cac497e8ed1170d",
+      "run": "results/lwfc/shift-a-20261201t124203z"
+    },
+    "traffic-kill": {
+      "gz": "results/lwfc/film/source/Factory-Control-shift-f-traffic-kill-20261201t130124z.html.gz",
+      "sha256": "e4bce714aa4b9ccd87c144e2e94e1ee6c8e5c3d2283ef8a10f33fb4a336efae8",
+      "run": "results/lwfc/shift-f-traffic-kill-20261201t130124z"
+    }
+  },
+  "takes": [
+    {
+      "id": "T01-identity",
+      "cut": "S1",
+      "page": "shift-a",
+      "run_folder": "results/lwfc/shift-a-20261201t124203z",
+      "open_ms": 0,
+      "purpose": "pidin info as the runner took it on the guest before the shift, the head line, the prompt and its first two lines",
+      "inputs": [
+        {
+          "click": "#tab-info",
+          "assert": "document.getElementById('term').dataset.tab === 'info'"
+        }
+      ],
+      "wrap_terminal": true,
+      "clips": [
+        {
+          "name": "term",
+          "scale": 2.0,
+          "at": [
+            56,
+            470
+          ],
+          "rect": {
+            "l": [
+              "#term",
+              "left"
+            ],
+            "t": [
+              "#term",
+              "top"
+            ],
+            "r": [
+              "#term",
+              "right"
+            ],
+            "b": {
+              "line": 1,
+              "edge": "bottom",
+              "offset": -1
+            }
+          }
+        }
+      ],
+      "segments": [
+        {
+          "name": "still",
+          "frames": 1,
+          "hold_ns": 0,
+          "factor": "held",
+          "static": true,
+          "clips": [
+            "term"
+          ],
+          "terminal": {
+            "file": "controller/pidin-info.txt",
+            "first_file_line": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "T02-floor",
+      "cut": "S2",
+      "page": "shift-a",
+      "run_folder": "results/lwfc/shift-a-20261201t124203z",
+      "open_ms": 4000,
+      "purpose": "the shift under way at 5x: vehicles leave home while GRANT and PERMIT rows arrive in the feed",
+      "inputs": [
+        {
+          "select": {
+            "id": "rate",
+            "value": "5"
+          }
+        }
+      ],
+      "clips": [
+        {
+          "name": "desk",
+          "scale": 0.97,
+          "at": [
+            246,
+            4
+          ],
+          "rect": {
+            "l": [
+              ".mapPanel",
+              "left"
+            ],
+            "t": [
+              "#transport",
+              "top"
+            ],
+            "r": [
+              "#feedPanel",
+              "right"
+            ],
+            "b": [
+              ".mapPanel",
+              "bottom"
+            ]
+          }
+        }
+      ],
+      "segments": [
+        {
+          "name": "replay",
+          "frames": 325,
+          "start_ns": 4000000000,
+          "step_ns": 200000000,
+          "factor": "replay 5x",
+          "clips": [
+            "desk"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T03-orders",
+      "cut": "S3",
+      "page": "shift-a",
+      "run_folder": "results/lwfc/shift-a-20261201t124203z",
+      "open_ms": 850,
+      "purpose": "the Operator filter: the OP lines of lwfc_traffic for ORDER O01-O05 become current in turn",
+      "inputs": [
+        {
+          "click": "#filters button[data-cat=operator]",
+          "assert": "document.querySelector('#filters button[data-cat=operator]').getAttribute('aria-pressed') === 'true'"
+        }
+      ],
+      "clips": [
+        {
+          "name": "filters",
+          "scale": 1.55,
+          "at": [
+            40,
+            8
+          ],
+          "rect": {
+            "union": [
+              "#filters"
+            ]
+          }
+        },
+        {
+          "name": "feed",
+          "scale": 1.55,
+          "at": [
+            40,
+            62
+          ],
+          "rect": {
+            "union": [
+              "#feed"
+            ]
+          }
+        }
+      ],
+      "segments": [
+        {
+          "name": "slowed",
+          "frames": 275,
+          "start_ns": 850000000,
+          "step_ns": 20000000,
+          "factor": "slowed 2x",
+          "clips": [
+            "filters",
+            "feed"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "k": "S",
+          "line": 24
+        },
+        {
+          "k": "S",
+          "line": 25
+        },
+        {
+          "k": "S",
+          "line": 27
+        },
+        {
+          "k": "S",
+          "line": 29
+        },
+        {
+          "k": "S",
+          "line": 30
+        }
+      ]
+    },
+    {
+      "id": "T04-leases",
+      "cut": "S4",
+      "page": "shift-a",
+      "run_folder": "results/lwfc/shift-a-20261201t124203z",
+      "open_ms": 4900,
+      "purpose": "FL1's first corridor (D GRANT, journal l.573) drawn on the map, its GO (l.574), CV1 and CV2 held (l.699, l.800)",
+      "inputs": [
+        {
+          "click": "#filters button[data-cat=permits]",
+          "assert": "document.querySelector('#filters button[data-cat=permits]').getAttribute('aria-pressed') === 'true'"
+        }
+      ],
+      "clips": [
+        {
+          "name": "map",
+          "scale": 1.15,
+          "at": [
+            24,
+            9
+          ],
+          "rect": {
+            "union": [
+              "#mapWrap"
+            ]
+          }
+        },
+        {
+          "name": "now",
+          "scale": 1.3,
+          "at": [
+            1000,
+            9
+          ],
+          "rect": {
+            "union": [
+              "#now"
+            ]
+          }
+        },
+        {
+          "name": "feed",
+          "scale": 1.3,
+          "at": [
+            1000,
+            210
+          ],
+          "rect": {
+            "union": [
+              "#feed"
+            ]
+          }
+        }
+      ],
+      "segments": [
+        {
+          "name": "slowed",
+          "frames": 275,
+          "start_ns": 4900000000,
+          "step_ns": 16000000,
+          "factor": "slowed 2.5x",
+          "clips": [
+            "map",
+            "now",
+            "feed"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "k": "J",
+          "line": 573,
+          "visible": false
+        },
+        {
+          "k": "J",
+          "line": 574
+        },
+        {
+          "k": "J",
+          "line": 699
+        },
+        {
+          "k": "J",
+          "line": 800
+        }
+      ],
+      "marks": [
+        {
+          "name": "FL1",
+          "clip": "map",
+          "at_ns": 6000000000,
+          "el": {
+            "sel": "#map g[data-veh=FL1]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "T05-estop",
+      "cut": "S5",
+      "page": "shift-a",
+      "run_folder": "results/lwfc/shift-a-20261201t124203z",
+      "open_ms": 130950,
+      "purpose": "ESTOP written into /dev/lwfc/control at 131.001 s; W ESTOP and the five STOP permits at the host's later bound 131.102 s; the fleet comes to rest",
+      "inputs": [
+        {
+          "click": "#filters button[data-cat=all]",
+          "assert": "document.querySelector('#filters button[data-cat=all]').getAttribute('aria-pressed') === 'true'"
+        }
+      ],
+      "clips": [
+        {
+          "name": "clock",
+          "scale": 1.5,
+          "at": [
+            1620,
+            8
+          ],
+          "rect": {
+            "union": [
+              ".clock"
+            ],
+            "l": [
+              ".clock",
+              "left",
+              -6
+            ],
+            "r": [
+              ".clock",
+              "right",
+              6
+            ]
+          }
+        },
+        {
+          "name": "map",
+          "scale": 1.1,
+          "at": [
+            24,
+            3
+          ],
+          "rect": {
+            "l": [
+              "#mapWrap",
+              "left"
+            ],
+            "t": [
+              ".mapPanel .panelHead",
+              "bottom",
+              4
+            ],
+            "r": [
+              "#mapWrap",
+              "right"
+            ],
+            "b": [
+              "#mapWrap",
+              "bottom"
+            ]
+          }
+        },
+        {
+          "name": "feed",
+          "scale": 1.1,
+          "at": [
+            960,
+            4
+          ],
+          "rect": {
+            "union": [
+              "#feed"
+            ]
+          }
+        }
+      ],
+      "segments": [
+        {
+          "name": "slowed",
+          "frames": 350,
+          "start_ns": 130950000000,
+          "step_ns": 2500000,
+          "factor": "slowed 16x",
+          "clips": [
+            "clock",
+            "map",
+            "feed"
+          ],
+          "rect_at_ns": [
+            130950000000,
+            131822500000
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "k": "H",
+          "act": 20
+        },
+        {
+          "k": "J",
+          "line": 12985
+        },
+        {
+          "k": "J",
+          "line": 12986
+        },
+        {
+          "k": "J",
+          "line": 12990
+        }
+      ]
+    },
+    {
+      "id": "T06-dev-terminal",
+      "cut": "S6",
+      "page": "shift-a",
+      "run_folder": "results/lwfc/shift-a-20261201t124203z",
+      "open_ms": 132600,
+      "purpose": "cat /dev/lwfc/* through lwfc_statusd in snapshot t132500: the five fleet rows at STOP - ESTOP, then the timer and MsgSend tables",
+      "inputs": [
+        {
+          "click": "#tab-dev",
+          "assert": "document.getElementById('term').dataset.tab === 'dev'"
+        }
+      ],
+      "wrap_terminal": true,
+      "clips": [
+        {
+          "name": "term",
+          "scale": 1.8,
+          "at": [
+            40,
+            4
+          ],
+          "rect": {
+            "l": [
+              "#term",
+              "left"
+            ],
+            "t": [
+              "#term",
+              "top"
+            ],
+            "r": [
+              "#term",
+              "right"
+            ],
+            "b": [
+              "#termOut",
+              "bottom",
+              4
+            ]
+          }
+        }
+      ],
+      "segments": [
+        {
+          "name": "fleet",
+          "frames": 112,
+          "hold_ns": 132600000000,
+          "factor": "held",
+          "static": true,
+          "clips": [
+            "term"
+          ],
+          "terminal": {
+            "file": "controller/snapshot-t132500.txt",
+            "first_file_line": 1
+          },
+          "highlight": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "name": "scroll",
+          "frames": 25,
+          "hold_ns": 132600000000,
+          "factor": "held",
+          "clips": [
+            "term"
+          ],
+          "terminal": {
+            "file": "controller/snapshot-t132500.txt",
+            "first_file_line": 1
+          },
+          "scroll": {
+            "from_line": 0,
+            "to_line": 16,
+            "margin_px": 4
+          }
+        },
+        {
+          "name": "tables",
+          "frames": 138,
+          "hold_ns": 132600000000,
+          "factor": "held",
+          "static": true,
+          "clips": [
+            "term"
+          ],
+          "terminal": {
+            "file": "controller/snapshot-t132500.txt",
+            "first_file_line": 1
+          },
+          "scroll": {
+            "from_line": 16,
+            "to_line": 16,
+            "margin_px": 4
+          },
+          "highlight": [
+            18,
+            19,
+            26
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T07-pidin",
+      "cut": "S7",
+      "page": "shift-a",
+      "run_folder": "results/lwfc/shift-a-20261201t124203z",
+      "open_ms": 132600,
+      "purpose": "the full pidin of snapshot t132500: procnto (l.48), io-sock (l.105), then the ten lwfc rows (l.165-174)",
+      "inputs": [
+        {
+          "click": "#tab-pidin",
+          "assert": "document.getElementById('term').dataset.tab === 'pidin'"
+        },
+        {
+          "click": "#pidinAll",
+          "assert": "document.getElementById('termOut').dataset.mode === 'all'"
+        }
+      ],
+      "wrap_terminal": true,
+      "clips": [
+        {
+          "name": "term",
+          "scale": 1.8,
+          "at": [
+            40,
+            4
+          ],
+          "rect": {
+            "l": [
+              "#term",
+              "left"
+            ],
+            "t": [
+              "#term",
+              "top"
+            ],
+            "r": [
+              "#term",
+              "right"
+            ],
+            "b": [
+              "#termOut",
+              "bottom",
+              4
+            ]
+          }
+        }
+      ],
+      "segments": [
+        {
+          "name": "procnto",
+          "frames": 37,
+          "hold_ns": 132600000000,
+          "factor": "held",
+          "static": true,
+          "clips": [
+            "term"
+          ],
+          "terminal": {
+            "file": "controller/snapshot-t132500.txt",
+            "first_file_line": 47
+          },
+          "scroll": {
+            "from_line": 47,
+            "to_line": 47
+          },
+          "highlight": [
+            48,
+            49
+          ]
+        },
+        {
+          "name": "to-io-sock",
+          "frames": 38,
+          "hold_ns": 132600000000,
+          "factor": "held",
+          "clips": [
+            "term"
+          ],
+          "terminal": {
+            "file": "controller/snapshot-t132500.txt",
+            "first_file_line": 47
+          },
+          "scroll": {
+            "from_line": 47,
+            "to_line": 98
+          },
+          "highlight": [
+            48,
+            49
+          ]
+        },
+        {
+          "name": "io-sock",
+          "frames": 37,
+          "hold_ns": 132600000000,
+          "factor": "held",
+          "static": true,
+          "clips": [
+            "term"
+          ],
+          "terminal": {
+            "file": "controller/snapshot-t132500.txt",
+            "first_file_line": 47
+          },
+          "scroll": {
+            "from_line": 98,
+            "to_line": 98
+          },
+          "highlight": [
+            105,
+            106
+          ]
+        },
+        {
+          "name": "to-lwfc",
+          "frames": 38,
+          "hold_ns": 132600000000,
+          "factor": "held",
+          "clips": [
+            "term"
+          ],
+          "terminal": {
+            "file": "controller/snapshot-t132500.txt",
+            "first_file_line": 47
+          },
+          "scroll": {
+            "from_line": 98,
+            "to_line": 152
+          },
+          "highlight": [
+            105,
+            106
+          ]
+        },
+        {
+          "name": "lwfc",
+          "frames": 75,
+          "hold_ns": 132600000000,
+          "factor": "held",
+          "static": true,
+          "clips": [
+            "term"
+          ],
+          "terminal": {
+            "file": "controller/snapshot-t132500.txt",
+            "first_file_line": 47
+          },
+          "scroll": {
+            "from_line": 152,
+            "to_line": 152
+          },
+          "highlight": [
+            165,
+            166,
+            167,
+            168,
+            169,
+            170,
+            171,
+            172,
+            173,
+            174
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T08-kill-a",
+      "cut": "S9",
+      "page": "traffic-kill",
+      "run_folder": "results/lwfc/shift-f-traffic-kill-20261201t130124z",
+      "open_ms": 23900,
+      "purpose": "CV2 crosses under GO; the host runner's kill -9 of lwfc_traffic at 25.012 s and the DEATH line at 25.014 s",
+      "inputs": [
+        {
+          "click": "#filters button[data-cat=all]",
+          "assert": "document.querySelector('#filters button[data-cat=all]').getAttribute('aria-pressed') === 'true'"
+        }
+      ],
+      "clips": [
+        {
+          "name": "map",
+          "scale": 1.15,
+          "at": [
+            24,
+            9
+          ],
+          "rect": {
+            "union": [
+              "#mapWrap"
+            ]
+          }
+        },
+        {
+          "name": "feed",
+          "scale": 1.15,
+          "at": [
+            1000,
+            4
+          ],
+          "rect": {
+            "l": [
+              "#now",
+              "left"
+            ],
+            "t": [
+              "#now",
+              "top"
+            ],
+            "r": [
+              "#feed",
+              "right"
+            ],
+            "b": [
+              "#feed",
+              "bottom"
+            ]
+          }
+        }
+      ],
+      "segments": [
+        {
+          "name": "slowed",
+          "frames": 150,
+          "start_ns": 23900000000,
+          "step_ns": 8000000,
+          "factor": "slowed 5x",
+          "clips": [
+            "map",
+            "feed"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "k": "H",
+          "act": 11
+        },
+        {
+          "k": "S",
+          "line": 45
+        }
+      ]
+    },
+    {
+      "id": "T09-kill-b",
+      "cut": "S10",
+      "page": "traffic-kill",
+      "run_folder": "results/lwfc/shift-f-traffic-kill-20261201t130124z",
+      "open_ms": 25100,
+      "purpose": "the Supervisor filter: DEATH, three TRAFFIC_LOST and OWNER_LOST; CV2's lease runs out and it brakes",
+      "inputs": [
+        {
+          "click": "#filters button[data-cat=supervisor]",
+          "assert": "document.querySelector('#filters button[data-cat=supervisor]').getAttribute('aria-pressed') === 'true'"
+        }
+      ],
+      "clips": [
+        {
+          "name": "map",
+          "scale": 1.15,
+          "at": [
+            24,
+            9
+          ],
+          "rect": {
+            "union": [
+              "#mapWrap"
+            ]
+          }
+        },
+        {
+          "name": "feed",
+          "scale": 1.2,
+          "at": [
+            1000,
+            9
+          ],
+          "rect": {
+            "union": [
+              "#feed"
+            ]
+          }
+        },
+        {
+          "name": "cv2",
+          "scale": 1.6,
+          "at": [
+            1000,
+            720
+          ],
+          "rect": {
+            "union": [
+              "#fleet article.veh[data-veh=CV2]"
+            ]
+          }
+        }
+      ],
+      "segments": [
+        {
+          "name": "slowed",
+          "frames": 225,
+          "start_ns": 25100000000,
+          "step_ns": 2000000,
+          "factor": "slowed 20x",
+          "clips": [
+            "map",
+            "feed",
+            "cv2"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "k": "S",
+          "line": 45,
+          "mode": "shown"
+        },
+        {
+          "k": "S",
+          "line": 46,
+          "mode": "shown"
+        },
+        {
+          "k": "S",
+          "line": 47,
+          "mode": "shown"
+        },
+        {
+          "k": "S",
+          "line": 48,
+          "mode": "shown"
+        },
+        {
+          "k": "S",
+          "line": 49
+        }
+      ]
+    },
+    {
+      "id": "T10-kill-c",
+      "cut": "S11",
+      "page": "traffic-kill",
+      "run_folder": "results/lwfc/shift-f-traffic-kill-20261201t130124z",
+      "open_ms": 25550,
+      "purpose": "SPAWN of the new lwfc_traffic, W BOOT 2 2539 (journal l.2540), READY with 2539 recovered lines, the roster and the cells back",
+      "inputs": [
+        {
+          "click": "#filters button[data-cat=supervisor]",
+          "assert": "document.querySelector('#filters button[data-cat=supervisor]').getAttribute('aria-pressed') === 'true'"
+        }
+      ],
+      "clips": [
+        {
+          "name": "feed",
+          "scale": 1.45,
+          "at": [
+            30,
+            9
+          ],
+          "rect": {
+            "union": [
+              "#feed"
+            ]
+          }
+        },
+        {
+          "name": "procs",
+          "scale": 1.15,
+          "at": [
+            900,
+            9
+          ],
+          "rect": {
+            "union": [
+              "#procs"
+            ]
+          }
+        }
+      ],
+      "segments": [
+        {
+          "name": "slowed",
+          "frames": 225,
+          "start_ns": 25550000000,
+          "step_ns": 1250000,
+          "factor": "slowed 32x",
+          "clips": [
+            "feed",
+            "procs"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "k": "S",
+          "line": 50
+        },
+        {
+          "k": "J",
+          "line": 2540
+        },
+        {
+          "k": "S",
+          "line": 51
+        },
+        {
+          "k": "S",
+          "line": 52
+        },
+        {
+          "k": "S",
+          "line": 54
+        },
+        {
+          "k": "S",
+          "line": 57
+        }
+      ]
+    },
+    {
+      "id": "T11-kill-d",
+      "cut": "S12",
+      "page": "traffic-kill",
+      "run_folder": "results/lwfc/shift-f-traffic-kill-20261201t130124z",
+      "open_ms": 25850,
+      "purpose": "CV2 unlocated, re-synced, idle, then moving again under a new GO; then snapshot t175000: the journal COMPLETE and F01-F04 DONE",
+      "inputs": [
+        {
+          "click": "#tab-dev",
+          "assert": "document.getElementById('term').dataset.tab === 'dev'"
+        }
+      ],
+      "wrap_terminal": true,
+      "clips": [
+        {
+          "name": "map",
+          "scale": 1.15,
+          "at": [
+            24,
+            9
+          ],
+          "rect": {
+            "union": [
+              "#mapWrap"
+            ]
+          }
+        },
+        {
+          "name": "cv2",
+          "scale": 1.6,
+          "at": [
+            1000,
+            9
+          ],
+          "rect": {
+            "union": [
+              "#fleet article.veh[data-veh=CV2]"
+            ]
+          }
+        },
+        {
+          "name": "term",
+          "scale": 1.8,
+          "at": [
+            40,
+            4
+          ],
+          "rect": {
+            "l": [
+              "#term",
+              "left"
+            ],
+            "t": [
+              "#term",
+              "top"
+            ],
+            "r": [
+              "#term",
+              "right"
+            ],
+            "b": [
+              "#termOut",
+              "bottom",
+              4
+            ]
+          }
+        }
+      ],
+      "segments": [
+        {
+          "name": "slowed",
+          "frames": 150,
+          "start_ns": 25850000000,
+          "step_ns": 5000000,
+          "factor": "slowed 8x",
+          "clips": [
+            "map",
+            "cv2"
+          ]
+        },
+        {
+          "name": "snapshot",
+          "frames": 1,
+          "hold_ns": 175100000000,
+          "factor": "held",
+          "static": true,
+          "clips": [
+            "term"
+          ],
+          "terminal": {
+            "file": "controller/snapshot-t175000.txt",
+            "first_file_line": 1
+          },
+          "scroll": {
+            "from_line": 22,
+            "to_line": 22,
+            "margin_px": 4
+          },
+          "highlight": [
+            31,
+            34,
+            35,
+            36,
+            37
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T12-slog2",
+      "cut": "S13",
+      "page": "traffic-kill",
+      "run_folder": "results/lwfc/shift-f-traffic-kill-20261201t130124z",
+      "open_ms": 26600,
+      "purpose": "slog2info of the run: the new lwfc_traffic keeps root with its abilities locked and refuses unregistered senders until the roster",
+      "inputs": [
+        {
+          "click": "#tab-slog2",
+          "assert": "document.getElementById('term').dataset.tab === 'slog2'"
+        }
+      ],
+      "wrap_terminal": true,
+      "clips": [
+        {
+          "name": "term",
+          "scale": 1.8,
+          "at": [
+            40,
+            4
+          ],
+          "rect": {
+            "l": [
+              "#term",
+              "left"
+            ],
+            "t": [
+              "#term",
+              "top"
+            ],
+            "r": [
+              "#term",
+              "right"
+            ],
+            "b": [
+              "#termOut",
+              "bottom",
+              4
+            ]
+          }
+        }
+      ],
+      "segments": [
+        {
+          "name": "head",
+          "frames": 25,
+          "hold_ns": 26600000000,
+          "factor": "held",
+          "static": true,
+          "clips": [
+            "term"
+          ],
+          "terminal": {
+            "file": "controller/slog2info.txt",
+            "first_file_line": 1
+          }
+        },
+        {
+          "name": "scroll",
+          "frames": 25,
+          "hold_ns": 26600000000,
+          "factor": "held",
+          "clips": [
+            "term"
+          ],
+          "terminal": {
+            "file": "controller/slog2info.txt",
+            "first_file_line": 1
+          },
+          "scroll": {
+            "from_line": 0,
+            "to_line": 36,
+            "margin_px": 4
+          }
+        },
+        {
+          "name": "refusals",
+          "frames": 125,
+          "hold_ns": 26600000000,
+          "factor": "held",
+          "static": true,
+          "clips": [
+            "term"
+          ],
+          "terminal": {
+            "file": "controller/slog2info.txt",
+            "first_file_line": 1
+          },
+          "scroll": {
+            "from_line": 36,
+            "to_line": 36,
+            "margin_px": 4
+          },
+          "highlight": [
+            38,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T13-check",
+      "cut": "S15",
+      "page": "shift-a",
+      "run_folder": "results/lwfc/shift-a-20261201t124203z",
+      "open_ms": 600173,
+      "purpose": "the page's Independent check: the checker's verdict paragraph, the list of checks and the orders paragraph (the batch list stays outside)",
+      "inputs": [
+        {
+          "click": "#jump a[href='#checkTitle']",
+          "assert": "location.hash === '#checkTitle'"
+        }
+      ],
+      "clips": [
+        {
+          "name": "check",
+          "scale": 1.9,
+          "at": [
+            251,
+            284
+          ],
+          "rect": {
+            "l": [
+              "#checkTitle",
+              "left",
+              -12
+            ],
+            "t": [
+              "#checkTitle",
+              "top",
+              -12
+            ],
+            "r": [
+              "#checkNotes",
+              "right",
+              12
+            ],
+            "b": [
+              "#checkNotes ul.checks + p",
+              "bottom",
+              10
+            ]
+          }
+        }
+      ],
+      "segments": [
+        {
+          "name": "still",
+          "frames": 1,
+          "hold_ns": 600173598700,
+          "factor": "held",
+          "static": true,
+          "clips": [
+            "check"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T14-door",
+      "cut": "S17",
+      "page": "shift-a",
+      "run_folder": "results/lwfc/shift-a-20261201t124203z",
+      "open_ms": 246500,
+      "purpose": "door_f opens on QNX's demand and CV2 crosses ef_gate once it is open, at 2x",
+      "inputs": [
+        {
+          "select": {
+            "id": "rate",
+            "value": "2"
+          }
+        }
+      ],
+      "clips": [
+        {
+          "name": "map",
+          "scale": 1.08,
+          "at": [
+            24,
+            9
+          ],
+          "rect": {
+            "union": [
+              "#mapWrap"
+            ]
+          }
+        },
+        {
+          "name": "clock",
+          "scale": 1.5,
+          "at": [
+            960,
+            14
+          ],
+          "rect": {
+            "union": [
+              ".clock"
+            ],
+            "l": [
+              ".clock",
+              "left",
+              -6
+            ],
+            "r": [
+              ".clock",
+              "right",
+              6
+            ]
+          }
+        },
+        {
+          "name": "rate",
+          "scale": 1.5,
+          "at": [
+            1260,
+            14
+          ],
+          "rect": {
+            "union": [
+              ".rate"
+            ],
+            "l": [
+              ".rate",
+              "left",
+              -6
+            ],
+            "r": [
+              ".rate",
+              "right",
+              6
+            ]
+          }
+        }
+      ],
+      "segments": [
+        {
+          "name": "replay",
+          "frames": 175,
+          "start_ns": 246500000000,
+          "step_ns": 80000000,
+          "factor": "replay 2x",
+          "clips": [
+            "map",
+            "clock",
+            "rate"
+          ]
+        }
+      ]
+    }
+  ]
+}

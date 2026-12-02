@@ -1,0 +1,5655 @@
+{
+  "schema": "loadwise-lwfc-film/1",
+  "title": "LoadWise Factory Control on QNX 8.0: one shift, stop, crash, recover",
+  "film": "LoadWise-Factory-Control.mp4",
+  "seconds": 170.0,
+  "frame_rate": 25,
+  "frames": 4250,
+  "format": "1920x1080 H.264 (yuv420p, bt709) / AAC LC stereo 48 kHz 144 kb/s / mov_text eng / 17 chapters",
+  "sha256": "78398caf063542b246c796962e3e2fbf242dc0b1315fe21712cdb6797833ae90",
+  "bytes": 20525480,
+  "captions": "LoadWise-Factory-Control.srt",
+  "captions_sha256": "3417048ec8ec3d7a991a7d506a0d651d424b48f6e53f8270ee81915d331ead32",
+  "source": "scripts/capture_lwfc_edit.py",
+  "source_sha256_lf": "e051c4605fbf4ee616dfc2cc98ac8d34d075d28429b26ef161ef06022344f851",
+  "imports": {
+    "scripts/capture_dispatch_edit.py": "bcd10fdbad090499e4fdd0aa83521190efb7ca3b8e837decb854d55d7f37432d",
+    "scripts/capture_endurance_film.py": "a9836b1d41515d630241c1504f930291daea39a2d0f31d1f331e129355c44242",
+    "operator_ui/narrate.ps1": "69da6ef05a0409ddcafd2d8461c1c5aa25db81aae3ecafb3c060484b31fc96eb"
+  },
+  "variant": {
+    "guest_session": "G0: no guest session; every QNX frame is recorded output of registered batch-2 runs or the separate scout image",
+    "s7": "A",
+    "s13_policy_slot": "omitted",
+    "s14_boot_insert": "kept"
+  },
+  "takes": {
+    "T01-identity": {
+      "receipt": "results/lwfc/film/screen/T01-identity.json",
+      "receipt_sha256": "6701f97f6cf460ecae940dbc316ece2fbc9e555ca8b15958de02571329e3ea43",
+      "result": "PASS",
+      "page": "submission/Factory-Control.html",
+      "page_sha256": "f65e918693de80b5614ffb4a1d88eab3937b021889e499bd2cac497e8ed1170d",
+      "outputs": {
+        "term": {
+          "file": "results/lwfc/film/screen/T01-identity-term.png",
+          "sha256": "5405071c1ad923b469352d9b3a3acab21f169751209ea70916acf563db4506c8",
+          "frames": 1
+        }
+      }
+    },
+    "T02-floor": {
+      "receipt": "results/lwfc/film/screen/T02-floor.json",
+      "receipt_sha256": "5382c2a2a30c69abb1dd19c6304e73b4652066101f8b7971d8aaafd474579ea5",
+      "result": "PASS",
+      "page": "submission/Factory-Control.html",
+      "page_sha256": "f65e918693de80b5614ffb4a1d88eab3937b021889e499bd2cac497e8ed1170d",
+      "outputs": {
+        "desk": {
+          "file": "results/lwfc/film/screen/T02-floor-desk.mp4",
+          "sha256": "a74e1a71ba377d5508c4360f39c94aafedb0cee536aa6ab9fa03966a92b0c9de",
+          "frames": 325
+        }
+      }
+    },
+    "T03-orders": {
+      "receipt": "results/lwfc/film/screen/T03-orders.json",
+      "receipt_sha256": "b21888c75a10ad6638354c943768760bd141a26b1d8691a49d726dafef65d061",
+      "result": "PASS",
+      "page": "submission/Factory-Control.html",
+      "page_sha256": "f65e918693de80b5614ffb4a1d88eab3937b021889e499bd2cac497e8ed1170d",
+      "outputs": {
+        "filters": {
+          "file": "results/lwfc/film/screen/T03-orders-filters.mp4",
+          "sha256": "0673aa0a2c988f4b5200a68ca9e92478f02613152ac1e947db22daa39912c25c",
+          "frames": 275
+        },
+        "feed": {
+          "file": "results/lwfc/film/screen/T03-orders-feed.mp4",
+          "sha256": "6d6ddb5a5a1e139754054c1d34e4c12ba9a68845f34dce56c0f556e0274b1721",
+          "frames": 275
+        }
+      }
+    },
+    "T04-leases": {
+      "receipt": "results/lwfc/film/screen/T04-leases.json",
+      "receipt_sha256": "0d8dd13bf9187b346b887cb7cc79a67f01bc1573e2eaebcbb3125d52c40d18ba",
+      "result": "PASS",
+      "page": "submission/Factory-Control.html",
+      "page_sha256": "f65e918693de80b5614ffb4a1d88eab3937b021889e499bd2cac497e8ed1170d",
+      "outputs": {
+        "map": {
+          "file": "results/lwfc/film/screen/T04-leases-map.mp4",
+          "sha256": "28b71608d943468a71ee1f804a1c28ea777ce70fe8b170dfc9aa8ca009a10e49",
+          "frames": 275
+        },
+        "now": {
+          "file": "results/lwfc/film/screen/T04-leases-now.mp4",
+          "sha256": "8d3cc5628bc386b41aaeb6e2f390bb4d9f43d3132aa8f9eba43d56883f953edd",
+          "frames": 275
+        },
+        "feed": {
+          "file": "results/lwfc/film/screen/T04-leases-feed.mp4",
+          "sha256": "2a4224661e201a16a12950b201b151eba0a6538c419ed346926d5a3607c8a622",
+          "frames": 275
+        }
+      }
+    },
+    "T05-estop": {
+      "receipt": "results/lwfc/film/screen/T05-estop.json",
+      "receipt_sha256": "3fa739373981496458efbbc79b17c1272ef701659ed1a383bdf61ce5d5aea465",
+      "result": "PASS",
+      "page": "submission/Factory-Control.html",
+      "page_sha256": "f65e918693de80b5614ffb4a1d88eab3937b021889e499bd2cac497e8ed1170d",
+      "outputs": {
+        "clock": {
+          "file": "results/lwfc/film/screen/T05-estop-clock.mp4",
+          "sha256": "651ad8eaaa6ab8bbbfc6fbbca0e4dbec802164572d6027ea8197cfc0330c3b32",
+          "frames": 350
+        },
+        "map": {
+          "file": "results/lwfc/film/screen/T05-estop-map.mp4",
+          "sha256": "e7e878b63dcc3e8cdb89c2f82780ce0376bff3daf50bd13009c2419da7ed6abd",
+          "frames": 350
+        },
+        "feed": {
+          "file": "results/lwfc/film/screen/T05-estop-feed.mp4",
+          "sha256": "739049beff9e93ad47ed51962e8abd532a881719c9df300e93d526564be6e7ad",
+          "frames": 350
+        }
+      }
+    },
+    "T06-dev-terminal": {
+      "receipt": "results/lwfc/film/screen/T06-dev-terminal.json",
+      "receipt_sha256": "40f52e3e27c79d916c883427b56dc5aa0ecbb0f3ffc85c4d191932a6479d636f",
+      "result": "PASS",
+      "page": "submission/Factory-Control.html",
+      "page_sha256": "f65e918693de80b5614ffb4a1d88eab3937b021889e499bd2cac497e8ed1170d",
+      "outputs": {
+        "term": {
+          "file": "results/lwfc/film/screen/T06-dev-terminal-term.mp4",
+          "sha256": "4bcf918a67d2bdf3ada047842eb7934eb4227322b1c9e8a79e4221309b2b2d0b",
+          "frames": 275
+        }
+      }
+    },
+    "T07-pidin": {
+      "receipt": "results/lwfc/film/screen/T07-pidin.json",
+      "receipt_sha256": "31582d73773506f9b8a13d856721e8b57fd640350963545ef312a206aefe7961",
+      "result": "PASS",
+      "page": "submission/Factory-Control.html",
+      "page_sha256": "f65e918693de80b5614ffb4a1d88eab3937b021889e499bd2cac497e8ed1170d",
+      "outputs": {
+        "term": {
+          "file": "results/lwfc/film/screen/T07-pidin-term.mp4",
+          "sha256": "c7f3bed0f19a0959bfaa69a84e6b00f787948a484889a33d66ee904200834f7e",
+          "frames": 225
+        }
+      }
+    },
+    "T08-kill-a": {
+      "receipt": "results/lwfc/film/screen/T08-kill-a.json",
+      "receipt_sha256": "e5ecd99f6084c1255dac27f4ff8e3cc97d098a5fe3157dc8b569476d4d8b3ca1",
+      "result": "PASS",
+      "page": "results/lwfc/film/source/Factory-Control-shift-f-traffic-kill-20261201t130124z.html.gz",
+      "page_sha256": "e4bce714aa4b9ccd87c144e2e94e1ee6c8e5c3d2283ef8a10f33fb4a336efae8",
+      "outputs": {
+        "map": {
+          "file": "results/lwfc/film/screen/T08-kill-a-map.mp4",
+          "sha256": "85bbcffd32e57bf8a2cf4b7fe405bf3d986afed5b3d5d4fe6d8c632fd0a36738",
+          "frames": 150
+        },
+        "feed": {
+          "file": "results/lwfc/film/screen/T08-kill-a-feed.mp4",
+          "sha256": "671aac9553051c77b73662b3c3f10373bdc43d411731d33c27c8cbf26fb805d7",
+          "frames": 150
+        }
+      }
+    },
+    "T09-kill-b": {
+      "receipt": "results/lwfc/film/screen/T09-kill-b.json",
+      "receipt_sha256": "11259e8404de5af7faf24d30f2e400ecba7010f8e5771b8c401dcac34fac3697",
+      "result": "PASS",
+      "page": "results/lwfc/film/source/Factory-Control-shift-f-traffic-kill-20261201t130124z.html.gz",
+      "page_sha256": "e4bce714aa4b9ccd87c144e2e94e1ee6c8e5c3d2283ef8a10f33fb4a336efae8",
+      "outputs": {
+        "map": {
+          "file": "results/lwfc/film/screen/T09-kill-b-map.mp4",
+          "sha256": "acb7f840266d9012d639ed424e9be04e592456c286ad5e53b8c593e35a9f479a",
+          "frames": 225
+        },
+        "feed": {
+          "file": "results/lwfc/film/screen/T09-kill-b-feed.mp4",
+          "sha256": "256ac9343a74c4067de8f17e8e712238aaf7cd8d25db4d19de9b80a46a046c6c",
+          "frames": 225
+        },
+        "cv2": {
+          "file": "results/lwfc/film/screen/T09-kill-b-cv2.mp4",
+          "sha256": "21dac223bce6d900c2ba21d830c99c6bd181f4ea458c6af2873b2778fae02356",
+          "frames": 225
+        }
+      }
+    },
+    "T10-kill-c": {
+      "receipt": "results/lwfc/film/screen/T10-kill-c.json",
+      "receipt_sha256": "5e9860222e299b718d0b606e56c1e32792b66077df3ea74722033ad6052c87da",
+      "result": "PASS",
+      "page": "results/lwfc/film/source/Factory-Control-shift-f-traffic-kill-20261201t130124z.html.gz",
+      "page_sha256": "e4bce714aa4b9ccd87c144e2e94e1ee6c8e5c3d2283ef8a10f33fb4a336efae8",
+      "outputs": {
+        "feed": {
+          "file": "results/lwfc/film/screen/T10-kill-c-feed.mp4",
+          "sha256": "04994edea787352c6c8d1e407750ce8372af54d985590255429edc89e60814a8",
+          "frames": 225
+        },
+        "procs": {
+          "file": "results/lwfc/film/screen/T10-kill-c-procs.mp4",
+          "sha256": "5fad48ca4dfcfb4945c8cb068e973f802cdddb5804f6fb97e04ebae28bb09d56",
+          "frames": 225
+        }
+      }
+    },
+    "T11-kill-d": {
+      "receipt": "results/lwfc/film/screen/T11-kill-d.json",
+      "receipt_sha256": "8c1e75b1a8aa175f6d9bb2c147790be35f5bf2b33eda6a45f3e26f383ede6f70",
+      "result": "PASS",
+      "page": "results/lwfc/film/source/Factory-Control-shift-f-traffic-kill-20261201t130124z.html.gz",
+      "page_sha256": "e4bce714aa4b9ccd87c144e2e94e1ee6c8e5c3d2283ef8a10f33fb4a336efae8",
+      "outputs": {
+        "term": {
+          "file": "results/lwfc/film/screen/T11-kill-d-term.png",
+          "sha256": "6252da4d0a5df75dfe34d85c7c4d55cf625c5124751c3e7508a57b643390ccf2",
+          "frames": 1
+        },
+        "map": {
+          "file": "results/lwfc/film/screen/T11-kill-d-map.mp4",
+          "sha256": "2ad90af0e7fab6290517adc2c29294f2c3a47f235ecee7b9b4930fae2be28e4c",
+          "frames": 150
+        },
+        "cv2": {
+          "file": "results/lwfc/film/screen/T11-kill-d-cv2.mp4",
+          "sha256": "4a1282c537014592038286e9238f461a97670a6be449be9410b408185edbdfff",
+          "frames": 150
+        }
+      }
+    },
+    "T12-slog2": {
+      "receipt": "results/lwfc/film/screen/T12-slog2.json",
+      "receipt_sha256": "cfdee9371695f3b8d513a87cb4f6e494a4e640883d48b17babf2361ed4b36f08",
+      "result": "PASS",
+      "page": "results/lwfc/film/source/Factory-Control-shift-f-traffic-kill-20261201t130124z.html.gz",
+      "page_sha256": "e4bce714aa4b9ccd87c144e2e94e1ee6c8e5c3d2283ef8a10f33fb4a336efae8",
+      "outputs": {
+        "term": {
+          "file": "results/lwfc/film/screen/T12-slog2-term.mp4",
+          "sha256": "71645b283c2e5a2f6b21f94ce7debb0ea01a2578aac0c973e1883f2a24ee58a8",
+          "frames": 175
+        }
+      }
+    },
+    "T13-check": {
+      "receipt": "results/lwfc/film/screen/T13-check.json",
+      "receipt_sha256": "129df3e1769f19a22a09ec6f4066e8aa24c106c81a53ca144ffc25de95c75792",
+      "result": "PASS",
+      "page": "submission/Factory-Control.html",
+      "page_sha256": "f65e918693de80b5614ffb4a1d88eab3937b021889e499bd2cac497e8ed1170d",
+      "outputs": {
+        "check": {
+          "file": "results/lwfc/film/screen/T13-check-check.png",
+          "sha256": "f4bcce3c0f3737afb6624aa632298de97e8cc7c743d6f6dcc48d30ece811c27d",
+          "frames": 1
+        }
+      }
+    },
+    "T14-door": {
+      "receipt": "results/lwfc/film/screen/T14-door.json",
+      "receipt_sha256": "fd4d7fd74561802409f59b2c1e0ad7b00f459fa1b16214b7907c1ef67c78945e",
+      "result": "PASS",
+      "page": "submission/Factory-Control.html",
+      "page_sha256": "f65e918693de80b5614ffb4a1d88eab3937b021889e499bd2cac497e8ed1170d",
+      "outputs": {
+        "map": {
+          "file": "results/lwfc/film/screen/T14-door-map.mp4",
+          "sha256": "035d8bdb53150148f0004f44158f40ab0f9e2616b4c38b7b540b152db84e320c",
+          "frames": 175
+        },
+        "clock": {
+          "file": "results/lwfc/film/screen/T14-door-clock.mp4",
+          "sha256": "6d26f5f76754ccc59efb22873c4d5f31e5c4ec9d9901bf13712362a1a569ce7d",
+          "frames": 175
+        },
+        "rate": {
+          "file": "results/lwfc/film/screen/T14-door-rate.mp4",
+          "sha256": "aab1dc70d6b5e28e7de1eab02a01bb37eeff1a8e0e8a395ddd70818385897aca",
+          "frames": 175
+        }
+      }
+    }
+  },
+  "takes_plan": "results/lwfc/film/takes.json",
+  "takes_plan_sha256": "022390643cf444d81f5abaa7a5130487f9b580323294518531d6eee6ad32993f",
+  "figures": "results/lwfc/film/figures.json",
+  "figures_sha256": "8dd28a3eedff392b45d1f27cd74ad1de0677b0ea3884f6893a67df518c37232f",
+  "figure_table": [
+    {
+      "id": "identity",
+      "cuts": [
+        "S1",
+        "S3",
+        "S6",
+        "S7",
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S16",
+        "S17"
+      ],
+      "clock": "none",
+      "kind": "figure",
+      "expect": {
+        "system": "QNX",
+        "release": "8.0.0",
+        "machine": "x86pc"
+      },
+      "observed": {
+        "system": "QNX",
+        "release": "8.0.0",
+        "machine": "x86pc"
+      },
+      "sources": {
+        "results/lwfc/shift-a-20261201t124203z/run.json": "98c781ee353ae8b0164076f9b6c6d248eabcd47a6e269fa7a5f52f1580380e8b"
+      }
+    },
+    {
+      "id": "pidin_processors",
+      "cuts": [
+        "S1"
+      ],
+      "clock": "none",
+      "kind": "figure",
+      "expect": 2,
+      "observed": 2,
+      "sources": {
+        "results/lwfc/shift-a-20261201t124203z/controller/pidin-info.txt": "1572e17beb549498723d1aed87df17a7b11caa1cc18cacaf74f3d090c191e18e"
+      }
+    },
+    {
+      "id": "elf_roundtrip",
+      "cuts": [
+        "S1"
+      ],
+      "clock": "none",
+      "kind": "figure",
+      "expect": 5,
+      "observed": 5,
+      "sources": {
+        "results/lwfc/shift-a-20261201t124203z/run.json": "98c781ee353ae8b0164076f9b6c6d248eabcd47a6e269fa7a5f52f1580380e8b",
+        "results/lwfc/plan.json": "7a47c4cd81de82d42a86fded68a23522467add035d0b3ce069e139666d780779"
+      }
+    },
+    {
+      "id": "elf_prefixes",
+      "cuts": [
+        "S1"
+      ],
+      "clock": "none",
+      "kind": "identifier",
+      "expect": [
+        "2f550787",
+        "57f3b89d",
+        "f5438faa",
+        "41a4bd6b",
+        "3f35cff1"
+      ],
+      "observed": [
+        "2f550787",
+        "57f3b89d",
+        "f5438faa",
+        "41a4bd6b",
+        "3f35cff1"
+      ],
+      "sources": {
+        "results/lwfc/shift-a-20261201t124203z/run.json": "98c781ee353ae8b0164076f9b6c6d248eabcd47a6e269fa7a5f52f1580380e8b"
+      }
+    },
+    {
+      "id": "qnx_build",
+      "cuts": [
+        "S1"
+      ],
+      "clock": "none",
+      "kind": "figure",
+      "expect": true,
+      "observed": true,
+      "sources": {
+        "results/lwfc/shift-a-20261201t124203z/controller/qnx-build.json": "1ad01f4581c0f8de10bef7eea518ad7dbbffaf05d57aca55014ddda409cc2206"
+      }
+    },
+    {
+      "id": "seven_processes",
+      "cuts": [
+        "S1",
+        "S7"
+      ],
+      "clock": "none",
+      "kind": "figure",
+      "expect": 7,
+      "observed": 7,
+      "sources": {
+        "results/lwfc/shift-a-20261201t124203z/controller/super.ndjson": "d1418f94177a437dcef77df577672a0b9dea999324c0610cf2943fcf2bce89ce"
+      }
+    },
+    {
+      "id": "batch_a",
+      "cuts": [
+        "S1",
+        "S2"
+      ],
+      "clock": "none",
+      "kind": "figure",
+      "expect": 2,
+      "observed": 2,
+      "sources": {
+        "results/lwfc/shift-a-20261201t124203z/run.json": "98c781ee353ae8b0164076f9b6c6d248eabcd47a6e269fa7a5f52f1580380e8b",
+        "results/lwfc/shift-a-20261201t124203z/check.json": "24f80762604a97e2c695f7dbc4b1773184401506d3138c34f5f17436dd20591e"
+      }
+    },
+    {
+      "id": "batch_k",
+      "cuts": [
+        "S9"
+      ],
+      "clock": "none",
+      "kind": "figure",
+      "expect": 2,
+      "observed": 2,
+      "sources": {
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/run.json": "5058e0c0fd81205b427681ccd5e2b0ea4f3c1e0b357b3852ce309e6bcc6a7375",
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/check.json": "06e8fc9365f1e7791b7ed5ba614acb0b98beb6eec6d892f5bc17d63299bdfa0a"
+      }
+    },
+    {
+      "id": "ifr_117500",
+      "cuts": [
+        "S2"
+      ],
+      "clock": "none",
+      "kind": "figure",
+      "expect": true,
+      "observed": true,
+      "sources": {
+        "docs/SOURCES.md": "f2254f947a6aadb99099149c2b5ab6ac4eb3a901e3cfd75ba9e39c8bfb564c45"
+      }
+    },
+    {
+      "id": "plant_samples",
+      "cuts": [
+        "S2",
+        "S5",
+        "S10"
+      ],
+      "clock": "host",
+      "kind": "figure",
+      "expect": [
+        20,
+        100
+      ],
+      "observed": [
+        20,
+        100
+      ],
+      "sources": {
+        "results/lwfc/shift-a-20261201t124203z/plant.ndjson.gz": "f35a8188894a2ed566bd50f4c66b5863496947ae2fdcb3ee9bb9520f1ee3b5d9"
+      }
+    },
+    {
+      "id": "statusd_pid",
+      "cuts": [
+        "S3"
+      ],
+      "clock": "none",
+      "kind": "identifier",
+      "expect": true,
+      "observed": true,
+      "sources": {
+        "results/lwfc/shift-a-20261201t124203z/controller/super.ndjson": "d1418f94177a437dcef77df577672a0b9dea999324c0610cf2943fcf2bce89ce"
+      }
+    },
+    {
+      "id": "traffic_pid_a",
+      "cuts": [
+        "S3"
+      ],
+      "clock": "none",
+      "kind": "identifier",
+      "expect": true,
+      "observed": true,
+      "sources": {
+        "results/lwfc/shift-a-20261201t124203z/controller/super.ndjson": "d1418f94177a437dcef77df577672a0b9dea999324c0610cf2943fcf2bce89ce"
+      }
+    },
+    {
+      "id": "op_lines",
+      "cuts": [
+        "S3"
+      ],
+      "clock": "guest",
+      "kind": "figure",
+      "expect": true,
+      "observed": true,
+      "sources": {
+        "results/lwfc/shift-a-20261201t124203z/controller/super.ndjson": "d1418f94177a437dcef77df577672a0b9dea999324c0610cf2943fcf2bce89ce"
+      }
+    },
+    {
+      "id": "ops_accepted",
+      "cuts": [
+        "S3"
+      ],
+      "clock": "none",
+      "kind": "figure",
+      "expect": [
+        16,
+        16
+      ],
+      "observed": [
+        16,
+        16
+      ],
+      "sources": {
+        "results/lwfc/shift-a-20261201t124203z/check.json": "24f80762604a97e2c695f7dbc4b1773184401506d3138c34f5f17436dd20591e"
+      }
+    },
+    {
+      "id": "ops_scripted",
+      "cuts": [
+        "S5"
+      ],
+      "clock": "host",
+      "kind": "figure",
+      "expect": 131000,
+      "observed": 131000,
+      "sources": {
+        "results/lwfc/shift-a.json": "5962d3c9675a4b8dc9ac005c07fc9b2f22ede2b192e02d3eb0f8f9ba9de499ba"
+      }
+    },
+    {
+      "id": "lease_guest_ms",
+      "cuts": [
+        "S4"
+      ],
+      "clock": "guest",
+      "kind": "figure",
+      "expect": [
+        2829694,
+        2831893
+      ],
+      "observed": [
+        2829694,
+        2831893
+      ],
+      "sources": {
+        "results/lwfc/shift-a-20261201t124203z/controller/guest/traffic.journal.gz": "d1d500df8a05d318a518cbd3ef4a485004d74deb6cb982e1e94985cb0f71ab2b"
+      }
+    },
+    {
+      "id": "lease_journal",
+      "cuts": [
+        "S4"
+      ],
+      "clock": "guest",
+      "kind": "figure",
+      "expect": true,
+      "observed": true,
+      "sources": {
+        "results/lwfc/shift-a-20261201t124203z/controller/guest/traffic.journal.gz": "d1d500df8a05d318a518cbd3ef4a485004d74deb6cb982e1e94985cb0f71ab2b"
+      }
+    },
+    {
+      "id": "lease_300ms",
+      "cuts": [
+        "S4"
+      ],
+      "clock": "host",
+      "kind": "figure",
+      "expect": true,
+      "observed": true,
+      "sources": {
+        "runtime/lwfc/README.md": "1a499a468cd73833ac06feff671670e84ce22d0fa09db178c1382f160cc3bbd6"
+      }
+    },
+    {
+      "id": "sum_runs",
+      "cuts": [
+        "S4",
+        "S15",
+        "S16"
+      ],
+      "clock": "none",
+      "kind": "figure",
+      "expect": 18,
+      "observed": 18,
+      "sources": {
+        "results/lwfc/plan.json": "7a47c4cd81de82d42a86fded68a23522467add035d0b3ce069e139666d780779"
+      }
+    },
+    {
+      "id": "sum_violations",
+      "cuts": [
+        "S4",
+        "S15"
+      ],
+      "clock": "none",
+      "kind": "figure",
+      "expect": 0,
+      "observed": 0,
+      "sources": {
+        "results/lwfc/shift-a-20261201t120305z/check.json": "bd706a5df356e9ee6a0b28b487a295f8d8c46c8e68ce15513aacdb98df11db16",
+        "results/lwfc/shift-f-door-cell-kill-20261201t121312z/check.json": "0de3f7cdf34fe6ede16cbb22adf33e7a3def9dba0ec034055c43021ebffc64db",
+        "results/lwfc/shift-f-door-cell-kill-gate-20261201t121616z/check.json": "86a85f50f52a4ccc7cbd902035f72bc3be25d4186db49596bb203143f630c995",
+        "results/lwfc/shift-f-traffic-stop-20261201t121921z/check.json": "b49642b62fc5e7e326cc6c28d8a663e683a3ffe19d5084e8545eced768a96bf2",
+        "results/lwfc/shift-f-traffic-kill-20261201t122225z/check.json": "b337befe9bfd4ff498e382419df87f0f5783b61822ff5bcb7ae5d7efe4bc3ee4",
+        "results/lwfc/shift-f-gw-kill-20261201t122530z/check.json": "49dd858e7de26e6ba438adfa6c03bf930b4d356da4d4ea505252ecd56fa53145",
+        "results/lwfc/shift-f-stale-vobs-20261201t122835z/check.json": "d5a7b5c7b5c3e047902799e79134f363e14c280f6e82f75b8f287f66a0cf4455",
+        "results/lwfc/shift-f-door-obstruction-20261201t123139z/check.json": "da0a96cc37726f1a99b73dfb0c3be1f5dc02b2d450b7d3f83c0e9156f1c2b7c9",
+        "results/lwfc/shift-f-forged-20261201t123444z/check.json": "2ac7d2a9e67a8a2dc5d07675000c8abe4b212f6ae25bfc34b48587303530fb18",
+        "results/lwfc/shift-a-20261201t124203z/check.json": "24f80762604a97e2c695f7dbc4b1773184401506d3138c34f5f17436dd20591e",
+        "results/lwfc/shift-f-door-cell-kill-20261201t125210z/check.json": "2b0f96540399d9a69d4efb179d8acc7572196dcdd5c20c4a7038f72bffe4d898",
+        "results/lwfc/shift-f-door-cell-kill-gate-20261201t125515z/check.json": "1792727849acc927eb3679d4e873ccb917d3ca0b925326a137eea3b98fe2debe",
+        "results/lwfc/shift-f-traffic-stop-20261201t125819z/check.json": "f4a919aa4d8c9df5e95485a36e99a89a8766667ea707bd8e543ef29001d13c5d",
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/check.json": "06e8fc9365f1e7791b7ed5ba614acb0b98beb6eec6d892f5bc17d63299bdfa0a",
+        "results/lwfc/shift-f-gw-kill-20261201t130428z/check.json": "758669ef5b91183a4047da7ea55fc4983d298dc69879ff3be05e95a3c3128031",
+        "results/lwfc/shift-f-stale-vobs-20261201t130733z/check.json": "b9529574cc5bdc435efedbf08c2ecef4e072876e3ee59fe5f1f545ffb8b46be6",
+        "results/lwfc/shift-f-door-obstruction-20261201t131038z/check.json": "4895069a5d72aa302ee4110d3eb43e5f071a772b8d217ef0da4aac6d9b3ba8c6",
+        "results/lwfc/shift-f-forged-20261201t131342z/check.json": "02a0e3cd7b22a96db808969569e61681871fd30266e754e13adf3fb35cd22f28"
+      }
+    },
+    {
+      "id": "estop_sent",
+      "cuts": [
+        "S5"
+      ],
+      "clock": "host",
+      "kind": "figure",
+      "expect": [
+        131000908400,
+        131005449000,
+        0
+      ],
+      "observed": [
+        131000908400,
+        131005449000,
+        0
+      ],
+      "sources": {
+        "results/lwfc/shift-a-20261201t124203z/actions.ndjson": "1a5dcd9ed28983220457e59604def4a9da949ca0a23d5c6069bf1e7b91eb22c9"
+      }
+    },
+    {
+      "id": "estop_rest",
+      "cuts": [
+        "S5"
+      ],
+      "clock": "host",
+      "kind": "figure",
+      "expect": 699.092,
+      "observed": 699.092,
+      "sources": {
+        "results/lwfc/shift-a-20261201t124203z/check.json": "24f80762604a97e2c695f7dbc4b1773184401506d3138c34f5f17436dd20591e"
+      }
+    },
+    {
+      "id": "estop_limit",
+      "cuts": [
+        "S5"
+      ],
+      "clock": "host",
+      "kind": "figure",
+      "expect": 1500,
+      "observed": 1500,
+      "sources": {
+        "results/lwfc/shift-a.json": "5962d3c9675a4b8dc9ac005c07fc9b2f22ede2b192e02d3eb0f8f9ba9de499ba"
+      }
+    },
+    {
+      "id": "estop_replies",
+      "cuts": [
+        "S5"
+      ],
+      "clock": "none",
+      "kind": "figure",
+      "expect": [
+        245,
+        0
+      ],
+      "observed": [
+        245,
+        0
+      ],
+      "sources": {
+        "results/lwfc/shift-a-20261201t124203z/check.json": "24f80762604a97e2c695f7dbc4b1773184401506d3138c34f5f17436dd20591e"
+      }
+    },
+    {
+      "id": "w_estop",
+      "cuts": [
+        "S5"
+      ],
+      "clock": "guest",
+      "kind": "figure",
+      "expect": [
+        2955715,
+        5
+      ],
+      "observed": [
+        2955715,
+        5
+      ],
+      "sources": {
+        "results/lwfc/shift-a-20261201t124203z/controller/guest/traffic.journal.gz": "d1d500df8a05d318a518cbd3ef4a485004d74deb6cb982e1e94985cb0f71ab2b"
+      }
+    },
+    {
+      "id": "stop_count",
+      "cuts": [
+        "S5"
+      ],
+      "clock": "none",
+      "kind": "figure",
+      "expect": [
+        "CV1",
+        "CV2",
+        "FL1",
+        "FL2",
+        "SC1"
+      ],
+      "observed": [
+        "CV1",
+        "CV2",
+        "FL1",
+        "FL2",
+        "SC1"
+      ],
+      "sources": {
+        "results/lwfc/shift-a-20261201t124203z/controller/guest/traffic.journal.gz": "d1d500df8a05d318a518cbd3ef4a485004d74deb6cb982e1e94985cb0f71ab2b"
+      }
+    },
+    {
+      "id": "fleet_stop",
+      "cuts": [
+        "S6"
+      ],
+      "clock": "none",
+      "kind": "figure",
+      "expect": 5,
+      "observed": 5,
+      "sources": {
+        "results/lwfc/shift-a-20261201t124203z/controller/snapshot-t132500.txt": "81d0302fc76af260e33ea360ffb72439cebdac795e8ce52d4ce736fa38101bbc"
+      }
+    },
+    {
+      "id": "period_traffic",
+      "cuts": [
+        "S6"
+      ],
+      "clock": "guest-cycles",
+      "kind": "figure",
+      "expect": "period lwfc_traffic 9748510 50 2658 50010 53830 56654 43216 0 102 310 5759",
+      "observed": "period lwfc_traffic 9748510 50 2658 50010 53830 56654 43216 0 102 310 5759",
+      "sources": {
+        "results/lwfc/shift-a-20261201t124203z/controller/snapshot-t132500.txt": "81d0302fc76af260e33ea360ffb72439cebdac795e8ce52d4ce736fa38101bbc"
+      }
+    },
+    {
+      "id": "period_door",
+      "cuts": [
+        "S6"
+      ],
+      "clock": "guest-cycles",
+      "kind": "figure",
+      "expect": "period lwfc_cell.door_f 9748511 20 6641 19960 23580 30404 9958 2 8 74 1180",
+      "observed": "period lwfc_cell.door_f 9748511 20 6641 19960 23580 30404 9958 2 8 74 1180",
+      "sources": {
+        "results/lwfc/shift-a-20261201t124203z/controller/snapshot-t132500.txt": "81d0302fc76af260e33ea360ffb72439cebdac795e8ce52d4ce736fa38101bbc"
+      }
+    },
+    {
+      "id": "overrun_def",
+      "cuts": [
+        "S6"
+      ],
+      "clock": "none",
+      "kind": "figure",
+      "expect": true,
+      "observed": true,
+      "sources": {
+        "runtime/lwfc/README.md": "1a499a468cd73833ac06feff671670e84ce22d0fa09db178c1382f160cc3bbd6"
+      }
+    },
+    {
+      "id": "ipc_gw_traffic",
+      "cuts": [
+        "S6"
+      ],
+      "clock": "guest-cycles",
+      "kind": "figure",
+      "expect": "ipc lwfc_gw lwfc_traffic 6721 6721 0 0 0 30 182 1305",
+      "observed": "ipc lwfc_gw lwfc_traffic 6721 6721 0 0 0 30 182 1305",
+      "sources": {
+        "results/lwfc/shift-a-20261201t124203z/controller/snapshot-t132500.txt": "81d0302fc76af260e33ea360ffb72439cebdac795e8ce52d4ce736fa38101bbc"
+      }
+    },
+    {
+      "id": "pidin_procnto",
+      "cuts": [
+        "S7"
+      ],
+      "clock": "none",
+      "kind": "figure",
+      "expect": [
+        "1",
+        "1",
+        "procnto-smp-instr"
+      ],
+      "observed": [
+        "1",
+        "1",
+        "procnto-smp-instr"
+      ],
+      "sources": {
+        "results/lwfc/shift-a-20261201t124203z/controller/snapshot-t132500.txt": "81d0302fc76af260e33ea360ffb72439cebdac795e8ce52d4ce736fa38101bbc"
+      }
+    },
+    {
+      "id": "pidin_iosock",
+      "cuts": [
+        "S7"
+      ],
+      "clock": "none",
+      "kind": "figure",
+      "expect": [
+        "io-sock",
+        "21r"
+      ],
+      "observed": [
+        "io-sock",
+        "21r"
+      ],
+      "sources": {
+        "results/lwfc/shift-a-20261201t124203z/controller/snapshot-t132500.txt": "81d0302fc76af260e33ea360ffb72439cebdac795e8ce52d4ce736fa38101bbc"
+      }
+    },
+    {
+      "id": "pidin_lwfc",
+      "cuts": [
+        "S7"
+      ],
+      "clock": "none",
+      "kind": "figure",
+      "expect": [
+        10,
+        7,
+        [
+          "30r",
+          "22r",
+          "20r",
+          "20r",
+          "18r",
+          "15r",
+          "10r"
+        ]
+      ],
+      "observed": [
+        10,
+        7,
+        [
+          "30r",
+          "22r",
+          "20r",
+          "20r",
+          "18r",
+          "15r",
+          "10r"
+        ]
+      ],
+      "sources": {
+        "results/lwfc/shift-a-20261201t124203z/controller/snapshot-t132500.txt": "81d0302fc76af260e33ea360ffb72439cebdac795e8ce52d4ce736fa38101bbc"
+      }
+    },
+    {
+      "id": "sysproc_doc",
+      "cuts": [
+        "S7"
+      ],
+      "clock": "none",
+      "kind": "reference",
+      "expect": true,
+      "observed": true,
+      "sources": {
+        "docs/SOURCES.md": "f2254f947a6aadb99099149c2b5ab6ac4eb3a901e3cfd75ba9e39c8bfb564c45"
+      }
+    },
+    {
+      "id": "timeout_values",
+      "cuts": [
+        "S8"
+      ],
+      "clock": "none",
+      "kind": "figure",
+      "expect": true,
+      "observed": true,
+      "sources": {
+        "runtime/lwfc/README.md": "1a499a468cd73833ac06feff671670e84ce22d0fa09db178c1382f160cc3bbd6"
+      }
+    },
+    {
+      "id": "timer_periods",
+      "cuts": [
+        "S8"
+      ],
+      "clock": "none",
+      "kind": "figure",
+      "expect": true,
+      "observed": true,
+      "sources": {
+        "runtime/lwfc/README.md": "1a499a468cd73833ac06feff671670e84ce22d0fa09db178c1382f160cc3bbd6"
+      }
+    },
+    {
+      "id": "spawn_prio",
+      "cuts": [
+        "S8"
+      ],
+      "clock": "none",
+      "kind": "figure",
+      "expect": [
+        [
+          "lwfc_super",
+          "30"
+        ],
+        [
+          "lwfc_traffic",
+          "22"
+        ],
+        [
+          "lwfc_cell.door_f",
+          "20"
+        ],
+        [
+          "lwfc_cell.lift_w",
+          "20"
+        ],
+        [
+          "lwfc_cell.conveyor_b",
+          "18"
+        ],
+        [
+          "lwfc_gw",
+          "15"
+        ],
+        [
+          "lwfc_statusd",
+          "10"
+        ]
+      ],
+      "observed": [
+        [
+          "lwfc_super",
+          "30"
+        ],
+        [
+          "lwfc_traffic",
+          "22"
+        ],
+        [
+          "lwfc_cell.door_f",
+          "20"
+        ],
+        [
+          "lwfc_cell.lift_w",
+          "20"
+        ],
+        [
+          "lwfc_cell.conveyor_b",
+          "18"
+        ],
+        [
+          "lwfc_gw",
+          "15"
+        ],
+        [
+          "lwfc_statusd",
+          "10"
+        ]
+      ],
+      "sources": {
+        "results/lwfc/shift-a-20261201t124203z/controller/super.ndjson": "d1418f94177a437dcef77df577672a0b9dea999324c0610cf2943fcf2bce89ce"
+      }
+    },
+    {
+      "id": "kill_sent",
+      "cuts": [
+        "S9",
+        "S12"
+      ],
+      "clock": "host",
+      "kind": "figure",
+      "expect": [
+        25011992000,
+        25014082100,
+        0,
+        13328414,
+        "KILL"
+      ],
+      "observed": [
+        25011992000,
+        25014082100,
+        0,
+        13328414,
+        "KILL"
+      ],
+      "sources": {
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/actions.ndjson": "06ea9ecda3723bae0bfa553beec7f56c6de0f1db107065aa7b3eaf5b1b3089c8"
+      }
+    },
+    {
+      "id": "kill_trigger",
+      "cuts": [
+        "S9"
+      ],
+      "clock": "host",
+      "kind": "figure",
+      "expect": [
+        "any_moving",
+        25000
+      ],
+      "observed": [
+        "any_moving",
+        25000
+      ],
+      "sources": {
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/actions.ndjson": "06ea9ecda3723bae0bfa553beec7f56c6de0f1db107065aa7b3eaf5b1b3089c8"
+      }
+    },
+    {
+      "id": "death_line",
+      "cuts": [
+        "S11"
+      ],
+      "clock": "guest",
+      "kind": "figure",
+      "expect": true,
+      "observed": true,
+      "sources": {
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/super.ndjson": "af771e3bf0b89250dd3eac0b3ccf08dfbb7a868d9abf04409946d1df8af1132e"
+      }
+    },
+    {
+      "id": "super_lines_45_49",
+      "cuts": [
+        "S10"
+      ],
+      "clock": "guest",
+      "kind": "figure",
+      "expect": [
+        "DEATH",
+        "TRAFFIC_LOST",
+        "TRAFFIC_LOST",
+        "TRAFFIC_LOST",
+        "OWNER_LOST"
+      ],
+      "observed": [
+        "DEATH",
+        "TRAFFIC_LOST",
+        "TRAFFIC_LOST",
+        "TRAFFIC_LOST",
+        "OWNER_LOST"
+      ],
+      "sources": {
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/super.ndjson": "af771e3bf0b89250dd3eac0b3ccf08dfbb7a868d9abf04409946d1df8af1132e"
+      }
+    },
+    {
+      "id": "spawn_ready",
+      "cuts": [
+        "S11"
+      ],
+      "clock": "guest",
+      "kind": "figure",
+      "expect": true,
+      "observed": true,
+      "sources": {
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/super.ndjson": "af771e3bf0b89250dd3eac0b3ccf08dfbb7a868d9abf04409946d1df8af1132e"
+      }
+    },
+    {
+      "id": "death_to_ready",
+      "cuts": [
+        "S11",
+        "S12"
+      ],
+      "clock": "guest",
+      "kind": "figure",
+      "expect": [
+        577,
+        585
+      ],
+      "observed": [
+        577,
+        585
+      ],
+      "sources": {
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/check.json": "06e8fc9365f1e7791b7ed5ba614acb0b98beb6eec6d892f5bc17d63299bdfa0a"
+      }
+    },
+    {
+      "id": "w_boot",
+      "cuts": [
+        "S11"
+      ],
+      "clock": "guest",
+      "kind": "figure",
+      "expect": true,
+      "observed": true,
+      "sources": {
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/guest/traffic.journal.gz": "91a65140f82c5ac977ae6f4051438fc7d8ef034d4b7ba0f8fbb19b960292070f"
+      }
+    },
+    {
+      "id": "super_lines_50_57",
+      "cuts": [
+        "S11"
+      ],
+      "clock": "guest",
+      "kind": "figure",
+      "expect": [
+        "SPAWN",
+        "READY",
+        "ROSTER",
+        "ROSTER",
+        "OWNER_BACK",
+        "TRAFFIC_BACK",
+        "TRAFFIC_BACK",
+        "TRAFFIC_BACK"
+      ],
+      "observed": [
+        "SPAWN",
+        "READY",
+        "ROSTER",
+        "ROSTER",
+        "OWNER_BACK",
+        "TRAFFIC_BACK",
+        "TRAFFIC_BACK",
+        "TRAFFIC_BACK"
+      ],
+      "sources": {
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/super.ndjson": "af771e3bf0b89250dd3eac0b3ccf08dfbb7a868d9abf04409946d1df8af1132e"
+      }
+    },
+    {
+      "id": "kill_rest",
+      "cuts": [
+        "S12"
+      ],
+      "clock": "host",
+      "kind": "figure",
+      "expect": [
+        1088.008,
+        2500
+      ],
+      "observed": [
+        1088.008,
+        2500
+      ],
+      "sources": {
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/check.json": "06e8fc9365f1e7791b7ed5ba614acb0b98beb6eec6d892f5bc17d63299bdfa0a"
+      }
+    },
+    {
+      "id": "kill_resume",
+      "cuts": [
+        "S12"
+      ],
+      "clock": "host",
+      "kind": "figure",
+      "expect": [
+        1385.918,
+        15000
+      ],
+      "observed": [
+        1385.918,
+        15000
+      ],
+      "sources": {
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/check.json": "06e8fc9365f1e7791b7ed5ba614acb0b98beb6eec6d892f5bc17d63299bdfa0a"
+      }
+    },
+    {
+      "id": "kill_orders_replay",
+      "cuts": [
+        "S12"
+      ],
+      "clock": "none",
+      "kind": "figure",
+      "expect": [
+        4,
+        4,
+        17724,
+        0,
+        2
+      ],
+      "observed": [
+        4,
+        4,
+        17724,
+        0,
+        2
+      ],
+      "sources": {
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/check.json": "06e8fc9365f1e7791b7ed5ba614acb0b98beb6eec6d892f5bc17d63299bdfa0a"
+      }
+    },
+    {
+      "id": "t175000",
+      "cuts": [
+        "S12"
+      ],
+      "clock": "none",
+      "kind": "figure",
+      "expect": true,
+      "observed": true,
+      "sources": {
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/snapshot-t175000.txt": "0be4260975b4f09cff49f1c7b43b7dadf4cde0dce9bfd8e8b7508d8de8f264ca"
+      }
+    },
+    {
+      "id": "lockdown",
+      "cuts": [
+        "S13"
+      ],
+      "clock": "guest",
+      "kind": "figure",
+      "expect": "23",
+      "observed": "23",
+      "sources": {
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/super.ndjson": "af771e3bf0b89250dd3eac0b3ccf08dfbb7a868d9abf04409946d1df8af1132e"
+      }
+    },
+    {
+      "id": "ready_root_locked",
+      "cuts": [
+        "S13"
+      ],
+      "clock": "guest",
+      "kind": "figure",
+      "expect": true,
+      "observed": true,
+      "sources": {
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/super.ndjson": "af771e3bf0b89250dd3eac0b3ccf08dfbb7a868d9abf04409946d1df8af1132e"
+      }
+    },
+    {
+      "id": "slog_refused_gw",
+      "cuts": [
+        "S13"
+      ],
+      "clock": "none",
+      "kind": "figure",
+      "expect": true,
+      "observed": true,
+      "sources": {
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/slog2info.txt": "775a5ddf563292169d74653ac0d1ff6d07fbb6b8a4aec508f426c8c80cdfe089",
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/super.ndjson": "af771e3bf0b89250dd3eac0b3ccf08dfbb7a868d9abf04409946d1df8af1132e"
+      }
+    },
+    {
+      "id": "roster_after_ready",
+      "cuts": [
+        "S13"
+      ],
+      "clock": "guest",
+      "kind": "figure",
+      "expect": 98,
+      "observed": 98,
+      "sources": {
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/super.ndjson": "af771e3bf0b89250dd3eac0b3ccf08dfbb7a868d9abf04409946d1df8af1132e"
+      }
+    },
+    {
+      "id": "forged",
+      "cuts": [
+        "S13"
+      ],
+      "clock": "host",
+      "kind": "figure",
+      "expect": [
+        7,
+        0,
+        0,
+        0
+      ],
+      "observed": [
+        7,
+        0,
+        0,
+        0
+      ],
+      "sources": {
+        "results/lwfc/shift-f-forged-20261201t131342z/check.json": "02a0e3cd7b22a96db808969569e61681871fd30266e754e13adf3fb35cd22f28"
+      }
+    },
+    {
+      "id": "forged_counters",
+      "cuts": [
+        "S13"
+      ],
+      "clock": "guest",
+      "kind": "figure",
+      "expect": true,
+      "observed": true,
+      "sources": {
+        "results/lwfc/shift-f-forged-20261201t131342z/controller/super.ndjson": "ff6eaf7fdd3e694fd57c938e683cb3c474508e7a9418a8de1f1272bcc3a83549"
+      }
+    },
+    {
+      "id": "batch_f",
+      "cuts": [
+        "S13"
+      ],
+      "clock": "none",
+      "kind": "figure",
+      "expect": 2,
+      "observed": 2,
+      "sources": {
+        "results/lwfc/shift-f-forged-20261201t131342z/run.json": "b77ff903680e880f830c2c9157c16143c0b957b4df88761db71506eb13dbbaac",
+        "results/lwfc/shift-f-forged-20261201t131342z/check.json": "02a0e3cd7b22a96db808969569e61681871fd30266e754e13adf3fb35cd22f28"
+      }
+    },
+    {
+      "id": "no_policy",
+      "cuts": [
+        "S13",
+        "S16"
+      ],
+      "clock": "none",
+      "kind": "claim",
+      "expect": true,
+      "observed": true,
+      "sources": {
+        "results/scout-boot/README.md": "21cd69939186b5aa7c3a7ed7634ed4aaa5fbc368f2743fe146860691014ac4ed"
+      }
+    },
+    {
+      "id": "scout_date",
+      "cuts": [
+        "S14"
+      ],
+      "clock": "utc",
+      "kind": "date",
+      "expect": "2026-11-24",
+      "observed": "2026-11-24",
+      "sources": {
+        "results/scout-boot/audit.json": "4602a921174cc85fed5bc919abf98e8a204147c82692339fba24361d312235a9"
+      }
+    },
+    {
+      "id": "scout_launch",
+      "cuts": [
+        "S14"
+      ],
+      "clock": "none",
+      "kind": "figure",
+      "expect": true,
+      "observed": true,
+      "sources": {
+        "runtime/image/post_start.custom": "720712244e6b754fa1bf8958901e5d375b8481e39866b0c698446fb572eab6b3"
+      }
+    },
+    {
+      "id": "plan_registered",
+      "cuts": [
+        "S15"
+      ],
+      "clock": "utc",
+      "kind": "date",
+      "expect": "2026-12-01T12:02:11Z",
+      "observed": "2026-12-01T12:02:11Z",
+      "sources": {
+        "results/lwfc/plan.json": "7a47c4cd81de82d42a86fded68a23522467add035d0b3ce069e139666d780779"
+      }
+    },
+    {
+      "id": "batches",
+      "cuts": [
+        "S15"
+      ],
+      "clock": "none",
+      "kind": "figure",
+      "expect": [
+        [
+          1,
+          8,
+          9
+        ],
+        [
+          2,
+          9,
+          9
+        ]
+      ],
+      "observed": [
+        [
+          1,
+          8,
+          9
+        ],
+        [
+          2,
+          9,
+          9
+        ]
+      ],
+      "sources": {
+        "results/lwfc/plan.json": "7a47c4cd81de82d42a86fded68a23522467add035d0b3ce069e139666d780779"
+      }
+    },
+    {
+      "id": "gwkill_b1_fail",
+      "cuts": [
+        "S15"
+      ],
+      "clock": "host",
+      "kind": "figure",
+      "expect": [
+        "FAIL",
+        894.0,
+        500,
+        5
+      ],
+      "observed": [
+        "FAIL",
+        894.0,
+        500,
+        5
+      ],
+      "sources": {
+        "results/lwfc/shift-f-gw-kill-20261201t122530z/check.json": "49dd858e7de26e6ba438adfa6c03bf930b4d356da4d4ea505252ecd56fa53145"
+      }
+    },
+    {
+      "id": "gwkill_b1_verdict",
+      "cuts": [
+        "S16"
+      ],
+      "clock": "none",
+      "kind": "figure",
+      "expect": [
+        "FAIL",
+        1
+      ],
+      "observed": [
+        "FAIL",
+        1
+      ],
+      "sources": {
+        "results/lwfc/shift-f-gw-kill-20261201t122530z/check.json": "49dd858e7de26e6ba438adfa6c03bf930b4d356da4d4ea505252ecd56fa53145",
+        "results/lwfc/shift-f-gw-kill-20261201t122530z/run.json": "c68691d3ae37207628a23b03411801f1afcfdfa85143a9aa2ee19003406251b3"
+      }
+    },
+    {
+      "id": "tick_15625",
+      "cuts": [
+        "S15"
+      ],
+      "clock": "host",
+      "kind": "figure",
+      "expect": true,
+      "observed": true,
+      "sources": {
+        "results/lwfc/README.md": "be7542089fa848110262d936add54ad5134862385921d8c6ebde37699a34fd64"
+      }
+    },
+    {
+      "id": "sum_orders",
+      "cuts": [
+        "S15"
+      ],
+      "clock": "none",
+      "kind": "figure",
+      "expect": [
+        88,
+        88
+      ],
+      "observed": [
+        88,
+        88
+      ],
+      "sources": {
+        "results/lwfc/shift-a-20261201t120305z/check.json": "bd706a5df356e9ee6a0b28b487a295f8d8c46c8e68ce15513aacdb98df11db16",
+        "results/lwfc/shift-f-door-cell-kill-20261201t121312z/check.json": "0de3f7cdf34fe6ede16cbb22adf33e7a3def9dba0ec034055c43021ebffc64db",
+        "results/lwfc/shift-f-door-cell-kill-gate-20261201t121616z/check.json": "86a85f50f52a4ccc7cbd902035f72bc3be25d4186db49596bb203143f630c995",
+        "results/lwfc/shift-f-traffic-stop-20261201t121921z/check.json": "b49642b62fc5e7e326cc6c28d8a663e683a3ffe19d5084e8545eced768a96bf2",
+        "results/lwfc/shift-f-traffic-kill-20261201t122225z/check.json": "b337befe9bfd4ff498e382419df87f0f5783b61822ff5bcb7ae5d7efe4bc3ee4",
+        "results/lwfc/shift-f-gw-kill-20261201t122530z/check.json": "49dd858e7de26e6ba438adfa6c03bf930b4d356da4d4ea505252ecd56fa53145",
+        "results/lwfc/shift-f-stale-vobs-20261201t122835z/check.json": "d5a7b5c7b5c3e047902799e79134f363e14c280f6e82f75b8f287f66a0cf4455",
+        "results/lwfc/shift-f-door-obstruction-20261201t123139z/check.json": "da0a96cc37726f1a99b73dfb0c3be1f5dc02b2d450b7d3f83c0e9156f1c2b7c9",
+        "results/lwfc/shift-f-forged-20261201t123444z/check.json": "2ac7d2a9e67a8a2dc5d07675000c8abe4b212f6ae25bfc34b48587303530fb18",
+        "results/lwfc/shift-a-20261201t124203z/check.json": "24f80762604a97e2c695f7dbc4b1773184401506d3138c34f5f17436dd20591e",
+        "results/lwfc/shift-f-door-cell-kill-20261201t125210z/check.json": "2b0f96540399d9a69d4efb179d8acc7572196dcdd5c20c4a7038f72bffe4d898",
+        "results/lwfc/shift-f-door-cell-kill-gate-20261201t125515z/check.json": "1792727849acc927eb3679d4e873ccb917d3ca0b925326a137eea3b98fe2debe",
+        "results/lwfc/shift-f-traffic-stop-20261201t125819z/check.json": "f4a919aa4d8c9df5e95485a36e99a89a8766667ea707bd8e543ef29001d13c5d",
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/check.json": "06e8fc9365f1e7791b7ed5ba614acb0b98beb6eec6d892f5bc17d63299bdfa0a",
+        "results/lwfc/shift-f-gw-kill-20261201t130428z/check.json": "758669ef5b91183a4047da7ea55fc4983d298dc69879ff3be05e95a3c3128031",
+        "results/lwfc/shift-f-stale-vobs-20261201t130733z/check.json": "b9529574cc5bdc435efedbf08c2ecef4e072876e3ee59fe5f1f545ffb8b46be6",
+        "results/lwfc/shift-f-door-obstruction-20261201t131038z/check.json": "4895069a5d72aa302ee4110d3eb43e5f071a772b8d217ef0da4aac6d9b3ba8c6",
+        "results/lwfc/shift-f-forged-20261201t131342z/check.json": "02a0e3cd7b22a96db808969569e61681871fd30266e754e13adf3fb35cd22f28"
+      }
+    },
+    {
+      "id": "sum_replay",
+      "cuts": [
+        "S15"
+      ],
+      "clock": "none",
+      "kind": "figure",
+      "expect": [
+        402383,
+        0
+      ],
+      "observed": [
+        402383,
+        0
+      ],
+      "sources": {
+        "results/lwfc/shift-a-20261201t120305z/check.json": "bd706a5df356e9ee6a0b28b487a295f8d8c46c8e68ce15513aacdb98df11db16",
+        "results/lwfc/shift-f-door-cell-kill-20261201t121312z/check.json": "0de3f7cdf34fe6ede16cbb22adf33e7a3def9dba0ec034055c43021ebffc64db",
+        "results/lwfc/shift-f-door-cell-kill-gate-20261201t121616z/check.json": "86a85f50f52a4ccc7cbd902035f72bc3be25d4186db49596bb203143f630c995",
+        "results/lwfc/shift-f-traffic-stop-20261201t121921z/check.json": "b49642b62fc5e7e326cc6c28d8a663e683a3ffe19d5084e8545eced768a96bf2",
+        "results/lwfc/shift-f-traffic-kill-20261201t122225z/check.json": "b337befe9bfd4ff498e382419df87f0f5783b61822ff5bcb7ae5d7efe4bc3ee4",
+        "results/lwfc/shift-f-gw-kill-20261201t122530z/check.json": "49dd858e7de26e6ba438adfa6c03bf930b4d356da4d4ea505252ecd56fa53145",
+        "results/lwfc/shift-f-stale-vobs-20261201t122835z/check.json": "d5a7b5c7b5c3e047902799e79134f363e14c280f6e82f75b8f287f66a0cf4455",
+        "results/lwfc/shift-f-door-obstruction-20261201t123139z/check.json": "da0a96cc37726f1a99b73dfb0c3be1f5dc02b2d450b7d3f83c0e9156f1c2b7c9",
+        "results/lwfc/shift-f-forged-20261201t123444z/check.json": "2ac7d2a9e67a8a2dc5d07675000c8abe4b212f6ae25bfc34b48587303530fb18",
+        "results/lwfc/shift-a-20261201t124203z/check.json": "24f80762604a97e2c695f7dbc4b1773184401506d3138c34f5f17436dd20591e",
+        "results/lwfc/shift-f-door-cell-kill-20261201t125210z/check.json": "2b0f96540399d9a69d4efb179d8acc7572196dcdd5c20c4a7038f72bffe4d898",
+        "results/lwfc/shift-f-door-cell-kill-gate-20261201t125515z/check.json": "1792727849acc927eb3679d4e873ccb917d3ca0b925326a137eea3b98fe2debe",
+        "results/lwfc/shift-f-traffic-stop-20261201t125819z/check.json": "f4a919aa4d8c9df5e95485a36e99a89a8766667ea707bd8e543ef29001d13c5d",
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/check.json": "06e8fc9365f1e7791b7ed5ba614acb0b98beb6eec6d892f5bc17d63299bdfa0a",
+        "results/lwfc/shift-f-gw-kill-20261201t130428z/check.json": "758669ef5b91183a4047da7ea55fc4983d298dc69879ff3be05e95a3c3128031",
+        "results/lwfc/shift-f-stale-vobs-20261201t130733z/check.json": "b9529574cc5bdc435efedbf08c2ecef4e072876e3ee59fe5f1f545ffb8b46be6",
+        "results/lwfc/shift-f-door-obstruction-20261201t131038z/check.json": "4895069a5d72aa302ee4110d3eb43e5f071a772b8d217ef0da4aac6d9b3ba8c6",
+        "results/lwfc/shift-f-forged-20261201t131342z/check.json": "02a0e3cd7b22a96db808969569e61681871fd30266e754e13adf3fb35cd22f28"
+      }
+    },
+    {
+      "id": "sum_wire",
+      "cuts": [
+        "S15"
+      ],
+      "clock": "none",
+      "kind": "figure",
+      "expect": [
+        203665,
+        0
+      ],
+      "observed": [
+        203665,
+        0
+      ],
+      "sources": {
+        "results/lwfc/shift-a-20261201t120305z/check.json": "bd706a5df356e9ee6a0b28b487a295f8d8c46c8e68ce15513aacdb98df11db16",
+        "results/lwfc/shift-f-door-cell-kill-20261201t121312z/check.json": "0de3f7cdf34fe6ede16cbb22adf33e7a3def9dba0ec034055c43021ebffc64db",
+        "results/lwfc/shift-f-door-cell-kill-gate-20261201t121616z/check.json": "86a85f50f52a4ccc7cbd902035f72bc3be25d4186db49596bb203143f630c995",
+        "results/lwfc/shift-f-traffic-stop-20261201t121921z/check.json": "b49642b62fc5e7e326cc6c28d8a663e683a3ffe19d5084e8545eced768a96bf2",
+        "results/lwfc/shift-f-traffic-kill-20261201t122225z/check.json": "b337befe9bfd4ff498e382419df87f0f5783b61822ff5bcb7ae5d7efe4bc3ee4",
+        "results/lwfc/shift-f-gw-kill-20261201t122530z/check.json": "49dd858e7de26e6ba438adfa6c03bf930b4d356da4d4ea505252ecd56fa53145",
+        "results/lwfc/shift-f-stale-vobs-20261201t122835z/check.json": "d5a7b5c7b5c3e047902799e79134f363e14c280f6e82f75b8f287f66a0cf4455",
+        "results/lwfc/shift-f-door-obstruction-20261201t123139z/check.json": "da0a96cc37726f1a99b73dfb0c3be1f5dc02b2d450b7d3f83c0e9156f1c2b7c9",
+        "results/lwfc/shift-f-forged-20261201t123444z/check.json": "2ac7d2a9e67a8a2dc5d07675000c8abe4b212f6ae25bfc34b48587303530fb18",
+        "results/lwfc/shift-a-20261201t124203z/check.json": "24f80762604a97e2c695f7dbc4b1773184401506d3138c34f5f17436dd20591e",
+        "results/lwfc/shift-f-door-cell-kill-20261201t125210z/check.json": "2b0f96540399d9a69d4efb179d8acc7572196dcdd5c20c4a7038f72bffe4d898",
+        "results/lwfc/shift-f-door-cell-kill-gate-20261201t125515z/check.json": "1792727849acc927eb3679d4e873ccb917d3ca0b925326a137eea3b98fe2debe",
+        "results/lwfc/shift-f-traffic-stop-20261201t125819z/check.json": "f4a919aa4d8c9df5e95485a36e99a89a8766667ea707bd8e543ef29001d13c5d",
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/check.json": "06e8fc9365f1e7791b7ed5ba614acb0b98beb6eec6d892f5bc17d63299bdfa0a",
+        "results/lwfc/shift-f-gw-kill-20261201t130428z/check.json": "758669ef5b91183a4047da7ea55fc4983d298dc69879ff3be05e95a3c3128031",
+        "results/lwfc/shift-f-stale-vobs-20261201t130733z/check.json": "b9529574cc5bdc435efedbf08c2ecef4e072876e3ee59fe5f1f545ffb8b46be6",
+        "results/lwfc/shift-f-door-obstruction-20261201t131038z/check.json": "4895069a5d72aa302ee4110d3eb43e5f071a772b8d217ef0da4aac6d9b3ba8c6",
+        "results/lwfc/shift-f-forged-20261201t131342z/check.json": "02a0e3cd7b22a96db808969569e61681871fd30266e754e13adf3fb35cd22f28"
+      }
+    },
+    {
+      "id": "fault_list",
+      "cuts": [
+        "S15"
+      ],
+      "clock": "none",
+      "kind": "claim",
+      "expect": true,
+      "observed": true,
+      "sources": {
+        "results/lwfc/README.md": "be7542089fa848110262d936add54ad5134862385921d8c6ebde37699a34fd64"
+      }
+    },
+    {
+      "id": "runner_20e7fbd",
+      "cuts": [
+        "S15"
+      ],
+      "clock": "none",
+      "kind": "identifier",
+      "expect": true,
+      "observed": true,
+      "sources": {
+        "results/lwfc/README.md": "be7542089fa848110262d936add54ad5134862385921d8c6ebde37699a34fd64"
+      }
+    },
+    {
+      "id": "overrun_paragraph",
+      "cuts": [
+        "S16"
+      ],
+      "clock": "guest-cycles",
+      "kind": "figure",
+      "expect": true,
+      "observed": true,
+      "sources": {
+        "results/lwfc/README.md": "be7542089fa848110262d936add54ad5134862385921d8c6ebde37699a34fd64"
+      }
+    },
+    {
+      "id": "vm_not_hw",
+      "cuts": [
+        "S1",
+        "S16"
+      ],
+      "clock": "none",
+      "kind": "claim",
+      "expect": true,
+      "observed": true,
+      "sources": {
+        "results/lwfc/README.md": "be7542089fa848110262d936add54ad5134862385921d8c6ebde37699a34fd64"
+      }
+    },
+    {
+      "id": "not_certified",
+      "cuts": [
+        "S16"
+      ],
+      "clock": "none",
+      "kind": "claim",
+      "expect": true,
+      "observed": true,
+      "sources": {
+        "docs/SOURCES.md": "f2254f947a6aadb99099149c2b5ab6ac4eb3a901e3cfd75ba9e39c8bfb564c45"
+      }
+    },
+    {
+      "id": "super_never_killed",
+      "cuts": [
+        "S16"
+      ],
+      "clock": "none",
+      "kind": "figure",
+      "expect": [
+        "lwfc_cell",
+        "lwfc_gw",
+        "lwfc_traffic"
+      ],
+      "observed": [
+        "lwfc_cell",
+        "lwfc_gw",
+        "lwfc_traffic"
+      ],
+      "sources": {
+        "results/lwfc/shift-f-door-cell-kill-20261201t121312z/actions.ndjson": "dcef84ec31752e88d99f38fc88c6e9326294bccdf9a2e1756d2a44354f8ff1fb",
+        "results/lwfc/shift-f-door-cell-kill-gate-20261201t121616z/actions.ndjson": "607e7cfa14f3fb97d8b3a5d39c3954fd97d48a934c12994a9c2d525195164013",
+        "results/lwfc/shift-f-traffic-stop-20261201t121921z/actions.ndjson": "5ac1f5993b849a90179ce5b479246cc2b5807b7ed22d71a8f1b00e84553554b0",
+        "results/lwfc/shift-f-traffic-kill-20261201t122225z/actions.ndjson": "83872c6de0a87663f809357aff416bda2385eafac9164eefbc12426a74c611a2",
+        "results/lwfc/shift-f-gw-kill-20261201t122530z/actions.ndjson": "f6c6cee4e5682a11edbda7b6b1dda89ffb4180fee2024dec33ca0f2fb13cef16",
+        "results/lwfc/shift-f-stale-vobs-20261201t122835z/actions.ndjson": "45822e3465296a3346523c268b436c66dc98039419b3b09386258b13fd75226f",
+        "results/lwfc/shift-f-door-obstruction-20261201t123139z/actions.ndjson": "804fb1f4d50b48e3d8d2031630693315b867cf0d7428ad88256589be5955a664",
+        "results/lwfc/shift-f-forged-20261201t123444z/actions.ndjson": "89da8d6322067b31a85e025552a8e08dc315ad0d0f120f349348b4f12c939476",
+        "results/lwfc/shift-f-door-cell-kill-20261201t125210z/actions.ndjson": "d8a8dfeaaaa564d3621752e1c12cc4555be8951d8f4ba33a7f0121b56eecf7a5",
+        "results/lwfc/shift-f-door-cell-kill-gate-20261201t125515z/actions.ndjson": "895de5c9ea65ba2301522fdf4952e220a806286949014f82c9aa28b2d1099c33",
+        "results/lwfc/shift-f-traffic-stop-20261201t125819z/actions.ndjson": "c2e03a93d48f80cd6469d6496d062cef997050193d304f961b311da209ae5179",
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/actions.ndjson": "06ea9ecda3723bae0bfa553beec7f56c6de0f1db107065aa7b3eaf5b1b3089c8",
+        "results/lwfc/shift-f-gw-kill-20261201t130428z/actions.ndjson": "4a1132a0dde63f7a685b4a2c0823f24ce2a15ef9217ff403a9134164e2b6a6e1",
+        "results/lwfc/shift-f-stale-vobs-20261201t130733z/actions.ndjson": "05c79d4c8a32af5636d82386cf94fc02728fcf6a4a93077ca7d4b86ea5648e9c",
+        "results/lwfc/shift-f-door-obstruction-20261201t131038z/actions.ndjson": "f744f4cf59723c9b8487a54321cae314e28508a74e632badbfdf2c34c9148e21",
+        "results/lwfc/shift-f-forged-20261201t131342z/actions.ndjson": "758711ee2a964ed0b7ba1d2a2f316a4ec1b5610517a18b0a6fa7fc934a2d79bd"
+      }
+    },
+    {
+      "id": "one_site_day",
+      "cuts": [
+        "S16"
+      ],
+      "clock": "none",
+      "kind": "claim",
+      "expect": true,
+      "observed": true,
+      "sources": {
+        "results/lwfc/README.md": "be7542089fa848110262d936add54ad5134862385921d8c6ebde37699a34fd64"
+      }
+    },
+    {
+      "id": "fault_runs_4of4",
+      "cuts": [
+        "S17"
+      ],
+      "clock": "none",
+      "kind": "figure",
+      "expect": true,
+      "observed": true,
+      "sources": {
+        "results/lwfc/README.md": "be7542089fa848110262d936add54ad5134862385921d8c6ebde37699a34fd64",
+        "results/lwfc/shift-a-20261201t120305z/check.json": "bd706a5df356e9ee6a0b28b487a295f8d8c46c8e68ce15513aacdb98df11db16",
+        "results/lwfc/shift-f-door-cell-kill-20261201t121312z/check.json": "0de3f7cdf34fe6ede16cbb22adf33e7a3def9dba0ec034055c43021ebffc64db",
+        "results/lwfc/shift-f-door-cell-kill-gate-20261201t121616z/check.json": "86a85f50f52a4ccc7cbd902035f72bc3be25d4186db49596bb203143f630c995",
+        "results/lwfc/shift-f-traffic-stop-20261201t121921z/check.json": "b49642b62fc5e7e326cc6c28d8a663e683a3ffe19d5084e8545eced768a96bf2",
+        "results/lwfc/shift-f-traffic-kill-20261201t122225z/check.json": "b337befe9bfd4ff498e382419df87f0f5783b61822ff5bcb7ae5d7efe4bc3ee4",
+        "results/lwfc/shift-f-gw-kill-20261201t122530z/check.json": "49dd858e7de26e6ba438adfa6c03bf930b4d356da4d4ea505252ecd56fa53145",
+        "results/lwfc/shift-f-stale-vobs-20261201t122835z/check.json": "d5a7b5c7b5c3e047902799e79134f363e14c280f6e82f75b8f287f66a0cf4455",
+        "results/lwfc/shift-f-door-obstruction-20261201t123139z/check.json": "da0a96cc37726f1a99b73dfb0c3be1f5dc02b2d450b7d3f83c0e9156f1c2b7c9",
+        "results/lwfc/shift-f-forged-20261201t123444z/check.json": "2ac7d2a9e67a8a2dc5d07675000c8abe4b212f6ae25bfc34b48587303530fb18",
+        "results/lwfc/shift-a-20261201t124203z/check.json": "24f80762604a97e2c695f7dbc4b1773184401506d3138c34f5f17436dd20591e",
+        "results/lwfc/shift-f-door-cell-kill-20261201t125210z/check.json": "2b0f96540399d9a69d4efb179d8acc7572196dcdd5c20c4a7038f72bffe4d898",
+        "results/lwfc/shift-f-door-cell-kill-gate-20261201t125515z/check.json": "1792727849acc927eb3679d4e873ccb917d3ca0b925326a137eea3b98fe2debe",
+        "results/lwfc/shift-f-traffic-stop-20261201t125819z/check.json": "f4a919aa4d8c9df5e95485a36e99a89a8766667ea707bd8e543ef29001d13c5d",
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/check.json": "06e8fc9365f1e7791b7ed5ba614acb0b98beb6eec6d892f5bc17d63299bdfa0a",
+        "results/lwfc/shift-f-gw-kill-20261201t130428z/check.json": "758669ef5b91183a4047da7ea55fc4983d298dc69879ff3be05e95a3c3128031",
+        "results/lwfc/shift-f-stale-vobs-20261201t130733z/check.json": "b9529574cc5bdc435efedbf08c2ecef4e072876e3ee59fe5f1f545ffb8b46be6",
+        "results/lwfc/shift-f-door-obstruction-20261201t131038z/check.json": "4895069a5d72aa302ee4110d3eb43e5f071a772b8d217ef0da4aac6d9b3ba8c6",
+        "results/lwfc/shift-f-forged-20261201t131342z/check.json": "02a0e3cd7b22a96db808969569e61681871fd30266e754e13adf3fb35cd22f28"
+      }
+    },
+    {
+      "id": "door_cycle",
+      "cuts": [
+        "S17"
+      ],
+      "clock": "host",
+      "kind": "figure",
+      "expect": [
+        [
+          246820,
+          "OPENING"
+        ],
+        [
+          249800,
+          "OPEN"
+        ],
+        [
+          252400,
+          "ef_gate"
+        ],
+        [
+          257120,
+          "ship"
+        ],
+        [
+          260320,
+          "CLOSING"
+        ],
+        [
+          263300,
+          "CLOSED"
+        ]
+      ],
+      "observed": [
+        [
+          246820,
+          "OPENING"
+        ],
+        [
+          249800,
+          "OPEN"
+        ],
+        [
+          252400,
+          "ef_gate"
+        ],
+        [
+          257120,
+          "ship"
+        ],
+        [
+          260320,
+          "CLOSING"
+        ],
+        [
+          263300,
+          "CLOSED"
+        ]
+      ],
+      "sources": {
+        "results/lwfc/shift-a-20261201t124203z/plant.ndjson.gz": "f35a8188894a2ed566bd50f4c66b5863496947ae2fdcb3ee9bb9520f1ee3b5d9"
+      }
+    },
+    {
+      "id": "c_grants",
+      "cuts": [
+        "S2"
+      ],
+      "clock": "none",
+      "kind": "claim",
+      "expect": true,
+      "observed": true,
+      "sources": {
+        "results/lwfc/README.md": "be7542089fa848110262d936add54ad5134862385921d8c6ebde37699a34fd64"
+      }
+    },
+    {
+      "id": "c_resmgr",
+      "cuts": [
+        "S3",
+        "S6"
+      ],
+      "clock": "none",
+      "kind": "claim",
+      "expect": true,
+      "observed": true,
+      "sources": {
+        "runtime/lwfc/README.md": "1a499a468cd73833ac06feff671670e84ce22d0fa09db178c1382f160cc3bbd6"
+      }
+    },
+    {
+      "id": "c_corridor",
+      "cuts": [
+        "S4"
+      ],
+      "clock": "none",
+      "kind": "claim",
+      "expect": true,
+      "observed": true,
+      "sources": {
+        "runtime/lwfc/README.md": "1a499a468cd73833ac06feff671670e84ce22d0fa09db178c1382f160cc3bbd6"
+      }
+    },
+    {
+      "id": "c_lease_brake",
+      "cuts": [
+        "S4",
+        "S10"
+      ],
+      "clock": "none",
+      "kind": "claim",
+      "expect": true,
+      "observed": true,
+      "sources": {
+        "runtime/lwfc/README.md": "1a499a468cd73833ac06feff671670e84ce22d0fa09db178c1382f160cc3bbd6"
+      }
+    },
+    {
+      "id": "c_timeout",
+      "cuts": [
+        "S8"
+      ],
+      "clock": "none",
+      "kind": "claim",
+      "expect": true,
+      "observed": true,
+      "sources": {
+        "runtime/lwfc/README.md": "1a499a468cd73833ac06feff671670e84ce22d0fa09db178c1382f160cc3bbd6"
+      }
+    },
+    {
+      "id": "c_death_pulse",
+      "cuts": [
+        "S8",
+        "S10"
+      ],
+      "clock": "none",
+      "kind": "claim",
+      "expect": true,
+      "observed": true,
+      "sources": {
+        "runtime/lwfc/README.md": "1a499a468cd73833ac06feff671670e84ce22d0fa09db178c1382f160cc3bbd6"
+      }
+    },
+    {
+      "id": "c_journal_first",
+      "cuts": [
+        "S5",
+        "S8",
+        "S11"
+      ],
+      "clock": "none",
+      "kind": "claim",
+      "expect": true,
+      "observed": true,
+      "sources": {
+        "runtime/lwfc/README.md": "1a499a468cd73833ac06feff671670e84ce22d0fa09db178c1382f160cc3bbd6"
+      }
+    },
+    {
+      "id": "c_registered_senders",
+      "cuts": [
+        "S13"
+      ],
+      "clock": "none",
+      "kind": "claim",
+      "expect": true,
+      "observed": true,
+      "sources": {
+        "runtime/lwfc/README.md": "1a499a468cd73833ac06feff671670e84ce22d0fa09db178c1382f160cc3bbd6"
+      }
+    },
+    {
+      "id": "c_abilities",
+      "cuts": [
+        "S13"
+      ],
+      "clock": "none",
+      "kind": "claim",
+      "expect": true,
+      "observed": true,
+      "sources": {
+        "runtime/lwfc/README.md": "1a499a468cd73833ac06feff671670e84ce22d0fa09db178c1382f160cc3bbd6"
+      }
+    },
+    {
+      "id": "c_not_hard_rt",
+      "cuts": [
+        "S16"
+      ],
+      "clock": "none",
+      "kind": "claim",
+      "expect": true,
+      "observed": true,
+      "sources": {
+        "results/lwfc/README.md": "be7542089fa848110262d936add54ad5134862385921d8c6ebde37699a34fd64"
+      }
+    },
+    {
+      "id": "c_ai",
+      "cuts": [
+        "S15"
+      ],
+      "clock": "none",
+      "kind": "claim",
+      "expect": true,
+      "observed": true,
+      "sources": {
+        "submission/ENTRY.md": "c53ea2d0357099d71eb3270f78e9eb649cda109ef0bc4db7e5ae0f91c6ece6be"
+      }
+    },
+    {
+      "id": "c_gate",
+      "cuts": [
+        "S17"
+      ],
+      "clock": "none",
+      "kind": "claim",
+      "expect": true,
+      "observed": true,
+      "sources": {
+        "runtime/lwfc/README.md": "1a499a468cd73833ac06feff671670e84ce22d0fa09db178c1382f160cc3bbd6"
+      }
+    },
+    {
+      "id": "c_supervised_set",
+      "cuts": [
+        "S17"
+      ],
+      "clock": "none",
+      "kind": "claim",
+      "expect": true,
+      "observed": true,
+      "sources": {
+        "results/lwfc/README.md": "be7542089fa848110262d936add54ad5134862385921d8c6ebde37699a34fd64"
+      }
+    },
+    {
+      "id": "c_control_room",
+      "cuts": [
+        "S17"
+      ],
+      "clock": "none",
+      "kind": "claim",
+      "expect": true,
+      "observed": true,
+      "sources": {
+        "submission/ENTRY.md": "c53ea2d0357099d71eb3270f78e9eb649cda109ef0bc4db7e5ae0f91c6ece6be"
+      }
+    },
+    {
+      "id": "code_resmgr_attach",
+      "cuts": [
+        "S3",
+        "S8"
+      ],
+      "clock": "none",
+      "kind": "reference",
+      "expect": true,
+      "observed": true,
+      "sources": {
+        "runtime/lwfc/lwfc_statusd.cpp": "a63e5b57e8fb39ca941772eeb2ce89245cb01effddfb9695b028996511c926f6"
+      }
+    },
+    {
+      "id": "code_timertimeout",
+      "cuts": [
+        "S8"
+      ],
+      "clock": "none",
+      "kind": "reference",
+      "expect": true,
+      "observed": true,
+      "sources": {
+        "include/lwfc/qnx/qnx.hpp": "bbc726918471eab406bc69ad1436e49bab6da8b5526da4f9624153e2a20cdf5f"
+      }
+    },
+    {
+      "id": "code_msgsend",
+      "cuts": [
+        "S8"
+      ],
+      "clock": "none",
+      "kind": "reference",
+      "expect": true,
+      "observed": true,
+      "sources": {
+        "include/lwfc/qnx/qnx.hpp": "bbc726918471eab406bc69ad1436e49bab6da8b5526da4f9624153e2a20cdf5f"
+      }
+    },
+    {
+      "id": "code_pulse_init",
+      "cuts": [
+        "S6"
+      ],
+      "clock": "none",
+      "kind": "reference",
+      "expect": true,
+      "observed": true,
+      "sources": {
+        "include/lwfc/qnx/qnx.hpp": "bbc726918471eab406bc69ad1436e49bab6da8b5526da4f9624153e2a20cdf5f"
+      }
+    },
+    {
+      "id": "code_timer_create",
+      "cuts": [
+        "S6"
+      ],
+      "clock": "none",
+      "kind": "reference",
+      "expect": true,
+      "observed": true,
+      "sources": {
+        "include/lwfc/qnx/qnx.hpp": "bbc726918471eab406bc69ad1436e49bab6da8b5526da4f9624153e2a20cdf5f"
+      }
+    },
+    {
+      "id": "code_name_attach",
+      "cuts": [
+        "S8"
+      ],
+      "clock": "none",
+      "kind": "reference",
+      "expect": true,
+      "observed": true,
+      "sources": {
+        "include/lwfc/qnx/qnx.hpp": "bbc726918471eab406bc69ad1436e49bab6da8b5526da4f9624153e2a20cdf5f"
+      }
+    },
+    {
+      "id": "code_name_open",
+      "cuts": [
+        "S8"
+      ],
+      "clock": "none",
+      "kind": "reference",
+      "expect": true,
+      "observed": true,
+      "sources": {
+        "include/lwfc/qnx/qnx.hpp": "bbc726918471eab406bc69ad1436e49bab6da8b5526da4f9624153e2a20cdf5f"
+      }
+    },
+    {
+      "id": "code_slog2",
+      "cuts": [
+        "S8"
+      ],
+      "clock": "none",
+      "kind": "reference",
+      "expect": true,
+      "observed": true,
+      "sources": {
+        "include/lwfc/qnx/qnx.hpp": "bbc726918471eab406bc69ad1436e49bab6da8b5526da4f9624153e2a20cdf5f"
+      }
+    },
+    {
+      "id": "code_death_notify",
+      "cuts": [
+        "S8",
+        "S10"
+      ],
+      "clock": "none",
+      "kind": "reference",
+      "expect": true,
+      "observed": true,
+      "sources": {
+        "runtime/lwfc/lwfc_super.cpp": "a7d8229f885872708e76f5edeedc044be87d6c9f0a9aaf7a7478418d00666f88"
+      }
+    },
+    {
+      "id": "code_ability",
+      "cuts": [
+        "S8"
+      ],
+      "clock": "none",
+      "kind": "reference",
+      "expect": true,
+      "observed": true,
+      "sources": {
+        "runtime/lwfc/lwfc_super.cpp": "a7d8229f885872708e76f5edeedc044be87d6c9f0a9aaf7a7478418d00666f88"
+      }
+    },
+    {
+      "id": "code_spawn",
+      "cuts": [
+        "S8"
+      ],
+      "clock": "none",
+      "kind": "reference",
+      "expect": true,
+      "observed": true,
+      "sources": {
+        "runtime/lwfc/lwfc_super.cpp": "a7d8229f885872708e76f5edeedc044be87d6c9f0a9aaf7a7478418d00666f88"
+      }
+    },
+    {
+      "id": "code_fdatasync",
+      "cuts": [
+        "S8"
+      ],
+      "clock": "none",
+      "kind": "reference",
+      "expect": true,
+      "observed": true,
+      "sources": {
+        "runtime/lwfc/lwfc_traffic.cpp": "eb4fb7efd2c7e8ba51416ae54cfdae4618cf8343121d5dc31bb7e87ce686e9c0"
+      }
+    }
+  ],
+  "cuts": [
+    {
+      "id": "S1",
+      "title": "LoadWise Factory Control \u00b7 decided on QNX 8.0",
+      "chapter": "Decided on QNX 8.0",
+      "tag": "QNX 8.0.0 GUEST OUTPUT \u00b7 RECORDED \u00b7 registered run shift-a-20261201t124203z (batch 2) \u00b7 pidin info, taken before the shift",
+      "start_s": 0,
+      "end_s": 8,
+      "factor": "held",
+      "narration": "LoadWise Factory Control: seven processes on QNX 8, recorded on a virtual machine.",
+      "speech": "Load Wise Factory Control: seven processes on Q N X eight, recorded on a virtual machine.",
+      "spoken_figures": [
+        "seven_processes",
+        "identity"
+      ],
+      "spoken_clock": "none",
+      "voice_sha256": "04fd9df5f9650555661b5f0800bcfff7ff77ebcfc4e79c2b74f736dd9e5f344b",
+      "voice_s": 6.218,
+      "voice_at_s": 0.5,
+      "voice_tokens_per_s": 2.57,
+      "voice_rms_dbfs": -20.2,
+      "takes": [
+        {
+          "take": "T01-identity",
+          "clip": "term",
+          "file": "results/lwfc/film/screen/T01-identity-term.png",
+          "sha256": "5405071c1ad923b469352d9b3a3acab21f169751209ea70916acf563db4506c8",
+          "at": [
+            56,
+            470
+          ],
+          "t": [
+            0,
+            8
+          ]
+        }
+      ],
+      "elements": [
+        {
+          "layer": "proof",
+          "t": [
+            0,
+            8
+          ],
+          "text": "QNX 8.0.0 / x86_64 guest",
+          "figs": [
+            "identity"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "proof",
+          "t": [
+            0,
+            8
+          ],
+          "text": "virtual machine, not hardware",
+          "figs": [
+            "vm_not_hw"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "proof",
+          "t": [
+            0,
+            8
+          ],
+          "text": "ELFs built for gcc_ntox86_64 (gcc 12.2.0)",
+          "figs": [
+            "qnx_build"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "proof",
+          "t": [
+            0,
+            8
+          ],
+          "text": "5 of 5 ELF SHA-256 equal after read-back from the guest and to plan.json",
+          "figs": [
+            "elf_roundtrip"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "proof",
+          "t": [
+            0,
+            8
+          ],
+          "text": "[2 processor lines not shown]",
+          "figs": [
+            "pidin_processors"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "proof",
+          "t": [
+            0,
+            8
+          ],
+          "text": "host runner record",
+          "figs": [],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "proof",
+          "t": [
+            0,
+            8
+          ],
+          "text": "read back from the guest, hashed on the host",
+          "figs": [],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "proof",
+          "t": [
+            0,
+            8
+          ],
+          "text": "lwfc_super    2f550787",
+          "figs": [
+            "elf_prefixes"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "proof",
+          "t": [
+            0,
+            8
+          ],
+          "text": "lwfc_traffic  57f3b89d",
+          "figs": [
+            "elf_prefixes"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "proof",
+          "t": [
+            0,
+            8
+          ],
+          "text": "lwfc_cell     f5438faa",
+          "figs": [
+            "elf_prefixes"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "proof",
+          "t": [
+            0,
+            8
+          ],
+          "text": "lwfc_gw       41a4bd6b",
+          "figs": [
+            "elf_prefixes"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "proof",
+          "t": [
+            0,
+            8
+          ],
+          "text": "lwfc_statusd  3f35cff1",
+          "figs": [
+            "elf_prefixes"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        }
+      ],
+      "layers": [
+        {
+          "name": "band",
+          "t": [
+            0,
+            8
+          ],
+          "sha256": "3e1a8ac4d89edc3d57888b16bbb40f246f2c977b55acc29b103209bb0bdc548f"
+        },
+        {
+          "name": "proof",
+          "t": [
+            0,
+            8
+          ],
+          "sha256": "9e3a11a9b7aa4931c64c8ce171792bda2a73635c0fa49988ec04f96ed5fcbad7"
+        }
+      ],
+      "reference": {
+        "file": "results/lwfc/film/reference/S01.png",
+        "sha256": "c8ea0d219097996aa709dd858b271a96420cb14fe1a7a05f4fb1144a6bf0aa06",
+        "time_s": 4.0,
+        "ssim": 0.9939
+      }
+    },
+    {
+      "id": "S2",
+      "title": "When their software fails, what should the floor do?",
+      "chapter": "The floor",
+      "tag": "HOST KINEMATIC PLANT UNDER QNX DECISIONS \u00b7 replay 5x \u00b7 registered run shift-a-20261201t124203z (batch 2) \u00b7 plant time = host clock \u00b7 100 ms samples",
+      "start_s": 8,
+      "end_s": 21,
+      "factor": "replay 5x",
+      "narration": "Over a hundred thousand transport and logistics robots were sold in 2025. When their software fails, what should the floor do? Here, QNX grants every move.",
+      "speech": "Over a hundred thousand transport and logistics robots were sold in twenty twenty-five. When their software fails, what should the floor do? Here, Q N X grants every move.",
+      "spoken_figures": [
+        "ifr_117500",
+        "c_grants"
+      ],
+      "spoken_clock": "none",
+      "voice_sha256": "7b2d50a0c1692fdd517960317f7b58ecb734a1ffa0f851fdef3c2a21dc94128a",
+      "voice_s": 11.147,
+      "voice_at_s": 8.3,
+      "voice_tokens_per_s": 2.69,
+      "voice_rms_dbfs": -20.7,
+      "takes": [
+        {
+          "take": "T02-floor",
+          "clip": "desk",
+          "file": "results/lwfc/film/screen/T02-floor-desk.mp4",
+          "sha256": "a74e1a71ba377d5508c4360f39c94aafedb0cee536aa6ab9fa03966a92b0c9de",
+          "at": [
+            246,
+            4
+          ],
+          "t": [
+            0,
+            13
+          ]
+        }
+      ],
+      "elements": [
+        {
+          "layer": "impact",
+          "t": [
+            0,
+            6
+          ],
+          "text": "IFR, as recorded in docs/SOURCES.md",
+          "figs": [],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "impact",
+          "t": [
+            0,
+            6
+          ],
+          "text": "117,500 professional service robots for transportation and logistics were sold in 2025",
+          "figs": [
+            "ifr_117500"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        }
+      ],
+      "layers": [
+        {
+          "name": "band",
+          "t": [
+            0,
+            13
+          ],
+          "sha256": "8ff0e63192a573192a3b15b0664f771d51504fab821375018bbf55b2c578db04"
+        },
+        {
+          "name": "impact",
+          "t": [
+            0,
+            6
+          ],
+          "sha256": "e7308c4ed5cbc1b5a7c35d96d7e978d0e7f5c3b5aeed6a2e193d34546710901a"
+        }
+      ],
+      "reference": {
+        "file": "results/lwfc/film/reference/S02.png",
+        "sha256": "f10f3313ad1dfb89964330e023904388db4b1e2fb297514b52c00216ca29ceb3",
+        "time_s": 14.48,
+        "ssim": 0.9963
+      }
+    },
+    {
+      "id": "S3",
+      "title": "Orders in plain text",
+      "chapter": "Orders and leases",
+      "tag": "QNX 8.0.0 GUEST OUTPUT \u00b7 RECORDED \u00b7 lwfc_traffic OP lines, super.ndjson l.24-30 \u00b7 slowed 2x \u00b7 registered run shift-a-20261201t124203z",
+      "start_s": 21,
+      "end_s": 32,
+      "factor": "slowed 2x",
+      "narration": "Orders arrive as plain text in a QNX device file; here they are scripted. A resource manager passes each line to the traffic manager.",
+      "speech": "Orders arrive as plain text in a Q N X device file; here they are scripted. A resource manager passes each line to the traffic manager.",
+      "spoken_figures": [
+        "c_resmgr"
+      ],
+      "spoken_clock": "none",
+      "voice_sha256": "25ea22e57ca75867fc6e49ae2e26b3d16f0543f2c638d004c02ef0972804a8db",
+      "voice_s": 8.558,
+      "voice_at_s": 21.3,
+      "voice_tokens_per_s": 3.04,
+      "voice_rms_dbfs": -20.6,
+      "takes": [
+        {
+          "take": "T03-orders",
+          "clip": "filters",
+          "file": "results/lwfc/film/screen/T03-orders-filters.mp4",
+          "sha256": "0673aa0a2c988f4b5200a68ca9e92478f02613152ac1e947db22daa39912c25c",
+          "at": [
+            40,
+            8
+          ],
+          "t": [
+            0,
+            11
+          ]
+        },
+        {
+          "take": "T03-orders",
+          "clip": "feed",
+          "file": "results/lwfc/film/screen/T03-orders-feed.mp4",
+          "sha256": "6d6ddb5a5a1e139754054c1d34e4c12ba9a68845f34dce56c0f556e0274b1721",
+          "at": [
+            40,
+            62
+          ],
+          "t": [
+            0,
+            11
+          ]
+        }
+      ],
+      "elements": [
+        {
+          "layer": "footnote",
+          "t": [
+            0,
+            11
+          ],
+          "text": "scripted operator lines",
+          "figs": [],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "footnote",
+          "t": [
+            0,
+            11
+          ],
+          "text": "Lines scripted in results/lwfc/shift-a.json; the host runner writes each into /dev/lwfc/control from a guest shell",
+          "figs": [],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "footnote",
+          "t": [
+            0,
+            11
+          ],
+          "text": "16 of 16 accepted (check.json)",
+          "figs": [
+            "ops_accepted"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "flow",
+          "t": [
+            4,
+            11
+          ],
+          "text": "/dev/lwfc/control",
+          "figs": [],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "flow",
+          "t": [
+            4,
+            11
+          ],
+          "text": "lwfc_statusd \u00b7 resource manager \u00b7 pid 9748515 \u00b7 RR10",
+          "figs": [
+            "statusd_pid",
+            "c_resmgr"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "flow",
+          "t": [
+            4,
+            11
+          ],
+          "text": "lwfc_traffic \u00b7 pid 9748510 \u00b7 RR22",
+          "figs": [
+            "traffic_pid_a"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "flow",
+          "t": [
+            4,
+            11
+          ],
+          "text": "write",
+          "figs": [],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "flow",
+          "t": [
+            4,
+            11
+          ],
+          "text": "MsgSend",
+          "figs": [],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "flow",
+          "t": [
+            4,
+            11
+          ],
+          "text": "lwfc_statusd.cpp:229",
+          "figs": [
+            "code_resmgr_attach"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "flow",
+          "t": [
+            4,
+            11
+          ],
+          "text": "resmgr_attach(dpp, &rattr, kPaths[k], _FTYPE_ANY, 0, &connect_funcs, &io_funcs, &attrs[k])",
+          "figs": [
+            "code_resmgr_attach"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        }
+      ],
+      "layers": [
+        {
+          "name": "band",
+          "t": [
+            0,
+            11
+          ],
+          "sha256": "d37e6cb102637cbc63a39733be246899969f0b1b01c7db02d1ba3457634d0a2b"
+        },
+        {
+          "name": "footnote",
+          "t": [
+            0,
+            11
+          ],
+          "sha256": "9ee2ff7212713b305505053d27ea70f221d67146cfc5c955a8805670e81c2c31"
+        },
+        {
+          "name": "flow",
+          "t": [
+            4,
+            11
+          ],
+          "sha256": "4d2a0c5c318bd42fb3cc4c3dfdd464cb993fc637e6385cedbc916f12853079ef"
+        }
+      ],
+      "reference": {
+        "file": "results/lwfc/film/reference/S03.png",
+        "sha256": "825e50679377db44a7dcb6ea0d49085f95b3177efeda20647843912a8a896518",
+        "time_s": 26.52,
+        "ssim": 0.9954
+      }
+    },
+    {
+      "id": "S4",
+      "title": "Every move is a lease",
+      "chapter": "Orders and leases",
+      "tag": "QNX DECISIONS, RECORDED \u00b7 D GRANT / D PERMIT, journal l.573-800 \u00b7 guest CLOCK_MONOTONIC 2,829,694-2,831,893 ms \u00b7 slowed 2.5x",
+      "start_s": 32,
+      "end_s": 43,
+      "factor": "slowed 2.5x",
+      "narration": "Traffic leases each vehicle a corridor no one else may enter. Each go-ahead lasts 300 milliseconds; without the next one, the vehicle brakes.",
+      "speech": "Traffic leases each vehicle a corridor no one else may enter. Each go-ahead lasts three hundred milliseconds; without the next one, the vehicle brakes.",
+      "spoken_figures": [
+        "lease_300ms",
+        "c_corridor",
+        "c_lease_brake"
+      ],
+      "spoken_clock": "host",
+      "voice_sha256": "fdbd22720d713e3b82b718cc09b1d6dd500e40259540010e7b58b42d9dabe93c",
+      "voice_s": 9.103,
+      "voice_at_s": 32.3,
+      "voice_tokens_per_s": 2.75,
+      "voice_rms_dbfs": -20.5,
+      "takes": [
+        {
+          "take": "T04-leases",
+          "clip": "map",
+          "file": "results/lwfc/film/screen/T04-leases-map.mp4",
+          "sha256": "28b71608d943468a71ee1f804a1c28ea777ce70fe8b170dfc9aa8ca009a10e49",
+          "at": [
+            24,
+            9
+          ],
+          "t": [
+            0,
+            11
+          ]
+        },
+        {
+          "take": "T04-leases",
+          "clip": "now",
+          "file": "results/lwfc/film/screen/T04-leases-now.mp4",
+          "sha256": "8d3cc5628bc386b41aaeb6e2f390bb4d9f43d3132aa8f9eba43d56883f953edd",
+          "at": [
+            1000,
+            9
+          ],
+          "t": [
+            0,
+            11
+          ]
+        },
+        {
+          "take": "T04-leases",
+          "clip": "feed",
+          "file": "results/lwfc/film/screen/T04-leases-feed.mp4",
+          "sha256": "2a4224661e201a16a12950b201b151eba0a6538c419ed346926d5a3607c8a622",
+          "at": [
+            1000,
+            210
+          ],
+          "t": [
+            0,
+            11
+          ]
+        }
+      ],
+      "elements": [
+        {
+          "layer": "lease",
+          "t": [
+            1.5,
+            11
+          ],
+          "text": "Lease = a corridor of aisle zones no other vehicle may hold + a GO valid for 300 ms",
+          "figs": [
+            "lease_300ms",
+            "c_corridor"
+          ],
+          "clock": "host",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "footnote",
+          "t": [
+            5,
+            11
+          ],
+          "text": "independent checker",
+          "figs": [],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "footnote",
+          "t": [
+            5,
+            11
+          ],
+          "text": "0 lease, permit, interlock or separation violations in all 18 registered runs (check.json)",
+          "figs": [
+            "sum_violations",
+            "sum_runs"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        }
+      ],
+      "layers": [
+        {
+          "name": "band",
+          "t": [
+            0,
+            11
+          ],
+          "sha256": "44f71035b3126b4f1a150c8fcb611d2618bf84e252a7363a069fd0d0ceed09b6"
+        },
+        {
+          "name": "lease",
+          "t": [
+            1.5,
+            11
+          ],
+          "sha256": "bcb399a462cacab4b606aa4a555e4cc051dddf50c634ce01b6ff6f13b3888f95"
+        },
+        {
+          "name": "footnote",
+          "t": [
+            5,
+            11
+          ],
+          "sha256": "c97a766991ce99b5625a2fc9b603550dfde449e3d3bb6b659f395f5899d1b0e3"
+        }
+      ],
+      "reference": {
+        "file": "results/lwfc/film/reference/S04.png",
+        "sha256": "84ed0072faaee989f88495bf58904e41257000ed6ae16ba69e6ba732f63e5704",
+        "time_s": 37.519999999999996,
+        "ssim": 0.9957
+      }
+    },
+    {
+      "id": "S5",
+      "title": "Emergency stop",
+      "chapter": "Emergency stop",
+      "tag": "HOST RUNNER COMMAND + QNX DECISIONS, RECORDED \u00b7 registered run shift-a-20261201t124203z \u00b7 slowed 16x \u00b7 100 ms plant samples, not interpolated",
+      "start_s": 43,
+      "end_s": 57,
+      "factor": "slowed 16x",
+      "narration": "Mid-shift, ESTOP goes into the control file. QNX journals it first, then sets all five permits to STOP. At rest within 0.7 seconds; the limit, 1.5.",
+      "speech": "Mid-shift, E stop goes into the control file. Q N X journals it first, then sets all five permits to STOP. At rest within zero point seven seconds; the limit, one point five.",
+      "spoken_figures": [
+        "stop_count",
+        "estop_rest",
+        "estop_limit",
+        "c_journal_first"
+      ],
+      "spoken_clock": "host",
+      "voice_sha256": "b81ad213ea6420a0aefb5362fc27be4b8e8543fbb4e05097ceb68c0ed43913ad",
+      "voice_s": 12.487,
+      "voice_at_s": 43.3,
+      "voice_tokens_per_s": 2.72,
+      "voice_rms_dbfs": -21.1,
+      "takes": [
+        {
+          "take": "T05-estop",
+          "clip": "map",
+          "file": "results/lwfc/film/screen/T05-estop-map.mp4",
+          "sha256": "e7e878b63dcc3e8cdb89c2f82780ce0376bff3daf50bd13009c2419da7ed6abd",
+          "at": [
+            24,
+            3
+          ],
+          "t": [
+            0,
+            14
+          ]
+        },
+        {
+          "take": "T05-estop",
+          "clip": "clock",
+          "file": "results/lwfc/film/screen/T05-estop-clock.mp4",
+          "sha256": "651ad8eaaa6ab8bbbfc6fbbca0e4dbec802164572d6027ea8197cfc0330c3b32",
+          "at": [
+            1620,
+            8
+          ],
+          "t": [
+            0,
+            14
+          ]
+        },
+        {
+          "take": "T05-estop",
+          "clip": "feed",
+          "file": "results/lwfc/film/screen/T05-estop-feed.mp4",
+          "sha256": "739049beff9e93ad47ed51962e8abd532a881719c9df300e93d526564be6e7ad",
+          "at": [
+            960,
+            4
+          ],
+          "t": [
+            0,
+            14
+          ]
+        }
+      ],
+      "elements": [
+        {
+          "layer": "proof",
+          "t": [
+            6,
+            14
+          ],
+          "text": "HOST CLOCK (plant time)",
+          "figs": [],
+          "clock": "host",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "proof",
+          "t": [
+            6,
+            14
+          ],
+          "text": "ESTOP sent 131.001 s -> fleet at rest <= 699.092 ms later \u00b7 limit 1,500 ms \u00b7 245 replies checked, 0 violations (check.json)",
+          "figs": [
+            "estop_sent",
+            "estop_rest",
+            "estop_limit",
+            "estop_replies"
+          ],
+          "clock": "host",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "proof",
+          "t": [
+            6,
+            14
+          ],
+          "text": "GUEST CLOCK_MONOTONIC",
+          "figs": [],
+          "clock": "guest",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "proof",
+          "t": [
+            6,
+            14
+          ],
+          "text": "W ESTOP at 2,955,715 ms; STOP for CV1, CV2, FL1, FL2, SC1 (journal l.12985-12990)",
+          "figs": [
+            "w_estop"
+          ],
+          "clock": "guest",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "proof",
+          "t": [
+            6,
+            14
+          ],
+          "text": "HOST RUNNER",
+          "figs": [],
+          "clock": "host",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "proof",
+          "t": [
+            6,
+            14
+          ],
+          "text": "ESTOP line scripted at 131,000 ms (shift-a.json) \u00b7 journal rows shown at the host's later bound",
+          "figs": [
+            "ops_scripted"
+          ],
+          "clock": "host",
+          "code": null,
+          "verbatim": null
+        }
+      ],
+      "layers": [
+        {
+          "name": "band",
+          "t": [
+            0,
+            14
+          ],
+          "sha256": "46b54b4a49600172b28144b3c363594efcf0bcefbe22706c65a9dd65a6b14b96"
+        },
+        {
+          "name": "proof",
+          "t": [
+            6,
+            14
+          ],
+          "sha256": "c692770af8df21d728aa3cff2cca78788b2c83360ff4372666e985b27335c554"
+        }
+      ],
+      "reference": {
+        "file": "results/lwfc/film/reference/S05.png",
+        "sha256": "78301328bcdc178a657c3d40c9c22ce6130f2379f68fe83caf3faaf345dc0e4f",
+        "time_s": 50.0,
+        "ssim": 0.9959
+      }
+    },
+    {
+      "id": "S6",
+      "title": "Ask QNX directly",
+      "chapter": "Emergency stop",
+      "tag": "QNX 8.0.0 GUEST OUTPUT \u00b7 RECORDED \u00b7 cat /dev/lwfc/* through lwfc_statusd \u00b7 tables CONTROLLER-REPORTED (guest ClockCycles; never used by the checker)",
+      "start_s": 57,
+      "end_s": 68,
+      "factor": "held",
+      "narration": "Ask QNX directly: all five at STOP. Its fifty-millisecond traffic timer reports no overruns; the door cell's reports two.",
+      "speech": "Ask Q N X directly: all five at STOP. Its fifty-millisecond traffic timer reports no overruns; the door cell's reports two.",
+      "spoken_figures": [
+        "fleet_stop",
+        "period_traffic",
+        "period_door"
+      ],
+      "spoken_clock": "guest-cycles",
+      "voice_sha256": "35d5ffca7d6bc1eeee0653b7bcc0bf98e6ebee64d9690067d525698c5f5d7c5c",
+      "voice_s": 8.743,
+      "voice_at_s": 57.3,
+      "voice_tokens_per_s": 2.52,
+      "voice_rms_dbfs": -20.9,
+      "takes": [
+        {
+          "take": "T06-dev-terminal",
+          "clip": "term",
+          "file": "results/lwfc/film/screen/T06-dev-terminal-term.mp4",
+          "sha256": "4bcf918a67d2bdf3ada047842eb7934eb4227322b1c9e8a79e4221309b2b2d0b",
+          "at": [
+            40,
+            4
+          ],
+          "t": [
+            0,
+            11
+          ]
+        }
+      ],
+      "elements": [
+        {
+          "layer": "chips",
+          "t": [
+            5,
+            11
+          ],
+          "text": "CONTROLLER-REPORTED \u00b7 guest ClockCycles",
+          "figs": [],
+          "clock": "guest-cycles",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "chips",
+          "t": [
+            5,
+            11
+          ],
+          "text": "lwfc_traffic 50 ms pulse timer: 2,658 ticks \u00b7 p95 53.830 ms \u00b7 max 56.654 ms \u00b7 0 overruns",
+          "figs": [
+            "period_traffic"
+          ],
+          "clock": "guest-cycles",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "chips",
+          "t": [
+            5,
+            11
+          ],
+          "text": "CONTROLLER-REPORTED \u00b7 guest ClockCycles",
+          "figs": [],
+          "clock": "guest-cycles",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "chips",
+          "t": [
+            5,
+            11
+          ],
+          "text": "door cell 20 ms timer: 6,641 ticks \u00b7 max 30.404 ms \u00b7 2 overruns",
+          "figs": [
+            "period_door"
+          ],
+          "clock": "guest-cycles",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "chips",
+          "t": [
+            5,
+            11
+          ],
+          "text": "(overrun = interval > 1.5 periods)",
+          "figs": [
+            "overrun_def"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "chips",
+          "t": [
+            5,
+            11
+          ],
+          "text": "CONTROLLER-REPORTED \u00b7 guest ClockCycles",
+          "figs": [],
+          "clock": "guest-cycles",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "chips",
+          "t": [
+            5,
+            11
+          ],
+          "text": "MsgSend lwfc_gw -> lwfc_traffic: 6,721 sent \u00b7 6,721 replied \u00b7 0 timeouts \u00b7 p50 30 us \u00b7 p95 182 us",
+          "figs": [
+            "ipc_gw_traffic"
+          ],
+          "clock": "guest-cycles",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "chips",
+          "t": [
+            5,
+            11
+          ],
+          "text": "include/lwfc/qnx/qnx.hpp:281-282",
+          "figs": [
+            "code_pulse_init",
+            "code_timer_create"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "chips",
+          "t": [
+            5,
+            11
+          ],
+          "text": "SIGEV_PULSE_INIT + timer_create(CLOCK_MONOTONIC, ...)",
+          "figs": [
+            "code_pulse_init",
+            "code_timer_create"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "rows",
+          "t": [
+            0,
+            4.5
+          ],
+          "text": "QNX 8.0.0 GUEST OUTPUT",
+          "figs": [],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "rows",
+          "t": [
+            0,
+            4.5
+          ],
+          "text": "all five vehicles at STOP - ESTOP, read through the lwfc_statusd resource manager",
+          "figs": [
+            "fleet_stop",
+            "c_resmgr"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        }
+      ],
+      "layers": [
+        {
+          "name": "band",
+          "t": [
+            0,
+            11
+          ],
+          "sha256": "ea6a0f1cc9d7e41fb9f79088a4b5d110937f90d0b0096ba4200b1f4b0e65cb67"
+        },
+        {
+          "name": "chips",
+          "t": [
+            5,
+            11
+          ],
+          "sha256": "21ddc630a87ea1206cf4e044ee8097dfef6c42f5b0f1164acce48e0815cf1b68"
+        },
+        {
+          "name": "rows",
+          "t": [
+            0,
+            4.5
+          ],
+          "sha256": "9e5ea7276d25a82f9274d74ddd8ff35fc758d4310682c6b9a778af7553bc8ade"
+        }
+      ],
+      "reference": {
+        "file": "results/lwfc/film/reference/S06.png",
+        "sha256": "7c0d639ed3f3426b37be21a9d263d2330ed766d6d50878f4b6831cebb544172c",
+        "time_s": 62.519999999999996,
+        "ssim": 0.9819
+      }
+    },
+    {
+      "id": "S7",
+      "title": "One microkernel, many processes",
+      "chapter": "Why QNX",
+      "tag": "QNX 8.0.0 GUEST OUTPUT \u00b7 RECORDED \u00b7 pidin in snapshot-t132500.txt \u00b7 scripted scroll",
+      "start_s": 68,
+      "end_s": 77,
+      "factor": "held",
+      "narration": "On QNX, even the network stack is an ordinary process. Ours are seven more, each at a fixed priority.",
+      "speech": "On Q N X, even the network stack is an ordinary process. Ours are seven more, each at a fixed priority.",
+      "spoken_figures": [
+        "seven_processes",
+        "sysproc_doc"
+      ],
+      "spoken_clock": "none",
+      "voice_sha256": "408457c86f3c516ccae7d66bd6a6ee411c77a927c6a2b531cf435cc46cb7a390",
+      "voice_s": 7.573,
+      "voice_at_s": 68.3,
+      "voice_tokens_per_s": 2.77,
+      "voice_rms_dbfs": -20.7,
+      "takes": [
+        {
+          "take": "T07-pidin",
+          "clip": "term",
+          "file": "results/lwfc/film/screen/T07-pidin-term.mp4",
+          "sha256": "c7f3bed0f19a0959bfaa69a84e6b00f787948a484889a33d66ee904200834f7e",
+          "at": [
+            40,
+            4
+          ],
+          "t": [
+            0,
+            9
+          ]
+        }
+      ],
+      "elements": [
+        {
+          "layer": "procnto",
+          "t": [
+            0.2,
+            9
+          ],
+          "text": "QNX 8.0 documentation (docs/SOURCES.md)",
+          "figs": [],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "procnto",
+          "t": [
+            0.2,
+            9
+          ],
+          "text": "procnto-smp-instr \u00b7 microkernel + process manager (pid 1)",
+          "figs": [
+            "pidin_procnto",
+            "sysproc_doc"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "iosock",
+          "t": [
+            2.9,
+            9
+          ],
+          "text": "QNX 8.0 documentation (docs/SOURCES.md)",
+          "figs": [],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "iosock",
+          "t": [
+            2.9,
+            9
+          ],
+          "text": "io-sock \u00b7 the QNX networking stack, an ordinary process (21r)",
+          "figs": [
+            "pidin_iosock",
+            "sysproc_doc"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "ours",
+          "t": [
+            6.0,
+            9
+          ],
+          "text": "ours (SCHED_RR)",
+          "figs": [],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "ours",
+          "t": [
+            6.0,
+            9
+          ],
+          "text": "lwfc_super 30r \u00b7 lwfc_traffic 22r \u00b7 lwfc_cell 20r 20r 18r \u00b7 lwfc_gw 15r \u00b7 lwfc_statusd 10r",
+          "figs": [
+            "pidin_lwfc"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "ours",
+          "t": [
+            6.0,
+            9
+          ],
+          "text": "7 processes, 10 thread rows",
+          "figs": [
+            "pidin_lwfc",
+            "seven_processes"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        }
+      ],
+      "layers": [
+        {
+          "name": "band",
+          "t": [
+            0,
+            9
+          ],
+          "sha256": "18cb78221892f8b292b3e4aad0acb8a2b517e16e6cf395d10315df326ebbd687"
+        },
+        {
+          "name": "procnto",
+          "t": [
+            0.2,
+            9
+          ],
+          "sha256": "e73d5ee429e6cd158af35c8babef3716258f4c6aa597e34c5ea82f188b27af9f"
+        },
+        {
+          "name": "iosock",
+          "t": [
+            2.9,
+            9
+          ],
+          "sha256": "30894758bd3842e41f6bb1eb57437df9bee7a8fcc2800d0caf038c3773e2d2c0"
+        },
+        {
+          "name": "ours",
+          "t": [
+            6.0,
+            9
+          ],
+          "sha256": "33dfc035f82ae2d2817f375d8bc26a3fca0e9e5aecbd81d1666fc91095e1e3fb"
+        }
+      ],
+      "reference": {
+        "file": "results/lwfc/film/reference/S07.png",
+        "sha256": "f2d4397dae289bc3f4f0a1a81ad41ec5e9717771b692b26fdf569334e8575fc8",
+        "time_s": 72.48,
+        "ssim": 0.9907
+      }
+    },
+    {
+      "id": "S8",
+      "title": "Native message passing",
+      "chapter": "Why QNX",
+      "tag": "DIAGRAM \u00b7 drawn from runtime/lwfc/README.md l.238-252 and the cited source lines; not output",
+      "start_s": 77,
+      "end_s": 84,
+      "factor": null,
+      "narration": "Inside, they talk through native message passing, and every send carries a timeout.",
+      "speech": "Inside, they talk through native message passing, and every send carries a timeout.",
+      "spoken_figures": [
+        "c_timeout"
+      ],
+      "spoken_clock": "none",
+      "voice_sha256": "aa7eb807cf27bf315c24fa8d49b9c9e175014cc349c38a824d2663587ea1b225",
+      "voice_s": 5.104,
+      "voice_at_s": 77.3,
+      "voice_tokens_per_s": 2.55,
+      "voice_rms_dbfs": -20.8,
+      "takes": [],
+      "elements": [
+        {
+          "layer": "mechanism",
+          "t": [
+            0,
+            7
+          ],
+          "text": "procnto \u00b7 microkernel + process manager",
+          "figs": [],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "mechanism",
+          "t": [
+            0,
+            7
+          ],
+          "text": "lwfc_super \u00b7 RR30",
+          "figs": [
+            "spawn_prio"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "mechanism",
+          "t": [
+            0,
+            7
+          ],
+          "text": "lwfc_traffic \u00b7 RR22",
+          "figs": [
+            "spawn_prio"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "mechanism",
+          "t": [
+            0,
+            7
+          ],
+          "text": "lwfc_cell door_f \u00b7 RR20",
+          "figs": [
+            "spawn_prio"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "mechanism",
+          "t": [
+            0,
+            7
+          ],
+          "text": "lwfc_cell lift_w \u00b7 RR20",
+          "figs": [
+            "spawn_prio"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "mechanism",
+          "t": [
+            0,
+            7
+          ],
+          "text": "lwfc_cell conveyor_b \u00b7 RR18",
+          "figs": [
+            "spawn_prio"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "mechanism",
+          "t": [
+            0,
+            7
+          ],
+          "text": "lwfc_gw \u00b7 RR15",
+          "figs": [
+            "spawn_prio"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "mechanism",
+          "t": [
+            0,
+            7
+          ],
+          "text": "lwfc_statusd \u00b7 RR10",
+          "figs": [
+            "spawn_prio"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "mechanism",
+          "t": [
+            0,
+            7
+          ],
+          "text": "host kinematic plant",
+          "figs": [],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "mechanism",
+          "t": [
+            0,
+            7
+          ],
+          "text": "UDP",
+          "figs": [],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "mechanism",
+          "t": [
+            0,
+            7
+          ],
+          "text": "death pulse: procmgr_event_notify",
+          "figs": [
+            "c_death_pulse"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "mechanism",
+          "t": [
+            0,
+            7
+          ],
+          "text": "posix_spawn (SCHED_RR)",
+          "figs": [
+            "code_spawn"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "mechanism",
+          "t": [
+            0,
+            7
+          ],
+          "text": "MsgSend + TimerTimeout 10 ms",
+          "figs": [
+            "timeout_values",
+            "c_timeout"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "mechanism",
+          "t": [
+            0,
+            7
+          ],
+          "text": "MsgSend + TimerTimeout 10 ms",
+          "figs": [
+            "timeout_values",
+            "c_timeout"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "mechanism",
+          "t": [
+            0,
+            7
+          ],
+          "text": "MsgSend + TimerTimeout 50 ms",
+          "figs": [
+            "timeout_values",
+            "c_timeout"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "mechanism",
+          "t": [
+            0,
+            7
+          ],
+          "text": "SIGEV_PULSE on CLOCK_MONOTONIC: traffic 50 ms, cells 20 ms",
+          "figs": [
+            "timer_periods"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "mechanism",
+          "t": [
+            0,
+            7
+          ],
+          "text": "journal: fdatasync before the reply",
+          "figs": [
+            "c_journal_first",
+            "code_fdatasync"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "mechanism",
+          "t": [
+            0,
+            7
+          ],
+          "text": "qnx.hpp:369",
+          "figs": [
+            "code_timertimeout"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "mechanism",
+          "t": [
+            0,
+            7
+          ],
+          "text": "TimerTimeout(CLOCK_MONOTONIC, _NTO_TIMEOUT_SEND | _NTO_TIMEOUT_REPLY, nullptr, &timeout_ns, nullptr)",
+          "figs": [
+            "code_timertimeout"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "mechanism",
+          "t": [
+            0,
+            7
+          ],
+          "text": "qnx.hpp:375",
+          "figs": [
+            "code_msgsend"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "mechanism",
+          "t": [
+            0,
+            7
+          ],
+          "text": "long rc = MsgSend(coid_, msg, bytes, reply, reply_bytes);",
+          "figs": [
+            "code_msgsend"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "mechanism",
+          "t": [
+            0,
+            7
+          ],
+          "text": "name_attach qnx.hpp:248 \u00b7 name_open :346 \u00b7 slog2_register :115",
+          "figs": [
+            "code_name_attach",
+            "code_name_open",
+            "code_slog2"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "mechanism",
+          "t": [
+            0,
+            7
+          ],
+          "text": "procmgr_event_notify lwfc_super.cpp:168 \u00b7 procmgr_ability :186 \u00b7 posix_spawn :275",
+          "figs": [
+            "code_death_notify",
+            "code_ability",
+            "code_spawn"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "mechanism",
+          "t": [
+            0,
+            7
+          ],
+          "text": "resmgr_attach lwfc_statusd.cpp:229 \u00b7 fdatasync lwfc_traffic.cpp:126",
+          "figs": [
+            "code_resmgr_attach",
+            "code_fdatasync"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        }
+      ],
+      "layers": [
+        {
+          "name": "band",
+          "t": [
+            0,
+            7
+          ],
+          "sha256": "8d10fde0a00b460aa55c955bb1df6a8e3d6a148b00390ad2f8b6ca7993d2ecab"
+        },
+        {
+          "name": "mechanism",
+          "t": [
+            0,
+            7
+          ],
+          "sha256": "eab3494f5fce3164ff8aa7b6c07638c67ba18559113949a1402181a626430001"
+        }
+      ],
+      "reference": {
+        "file": "results/lwfc/film/reference/S08.png",
+        "sha256": "2c5cdf562dbf7944072817f81d575dbd5f940dda1d1957b83a6e408e4c756378",
+        "time_s": 80.52,
+        "ssim": 0.9915
+      }
+    },
+    {
+      "id": "S9",
+      "title": "Kill the traffic manager",
+      "chapter": "Kill the traffic manager",
+      "tag": "HOST RUNNER COMMAND + HOST KINEMATIC PLANT \u00b7 registered run shift-f-traffic-kill-20261201t130124z (batch 2) \u00b7 slowed 5x",
+      "start_s": 84,
+      "end_s": 90,
+      "factor": "slowed 5x",
+      "narration": "Now, kill the traffic manager outright: the process that plans every route.",
+      "speech": "Now, kill the traffic manager outright: the process that plans every route.",
+      "spoken_figures": [],
+      "spoken_clock": "none",
+      "voice_sha256": "794dae1a206deb577dce08bc5322fad44183ab56c51e5df584b390859c71c52e",
+      "voice_s": 4.874,
+      "voice_at_s": 84.3,
+      "voice_tokens_per_s": 2.46,
+      "voice_rms_dbfs": -21.4,
+      "takes": [
+        {
+          "take": "T08-kill-a",
+          "clip": "map",
+          "file": "results/lwfc/film/screen/T08-kill-a-map.mp4",
+          "sha256": "85bbcffd32e57bf8a2cf4b7fe405bf3d986afed5b3d5d4fe6d8c632fd0a36738",
+          "at": [
+            24,
+            9
+          ],
+          "t": [
+            0,
+            6
+          ]
+        },
+        {
+          "take": "T08-kill-a",
+          "clip": "feed",
+          "file": "results/lwfc/film/screen/T08-kill-a-feed.mp4",
+          "sha256": "671aac9553051c77b73662b3c3f10373bdc43d411731d33c27c8cbf26fb805d7",
+          "at": [
+            1000,
+            4
+          ],
+          "t": [
+            0,
+            6
+          ]
+        }
+      ],
+      "elements": [
+        {
+          "layer": "kill",
+          "t": [
+            1.0,
+            6
+          ],
+          "text": "HOST RUNNER COMMAND",
+          "figs": [],
+          "clock": "host",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "kill",
+          "t": [
+            1.0,
+            6
+          ],
+          "text": "kill -9 13328414 \u00b7 sent by the host runner over SSH at 25.012 s (host clock) \u00b7 trigger: any vehicle moving, 25.000 s",
+          "figs": [
+            "kill_sent",
+            "kill_trigger"
+          ],
+          "clock": "host",
+          "code": null,
+          "verbatim": null
+        }
+      ],
+      "layers": [
+        {
+          "name": "band",
+          "t": [
+            0,
+            6
+          ],
+          "sha256": "c71ea9ad268f9c15ed7deba1cd822186b58e81d7a6286afc46f92d2815e45801"
+        },
+        {
+          "name": "kill",
+          "t": [
+            1.0,
+            6
+          ],
+          "sha256": "72cfdf96ff27e9748e3b844d0cf714ff97a4d0f6c1b9eda4f5005f205bdc3ba4"
+        }
+      ],
+      "reference": {
+        "file": "results/lwfc/film/reference/S09.png",
+        "sha256": "1aadbed008f52a4987099359d979b0fe44fecf06f0b25d9fb23ce8dbd459fc16",
+        "time_s": 87.0,
+        "ssim": 0.9965
+      }
+    },
+    {
+      "id": "S10",
+      "title": "The rest keeps running",
+      "chapter": "Kill the traffic manager",
+      "tag": "QNX 8.0.0 GUEST OUTPUT + HOST PLANT \u00b7 super.ndjson l.45-49 \u00b7 slowed 20x \u00b7 100 ms plant samples",
+      "start_s": 90,
+      "end_s": 99,
+      "factor": "slowed 20x",
+      "narration": "QNX tells the supervisor. The others keep running, but no lease is renewed, so the moving carrier brakes.",
+      "speech": "Q N X tells the supervisor. The others keep running, but no lease is renewed, so the moving carrier brakes.",
+      "spoken_figures": [
+        "c_death_pulse",
+        "c_lease_brake"
+      ],
+      "spoken_clock": "none",
+      "voice_sha256": "cafde3986999dbe4ba59c13b11d93eea2b36941c2394e783e8d5da0c88601f21",
+      "voice_s": 7.403,
+      "voice_at_s": 90.3,
+      "voice_tokens_per_s": 2.7,
+      "voice_rms_dbfs": -20.7,
+      "takes": [
+        {
+          "take": "T09-kill-b",
+          "clip": "map",
+          "file": "results/lwfc/film/screen/T09-kill-b-map.mp4",
+          "sha256": "acb7f840266d9012d639ed424e9be04e592456c286ad5e53b8c593e35a9f479a",
+          "at": [
+            24,
+            9
+          ],
+          "t": [
+            0,
+            9
+          ]
+        },
+        {
+          "take": "T09-kill-b",
+          "clip": "feed",
+          "file": "results/lwfc/film/screen/T09-kill-b-feed.mp4",
+          "sha256": "256ac9343a74c4067de8f17e8e712238aaf7cd8d25db4d19de9b80a46a046c6c",
+          "at": [
+            1000,
+            9
+          ],
+          "t": [
+            0,
+            9
+          ]
+        },
+        {
+          "take": "T09-kill-b",
+          "clip": "cv2",
+          "file": "results/lwfc/film/screen/T09-kill-b-cv2.mp4",
+          "sha256": "21dac223bce6d900c2ba21d830c99c6bd181f4ea458c6af2873b2778fae02356",
+          "at": [
+            1000,
+            720
+          ],
+          "t": [
+            0,
+            9
+          ]
+        }
+      ],
+      "elements": [
+        {
+          "layer": "braked",
+          "t": [
+            2.0,
+            9
+          ],
+          "text": "host plant",
+          "figs": [],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "braked",
+          "t": [
+            2.0,
+            9
+          ],
+          "text": "no reply -> lease runs out -> BRAKED",
+          "figs": [
+            "c_lease_brake"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "death",
+          "t": [
+            0.5,
+            9
+          ],
+          "text": "procnto (process manager)",
+          "figs": [],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "death",
+          "t": [
+            0.5,
+            9
+          ],
+          "text": "death pulse",
+          "figs": [],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "death",
+          "t": [
+            0.5,
+            9
+          ],
+          "text": "lwfc_super",
+          "figs": [],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "death",
+          "t": [
+            0.5,
+            9
+          ],
+          "text": "procmgr_event_notify(PROCMGR_EVENT_PROCESS_DEATH, ...) \u00b7 lwfc_super.cpp:168",
+          "figs": [
+            "code_death_notify",
+            "c_death_pulse"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        }
+      ],
+      "layers": [
+        {
+          "name": "band",
+          "t": [
+            0,
+            9
+          ],
+          "sha256": "30cee65da0bb86cf3ea15c86fa71f75fab9baf8923fb7a75e912e0382f749c38"
+        },
+        {
+          "name": "braked",
+          "t": [
+            2.0,
+            9
+          ],
+          "sha256": "4bdea939c9bfcfc486540e05edf8d50e355004c06a36885cd8bad246597350cb"
+        },
+        {
+          "name": "death",
+          "t": [
+            0.5,
+            9
+          ],
+          "sha256": "602208e114b2c11fb8fe845f03aaa3637a8d3896c3fde19d5309ba4ff6fd42d3"
+        }
+      ],
+      "reference": {
+        "file": "results/lwfc/film/reference/S10.png",
+        "sha256": "e948b827ca81f584118b0387a3c752d957563d5ccffaf47ad42e4784295b3fe4",
+        "time_s": 94.48,
+        "ssim": 0.9966
+      }
+    },
+    {
+      "id": "S11",
+      "title": "Respawned in 585 ms, guest clock",
+      "chapter": "Kill the traffic manager",
+      "tag": "QNX 8.0.0 GUEST OUTPUT \u00b7 RECORDED \u00b7 super.ndjson l.50-57 \u00b7 journal l.2540 \u00b7 slowed 32x",
+      "start_s": 99,
+      "end_s": 108,
+      "factor": "slowed 32x",
+      "narration": "On the guest's clock, a new traffic manager is ready 585 milliseconds after the death, its journal recovered.",
+      "speech": "On the guest's clock, a new traffic manager is ready five hundred eighty-five milliseconds after the death, its journal recovered.",
+      "spoken_figures": [
+        "death_to_ready",
+        "c_journal_first"
+      ],
+      "spoken_clock": "guest",
+      "voice_sha256": "b4e460be755a3fffe517eaabe7f264d3e566bbeb9738f8cdb35a184b30be2347",
+      "voice_s": 7.103,
+      "voice_at_s": 99.3,
+      "voice_tokens_per_s": 2.96,
+      "voice_rms_dbfs": -20.4,
+      "takes": [
+        {
+          "take": "T10-kill-c",
+          "clip": "feed",
+          "file": "results/lwfc/film/screen/T10-kill-c-feed.mp4",
+          "sha256": "04994edea787352c6c8d1e407750ce8372af54d985590255429edc89e60814a8",
+          "at": [
+            30,
+            9
+          ],
+          "t": [
+            0,
+            9
+          ]
+        },
+        {
+          "take": "T10-kill-c",
+          "clip": "procs",
+          "file": "results/lwfc/film/screen/T10-kill-c-procs.mp4",
+          "sha256": "5fad48ca4dfcfb4945c8cb068e973f802cdddb5804f6fb97e04ebae28bb09d56",
+          "at": [
+            900,
+            9
+          ],
+          "t": [
+            0,
+            9
+          ]
+        }
+      ],
+      "elements": [
+        {
+          "layer": "clock",
+          "t": [
+            2.0,
+            9
+          ],
+          "text": "GUEST CLOCK_MONOTONIC",
+          "figs": [],
+          "clock": "guest",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "clock",
+          "t": [
+            2.0,
+            9
+          ],
+          "text": "DEATH 4,011,278 -> SPAWN 4,011,855 -> READY 4,011,863 ms = 585 ms (577 to SPAWN)",
+          "figs": [
+            "death_line",
+            "spawn_ready",
+            "death_to_ready"
+          ],
+          "clock": "guest",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "clock",
+          "t": [
+            2.0,
+            9
+          ],
+          "text": "recovered_lines=2539 \u00b7 incarnation=2",
+          "figs": [
+            "spawn_ready"
+          ],
+          "clock": "guest",
+          "code": null,
+          "verbatim": null
+        }
+      ],
+      "layers": [
+        {
+          "name": "band",
+          "t": [
+            0,
+            9
+          ],
+          "sha256": "86b8f084bc73fe5d284c1797e2dc4d7d2d6a6ec9c8e9ab6804549f2cbeaae6fa"
+        },
+        {
+          "name": "clock",
+          "t": [
+            2.0,
+            9
+          ],
+          "sha256": "0f82c607e6adbb911d348a4567064ba04464beb18d110f81900a77956856c905"
+        }
+      ],
+      "reference": {
+        "file": "results/lwfc/film/reference/S11.png",
+        "sha256": "1bd733ab8ee325682b58e80eb661246e9fa2e0b89423be2b7d7004f5d07b07a5",
+        "time_s": 103.48,
+        "ssim": 0.9956
+      }
+    },
+    {
+      "id": "S12",
+      "title": "Back to work",
+      "chapter": "Kill the traffic manager",
+      "tag": "HOST PLANT + INDEPENDENT CHECKER (host clock), then QNX 8.0.0 GUEST OUTPUT \u00b7 snapshot-t175000.txt, the first after the kill",
+      "start_s": 108,
+      "end_s": 117,
+      "factor": "slowed 8x",
+      "narration": "On the host clock: at rest within 1.1 seconds, moving again within 1.4. All four orders finished.",
+      "speech": "On the host clock: at rest within one point one seconds, moving again within one point four. All four orders finished.",
+      "spoken_figures": [
+        "kill_rest",
+        "kill_resume",
+        "kill_orders_replay"
+      ],
+      "spoken_clock": "host",
+      "voice_sha256": "0ab0f1b2e0bf5d7f08a5dbc882c7a979a52e862f59e0d4a35162f366e9d4e1e9",
+      "voice_s": 7.763,
+      "voice_at_s": 108.3,
+      "voice_tokens_per_s": 2.71,
+      "voice_rms_dbfs": -20.3,
+      "takes": [
+        {
+          "take": "T11-kill-d",
+          "clip": "map",
+          "file": "results/lwfc/film/screen/T11-kill-d-map.mp4",
+          "sha256": "2ad90af0e7fab6290517adc2c29294f2c3a47f235ecee7b9b4930fae2be28e4c",
+          "at": [
+            24,
+            9
+          ],
+          "t": [
+            0,
+            6
+          ]
+        },
+        {
+          "take": "T11-kill-d",
+          "clip": "cv2",
+          "file": "results/lwfc/film/screen/T11-kill-d-cv2.mp4",
+          "sha256": "4a1282c537014592038286e9238f461a97670a6be449be9410b408185edbdfff",
+          "at": [
+            1000,
+            9
+          ],
+          "t": [
+            0,
+            6
+          ]
+        },
+        {
+          "take": "T11-kill-d",
+          "clip": "term",
+          "file": "results/lwfc/film/screen/T11-kill-d-term.png",
+          "sha256": "6252da4d0a5df75dfe34d85c7c4d55cf625c5124751c3e7508a57b643390ccf2",
+          "at": [
+            40,
+            4
+          ],
+          "t": [
+            6,
+            9
+          ]
+        }
+      ],
+      "elements": [
+        {
+          "layer": "clocks",
+          "t": [
+            0.5,
+            6
+          ],
+          "text": "HOST CLOCK (plant time) \u00b7 check.json",
+          "figs": [],
+          "clock": "host",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "clocks",
+          "t": [
+            0.5,
+            6
+          ],
+          "text": "kill sent 25.012 s \u00b7 fleet at rest <= 1,088.008 ms later (limit 2,500) \u00b7 moving again <= 1,385.918 ms after the kill was acknowledged (limit 15,000)",
+          "figs": [
+            "kill_sent",
+            "kill_rest",
+            "kill_resume"
+          ],
+          "clock": "host",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "clocks",
+          "t": [
+            0.5,
+            6
+          ],
+          "text": "GUEST CLOCK_MONOTONIC",
+          "figs": [],
+          "clock": "guest",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "clocks",
+          "t": [
+            0.5,
+            6
+          ],
+          "text": "DEATH -> READY 585 ms (super.ndjson)",
+          "figs": [
+            "death_to_ready"
+          ],
+          "clock": "guest",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "clocks",
+          "t": [
+            0.5,
+            6
+          ],
+          "text": "The two clocks are never subtracted from each other.",
+          "figs": [],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "term",
+          "t": [
+            6,
+            9
+          ],
+          "text": "INDEPENDENT CHECKER (check.json)",
+          "figs": [],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "term",
+          "t": [
+            6,
+            9
+          ],
+          "text": "4 of 4 orders \u00b7 17,724 journal lines in 2 incarnations replayed bit for bit, 0 mismatches",
+          "figs": [
+            "kill_orders_replay",
+            "t175000"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "term",
+          "t": [
+            6,
+            9
+          ],
+          "text": "HOST CLOCK (plant time) \u00b7 check.json",
+          "figs": [],
+          "clock": "host",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "term",
+          "t": [
+            6,
+            9
+          ],
+          "text": "kill sent 25.012 s \u00b7 fleet at rest <= 1,088.008 ms later (limit 2,500) \u00b7 moving again <= 1,385.918 ms after the kill was acknowledged (limit 15,000)",
+          "figs": [
+            "kill_sent",
+            "kill_rest",
+            "kill_resume"
+          ],
+          "clock": "host",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "term",
+          "t": [
+            6,
+            9
+          ],
+          "text": "GUEST CLOCK_MONOTONIC",
+          "figs": [],
+          "clock": "guest",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "term",
+          "t": [
+            6,
+            9
+          ],
+          "text": "DEATH -> READY 585 ms (super.ndjson)",
+          "figs": [
+            "death_to_ready"
+          ],
+          "clock": "guest",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "term",
+          "t": [
+            6,
+            9
+          ],
+          "text": "The two clocks are never subtracted from each other.",
+          "figs": [],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        }
+      ],
+      "layers": [
+        {
+          "name": "band",
+          "t": [
+            0,
+            9
+          ],
+          "sha256": "7613f50128fa26c4e12d5f09dc5d97582455114222be282da7aa110db1441da2"
+        },
+        {
+          "name": "clocks",
+          "t": [
+            0.5,
+            6
+          ],
+          "sha256": "b7bddc680a5bf4577cdfddbb523f971ccd64504f906f450460f80de8c70ad03f"
+        },
+        {
+          "name": "term",
+          "t": [
+            6,
+            9
+          ],
+          "sha256": "2aaabea5fb153f6891d735f02bbec5ded360d5a2c859786907fec859a53e81da"
+        }
+      ],
+      "reference": {
+        "file": "results/lwfc/film/reference/S12.png",
+        "sha256": "7825c2dd2113a333683d13b9bbfc542d9d677c28c8ff3b4a549b632cf63e2e56",
+        "time_s": 112.48,
+        "ssim": 0.997
+      }
+    },
+    {
+      "id": "S13",
+      "title": "Security: locked abilities, registered senders (partial)",
+      "chapter": "Security and startup",
+      "tag": "QNX 8.0.0 GUEST OUTPUT \u00b7 slog2info, guest wall clock (shown only) \u00b7 registered run shift-f-traffic-kill-20261201t130124z, then INDEPENDENT CHECKER \u00b7 registered run shift-f-forged-20261201t131342z",
+      "start_s": 117,
+      "end_s": 129,
+      "factor": "held",
+      "narration": "Each process locks away the root abilities it does not need, and answers only registered senders. Seven forged network frames got no reply.",
+      "speech": "Each process locks away the root abilities it does not need, and answers only registered senders. Seven forged network frames got no reply.",
+      "spoken_figures": [
+        "forged",
+        "c_abilities",
+        "c_registered_senders"
+      ],
+      "spoken_clock": "host",
+      "voice_sha256": "342f66b1d21e89d5bb1cb60b78a7460bd486b89efc2142de90cbfe0ae1cebac1",
+      "voice_s": 8.593,
+      "voice_at_s": 117.3,
+      "voice_tokens_per_s": 2.68,
+      "voice_rms_dbfs": -20.3,
+      "takes": [
+        {
+          "take": "T12-slog2",
+          "clip": "term",
+          "file": "results/lwfc/film/screen/T12-slog2-term.mp4",
+          "sha256": "71645b283c2e5a2f6b21f94ce7debb0ea01a2578aac0c973e1883f2a24ee58a8",
+          "at": [
+            40,
+            4
+          ],
+          "t": [
+            0,
+            7
+          ]
+        }
+      ],
+      "elements": [
+        {
+          "layer": "chips",
+          "t": [
+            1.0,
+            7
+          ],
+          "text": "QNX 8.0.0 GUEST OUTPUT \u00b7 super.ndjson",
+          "figs": [],
+          "clock": "guest",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "chips",
+          "t": [
+            1.0,
+            7
+          ],
+          "text": "lwfc_super denies and locks 23 root abilities; each READY says abilities=root_locked",
+          "figs": [
+            "lockdown",
+            "ready_root_locked",
+            "c_abilities"
+          ],
+          "clock": "guest",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "chips",
+          "t": [
+            1.0,
+            7
+          ],
+          "text": "GUEST CLOCK_MONOTONIC",
+          "figs": [],
+          "clock": "guest",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "chips",
+          "t": [
+            1.0,
+            7
+          ],
+          "text": "Fail closed: the new lwfc_traffic refused even the gateway (pid 13328418) until lwfc_super's roster arrived, 98 ms after READY (guest clock)",
+          "figs": [
+            "slog_refused_gw",
+            "roster_after_ready",
+            "c_registered_senders"
+          ],
+          "clock": "guest",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "policy",
+          "t": [
+            1.0,
+            12
+          ],
+          "text": "status",
+          "figs": [],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "policy",
+          "t": [
+            1.0,
+            12
+          ],
+          "text": "QNX security policy: not enforced yet",
+          "figs": [
+            "no_policy"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "forged",
+          "t": [
+            7,
+            12
+          ],
+          "text": "registered run shift-f-forged-20261201t131342z (batch 2) \u00b7 INDEPENDENT CHECKER",
+          "figs": [
+            "batch_f"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "forged",
+          "t": [
+            7,
+            12
+          ],
+          "text": "7 forged frames -> 0 replies",
+          "figs": [
+            "forged"
+          ],
+          "clock": "host",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "forged",
+          "t": [
+            7,
+            12
+          ],
+          "text": "0 second replies to a replayed sequence number \u00b7 0 datagrams on the forged socket (host checker)",
+          "figs": [
+            "forged"
+          ],
+          "clock": "host",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "forged",
+          "t": [
+            7,
+            12
+          ],
+          "text": "drop counters FOREIGN_SENDER, FRAMING, RANGE, SEQUENCE, UNKNOWN_RUN, UNPAIRED, WRONG_DIRECTION: 1 each (CONTROLLER-REPORTED)",
+          "figs": [
+            "forged_counters"
+          ],
+          "clock": "guest",
+          "code": null,
+          "verbatim": null
+        }
+      ],
+      "layers": [
+        {
+          "name": "band",
+          "t": [
+            0,
+            12
+          ],
+          "sha256": "23e7764d182a74f962ae624ede21e001057ab44c240da82ee63508f0c97e60af"
+        },
+        {
+          "name": "chips",
+          "t": [
+            1.0,
+            7
+          ],
+          "sha256": "c134e228cbbb384f434e5a0e33bd41e4c835f3cdf7f685dfd5dce3607dc98837"
+        },
+        {
+          "name": "policy",
+          "t": [
+            1.0,
+            12
+          ],
+          "sha256": "c56422ed37f081c2d05d52db2ff9ec4d812e3ecfb4618ec03694e4c82981b267"
+        },
+        {
+          "name": "forged",
+          "t": [
+            7,
+            12
+          ],
+          "sha256": "935eb58d65ca53b37c129e8b567b465bdbf1554ae133cf5234131b015be0a016"
+        }
+      ],
+      "reference": {
+        "file": "results/lwfc/film/reference/S13.png",
+        "sha256": "33e15d816981164eb0f9e9d2f3b14a37ba80b4d4d599d99cf6e4c5b7098764b4",
+        "time_s": 123.0,
+        "ssim": 0.9905
+      }
+    },
+    {
+      "id": "S14",
+      "title": "Startup customization, separate image",
+      "chapter": "Security and startup",
+      "tag": "SEPARATE QNX 8.0.0 IMAGE \u00b7 scout study, 2026-11-24 \u00b7 first session after boot, recorded \u00b7 LWFC itself is started over SSH",
+      "start_s": 129,
+      "end_s": 134,
+      "factor": null,
+      "narration": "A separate boot image starts a status service at startup.",
+      "speech": "A separate boot image starts a status service at startup.",
+      "spoken_figures": [],
+      "spoken_clock": "none",
+      "voice_sha256": "23c693486778fee73ef993554d4cf253dcd7aceca59455f0e5bd5736c1e598f0",
+      "voice_s": 3.404,
+      "voice_at_s": 129.3,
+      "voice_tokens_per_s": 2.94,
+      "voice_rms_dbfs": -22.0,
+      "takes": [],
+      "elements": [
+        {
+          "layer": "scout",
+          "t": [
+            0,
+            5
+          ],
+          "text": "results/scout-boot/no-policy/guest.txt.gz \u00b7 l.14-16 and l.38 \u00b7 guest wall clock shown, not used",
+          "figs": [],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "scout",
+          "t": [
+            0,
+            5
+          ],
+          "text": "$ grep -n post_startup /proc/boot/startup.sh; grep -n scout_ /system/etc/startup/post_startup.sh",
+          "figs": [],
+          "clock": "none",
+          "code": null,
+          "verbatim": [
+            "results/scout-boot/no-policy/guest.txt.gz",
+            14
+          ]
+        },
+        {
+          "layer": "scout",
+          "t": [
+            0,
+            5
+          ],
+          "text": "77: /system/etc/startup/post_startup.sh",
+          "figs": [],
+          "clock": "none",
+          "code": null,
+          "verbatim": [
+            "results/scout-boot/no-policy/guest.txt.gz",
+            15
+          ]
+        },
+        {
+          "layer": "scout",
+          "t": [
+            0,
+            5
+          ],
+          "text": "14:scout_statusd -U 730:730 &",
+          "figs": [],
+          "clock": "none",
+          "code": null,
+          "verbatim": [
+            "results/scout-boot/no-policy/guest.txt.gz",
+            16
+          ]
+        },
+        {
+          "layer": "scout",
+          "t": [
+            0,
+            5
+          ],
+          "text": "...",
+          "figs": [],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "scout",
+          "t": [
+            0,
+            5
+          ],
+          "text": "Nov 24 02:09:38.461         loadwise_status.307222               events*     0  process 307222 serves /dev/loadwise/scout as user 730",
+          "figs": [],
+          "clock": "guest-wall",
+          "code": null,
+          "verbatim": [
+            "results/scout-boot/no-policy/guest.txt.gz",
+            38
+          ]
+        },
+        {
+          "layer": "scout",
+          "t": [
+            0,
+            5
+          ],
+          "text": "from runtime/image/post_start.custom, built into the image with mkqnximage",
+          "figs": [
+            "scout_launch"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        }
+      ],
+      "layers": [
+        {
+          "name": "band",
+          "t": [
+            0,
+            5
+          ],
+          "sha256": "83d6f810019e1d664e6617208aa3d1eb6ec46d36aa64ce98bed6cf8609dd9d49"
+        },
+        {
+          "name": "scout",
+          "t": [
+            0,
+            5
+          ],
+          "sha256": "a0da78a3df26d132869fe43223ce73e1fd826af68806acf3890d7277d4ac0d9b"
+        }
+      ],
+      "reference": {
+        "file": "results/lwfc/film/reference/S14.png",
+        "sha256": "ac384cb8338ddbe17b35eccd7208732fd0bd87ccc98c6f708df4125580f3cfd1",
+        "time_s": 131.48,
+        "ssim": 0.9964
+      }
+    },
+    {
+      "id": "S15",
+      "title": "Checked independently, failure included",
+      "chapter": "Independent check",
+      "tag": "INDEPENDENT CHECKER (host) \u00b7 runtime/lwfc/check_lwfc.py \u00b7 18 x check.json \u00b7 plan registered before the runs",
+      "start_s": 134,
+      "end_s": 150,
+      "factor": "held",
+      "narration": "A separate checker rebuilt eighteen registered runs from raw files: every order done, over four hundred thousand journal lines replayed, zero mismatches. Batch one had one failure, on a coarse host clock. We kept it.",
+      "speech": "A separate checker rebuilt eighteen registered runs from raw files: every order done, over four hundred thousand journal lines replayed, zero mismatches. Batch one had one failure, on a coarse host clock. We kept it.",
+      "spoken_figures": [
+        "sum_runs",
+        "sum_orders",
+        "sum_replay",
+        "batches"
+      ],
+      "spoken_clock": "none",
+      "voice_sha256": "e07656fd0be6674852628e390b304587151bcbfd3353c9432b7f45fbbeeb6c63",
+      "voice_s": 13.757,
+      "voice_at_s": 134.3,
+      "voice_tokens_per_s": 2.54,
+      "voice_rms_dbfs": -20.6,
+      "takes": [
+        {
+          "take": "T13-check",
+          "clip": "check",
+          "file": "results/lwfc/film/screen/T13-check-check.png",
+          "sha256": "f4bcce3c0f3737afb6624aa632298de97e8cc7c743d6f6dcc48d30ece811c27d",
+          "at": [
+            251,
+            284
+          ],
+          "t": [
+            0,
+            6
+          ]
+        }
+      ],
+      "elements": [
+        {
+          "layer": "totals",
+          "t": [
+            6,
+            16
+          ],
+          "text": "Registered plan: results/lwfc/plan.json, 2026-12-01T12:02:11Z, before the first run",
+          "figs": [
+            "plan_registered"
+          ],
+          "clock": "utc",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "totals",
+          "t": [
+            6,
+            16
+          ],
+          "text": "Batch 2: 9 of 9 PASS",
+          "figs": [
+            "batches"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "totals",
+          "t": [
+            6,
+            16
+          ],
+          "text": "Batch 1: 8 of 9 PASS \u00b7 gw-kill FAIL: 894 ms counted against a 500 ms limit, 5 replies before READY: a tie on the runner's 15.625 ms host-clock tick \u00b7 kept as recorded",
+          "figs": [
+            "batches",
+            "gwkill_b1_fail",
+            "tick_15625"
+          ],
+          "clock": "host",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "totals",
+          "t": [
+            6,
+            16
+          ],
+          "text": "All 18 runs: 88 of 88 orders \u00b7 402,383 journal lines replayed bit for bit, 0 mismatches \u00b7 203,665 wire replies equal the journal \u00b7 0 lease, permit, interlock or separation violations",
+          "figs": [
+            "sum_runs",
+            "sum_orders",
+            "sum_replay",
+            "sum_wire",
+            "sum_violations"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "totals",
+          "t": [
+            6,
+            16
+          ],
+          "text": "Faults: kill -9 of the door cell, the traffic manager and the gateway \u00b7 2 s SIGSTOP \u00b7 1 s observation loss \u00b7 door obstruction \u00b7 7 forged frames",
+          "figs": [
+            "fault_list"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "totals",
+          "t": [
+            6,
+            16
+          ],
+          "text": "Batch 2's runner added a finer host-clock record (commit 20e7fbd); shifts, fault matrix and ELFs were the same \u00b7 Built with AI-assisted implementation, experiments and documentation; no verdict comes from AI or from the controller",
+          "figs": [
+            "batches",
+            "runner_20e7fbd",
+            "c_ai"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        }
+      ],
+      "layers": [
+        {
+          "name": "band",
+          "t": [
+            0,
+            16
+          ],
+          "sha256": "db22904bd64e71d819b4c6f638b1778fcd9ce66d87e7ab857a6d8bd0c12b6d32"
+        },
+        {
+          "name": "totals-0",
+          "t": [
+            6.0,
+            7.2
+          ],
+          "sha256": "18e8c4221d846fc27b66c328f58c08b94ba8e5d3098b3d04597ceb4c6291da2b"
+        },
+        {
+          "name": "totals-1",
+          "t": [
+            7.2,
+            8.4
+          ],
+          "sha256": "3bf9c077304ee955fb5ee954b45c2c3dc8e120b4fb1c3c678f30dab5e448d256"
+        },
+        {
+          "name": "totals-2",
+          "t": [
+            8.4,
+            9.6
+          ],
+          "sha256": "5c4856dfdb3e143d20415b6acd3eecf4714d421000598edea9bfa9a640a28724"
+        },
+        {
+          "name": "totals-3",
+          "t": [
+            9.6,
+            10.8
+          ],
+          "sha256": "cb607284ae916a1b3fc9b87be5517ed49d6948cfdb070a6b686fe7d50cdc9fc0"
+        },
+        {
+          "name": "totals-4",
+          "t": [
+            10.8,
+            12.0
+          ],
+          "sha256": "a6f6d485b84d9b103ed4f7b4edaacd05ba2b685b51190e686625016f4765f97a"
+        },
+        {
+          "name": "totals-5",
+          "t": [
+            12.0,
+            16
+          ],
+          "sha256": "c49777784a10f6082f923950ceb9eaf527e1113e6243fc08bed1f0711e109be4"
+        }
+      ],
+      "reference": {
+        "file": "results/lwfc/film/reference/S15.png",
+        "sha256": "cfce524f20d3d3d66f76ee8583ca8c5866791d66441c16d32b4fedabe769e77b",
+        "time_s": 142.0,
+        "ssim": 0.997
+      }
+    },
+    {
+      "id": "S16",
+      "title": "Limits",
+      "chapter": "Limits",
+      "tag": "LIMITS \u00b7 results/lwfc/README.md l.143, l.279-292 \u00b7 docs/SOURCES.md l.209",
+      "start_s": 150,
+      "end_s": 159,
+      "factor": null,
+      "narration": "Limits: a virtual machine and a simulated floor, no hardware, and not hard real time.",
+      "speech": "Limits: a virtual machine and a simulated floor, no hardware, and not hard real time.",
+      "spoken_figures": [
+        "vm_not_hw",
+        "c_not_hard_rt"
+      ],
+      "spoken_clock": "none",
+      "voice_sha256": "4a5d220c9ddab2d991d8f4ac7dc0603fc49c81a16a785eb7a6cb5bffde8172c5",
+      "voice_s": 5.388,
+      "voice_at_s": 150.3,
+      "voice_tokens_per_s": 2.78,
+      "voice_rms_dbfs": -19.9,
+      "takes": [],
+      "elements": [
+        {
+          "layer": "limits",
+          "t": [
+            0,
+            9
+          ],
+          "text": "QNX 8.0.0 on an x86_64 virtual machine on a PC: not hardware \u00b7 QNX SDP 8.0, no safety certification claimed",
+          "figs": [
+            "identity",
+            "vm_not_hw",
+            "not_certified"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "limits",
+          "t": [
+            0,
+            9
+          ],
+          "text": "Vehicles, door, lift, conveyor: a host kinematic model, not physics",
+          "figs": [
+            "vm_not_hw"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "limits",
+          "t": [
+            0,
+            9
+          ],
+          "text": "Not hard real time: cell timers overran 403-651 times per cell in 3 of 18 runs (cause not identified), 0-96 times in every other run",
+          "figs": [
+            "c_not_hard_rt",
+            "overrun_paragraph",
+            "sum_runs"
+          ],
+          "clock": "guest-cycles",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "limits",
+          "t": [
+            0,
+            9
+          ],
+          "text": "Each fault run injected one fault case; lwfc_super itself was never killed \u00b7 one site, one guest, one day",
+          "figs": [
+            "super_never_killed",
+            "one_site_day"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "limits",
+          "t": [
+            0,
+            9
+          ],
+          "text": "No QNX security policy enforced yet \u00b7 the batch-1 gw-kill FAIL stands",
+          "figs": [
+            "no_policy",
+            "gwkill_b1_verdict"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        }
+      ],
+      "layers": [
+        {
+          "name": "band",
+          "t": [
+            0,
+            9
+          ],
+          "sha256": "d459d0aef759a8d12b986421882413577bf2499a32040b743ff6bf31ef0787cb"
+        },
+        {
+          "name": "limits",
+          "t": [
+            0,
+            9
+          ],
+          "sha256": "129895b48f3db280a68c75d259cdb9e03bf1aa1b867ea12754e7d92008d677e4"
+        }
+      ],
+      "reference": {
+        "file": "results/lwfc/film/reference/S16.png",
+        "sha256": "1414cc6573bb44b2679e0a1a3065540fe62849425e9924c62dc248b8268193e4",
+        "time_s": 154.48,
+        "ssim": 0.9968
+      }
+    },
+    {
+      "id": "S17",
+      "title": "LoadWise",
+      "chapter": "LoadWise",
+      "tag": "HOST KINEMATIC PLANT UNDER QNX DECISIONS \u00b7 door_f opens on QNX's demand; CV2 crosses ef_gate once it is open \u00b7 replay 2x \u00b7 registered run shift-a-20261201t124203z",
+      "start_s": 159,
+      "end_s": 170,
+      "factor": "replay 2x",
+      "narration": "As a product, LoadWise would be one control room and one QNX supervisor per floor. In every registered fault, the orders finished.",
+      "speech": "As a product, Load Wise would be one control room and one Q N X supervisor per floor. In every registered fault, the orders finished.",
+      "spoken_figures": [
+        "c_supervised_set",
+        "c_control_room",
+        "fault_runs_4of4"
+      ],
+      "spoken_clock": "none",
+      "voice_sha256": "ab93fd15bc3690f7ec977e7afdddaa27173e30fd05a5e2392287da6adce00bd9",
+      "voice_s": 8.578,
+      "voice_at_s": 159.3,
+      "voice_tokens_per_s": 2.91,
+      "voice_rms_dbfs": -20.2,
+      "takes": [
+        {
+          "take": "T14-door",
+          "clip": "map",
+          "file": "results/lwfc/film/screen/T14-door-map.mp4",
+          "sha256": "035d8bdb53150148f0004f44158f40ab0f9e2616b4c38b7b540b152db84e320c",
+          "at": [
+            24,
+            9
+          ],
+          "t": [
+            0,
+            7
+          ]
+        },
+        {
+          "take": "T14-door",
+          "clip": "clock",
+          "file": "results/lwfc/film/screen/T14-door-clock.mp4",
+          "sha256": "6d26f5f76754ccc59efb22873c4d5f31e5c4ec9d9901bf13712362a1a569ce7d",
+          "at": [
+            960,
+            14
+          ],
+          "t": [
+            0,
+            7
+          ]
+        },
+        {
+          "take": "T14-door",
+          "clip": "rate",
+          "file": "results/lwfc/film/screen/T14-door-rate.mp4",
+          "sha256": "aab1dc70d6b5e28e7de1eab02a01bb37eeff1a8e0e8a395ddd70818385897aca",
+          "at": [
+            1260,
+            14
+          ],
+          "t": [
+            0,
+            7
+          ]
+        }
+      ],
+      "elements": [
+        {
+          "layer": "note",
+          "t": [
+            0.5,
+            7
+          ],
+          "text": "runtime/lwfc/README.md",
+          "figs": [],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "note",
+          "t": [
+            0.5,
+            7
+          ],
+          "text": "a gate corridor is granted only when door_f reports OPEN_LOCKED",
+          "figs": [
+            "c_gate"
+          ],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "end",
+          "t": [
+            7,
+            11
+          ],
+          "text": "LoadWise Factory Control \u00b7 QNX 8.0",
+          "figs": [],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "end",
+          "t": [
+            7,
+            11
+          ],
+          "text": "Registered runs, raw QNX output and the checker: results/lwfc/",
+          "figs": [],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "end",
+          "t": [
+            7,
+            11
+          ],
+          "text": "Replay: submission/Factory-Control.html \u00b7 Control room: submission/Fleet-Orders.html",
+          "figs": [],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "end",
+          "t": [
+            7,
+            11
+          ],
+          "text": "Every figure in this film is bound to its file in LoadWise-Factory-Control.json",
+          "figs": [],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        },
+        {
+          "layer": "end",
+          "t": [
+            7,
+            11
+          ],
+          "text": "Voice: synthesized \u00b7 Music: original synthesized rhythm \u00b7 MIT License",
+          "figs": [],
+          "clock": "none",
+          "code": null,
+          "verbatim": null
+        }
+      ],
+      "layers": [
+        {
+          "name": "band",
+          "t": [
+            0,
+            11
+          ],
+          "sha256": "36a6e8af21390f82163b7c2f9e7591650b7a204099922c5e2ddf1e3ea67d2e47"
+        },
+        {
+          "name": "note",
+          "t": [
+            0.5,
+            7
+          ],
+          "sha256": "bb1e4bd1bb69245d128f17e02cb270638c464e10b850922340de57b785aacd37"
+        },
+        {
+          "name": "end",
+          "t": [
+            7,
+            11
+          ],
+          "sha256": "59c10918c515f1d49011b4d2d71d3358cd6a23f9425ed5ae2761134632b101b7"
+        }
+      ],
+      "reference": {
+        "file": "results/lwfc/film/reference/S17.png",
+        "sha256": "86560dc7d3801ad64cc1d3dba5ddbcd592874c1322a77222d793ab9a4b97d686",
+        "time_s": 164.52,
+        "ssim": 0.9969
+      }
+    }
+  ],
+  "captions_cues": 34,
+  "loudness": {
+    "mix_measured": {
+      "I": -16.2,
+      "TP": -1.3
+    },
+    "gain_db": 0.2,
+    "final": {
+      "I": -16.0,
+      "TP": -1.1
+    },
+    "chain": "[0:a]volume=1.17[voice];[voice][1:a]amix=inputs=2:normalize=0:duration=first,volume=0.2dB,alimiter=limit=0.88:level=disabled[a]"
+  },
+  "soundtrack": {
+    "bed": "scripts/capture_dispatch_edit.py sound_bed(seconds=170.0): seed 5930, 102 BPM, 48 kHz stereo",
+    "bed_sha256": "b774f74f181d42b49baed51f50f25b8a97c6511ff001ae684102853bdb3a62ad",
+    "voice": "operator_ui/narrate.ps1, SAPI synthesized voice; speech strings spelled per SPELLING",
+    "statement": "Original synthesized rhythm and synthesized English narration; no sampled or third-party audio."
+  },
+  "video": {
+    "encode": "one pass, crf 14, maxrate 3M",
+    "preset": "slow",
+    "tune": "stillimage",
+    "maxrate": "3M",
+    "bufsize": "6M"
+  },
+  "preview": {
+    "path": "results/lwfc/film/preview.jpg",
+    "sha256": "1610e6f5d0711882f34ab900381f95f9dc4f2a560fc9a45a78bb97aa9bb6bbfe",
+    "frames": [
+      {
+        "cut": "S1",
+        "time_s": 4.0
+      },
+      {
+        "cut": "S2",
+        "time_s": 14.48
+      },
+      {
+        "cut": "S3",
+        "time_s": 26.52
+      },
+      {
+        "cut": "S4",
+        "time_s": 37.519999999999996
+      },
+      {
+        "cut": "S5",
+        "time_s": 50.0
+      },
+      {
+        "cut": "S6",
+        "time_s": 62.519999999999996
+      },
+      {
+        "cut": "S7",
+        "time_s": 72.48
+      },
+      {
+        "cut": "S8",
+        "time_s": 80.52
+      },
+      {
+        "cut": "S9",
+        "time_s": 87.0
+      },
+      {
+        "cut": "S10",
+        "time_s": 94.48
+      },
+      {
+        "cut": "S11",
+        "time_s": 103.48
+      },
+      {
+        "cut": "S12",
+        "time_s": 112.48
+      },
+      {
+        "cut": "S13",
+        "time_s": 123.0
+      },
+      {
+        "cut": "S14",
+        "time_s": 131.48
+      },
+      {
+        "cut": "S15",
+        "time_s": 142.0
+      },
+      {
+        "cut": "S16",
+        "time_s": 154.48
+      },
+      {
+        "cut": "S17",
+        "time_s": 164.52
+      }
+    ]
+  },
+  "checks": {
+    "ssim_min": 0.981938,
+    "decode": "ffmpeg -xerror clean",
+    "duration_s": 170.0,
+    "size_limit": 26214400,
+    "declared_holds": {
+      "S1": [
+        [
+          0.52,
+          8.0
+        ]
+      ],
+      "S2": [],
+      "S3": [
+        [
+          21.52,
+          23.32
+        ],
+        [
+          23.4,
+          25.04
+        ],
+        [
+          25.52,
+          27.32
+        ],
+        [
+          27.52,
+          31.0
+        ]
+      ],
+      "S4": [
+        [
+          38.28,
+          40.44
+        ]
+      ],
+      "S5": [
+        [
+          43.92,
+          45.44
+        ],
+        [
+          45.44,
+          47.0
+        ],
+        [
+          47.0,
+          49.04
+        ],
+        [
+          49.32,
+          53.04
+        ],
+        [
+          53.04,
+          57.0
+        ]
+      ],
+      "S6": [
+        [
+          57.32,
+          61.28
+        ],
+        [
+          62.48,
+          68.0
+        ]
+      ],
+      "S7": [
+        [
+          74.28,
+          77.0
+        ]
+      ],
+      "S8": [],
+      "S9": [
+        [
+          85.32,
+          89.56
+        ]
+      ],
+      "S10": [
+        [
+          92.32,
+          99.0
+        ]
+      ],
+      "S11": [
+        [
+          101.32,
+          103.72
+        ],
+        [
+          103.92,
+          106.24
+        ]
+      ],
+      "S12": [
+        [
+          108.84,
+          112.4
+        ],
+        [
+          114.0,
+          117.0
+        ]
+      ],
+      "S13": [
+        [
+          119.0,
+          123.76
+        ],
+        [
+          124.32,
+          129.0
+        ]
+      ],
+      "S14": [
+        [
+          129.32,
+          134.0
+        ]
+      ],
+      "S15": [
+        [
+          140.24,
+          142.4
+        ],
+        [
+          146.0,
+          150.0
+        ]
+      ],
+      "S16": [
+        [
+          150.0,
+          159.0
+        ]
+      ],
+      "S17": [
+        [
+          161.96,
+          165.76
+        ],
+        [
+          166.32,
+          170.0
+        ]
+      ]
+    },
+    "freezedetect": {
+      "freezes": [
+        [
+          0.52,
+          8.0
+        ],
+        [
+          27.52,
+          31.0
+        ],
+        [
+          38.28,
+          42.0
+        ],
+        [
+          47.0,
+          49.04
+        ],
+        [
+          49.32,
+          53.0
+        ],
+        [
+          53.0,
+          57.0
+        ],
+        [
+          57.52,
+          61.32
+        ],
+        [
+          63.72,
+          67.0
+        ],
+        [
+          85.32,
+          89.56
+        ],
+        [
+          92.32,
+          99.0
+        ],
+        [
+          101.32,
+          103.72
+        ],
+        [
+          103.92,
+          106.24
+        ],
+        [
+          108.84,
+          112.4
+        ],
+        [
+          114.0,
+          117.0
+        ],
+        [
+          121.68,
+          123.76
+        ],
+        [
+          124.32,
+          129.0
+        ],
+        [
+          129.32,
+          134.0
+        ],
+        [
+          140.24,
+          142.4
+        ],
+        [
+          146.0,
+          150.0
+        ],
+        [
+          150.0,
+          159.0
+        ],
+        [
+          161.28,
+          165.76
+        ],
+        [
+          166.32,
+          170.0
+        ]
+      ],
+      "low_motion": [
+        {
+          "span": [
+            38.28,
+            42.0
+          ],
+          "psnr_first_last_db": 39.49
+        },
+        {
+          "span": [
+            161.28,
+            165.76
+          ],
+          "psnr_first_last_db": 36.71
+        }
+      ]
+    },
+    "blackdetect": [],
+    "mix_inputs": [
+      "the concatenated cut segments (voice only)",
+      "rhythm.wav from sound_bed(seconds=170.0)"
+    ]
+  }
+}

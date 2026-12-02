@@ -1,0 +1,56 @@
+{
+  "schema": "loadwise-lwfc-film-pages/1",
+  "note": "Film-source copies of Factory-Control replays, rendered by operator_ui/export_factory_control.py render() through operator_ui/export_lwfc_film_pages.py. Pages are kept as written; a later page gets a new name.",
+  "pages": [
+    {
+      "run": "shift-f-traffic-kill-20261201t130124z",
+      "folder": "results/lwfc/shift-f-traffic-kill-20261201t130124z",
+      "batch": 2,
+      "file": "results/lwfc/film/source/Factory-Control-shift-f-traffic-kill-20261201t130124z.html.gz",
+      "gzip_sha256": "75740aea5c50c2882a672df1ed797f8c426aff055258b388bbfd6fc9ef3b969c",
+      "gzip_bytes": 171300,
+      "page_sha256": "e4bce714aa4b9ccd87c144e2e94e1ee6c8e5c3d2283ef8a10f33fb4a336efae8",
+      "page_bytes": 752975,
+      "exporter": "operator_ui/export_factory_control.py",
+      "exporter_sha256_lf": "8388a41ef95c4c06a701866557eaf5a027cf346ec00cb896303f1196a58f8866",
+      "wrapper": "operator_ui/export_lwfc_film_pages.py",
+      "wrapper_sha256_lf": "643a451b5dd1d977052ec5ed8d2b22b7eff33353729c06ee70dda984b2eeef5d",
+      "tree_commit": "e21ee9c7daef2d03c9d24ebd9773d11babf2dee4",
+      "written_utc": "2026-12-01T19:26:27Z",
+      "note": "render() of the unchanged exporter for this run; the page embeds the tree digests of the files it lists",
+      "checks": [
+        {
+          "folder": "results/lwfc/film/source/check-traffic-kill",
+          "outcome": "FAIL",
+          "files_sha256": {
+            "factory-control-desktop.jpg": "eafd4cd1ef189d2e887e753e963a7e12c7dd44b6a715afc2c321b7db5bbdcfd8",
+            "factory-control-phone.jpg": "54d4119620e930cd68461fb19d38beb83b43091b774f5b654288fb6b7ed9cac0",
+            "factory-control.json": "dcf36ae2c840581948ef1d98a772f22dc1f0c28f9c9727444e1dc28ab42034c2"
+          },
+          "browser": "Chrome/158.0.8127.38",
+          "script": "operator_ui/check_factory_control.mjs",
+          "script_sha256_lf": "0aa68bd46987da984d16bb28648b8243e7cb0a94910fe3ad25cd7909ee3a095a",
+          "script_equals_tree": true,
+          "how": "git archive HEAD -- <the paths the check and server.py read> into build/lwfc-film-check, the page extracted over that copy's submission/Factory-Control.html with --extract, then node build/lwfc-film-check/operator_ui/check_factory_control.mjs <python> <chrome> <out>",
+          "note": "The unchanged check (exit 1) printed for desktop and phone: 214 rows, 75 plant times, 5625 values; 0 console errors, 0 exceptions, 0 requests, overflow 0 px. It then failed its own receipt verification at 'desktop raw-file links': its expected list (rawFiles) concatenates run.json files_sha256 with the extra names run.json, check.json and fault.json that exist, so fault.json, which a fault run's files_sha256 already holds, is expected twice; the page links it once. Later assertions did not run. The script is digest-bound by submission/Factory-Control.html and was not changed."
+        },
+        {
+          "folder": "results/lwfc/film/source/check-traffic-kill-dedup",
+          "outcome": "PASS",
+          "files_sha256": {
+            "check_factory_control.dedup.diff": "a410c2c90ff2d4d6de88e982e449a14c633e5a7b04b9b787e497c030e608a521",
+            "factory-control-desktop.jpg": "eafd4cd1ef189d2e887e753e963a7e12c7dd44b6a715afc2c321b7db5bbdcfd8",
+            "factory-control-phone.jpg": "54d4119620e930cd68461fb19d38beb83b43091b774f5b654288fb6b7ed9cac0",
+            "factory-control.json": "18e53995fbde3fde66d738f31ab48ce2431489aa3c3618e60297d855aa11f7f9"
+          },
+          "browser": "Chrome/158.0.8127.38",
+          "script": "operator_ui/check_factory_control.mjs",
+          "script_sha256_lf": "5b0bb9031c680e100af2b49ee2de28ad8b14c600164acea8063ea8cfa922aa4c",
+          "script_equals_tree": false,
+          "how": "git archive HEAD -- <the paths the check and server.py read> into build/lwfc-film-check, the page extracted over that copy's submission/Factory-Control.html with --extract, then node build/lwfc-film-check/operator_ui/check_factory_control.mjs <python> <chrome> <out>",
+          "note": "A scratch copy of the check with the one-line change in check_factory_control.dedup.diff (the expected raw-file names made unique) exited 0 and printed: PASS 214 rows and 75 plant times on desktop and phone match run shift-f-traffic-kill-20261201t130124z. The committed check is unchanged."
+        }
+      ]
+    }
+  ]
+}

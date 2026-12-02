@@ -4,6 +4,8 @@ Start with [the square factory floor](Factory-Square.html). Use the same pickup 
 
 Extract the private kit and open [the factory control room](index.html#control-room). Choose a receiving station, switch to the 2D plan, and click the motion chart to inspect the native command and measured motion. The four-wheel delivery film and English captions follow the primary factory mission. [160-second factory film](Factory-Transfer.mp4) · [English captions](Factory-Transfer.srt)
 
+The 170-second LWFC film shows three registered factory runs decided on QNX 8.0 (shift-a, then the traffic-kill and forged runs of shift-f), from recorded guest output, with the batch-1 FAIL and the limits. Its receipt binds every figure to a file; `python -m scripts.capture_lwfc_edit --check --ffmpeg <ffmpeg>` re-checks it, and `python -m scripts.check_lwfc_film --check` checks the film-source page and the record's digest lists, which that check does not cover. It sits beside the other films; the owner chooses the one for review and uploads exactly the receipted MP4. [LoadWise Factory Control](LoadWise-Factory-Control.mp4) · [English captions](LoadWise-Factory-Control.srt) · [Film record](../results/lwfc/film/README.md)
+
 For the floor-standing Scout, open the [articulated pickup](Industrial-Scout.html), [cable and ramp](Floor-Course.html), or [impact and steps](Recovery.html), or [vertical hop and landing](Recovery.html#hop). The titles identify which physical fixture and command producer each study uses.
 
 ## Earlier recorded demonstrations

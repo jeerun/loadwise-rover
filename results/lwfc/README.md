@@ -315,6 +315,10 @@ Before this pilot, the guest's first two cold boots of the day hung at "Starting
 
 The host tests' labels "the registered 12-order shift" (`tests/lwfc/test_lwfc.cpp`) and `registered_shift()` (`tests/lwfc/test_lwfc_qnx.cpp`) mean the same draft shift-a. Registration does not make those labels accurate, because the tests build their scenario in code with their own operator times (for example `registered_shift()`) and do not read the registered `shift-a.json`.
 
+## Film
+
+[`submission/LoadWise-Factory-Control.mp4`](../../submission/LoadWise-Factory-Control.mp4) (2:50, English narration and captions) follows registered batch-2 runs `shift-a-20261201t124203z`, `shift-f-traffic-kill-20261201t130124z` and `shift-f-forged-20261201t131342z`. It uses their recorded guest output and the committed replay pages; nothing ran on the guest for it. The batch-1 gw-kill FAIL is spoken and shown beside the passes. Its takes, figure table, reference frames and the film-source page of the traffic-kill run are in [`film/`](film/README.md), and `python -m scripts.capture_lwfc_edit --check --ffmpeg <ffmpeg>` re-reads every figure it shows or speaks from these folders. The browser check of that film-source page failed on its own duplicate expectation of `fault.json` for a fault run; the FAIL is kept, and a one-line scratch fix of the check passed ([film record](film/README.md)). The film record also lists the film's known limits, among them two narrated lines that do not hold for `lwfc_statusd`: it serves any local process its file modes allow, at that client's priority ([known limits](film/README.md#known-limits-kept-in-the-film)). `python -m scripts.check_lwfc_film --check` adds what the edit's check leaves out: the film-source page, the film record's digest lists and the marker of the documents whose film claims are bound by their text.
+
 ## Files here
 
 | File | What it is |

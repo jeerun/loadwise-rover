@@ -1,0 +1,503 @@
+{
+ "schema": "loadwise-factory-control-browser/1",
+ "scope": "Offline browser check of submission/Factory-Control.html over file:// with http, https, ws and wss blocked. Expected values are derived from the run folder's raw files by this script, independently of the exporter. It exercises browser JavaScript and layout only; no QNX code runs here.",
+ "started_utc": "2026-12-01T19:25:17.345Z",
+ "page": {
+  "path": "submission/Factory-Control.html",
+  "bytes": 752975,
+  "sha256": "e4bce714aa4b9ccd87c144e2e94e1ee6c8e5c3d2283ef8a10f33fb4a336efae8"
+ },
+ "run": {
+  "folder": "results/lwfc/shift-f-traffic-kill-20261201t130124z",
+  "id": "shift-f-traffic-kill-20261201t130124z",
+  "purpose": "registered guest run",
+  "files_sha256": {
+   "actions.ndjson": "06ea9ecda3723bae0bfa553beec7f56c6de0f1db107065aa7b3eaf5b1b3089c8",
+   "controller/guest/traffic.journal.gz": "91a65140f82c5ac977ae6f4051438fc7d8ef034d4b7ba0f8fbb19b960292070f",
+   "controller/pidin-info.txt": "053c5117a243ef79d5aac0b1a804bd33626e81db7d2cf769981aea564c12ca63",
+   "controller/qnx-build.json": "1ad01f4581c0f8de10bef7eea518ad7dbbffaf05d57aca55014ddda409cc2206",
+   "controller/slog2info.txt": "775a5ddf563292169d74653ac0d1ff6d07fbb6b8a4aec508f426c8c80cdfe089",
+   "controller/snapshot-boot.txt": "6fb3895f1eec050373981ebe3b5e75dc5b3bc0aa4da49c5e9c2aa6a6bc5bb0e5",
+   "controller/snapshot-end.txt": "70b65ad1b2e330d99e65169bc1577ac6c4abf95f76525323dd40cd78eab79a8e",
+   "controller/snapshot-t000500.txt": "cdbd87ca887b7152ea137b852d919db821ed049797c525b404dc2f148bc0df8e",
+   "controller/snapshot-t175000.txt": "0be4260975b4f09cff49f1c7b43b7dadf4cde0dce9bfd8e8b7508d8de8f264ca",
+   "controller/super.ndjson": "af771e3bf0b89250dd3eac0b3ccf08dfbb7a868d9abf04409946d1df8af1132e",
+   "fault.json": "0341fd2c6f88cdb1ab252f3c6a2fd9d24d08c7c03b099fbc61eaf8782dbe3bb2",
+   "frames.ndjson.gz": "85e8ef43a11e66ed8f9663a1471d05c31a267d863f94a69f5d0789f6fbcc24fb",
+   "host-load.ndjson": "c63b9e28415cbc41274ee8b7b2d455abf797035f1fae4f7dc45f6299393bcf98",
+   "plant.ndjson.gz": "dd084fda24d16c4183649f9757253acf4d929795bec90895c882fab92b92e717",
+   "shift.json": "82743377e1d346421869de900fae5fa1466d39f649637728f044ce6c75313767"
+  }
+ },
+ "method": {
+  "placement": "journal row at the host receipt of the reply to the next observation its incarnation processed, else the host send time of the last observation processed before it",
+  "poses": "the plant sample at floor(t / 100 ms), compared as recorded numbers and as the displayed text (toFixed)",
+  "map": "glyph transform translate((x - xmin + 0.8 m) * 20, (ymax - y + 0.8 m) * 20) in viewBox units"
+ },
+ "expected": {
+  "rows": 214,
+  "journal_rows": 144,
+  "answered_observations": 8970,
+  "journal_lines": 17724,
+  "alerts_ns": [
+   25011992000,
+   25014197100,
+   25015942400,
+   25016732400,
+   25024383300,
+   25102425400
+  ],
+  "incidents_ns": [
+   25014197100
+  ],
+  "end_ns": 180264056200
+ },
+ "samples_ns": [
+  0,
+  7300000,
+  50000000,
+  100000000,
+  520262499,
+  520262500,
+  1000624599,
+  1000624600,
+  2000624600,
+  2000698799,
+  2000698800,
+  3000698800,
+  3001067899,
+  3001067900,
+  3094835159,
+  4000632199,
+  4000632200,
+  4001067900,
+  5000632200,
+  5611676649,
+  20007300000,
+  20708986477,
+  25011991999,
+  25011992000,
+  25014197099,
+  25014197100,
+  25015942399,
+  25015942400,
+  25016732399,
+  25016732400,
+  25024383299,
+  25024383300,
+  25102425399,
+  25102425400,
+  26011992000,
+  26014197100,
+  26015942400,
+  26016732400,
+  26024383300,
+  26102425400,
+  29506837919,
+  31893062982,
+  34188700534,
+  36554903082,
+  40007300000,
+  42697807638,
+  44739035142,
+  52917633746,
+  55163867070,
+  60007300000,
+  62812269918,
+  67749853419,
+  80007300000,
+  83119000995,
+  90208631547,
+  100007300000,
+  105015585352,
+  106163283251,
+  120007300000,
+  120881798459,
+  131250571238,
+  135159533593,
+  139012108417,
+  140007300000,
+  159226060090,
+  160007300000,
+  169595558127,
+  175025380799,
+  175025380800,
+  178033800814,
+  180000000000,
+  180007300000,
+  180118813999,
+  180118814000,
+  180264056200
+ ],
+ "views": {
+  "desktop": {
+   "viewport": {
+    "width": 1440,
+    "height": 900,
+    "mobile": false
+   },
+   "console_errors": [],
+   "exceptions": [],
+   "network_requests": [],
+   "missing_links": [],
+   "max_overflow_px": 0,
+   "rows_compared": 214,
+   "samples_compared": 75,
+   "values_compared": 5625,
+   "links_checked": 49,
+   "raw_links": [
+    "results/lwfc/shift-f-traffic-kill-20261201t130124z/actions.ndjson",
+    "results/lwfc/shift-f-traffic-kill-20261201t130124z/check.json",
+    "results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/guest/traffic.journal.gz",
+    "results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/pidin-info.txt",
+    "results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/qnx-build.json",
+    "results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/slog2info.txt",
+    "results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/snapshot-boot.txt",
+    "results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/snapshot-end.txt",
+    "results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/snapshot-t000500.txt",
+    "results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/snapshot-t175000.txt",
+    "results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/super.ndjson",
+    "results/lwfc/shift-f-traffic-kill-20261201t130124z/fault.json",
+    "results/lwfc/shift-f-traffic-kill-20261201t130124z/frames.ndjson.gz",
+    "results/lwfc/shift-f-traffic-kill-20261201t130124z/host-load.ndjson",
+    "results/lwfc/shift-f-traffic-kill-20261201t130124z/plant.ndjson.gz",
+    "results/lwfc/shift-f-traffic-kill-20261201t130124z/run.json",
+    "results/lwfc/shift-f-traffic-kill-20261201t130124z/shift.json"
+   ],
+   "sources": [
+    {
+     "path": "runtime/lwfc/lwfc_super.cpp",
+     "status": "equals",
+     "group": "build",
+     "sha256_lf": "a7d8229f885872708e76f5edeedc044be87d6c9f0a9aaf7a7478418d00666f88",
+     "recorded": "a7d8229f885872708e76f5edeedc044be87d6c9f0a9aaf7a7478418d00666f88"
+    },
+    {
+     "path": "runtime/lwfc/lwfc_traffic.cpp",
+     "status": "equals",
+     "group": "build",
+     "sha256_lf": "eb4fb7efd2c7e8ba51416ae54cfdae4618cf8343121d5dc31bb7e87ce686e9c0",
+     "recorded": "eb4fb7efd2c7e8ba51416ae54cfdae4618cf8343121d5dc31bb7e87ce686e9c0"
+    },
+    {
+     "path": "runtime/lwfc/lwfc_cell.cpp",
+     "status": "equals",
+     "group": "build",
+     "sha256_lf": "ffdea446d7c5333b32213b8a1c89fe85161f32cbcfeb10c8bf1e7f4c499ac7de",
+     "recorded": "ffdea446d7c5333b32213b8a1c89fe85161f32cbcfeb10c8bf1e7f4c499ac7de"
+    },
+    {
+     "path": "runtime/lwfc/lwfc_gw.cpp",
+     "status": "equals",
+     "group": "build",
+     "sha256_lf": "88cd775aacfbbf6439748e4eeaa91237b1e7267b87ec6e4207ae58e21f58fb81",
+     "recorded": "88cd775aacfbbf6439748e4eeaa91237b1e7267b87ec6e4207ae58e21f58fb81"
+    },
+    {
+     "path": "runtime/lwfc/lwfc_statusd.cpp",
+     "status": "equals",
+     "group": "build",
+     "sha256_lf": "a63e5b57e8fb39ca941772eeb2ce89245cb01effddfb9695b028996511c926f6",
+     "recorded": "a63e5b57e8fb39ca941772eeb2ce89245cb01effddfb9695b028996511c926f6"
+    },
+    {
+     "path": "include/lwfc/traffic.hpp",
+     "status": "equals",
+     "group": "build",
+     "sha256_lf": "aeba046fcd7c0d1f985d16c500522a9eab27f4fa043953c57d23e11d343c0c35",
+     "recorded": "aeba046fcd7c0d1f985d16c500522a9eab27f4fa043953c57d23e11d343c0c35"
+    },
+    {
+     "path": "include/lwfc/cells.hpp",
+     "status": "equals",
+     "group": "build",
+     "sha256_lf": "3b355c39eb5d5b313d518b63ba8835725d66b7397b126a632a571cd443665fd2",
+     "recorded": "3b355c39eb5d5b313d518b63ba8835725d66b7397b126a632a571cd443665fd2"
+    },
+    {
+     "path": "include/lwfc/journal.hpp",
+     "status": "equals",
+     "group": "build",
+     "sha256_lf": "28005465607acba60347c0ba228fab666806de068f6926c8922203d1bd9a802b",
+     "recorded": "28005465607acba60347c0ba228fab666806de068f6926c8922203d1bd9a802b"
+    },
+    {
+     "path": "include/lwfc/qnx/qnx.hpp",
+     "status": "equals",
+     "group": "build",
+     "sha256_lf": "bbc726918471eab406bc69ad1436e49bab6da8b5526da4f9624153e2a20cdf5f",
+     "recorded": "bbc726918471eab406bc69ad1436e49bab6da8b5526da4f9624153e2a20cdf5f"
+    },
+    {
+     "path": "runtime/lwfc/plant.py",
+     "status": "equals",
+     "group": "run",
+     "sha256_lf": "6a3ad5da93071980a08e6396f029b6e62ded801a08deb39dbacf98dab0241130",
+     "recorded": "6a3ad5da93071980a08e6396f029b6e62ded801a08deb39dbacf98dab0241130"
+    },
+    {
+     "path": "runtime/lwfc/run_shift.py",
+     "status": "equals",
+     "group": "run",
+     "sha256_lf": "5143e8be1956b9957aba63104f8c0cb047898bd3d016c095e5b6f96ecfd81fd7",
+     "recorded": "5143e8be1956b9957aba63104f8c0cb047898bd3d016c095e5b6f96ecfd81fd7"
+    },
+    {
+     "path": "runtime/lwfc/check_lwfc.py",
+     "status": "equals",
+     "group": "run",
+     "sha256_lf": "efb11df2873a698705ce9c78bb81fbaa1e09ef6037b3274c4bc3464b02caaae6",
+     "recorded": "efb11df2873a698705ce9c78bb81fbaa1e09ef6037b3274c4bc3464b02caaae6"
+    },
+    {
+     "path": "runtime/lwfc/README.md",
+     "status": "unrecorded",
+     "group": "tree",
+     "sha256_lf": "1a499a468cd73833ac06feff671670e84ce22d0fa09db178c1382f160cc3bbd6",
+     "recorded": null
+    },
+    {
+     "path": "results/lwfc/plan.json",
+     "status": "unrecorded",
+     "group": "plan",
+     "sha256_lf": "7a47c4cd81de82d42a86fded68a23522467add035d0b3ce069e139666d780779",
+     "recorded": null
+    },
+    {
+     "path": "operator_ui/export_factory_control.py",
+     "status": "unrecorded",
+     "group": "tree",
+     "sha256_lf": "8388a41ef95c4c06a701866557eaf5a027cf346ec00cb896303f1196a58f8866",
+     "recorded": null
+    },
+    {
+     "path": "operator_ui/check_factory_control.mjs",
+     "status": "unrecorded",
+     "group": "tree",
+     "sha256_lf": "5b0bb9031c680e100af2b49ee2de28ad8b14c600164acea8063ea8cfa922aa4c",
+     "recorded": null
+    }
+   ],
+   "source_note": "Programs and headers: identical to the registered build, release/rc2 8a62ad5 (each equals the run's build receipt, controller/qnx-build.json). Host scripts: as run (each equals run.json sources_sha256_lf); run_shift.py includes 20e7fbd, the runner's host-clock record, committed after registration: registered batch 1 ran the copy before it. plan.json: as registered (its registration time, the shift and fault-matrix digests and the five ELF digests are the ones this run's check.json and build receipt confirm). Page tools and notes: this tree, not part of the run. Each program shows the SHA-256 of the ELF that ran (run.json).",
+   "source_lines": [
+    "Sources: programs and headers identical to the registered build, release/rc2 8a62ad5 (by the run's build receipt); each program's ELF SHA-256 is from run.json.",
+    "Sources: as run (run.json); run_shift.py includes 20e7fbd, the runner's host-clock record, committed after registration: registered batch 1 ran the copy before it."
+   ],
+   "terminal": {
+    "snapshot": "controller/snapshot-t000500.txt",
+    "pidin_lines": 130,
+    "slog2_bytes": 7833,
+    "pidin_info_bytes": 211
+   },
+   "keyboard": {
+    "summary_space_toggled": true,
+    "summary_space_played": false,
+    "tab_arrow_selected": "tab-pidin",
+    "tab_arrow_seeked": false,
+    "terminal_arrow_seeked": false,
+    "page_arrow_seeked": true,
+    "page_space_played": true
+   },
+   "transport": {
+    "deep_link_ms": 90100,
+    "incident_link_ns": 25014197100,
+    "first_incident_ns": 25014197100,
+    "played_from_ns": 72100000000,
+    "paused_at_ns": 87071000000,
+    "rate": 10
+   },
+   "screenshot": {
+    "file": "factory-control-desktop.jpg",
+    "sha256": "eafd4cd1ef189d2e887e753e963a7e12c7dd44b6a715afc2c321b7db5bbdcfd8",
+    "bytes": 226105,
+    "at_ns": 25011992000
+   }
+  },
+  "phone": {
+   "viewport": {
+    "width": 390,
+    "height": 844,
+    "mobile": true
+   },
+   "console_errors": [],
+   "exceptions": [],
+   "network_requests": [],
+   "missing_links": [],
+   "max_overflow_px": 0,
+   "rows_compared": 214,
+   "samples_compared": 75,
+   "values_compared": 5625,
+   "links_checked": 49,
+   "raw_links": [
+    "results/lwfc/shift-f-traffic-kill-20261201t130124z/actions.ndjson",
+    "results/lwfc/shift-f-traffic-kill-20261201t130124z/check.json",
+    "results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/guest/traffic.journal.gz",
+    "results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/pidin-info.txt",
+    "results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/qnx-build.json",
+    "results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/slog2info.txt",
+    "results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/snapshot-boot.txt",
+    "results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/snapshot-end.txt",
+    "results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/snapshot-t000500.txt",
+    "results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/snapshot-t175000.txt",
+    "results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/super.ndjson",
+    "results/lwfc/shift-f-traffic-kill-20261201t130124z/fault.json",
+    "results/lwfc/shift-f-traffic-kill-20261201t130124z/frames.ndjson.gz",
+    "results/lwfc/shift-f-traffic-kill-20261201t130124z/host-load.ndjson",
+    "results/lwfc/shift-f-traffic-kill-20261201t130124z/plant.ndjson.gz",
+    "results/lwfc/shift-f-traffic-kill-20261201t130124z/run.json",
+    "results/lwfc/shift-f-traffic-kill-20261201t130124z/shift.json"
+   ],
+   "sources": [
+    {
+     "path": "runtime/lwfc/lwfc_super.cpp",
+     "status": "equals",
+     "group": "build",
+     "sha256_lf": "a7d8229f885872708e76f5edeedc044be87d6c9f0a9aaf7a7478418d00666f88",
+     "recorded": "a7d8229f885872708e76f5edeedc044be87d6c9f0a9aaf7a7478418d00666f88"
+    },
+    {
+     "path": "runtime/lwfc/lwfc_traffic.cpp",
+     "status": "equals",
+     "group": "build",
+     "sha256_lf": "eb4fb7efd2c7e8ba51416ae54cfdae4618cf8343121d5dc31bb7e87ce686e9c0",
+     "recorded": "eb4fb7efd2c7e8ba51416ae54cfdae4618cf8343121d5dc31bb7e87ce686e9c0"
+    },
+    {
+     "path": "runtime/lwfc/lwfc_cell.cpp",
+     "status": "equals",
+     "group": "build",
+     "sha256_lf": "ffdea446d7c5333b32213b8a1c89fe85161f32cbcfeb10c8bf1e7f4c499ac7de",
+     "recorded": "ffdea446d7c5333b32213b8a1c89fe85161f32cbcfeb10c8bf1e7f4c499ac7de"
+    },
+    {
+     "path": "runtime/lwfc/lwfc_gw.cpp",
+     "status": "equals",
+     "group": "build",
+     "sha256_lf": "88cd775aacfbbf6439748e4eeaa91237b1e7267b87ec6e4207ae58e21f58fb81",
+     "recorded": "88cd775aacfbbf6439748e4eeaa91237b1e7267b87ec6e4207ae58e21f58fb81"
+    },
+    {
+     "path": "runtime/lwfc/lwfc_statusd.cpp",
+     "status": "equals",
+     "group": "build",
+     "sha256_lf": "a63e5b57e8fb39ca941772eeb2ce89245cb01effddfb9695b028996511c926f6",
+     "recorded": "a63e5b57e8fb39ca941772eeb2ce89245cb01effddfb9695b028996511c926f6"
+    },
+    {
+     "path": "include/lwfc/traffic.hpp",
+     "status": "equals",
+     "group": "build",
+     "sha256_lf": "aeba046fcd7c0d1f985d16c500522a9eab27f4fa043953c57d23e11d343c0c35",
+     "recorded": "aeba046fcd7c0d1f985d16c500522a9eab27f4fa043953c57d23e11d343c0c35"
+    },
+    {
+     "path": "include/lwfc/cells.hpp",
+     "status": "equals",
+     "group": "build",
+     "sha256_lf": "3b355c39eb5d5b313d518b63ba8835725d66b7397b126a632a571cd443665fd2",
+     "recorded": "3b355c39eb5d5b313d518b63ba8835725d66b7397b126a632a571cd443665fd2"
+    },
+    {
+     "path": "include/lwfc/journal.hpp",
+     "status": "equals",
+     "group": "build",
+     "sha256_lf": "28005465607acba60347c0ba228fab666806de068f6926c8922203d1bd9a802b",
+     "recorded": "28005465607acba60347c0ba228fab666806de068f6926c8922203d1bd9a802b"
+    },
+    {
+     "path": "include/lwfc/qnx/qnx.hpp",
+     "status": "equals",
+     "group": "build",
+     "sha256_lf": "bbc726918471eab406bc69ad1436e49bab6da8b5526da4f9624153e2a20cdf5f",
+     "recorded": "bbc726918471eab406bc69ad1436e49bab6da8b5526da4f9624153e2a20cdf5f"
+    },
+    {
+     "path": "runtime/lwfc/plant.py",
+     "status": "equals",
+     "group": "run",
+     "sha256_lf": "6a3ad5da93071980a08e6396f029b6e62ded801a08deb39dbacf98dab0241130",
+     "recorded": "6a3ad5da93071980a08e6396f029b6e62ded801a08deb39dbacf98dab0241130"
+    },
+    {
+     "path": "runtime/lwfc/run_shift.py",
+     "status": "equals",
+     "group": "run",
+     "sha256_lf": "5143e8be1956b9957aba63104f8c0cb047898bd3d016c095e5b6f96ecfd81fd7",
+     "recorded": "5143e8be1956b9957aba63104f8c0cb047898bd3d016c095e5b6f96ecfd81fd7"
+    },
+    {
+     "path": "runtime/lwfc/check_lwfc.py",
+     "status": "equals",
+     "group": "run",
+     "sha256_lf": "efb11df2873a698705ce9c78bb81fbaa1e09ef6037b3274c4bc3464b02caaae6",
+     "recorded": "efb11df2873a698705ce9c78bb81fbaa1e09ef6037b3274c4bc3464b02caaae6"
+    },
+    {
+     "path": "runtime/lwfc/README.md",
+     "status": "unrecorded",
+     "group": "tree",
+     "sha256_lf": "1a499a468cd73833ac06feff671670e84ce22d0fa09db178c1382f160cc3bbd6",
+     "recorded": null
+    },
+    {
+     "path": "results/lwfc/plan.json",
+     "status": "unrecorded",
+     "group": "plan",
+     "sha256_lf": "7a47c4cd81de82d42a86fded68a23522467add035d0b3ce069e139666d780779",
+     "recorded": null
+    },
+    {
+     "path": "operator_ui/export_factory_control.py",
+     "status": "unrecorded",
+     "group": "tree",
+     "sha256_lf": "8388a41ef95c4c06a701866557eaf5a027cf346ec00cb896303f1196a58f8866",
+     "recorded": null
+    },
+    {
+     "path": "operator_ui/check_factory_control.mjs",
+     "status": "unrecorded",
+     "group": "tree",
+     "sha256_lf": "5b0bb9031c680e100af2b49ee2de28ad8b14c600164acea8063ea8cfa922aa4c",
+     "recorded": null
+    }
+   ],
+   "source_note": "Programs and headers: identical to the registered build, release/rc2 8a62ad5 (each equals the run's build receipt, controller/qnx-build.json). Host scripts: as run (each equals run.json sources_sha256_lf); run_shift.py includes 20e7fbd, the runner's host-clock record, committed after registration: registered batch 1 ran the copy before it. plan.json: as registered (its registration time, the shift and fault-matrix digests and the five ELF digests are the ones this run's check.json and build receipt confirm). Page tools and notes: this tree, not part of the run. Each program shows the SHA-256 of the ELF that ran (run.json).",
+   "source_lines": [
+    "Sources: programs and headers identical to the registered build, release/rc2 8a62ad5 (by the run's build receipt); each program's ELF SHA-256 is from run.json.",
+    "Sources: as run (run.json); run_shift.py includes 20e7fbd, the runner's host-clock record, committed after registration: registered batch 1 ran the copy before it."
+   ],
+   "terminal": {
+    "snapshot": "controller/snapshot-t000500.txt",
+    "pidin_lines": 130,
+    "slog2_bytes": 7833,
+    "pidin_info_bytes": 211
+   },
+   "keyboard": {
+    "summary_space_toggled": true,
+    "summary_space_played": false,
+    "tab_arrow_selected": "tab-pidin",
+    "tab_arrow_seeked": false,
+    "terminal_arrow_seeked": false,
+    "page_arrow_seeked": true,
+    "page_space_played": true
+   },
+   "transport": {
+    "deep_link_ms": 90100,
+    "incident_link_ns": 25014197100,
+    "first_incident_ns": 25014197100,
+    "played_from_ns": 72100000000,
+    "paused_at_ns": 87222000000,
+    "rate": 10
+   },
+   "screenshot": {
+    "file": "factory-control-phone.jpg",
+    "sha256": "54d4119620e930cd68461fb19d38beb83b43091b774f5b654288fb6b7ed9cac0",
+    "bytes": 65401,
+    "at_ns": 25011992000
+   }
+  }
+ },
+ "failures": [],
+ "browser": "Chrome/158.0.8127.38",
+ "finished_utc": "2026-12-01T19:25:26.715Z"
+}

@@ -1,0 +1,2621 @@
+{
+  "schema": "loadwise-lwfc-film-figures/1",
+  "note": "Every number the LWFC film shows or speaks, bound to its repository file. scripts/capture_lwfc_edit.py re-reads each figure at --prepare, at the build and at --check and fails unless it equals 'expect'. Seeded from the 110 bindings the film plan verified on build/rc2 at e21ee9c; clocks: host (host monotonic, plant time), guest (QNX CLOCK_MONOTONIC), guest-cycles (ClockCycles, controller-reported), guest-wall (shown only), utc, none.",
+  "figures": [
+    {
+      "id": "identity",
+      "clock": "none",
+      "kind": "figure",
+      "sources": [
+        "results/lwfc/shift-a-20261201t124203z/run.json"
+      ],
+      "locator": "controller.identity",
+      "tokens": [
+        "8.0.0",
+        "8.0",
+        "8"
+      ],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S1",
+        "S3",
+        "S6",
+        "S7",
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S16",
+        "S17"
+      ],
+      "expect": {
+        "system": "QNX",
+        "release": "8.0.0",
+        "machine": "x86pc"
+      },
+      "display": "QNX 8.0.0 x86pc (run.json controller.identity)",
+      "source_sha256": {
+        "results/lwfc/shift-a-20261201t124203z/run.json": "98c781ee353ae8b0164076f9b6c6d248eabcd47a6e269fa7a5f52f1580380e8b"
+      }
+    },
+    {
+      "id": "pidin_processors",
+      "clock": "none",
+      "kind": "figure",
+      "sources": [
+        "results/lwfc/shift-a-20261201t124203z/controller/pidin-info.txt"
+      ],
+      "locator": "lines starting 'Processor'",
+      "tokens": [
+        "2"
+      ],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S1"
+      ],
+      "expect": 2,
+      "display": "lines starting 'Processor'",
+      "source_sha256": {
+        "results/lwfc/shift-a-20261201t124203z/controller/pidin-info.txt": "1572e17beb549498723d1aed87df17a7b11caa1cc18cacaf74f3d090c191e18e"
+      }
+    },
+    {
+      "id": "elf_roundtrip",
+      "clock": "none",
+      "kind": "figure",
+      "sources": [
+        "results/lwfc/shift-a-20261201t124203z/run.json",
+        "results/lwfc/plan.json"
+      ],
+      "locator": "controller.binaries.*: local == guest_roundtrip == plan.json registered_build.elf_sha256",
+      "tokens": [
+        "5"
+      ],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S1"
+      ],
+      "expect": 5,
+      "display": "controller.binaries.*: local == guest_roundtrip == plan.json registered_build.elf_sha256",
+      "source_sha256": {
+        "results/lwfc/shift-a-20261201t124203z/run.json": "98c781ee353ae8b0164076f9b6c6d248eabcd47a6e269fa7a5f52f1580380e8b",
+        "results/lwfc/plan.json": "7a47c4cd81de82d42a86fded68a23522467add035d0b3ce069e139666d780779"
+      }
+    },
+    {
+      "id": "elf_prefixes",
+      "clock": "none",
+      "kind": "identifier",
+      "sources": [
+        "results/lwfc/shift-a-20261201t124203z/run.json"
+      ],
+      "locator": "controller.binaries.<name>.local_sha256[:8]",
+      "tokens": [
+        "2f550787",
+        "57f3b89d",
+        "f5438faa",
+        "41a4bd6b",
+        "3f35cff1"
+      ],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S1"
+      ],
+      "expect": [
+        "2f550787",
+        "57f3b89d",
+        "f5438faa",
+        "41a4bd6b",
+        "3f35cff1"
+      ],
+      "display": "controller.binaries.<name>.local_sha256[:8]",
+      "source_sha256": {
+        "results/lwfc/shift-a-20261201t124203z/run.json": "98c781ee353ae8b0164076f9b6c6d248eabcd47a6e269fa7a5f52f1580380e8b"
+      }
+    },
+    {
+      "id": "qnx_build",
+      "clock": "none",
+      "kind": "figure",
+      "sources": [
+        "results/lwfc/shift-a-20261201t124203z/controller/qnx-build.json"
+      ],
+      "locator": "text contains gcc_ntox86_64 and 12.2.0",
+      "tokens": [
+        "12.2.0"
+      ],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S1"
+      ],
+      "expect": true,
+      "display": "text contains gcc_ntox86_64 and 12.2.0",
+      "source_sha256": {
+        "results/lwfc/shift-a-20261201t124203z/controller/qnx-build.json": "1ad01f4581c0f8de10bef7eea518ad7dbbffaf05d57aca55014ddda409cc2206"
+      }
+    },
+    {
+      "id": "seven_processes",
+      "clock": "none",
+      "kind": "figure",
+      "sources": [
+        "results/lwfc/shift-a-20261201t124203z/controller/super.ndjson"
+      ],
+      "locator": "1 START + 6 SPAWN before the first ROSTER",
+      "tokens": [
+        "7"
+      ],
+      "words": [
+        "seven"
+      ],
+      "rounding": null,
+      "cuts": [
+        "S1",
+        "S7"
+      ],
+      "expect": 7,
+      "display": "1 START + 6 SPAWN before the first ROSTER",
+      "source_sha256": {
+        "results/lwfc/shift-a-20261201t124203z/controller/super.ndjson": "d1418f94177a437dcef77df577672a0b9dea999324c0610cf2943fcf2bce89ce"
+      }
+    },
+    {
+      "id": "batch_a",
+      "clock": "none",
+      "kind": "figure",
+      "sources": [
+        "results/lwfc/shift-a-20261201t124203z/run.json",
+        "results/lwfc/shift-a-20261201t124203z/check.json"
+      ],
+      "locator": "registered batch of the run (operator_ui.lwfc_registered)",
+      "tokens": [
+        "2"
+      ],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S1",
+        "S2"
+      ],
+      "expect": 2,
+      "display": "registered batch of the run (operator_ui.lwfc_registered)",
+      "source_sha256": {
+        "results/lwfc/shift-a-20261201t124203z/run.json": "98c781ee353ae8b0164076f9b6c6d248eabcd47a6e269fa7a5f52f1580380e8b",
+        "results/lwfc/shift-a-20261201t124203z/check.json": "24f80762604a97e2c695f7dbc4b1773184401506d3138c34f5f17436dd20591e"
+      }
+    },
+    {
+      "id": "batch_k",
+      "clock": "none",
+      "kind": "figure",
+      "sources": [
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/run.json",
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/check.json"
+      ],
+      "locator": "registered batch of the run (operator_ui.lwfc_registered)",
+      "tokens": [
+        "2"
+      ],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S9"
+      ],
+      "expect": 2,
+      "display": "registered batch of the run (operator_ui.lwfc_registered)",
+      "source_sha256": {
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/run.json": "5058e0c0fd81205b427681ccd5e2b0ea4f3c1e0b357b3852ce309e6bcc6a7375",
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/check.json": "06e8fc9365f1e7791b7ed5ba614acb0b98beb6eec6d892f5bc17d63299bdfa0a"
+      }
+    },
+    {
+      "id": "ifr_117500",
+      "clock": "none",
+      "kind": "figure",
+      "sources": [
+        "docs/SOURCES.md"
+      ],
+      "locator": "the IFR sentence (line 208 at the build)",
+      "tokens": [
+        "117,500",
+        "2025"
+      ],
+      "words": [
+        "a hundred thousand"
+      ],
+      "rounding": "spoken 'over a hundred thousand' for 117,500",
+      "cuts": [
+        "S2"
+      ],
+      "expect": true,
+      "display": "117,500 professional service robots for transportation and logistics sold in 2025 (IFR, docs/SOURCES.md l.208)",
+      "source_sha256": {
+        "docs/SOURCES.md": "f2254f947a6aadb99099149c2b5ab6ac4eb3a901e3cfd75ba9e39c8bfb564c45"
+      }
+    },
+    {
+      "id": "plant_samples",
+      "clock": "host",
+      "kind": "figure",
+      "sources": [
+        "results/lwfc/shift-a-20261201t124203z/plant.ndjson.gz"
+      ],
+      "locator": "line 1 (header) step_ms, obs_ms",
+      "tokens": [
+        "100"
+      ],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S2",
+        "S5",
+        "S10"
+      ],
+      "expect": [
+        20,
+        100
+      ],
+      "display": "line 1 (header) step_ms, obs_ms",
+      "source_sha256": {
+        "results/lwfc/shift-a-20261201t124203z/plant.ndjson.gz": "f35a8188894a2ed566bd50f4c66b5863496947ae2fdcb3ee9bb9520f1ee3b5d9"
+      }
+    },
+    {
+      "id": "statusd_pid",
+      "clock": "none",
+      "kind": "identifier",
+      "sources": [
+        "results/lwfc/shift-a-20261201t124203z/controller/super.ndjson"
+      ],
+      "locator": "line 14: SPAWN lwfc_statusd 9748515 priority=10",
+      "tokens": [
+        "9748515",
+        "10"
+      ],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S3"
+      ],
+      "expect": true,
+      "display": "line 14: SPAWN lwfc_statusd 9748515 priority=10",
+      "source_sha256": {
+        "results/lwfc/shift-a-20261201t124203z/controller/super.ndjson": "d1418f94177a437dcef77df577672a0b9dea999324c0610cf2943fcf2bce89ce"
+      }
+    },
+    {
+      "id": "traffic_pid_a",
+      "clock": "none",
+      "kind": "identifier",
+      "sources": [
+        "results/lwfc/shift-a-20261201t124203z/controller/super.ndjson"
+      ],
+      "locator": "SPAWN lwfc_traffic 9748510 priority=22",
+      "tokens": [
+        "9748510",
+        "22"
+      ],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S3"
+      ],
+      "expect": true,
+      "display": "SPAWN lwfc_traffic 9748510 priority=22",
+      "source_sha256": {
+        "results/lwfc/shift-a-20261201t124203z/controller/super.ndjson": "d1418f94177a437dcef77df577672a0b9dea999324c0610cf2943fcf2bce89ce"
+      }
+    },
+    {
+      "id": "op_lines",
+      "clock": "guest",
+      "kind": "figure",
+      "sources": [
+        "results/lwfc/shift-a-20261201t124203z/controller/super.ndjson"
+      ],
+      "locator": "lines 24, 25, 27, 29, 30: OP ... ORDER_O01-O05 ACCEPTED",
+      "tokens": [],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S3"
+      ],
+      "expect": true,
+      "display": "lines 24, 25, 27, 29, 30: OP ... ORDER_O01-O05 ACCEPTED",
+      "source_sha256": {
+        "results/lwfc/shift-a-20261201t124203z/controller/super.ndjson": "d1418f94177a437dcef77df577672a0b9dea999324c0610cf2943fcf2bce89ce"
+      }
+    },
+    {
+      "id": "ops_accepted",
+      "clock": "none",
+      "kind": "figure",
+      "sources": [
+        "results/lwfc/shift-a-20261201t124203z/check.json"
+      ],
+      "locator": "checks.operator_ops_accepted.accepted/expected",
+      "tokens": [
+        "16"
+      ],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S3"
+      ],
+      "expect": [
+        16,
+        16
+      ],
+      "display": "checks.operator_ops_accepted.accepted/expected",
+      "source_sha256": {
+        "results/lwfc/shift-a-20261201t124203z/check.json": "24f80762604a97e2c695f7dbc4b1773184401506d3138c34f5f17436dd20591e"
+      }
+    },
+    {
+      "id": "ops_scripted",
+      "clock": "host",
+      "kind": "figure",
+      "sources": [
+        "results/lwfc/shift-a.json"
+      ],
+      "locator": "operator[]: ESTOP at_ms",
+      "tokens": [
+        "131,000"
+      ],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S5"
+      ],
+      "expect": 131000,
+      "display": "operator[]: ESTOP at_ms",
+      "source_sha256": {
+        "results/lwfc/shift-a.json": "5962d3c9675a4b8dc9ac005c07fc9b2f22ede2b192e02d3eb0f8f9ba9de499ba"
+      }
+    },
+    {
+      "id": "lease_guest_ms",
+      "clock": "guest",
+      "kind": "figure",
+      "sources": [
+        "results/lwfc/shift-a-20261201t124203z/controller/guest/traffic.journal.gz"
+      ],
+      "locator": "field 3 of journal lines 573 and 800",
+      "tokens": [
+        "2,829,694",
+        "2,831,893"
+      ],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S4"
+      ],
+      "expect": [
+        2829694,
+        2831893
+      ],
+      "display": "field 3 of journal lines 573 and 800",
+      "source_sha256": {
+        "results/lwfc/shift-a-20261201t124203z/controller/guest/traffic.journal.gz": "d1d500df8a05d318a518cbd3ef4a485004d74deb6cb982e1e94985cb0f71ab2b"
+      }
+    },
+    {
+      "id": "lease_journal",
+      "clock": "guest",
+      "kind": "figure",
+      "sources": [
+        "results/lwfc/shift-a-20261201t124203z/controller/guest/traffic.journal.gz"
+      ],
+      "locator": "journal lines 573 (D GRANT FL1), 574 (GO), 699 and 800 (HOLD ZONE_HELD_BY:FL1)",
+      "tokens": [],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S4"
+      ],
+      "expect": true,
+      "display": "journal lines 573 (D GRANT FL1), 574 (GO), 699 and 800 (HOLD ZONE_HELD_BY:FL1)",
+      "source_sha256": {
+        "results/lwfc/shift-a-20261201t124203z/controller/guest/traffic.journal.gz": "d1d500df8a05d318a518cbd3ef4a485004d74deb6cb982e1e94985cb0f71ab2b"
+      }
+    },
+    {
+      "id": "lease_300ms",
+      "clock": "host",
+      "kind": "figure",
+      "sources": [
+        "runtime/lwfc/README.md"
+      ],
+      "locator": "line 54 contains permit_valid_ms and 300",
+      "tokens": [
+        "300"
+      ],
+      "words": [
+        "three hundred"
+      ],
+      "rounding": null,
+      "cuts": [
+        "S4"
+      ],
+      "expect": true,
+      "display": "line 54 contains permit_valid_ms and 300",
+      "source_sha256": {
+        "runtime/lwfc/README.md": "1a499a468cd73833ac06feff671670e84ce22d0fa09db178c1382f160cc3bbd6"
+      }
+    },
+    {
+      "id": "sum_runs",
+      "clock": "none",
+      "kind": "figure",
+      "sources": [
+        "results/lwfc/plan.json"
+      ],
+      "locator": "registered runs (operator_ui.lwfc_registered)",
+      "tokens": [
+        "18"
+      ],
+      "words": [
+        "eighteen"
+      ],
+      "rounding": null,
+      "cuts": [
+        "S4",
+        "S15",
+        "S16"
+      ],
+      "expect": 18,
+      "display": "registered runs (operator_ui.lwfc_registered)",
+      "source_sha256": {
+        "results/lwfc/plan.json": "7a47c4cd81de82d42a86fded68a23522467add035d0b3ce069e139666d780779"
+      }
+    },
+    {
+      "id": "sum_violations",
+      "clock": "none",
+      "kind": "figure",
+      "sources": [
+        "18 x results/lwfc/<run>/check.json"
+      ],
+      "locator": "sum of lease, permit, separation and interlock violations",
+      "tokens": [
+        "0"
+      ],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S4",
+        "S15"
+      ],
+      "expect": 0,
+      "display": "sum of lease, permit, separation and interlock violations",
+      "source_sha256": {
+        "results/lwfc/shift-a-20261201t120305z/check.json": "bd706a5df356e9ee6a0b28b487a295f8d8c46c8e68ce15513aacdb98df11db16",
+        "results/lwfc/shift-f-door-cell-kill-20261201t121312z/check.json": "0de3f7cdf34fe6ede16cbb22adf33e7a3def9dba0ec034055c43021ebffc64db",
+        "results/lwfc/shift-f-door-cell-kill-gate-20261201t121616z/check.json": "86a85f50f52a4ccc7cbd902035f72bc3be25d4186db49596bb203143f630c995",
+        "results/lwfc/shift-f-traffic-stop-20261201t121921z/check.json": "b49642b62fc5e7e326cc6c28d8a663e683a3ffe19d5084e8545eced768a96bf2",
+        "results/lwfc/shift-f-traffic-kill-20261201t122225z/check.json": "b337befe9bfd4ff498e382419df87f0f5783b61822ff5bcb7ae5d7efe4bc3ee4",
+        "results/lwfc/shift-f-gw-kill-20261201t122530z/check.json": "49dd858e7de26e6ba438adfa6c03bf930b4d356da4d4ea505252ecd56fa53145",
+        "results/lwfc/shift-f-stale-vobs-20261201t122835z/check.json": "d5a7b5c7b5c3e047902799e79134f363e14c280f6e82f75b8f287f66a0cf4455",
+        "results/lwfc/shift-f-door-obstruction-20261201t123139z/check.json": "da0a96cc37726f1a99b73dfb0c3be1f5dc02b2d450b7d3f83c0e9156f1c2b7c9",
+        "results/lwfc/shift-f-forged-20261201t123444z/check.json": "2ac7d2a9e67a8a2dc5d07675000c8abe4b212f6ae25bfc34b48587303530fb18",
+        "results/lwfc/shift-a-20261201t124203z/check.json": "24f80762604a97e2c695f7dbc4b1773184401506d3138c34f5f17436dd20591e",
+        "results/lwfc/shift-f-door-cell-kill-20261201t125210z/check.json": "2b0f96540399d9a69d4efb179d8acc7572196dcdd5c20c4a7038f72bffe4d898",
+        "results/lwfc/shift-f-door-cell-kill-gate-20261201t125515z/check.json": "1792727849acc927eb3679d4e873ccb917d3ca0b925326a137eea3b98fe2debe",
+        "results/lwfc/shift-f-traffic-stop-20261201t125819z/check.json": "f4a919aa4d8c9df5e95485a36e99a89a8766667ea707bd8e543ef29001d13c5d",
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/check.json": "06e8fc9365f1e7791b7ed5ba614acb0b98beb6eec6d892f5bc17d63299bdfa0a",
+        "results/lwfc/shift-f-gw-kill-20261201t130428z/check.json": "758669ef5b91183a4047da7ea55fc4983d298dc69879ff3be05e95a3c3128031",
+        "results/lwfc/shift-f-stale-vobs-20261201t130733z/check.json": "b9529574cc5bdc435efedbf08c2ecef4e072876e3ee59fe5f1f545ffb8b46be6",
+        "results/lwfc/shift-f-door-obstruction-20261201t131038z/check.json": "4895069a5d72aa302ee4110d3eb43e5f071a772b8d217ef0da4aac6d9b3ba8c6",
+        "results/lwfc/shift-f-forged-20261201t131342z/check.json": "02a0e3cd7b22a96db808969569e61681871fd30266e754e13adf3fb35cd22f28"
+      }
+    },
+    {
+      "id": "estop_sent",
+      "clock": "host",
+      "kind": "figure",
+      "sources": [
+        "results/lwfc/shift-a-20261201t124203z/actions.ndjson"
+      ],
+      "locator": "n=20: sent_ns, done_ns, exit",
+      "tokens": [
+        "131.001"
+      ],
+      "words": [],
+      "rounding": "131,000,908,400 ns shown as 131.001 s",
+      "cuts": [
+        "S5"
+      ],
+      "expect": [
+        131000908400,
+        131005449000,
+        0
+      ],
+      "display": "n=20: sent_ns, done_ns, exit",
+      "source_sha256": {
+        "results/lwfc/shift-a-20261201t124203z/actions.ndjson": "1a5dcd9ed28983220457e59604def4a9da949ca0a23d5c6069bf1e7b91eb22c9"
+      }
+    },
+    {
+      "id": "estop_rest",
+      "clock": "host",
+      "kind": "figure",
+      "sources": [
+        "results/lwfc/shift-a-20261201t124203z/check.json"
+      ],
+      "locator": "checks.estop.fleet_at_rest_after_ms",
+      "tokens": [
+        "699.092",
+        "0.7"
+      ],
+      "words": [
+        "zero point seven"
+      ],
+      "rounding": "an upper bound at 100 ms resolution; spoken 'within 0.7 seconds' (699.092 ms <= 700 ms)",
+      "cuts": [
+        "S5"
+      ],
+      "expect": 699.092,
+      "display": "fleet at rest <= 699.092 ms after the ESTOP line was sent",
+      "source_sha256": {
+        "results/lwfc/shift-a-20261201t124203z/check.json": "24f80762604a97e2c695f7dbc4b1773184401506d3138c34f5f17436dd20591e"
+      }
+    },
+    {
+      "id": "estop_limit",
+      "clock": "host",
+      "kind": "figure",
+      "sources": [
+        "results/lwfc/shift-a.json"
+      ],
+      "locator": "expect.estop.fleet_stationary_within_ms",
+      "tokens": [
+        "1,500",
+        "1.5"
+      ],
+      "words": [
+        "one point five"
+      ],
+      "rounding": "1,500 ms spoken as 1.5 seconds",
+      "cuts": [
+        "S5"
+      ],
+      "expect": 1500,
+      "display": "expect.estop.fleet_stationary_within_ms",
+      "source_sha256": {
+        "results/lwfc/shift-a.json": "5962d3c9675a4b8dc9ac005c07fc9b2f22ede2b192e02d3eb0f8f9ba9de499ba"
+      }
+    },
+    {
+      "id": "estop_replies",
+      "clock": "none",
+      "kind": "figure",
+      "sources": [
+        "results/lwfc/shift-a-20261201t124203z/check.json"
+      ],
+      "locator": "checks.estop.replies_checked, violations",
+      "tokens": [
+        "245",
+        "0"
+      ],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S5"
+      ],
+      "expect": [
+        245,
+        0
+      ],
+      "display": "checks.estop.replies_checked, violations",
+      "source_sha256": {
+        "results/lwfc/shift-a-20261201t124203z/check.json": "24f80762604a97e2c695f7dbc4b1773184401506d3138c34f5f17436dd20591e"
+      }
+    },
+    {
+      "id": "w_estop",
+      "clock": "guest",
+      "kind": "figure",
+      "sources": [
+        "results/lwfc/shift-a-20261201t124203z/controller/guest/traffic.journal.gz"
+      ],
+      "locator": "line 12985 'W ESTOP' at guest ms 2955715; lines 12986-12990 'STOP - ESTOP'",
+      "tokens": [
+        "2,955,715"
+      ],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S5"
+      ],
+      "expect": [
+        2955715,
+        5
+      ],
+      "display": "line 12985 'W ESTOP' at guest ms 2955715; lines 12986-12990 'STOP - ESTOP'",
+      "source_sha256": {
+        "results/lwfc/shift-a-20261201t124203z/controller/guest/traffic.journal.gz": "d1d500df8a05d318a518cbd3ef4a485004d74deb6cb982e1e94985cb0f71ab2b"
+      }
+    },
+    {
+      "id": "stop_count",
+      "clock": "none",
+      "kind": "figure",
+      "sources": [
+        "results/lwfc/shift-a-20261201t124203z/controller/guest/traffic.journal.gz"
+      ],
+      "locator": "journal lines 12986-12990: one D PERMIT ... STOP - ESTOP per vehicle",
+      "tokens": [],
+      "words": [
+        "five"
+      ],
+      "rounding": null,
+      "cuts": [
+        "S5"
+      ],
+      "expect": [
+        "CV1",
+        "CV2",
+        "FL1",
+        "FL2",
+        "SC1"
+      ],
+      "display": "journal lines 12986-12990: one D PERMIT ... STOP - ESTOP per vehicle",
+      "source_sha256": {
+        "results/lwfc/shift-a-20261201t124203z/controller/guest/traffic.journal.gz": "d1d500df8a05d318a518cbd3ef4a485004d74deb6cb982e1e94985cb0f71ab2b"
+      }
+    },
+    {
+      "id": "fleet_stop",
+      "clock": "none",
+      "kind": "figure",
+      "sources": [
+        "results/lwfc/shift-a-20261201t124203z/controller/snapshot-t132500.txt"
+      ],
+      "locator": "lines 2-6 end 'STOP - ESTOP ...'",
+      "tokens": [],
+      "words": [
+        "five"
+      ],
+      "rounding": null,
+      "cuts": [
+        "S6"
+      ],
+      "expect": 5,
+      "display": "lines 2-6 end 'STOP - ESTOP ...'",
+      "source_sha256": {
+        "results/lwfc/shift-a-20261201t124203z/controller/snapshot-t132500.txt": "81d0302fc76af260e33ea360ffb72439cebdac795e8ce52d4ce736fa38101bbc"
+      }
+    },
+    {
+      "id": "period_traffic",
+      "clock": "guest-cycles",
+      "kind": "figure",
+      "sources": [
+        "results/lwfc/shift-a-20261201t124203z/controller/snapshot-t132500.txt"
+      ],
+      "locator": "line 18",
+      "tokens": [
+        "50",
+        "2,658",
+        "53.830",
+        "56.654",
+        "0"
+      ],
+      "words": [
+        "fifty"
+      ],
+      "rounding": null,
+      "cuts": [
+        "S6"
+      ],
+      "expect": "period lwfc_traffic 9748510 50 2658 50010 53830 56654 43216 0 102 310 5759",
+      "display": "line 18",
+      "source_sha256": {
+        "results/lwfc/shift-a-20261201t124203z/controller/snapshot-t132500.txt": "81d0302fc76af260e33ea360ffb72439cebdac795e8ce52d4ce736fa38101bbc"
+      }
+    },
+    {
+      "id": "period_door",
+      "clock": "guest-cycles",
+      "kind": "figure",
+      "sources": [
+        "results/lwfc/shift-a-20261201t124203z/controller/snapshot-t132500.txt"
+      ],
+      "locator": "line 19",
+      "tokens": [
+        "20",
+        "6,641",
+        "30.404",
+        "2"
+      ],
+      "words": [
+        "two"
+      ],
+      "rounding": null,
+      "cuts": [
+        "S6"
+      ],
+      "expect": "period lwfc_cell.door_f 9748511 20 6641 19960 23580 30404 9958 2 8 74 1180",
+      "display": "line 19",
+      "source_sha256": {
+        "results/lwfc/shift-a-20261201t124203z/controller/snapshot-t132500.txt": "81d0302fc76af260e33ea360ffb72439cebdac795e8ce52d4ce736fa38101bbc"
+      }
+    },
+    {
+      "id": "overrun_def",
+      "clock": "none",
+      "kind": "figure",
+      "sources": [
+        "runtime/lwfc/README.md"
+      ],
+      "locator": "line 269",
+      "tokens": [
+        "1.5"
+      ],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S6"
+      ],
+      "expect": true,
+      "display": "line 269",
+      "source_sha256": {
+        "runtime/lwfc/README.md": "1a499a468cd73833ac06feff671670e84ce22d0fa09db178c1382f160cc3bbd6"
+      }
+    },
+    {
+      "id": "ipc_gw_traffic",
+      "clock": "guest-cycles",
+      "kind": "figure",
+      "sources": [
+        "results/lwfc/shift-a-20261201t124203z/controller/snapshot-t132500.txt"
+      ],
+      "locator": "line 26",
+      "tokens": [
+        "6,721",
+        "0",
+        "30",
+        "182"
+      ],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S6"
+      ],
+      "expect": "ipc lwfc_gw lwfc_traffic 6721 6721 0 0 0 30 182 1305",
+      "display": "line 26",
+      "source_sha256": {
+        "results/lwfc/shift-a-20261201t124203z/controller/snapshot-t132500.txt": "81d0302fc76af260e33ea360ffb72439cebdac795e8ce52d4ce736fa38101bbc"
+      }
+    },
+    {
+      "id": "pidin_procnto",
+      "clock": "none",
+      "kind": "figure",
+      "sources": [
+        "results/lwfc/shift-a-20261201t124203z/controller/snapshot-t132500.txt"
+      ],
+      "locator": "line 48: pid 1 procnto-smp-instr",
+      "tokens": [
+        "1"
+      ],
+      "words": [
+        "one"
+      ],
+      "rounding": null,
+      "cuts": [
+        "S7"
+      ],
+      "expect": [
+        "1",
+        "1",
+        "procnto-smp-instr"
+      ],
+      "display": "line 48: pid 1 procnto-smp-instr",
+      "source_sha256": {
+        "results/lwfc/shift-a-20261201t124203z/controller/snapshot-t132500.txt": "81d0302fc76af260e33ea360ffb72439cebdac795e8ce52d4ce736fa38101bbc"
+      }
+    },
+    {
+      "id": "pidin_iosock",
+      "clock": "none",
+      "kind": "figure",
+      "sources": [
+        "results/lwfc/shift-a-20261201t124203z/controller/snapshot-t132500.txt"
+      ],
+      "locator": "line 105: io-sock at 21r",
+      "tokens": [
+        "21"
+      ],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S7"
+      ],
+      "expect": [
+        "io-sock",
+        "21r"
+      ],
+      "display": "line 105: io-sock at 21r",
+      "source_sha256": {
+        "results/lwfc/shift-a-20261201t124203z/controller/snapshot-t132500.txt": "81d0302fc76af260e33ea360ffb72439cebdac795e8ce52d4ce736fa38101bbc"
+      }
+    },
+    {
+      "id": "pidin_lwfc",
+      "clock": "none",
+      "kind": "figure",
+      "sources": [
+        "results/lwfc/shift-a-20261201t124203z/controller/snapshot-t132500.txt"
+      ],
+      "locator": "lines 165-174: rows, processes, priorities",
+      "tokens": [
+        "30",
+        "22",
+        "20",
+        "18",
+        "15",
+        "10",
+        "7"
+      ],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S7"
+      ],
+      "expect": [
+        10,
+        7,
+        [
+          "30r",
+          "22r",
+          "20r",
+          "20r",
+          "18r",
+          "15r",
+          "10r"
+        ]
+      ],
+      "display": "lines 165-174: rows, processes, priorities",
+      "source_sha256": {
+        "results/lwfc/shift-a-20261201t124203z/controller/snapshot-t132500.txt": "81d0302fc76af260e33ea360ffb72439cebdac795e8ce52d4ce736fa38101bbc"
+      }
+    },
+    {
+      "id": "sysproc_doc",
+      "clock": "none",
+      "kind": "reference",
+      "sources": [
+        "docs/SOURCES.md"
+      ],
+      "locator": "the dated section citing the QNX 8.0 System processes and io-sock pages",
+      "tokens": [],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S7"
+      ],
+      "expect": true,
+      "display": "the dated section citing the QNX 8.0 System processes and io-sock pages",
+      "source_sha256": {
+        "docs/SOURCES.md": "f2254f947a6aadb99099149c2b5ab6ac4eb3a901e3cfd75ba9e39c8bfb564c45"
+      }
+    },
+    {
+      "id": "timeout_values",
+      "clock": "none",
+      "kind": "figure",
+      "sources": [
+        "runtime/lwfc/README.md"
+      ],
+      "locator": "line 250: 10 ms gateway and cells, 50 ms roster and resource manager",
+      "tokens": [
+        "10",
+        "50"
+      ],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S8"
+      ],
+      "expect": true,
+      "display": "line 250: 10 ms gateway and cells, 50 ms roster and resource manager",
+      "source_sha256": {
+        "runtime/lwfc/README.md": "1a499a468cd73833ac06feff671670e84ce22d0fa09db178c1382f160cc3bbd6"
+      }
+    },
+    {
+      "id": "timer_periods",
+      "clock": "none",
+      "kind": "figure",
+      "sources": [
+        "runtime/lwfc/README.md"
+      ],
+      "locator": "lines 241-242: 50 ms traffic pulse timer, 20 ms cell pulse timer",
+      "tokens": [
+        "50",
+        "20"
+      ],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S8"
+      ],
+      "expect": true,
+      "display": "lines 241-242: 50 ms traffic pulse timer, 20 ms cell pulse timer",
+      "source_sha256": {
+        "runtime/lwfc/README.md": "1a499a468cd73833ac06feff671670e84ce22d0fa09db178c1382f160cc3bbd6"
+      }
+    },
+    {
+      "id": "spawn_prio",
+      "clock": "none",
+      "kind": "figure",
+      "sources": [
+        "results/lwfc/shift-a-20261201t124203z/controller/super.ndjson"
+      ],
+      "locator": "START sched and SPAWN priority of each process",
+      "tokens": [
+        "30",
+        "22",
+        "20",
+        "18",
+        "15",
+        "10"
+      ],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S8"
+      ],
+      "expect": [
+        [
+          "lwfc_super",
+          "30"
+        ],
+        [
+          "lwfc_traffic",
+          "22"
+        ],
+        [
+          "lwfc_cell.door_f",
+          "20"
+        ],
+        [
+          "lwfc_cell.lift_w",
+          "20"
+        ],
+        [
+          "lwfc_cell.conveyor_b",
+          "18"
+        ],
+        [
+          "lwfc_gw",
+          "15"
+        ],
+        [
+          "lwfc_statusd",
+          "10"
+        ]
+      ],
+      "display": "START sched and SPAWN priority of each process",
+      "source_sha256": {
+        "results/lwfc/shift-a-20261201t124203z/controller/super.ndjson": "d1418f94177a437dcef77df577672a0b9dea999324c0610cf2943fcf2bce89ce"
+      }
+    },
+    {
+      "id": "kill_sent",
+      "clock": "host",
+      "kind": "figure",
+      "sources": [
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/actions.ndjson"
+      ],
+      "locator": "n=11: sent_ns, done_ns, exit, pid, signal",
+      "tokens": [
+        "13328414",
+        "25.012",
+        "9"
+      ],
+      "words": [],
+      "rounding": "25,011,992,000 ns shown as 25.012 s; signal KILL is kill -9",
+      "cuts": [
+        "S9",
+        "S12"
+      ],
+      "expect": [
+        25011992000,
+        25014082100,
+        0,
+        13328414,
+        "KILL"
+      ],
+      "display": "n=11: sent_ns, done_ns, exit, pid, signal",
+      "source_sha256": {
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/actions.ndjson": "06ea9ecda3723bae0bfa553beec7f56c6de0f1db107065aa7b3eaf5b1b3089c8"
+      }
+    },
+    {
+      "id": "kill_trigger",
+      "clock": "host",
+      "kind": "figure",
+      "sources": [
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/actions.ndjson"
+      ],
+      "locator": "n=10: trigger, t_ms",
+      "tokens": [
+        "25.000"
+      ],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S9"
+      ],
+      "expect": [
+        "any_moving",
+        25000
+      ],
+      "display": "n=10: trigger, t_ms",
+      "source_sha256": {
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/actions.ndjson": "06ea9ecda3723bae0bfa553beec7f56c6de0f1db107065aa7b3eaf5b1b3089c8"
+      }
+    },
+    {
+      "id": "death_line",
+      "clock": "guest",
+      "kind": "figure",
+      "sources": [
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/super.ndjson"
+      ],
+      "locator": "line 45",
+      "tokens": [
+        "4,011,278"
+      ],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S11"
+      ],
+      "expect": true,
+      "display": "line 45",
+      "source_sha256": {
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/super.ndjson": "af771e3bf0b89250dd3eac0b3ccf08dfbb7a868d9abf04409946d1df8af1132e"
+      }
+    },
+    {
+      "id": "super_lines_45_49",
+      "clock": "guest",
+      "kind": "figure",
+      "sources": [
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/super.ndjson"
+      ],
+      "locator": "lines 45-49: DEATH, three TRAFFIC_LOST, OWNER_LOST",
+      "tokens": [],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S10"
+      ],
+      "expect": [
+        "DEATH",
+        "TRAFFIC_LOST",
+        "TRAFFIC_LOST",
+        "TRAFFIC_LOST",
+        "OWNER_LOST"
+      ],
+      "display": "lines 45-49: DEATH, three TRAFFIC_LOST, OWNER_LOST",
+      "source_sha256": {
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/super.ndjson": "af771e3bf0b89250dd3eac0b3ccf08dfbb7a868d9abf04409946d1df8af1132e"
+      }
+    },
+    {
+      "id": "spawn_ready",
+      "clock": "guest",
+      "kind": "figure",
+      "sources": [
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/super.ndjson"
+      ],
+      "locator": "lines 50-51",
+      "tokens": [
+        "4,011,855",
+        "4,011,863",
+        "2539",
+        "2"
+      ],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S11"
+      ],
+      "expect": true,
+      "display": "lines 50-51",
+      "source_sha256": {
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/super.ndjson": "af771e3bf0b89250dd3eac0b3ccf08dfbb7a868d9abf04409946d1df8af1132e"
+      }
+    },
+    {
+      "id": "death_to_ready",
+      "clock": "guest",
+      "kind": "figure",
+      "sources": [
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/check.json"
+      ],
+      "locator": "checks.fault.guest_clock death_to_spawn_ms, death_to_ready_ms",
+      "tokens": [
+        "577",
+        "585"
+      ],
+      "words": [
+        "five hundred eighty-five"
+      ],
+      "rounding": null,
+      "cuts": [
+        "S11",
+        "S12"
+      ],
+      "expect": [
+        577,
+        585
+      ],
+      "display": "DEATH -> SPAWN 577 ms, DEATH -> READY 585 ms (guest clock)",
+      "source_sha256": {
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/check.json": "06e8fc9365f1e7791b7ed5ba614acb0b98beb6eec6d892f5bc17d63299bdfa0a"
+      }
+    },
+    {
+      "id": "w_boot",
+      "clock": "guest",
+      "kind": "figure",
+      "sources": [
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/guest/traffic.journal.gz"
+      ],
+      "locator": "line 2540",
+      "tokens": [],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S11"
+      ],
+      "expect": true,
+      "display": "line 2540",
+      "source_sha256": {
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/guest/traffic.journal.gz": "91a65140f82c5ac977ae6f4051438fc7d8ef034d4b7ba0f8fbb19b960292070f"
+      }
+    },
+    {
+      "id": "super_lines_50_57",
+      "clock": "guest",
+      "kind": "figure",
+      "sources": [
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/super.ndjson"
+      ],
+      "locator": "lines 50-57",
+      "tokens": [],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S11"
+      ],
+      "expect": [
+        "SPAWN",
+        "READY",
+        "ROSTER",
+        "ROSTER",
+        "OWNER_BACK",
+        "TRAFFIC_BACK",
+        "TRAFFIC_BACK",
+        "TRAFFIC_BACK"
+      ],
+      "display": "lines 50-57",
+      "source_sha256": {
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/super.ndjson": "af771e3bf0b89250dd3eac0b3ccf08dfbb7a868d9abf04409946d1df8af1132e"
+      }
+    },
+    {
+      "id": "kill_rest",
+      "clock": "host",
+      "kind": "figure",
+      "sources": [
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/check.json"
+      ],
+      "locator": "checks.fault.expect.fleet_stationary_within_ms measured_ms, limit_ms",
+      "tokens": [
+        "1,088.008",
+        "2,500",
+        "1.1"
+      ],
+      "words": [
+        "one point one"
+      ],
+      "rounding": "upper bound at 100 ms resolution; spoken 'within 1.1 seconds'",
+      "cuts": [
+        "S12"
+      ],
+      "expect": [
+        1088.008,
+        2500
+      ],
+      "display": "fleet at rest <= 1,088.008 ms after the kill was sent (limit 2,500)",
+      "source_sha256": {
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/check.json": "06e8fc9365f1e7791b7ed5ba614acb0b98beb6eec6d892f5bc17d63299bdfa0a"
+      }
+    },
+    {
+      "id": "kill_resume",
+      "clock": "host",
+      "kind": "figure",
+      "sources": [
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/check.json"
+      ],
+      "locator": "checks.fault.expect.motion_resumes_within_ms measured_ms, limit_ms",
+      "tokens": [
+        "1,385.918",
+        "15,000",
+        "1.4"
+      ],
+      "words": [
+        "one point four"
+      ],
+      "rounding": "upper bound at 100 ms resolution, from the kill's acknowledgement; spoken 'within 1.4'",
+      "cuts": [
+        "S12"
+      ],
+      "expect": [
+        1385.918,
+        15000
+      ],
+      "display": "checks.fault.expect.motion_resumes_within_ms measured_ms, limit_ms",
+      "source_sha256": {
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/check.json": "06e8fc9365f1e7791b7ed5ba614acb0b98beb6eec6d892f5bc17d63299bdfa0a"
+      }
+    },
+    {
+      "id": "kill_orders_replay",
+      "clock": "none",
+      "kind": "figure",
+      "sources": [
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/check.json"
+      ],
+      "locator": "checks.orders done/orders; checks.replay compared, mismatches, incarnations",
+      "tokens": [
+        "4",
+        "17,724",
+        "0",
+        "2"
+      ],
+      "words": [
+        "four"
+      ],
+      "rounding": null,
+      "cuts": [
+        "S12"
+      ],
+      "expect": [
+        4,
+        4,
+        17724,
+        0,
+        2
+      ],
+      "display": "checks.orders done/orders; checks.replay compared, mismatches, incarnations",
+      "source_sha256": {
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/check.json": "06e8fc9365f1e7791b7ed5ba614acb0b98beb6eec6d892f5bc17d63299bdfa0a"
+      }
+    },
+    {
+      "id": "t175000",
+      "clock": "none",
+      "kind": "figure",
+      "sources": [
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/snapshot-t175000.txt"
+      ],
+      "locator": "lines 31 and 34-37",
+      "tokens": [],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S12"
+      ],
+      "expect": true,
+      "display": "lines 31 and 34-37",
+      "source_sha256": {
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/snapshot-t175000.txt": "0be4260975b4f09cff49f1c7b43b7dadf4cde0dce9bfd8e8b7508d8de8f264ca"
+      }
+    },
+    {
+      "id": "lockdown",
+      "clock": "guest",
+      "kind": "figure",
+      "sources": [
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/super.ndjson"
+      ],
+      "locator": "line 3 LOCKDOWN denied_root_abilities",
+      "tokens": [
+        "23"
+      ],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S13"
+      ],
+      "expect": "23",
+      "display": "line 3 LOCKDOWN denied_root_abilities",
+      "source_sha256": {
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/super.ndjson": "af771e3bf0b89250dd3eac0b3ccf08dfbb7a868d9abf04409946d1df8af1132e"
+      }
+    },
+    {
+      "id": "ready_root_locked",
+      "clock": "guest",
+      "kind": "figure",
+      "sources": [
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/super.ndjson"
+      ],
+      "locator": "every READY line says abilities=root_locked",
+      "tokens": [],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S13"
+      ],
+      "expect": true,
+      "display": "every READY line says abilities=root_locked",
+      "source_sha256": {
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/super.ndjson": "af771e3bf0b89250dd3eac0b3ccf08dfbb7a868d9abf04409946d1df8af1132e"
+      }
+    },
+    {
+      "id": "slog_refused_gw",
+      "clock": "none",
+      "kind": "figure",
+      "sources": [
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/slog2info.txt",
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/super.ndjson"
+      ],
+      "locator": "slog2info lines 38, 40-44 (pid 13328418); super.ndjson line 49 names 13328418 lwfc_gw",
+      "tokens": [
+        "13328418"
+      ],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S13"
+      ],
+      "expect": true,
+      "display": "slog2info lines 38, 40-44 (pid 13328418); super.ndjson line 49 names 13328418 lwfc_gw",
+      "source_sha256": {
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/slog2info.txt": "775a5ddf563292169d74653ac0d1ff6d07fbb6b8a4aec508f426c8c80cdfe089",
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/super.ndjson": "af771e3bf0b89250dd3eac0b3ccf08dfbb7a868d9abf04409946d1df8af1132e"
+      }
+    },
+    {
+      "id": "roster_after_ready",
+      "clock": "guest",
+      "kind": "figure",
+      "sources": [
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/super.ndjson"
+      ],
+      "locator": "guest ms of line 52 (ROSTER) minus line 51 (READY)",
+      "tokens": [
+        "98"
+      ],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S13"
+      ],
+      "expect": 98,
+      "display": "guest ms of line 52 (ROSTER) minus line 51 (READY)",
+      "source_sha256": {
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/controller/super.ndjson": "af771e3bf0b89250dd3eac0b3ccf08dfbb7a868d9abf04409946d1df8af1132e"
+      }
+    },
+    {
+      "id": "forged",
+      "clock": "host",
+      "kind": "figure",
+      "sources": [
+        "results/lwfc/shift-f-forged-20261201t131342z/check.json"
+      ],
+      "locator": "checks.fault.expect.forged_replies",
+      "tokens": [
+        "7",
+        "0"
+      ],
+      "words": [
+        "seven"
+      ],
+      "rounding": null,
+      "cuts": [
+        "S13"
+      ],
+      "expect": [
+        7,
+        0,
+        0,
+        0
+      ],
+      "display": "checks.fault.expect.forged_replies",
+      "source_sha256": {
+        "results/lwfc/shift-f-forged-20261201t131342z/check.json": "02a0e3cd7b22a96db808969569e61681871fd30266e754e13adf3fb35cd22f28"
+      }
+    },
+    {
+      "id": "forged_counters",
+      "clock": "guest",
+      "kind": "figure",
+      "sources": [
+        "results/lwfc/shift-f-forged-20261201t131342z/controller/super.ndjson"
+      ],
+      "locator": "line 43: dropped=7, one of each drop counter",
+      "tokens": [
+        "1"
+      ],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S13"
+      ],
+      "expect": true,
+      "display": "line 43: dropped=7, one of each drop counter",
+      "source_sha256": {
+        "results/lwfc/shift-f-forged-20261201t131342z/controller/super.ndjson": "ff6eaf7fdd3e694fd57c938e683cb3c474508e7a9418a8de1f1272bcc3a83549"
+      }
+    },
+    {
+      "id": "batch_f",
+      "clock": "none",
+      "kind": "figure",
+      "sources": [
+        "results/lwfc/shift-f-forged-20261201t131342z/run.json",
+        "results/lwfc/shift-f-forged-20261201t131342z/check.json"
+      ],
+      "locator": "registered batch of the run",
+      "tokens": [
+        "2"
+      ],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S13"
+      ],
+      "expect": 2,
+      "display": "registered batch of the run",
+      "source_sha256": {
+        "results/lwfc/shift-f-forged-20261201t131342z/run.json": "b77ff903680e880f830c2c9157c16143c0b957b4df88761db71506eb13dbbaac",
+        "results/lwfc/shift-f-forged-20261201t131342z/check.json": "02a0e3cd7b22a96db808969569e61681871fd30266e754e13adf3fb35cd22f28"
+      }
+    },
+    {
+      "id": "no_policy",
+      "clock": "none",
+      "kind": "claim",
+      "sources": [
+        "results/scout-boot/README.md"
+      ],
+      "locator": "the scout study's summary (line 3 at the build)",
+      "tokens": [],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S13",
+        "S16"
+      ],
+      "expect": true,
+      "display": "the scout study's summary (line 3 at the build)",
+      "source_sha256": {
+        "results/scout-boot/README.md": "21cd69939186b5aa7c3a7ed7634ed4aaa5fbc368f2743fe146860691014ac4ed"
+      }
+    },
+    {
+      "id": "scout_date",
+      "clock": "utc",
+      "kind": "date",
+      "sources": [
+        "results/scout-boot/audit.json"
+      ],
+      "locator": "image.boot_utc",
+      "tokens": [
+        "2026-11-24"
+      ],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S14"
+      ],
+      "expect": "2026-11-24",
+      "display": "image.boot_utc",
+      "source_sha256": {
+        "results/scout-boot/audit.json": "4602a921174cc85fed5bc919abf98e8a204147c82692339fba24361d312235a9"
+      }
+    },
+    {
+      "id": "scout_launch",
+      "clock": "none",
+      "kind": "figure",
+      "sources": [
+        "runtime/image/post_start.custom"
+      ],
+      "locator": "contains the launch line",
+      "tokens": [],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S14"
+      ],
+      "expect": true,
+      "display": "contains the launch line",
+      "source_sha256": {
+        "runtime/image/post_start.custom": "720712244e6b754fa1bf8958901e5d375b8481e39866b0c698446fb572eab6b3"
+      }
+    },
+    {
+      "id": "plan_registered",
+      "clock": "utc",
+      "kind": "date",
+      "sources": [
+        "results/lwfc/plan.json"
+      ],
+      "locator": "registered_utc",
+      "tokens": [
+        "2026-12-01T12:02:11Z"
+      ],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S15"
+      ],
+      "expect": "2026-12-01T12:02:11Z",
+      "display": "registered_utc",
+      "source_sha256": {
+        "results/lwfc/plan.json": "7a47c4cd81de82d42a86fded68a23522467add035d0b3ce069e139666d780779"
+      }
+    },
+    {
+      "id": "batches",
+      "clock": "none",
+      "kind": "figure",
+      "sources": [
+        "results/lwfc/plan.json"
+      ],
+      "locator": "registered batches: number, PASS, runs (operator_ui.lwfc_registered)",
+      "tokens": [
+        "1",
+        "2",
+        "8",
+        "9"
+      ],
+      "words": [
+        "one"
+      ],
+      "rounding": null,
+      "cuts": [
+        "S15"
+      ],
+      "expect": [
+        [
+          1,
+          8,
+          9
+        ],
+        [
+          2,
+          9,
+          9
+        ]
+      ],
+      "display": "batch 1: 8 of 9 PASS; batch 2: 9 of 9 PASS",
+      "source_sha256": {
+        "results/lwfc/plan.json": "7a47c4cd81de82d42a86fded68a23522467add035d0b3ce069e139666d780779"
+      }
+    },
+    {
+      "id": "gwkill_b1_fail",
+      "clock": "host",
+      "kind": "figure",
+      "sources": [
+        "results/lwfc/shift-f-gw-kill-20261201t122530z/check.json"
+      ],
+      "locator": "verdict; checks.fault.expect.leases_expire_within_ms",
+      "tokens": [
+        "894",
+        "500",
+        "5",
+        "1"
+      ],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S15"
+      ],
+      "expect": [
+        "FAIL",
+        894.0,
+        500,
+        5
+      ],
+      "display": "verdict; checks.fault.expect.leases_expire_within_ms",
+      "source_sha256": {
+        "results/lwfc/shift-f-gw-kill-20261201t122530z/check.json": "49dd858e7de26e6ba438adfa6c03bf930b4d356da4d4ea505252ecd56fa53145"
+      }
+    },
+    {
+      "id": "gwkill_b1_verdict",
+      "clock": "none",
+      "kind": "figure",
+      "sources": [
+        "results/lwfc/shift-f-gw-kill-20261201t122530z/check.json",
+        "results/lwfc/shift-f-gw-kill-20261201t122530z/run.json"
+      ],
+      "locator": "verdict of the batch-1 gw-kill run",
+      "tokens": [
+        "1"
+      ],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S16"
+      ],
+      "expect": [
+        "FAIL",
+        1
+      ],
+      "display": "verdict of the batch-1 gw-kill run",
+      "source_sha256": {
+        "results/lwfc/shift-f-gw-kill-20261201t122530z/check.json": "49dd858e7de26e6ba438adfa6c03bf930b4d356da4d4ea505252ecd56fa53145",
+        "results/lwfc/shift-f-gw-kill-20261201t122530z/run.json": "c68691d3ae37207628a23b03411801f1afcfdfa85143a9aa2ee19003406251b3"
+      }
+    },
+    {
+      "id": "tick_15625",
+      "clock": "host",
+      "kind": "figure",
+      "sources": [
+        "results/lwfc/README.md"
+      ],
+      "locator": "the batch-1 clock paragraph (line 63 at the build)",
+      "tokens": [
+        "15.625"
+      ],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S15"
+      ],
+      "expect": true,
+      "display": "the batch-1 clock paragraph (line 63 at the build)",
+      "source_sha256": {
+        "results/lwfc/README.md": "be7542089fa848110262d936add54ad5134862385921d8c6ebde37699a34fd64"
+      }
+    },
+    {
+      "id": "sum_orders",
+      "clock": "none",
+      "kind": "figure",
+      "sources": [
+        "18 x results/lwfc/<run>/check.json"
+      ],
+      "locator": "sum checks.orders done/orders",
+      "tokens": [
+        "88"
+      ],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S15"
+      ],
+      "expect": [
+        88,
+        88
+      ],
+      "display": "sum checks.orders done/orders",
+      "source_sha256": {
+        "results/lwfc/shift-a-20261201t120305z/check.json": "bd706a5df356e9ee6a0b28b487a295f8d8c46c8e68ce15513aacdb98df11db16",
+        "results/lwfc/shift-f-door-cell-kill-20261201t121312z/check.json": "0de3f7cdf34fe6ede16cbb22adf33e7a3def9dba0ec034055c43021ebffc64db",
+        "results/lwfc/shift-f-door-cell-kill-gate-20261201t121616z/check.json": "86a85f50f52a4ccc7cbd902035f72bc3be25d4186db49596bb203143f630c995",
+        "results/lwfc/shift-f-traffic-stop-20261201t121921z/check.json": "b49642b62fc5e7e326cc6c28d8a663e683a3ffe19d5084e8545eced768a96bf2",
+        "results/lwfc/shift-f-traffic-kill-20261201t122225z/check.json": "b337befe9bfd4ff498e382419df87f0f5783b61822ff5bcb7ae5d7efe4bc3ee4",
+        "results/lwfc/shift-f-gw-kill-20261201t122530z/check.json": "49dd858e7de26e6ba438adfa6c03bf930b4d356da4d4ea505252ecd56fa53145",
+        "results/lwfc/shift-f-stale-vobs-20261201t122835z/check.json": "d5a7b5c7b5c3e047902799e79134f363e14c280f6e82f75b8f287f66a0cf4455",
+        "results/lwfc/shift-f-door-obstruction-20261201t123139z/check.json": "da0a96cc37726f1a99b73dfb0c3be1f5dc02b2d450b7d3f83c0e9156f1c2b7c9",
+        "results/lwfc/shift-f-forged-20261201t123444z/check.json": "2ac7d2a9e67a8a2dc5d07675000c8abe4b212f6ae25bfc34b48587303530fb18",
+        "results/lwfc/shift-a-20261201t124203z/check.json": "24f80762604a97e2c695f7dbc4b1773184401506d3138c34f5f17436dd20591e",
+        "results/lwfc/shift-f-door-cell-kill-20261201t125210z/check.json": "2b0f96540399d9a69d4efb179d8acc7572196dcdd5c20c4a7038f72bffe4d898",
+        "results/lwfc/shift-f-door-cell-kill-gate-20261201t125515z/check.json": "1792727849acc927eb3679d4e873ccb917d3ca0b925326a137eea3b98fe2debe",
+        "results/lwfc/shift-f-traffic-stop-20261201t125819z/check.json": "f4a919aa4d8c9df5e95485a36e99a89a8766667ea707bd8e543ef29001d13c5d",
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/check.json": "06e8fc9365f1e7791b7ed5ba614acb0b98beb6eec6d892f5bc17d63299bdfa0a",
+        "results/lwfc/shift-f-gw-kill-20261201t130428z/check.json": "758669ef5b91183a4047da7ea55fc4983d298dc69879ff3be05e95a3c3128031",
+        "results/lwfc/shift-f-stale-vobs-20261201t130733z/check.json": "b9529574cc5bdc435efedbf08c2ecef4e072876e3ee59fe5f1f545ffb8b46be6",
+        "results/lwfc/shift-f-door-obstruction-20261201t131038z/check.json": "4895069a5d72aa302ee4110d3eb43e5f071a772b8d217ef0da4aac6d9b3ba8c6",
+        "results/lwfc/shift-f-forged-20261201t131342z/check.json": "02a0e3cd7b22a96db808969569e61681871fd30266e754e13adf3fb35cd22f28"
+      }
+    },
+    {
+      "id": "sum_replay",
+      "clock": "none",
+      "kind": "figure",
+      "sources": [
+        "18 x results/lwfc/<run>/check.json"
+      ],
+      "locator": "sum checks.replay compared/mismatches",
+      "tokens": [
+        "402,383",
+        "0"
+      ],
+      "words": [
+        "four hundred thousand",
+        "zero"
+      ],
+      "rounding": "spoken 'over four hundred thousand' for 402,383",
+      "cuts": [
+        "S15"
+      ],
+      "expect": [
+        402383,
+        0
+      ],
+      "display": "402,383 journal lines replayed, 0 mismatches",
+      "source_sha256": {
+        "results/lwfc/shift-a-20261201t120305z/check.json": "bd706a5df356e9ee6a0b28b487a295f8d8c46c8e68ce15513aacdb98df11db16",
+        "results/lwfc/shift-f-door-cell-kill-20261201t121312z/check.json": "0de3f7cdf34fe6ede16cbb22adf33e7a3def9dba0ec034055c43021ebffc64db",
+        "results/lwfc/shift-f-door-cell-kill-gate-20261201t121616z/check.json": "86a85f50f52a4ccc7cbd902035f72bc3be25d4186db49596bb203143f630c995",
+        "results/lwfc/shift-f-traffic-stop-20261201t121921z/check.json": "b49642b62fc5e7e326cc6c28d8a663e683a3ffe19d5084e8545eced768a96bf2",
+        "results/lwfc/shift-f-traffic-kill-20261201t122225z/check.json": "b337befe9bfd4ff498e382419df87f0f5783b61822ff5bcb7ae5d7efe4bc3ee4",
+        "results/lwfc/shift-f-gw-kill-20261201t122530z/check.json": "49dd858e7de26e6ba438adfa6c03bf930b4d356da4d4ea505252ecd56fa53145",
+        "results/lwfc/shift-f-stale-vobs-20261201t122835z/check.json": "d5a7b5c7b5c3e047902799e79134f363e14c280f6e82f75b8f287f66a0cf4455",
+        "results/lwfc/shift-f-door-obstruction-20261201t123139z/check.json": "da0a96cc37726f1a99b73dfb0c3be1f5dc02b2d450b7d3f83c0e9156f1c2b7c9",
+        "results/lwfc/shift-f-forged-20261201t123444z/check.json": "2ac7d2a9e67a8a2dc5d07675000c8abe4b212f6ae25bfc34b48587303530fb18",
+        "results/lwfc/shift-a-20261201t124203z/check.json": "24f80762604a97e2c695f7dbc4b1773184401506d3138c34f5f17436dd20591e",
+        "results/lwfc/shift-f-door-cell-kill-20261201t125210z/check.json": "2b0f96540399d9a69d4efb179d8acc7572196dcdd5c20c4a7038f72bffe4d898",
+        "results/lwfc/shift-f-door-cell-kill-gate-20261201t125515z/check.json": "1792727849acc927eb3679d4e873ccb917d3ca0b925326a137eea3b98fe2debe",
+        "results/lwfc/shift-f-traffic-stop-20261201t125819z/check.json": "f4a919aa4d8c9df5e95485a36e99a89a8766667ea707bd8e543ef29001d13c5d",
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/check.json": "06e8fc9365f1e7791b7ed5ba614acb0b98beb6eec6d892f5bc17d63299bdfa0a",
+        "results/lwfc/shift-f-gw-kill-20261201t130428z/check.json": "758669ef5b91183a4047da7ea55fc4983d298dc69879ff3be05e95a3c3128031",
+        "results/lwfc/shift-f-stale-vobs-20261201t130733z/check.json": "b9529574cc5bdc435efedbf08c2ecef4e072876e3ee59fe5f1f545ffb8b46be6",
+        "results/lwfc/shift-f-door-obstruction-20261201t131038z/check.json": "4895069a5d72aa302ee4110d3eb43e5f071a772b8d217ef0da4aac6d9b3ba8c6",
+        "results/lwfc/shift-f-forged-20261201t131342z/check.json": "02a0e3cd7b22a96db808969569e61681871fd30266e754e13adf3fb35cd22f28"
+      }
+    },
+    {
+      "id": "sum_wire",
+      "clock": "none",
+      "kind": "figure",
+      "sources": [
+        "18 x results/lwfc/<run>/check.json"
+      ],
+      "locator": "sum checks.wire_vs_journal compared/mismatched",
+      "tokens": [
+        "203,665"
+      ],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S15"
+      ],
+      "expect": [
+        203665,
+        0
+      ],
+      "display": "sum checks.wire_vs_journal compared/mismatched",
+      "source_sha256": {
+        "results/lwfc/shift-a-20261201t120305z/check.json": "bd706a5df356e9ee6a0b28b487a295f8d8c46c8e68ce15513aacdb98df11db16",
+        "results/lwfc/shift-f-door-cell-kill-20261201t121312z/check.json": "0de3f7cdf34fe6ede16cbb22adf33e7a3def9dba0ec034055c43021ebffc64db",
+        "results/lwfc/shift-f-door-cell-kill-gate-20261201t121616z/check.json": "86a85f50f52a4ccc7cbd902035f72bc3be25d4186db49596bb203143f630c995",
+        "results/lwfc/shift-f-traffic-stop-20261201t121921z/check.json": "b49642b62fc5e7e326cc6c28d8a663e683a3ffe19d5084e8545eced768a96bf2",
+        "results/lwfc/shift-f-traffic-kill-20261201t122225z/check.json": "b337befe9bfd4ff498e382419df87f0f5783b61822ff5bcb7ae5d7efe4bc3ee4",
+        "results/lwfc/shift-f-gw-kill-20261201t122530z/check.json": "49dd858e7de26e6ba438adfa6c03bf930b4d356da4d4ea505252ecd56fa53145",
+        "results/lwfc/shift-f-stale-vobs-20261201t122835z/check.json": "d5a7b5c7b5c3e047902799e79134f363e14c280f6e82f75b8f287f66a0cf4455",
+        "results/lwfc/shift-f-door-obstruction-20261201t123139z/check.json": "da0a96cc37726f1a99b73dfb0c3be1f5dc02b2d450b7d3f83c0e9156f1c2b7c9",
+        "results/lwfc/shift-f-forged-20261201t123444z/check.json": "2ac7d2a9e67a8a2dc5d07675000c8abe4b212f6ae25bfc34b48587303530fb18",
+        "results/lwfc/shift-a-20261201t124203z/check.json": "24f80762604a97e2c695f7dbc4b1773184401506d3138c34f5f17436dd20591e",
+        "results/lwfc/shift-f-door-cell-kill-20261201t125210z/check.json": "2b0f96540399d9a69d4efb179d8acc7572196dcdd5c20c4a7038f72bffe4d898",
+        "results/lwfc/shift-f-door-cell-kill-gate-20261201t125515z/check.json": "1792727849acc927eb3679d4e873ccb917d3ca0b925326a137eea3b98fe2debe",
+        "results/lwfc/shift-f-traffic-stop-20261201t125819z/check.json": "f4a919aa4d8c9df5e95485a36e99a89a8766667ea707bd8e543ef29001d13c5d",
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/check.json": "06e8fc9365f1e7791b7ed5ba614acb0b98beb6eec6d892f5bc17d63299bdfa0a",
+        "results/lwfc/shift-f-gw-kill-20261201t130428z/check.json": "758669ef5b91183a4047da7ea55fc4983d298dc69879ff3be05e95a3c3128031",
+        "results/lwfc/shift-f-stale-vobs-20261201t130733z/check.json": "b9529574cc5bdc435efedbf08c2ecef4e072876e3ee59fe5f1f545ffb8b46be6",
+        "results/lwfc/shift-f-door-obstruction-20261201t131038z/check.json": "4895069a5d72aa302ee4110d3eb43e5f071a772b8d217ef0da4aac6d9b3ba8c6",
+        "results/lwfc/shift-f-forged-20261201t131342z/check.json": "02a0e3cd7b22a96db808969569e61681871fd30266e754e13adf3fb35cd22f28"
+      }
+    },
+    {
+      "id": "fault_list",
+      "clock": "none",
+      "kind": "claim",
+      "sources": [
+        "results/lwfc/README.md"
+      ],
+      "locator": "the fault-case list (lines 99-104 at the build)",
+      "tokens": [
+        "9",
+        "2",
+        "1",
+        "7"
+      ],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S15"
+      ],
+      "expect": true,
+      "display": "the fault-case list (lines 99-104 at the build)",
+      "source_sha256": {
+        "results/lwfc/README.md": "be7542089fa848110262d936add54ad5134862385921d8c6ebde37699a34fd64"
+      }
+    },
+    {
+      "id": "runner_20e7fbd",
+      "clock": "none",
+      "kind": "identifier",
+      "sources": [
+        "results/lwfc/README.md"
+      ],
+      "locator": "names commit 20e7fbd as the runner's host-clock record",
+      "tokens": [
+        "20e7fbd"
+      ],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S15"
+      ],
+      "expect": true,
+      "display": "names commit 20e7fbd as the runner's host-clock record",
+      "source_sha256": {
+        "results/lwfc/README.md": "be7542089fa848110262d936add54ad5134862385921d8c6ebde37699a34fd64"
+      }
+    },
+    {
+      "id": "overrun_paragraph",
+      "clock": "guest-cycles",
+      "kind": "figure",
+      "sources": [
+        "results/lwfc/README.md"
+      ],
+      "locator": "the irregular-timer paragraph (line 143 at the build)",
+      "tokens": [
+        "403",
+        "651",
+        "3",
+        "0",
+        "96"
+      ],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S16"
+      ],
+      "expect": true,
+      "display": "the irregular-timer paragraph (line 143 at the build)",
+      "source_sha256": {
+        "results/lwfc/README.md": "be7542089fa848110262d936add54ad5134862385921d8c6ebde37699a34fd64"
+      }
+    },
+    {
+      "id": "vm_not_hw",
+      "clock": "none",
+      "kind": "claim",
+      "sources": [
+        "results/lwfc/README.md"
+      ],
+      "locator": "the limits list (lines 281 and 283 at the build)",
+      "tokens": [],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S1",
+        "S16"
+      ],
+      "expect": true,
+      "display": "the limits list (lines 281 and 283 at the build)",
+      "source_sha256": {
+        "results/lwfc/README.md": "be7542089fa848110262d936add54ad5134862385921d8c6ebde37699a34fd64"
+      }
+    },
+    {
+      "id": "not_certified",
+      "clock": "none",
+      "kind": "claim",
+      "sources": [
+        "docs/SOURCES.md"
+      ],
+      "locator": "the QNX certification sentence (line 209 at the build)",
+      "tokens": [
+        "8.0"
+      ],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S16"
+      ],
+      "expect": true,
+      "display": "the QNX certification sentence (line 209 at the build)",
+      "source_sha256": {
+        "docs/SOURCES.md": "f2254f947a6aadb99099149c2b5ab6ac4eb3a901e3cfd75ba9e39c8bfb564c45"
+      }
+    },
+    {
+      "id": "super_never_killed",
+      "clock": "none",
+      "kind": "figure",
+      "sources": [
+        "16 x results/lwfc/shift-f-*/actions.ndjson"
+      ],
+      "locator": "kind=fault process of every registered fault run",
+      "tokens": [],
+      "words": [
+        "one"
+      ],
+      "rounding": null,
+      "cuts": [
+        "S16"
+      ],
+      "expect": [
+        "lwfc_cell",
+        "lwfc_gw",
+        "lwfc_traffic"
+      ],
+      "display": "kind=fault process of every registered fault run",
+      "source_sha256": {
+        "results/lwfc/shift-f-door-cell-kill-20261201t121312z/actions.ndjson": "dcef84ec31752e88d99f38fc88c6e9326294bccdf9a2e1756d2a44354f8ff1fb",
+        "results/lwfc/shift-f-door-cell-kill-gate-20261201t121616z/actions.ndjson": "607e7cfa14f3fb97d8b3a5d39c3954fd97d48a934c12994a9c2d525195164013",
+        "results/lwfc/shift-f-traffic-stop-20261201t121921z/actions.ndjson": "5ac1f5993b849a90179ce5b479246cc2b5807b7ed22d71a8f1b00e84553554b0",
+        "results/lwfc/shift-f-traffic-kill-20261201t122225z/actions.ndjson": "83872c6de0a87663f809357aff416bda2385eafac9164eefbc12426a74c611a2",
+        "results/lwfc/shift-f-gw-kill-20261201t122530z/actions.ndjson": "f6c6cee4e5682a11edbda7b6b1dda89ffb4180fee2024dec33ca0f2fb13cef16",
+        "results/lwfc/shift-f-stale-vobs-20261201t122835z/actions.ndjson": "45822e3465296a3346523c268b436c66dc98039419b3b09386258b13fd75226f",
+        "results/lwfc/shift-f-door-obstruction-20261201t123139z/actions.ndjson": "804fb1f4d50b48e3d8d2031630693315b867cf0d7428ad88256589be5955a664",
+        "results/lwfc/shift-f-forged-20261201t123444z/actions.ndjson": "89da8d6322067b31a85e025552a8e08dc315ad0d0f120f349348b4f12c939476",
+        "results/lwfc/shift-f-door-cell-kill-20261201t125210z/actions.ndjson": "d8a8dfeaaaa564d3621752e1c12cc4555be8951d8f4ba33a7f0121b56eecf7a5",
+        "results/lwfc/shift-f-door-cell-kill-gate-20261201t125515z/actions.ndjson": "895de5c9ea65ba2301522fdf4952e220a806286949014f82c9aa28b2d1099c33",
+        "results/lwfc/shift-f-traffic-stop-20261201t125819z/actions.ndjson": "c2e03a93d48f80cd6469d6496d062cef997050193d304f961b311da209ae5179",
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/actions.ndjson": "06ea9ecda3723bae0bfa553beec7f56c6de0f1db107065aa7b3eaf5b1b3089c8",
+        "results/lwfc/shift-f-gw-kill-20261201t130428z/actions.ndjson": "4a1132a0dde63f7a685b4a2c0823f24ce2a15ef9217ff403a9134164e2b6a6e1",
+        "results/lwfc/shift-f-stale-vobs-20261201t130733z/actions.ndjson": "05c79d4c8a32af5636d82386cf94fc02728fcf6a4a93077ca7d4b86ea5648e9c",
+        "results/lwfc/shift-f-door-obstruction-20261201t131038z/actions.ndjson": "f744f4cf59723c9b8487a54321cae314e28508a74e632badbfdf2c34c9148e21",
+        "results/lwfc/shift-f-forged-20261201t131342z/actions.ndjson": "758711ee2a964ed0b7ba1d2a2f316a4ec1b5610517a18b0a6fa7fc934a2d79bd"
+      }
+    },
+    {
+      "id": "one_site_day",
+      "clock": "none",
+      "kind": "claim",
+      "sources": [
+        "results/lwfc/README.md"
+      ],
+      "locator": "the scope sentence (line 284 at the build)",
+      "tokens": [],
+      "words": [
+        "one"
+      ],
+      "rounding": null,
+      "cuts": [
+        "S16"
+      ],
+      "expect": true,
+      "display": "the scope sentence (line 284 at the build)",
+      "source_sha256": {
+        "results/lwfc/README.md": "be7542089fa848110262d936add54ad5134862385921d8c6ebde37699a34fd64"
+      }
+    },
+    {
+      "id": "fault_runs_4of4",
+      "clock": "none",
+      "kind": "figure",
+      "sources": [
+        "results/lwfc/README.md",
+        "16 x results/lwfc/shift-f-*/check.json"
+      ],
+      "locator": "checks.orders of every fault run; the report says so (line 106 at the build)",
+      "tokens": [],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S17"
+      ],
+      "expect": true,
+      "display": "checks.orders of every fault run; the report says so (line 106 at the build)",
+      "source_sha256": {
+        "results/lwfc/README.md": "be7542089fa848110262d936add54ad5134862385921d8c6ebde37699a34fd64",
+        "results/lwfc/shift-a-20261201t120305z/check.json": "bd706a5df356e9ee6a0b28b487a295f8d8c46c8e68ce15513aacdb98df11db16",
+        "results/lwfc/shift-f-door-cell-kill-20261201t121312z/check.json": "0de3f7cdf34fe6ede16cbb22adf33e7a3def9dba0ec034055c43021ebffc64db",
+        "results/lwfc/shift-f-door-cell-kill-gate-20261201t121616z/check.json": "86a85f50f52a4ccc7cbd902035f72bc3be25d4186db49596bb203143f630c995",
+        "results/lwfc/shift-f-traffic-stop-20261201t121921z/check.json": "b49642b62fc5e7e326cc6c28d8a663e683a3ffe19d5084e8545eced768a96bf2",
+        "results/lwfc/shift-f-traffic-kill-20261201t122225z/check.json": "b337befe9bfd4ff498e382419df87f0f5783b61822ff5bcb7ae5d7efe4bc3ee4",
+        "results/lwfc/shift-f-gw-kill-20261201t122530z/check.json": "49dd858e7de26e6ba438adfa6c03bf930b4d356da4d4ea505252ecd56fa53145",
+        "results/lwfc/shift-f-stale-vobs-20261201t122835z/check.json": "d5a7b5c7b5c3e047902799e79134f363e14c280f6e82f75b8f287f66a0cf4455",
+        "results/lwfc/shift-f-door-obstruction-20261201t123139z/check.json": "da0a96cc37726f1a99b73dfb0c3be1f5dc02b2d450b7d3f83c0e9156f1c2b7c9",
+        "results/lwfc/shift-f-forged-20261201t123444z/check.json": "2ac7d2a9e67a8a2dc5d07675000c8abe4b212f6ae25bfc34b48587303530fb18",
+        "results/lwfc/shift-a-20261201t124203z/check.json": "24f80762604a97e2c695f7dbc4b1773184401506d3138c34f5f17436dd20591e",
+        "results/lwfc/shift-f-door-cell-kill-20261201t125210z/check.json": "2b0f96540399d9a69d4efb179d8acc7572196dcdd5c20c4a7038f72bffe4d898",
+        "results/lwfc/shift-f-door-cell-kill-gate-20261201t125515z/check.json": "1792727849acc927eb3679d4e873ccb917d3ca0b925326a137eea3b98fe2debe",
+        "results/lwfc/shift-f-traffic-stop-20261201t125819z/check.json": "f4a919aa4d8c9df5e95485a36e99a89a8766667ea707bd8e543ef29001d13c5d",
+        "results/lwfc/shift-f-traffic-kill-20261201t130124z/check.json": "06e8fc9365f1e7791b7ed5ba614acb0b98beb6eec6d892f5bc17d63299bdfa0a",
+        "results/lwfc/shift-f-gw-kill-20261201t130428z/check.json": "758669ef5b91183a4047da7ea55fc4983d298dc69879ff3be05e95a3c3128031",
+        "results/lwfc/shift-f-stale-vobs-20261201t130733z/check.json": "b9529574cc5bdc435efedbf08c2ecef4e072876e3ee59fe5f1f545ffb8b46be6",
+        "results/lwfc/shift-f-door-obstruction-20261201t131038z/check.json": "4895069a5d72aa302ee4110d3eb43e5f071a772b8d217ef0da4aac6d9b3ba8c6",
+        "results/lwfc/shift-f-forged-20261201t131342z/check.json": "02a0e3cd7b22a96db808969569e61681871fd30266e754e13adf3fb35cd22f28"
+      }
+    },
+    {
+      "id": "door_cycle",
+      "clock": "host",
+      "kind": "figure",
+      "sources": [
+        "results/lwfc/shift-a-20261201t124203z/plant.ndjson.gz"
+      ],
+      "locator": "events: door_f sensor and CV2 zone, 246-264 s",
+      "tokens": [],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S17"
+      ],
+      "expect": [
+        [
+          246820,
+          "OPENING"
+        ],
+        [
+          249800,
+          "OPEN"
+        ],
+        [
+          252400,
+          "ef_gate"
+        ],
+        [
+          257120,
+          "ship"
+        ],
+        [
+          260320,
+          "CLOSING"
+        ],
+        [
+          263300,
+          "CLOSED"
+        ]
+      ],
+      "display": "events: door_f sensor and CV2 zone, 246-264 s",
+      "source_sha256": {
+        "results/lwfc/shift-a-20261201t124203z/plant.ndjson.gz": "f35a8188894a2ed566bd50f4c66b5863496947ae2fdcb3ee9bb9520f1ee3b5d9"
+      }
+    },
+    {
+      "id": "c_grants",
+      "clock": "none",
+      "kind": "claim",
+      "sources": [
+        "results/lwfc/README.md"
+      ],
+      "locator": "contains 'QNX grants every motion and handling permission' (line 5 at the build)",
+      "tokens": [],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S2"
+      ],
+      "expect": true,
+      "display": "contains 'QNX grants every motion and handling permission' (line 5 at the build)",
+      "source_sha256": {
+        "results/lwfc/README.md": "be7542089fa848110262d936add54ad5134862385921d8c6ebde37699a34fd64"
+      }
+    },
+    {
+      "id": "c_resmgr",
+      "clock": "none",
+      "kind": "claim",
+      "sources": [
+        "runtime/lwfc/README.md"
+      ],
+      "locator": "line 244 contains 'writes are parsed'",
+      "tokens": [],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S3",
+        "S6"
+      ],
+      "expect": true,
+      "display": "line 244 contains 'writes are parsed'",
+      "source_sha256": {
+        "runtime/lwfc/README.md": "1a499a468cd73833ac06feff671670e84ce22d0fa09db178c1382f160cc3bbd6"
+      }
+    },
+    {
+      "id": "c_corridor",
+      "clock": "none",
+      "kind": "claim",
+      "sources": [
+        "runtime/lwfc/README.md"
+      ],
+      "locator": "line 53 contains 'grants the corridor atomically only when every zone in it is free of conflict'",
+      "tokens": [],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S4"
+      ],
+      "expect": true,
+      "display": "line 53 contains 'grants the corridor atomically only when every zone in it is free of conflict'",
+      "source_sha256": {
+        "runtime/lwfc/README.md": "1a499a468cd73833ac06feff671670e84ce22d0fa09db178c1382f160cc3bbd6"
+      }
+    },
+    {
+      "id": "c_lease_brake",
+      "clock": "none",
+      "kind": "claim",
+      "sources": [
+        "runtime/lwfc/README.md"
+      ],
+      "locator": "line 243 contains \"it sends nothing (the plant's lease runs out)\"",
+      "tokens": [],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S4",
+        "S10"
+      ],
+      "expect": true,
+      "display": "line 243 contains \"it sends nothing (the plant's lease runs out)\"",
+      "source_sha256": {
+        "runtime/lwfc/README.md": "1a499a468cd73833ac06feff671670e84ce22d0fa09db178c1382f160cc3bbd6"
+      }
+    },
+    {
+      "id": "c_timeout",
+      "clock": "none",
+      "kind": "claim",
+      "sources": [
+        "runtime/lwfc/README.md"
+      ],
+      "locator": "line 250 contains 'is preceded by `TimerTimeout` on the SEND and REPLY states'",
+      "tokens": [],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S8"
+      ],
+      "expect": true,
+      "display": "line 250 contains 'is preceded by `TimerTimeout` on the SEND and REPLY states'",
+      "source_sha256": {
+        "runtime/lwfc/README.md": "1a499a468cd73833ac06feff671670e84ce22d0fa09db178c1382f160cc3bbd6"
+      }
+    },
+    {
+      "id": "c_death_pulse",
+      "clock": "none",
+      "kind": "claim",
+      "sources": [
+        "runtime/lwfc/README.md"
+      ],
+      "locator": "line 240 contains 'procmgr_event_notify(PROCMGR_EVENT_PROCESS_DEATH)'",
+      "tokens": [],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S8",
+        "S10"
+      ],
+      "expect": true,
+      "display": "line 240 contains 'procmgr_event_notify(PROCMGR_EVENT_PROCESS_DEATH)'",
+      "source_sha256": {
+        "runtime/lwfc/README.md": "1a499a468cd73833ac06feff671670e84ce22d0fa09db178c1382f160cc3bbd6"
+      }
+    },
+    {
+      "id": "c_journal_first",
+      "clock": "none",
+      "kind": "claim",
+      "sources": [
+        "runtime/lwfc/README.md"
+      ],
+      "locator": "line 241 contains 'every record is written before the reply it covers'",
+      "tokens": [],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S5",
+        "S8",
+        "S11"
+      ],
+      "expect": true,
+      "display": "line 241 contains 'every record is written before the reply it covers'",
+      "source_sha256": {
+        "runtime/lwfc/README.md": "1a499a468cd73833ac06feff671670e84ce22d0fa09db178c1382f160cc3bbd6"
+      }
+    },
+    {
+      "id": "c_registered_senders",
+      "clock": "none",
+      "kind": "claim",
+      "sources": [
+        "runtime/lwfc/README.md"
+      ],
+      "locator": "line 248 contains \"the sender's pid is the one the roster registered for that role\"",
+      "tokens": [],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S13"
+      ],
+      "expect": true,
+      "display": "line 248 contains \"the sender's pid is the one the roster registered for that role\"",
+      "source_sha256": {
+        "runtime/lwfc/README.md": "1a499a468cd73833ac06feff671670e84ce22d0fa09db178c1382f160cc3bbd6"
+      }
+    },
+    {
+      "id": "c_abilities",
+      "clock": "none",
+      "kind": "claim",
+      "sources": [
+        "runtime/lwfc/README.md"
+      ],
+      "locator": "line 252 contains 'locks its abilities'",
+      "tokens": [],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S13"
+      ],
+      "expect": true,
+      "display": "line 252 contains 'locks its abilities'",
+      "source_sha256": {
+        "runtime/lwfc/README.md": "1a499a468cd73833ac06feff671670e84ce22d0fa09db178c1382f160cc3bbd6"
+      }
+    },
+    {
+      "id": "c_not_hard_rt",
+      "clock": "none",
+      "kind": "claim",
+      "sources": [
+        "results/lwfc/README.md"
+      ],
+      "locator": "contains 'Timing is not hard real time' (line 281 at the build)",
+      "tokens": [],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S16"
+      ],
+      "expect": true,
+      "display": "contains 'Timing is not hard real time' (line 281 at the build)",
+      "source_sha256": {
+        "results/lwfc/README.md": "be7542089fa848110262d936add54ad5134862385921d8c6ebde37699a34fd64"
+      }
+    },
+    {
+      "id": "c_ai",
+      "clock": "none",
+      "kind": "claim",
+      "sources": [
+        "submission/ENTRY.md"
+      ],
+      "locator": "contains 'assisted implementation, experiments and documentation' (line 159 at the build)",
+      "tokens": [],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S15"
+      ],
+      "expect": true,
+      "display": "contains 'assisted implementation, experiments and documentation' (line 159 at the build)",
+      "source_sha256": {
+        "submission/ENTRY.md": "c53ea2d0357099d71eb3270f78e9eb649cda109ef0bc4db7e5ae0f91c6ece6be"
+      }
+    },
+    {
+      "id": "c_gate",
+      "clock": "none",
+      "kind": "claim",
+      "sources": [
+        "runtime/lwfc/README.md"
+      ],
+      "locator": "line 66 contains 'The manager grants it only when the door reports OPEN_LOCKED'",
+      "tokens": [],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S17"
+      ],
+      "expect": true,
+      "display": "line 66 contains 'The manager grants it only when the door reports OPEN_LOCKED'",
+      "source_sha256": {
+        "runtime/lwfc/README.md": "1a499a468cd73833ac06feff671670e84ce22d0fa09db178c1382f160cc3bbd6"
+      }
+    },
+    {
+      "id": "c_supervised_set",
+      "clock": "none",
+      "kind": "claim",
+      "sources": [
+        "results/lwfc/README.md"
+      ],
+      "locator": "contains 'from one supervised QNX process set' (line 5 at the build)",
+      "tokens": [],
+      "words": [
+        "one"
+      ],
+      "rounding": null,
+      "cuts": [
+        "S17"
+      ],
+      "expect": true,
+      "display": "contains 'from one supervised QNX process set' (line 5 at the build)",
+      "source_sha256": {
+        "results/lwfc/README.md": "be7542089fa848110262d936add54ad5134862385921d8c6ebde37699a34fd64"
+      }
+    },
+    {
+      "id": "c_control_room",
+      "clock": "none",
+      "kind": "claim",
+      "sources": [
+        "submission/ENTRY.md"
+      ],
+      "locator": "contains 'the factory control room' (line 40 at the build)",
+      "tokens": [],
+      "words": [
+        "one"
+      ],
+      "rounding": null,
+      "cuts": [
+        "S17"
+      ],
+      "expect": true,
+      "display": "contains 'the factory control room' (line 40 at the build)",
+      "source_sha256": {
+        "submission/ENTRY.md": "c53ea2d0357099d71eb3270f78e9eb649cda109ef0bc4db7e5ae0f91c6ece6be"
+      }
+    },
+    {
+      "id": "code_resmgr_attach",
+      "clock": "none",
+      "kind": "reference",
+      "sources": [
+        "runtime/lwfc/lwfc_statusd.cpp"
+      ],
+      "locator": "line 229 contains 'resmgr_attach(dpp, &rattr, kPaths[k], _FTYPE_ANY, 0, &connect_funcs, &io_funcs, &attrs[k])'",
+      "tokens": [],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S3",
+        "S8"
+      ],
+      "expect": true,
+      "display": "line 229 contains 'resmgr_attach(dpp, &rattr, kPaths[k], _FTYPE_ANY, 0, &connect_funcs, &io_funcs, &attrs[k])'",
+      "source_sha256": {
+        "runtime/lwfc/lwfc_statusd.cpp": "a63e5b57e8fb39ca941772eeb2ce89245cb01effddfb9695b028996511c926f6"
+      }
+    },
+    {
+      "id": "code_timertimeout",
+      "clock": "none",
+      "kind": "reference",
+      "sources": [
+        "include/lwfc/qnx/qnx.hpp"
+      ],
+      "locator": "line 369 contains 'TimerTimeout(CLOCK_MONOTONIC, _NTO_TIMEOUT_SEND | _NTO_TIMEOUT_REPLY, nullptr, &timeout_ns, nullptr)'",
+      "tokens": [],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S8"
+      ],
+      "expect": true,
+      "display": "line 369 contains 'TimerTimeout(CLOCK_MONOTONIC, _NTO_TIMEOUT_SEND | _NTO_TIMEOUT_REPLY, nullptr, &timeout_ns, nullptr)'",
+      "source_sha256": {
+        "include/lwfc/qnx/qnx.hpp": "bbc726918471eab406bc69ad1436e49bab6da8b5526da4f9624153e2a20cdf5f"
+      }
+    },
+    {
+      "id": "code_msgsend",
+      "clock": "none",
+      "kind": "reference",
+      "sources": [
+        "include/lwfc/qnx/qnx.hpp"
+      ],
+      "locator": "line 375 contains 'long rc = MsgSend(coid_, msg, bytes, reply, reply_bytes);'",
+      "tokens": [],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S8"
+      ],
+      "expect": true,
+      "display": "line 375 contains 'long rc = MsgSend(coid_, msg, bytes, reply, reply_bytes);'",
+      "source_sha256": {
+        "include/lwfc/qnx/qnx.hpp": "bbc726918471eab406bc69ad1436e49bab6da8b5526da4f9624153e2a20cdf5f"
+      }
+    },
+    {
+      "id": "code_pulse_init",
+      "clock": "none",
+      "kind": "reference",
+      "sources": [
+        "include/lwfc/qnx/qnx.hpp"
+      ],
+      "locator": "line 281 contains 'SIGEV_PULSE_INIT'",
+      "tokens": [],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S6"
+      ],
+      "expect": true,
+      "display": "line 281 contains 'SIGEV_PULSE_INIT'",
+      "source_sha256": {
+        "include/lwfc/qnx/qnx.hpp": "bbc726918471eab406bc69ad1436e49bab6da8b5526da4f9624153e2a20cdf5f"
+      }
+    },
+    {
+      "id": "code_timer_create",
+      "clock": "none",
+      "kind": "reference",
+      "sources": [
+        "include/lwfc/qnx/qnx.hpp"
+      ],
+      "locator": "line 282 contains 'timer_create(CLOCK_MONOTONIC'",
+      "tokens": [],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S6"
+      ],
+      "expect": true,
+      "display": "line 282 contains 'timer_create(CLOCK_MONOTONIC'",
+      "source_sha256": {
+        "include/lwfc/qnx/qnx.hpp": "bbc726918471eab406bc69ad1436e49bab6da8b5526da4f9624153e2a20cdf5f"
+      }
+    },
+    {
+      "id": "code_name_attach",
+      "clock": "none",
+      "kind": "reference",
+      "sources": [
+        "include/lwfc/qnx/qnx.hpp"
+      ],
+      "locator": "line 248 contains 'name_attach'",
+      "tokens": [],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S8"
+      ],
+      "expect": true,
+      "display": "line 248 contains 'name_attach'",
+      "source_sha256": {
+        "include/lwfc/qnx/qnx.hpp": "bbc726918471eab406bc69ad1436e49bab6da8b5526da4f9624153e2a20cdf5f"
+      }
+    },
+    {
+      "id": "code_name_open",
+      "clock": "none",
+      "kind": "reference",
+      "sources": [
+        "include/lwfc/qnx/qnx.hpp"
+      ],
+      "locator": "line 346 contains 'name_open'",
+      "tokens": [],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S8"
+      ],
+      "expect": true,
+      "display": "line 346 contains 'name_open'",
+      "source_sha256": {
+        "include/lwfc/qnx/qnx.hpp": "bbc726918471eab406bc69ad1436e49bab6da8b5526da4f9624153e2a20cdf5f"
+      }
+    },
+    {
+      "id": "code_slog2",
+      "clock": "none",
+      "kind": "reference",
+      "sources": [
+        "include/lwfc/qnx/qnx.hpp"
+      ],
+      "locator": "line 115 contains 'slog2_register'",
+      "tokens": [],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S8"
+      ],
+      "expect": true,
+      "display": "line 115 contains 'slog2_register'",
+      "source_sha256": {
+        "include/lwfc/qnx/qnx.hpp": "bbc726918471eab406bc69ad1436e49bab6da8b5526da4f9624153e2a20cdf5f"
+      }
+    },
+    {
+      "id": "code_death_notify",
+      "clock": "none",
+      "kind": "reference",
+      "sources": [
+        "runtime/lwfc/lwfc_super.cpp"
+      ],
+      "locator": "line 168 contains 'procmgr_event_notify(PROCMGR_EVENT_PROCESS_DEATH'",
+      "tokens": [],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S8",
+        "S10"
+      ],
+      "expect": true,
+      "display": "line 168 contains 'procmgr_event_notify(PROCMGR_EVENT_PROCESS_DEATH'",
+      "source_sha256": {
+        "runtime/lwfc/lwfc_super.cpp": "a7d8229f885872708e76f5edeedc044be87d6c9f0a9aaf7a7478418d00666f88"
+      }
+    },
+    {
+      "id": "code_ability",
+      "clock": "none",
+      "kind": "reference",
+      "sources": [
+        "runtime/lwfc/lwfc_super.cpp"
+      ],
+      "locator": "line 186 contains 'procmgr_ability'",
+      "tokens": [],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S8"
+      ],
+      "expect": true,
+      "display": "line 186 contains 'procmgr_ability'",
+      "source_sha256": {
+        "runtime/lwfc/lwfc_super.cpp": "a7d8229f885872708e76f5edeedc044be87d6c9f0a9aaf7a7478418d00666f88"
+      }
+    },
+    {
+      "id": "code_spawn",
+      "clock": "none",
+      "kind": "reference",
+      "sources": [
+        "runtime/lwfc/lwfc_super.cpp"
+      ],
+      "locator": "line 275 contains 'posix_spawn'",
+      "tokens": [],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S8"
+      ],
+      "expect": true,
+      "display": "line 275 contains 'posix_spawn'",
+      "source_sha256": {
+        "runtime/lwfc/lwfc_super.cpp": "a7d8229f885872708e76f5edeedc044be87d6c9f0a9aaf7a7478418d00666f88"
+      }
+    },
+    {
+      "id": "code_fdatasync",
+      "clock": "none",
+      "kind": "reference",
+      "sources": [
+        "runtime/lwfc/lwfc_traffic.cpp"
+      ],
+      "locator": "line 126 contains 'fdatasync'",
+      "tokens": [],
+      "words": [],
+      "rounding": null,
+      "cuts": [
+        "S8"
+      ],
+      "expect": true,
+      "display": "line 126 contains 'fdatasync'",
+      "source_sha256": {
+        "runtime/lwfc/lwfc_traffic.cpp": "eb4fb7efd2c7e8ba51416ae54cfdae4618cf8343121d5dc31bb7e87ce686e9c0"
+      }
+    }
+  ]
+}

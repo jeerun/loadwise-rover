@@ -13,7 +13,14 @@ LoadWise Factory Control (LWFC) runs the Transfer Court factory: five vehicles, 
 - the UDP gateway `lwfc_gw` (15);
 - the `/dev/lwfc` resource manager `lwfc_statusd` (10).
 
-The Windows host runs a kinematic plant that moves the vehicles and machines only while the guest's leases last. A separate checker judges each run from records kept on the host and replays the guest's journal bit for bit.
+The Windows host runs a kinematic plant that moves the vehicles and machines only while the guest's leases last. A separate checker judges each run from records kept on the host and replays the guest's journal bit for bit. A 2:50 English film follows three registered batch-2 runs: the orders, leases and ESTOP of the shift-a run, then a `kill -9` of the traffic manager and its respawn in the traffic-kill run of shift-f, and the forged frames of another shift-f run, followed by the independent check with the batch-1 FAIL. Every QNX frame in it is recorded guest output, and every figure it shows or speaks is bound to its file. Two narrated lines say more than the code: `lwfc_statusd`, the resource manager, serves any local process that its file modes allow and runs each request at that client's priority, and only `lwfc_traffic` and the cells check senders against `lwfc_super`'s roster ([known limits of the film](../results/lwfc/film/README.md#known-limits-kept-in-the-film)). [LoadWise Factory Control film](LoadWise-Factory-Control.mp4) · [English captions](LoadWise-Factory-Control.srt) · [How it was made and checked](../results/lwfc/film/README.md)
+
+<details>
+<summary>Earlier text of the film sentence (December 1, before the independent review of the film)</summary>
+
+A 2:50 English film follows one registered batch-2 shift from orders to ESTOP, a `kill -9` of the traffic manager and its respawn, and the independent check with the batch-1 FAIL; every QNX frame in it is recorded guest output, and every figure it shows or speaks is bound to its file.
+
+</details>
 
 ### Registered results, December 1, 2026
 
@@ -130,7 +137,14 @@ QNX decides how fast the same cargo robot can take a turn when its load moves up
 
 **Watch the QNX governor.** In the opening warehouse view, the raised-offset rover requests 3.15 m/s. Native QNX command 235 approves 0.99049 m/s. Gazebo measures 0.99282 m/s at that instant. The page replays the physical trial and lets the reviewer inspect the target and the host's original records. [Open the recorded decision](LoadWise-Rover.html#cargo/warehouse) · [Judge's evidence guide](../docs/JUDGES.md)
 
-**Video for review.** In the 166-second English film, 0:30–0:40 shows the QNX guest running compiled code. At 0:40–1:12 the matched native trials compare payload policies. At 1:22–1:40 a reply-blocked client times out on QNX, then a separate experiment shows the host braking when the native producer is stopped. The owner will supply the public YouTube URL at release. [Core Trials](Core-Trials.mp4) · [English captions](Core-Trials.srt) · [Shot sources](../results/core-film/README.md)
+**Video for review.** In the 166-second English film, 0:30–0:40 shows the QNX guest running compiled code. At 0:40–1:12 the matched native trials compare payload policies. At 1:22–1:40 a reply-blocked client times out on QNX, then a separate experiment shows the host braking when the native producer is stopped. The owner will supply the public YouTube URL at release. [Core Trials](Core-Trials.mp4) · [English captions](Core-Trials.srt) · [Shot sources](../results/core-film/README.md) Beside it, the 2:50 LWFC film shows three registered LWFC runs on QNX 8.0 from recorded guest output; which film is the one for review is the owner's choice. [LoadWise Factory Control](LoadWise-Factory-Control.mp4) · [English captions](LoadWise-Factory-Control.srt) · [Film record](../results/lwfc/film/README.md)
+
+<details>
+<summary>Earlier text of the LWFC film sentence above (December 1, before the independent review of the film)</summary>
+
+Beside it, the 2:50 LWFC film shows the registered factory shift on QNX 8.0 from recorded guest output; which film is the one for review is the owner's choice.
+
+</details>
 
 **Try a second decision.** Change the declared rack in **Compare loads** to see how the benefit varies across the three paired trial blocks. The same guest also approves steering and speed from an RTX-generated proposal in a separate Isaac Sim short bend. [Payload comparison](LoadWise-Rover.html#cargo/loads) · [GPU proposal and native reply](../results/gpu-proposal/audit.json)
 
