@@ -668,6 +668,17 @@ def expanded_assets(archive,prefix=""):
                         studio_code+=tuple(curves+name for name in ("turns.json","travel.json.gz",
                             "LoadWise-factory-run.mp4","factory-run-capture.json","factory-run-poster.jpg",
                             "tracked-corner.jpg","onboard-pair.jpg","optics-capture.json"))
+                        if b"judge_factory_environment" in archive.read(prefix+"scripts/stage_judge_site.py"):
+                            studio_code+=("scripts/judge_factory_environment.py","operator_ui/static/fleet_factory_architecture.js",
+                                          "operator_ui/static/fleet_floor_atlas.js","operator_ui/static/fleet_environment.js",
+                                          "operator_ui/static/factory-environment.min.js","operator_ui/static/factory-environment-build.json",
+                                          "operator_ui/check_factory_environment.mjs","operator_ui/check_factory_environment_film.mjs",
+                                          "operator_ui/fleet_review_clock.mjs")
+                            scenery="results/endurance-review/twin-mobile-pick/factory-environment/"
+                            studio_code+=tuple(scenery+name for name in ("baseline.json","candidate.json",
+                                "factory-run-capture.json","factory-run-poster.jpg","LoadWise-factory-floor.mp4"))
+                            studio_code+=tuple(scenery+version+"-"+view+".jpg" for version in ("baseline","candidate")
+                                               for view in ("map-desktop","map-touch","fronts","tracking"))
         if b"fleet_shift_log.js" in archive.read(prefix+"operator_ui/export_fleet_orders.py"):
             studio_code+=("operator_ui/static/fleet_shift_log.js",)
         if b"First-Delivery.html" in archive.read(prefix+"operator_ui/static/fleet_orders_intro.html"):

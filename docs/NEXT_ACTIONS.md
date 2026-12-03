@@ -1,6 +1,6 @@
 # Next executable work
 
-Have a first-time operator run the two-forklift shift on a physical phone. Ask them to identify the first arrival using both cameras and unload that truck while the other delivery continues. Record the device, browser and any missed control. [Start the paired shift](https://jeerun.github.io/loadwise-rover/submission/Run-Forklifts.html)
+Have a first-time operator open the factory on a physical phone, find Packing from the whole map and zoom into the handoff berth. In the two-forklift shift, ask them to identify the first arrival using the cameras and unload that truck while the other delivery continues. Record the device, browser and any missed control. [Start the paired shift](https://jeerun.github.io/loadwise-rover/submission/Run-Forklifts.html)
 
 During a first-time judge walkthrough, ask the operator to find which input made the QNX guest withhold the route. Observe whether they distinguish the age of the dispatch input from the guest’s processing time and from vehicle motion. [Route comparison](../submission/Shift-Review.html?view=route-check)
 

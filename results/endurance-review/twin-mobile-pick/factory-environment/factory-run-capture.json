@@ -1,0 +1,347 @@
+{
+  "schema": "loadwise-factory-environment-film/1",
+  "file": "LoadWise-factory-floor.mp4",
+  "manifest_sha256": "459fd465f39842fc07f86f937c64b41a6f5c28056ad16cb78531212d96a196b5",
+  "source_document": "submission/Run-Forklifts.html",
+  "sha256": "995850d5ca64ad33e9cffb1b32ceb830d0fcf36ca0b7c1846cf20af2801a7312",
+  "bytes": 10689423,
+  "poster": "factory-run-poster.jpg",
+  "poster_sha256": "969b3b7f3241df109bbc1c3fd780b604eab5ff4d8d5a9611a1d25d11d9b95b74",
+  "native_run": "square-dispatch-4f26b7cb870805aa",
+  "route_evidence": {
+    "path": "results/endurance-v2/square-dispatch/wire.json.gz",
+    "sha256": "3231d8a24ec4d365f04b7ed45673026bbadcfe11ec484b495a56b4e1b98b97bc",
+    "sequences": [
+      99,
+      65
+    ]
+  },
+  "browser": "Chrome/158.0.8127.108",
+  "codec": "h264",
+  "dimensions": [
+    1600,
+    900
+  ],
+  "duration_s": 16.405,
+  "actual_frames": 1196,
+  "frame_rate": "Variable rate; retains Chrome compositor timestamps rounded to milliseconds",
+  "mean_compositor_fps": 72.84612693517859,
+  "interval_p50_ms": 13,
+  "interval_p95_ms": 24,
+  "time_basis": "Browser fleet at 1x throughout the film; native QNX route decisions were recorded separately",
+  "samples": [
+    {
+      "view": "map",
+      "seek_s": 1.0960941314697266,
+      "source_frame_ms": 1097,
+      "source_jpeg_sha256": "3e187bdbffa2a17025af003730e22f6154137e7726826b06ddd33314b86a299b",
+      "decoded_jpeg_sha256": "c39b7452585578c56a38a68928bf42c665254629986bc604894e621f7f8c4803"
+    },
+    {
+      "view": "section",
+      "seek_s": 4.230029106140137,
+      "source_frame_ms": 4240,
+      "source_jpeg_sha256": "aaba599b7dc7cd816f1f0aa8430889a9db595e5d85d2847dde37de6a7071f0ff",
+      "decoded_jpeg_sha256": "b62bbb43c3624bc8148233132ca55c535c4377293b0cbd2920390caf5d2382a1"
+    },
+    {
+      "view": "poster",
+      "seek_s": 7.741623020172119,
+      "source_frame_ms": 7747,
+      "source_jpeg_sha256": "266a47ca0ceb83ae7b3574062c7d5a6ccb176ec1d2cb9aa5b220ec41461ee7d6",
+      "decoded_jpeg_sha256": "969b3b7f3241df109bbc1c3fd780b604eab5ff4d8d5a9611a1d25d11d9b95b74"
+    },
+    {
+      "view": "fronts",
+      "seek_s": 13.326108932495117,
+      "source_frame_ms": 13330,
+      "source_jpeg_sha256": "e84f8e916e65815d86566194cd6aade6d3d33ebcb97be7a66a769b4a5b5db6e9",
+      "decoded_jpeg_sha256": "d7b69dbfcdf2a02cf837ce07e05bec9fd0c9d012bacea21000c629f6140e79ed"
+    }
+  ],
+  "marks": [
+    {
+      "name": "Whole factory · two deliveries",
+      "s": {
+        "t": 4.820699999999998,
+        "rate": 1,
+        "rows": [
+          {
+            "seq": 99,
+            "id": 1
+          },
+          {
+            "seq": 65,
+            "id": 2
+          }
+        ],
+        "trucks": [
+          {
+            "id": "forklift",
+            "xy": [
+              49.5,
+              16.0163641964
+            ],
+            "state": "Moving"
+          },
+          {
+            "id": "forklift-2",
+            "xy": [
+              36.6,
+              16.0614314956
+            ],
+            "state": "Moving"
+          }
+        ],
+        "inventory": [],
+        "view": {
+          "mode": "orbit",
+          "section": null,
+          "section_anchor": null,
+          "projection": "map",
+          "large": false,
+          "environment": "industrial-floor/1",
+          "motion_source": "browser kinematics",
+          "native_source": "square-dispatch-4f26b7cb870805aa",
+          "wire": [
+            "LWSQ1 square-dispatch-4f26b7cb870805aa 3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803 99 forklift pack shipping 1 0 00000000000000000000000000000000",
+            "LWSQ1 C square-dispatch-4f26b7cb870805aa 99 ADMIT ADMITTED 33.420000000000002 0.37 6 pack hi_d lo_d lo_east east_s ship 4174",
+            "LWSQ1 square-dispatch-4f26b7cb870805aa 3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803 65 forklift store packing 1 0 00000000000000000000000000000000",
+            "LWSQ1 C square-dispatch-4f26b7cb870805aa 65 ADMIT ADMITTED 17.539999999999999 0.27000000000000002 6 store hi_a hi_ej hi_b hi_d pack 2663"
+          ],
+          "cameras": []
+        }
+      },
+      "video_s": 0.09609413146972656
+    },
+    {
+      "name": "Packing D · section map",
+      "s": {
+        "t": 7.988399999999989,
+        "rate": 1,
+        "rows": [
+          {
+            "seq": 99,
+            "id": 1
+          },
+          {
+            "seq": 65,
+            "id": 2
+          }
+        ],
+        "trucks": [
+          {
+            "id": "forklift",
+            "xy": [
+              49.5,
+              13.363688448275871
+            ],
+            "state": "Moving"
+          },
+          {
+            "id": "forklift-2",
+            "xy": [
+              36.624211566788155,
+              14.041607723326884
+            ],
+            "state": "Moving"
+          }
+        ],
+        "inventory": [],
+        "view": {
+          "mode": "orbit",
+          "section": "D",
+          "section_anchor": [
+            49.5,
+            25.4
+          ],
+          "projection": "map",
+          "large": false,
+          "environment": "industrial-floor/1",
+          "motion_source": "browser kinematics",
+          "native_source": "square-dispatch-4f26b7cb870805aa",
+          "wire": [
+            "LWSQ1 square-dispatch-4f26b7cb870805aa 3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803 99 forklift pack shipping 1 0 00000000000000000000000000000000",
+            "LWSQ1 C square-dispatch-4f26b7cb870805aa 99 ADMIT ADMITTED 33.420000000000002 0.37 6 pack hi_d lo_d lo_east east_s ship 4174",
+            "LWSQ1 square-dispatch-4f26b7cb870805aa 3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803 65 forklift store packing 1 0 00000000000000000000000000000000",
+            "LWSQ1 C square-dispatch-4f26b7cb870805aa 65 ADMIT ADMITTED 17.539999999999999 0.27000000000000002 6 store hi_a hi_ej hi_b hi_d pack 2663"
+          ],
+          "cameras": []
+        }
+      },
+      "video_s": 3.2300291061401367
+    },
+    {
+      "name": "Forklift 01 · exterior tracking",
+      "s": {
+        "t": 11.453599999999948,
+        "rate": 1,
+        "rows": [
+          {
+            "seq": 99,
+            "id": 1
+          },
+          {
+            "seq": 65,
+            "id": 2
+          }
+        ],
+        "trucks": [
+          {
+            "id": "forklift",
+            "xy": [
+              49.85575470885496,
+              10.928265498652653
+            ],
+            "state": "Moving"
+          },
+          {
+            "id": "forklift-2",
+            "xy": [
+              38.67481718324084,
+              13.8
+            ],
+            "state": "Moving"
+          }
+        ],
+        "inventory": [],
+        "view": {
+          "mode": "orbit",
+          "section": "D",
+          "section_anchor": [
+            49.5,
+            25.4
+          ],
+          "projection": "tracking",
+          "large": true,
+          "environment": "industrial-floor/1",
+          "motion_source": "browser kinematics",
+          "native_source": "square-dispatch-4f26b7cb870805aa",
+          "wire": [
+            "LWSQ1 square-dispatch-4f26b7cb870805aa 3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803 99 forklift pack shipping 1 0 00000000000000000000000000000000",
+            "LWSQ1 C square-dispatch-4f26b7cb870805aa 99 ADMIT ADMITTED 33.420000000000002 0.37 6 pack hi_d lo_d lo_east east_s ship 4174",
+            "LWSQ1 square-dispatch-4f26b7cb870805aa 3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803 65 forklift store packing 1 0 00000000000000000000000000000000",
+            "LWSQ1 C square-dispatch-4f26b7cb870805aa 65 ADMIT ADMITTED 17.539999999999999 0.27000000000000002 6 store hi_a hi_ej hi_b hi_d pack 2663"
+          ],
+          "cameras": [
+            {
+              "vehicle": "forklift",
+              "elapsed_s": 11.418899999999947,
+              "xy_m": [
+                49.83797302193253,
+                10.93727242730067
+              ],
+              "eye_m": [
+                47.63366429934959,
+                9.75299571259482,
+                0.96
+              ],
+              "forward": [
+                0.8808047661183012,
+                0.4405280272169368,
+                -0.17354544424916096
+              ]
+            }
+          ]
+        }
+      },
+      "video_s": 6.641623020172119
+    },
+    {
+      "name": "Onboard · both working vehicles",
+      "s": {
+        "t": 16.806399999999908,
+        "rate": 1,
+        "rows": [
+          {
+            "seq": 99,
+            "id": 1
+          },
+          {
+            "seq": 65,
+            "id": 2
+          }
+        ],
+        "trucks": [
+          {
+            "id": "forklift",
+            "xy": [
+              54.388432375081436,
+              10.85
+            ],
+            "state": "Moving"
+          },
+          {
+            "id": "forklift-2",
+            "xy": [
+              43.65292118324081,
+              13.8
+            ],
+            "state": "Moving"
+          }
+        ],
+        "inventory": [],
+        "view": {
+          "mode": "orbit",
+          "section": "D",
+          "section_anchor": [
+            49.5,
+            25.4
+          ],
+          "projection": "fronts",
+          "large": false,
+          "environment": "industrial-floor/1",
+          "motion_source": "browser kinematics",
+          "native_source": "square-dispatch-4f26b7cb870805aa",
+          "wire": [
+            "LWSQ1 square-dispatch-4f26b7cb870805aa 3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803 99 forklift pack shipping 1 0 00000000000000000000000000000000",
+            "LWSQ1 C square-dispatch-4f26b7cb870805aa 99 ADMIT ADMITTED 33.420000000000002 0.37 6 pack hi_d lo_d lo_east east_s ship 4174",
+            "LWSQ1 square-dispatch-4f26b7cb870805aa 3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803 65 forklift store packing 1 0 00000000000000000000000000000000",
+            "LWSQ1 C square-dispatch-4f26b7cb870805aa 65 ADMIT ADMITTED 17.539999999999999 0.27000000000000002 6 store hi_a hi_ej hi_b hi_d pack 2663"
+          ],
+          "cameras": [
+            {
+              "vehicle": "forklift",
+              "elapsed_s": 16.692699999999906,
+              "xy_m": [
+                54.282691375081434,
+                10.85
+              ],
+              "eye_m": [
+                54.562691375081435,
+                10.85,
+                0.916
+              ],
+              "forward": [
+                0.9781476007338057,
+                0,
+                -0.20791169081775931
+              ]
+            },
+            {
+              "vehicle": "forklift-2",
+              "elapsed_s": 16.692699999999906,
+              "xy_m": [
+                43.547180183240805,
+                13.8
+              ],
+              "eye_m": [
+                43.827180183240806,
+                13.8,
+                0.916
+              ],
+              "forward": [
+                0.9781476007338057,
+                0,
+                -0.20791169081775931
+              ]
+            }
+          ]
+        }
+      },
+      "video_s": 12.326108932495117
+    }
+  ],
+  "environment_sha256": "3dc8e8da29beaacef6708f526b0fcf07593ef32a44e3581e8fc7fe8e17b3262c",
+  "drive_application_sha256": "cb9829277b978368011c5970bc420c1a94d2b029e155be74b11c58d24392aa94"
+}

@@ -45,7 +45,8 @@
     const text=(s,x,y,size,col) => {
       ctx.fillStyle=col;ctx.font="700 "+size+"px Arial";ctx.fillText(s,x,y);
     };
-    for (const [i,letter,label,sub] of [[0,"F","DISPATCH","EAST DOCK"],[1,"D","PACKING","COURT ENTRY"],[2,"F","SHIPPING","EAST ENTRY"]]) {
+    for (const [i,letter,sub] of [[0,"F","EAST DOCK"],[1,"D","COURT ENTRY"],[2,"F","EAST ENTRY"]]) {
+      const label=site.departments.find(department=>department.id===letter).name.toUpperCase();
       ctx.save();ctx.translate(0,i*256);
       ctx.fillStyle="#294746";ctx.fillRect(0,0,1024,256);
       ctx.fillStyle="#b97e41";ctx.fillRect(0,0,17,256);ctx.fillRect(243,38,4,181);

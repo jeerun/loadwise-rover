@@ -32,8 +32,8 @@
       "sha256": "aeba046fcd7c0d1f985d16c500522a9eab27f4fa043953c57d23e11d343c0c35"
     },
     "index.html": {
-      "bytes": 8967,
-      "sha256": "e0781b208575c900c43a553a0e77515dd5952fac04f25fb1e2a817816a2daf75"
+      "bytes": 9016,
+      "sha256": "9f7440488ea5c0564c3bffa5cdeff9ac78d1315b92bf22648f3b52edb3e99eb7"
     },
     "operator_ui/check_factory_control.mjs": {
       "bytes": 42621,
@@ -1304,8 +1304,8 @@
       "sha256": "447be9c41d4b2103cf973e64ca2352f8e95f22155532e1728c57524ff02458b9"
     },
     "submission/Fleet-Orders.html": {
-      "bytes": 196567,
-      "sha256": "27f0e0d0f57c4720b1e5498d94be31fae74cb3a7fceb730faca9c9ffe121ccdd"
+      "bytes": 192830,
+      "sha256": "23e6d4411c64334a9e20e9f02a381bca135ca0d070c9c0f51db61ad3448449e8"
     },
     "submission/Forklift-Replay.html": {
       "bytes": 6328,
@@ -1360,8 +1360,8 @@
       "sha256": "6028640169f386165c3a30b72576de645d7201b8f9b4c61d84f9981088fc568d"
     },
     "submission/Run-Forklifts.html": {
-      "bytes": 4836,
-      "sha256": "4764c42ad4efea8367342d972038f932802aaeddf1332af750f053a5b9b549a6"
+      "bytes": 5011,
+      "sha256": "ae18e8ac109eea3aca0b1370b47a2a03fe80eef61cae33d1ebfc539f2c12f4ac"
     },
     "submission/Scout-Factory.html": {
       "bytes": 6321,
@@ -1403,6 +1403,10 @@
       "bytes": 59575,
       "sha256": "57f26c29f6cb0932953b8b6950cf2c7421d4f56902716df07e676a280f2dad73"
     },
+    "submission/factory-environment.min.js": {
+      "bytes": 22363,
+      "sha256": "3dc8e8da29beaacef6708f526b0fcf07593ef32a44e3581e8fc7fe8e17b3262c"
+    },
     "submission/factory-freight.js": {
       "bytes": 61294,
       "sha256": "a00cfab9ec8c0eca7396cc6411aae16831181cae659568811319c5acf2a0c572"
@@ -1411,9 +1415,21 @@
       "bytes": 55159,
       "sha256": "9523e0d9cecfb78ee04edcca8e66d524df7e0476baf3fd7c6429bb696778d535"
     },
+    "submission/forklift-drive-edition.json": {
+      "bytes": 4618,
+      "sha256": "df702785df8530297b21905d645f4821116f8a699c870c429a3fbfec7eeec4d8"
+    },
+    "submission/forklift-drive.min.js": {
+      "bytes": 17450,
+      "sha256": "364604d2778c31d29e8d13aeb235d75aa7bf28e77c35011ec97fee2f846a88cb"
+    },
     "submission/index.html": {
       "bytes": 6321,
       "sha256": "533b0af9562921a72850426a1ab1d0c4075f7b21e0f39483e0b0fc59e982d3c7"
+    },
+    "submission/open-fleet.js": {
+      "bytes": 5253,
+      "sha256": "96e1ea8d85dbb55f163f6c826de37e725987dd7379c5e76b6579422dd4928238"
     },
     "submission/page-data/52bf2edc20714b1d287b2e7d911a3bcf36947f0d3b2426f3bc001428d683bdd2.bin": {
       "bytes": 1600149,
@@ -1440,12 +1456,12 @@
       "sha256": "974892ded6afe03edbbb7c53c13e624aced0ec1b526f2fd28b5b4374d649a477"
     },
     "submission/paired-dispatch.js": {
-      "bytes": 8290,
-      "sha256": "f43c871277300271310e6a16a35ef645de5f613047ab691c45f1322a14997efd"
+      "bytes": 9328,
+      "sha256": "440b3cba6d465121b83bb07cea4f8c898193fca98e158bb2d9463c47b6eeee08"
     },
     "submission/paired-optics.min.js": {
-      "bytes": 26086,
-      "sha256": "2a8139b6734b205d6cfd305e75236e3cbc0165ad27da7e2060f9740069fc8dc1"
+      "bytes": 26511,
+      "sha256": "722f03e69293a6235bfa803a7753ba6feea435800c5541b63d6b4c1f01596c65"
     }
   },
   "shared_page_application_sha256": {
@@ -1470,6 +1486,8 @@
   "pallet_fleet_sha256": "5f81b6358554a6404dc9218ae35805a5bacf5ccf142411bfb5bce814aaeae554",
   "pallet_rack_camera_sha256": "4eba6dfb196400100ffabaa6d9ac2873d19bff31ab3b64da190a717c3abbb326",
   "fleet_orders_application_sha256": "9c05b1c744a25503022dee9ff244c2a3d975e270ab3fe7b74ee8bd1ee7a4ea55",
+  "forklift_driving_application_sha256": "cb9829277b978368011c5970bc420c1a94d2b029e155be74b11c58d24392aa94",
+  "factory_environment_sha256": "3dc8e8da29beaacef6708f526b0fcf07593ef32a44e3581e8fc7fe8e17b3262c",
   "fleet_dispatch_application_sha256": "2d69b55e2e89324257c4273cb2bb451b6b33b61bdcec07267c99a3466d7a1655",
   "onboard_optics_sha256": "ba1565ee18c75d043e89551b9c9cac14d3fe2659b41eeebe390814b4d95d8220"
 }

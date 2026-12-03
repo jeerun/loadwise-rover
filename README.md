@@ -1,6 +1,8 @@
 # LoadWise Rover
 
-**Run two forklifts.** Follow a loaded truck around the corner with the factory map and both arrival estimates in view. Select **Forklift 02** to follow the other pallet, **Expand camera** for a closer look, or **Two front cameras** to compare what each truck sees. You decide which pallet to unload first. Each truck moves in the browser using its own recorded QNX route admission. [Start the simulation](https://jeerun.github.io/loadwise-rover/submission/Run-Forklifts.html)
+**Dispatch from one factory map.** Pick a receiving berth, zoom to its workcell or follow a moving forklift through Packing and Shipping. The department markings, machine service areas and loading docks are visible from the map and the vehicle cameras. [Open the factory](https://jeerun.github.io/loadwise-rover/submission/Fleet-Orders.html?drive=curves) · [Watch the factory run](results/endurance-review/twin-mobile-pick/factory-environment/LoadWise-factory-floor.mp4)
+
+**Run two forklifts.** Follow a loaded truck around the corner with both arrival estimates in view. Select **Forklift 02** to follow the second load, **Expand camera** for a closer look, or **Two front cameras** to compare their approaches. Choose which pallet to unload first. Each truck moves in the browser using its own recorded QNX route admission. [Start both deliveries](https://jeerun.github.io/loadwise-rover/submission/Run-Forklifts.html)
 
 In the exterior view, watch the front and rear wheels steer as the truck slows and arcs around the loading bay. The apron reflects the moving load. The film follows a complete corner at normal simulation speed. [Watch the browser run](results/endurance-review/twin-mobile-pick/curved-travel/LoadWise-factory-run.mp4) · [Inspect its trajectory](results/endurance-review/twin-mobile-pick/curved-travel/turns.json)
 

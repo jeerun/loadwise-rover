@@ -223,6 +223,9 @@ jobs:
           node operator_ui/check_paired_optics.mjs --check
           node operator_ui/check_forklift_turn_model.mjs python
           node operator_ui/check_forklift_turns.mjs --check
+          python -m operator_ui.paired_optics_build --environment --check
+          node operator_ui/check_factory_environment.mjs --check
+          node operator_ui/check_factory_environment_film.mjs --check
           node operator_ui/check_pallet_quick.mjs --check
           node operator_ui/check_pallet_quick.mjs --check-public
           node operator_ui/check_rack_slot_orders.mjs
