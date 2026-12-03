@@ -1,5 +1,7 @@
 # Drive the factory
 
+The paired shift opens with a low tracking shot of Forklift 01. Use the vehicle selector in the picture to follow Forklift 02. Select **Expand camera** to see the load and wheels in detail. Press Escape once to return to the split view, then again for the full factory map. With reduced motion enabled, the shift opens on the map and **Tracking camera** opens the moving view on demand. The external lens and both onboard lenses use the vehicle transforms from the running browser shift. The dock buildings and machinery are visual fittings. Route admissions, handling and inventory come from the delivery desk.
+
 Select **Run two forklifts** to send one loaded truck from Packing D to Shipping F and another from Storage A to Packing D. The expanded map opens with both vehicles in telemetry and the simulation clock at 4×. **Two front cameras** shows both approaches above the map. Select **Full map** or press Escape to close them. When a receiver becomes available, **Place pallet** unloads that truck. **New shift** opens the ordinary desk with empty receiving inventory. [Start both deliveries](https://jeerun.github.io/loadwise-rover/submission/Run-Forklifts.html)
 
 The opening camera shows a separate recorded freight run. Select **Watch full run** to pause or scrub it. The graph follows the displayed shutter and pairs the native target with speed from the host kinematic model. [Inspect the crossing](https://jeerun.github.io/loadwise-rover/?view=motion)

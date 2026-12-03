@@ -445,11 +445,20 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
         files["index.html"] = (static / "factory_entry.html").read_text(encoding="utf-8").encode()
         if b"entry-motion.js" in files["index.html"]:
             stage_motion_entrance(files, ground_media, static)
+            from operator_ui.paired_optics_build import PUBLIC as paired_bundle, checked_bundle
+            files[paired_bundle]=checked_bundle()
+            delivery_viewer_bytes+=len(files[paired_bundle])
             for source, public in (("paired_dispatch.html", "Run-Forklifts.html"),
                                    ("paired_dispatch.js", "paired-dispatch.js")):
                 raw = (static / source).read_text(encoding="utf-8").encode()
                 files["submission/" + public] = raw
                 delivery_viewer_bytes += len(raw)
+            survey=json.loads((ROOT/"sim/factory_square.json").read_bytes())
+            layout=dict(banks=[b["bounds_xy_m"] for b in survey["banks"]],portals=survey["portals"],
+                        fixtures=[f["center_xy_m"]+f["size_m"] for f in survey["fixtures"]])
+            raw=json.dumps(layout,separators=(",",":")).encode()
+            files["submission/paired-camera-layout.json"]=raw
+            delivery_viewer_bytes+=len(raw)
             need(delivery_viewer_bytes <= 256 * 1024, "Delivery viewer and interactive companion exceed 256 KiB")
             anchor = b'<a href="submission/First-Delivery.html">Watch a delivery</a>'
             need(files[gallery_page].count(anchor) == 1, "Missing showroom playback navigation")

@@ -18,7 +18,8 @@ const publicScript = "submission/paired-dispatch.js";
 const map = "submission/Fleet-Orders.html";
 const sourceHashes = {};
 for (const [publicPath, local] of [[scenario,"operator_ui/static/paired_dispatch.html"],
-  [publicScript,"operator_ui/static/paired_dispatch.js"]]) {
+  [publicScript,"operator_ui/static/paired_dispatch.js"],
+  ["submission/paired-optics.min.js","operator_ui/static/paired-optics.min.js"]]) {
   sourceHashes[publicPath] = sha((await readFile(local, "utf8")).replaceAll("\r\n","\n"));
 }
 const mapDigest = sha(await readFile(map));

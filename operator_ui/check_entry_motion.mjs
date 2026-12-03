@@ -55,7 +55,7 @@ export async function inspectShutter(evaluate){
   return view;
 }
 
-export function verifyShutter(v,full){
+export function verifyShutter(v,full,requestedFrame=null){
   assert.ok(Number.isInteger(v.frame)&&v.frame>=0&&v.frame<frames.length,"Source shutter index");
   assert.ok(Number.isInteger(v.first)&&Number.isInteger(v.last)&&v.first<=v.frame&&v.frame<=v.last);
   const frame=frames[v.frame],packet=packets.get(frame.tick);
@@ -82,9 +82,18 @@ export function verifyShutter(v,full){
     assert.ok(Number.isFinite(v.presented_media_s)&&Math.abs(v.frame-(offset+Math.round(v.presented_media_s*camera.movie.fps)))<=1,
       "HUD follows a presented optical shutter");
   }
-  else if(v.video_paused){
+  else {
     const offset=v.presented==="clip"?380:0;
-    assert.ok(Math.abs(v.frame-(offset+v.video_time_s*camera.movie.fps))<=1.1,"Displayed and paused video shutters disagree");
+    // Pause may leave currentTime ahead of the last composited picture. The
+    // recorder's own frame callback observes the PTS of that actual picture.
+    assert.ok(Number.isFinite(v.presented_media_s),"Paused picture has an observed optical PTS");
+    assert.equal(v.frame,offset+Math.round(v.presented_media_s*camera.movie.fps),
+      `Paused HUD frame ${v.frame}, observedMediaTime ${v.presented_media_s}, currentTime ${v.video_time_s}`);
+    if(requestedFrame!==null){
+      assert.equal(v.frame,requestedFrame,"Requested shutter is visible");
+      assert.ok(Math.abs(requestedFrame-(offset+v.video_time_s*camera.movie.fps))<=1.1,
+        "Paused seek landed at the requested optical shutter");
+    }
   }
 }
 
@@ -114,10 +123,14 @@ export async function verifyReplay(r,screenshots,out,release){
     assert.deepEqual(v.initial_movies,[],"Movie download before operator playback");
     for(const key of events){
       const s=v.events[key];
-      verifyShutter(s,true);assert.equal(s.frame,guide.views[key].frame_index,key);
+      verifyShutter(s,true,guide.views[key].frame_index);
       assert.equal(s.presented,"movie");assert.equal(s.video_paused,true);
     }
-    for(const s of [v.played,v.paused,v.scrubbed])verifyShutter(s,true);
+    for(const s of [v.played,v.paused])verifyShutter(s,true);
+    const requested=v.seek_input_frame??(release?v.scrubbed.frame:null);
+    assert.ok(Number.isInteger(requested),"Captured trusted slider frame");
+    assert.equal(v.scrubbed.video_paused,true);
+    verifyShutter(v.scrubbed,true,requested);
     assert.equal(v.scrubbed.presented,"movie");assert.equal(v.disclosed,true);
     assert.equal(v.played.video_paused,false);assert.equal(v.paused.video_paused,true);
     assert.ok(v.played.frame>v.events.restart.frame);
@@ -163,6 +176,7 @@ export async function acquireReplay({cdp,evaluate,onEvent,homepage,screenshot,vi
       if(!e.isTrusted)return;
       const node=e.target.closest("[data-event],button,input,a");
       if(node)motionActions.push(type+":"+(node.dataset.event||node.id));
+      if(type==="input"&&node?.id==="motionSeek")window.motionSeekInput=node.valueAsNumber;
     },true);
   `});
   async function navigate(url){
@@ -247,7 +261,9 @@ export async function acquireReplay({cdp,evaluate,onEvent,homepage,screenshot,vi
         await evaluate("motionSeek.focus()");
         await key("ArrowLeft",37);
       }
-      await until(()=>evaluate("!motionVideo.seeking && Number(motionGraph.dataset.frame)!=="+guide.views.delivery.frame_index),"trusted time slider selection");
+      v.seek_input_frame=await evaluate("window.motionSeekInput");
+      assert.ok(Number.isInteger(v.seek_input_frame),"Trusted time slider selected a frame");
+      await untilFrame(v.seek_input_frame);
       v.scrubbed=await inspectShutter(evaluate);v.actions=await evaluate("motionActions");
       await press("details.evidence > summary",touch);
       v.disclosed=await evaluate("document.querySelector('details.evidence').open && motionRequest.getBoundingClientRect().height>0 && !!motionRequest.textContent");

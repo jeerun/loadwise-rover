@@ -647,6 +647,18 @@ def expanded_assets(archive,prefix=""):
                 pair="results/endurance-review/twin-mobile-pick/paired-entry/"
                 studio_code+=tuple(pair+file for file in ("receipt.json","paired-map.jpg","paired-cameras.jpg",
                                                           "paired-cameras-phone.jpg"))
+                if b"paired-optics.min.js" in archive.read(prefix+"operator_ui/static/paired_dispatch.html"):
+                    studio_code+=("operator_ui/static/paired_scene.js","operator_ui/static/paired_materials.js",
+                                  "operator_ui/static/paired_tracking.js","operator_ui/check_paired_optics.mjs",
+                                  "operator_ui/capture_paired_optics.mjs",
+                                  "operator_ui/paired_optics_build.py","operator_ui/static/paired-optics.min.js",
+                                  "operator_ui/static/paired-optics-build.json")
+                    optics="results/endurance-review/twin-mobile-pick/paired-optics/"
+                    studio_code+=tuple(optics+file for file in (
+                        "baseline.json","candidate.json","baseline-two-front-12s.jpg","candidate-two-front-12s.jpg",
+                        "candidate-tracking-opening.jpg","candidate-expanded-forklift-16s.jpg",
+                        "candidate-chase-forklift-16s.jpg","candidate-chase-forklift-2-16s.jpg",
+                        "LoadWise-factory-run.mp4","factory-run-capture.json","factory-run-poster.jpg"))
         if b"fleet_shift_log.js" in archive.read(prefix+"operator_ui/export_fleet_orders.py"):
             studio_code+=("operator_ui/static/fleet_shift_log.js",)
         if b"First-Delivery.html" in archive.read(prefix+"operator_ui/static/fleet_orders_intro.html"):

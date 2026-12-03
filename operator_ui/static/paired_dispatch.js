@@ -8,10 +8,29 @@
   const snapshot = () => frame.contentWindow.squareFleetInspection?.();
   const cameras = document.getElementById("pairCameras");
   const panel = document.getElementById("pairLenses");
+  const track = document.getElementById("pairTracking"), tracker = document.getElementById("trackingRoom");
+  const surface = document.getElementById("trackingCanvas"), vehicle = document.getElementById("trackingVehicle");
+  const trackingError = document.getElementById("trackingError");
+  const expandCamera=document.getElementById("trackExpand"), header=document.querySelector("header");
+  let cameraRig, layout;
   const views = Array.from(panel.querySelectorAll("canvas"), canvas => ({vehicle:canvas.dataset.vehicle, canvas}));
   let animation = 0, nextPaint = 0, lastCaption = 0;
   function paint(now) {
-    if (panel.hidden || document.hidden) return;
+    if ((panel.hidden && tracker.hidden) || document.hidden) return;
+    if (!tracker.hidden) {
+      if (now >= nextPaint) {
+        let drawn = false;
+        try {
+          cameraRig ??= window.createForkliftTrackingCamera(frame.contentWindow,surface,layout);
+          drawn = cameraRig.draw(vehicle.value,now);
+        } catch { /* A missing WebGL context leaves the map and onboard cameras available. */ }
+        trackingError.hidden=drawn;
+        if (!drawn) trackingError.textContent="Tracking camera unavailable. Open the map or a front camera.";
+        nextPaint=now+(drawn?Math.max(1000/30,(performance.now()-now)*1.5):1200);
+      }
+      animation=requestAnimationFrame(paint);
+      return;
+    }
     if (now >= nextPaint) {
       for (const {canvas} of views) {
         const width = Math.max(1, Math.round(Math.min(canvas.clientWidth * devicePixelRatio, 900)));
@@ -37,19 +56,38 @@
   }
   function resume() {
     cancelAnimationFrame(animation);
-    if (!panel.hidden && !document.hidden) {
+    if ((!panel.hidden || !tracker.hidden) && !document.hidden) {
       nextPaint = 0;
       animation = requestAnimationFrame(paint);
     }
   }
-  cameras.onclick = () => {
-    panel.hidden = !panel.hidden;
+  function view(mode) {
+    if (tracker.hasAttribute("data-large")) resizeCamera(false);
+    panel.hidden = mode !== "front";
+    tracker.hidden = mode !== "tracking";
     cameras.setAttribute("aria-expanded", String(!panel.hidden));
     cameras.textContent = panel.hidden ? "Two front cameras" : "Full map";
+    track.setAttribute("aria-expanded",String(!tracker.hidden));
+    track.textContent=tracker.hidden?"Tracking camera":"Full map";
     resume();
-  };
+  }
+  cameras.onclick = () => view(panel.hidden?"front":"map");
+  track.onclick = () => view(tracker.hidden?"tracking":"map");
+  function resizeCamera(large) {
+    tracker.toggleAttribute("data-large",large);
+    header.inert=large; frame.inert=large;
+    expandCamera.setAttribute("aria-pressed",String(large));
+    expandCamera.textContent=large?"Restore split view":"Expand camera ↗";
+    resume();
+  }
+  expandCamera.onclick=()=>resizeCamera(!tracker.hasAttribute("data-large"));
+  vehicle.onchange = resume;
+  window.addEventListener("pagehide",event=>{if(!event.persisted) cameraRig?.dispose();});
   function escapeCameras(event) {
-    if (event.key === "Escape" && !event.defaultPrevented && !panel.hidden) { cameras.click(); cameras.focus(); }
+    if (event.key === "Escape" && !event.defaultPrevented && (!panel.hidden || !tracker.hidden)) {
+      if(tracker.hasAttribute("data-large")) {resizeCamera(false);expandCamera.focus();return;}
+      const button=panel.hidden?track:cameras; view("map"); button.focus();
+    }
   }
   document.addEventListener("keydown", escapeCameras);
   document.addEventListener("visibilitychange", resume);
@@ -98,6 +136,16 @@
       90000, "The factory map is taking longer than expected. Open a new shift to try again.");
     recordedOnly();
     if (snapshot().history.length) throw Error("This shift already has orders.");
+    const target=frame.contentWindow;
+    if (target.fleetVehicleCameraScene?.()?.reg) {
+      try {
+        const response=await fetch("paired-camera-layout.json");
+        if (!response.ok) throw Error("Camera layout unavailable");
+        layout=await response.json();
+        window.installPairedScene(target);
+        window.installPairedMaterials(target);
+      } catch { layout=null; }
+    }
     select("deliveryLoad", "loaded-pallet");
     const first = await send("shipping");
     const second = await send("packing");
@@ -108,6 +156,8 @@
     if (expand.getAttribute("aria-expanded") === "false") expand.click();
     status.textContent = "Shipping F and Packing D · Place each pallet at arrival.";
     cameras.disabled = false;
+    track.disabled = !layout;
+    if (!track.disabled && !matchMedia("(prefers-reduced-motion: reduce)").matches) view("tracking");
     frame.contentDocument.addEventListener("keydown", escapeCameras);
     document.body.dataset.pair = "ready";
   } catch (error) {

@@ -1,0 +1,213 @@
+{
+  "schema": "loadwise-factory-browser-film/1",
+  "file": "LoadWise-factory-run.mp4",
+  "manifest_sha256": "238232a69ec8ecddf2a66ecf5c2170037fa277a336894fe4e1321707b5893188",
+  "source_document": "submission/Run-Forklifts.html",
+  "sha256": "98564ef7cb7b287f0dfd41dd48ea891848b2c44307c19eee82b331523278a8d8",
+  "bytes": 13930442,
+  "poster": "factory-run-poster.jpg",
+  "poster_sha256": "3ed621197ed7cf5ee9f39eca42015dbec26ae75b8c6101ca674febfc5b3bca38",
+  "native_run": "square-dispatch-4f26b7cb870805aa",
+  "route_evidence": {
+    "path": "results/endurance-v2/square-dispatch/wire.json.gz",
+    "sha256": "3231d8a24ec4d365f04b7ed45673026bbadcfe11ec484b495a56b4e1b98b97bc",
+    "sequences": [
+      99,
+      65
+    ]
+  },
+  "browser": "Chrome/158.0.8127.108",
+  "codec": "h264",
+  "dimensions": [
+    1600,
+    900
+  ],
+  "duration_s": 16.311,
+  "actual_frames": 1127,
+  "frame_rate": "Variable rate; retains Chrome compositor timestamps rounded to milliseconds",
+  "mean_compositor_fps": 69.00620568172515,
+  "interval_p50_ms": 14,
+  "interval_p95_ms": 21,
+  "time_basis": "Browser fleet at 1x throughout the film; native QNX route decisions were recorded separately",
+  "samples": [
+    {
+      "view": "poster",
+      "seek_s": 2,
+      "source_frame_ms": 2003,
+      "source_jpeg_sha256": "5973d630187518f60e8446c93fce5594e4a195579d980cc4d833b8aa638cab8d",
+      "decoded_jpeg_sha256": "3ed621197ed7cf5ee9f39eca42015dbec26ae75b8c6101ca674febfc5b3bca38"
+    },
+    {
+      "view": "truck-02",
+      "seek_s": 6,
+      "source_frame_ms": 6008,
+      "source_jpeg_sha256": "a3b4534b06552fd1c1cb18bab4634d341312d65d2bd6613f2a6a2eb1915fda14",
+      "decoded_jpeg_sha256": "5097027dff4d4af0d3a3684c8f855a6a3cce3675ad356b0bebc370a1a95b36ec"
+    },
+    {
+      "view": "fronts",
+      "seek_s": 10.7,
+      "source_frame_ms": 10702,
+      "source_jpeg_sha256": "da770baec950ca8984497ff5e73cdb1b9f1724512af2ad24b280019f9bebc935",
+      "decoded_jpeg_sha256": "0041e37e693d9aa8355800870f4ebea4e8c0595f1666795718040bac4ed1f48a"
+    },
+    {
+      "view": "map",
+      "seek_s": 14.3,
+      "source_frame_ms": 14306,
+      "source_jpeg_sha256": "cda67d30e8e165ba8a7ff913f92a42fce4540837eb0c7c0dada7e46e3d3ca131",
+      "decoded_jpeg_sha256": "76346b47b29af2381c0a1ec4ca5a2d5d6ff1d05f96b74cc8ba9b19d3b3c8b439"
+    }
+  ],
+  "marks": [
+    {
+      "name": "Forklift 01 • exterior tracking",
+      "s": {
+        "t": 11.1111,
+        "rate": 1,
+        "rows": [
+          {
+            "seq": 99,
+            "id": 1
+          },
+          {
+            "seq": 65,
+            "id": 2
+          }
+        ],
+        "trucks": [
+          {
+            "id": "forklift",
+            "xy": [
+              50.617519,
+              10.85
+            ],
+            "state": "Moving"
+          },
+          {
+            "id": "forklift-2",
+            "xy": [
+              40.295519,
+              13.8
+            ],
+            "state": "Moving"
+          }
+        ],
+        "inventory": []
+      },
+      "video_s": 0.1052100658416748
+    },
+    {
+      "name": "Forklift 02 • exterior tracking",
+      "s": {
+        "t": 15.670399999999985,
+        "rate": 1,
+        "rows": [
+          {
+            "seq": 99,
+            "id": 1
+          },
+          {
+            "seq": 65,
+            "id": 2
+          }
+        ],
+        "trucks": [
+          {
+            "id": "forklift",
+            "xy": [
+              54.85766799999998,
+              10.85
+            ],
+            "state": "Moving"
+          },
+          {
+            "id": "forklift-2",
+            "xy": [
+              44.53566799999999,
+              13.8
+            ],
+            "state": "Moving"
+          }
+        ],
+        "inventory": []
+      },
+      "video_s": 4.664447069168091
+    },
+    {
+      "name": "Independent front cameras above the map",
+      "s": {
+        "t": 19.710700000000017,
+        "rate": 1,
+        "rows": [
+          {
+            "seq": 99,
+            "id": 1
+          },
+          {
+            "seq": 65,
+            "id": 2
+          }
+        ],
+        "trucks": [
+          {
+            "id": "forklift",
+            "xy": [
+              57.3,
+              9.53485299999998
+            ],
+            "state": "Moving"
+          },
+          {
+            "id": "forklift-2",
+            "xy": [
+              48.29314700000002,
+              13.8
+            ],
+            "state": "Moving"
+          }
+        ],
+        "inventory": []
+      },
+      "video_s": 8.7048020362854
+    },
+    {
+      "name": "Factory map • routes and handling status",
+      "s": {
+        "t": 23.914200000000065,
+        "rate": 1,
+        "rows": [
+          {
+            "seq": 99,
+            "id": 1
+          },
+          {
+            "seq": 65,
+            "id": 2,
+            "arrived": 23.503015053763438
+          }
+        ],
+        "trucks": [
+          {
+            "id": "forklift",
+            "xy": [
+              57.3,
+              5.625597999999936
+            ],
+            "state": "Moving"
+          },
+          {
+            "id": "forklift-2",
+            "xy": [
+              49.5,
+              16.12
+            ],
+            "state": "Arrived"
+          }
+        ],
+        "inventory": []
+      },
+      "video_s": 12.90830397605896
+    }
+  ]
+}
