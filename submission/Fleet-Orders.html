@@ -7714,6 +7714,21 @@ function installFleetRackStock({T,world,reg,shipping,camera,focusRack,project,re
   canvas.onkeydown=e=>{if(e.key==="Escape"){department(null);return;}if(!e.key.startsWith("Arrow"))return;e.preventDefault();
     az+=e.key==="ArrowLeft"?.13:e.key==="ArrowRight"?-.13:0;el=Math.max(streetView?.04:.25,Math.min(1.40,(el??overviewElevation())+(e.key==="ArrowUp"?.09:e.key==="ArrowDown"?-.09:0)));render();};
   canvas.onwheel=e=>{e.preventDefault();zoom=Math.max(.09,Math.min(1.7,zoom*Math.exp(e.deltaY*.0014)));render();};
+  const bindNavigation = () => installFleetMapNavigation({
+    area, canvas, plan, project, getZoom: () => zoom, orbitView: () => mode === "orbit",
+    enabled: () => fleet?.active && !streetView && !rail?.following && !params.has("photo"),
+    setView(x, y, scale) {
+      focus = [Math.max(xmin-3, Math.min(xmax+3, x)), Math.max(ymin-3, Math.min(ymax+3, y))];
+      zoom = scale; render();
+    },
+    rotate(dx, dy) {
+      az -= dx * .007;
+      el = Math.max(.25, Math.min(1.4, (el ?? overviewElevation()) + dy * .006)); render();
+    },
+    fit: () => $("whole").click()
+  });
+  if (typeof installFleetMapNavigation === "function") bindNavigation();
+  else window.addEventListener("loadwise:map-navigation-ready", bindNavigation, {once:true});
   for(const el of document.querySelectorAll("[data-mode]"))el.onclick=()=>{
     if(rail?.active&&el.dataset.mode==="plan"){rail.releaseCamera();department(null);}
     setMode(el.dataset.mode);
@@ -8078,6 +8093,43 @@ body.deliveryEdition{--deck:#191b1c;--deep:#111213;--edge:#383b3c;--text:#f7f5ef
   color:#fff1cd; background:#332a20; font:650 11px/1.2 system-ui;
 }
 .deliveryEdition #rackFloorPin::after {content:"";position:absolute;top:100%;left:45%;border:4px solid transparent;border-top-color:#f4cd83}
+.deliveryEdition[data-fleet-stock-lens] #fleetLayer #factoryShelfPin:not([hidden]) { visibility:visible; }
+.deliveryEdition[data-fleet-stock-lens="carton"] #map:has(#factoryShelfPin:not([hidden])) #fleetStockTag { visibility:hidden; }
+.deliveryEdition #deliveryFindBox {
+  background:transparent; color:var(--lw-map-accent,#8cebdd); font:650 13px/1.3 system-ui;
+  padding:3px 0; border:0; cursor:pointer; text-decoration:underline; text-underline-offset:3px;
+}
+
+.deliveryEdition #rackSlotDesk .rsSelectedBay {
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 14px;
+  margin-top:9px; padding:9px 11px; border-left:3px solid var(--lw-map-accent,#8cebdd); background:#20303a;
+}
+.deliveryEdition #rackSlotDesk .rsSelectedBay :is(small,strong) { display:block; }
+.deliveryEdition #rackSlotDesk .rsSelectedBay small { color:#a8d4d4; font:600 11px/1.4 system-ui; }
+.deliveryEdition #rackSlotDesk .rsSelectedBay strong { color:#f5f8fb; font-size:13px; overflow-wrap:anywhere; }
+.deliveryEdition #rackSlotDesk #rackFindCargo { margin-top:6px; }
+.deliveryEdition #rackSlotDesk .rsCell[aria-pressed=true]::before {
+  content:"✓"; position:absolute; top:1px; left:2px; z-index:1; padding:0 3px;
+  border-radius:2px; background:#ffb976; color:#171e21; font:bold 11px/1.3 system-ui;
+}
+.deliveryEdition #factoryShelfDesk #shelfFinder { margin:0 0 12px; }
+.deliveryEdition #factoryShelfDesk #shelfFinder summary {
+  cursor:pointer; width:fit-content; padding:9px 0; color:var(--lw-map-accent,#8cebdd); font-weight:650;
+}
+.deliveryEdition #factoryShelfDesk #shelfFinder label { display:block; color:#d7e5ed; font-weight:600; }
+.deliveryEdition #factoryShelfDesk #shelfCargoQuery {
+  box-sizing:border-box; width:100%; min-height:44px; margin:4px 0 3px; padding:5px 10px;
+  background:#0e1b24; color:#f7fafb; border:1px solid #648087; border-radius:4px; font:inherit;
+}
+.deliveryEdition #factoryShelfDesk #shelfCargoCount { color:#b6c9cd; font-size:12px; }
+.deliveryEdition #factoryShelfDesk #shelfCargoMatches {
+  list-style:none; padding:0; margin:4px 0; max-height:min(185px,26dvh); overflow:auto; overscroll-behavior:contain;
+}
+.deliveryEdition #factoryShelfDesk #shelfCargoMatches button {
+  display:block; width:100%; min-height:44px; text-align:left; border:0; border-bottom:1px solid #41515c; border-radius:0;
+}
+.deliveryEdition #factoryShelfDesk #shelfCargoMatches :is(strong,small) { display:block; overflow-wrap:anywhere; }
+.deliveryEdition #factoryShelfDesk #shelfCargoMatches small { color:#bccecf; }
 
 .deliveryEdition #deliveryTrip {
   flex: 1 1 300px;
@@ -8115,6 +8167,11 @@ body.deliveryEdition{--deck:#191b1c;--deep:#111213;--edge:#383b3c;--text:#f7f5ef
 .deliveryEdition #deliveryTrip .tripAssignment { max-width: 25ch; padding-left: 12px; border-left: 1px solid var(--lw-rule, #44535c); }
 .deliveryEdition #tripPhase { color: var(--lw-accent, #ff9252); font: 650 12px/1.4 system-ui; }
 @media (max-width: 640px) {
+  .deliveryEdition #deliveryForm #deliveryFindBox {
+    grid-area:2/1/3/2; min-height:44px; padding:5px 8px; color:var(--lw-map-accent,#8cebdd);
+    border:1px solid #4d898b; background:#193a43; border-radius:4px; text-decoration:none;
+  }
+  .deliveryEdition #deliveryForm #deliverySend { grid-area:2/2/3/3; }
   .deliveryEdition #deliveryTrip {
     flex-basis: 100%;
     grid-template-columns: minmax(0, 1fr) 26px minmax(0, 1.15fr);
@@ -8363,9 +8420,26 @@ body.deliveryEdition{--deck:#191b1c;--deep:#111213;--edge:#383b3c;--text:#f7f5ef
 .factoryConveyor [data-source]{overflow-wrap:anywhere}
 
 /* Control-room framing: product line, evidence legend, QNX proof and the "What runs where" disclosure. */
-.deliveryEdition #mapSizeToggle{display:none}
+.deliveryEdition #mapNavigation{display:none}
+.deliveryEdition[data-fleet=true]:not([data-photo=true]) #mapNavigation{
+  position:absolute;z-index:4;top:9px;right:9px;display:flex;align-items:stretch;gap:2px
+}
+.deliveryEdition #mapNavigation :is(#mapZoomOut,#mapZoomIn){
+  width:40px;min-height:40px;padding:0;border-radius:4px;color:#eff9fa;
+  background:#101a29f5;border:1px solid #8da9b9;font:550 19px/1 system-ui,sans-serif
+}
+.deliveryEdition #mapNavigation :is(#mapZoomOut,#mapZoomIn):hover{color:#b5f7e8;border-color:#72e5ea}
+.deliveryEdition #mapNavigation button:focus-visible{outline:3px solid #ffc35b;outline-offset:1px}
+.deliveryEdition :is(#mapNavigation,.fleetTools,.fleetSectionBar) button{touch-action:manipulation}
+.deliveryEdition :is(.fleetCarPin,.fleetStationPin,#pins .pin){touch-action:none}
+@media(max-width:640px){
+  .deliveryEdition[data-fleet=true]:not([data-photo=true]) .fleetSectionBar > #mapNavigation{
+    position:static;flex:0 0 auto;gap:2px
+  }
+  .deliveryEdition[data-fleet=true] #mapNavigation :is(#mapZoomOut,#mapZoomIn){width:44px;min-height:44px}
+}
 .deliveryEdition[data-fleet=true]:not([data-photo=true]) #mapSizeToggle{
-  position:absolute;z-index:4;top:10px;right:10px;display:inline-flex;align-items:center;gap:7px;
+  display:inline-flex;align-items:center;gap:7px;
   min-height:40px;padding:6px 11px;color:#f3f9ff;background:#101a29f5;border:1px solid #8da9b9;
   border-radius:4px;font:650 12px/1.2 system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 6px #07131d55;
 }
@@ -8381,6 +8455,103 @@ body.deliveryEdition{--deck:#191b1c;--deep:#111213;--edge:#383b3c;--text:#f7f5ef
 .deliveryEdition[data-fleet=true] .workspace.mapExpanded #map{height:max(310px,79vh);height:max(310px,79dvh)}
 .deliveryEdition #drawing{scroll-margin-top:3.5rem}
 @media (pointer:coarse){.deliveryEdition[data-fleet=true] #mapSizeToggle{min-height:44px}}
+
+/* Leave the underlying map draggable; only disclosures and links intercept pointer input. */
+.deliveryEdition #motionMonitor { display: none; }
+.deliveryEdition[data-fleet=true]:not([data-photo=true]) #motionMonitor {
+  position: absolute; z-index: 2; inset: 10px auto auto 10px; display: block;
+  width: fit-content; max-width: calc(100% - 132px); margin: 0;
+  background: #132438; color: #ecf6fa; border: 1px solid #5a7183; border-radius: 5px;
+  font: 500 12px/1.25 system-ui, sans-serif; pointer-events: none;
+}
+.deliveryEdition[data-fleet=true] #motionMonitor[open] { width: 186px; }
+.deliveryEdition #motionMonitor:focus-within { z-index: 4; }
+.deliveryEdition #motionMonitor > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  min-height: 32px; padding: 4px 9px; cursor: pointer; pointer-events: auto;
+  color: #f1f6fa; font: 670 12px/1.2 system-ui, sans-serif; list-style: none;
+}
+.deliveryEdition #motionMonitor > summary::-webkit-details-marker { display: none; }
+.deliveryEdition #motionMonitor > summary::after {
+  content: ""; display: block; width: 6px; height: 6px; margin-right: 1px;
+  border: solid #afc2d1; border-width: 0 1.5px 1.5px 0; transform: translateY(-1px) rotate(45deg);
+}
+.deliveryEdition #motionMonitor[open] > summary::after { transform: translateY(1px) rotate(225deg); }
+.deliveryEdition #motionMonitor > summary:hover { color: #adf0e1; }
+.deliveryEdition #motionMonitor :is(summary,button,a):focus-visible { outline: 2px solid #ffcf92; outline-offset: -2px; }
+.deliveryEdition #motionMonitor .motionPanel {
+  display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 4px 6px;
+  grid-template-areas: "heading heading" "plot plot" "metric time" "command command";
+  margin: 0 8px 6px; padding-top: 5px; border-top: 1px solid #394e60;
+}
+.deliveryEdition #motionMonitor .motionHeading {
+  grid-area: heading; display: flex; align-items: baseline; justify-content: space-between; gap: 4px;
+  color: #d2e0e9;
+}
+.deliveryEdition #motionMonitor .motionName { min-width: 0; }
+.deliveryEdition #motionMonitor .motionReadout {
+  flex-shrink: 0; color: #a6eee0; font: 650 13px/1.2 ui-monospace, Consolas, monospace; white-space: nowrap;
+}
+.deliveryEdition #motionMonitor .motionPlot {
+  grid-area: plot; display: block; width: 100%; min-width: 0; height: 24px; overflow: hidden; color: #8cebdd;
+}
+.deliveryEdition #motionMonitor .motionAxis { fill: none; stroke: #445b6b; stroke-width: .7; vector-effect: non-scaling-stroke; }
+.deliveryEdition #motionMonitor .motionPlot polyline { fill: none; stroke: currentColor; stroke-width: 1.8; vector-effect: non-scaling-stroke; }
+.deliveryEdition #motionMonitor .motionMetric, .deliveryEdition #motionMonitor .motionTime { color: #bccdd8; font-size: 10px; }
+.deliveryEdition #motionMonitor .motionMetric { grid-area: metric; }
+.deliveryEdition #motionMonitor .motionTime { grid-area: time; justify-self: end; }
+.deliveryEdition #motionMonitor .motionCommand { grid-area: command; border-top: 1px solid #394e60; }
+.deliveryEdition #motionMonitor .commandFeedHistory { margin: 0; font: inherit; }
+.deliveryEdition #motionMonitor .motionCommand :is(button,summary,a) { pointer-events: auto; }
+.deliveryEdition #motionMonitor .commandFeedToggle {
+  display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 1px 5px;
+  padding: 4px 0 1px; min-height: 30px; cursor: pointer; list-style: none;
+}
+.deliveryEdition #motionMonitor .commandFeedToggle::-webkit-details-marker { display: none; }
+.deliveryEdition #motionMonitor .commandFeedTitle { color: #f3ca99; font-size: 11px; font-weight: 650; }
+.deliveryEdition #motionMonitor .commandFeedToggle::after {
+  content: ""; grid-column: 2; grid-row: 1; width: 5px; height: 5px; margin-right: 2px;
+  border: solid #d6b990; border-width: 0 1px 1px 0; transform: rotate(45deg);
+}
+.deliveryEdition #motionMonitor .commandFeedHistory[open] > summary::after { transform: rotate(225deg); }
+.deliveryEdition #motionMonitor .commandFeedLatest { grid-column: 1/-1; min-width: 0; color: #cad8e2; font-size: 11px; overflow-wrap: anywhere; }
+.deliveryEdition #motionMonitor .commandFeedList {
+  list-style: none; overflow-y: auto; max-height: min(135px,24svh); overscroll-behavior: contain;
+  scrollbar-color: #7893a4 #18283a; padding: 0; margin: 4px 0 0; pointer-events: auto;
+}
+.deliveryEdition #motionMonitor .commandFeedList li { display: grid; gap: 2px; padding: 5px 1px; border-top: 1px solid #394e60; }
+.deliveryEdition #motionMonitor .commandFeedResult { color: #f8d6ad; font-weight: 650; }
+.deliveryEdition #motionMonitor .commandFeedCode { overflow-wrap: anywhere; }
+.deliveryEdition #motionMonitor .commandFeedEmpty { margin: 4px 0 0; }
+.deliveryEdition #motionMonitor .commandFeedSource { color: #bad0db; font-size: 10px; overflow-wrap: anywhere; }
+.deliveryEdition #motionMonitor .commandFeedConnection { margin: 2px 0; color: #ffceb0; font-size: 11px; }
+@media (max-width: 640px) {
+  .deliveryEdition[data-fleet=true]:not([data-photo=true]) #drawing > #motionMonitor {
+    position: static; display: grid; grid-template-columns: max-content minmax(0,1fr);
+    width: 100%; max-width: none; border: 0; border-block-end: 1px solid #4c6478; border-radius: 0;
+  }
+  .deliveryEdition #motionMonitor > summary { min-height: 36px; padding: 5px 7px; font-size: 11px; }
+  .deliveryEdition #motionMonitor[open] > summary { flex-direction: column; justify-content: center; gap: 6px; }
+  .deliveryEdition #motionMonitor .motionPanel {
+    grid-template-columns: minmax(0,1fr) auto minmax(0,1.4fr);
+    grid-template-areas: "heading heading command" "plot plot command" "metric time command";
+    margin: 0; padding: 5px 6px 5px 5px; gap: 1px 4px; border: 0; border-inline-start: 1px solid #394e60;
+  }
+  .deliveryEdition #motionMonitor .motionPlot { height: 13px; }
+  .deliveryEdition #motionMonitor .motionName { font-size: 11px; }
+  .deliveryEdition #motionMonitor .motionReadout { font-size: 12px; }
+  .deliveryEdition #motionMonitor .motionMetric,.deliveryEdition #motionMonitor .motionTime { font-size: 10px; }
+  .deliveryEdition #motionMonitor .motionCommand { align-self: stretch; padding-left: 6px; border: 0; border-left: 1px solid #394e60; }
+  .deliveryEdition #motionMonitor .commandFeedToggle { min-height: 36px; padding-block: 0; }
+  .deliveryEdition #motionMonitor:has(.commandFeedHistory[open]) > summary { align-self: start; }
+  .deliveryEdition #motionMonitor:has(.commandFeedHistory[open]) .motionPanel {
+    grid-template-columns: minmax(0,1fr) auto;
+    grid-template-areas: "heading heading" "plot plot" "metric time" "command command";
+  }
+  .deliveryEdition #motionMonitor:has(.commandFeedHistory[open]) .motionCommand {
+    margin-top: 3px; padding: 2px 0 0; border-left: 0; border-top: 1px solid #394e60;
+  }
+}
 /* An open header menu stays above the strip and the "Fleet scenarios" summary, which share its stacking level. */
 .deliveryEdition #deliveryEvidence[open]{z-index:13}
 /* While "What runs where" is open its panel covers the "Fleet scenarios" summary (11), below an open header menu (13). */
@@ -8775,7 +8946,7 @@ function installFleetShiftLog(panel, snapshot) {
 }
 
 // Select locations in the front elevation of the registered Shipping F racks.
-function installRackSlotDesk({rack, onMap, onReplay}) {
+function installRackSlotDesk({rack, onMap, onReplay, onFind}) {
   const dialog = document.createElement("dialog");
   dialog.id = "rackSlotDesk";
   dialog.setAttribute("aria-labelledby", "rackSlotTitle");
@@ -8783,8 +8954,11 @@ function installRackSlotDesk({rack, onMap, onReplay}) {
     <button type="button" id="rackSlotClose">Close</button></header>
     <div class="rsBody"><section class="rsMap" aria-label="Shipping F storage map">
       <div class="rsTop"><h3>Rack map</h3><div id="rackSlotBanks" role="group" aria-label="Rack"></div></div>
-      <p id="rackSlotHint">Select a carton by its net weight. Use arrow keys to move between bays.</p>
+      <p id="rackSlotHint">Select a box by its net weight, or use the arrow keys to move between bays.</p>
       <div class="rsElevation" id="rackSlotFace" role="group" aria-label="Storage bays" aria-describedby="rackSlotHint"></div>
+      <div class="rsSelectedBay"><div><small>Selected bay</small><strong id="rackLocationReadout"></strong></div>
+        <button type="button" id="rackSlotMap">Show on map</button></div>
+      <button type="button" id="rackFindCargo">Find cargo across the factory</button>
       <div class="rsStaging"><h3>Transfer stands</h3><div id="rackSlotStands" role="group" aria-label="Transfer stands"></div></div>
     </section><section class="rsOrder" aria-label="Reach truck order">
       <div class="rsOrderHead"><h3>Reach truck F-RT</h3><span id="rackSlotTruck"></span></div>
@@ -8797,8 +8971,7 @@ function installRackSlotDesk({rack, onMap, onReplay}) {
       <dl class="rsMasses"><div><dt>Carton net</dt><dd id="rackSlotNet"></dd></div><div><dt>Pallet</dt><dd id="rackSlotTare"></dd></div><div><dt>Total on forks</dt><dd id="rackSlotGross"></dd></div></dl>
       <button type="button" id="rackSlotSend" aria-describedby="rackSlotFeedback">Send reach truck</button>
       <p id="rackSlotFeedback" role="status" aria-live="polite" aria-atomic="true"></p>
-      <div class="rsInspect"><button type="button" id="rackSlotMap">Show bay on factory map</button>
-        <button type="button" id="rackSlotReplay" aria-describedby="rackSlotScope">Replay recorded pickup</button></div>
+      <div class="rsInspect"><button type="button" id="rackSlotReplay" aria-describedby="rackSlotScope">Replay recorded pickup</button></div>
       <p id="rackSlotScope"></p>
       <details class="rsStability" id="rackSlotStability"><summary>Can the truck tip?</summary>
         <p>A high load raises the centre of mass. The browser truck lifts while stationary, creeps straight to clear the shelf, then lowers the load before moving across bays.</p>
@@ -8934,6 +9107,7 @@ function installRackSlotDesk({rack, onMap, onReplay}) {
     for (const el of dialog.querySelectorAll("[data-rack-operation]"))
       setAttr(el,"aria-pressed",String(el.dataset.rackOperation===operation));
     const [from,to] = isPick ? [slot,stand] : [stand,slot];
+    setText(find("rackLocationReadout"),locationName(slot)+" · "+(slot.contents || "Empty"));
     setText(find("rackSlotFrom"),locationName(from));
     setText(find("rackSlotTo"),locationName(to));
     const active = state.active;
@@ -9021,7 +9195,9 @@ function installRackSlotDesk({rack, onMap, onReplay}) {
     notice = result.ok ? "" : result.reason;
     refresh();
   };
-  find("rackSlotMap").onclick = () => { close(); onMap(slotId); };
+  find("rackSlotMap").onclick = () => { opener=null; close(); onMap(slotId); };
+  find("rackFindCargo").hidden = !onFind;
+  find("rackFindCargo").onclick = () => { close(); onFind(); };
   find("rackSlotReplay").onclick = () => onReplay(slotId);
   find("rackSlotClose").onclick = close;
   function close() { if (dialog.open) dialog.close(); }
@@ -9154,13 +9330,17 @@ function createFactoryShelfDirectory(catalog, rack) {
     reset(){plans.length=0;moves.length=0;reservations.clear();seedStock();}};
 }
 
-function installFactoryShelfDesk({catalog,rack,openShipping,activateShipping,sendPartsCase,showSection}) {
+function installFactoryShelfDesk({catalog,rack,openShipping,activateShipping,locateShipping,sendPartsCase,showSection}) {
   const model = createFactoryShelfDirectory(catalog,rack);
   const zones = {A:"Parts storage",D:"Packing",E:"Outbound",F:"Shipping"};
   const dialog = document.createElement("dialog");
   dialog.id="factoryShelfDesk"; dialog.setAttribute("aria-labelledby","factoryShelfTitle");
   dialog.innerHTML=`<header><div><small>Factory dispatch</small><h2 id="factoryShelfTitle" tabindex="-1">Shelf transfers</h2></div><button type="button" id="shelfClose">Close</button></header>
-    <div class="fsBody"><section><div class="fsEndpoints" aria-label="Choose which end of the transfer to edit">
+    <div class="fsBody"><section><details id="shelfFinder"><summary>Find stocked cargo</summary>
+      <label for="shelfCargoQuery">Cargo ID, contents or bay</label><input id="shelfCargoQuery" type="search" autocomplete="off"
+        placeholder="e.g. F-N2-L3-B5" aria-controls="shelfCargoMatches">
+      <p id="shelfCargoCount" role="status"></p><ul id="shelfCargoMatches" aria-label="Stocked cargo and current locations"></ul>
+    </details><div class="fsEndpoints" aria-label="Choose which end of the transfer to edit">
       <button type="button" id="shelfFrom"><small>Pick up from</small><strong></strong></button>
       <button type="button" id="shelfTo"><small>Deliver to</small><strong></strong></button></div>
     <div class="fsFilters"><label>Department<select id="shelfZone"></select></label><label>Rack<select id="shelfRack"></select></label>
@@ -9183,6 +9363,50 @@ function installFactoryShelfDesk({catalog,rack,openShipping,activateShipping,sen
   const name=loc=>loc?.id || "Choose a location";
   const height=loc=>loc ? loc.xyz_m[2].toFixed(3)+" m" : "—";
   const state=loc=>loc.reserved ? "Reserved" : loc.category==="intake" ? "Receiving point" : loc.occupied ? "Occupied" : "Empty";
+  const finder=get("shelfFinder"), query=get("shelfCargoQuery"), matches=get("shelfCargoMatches");
+  let matchKey="",locateMatch=false;
+  function refreshSearch(list){
+    if(!finder.open)return;
+    const terms=query.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const results=list.filter(loc=>{
+      if(!loc.occupied || !loc.cargo_id)return false;
+      const text=[loc.cargo_id,loc.id,loc.contents,zones[loc.zone]].join(" ").toLowerCase();
+      return terms.every(term=>text.includes(term));
+    });
+    if(terms.length){
+      const exact=query.value.trim().toLowerCase();
+      results.sort((a,b)=>Number(b.cargo_id.toLowerCase()===exact)-Number(a.cargo_id.toLowerCase()===exact));
+    }
+    const key=JSON.stringify([locateMatch,results.map(loc=>[loc.id,loc.cargo_id,loc.contents])]);
+    if(key===matchKey)return;
+    matchKey=key;
+    matches.replaceChildren(...results.map(loc=>{
+      const line=document.createElement("li"),button=document.createElement("button");
+      button.type="button";button.dataset.cargoLocation=loc.id;
+      const title=document.createElement("strong"),detail=document.createElement("small");
+      title.textContent=loc.contents || loc.cargo_id;
+      detail.textContent=zones[loc.zone]+" · "+loc.id+(loc.cargo_id===loc.id?"":" · Cargo "+loc.cargo_id);
+      button.append(title,detail);line.append(button);return line;
+    }));
+    get("shelfCargoCount").textContent=results.length
+      ? results.length+" stocked "+(results.length===1?"item":"items")+
+        (locateMatch?" · Select to show on the map.":" · Select a pickup.") : "No stocked cargo matches this search.";
+  }
+  function chooseCargo(id){
+    const loc=model.locations().find(l=>l.id===id && l.occupied);
+    if(!loc){refresh();return;}
+    intent="from";fromId=loc.id;focusLocation(loc);notice="";finder.open=false;refresh();
+    if(locateMatch)get("shelfLocate").click();
+    else get("shelfLocate").focus();
+  }
+  finder.addEventListener("toggle",()=>{if(finder.open)refreshSearch(model.locations());});
+  query.oninput=()=>refreshSearch(model.locations());
+  matches.onclick=e=>{const btn=e.target.closest("[data-cargo-location]");if(btn)chooseCargo(btn.dataset.cargoLocation);};
+  query.onkeydown=e=>{
+    if(e.key!=="Enter")return;
+    const first=matches.querySelector("button");
+    if(first){e.preventDefault();if(matches.children.length===1)first.click();else first.focus();}
+  };
   function options(el,values,format) {
     const key=values.join("|");
     if (el.dataset.options===key) return;
@@ -9194,6 +9418,7 @@ function installFactoryShelfDesk({catalog,rack,openShipping,activateShipping,sen
   function refresh() {
     if(!dialog.open)return;
     const list=model.locations(), from=list.find(l=>l.id===fromId), to=list.find(l=>l.id===toId);
+    refreshSearch(list);
     for (const [id,side,loc] of [["shelfFrom","from",from],["shelfTo","to",to]]) {
       get(id).setAttribute("aria-pressed",String(intent===side));get(id).querySelector("strong").textContent=name(loc);
     }
@@ -9297,21 +9522,31 @@ function installFactoryShelfDesk({catalog,rack,openShipping,activateShipping,sen
     const a=document.createElement("a");a.href=url;a.download="factory-shelf-requests.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   };
   get("shelfLocate").onclick=()=>{const loc=currentLocation(model.locations());if(!loc)return;
-    const end=intent;close();showSection(loc.zone);window.shippingRackMap.markLocation(loc,id=>open(id,end));
-    document.getElementById("map").scrollIntoView({block:"center",behavior:"instant"});};
+    const end=intent,reopen=id=>open(id,end);opener=null;close();
+    if(loc.category==="slot" && locateShipping){locateShipping(loc.id,reopen);return;}
+    showSection(loc.zone);window.shippingRackMap.markLocation(loc,reopen);
+    const pin=document.getElementById("factoryShelfPin");
+    pin.setAttribute("aria-controls","factoryShelfDesk");
+    document.getElementById("map").scrollIntoView({block:"center",behavior:"instant"});
+    requestAnimationFrame(()=>{if(!pin.hidden)pin.focus({preventScroll:true});});};
   get("shelfSpecial").onclick=()=>{const loc=currentLocation(model.locations());if(!loc)return;close();
     if(loc.category==="intake")sendPartsCase(loc.tier);else if(loc.category==="slot")openShipping(loc.id);};
   get("shelfClose").onclick=close;
   dialog.addEventListener("close",()=>{if(opener?.isConnected&&!document.querySelector("dialog[open]"))opener.focus({preventScroll:true});});
   function close(){if(dialog.open)dialog.close();}
   function open(address,endpoint){
+    locateMatch=false;
     const list=model.locations(), target=list.find(l=>l.id===address);
     if(target){intent=endpoint || (target.occupied?"from":"to");if(intent==="from")fromId=target.id;else toId=target.id;focusLocation(target);}
     else if(Object.hasOwn(zones,address)){zone=address;bank="";level=1;}
     notice="";if(!dialog.open){opener=document.activeElement;dialog.showModal();get("factoryShelfTitle").focus({preventScroll:true});}
     refresh();
   }
-  return {open,close,refresh,requests:model.requests,moves:model.moves,reset(){model.reset();window.shippingRackMap.markLocation(null);
+  function openFinder(returnTo){
+    open();if(returnTo)opener=returnTo;
+    locateMatch=true;query.value="";finder.open=true;refreshSearch(model.locations());query.focus();
+  }
+  return {open,openFinder,close,refresh,requests:model.requests,moves:model.moves,reset(){model.reset();window.shippingRackMap.markLocation(null);
     fromId=toId=null;notice="";intent="from";refresh();}};
 }
 
@@ -10043,6 +10278,325 @@ function installFactoryControls({data, launch, shelves, prepareOrder, openRackMa
     freight_orders:freight?.snapshot()??null,received_orders:[...receipts],shelf_requests:shelves.requests(),shelf_moves:shelves.moves?.()??[]};}};
 }
 
+// Use the survey renderer's projection for gestures, vehicle pins and rack picking.
+function installFleetMapNavigation({area, canvas, plan, enabled, project, getZoom, setView, rotate, orbitView, fit}) {
+  const surface = "canvas,.fleetCarPin,.fleetStationPin,#pins .pin";
+  const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
+  const point = event => [event.clientX, event.clientY];
+  const midpoint = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  const distance = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  const pointers = new Map();
+  let ignoreClick = false;
+
+  function center() {
+    const box = area.getBoundingClientRect();
+    return [box.left + area.clientWidth / 2, box.top + area.clientHeight / 2];
+  }
+  function navigate(from, to, factor = 1) {
+    if (!enabled()) return;
+    const origin = project(0, 0, .75), east = project(1, 0, .75), north = project(0, 1, .75);
+    if (!origin || !east || !north) return;
+    const ax = east[0] - origin[0], ay = east[1] - origin[1];
+    const bx = north[0] - origin[0], by = north[1] - origin[1];
+    const determinant = ax * by - ay * bx;
+    if (Math.abs(determinant) < 1e-8) return;
+    const zoom = getZoom(), scale = clamp(zoom * factor, .075, 1.7);
+    if (scale === zoom && distance(from, to) === 0) return;
+    const box = area.getBoundingClientRect(), middle = center();
+    const dx = from[0] - box.left - origin[0] + (middle[0] - to[0]) * scale / zoom;
+    const dy = from[1] - box.top - origin[1] + (middle[1] - to[1]) * scale / zoom;
+    // Invert the existing projection at the camera's look-at height, including its
+    // automatic framing offset. The ground point under the gesture stays anchored.
+    setView((by * dx - bx * dy) / determinant, (ax * dy - ay * dx) / determinant, scale);
+  }
+  // Keep the original floor-camera and inspection gestures outside the fleet.
+  for (const type of ["pointerdown", "pointermove", "pointerup", "pointercancel", "wheel", "keydown"]) {
+    const old = canvas["on" + type];
+    if (old) canvas["on" + type] = event => { if (!enabled()) old.call(canvas, event); };
+  }
+  area.addEventListener("wheel", event => {
+    if (!enabled() || !event.target.closest(surface)) return;
+    event.preventDefault();
+    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? area.clientHeight : 1;
+    navigate(point(event), point(event), Math.exp(clamp(event.deltaY * unit * .002, -.9, .9)));
+  }, {passive: false});
+  area.addEventListener("pointerdown", event => {
+    const hit = event.target.closest(surface);
+    if (!enabled() || !hit || ![0, 2].includes(event.button) || pointers.size >= 2) return;
+    if (!pointers.size) ignoreClick = false;
+    const position = point(event);
+    pointers.set(event.pointerId, {start: position, last: position, dragging: false,
+      orbit: orbitView() && (event.button === 2 || event.shiftKey)});
+    hit.setPointerCapture(event.pointerId);
+    if (pointers.size === 2) {
+      for (const pointer of pointers.values()) pointer.dragging = true;
+      ignoreClick = true;
+    }
+  }, true);
+  area.addEventListener("pointermove", event => {
+    const pointer = pointers.get(event.pointerId);
+    if (!pointer || !enabled()) return;
+    const next = point(event);
+    if (!pointer.dragging && distance(next, pointer.start) < 5) return;
+    pointer.dragging = ignoreClick = true;
+    const other = [...pointers.values()].find(p => p !== pointer);
+    if (other) {
+      const before = distance(pointer.last, other.last), after = distance(next, other.last);
+      if (before > 3 && after > 3) {
+        navigate(midpoint(pointer.last, other.last), midpoint(next, other.last), before / after);
+      }
+    } else if (pointer.orbit) {
+      rotate(next[0] - pointer.last[0], next[1] - pointer.last[1]);
+    } else {
+      navigate(pointer.last, next);
+    }
+    pointer.last = next;
+  }, true);
+  area.addEventListener("pointerup", event => {
+    if (!pointers.has(event.pointerId)) return;
+    pointers.delete(event.pointerId);
+    if (ignoreClick) event.stopImmediatePropagation();
+  }, true);
+  for (const type of ["pointercancel", "lostpointercapture"]) {
+    area.addEventListener(type, event => pointers.delete(event.pointerId), true);
+  }
+  area.addEventListener("click", event => {
+    if (enabled() && ignoreClick && event.detail && event.target.closest(surface)) {
+      event.stopImmediatePropagation();
+      event.preventDefault();
+    }
+  }, true);
+  area.addEventListener("contextmenu", event => {
+    if (enabled() && event.target.closest(surface)) event.preventDefault();
+  });
+  area.addEventListener("loadwise:map-zoom", event => navigate(center(), center(), event.detail));
+  area.addEventListener("keydown", event => {
+    if (!enabled() || ![canvas, plan].includes(event.target)) return;
+    const delta = {ArrowLeft: [75, 0], ArrowRight: [-75, 0], ArrowUp: [0, 75], ArrowDown: [0, -75]}[event.key];
+    if (delta) navigate(center(), center().map((v, i) => v + delta[i]));
+    else if (["+", "=", "-"].includes(event.key)) navigate(center(), center(), event.key === "-" ? 1.3 : 1 / 1.3);
+    else if (event.key === "Home" || (event.key === "Escape" && !area.closest(".mapExpanded"))) fit();
+    else return;
+    event.preventDefault();
+  });
+  plan.tabIndex = 0;
+}
+window.dispatchEvent(new Event("loadwise:map-navigation-ready"));
+
+/* Fleet route replies come from the dispatch journal. A failed connection creates no QNX reply. */
+function installFleetCommandFeed(container) {
+  const element = (tag, className, text) => {
+    const node = document.createElement(tag);
+    node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  };
+  const feed = element("div", "fleetCommandFeed");
+  const history = element("details", "commandFeedHistory");
+  const toggle = element("summary", "commandFeedToggle");
+  const title = element("span", "commandFeedTitle", "QNX routes");
+  const latest = element("span", "commandFeedLatest", "No decisions yet");
+  latest.setAttribute("role", "status");
+  latest.setAttribute("aria-atomic", "true");
+  const list = element("ol", "commandFeedList");
+  list.setAttribute("aria-label", "Latest fleet route decisions, newest first");
+  const empty = element("p", "commandFeedEmpty", "Send a delivery to inspect its route decision.");
+  list.hidden = true;
+  const connection = element("div", "commandFeedConnection");
+  connection.setAttribute("role", "status");
+  connection.hidden = true;
+  toggle.append(title, latest);
+  history.append(toggle, list, empty);
+  feed.append(history, connection);
+  container.append(feed);
+
+  const names = new Map(Array.from(document.getElementById("fleetVehicle")?.options || [],
+    option => [option.value, option.text]));
+  const vehicleName = id => names.get(id) || id;
+  const station = id => id.charAt(0).toUpperCase() + id.slice(1);
+  const modes = {LIVE_QNX:"Live", RECORDED_QNX:"Recorded"};
+  const holdReasons = {
+    INCOMPATIBLE:"This destination does not accept the vehicle.",
+    INSUFFICIENT_WIDTH:"The route has too little side clearance.",
+    AISLE_CLOSED:"A required aisle is closed.",
+    DOOR_CLOSED:"A required door is closed.",
+    STALE_INPUT:"The route request used an expired observation.",
+    NO_CLEAR_ROUTE:"No clear route reaches this destination."
+  };
+  const reply = row => modes[row.mode] + " #" + row.seq + " · " + row.decision;
+  let previous = "";
+  let previousClock = 0;
+  let observedReasons = new Map();
+  function item({row, reason}) {
+    const li = element("li", "commandFeedEntry");
+    li.dataset.authority = row.mode;
+    li.dataset.decision = row.decision;
+    const result = element("strong", "commandFeedResult", reply(row));
+    const route = element("span", "commandFeedRoute",
+      vehicleName(row.vehicle) + " · " + station(row.from) + " → " + station(row.to));
+    const source = element("small", "commandFeedSource");
+    source.append("Order " + row.order + " · Shift " + row.requested_at.toFixed(1) + " s · Run ",
+      element("code", "commandFeedRun", row.run_id));
+    li.append(result, route);
+    if (reason) {
+      const explanation = element("span", "commandFeedReason");
+      explanation.append((Object.hasOwn(holdReasons, reason) ? holdReasons[reason] : "Hold reason") + " ",
+        element("code", "commandFeedCode", reason));
+      li.append(explanation);
+    }
+    li.append(source);
+    return li;
+  }
+  return function update(fleet) {
+    const rows = fleet.history.slice(-4).filter(row => Object.hasOwn(modes, row.mode) &&
+      ["ADMIT", "HOLD"].includes(row.decision) && Number.isInteger(row.seq) &&
+      row.run_id && Number.isFinite(row.requested_at)).reverse();
+    if (fleet.time_s < previousClock) observedReasons.clear();
+    previousClock = fleet.time_s;
+    const retained = new Map();
+    const entries = rows.map(row => {
+      let reason = "";
+      if (row.decision === "HOLD") {
+        const id = JSON.stringify([row.order, row.mode, row.run_id, row.seq, row.vehicle, row.requested_at]);
+        const actor = fleet.vehicles.find(v => v.id === row.vehicle && v.order_id === row.order &&
+          v.authority === row.mode && v.run_id === row.run_id && v.seq === row.seq && v.decision === "HOLD");
+        reason = actor?.reason || observedReasons.get(id) || "";
+        if (reason) retained.set(id, reason);
+      }
+      return {row, reason};
+    });
+    observedReasons = retained;
+    // Motion, unloading and arrival mutate existing orders but never change the route reply.
+    const key = JSON.stringify(entries.map(({row:r, reason}) => [r.order, r.vehicle, r.from, r.to, r.mode,
+      r.seq, r.decision, r.run_id, r.requested_at, reason]));
+    if (key !== previous) {
+      previous = key;
+      const last = rows[0];
+      const text = last ? reply(last) + " · " + vehicleName(last.vehicle) : "No decisions yet";
+      if (latest.textContent !== text) latest.textContent = text;
+      latest.dataset.authority = last?.mode || "";
+      latest.dataset.decision = last?.decision || "";
+      list.replaceChildren(...entries.map(item));
+      empty.hidden = Boolean(last);
+      list.hidden = !last;
+      if (!last) history.open = false;
+    }
+    const pending = fleet.vehicles.filter(v => v.state === "Requesting" || v.state === "Live hold")
+      .map(v => vehicleName(v.id) + (v.state === "Requesting" ? " · Awaiting QNX reply" : " · Held without a verified reply"));
+    const notice = pending.join(". ");
+    if (connection.textContent !== notice) {
+      connection.hidden = !notice;
+      connection.textContent = notice;
+    }
+  };
+}
+
+// The map's ETA is the browser scheduler's countdown to arrival at the bay.
+// Native QNX route decisions are displayed separately in the same instrument.
+function installFleetMotionMonitor(map, snapshot, vehicleName) {
+  const monitor = document.createElement("details");
+  monitor.id = "motionMonitor";
+  monitor.open = true;
+  const windowSeconds = 12;
+  monitor.dataset.windowS = String(windowSeconds);
+  monitor.innerHTML = `<summary aria-label="Arrival estimate and QNX route decisions">ETA &amp; QNX</summary>
+    <div class="motionPanel">
+      <div class="motionHeading"><span class="motionName"></span><strong class="motionReadout">—</strong></div>
+      <span class="motionMetric">Arrival estimate</span>
+      <svg class="motionPlot" viewBox="0 0 120 32" preserveAspectRatio="none" aria-hidden="true">
+        <title>Scheduled time to the receiver over the last 12 simulation seconds</title>
+        <path class="motionAxis" d="M1 1 H119 M1 31 H119"></path><polyline points=""></polyline>
+      </svg>
+      <div class="motionTime">Last 12 sim s</div>
+      <div class="motionCommand"></div>
+    </div>`;
+  // Mobile map pins use the full projection. Keep the same instrument at its top edge.
+  const narrow = matchMedia("(max-width: 640px)");
+  function positionMonitor() {
+    if (narrow.matches ? map.previousElementSibling === monitor : monitor.parentElement === map) return;
+    const focused = monitor.contains(document.activeElement) ? document.activeElement : null;
+    if (narrow.matches) map.before(monitor);
+    else map.append(monitor);
+    if (focused) focused.focus({preventScroll: true});
+  }
+  positionMonitor();
+  narrow.addEventListener("change", positionMonitor);
+  const name = monitor.querySelector(".motionName");
+  const readout = monitor.querySelector(".motionReadout");
+  const line = monitor.querySelector("polyline");
+  const updateCommands = installFleetCommandFeed(monitor.querySelector(".motionCommand"));
+  const samples = [];
+  let vehicleId, orderId, previousClock, scale = 1;
+  function update() {
+    if (!monitor.open || document.hidden || !document.body.matches('[data-fleet="true"]')) return;
+    const state = snapshot();
+    const actor = state.vehicles.find(vehicle => vehicle.id === state.selected);
+    if (!actor) return;
+    updateCommands(state);
+    const clock = state.time_s;
+    const changed = vehicleId !== actor.id || orderId !== actor.order_id || clock < previousClock;
+    if (changed) {
+      samples.length = 0;
+      scale = 1;
+      vehicleId = actor.id;
+      orderId = actor.order_id;
+      monitor.dataset.vehicle = vehicleId;
+      monitor.dataset.order = orderId ?? "";
+      name.textContent = vehicleName(vehicleId);
+    }
+    previousClock = clock;
+    let eta = actor.eta_remaining_s;
+    let time = clock;
+    if (eta == null && orderId != null) {
+      const arrival = state.history.find(row => row.vehicle === vehicleId && row.order === orderId)?.arrived_at;
+      if (Number.isFinite(arrival)) {
+        eta = 0;
+        time = arrival;
+      }
+    }
+    if (!Number.isFinite(eta)) {
+      // An unscheduled wait has no ETA. Do not draw a line to zero.
+      if (changed || monitor.dataset.eta !== "") {
+        samples.length = 0;
+        readout.textContent = "—";
+        readout.title = "No scheduled arrival";
+        line.setAttribute("points", "");
+        monitor.dataset.eta = "";
+        delete monitor.dataset.time;
+        delete monitor.dataset.windowStart;
+        delete monitor.dataset.scaleS;
+      }
+      return;
+    }
+    const previous = samples.at(-1);
+    if (previous && time === previous.time && previous.eta === eta) return;
+    // Leave an actual gap after a collapsed or backgrounded tab.
+    if (previous && time - previous.time > 3) samples.length = 0;
+    const left = time - windowSeconds;
+    while (samples.length && samples[0].time < left) samples.shift();
+    samples.push({time, eta});
+    scale = Math.max(scale, Math.ceil(eta));
+    const points = samples.map(sample => {
+      const x = 1 + 118 * (sample.time - left) / windowSeconds;
+      const y = 31 - 30 * sample.eta / scale;
+      return x.toFixed(2) + "," + y.toFixed(2);
+    });
+    line.setAttribute("points", points.join(" "));
+    const display = eta.toFixed(1) + " s";
+    if (display !== readout.textContent) readout.textContent = display;
+    readout.title = "Simulation seconds until arrival at the bay";
+    monitor.dataset.time = time;
+    monitor.dataset.eta = eta;
+    monitor.dataset.windowStart = left;
+    monitor.dataset.scaleS = scale;
+  }
+  monitor.addEventListener("toggle", update);
+  // The dispatcher's own clock accounts for pause, playback rate and practice.
+  // Avoid triggering another render or attaching this instrument to its physics loop.
+  window.setInterval(update, 175);
+  update();
+}
+
 /* Task controls for the same running fleet. The original desk owns every order and receipt. */
 (() => {
   "use strict";
@@ -10232,6 +10786,7 @@ function installFactoryControls({data, launch, shelves, prepareOrder, openRackMa
     const picker = $("deliveryTo"), loadField = $("deliveryLoad");
     const signature = () => loadField.value + "/" + picker.value;
     const vehicleName = id => Array.from($("fleetVehicle").options).find(o => o.value === id)?.text || id;
+    installFleetMotionMonitor($("map"), snapshot, vehicleName);
     for (const pin of document.querySelectorAll("#fleetLayer .fleetCarPin")) {
       pin.dataset.vehicleName = vehicleName(pin.dataset.fleetActor);
     }
@@ -10440,15 +10995,29 @@ function installFactoryControls({data, launch, shelves, prepareOrder, openRackMa
     selectDestinations();
     const cartons = installCartons(snapshot, desk);
     const rackMap = window.shippingRackMap;
-    const rackDesk = installRackSlotDesk({rack:rackMap.rack, onMap:cartons.show, onReplay:cartons.replay});
+    const rackDesk = installRackSlotDesk({rack:rackMap.rack, onMap:cartons.show, onReplay:cartons.replay,
+      onFind:() => shelves.openFinder(rackButton)});
     const rackButton = document.createElement("button");
     rackButton.type="button";
     rackButton.id="deliveryRackMap";
-    rackButton.textContent="Rack map";
-    rackButton.setAttribute("aria-label","Shipping F rack map · choose a shelf and bay");
+    rackButton.textContent="Choose a box";
+    rackButton.setAttribute("aria-label","Choose a box · Shipping F rack map");
     rackButton.setAttribute("aria-controls","rackSlotDesk");
     rackButton.setAttribute("aria-haspopup","dialog");
     $("deliveryCartons").before(rackButton);
+    const findBox = document.createElement("button");
+    findBox.type="button";findBox.id="deliveryFindBox";findBox.textContent="Find a box";
+    findBox.setAttribute("aria-controls","factoryShelfDesk");findBox.setAttribute("aria-haspopup","dialog");
+    findBox.onclick=()=>shelves.openFinder(findBox);
+    const phoneActions = matchMedia("(max-width:640px)");
+    function positionFinder() {
+      const focused = document.activeElement === findBox;
+      if (phoneActions.matches) $("deliverySend").before(findBox);
+      else $("tourStart").before(findBox);
+      if (focused) findBox.focus({preventScroll:true});
+    }
+    positionFinder();
+    phoneActions.addEventListener("change", positionFinder);
     function openRackMap(slotId) {
       rackMap.activate();
       rackDesk.open(slotId || snapshot().stock.selected);
@@ -10463,6 +11032,7 @@ function installFactoryControls({data, launch, shelves, prepareOrder, openRackMa
     }
     const shelves=installFactoryShelfDesk({catalog:survey.shelves,rack:rackMap.rack,
       activateShipping:()=>rackMap.activate(),openShipping:openRackMap,
+      locateShipping:cartons.show,
       showSection:zone=>setField("fleetSection",zone),
       sendPartsCase:tier=>prepareOrder("parts-case","storage-"+tier)});
     const plant=installFactoryControls({data:survey,launch,shelves,prepareOrder,openRackMap,
@@ -10680,7 +11250,9 @@ function installFactoryControls({data, launch, shelves, prepareOrder, openRackMa
       }
       groups.get(title).append(new Option(rack + " / Shelf " + item.level + " / Bay " + item.bay, item.id));
     }
+    let returnToPickupButton = true;
     opener.onclick = () => {
+      returnToPickupButton = true;
       const selected = snapshot().stock.selected;
       if (byAddress.has(selected)) slots.value = selected;
       dialog.showModal();
@@ -10703,19 +11275,24 @@ function installFactoryControls({data, launch, shelves, prepareOrder, openRackMa
       if (dialog.open) $("deliveryInspect").focus({preventScroll:true});
       else if ($("rackSlotDesk")?.open) $("rackSlotReplay").focus({preventScroll:true});
     });
-    $("deliveryOnMap").onclick = () => {
-      mapCarton(); dialog.close(); $("fleetStockDetail").click();
-      $("map").scrollIntoView({block:"center", behavior:"instant"});
-    };
+    function show(id, reopen) {
+      const item = mapCarton(id);
+      if (!item) return;
+      const registry = window.shippingRackMap;
+      registry.activate();
+      registry.markLocation({id:item.id,zone:"F",xyz_m:item.center_xyz_m}, reopen || (bay => registry.open(bay)));
+      const pin = $("factoryShelfPin");
+      pin.textContent = "Open " + item.id;
+      pin.setAttribute("aria-controls", reopen ? "factoryShelfDesk" : "rackSlotDesk");
+      $("fleetStockDetail").click();
+      $("map").scrollIntoView({block:"center",behavior:"instant"});
+      requestAnimationFrame(() => (pin.hidden ? $("deliveryRackMap") : pin).focus({preventScroll:true}));
+    }
+    $("deliveryOnMap").onclick = () => { returnToPickupButton=false; dialog.close(); show(slots.value); };
     $("deliveryCartonClose").onclick = () => dialog.close();
-    dialog.addEventListener("close", () => opener.focus({preventScroll:true}));
+    dialog.addEventListener("close", () => { if(returnToPickupButton) opener.focus({preventScroll:true}); });
     return {
-      show(id) {
-        if (!mapCarton(id)) return;
-        $("fleetStockDetail").click();
-        $("map").scrollIntoView({block:"center",behavior:"instant"});
-        $("deliveryRackMap").focus({preventScroll:true});
-      },
+      show,
       replay(id) {
         if (mapCarton(id) && $("palletWorkcell").dataset.slot === id) $("palletWorkcell").click();
       }
@@ -10754,15 +11331,30 @@ function installFactoryControls({data, launch, shelves, prepareOrder, openRackMa
     const toggle = element("button", {id: "mapSizeToggle", type: "button", "aria-controls": "map", "aria-expanded": "false"}, [
       element("span", {class: "mapSizeIcon", "aria-hidden": "true"}), label
     ]);
-    map.append(toggle);
+    const tools = element("div", {id: "mapNavigation", role: "group", "aria-label": "Map view"});
+    for (const [id, text, name, factor] of [
+      ["mapZoomOut", "−", "Zoom out", 1.3], ["mapZoomIn", "+", "Zoom in", 1 / 1.3]
+    ]) {
+      const button = element("button", {id, text, type: "button", title: name, "aria-label": name, "aria-controls": "map"});
+      button.addEventListener("click", () => map.dispatchEvent(new CustomEvent("loadwise:map-zoom", {detail: factor})));
+      tools.append(button);
+    }
+    tools.append(toggle);
+    map.append(tools);
+    const hint = "Drag to pan. Scroll or pinch to zoom at a point. Use arrow keys to pan, plus and minus to zoom, and Home to fit the map.";
+    $("world").setAttribute("aria-label", "3D factory map. " + hint + " Shift-drag to rotate.");
+    $("diagram").setAttribute("aria-label", "2D factory plan. " + hint);
+    tools.title = "Drag to pan · Scroll or pinch to zoom · Shift-drag to rotate in 3D";
     let previousTop;
     function resize(expanded) {
       if (expanded) previousTop = drawing.getBoundingClientRect().top;
       workspace.classList.toggle("mapExpanded", expanded);
       toggle.setAttribute("aria-expanded", String(expanded));
       label.textContent = expanded ? "Restore map" : "Expand map";
-      if (expanded) drawing.scrollIntoView({block: "start", behavior: "instant"});
-      else window.scrollBy({top: drawing.getBoundingClientRect().top - previousTop, behavior: "instant"});
+      if (expanded) {
+        if (tools.parentElement === map) drawing.scrollIntoView({block: "start", behavior: "instant"});
+        else toggle.scrollIntoView({block: "end", behavior: "instant"});
+      } else window.scrollBy({top: drawing.getBoundingClientRect().top - previousTop, behavior: "instant"});
       toggle.focus({preventScroll: true});
     }
     toggle.addEventListener("click", () => resize(!workspace.classList.contains("mapExpanded")));
@@ -10794,16 +11386,21 @@ function installFactoryControls({data, launch, shelves, prepareOrder, openRackMa
     const map = $("map");
     const toolbar = document.querySelector(".fleetTools");
     const sectionBar = toolbar.querySelector(".fleetSectionBar");
+    const navigation = $("mapNavigation");
     const compactMap = matchMedia("(max-width: 800px)");
-    function positionSectionBar() {
-      if (compactMap.matches ? map.nextElementSibling === sectionBar : sectionBar.parentElement === toolbar) return;
-      const focused = sectionBar.contains(document.activeElement) ? document.activeElement : null;
-      if (compactMap.matches) map.after(sectionBar);
-      else toolbar.append(sectionBar);
-      if (focused) focused.focus({preventScroll: true});
+    const narrowMap = matchMedia("(max-width: 640px)");
+    function positionMapControls() {
+      const active = document.activeElement;
+      const keepFocus = sectionBar.contains(active) || navigation.contains(active);
+      if (compactMap.matches && map.nextElementSibling !== sectionBar) map.after(sectionBar);
+      if (!compactMap.matches && sectionBar.parentElement !== toolbar) toolbar.append(sectionBar);
+      if (narrowMap.matches && navigation.parentElement !== sectionBar) sectionBar.prepend(navigation);
+      if (!narrowMap.matches && navigation.parentElement !== map) map.append(navigation);
+      if (keepFocus && active !== document.activeElement) active.focus({preventScroll: true});
     }
-    positionSectionBar();
-    compactMap.addEventListener("change", positionSectionBar);
+    positionMapControls();
+    compactMap.addEventListener("change", positionMapControls);
+    narrowMap.addEventListener("change", positionMapControls);
 
     const room = element("section", {id: "controlRoom", "aria-labelledby": "controlRoomProduct"});
     const product = element("p", {id: "controlRoomProduct", class: "crProduct"},

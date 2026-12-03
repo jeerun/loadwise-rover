@@ -24,15 +24,30 @@
     const toggle = element("button", {id: "mapSizeToggle", type: "button", "aria-controls": "map", "aria-expanded": "false"}, [
       element("span", {class: "mapSizeIcon", "aria-hidden": "true"}), label
     ]);
-    map.append(toggle);
+    const tools = element("div", {id: "mapNavigation", role: "group", "aria-label": "Map view"});
+    for (const [id, text, name, factor] of [
+      ["mapZoomOut", "−", "Zoom out", 1.3], ["mapZoomIn", "+", "Zoom in", 1 / 1.3]
+    ]) {
+      const button = element("button", {id, text, type: "button", title: name, "aria-label": name, "aria-controls": "map"});
+      button.addEventListener("click", () => map.dispatchEvent(new CustomEvent("loadwise:map-zoom", {detail: factor})));
+      tools.append(button);
+    }
+    tools.append(toggle);
+    map.append(tools);
+    const hint = "Drag to pan. Scroll or pinch to zoom at a point. Use arrow keys to pan, plus and minus to zoom, and Home to fit the map.";
+    $("world").setAttribute("aria-label", "3D factory map. " + hint + " Shift-drag to rotate.");
+    $("diagram").setAttribute("aria-label", "2D factory plan. " + hint);
+    tools.title = "Drag to pan · Scroll or pinch to zoom · Shift-drag to rotate in 3D";
     let previousTop;
     function resize(expanded) {
       if (expanded) previousTop = drawing.getBoundingClientRect().top;
       workspace.classList.toggle("mapExpanded", expanded);
       toggle.setAttribute("aria-expanded", String(expanded));
       label.textContent = expanded ? "Restore map" : "Expand map";
-      if (expanded) drawing.scrollIntoView({block: "start", behavior: "instant"});
-      else window.scrollBy({top: drawing.getBoundingClientRect().top - previousTop, behavior: "instant"});
+      if (expanded) {
+        if (tools.parentElement === map) drawing.scrollIntoView({block: "start", behavior: "instant"});
+        else toggle.scrollIntoView({block: "end", behavior: "instant"});
+      } else window.scrollBy({top: drawing.getBoundingClientRect().top - previousTop, behavior: "instant"});
       toggle.focus({preventScroll: true});
     }
     toggle.addEventListener("click", () => resize(!workspace.classList.contains("mapExpanded")));
@@ -64,16 +79,21 @@
     const map = $("map");
     const toolbar = document.querySelector(".fleetTools");
     const sectionBar = toolbar.querySelector(".fleetSectionBar");
+    const navigation = $("mapNavigation");
     const compactMap = matchMedia("(max-width: 800px)");
-    function positionSectionBar() {
-      if (compactMap.matches ? map.nextElementSibling === sectionBar : sectionBar.parentElement === toolbar) return;
-      const focused = sectionBar.contains(document.activeElement) ? document.activeElement : null;
-      if (compactMap.matches) map.after(sectionBar);
-      else toolbar.append(sectionBar);
-      if (focused) focused.focus({preventScroll: true});
+    const narrowMap = matchMedia("(max-width: 640px)");
+    function positionMapControls() {
+      const active = document.activeElement;
+      const keepFocus = sectionBar.contains(active) || navigation.contains(active);
+      if (compactMap.matches && map.nextElementSibling !== sectionBar) map.after(sectionBar);
+      if (!compactMap.matches && sectionBar.parentElement !== toolbar) toolbar.append(sectionBar);
+      if (narrowMap.matches && navigation.parentElement !== sectionBar) sectionBar.prepend(navigation);
+      if (!narrowMap.matches && navigation.parentElement !== map) map.append(navigation);
+      if (keepFocus && active !== document.activeElement) active.focus({preventScroll: true});
     }
-    positionSectionBar();
-    compactMap.addEventListener("change", positionSectionBar);
+    positionMapControls();
+    compactMap.addEventListener("change", positionMapControls);
+    narrowMap.addEventListener("change", positionMapControls);
 
     const room = element("section", {id: "controlRoom", "aria-labelledby": "controlRoomProduct"});
     const product = element("p", {id: "controlRoomProduct", class: "crProduct"},

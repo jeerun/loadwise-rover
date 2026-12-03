@@ -220,6 +220,7 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
             if (ROOT/orders_page).is_file():
                 from operator_ui.export_fleet_orders import render as render_orders
                 from operator_ui.rack_order_edition import rack_map_edits
+                from operator_ui.export_fleet_orders import navigation_map_edits
                 from scripts.judge_fleet_orders import compact_page
                 orders_app=(ROOT/orders_page).read_bytes()
                 need(orders_app==render_orders(),"Regenerate the delivery order desk")
@@ -240,7 +241,7 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
                     need(files[roller]==(rendered.encode() if isinstance(rendered,str) else rendered),"Regenerate the native roller replay")
                 # The loader carries a committed gzip encoding of the extension, so every Python and zlib
                 # build stages the same bytes (scripts/judge_fleet_orders.py).
-                files[orders_page]=compact_page(current_practice(files[pallet_fleet]),orders_app,rack_map_edits(),
+                files[orders_page]=compact_page(current_practice(files[pallet_fleet]),orders_app,rack_map_edits() | navigation_map_edits(),
                                                 register=register_shared_pages)
                 turn_plot="results/endurance-v2/shipping-loaded-turn/loaded-turn.png"
                 if turn_plot.encode() in orders_app:

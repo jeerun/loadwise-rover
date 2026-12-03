@@ -477,6 +477,7 @@ jobs:
           node operator_ui/check_factory_control.mjs --check
           node operator_ui/check_web_sweep.mjs --check
           node operator_ui/check_judge_path.mjs --check
+          node operator_ui/check_map_workspace.mjs --check
           node operator_ui/check_factory_surface.mjs --check
           python -m scripts.check_public_release --history
       - run: python operator_ui/export_sim_library.py --check

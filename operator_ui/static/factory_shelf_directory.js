@@ -105,13 +105,17 @@ function createFactoryShelfDirectory(catalog, rack) {
     reset(){plans.length=0;moves.length=0;reservations.clear();seedStock();}};
 }
 
-function installFactoryShelfDesk({catalog,rack,openShipping,activateShipping,sendPartsCase,showSection}) {
+function installFactoryShelfDesk({catalog,rack,openShipping,activateShipping,locateShipping,sendPartsCase,showSection}) {
   const model = createFactoryShelfDirectory(catalog,rack);
   const zones = {A:"Parts storage",D:"Packing",E:"Outbound",F:"Shipping"};
   const dialog = document.createElement("dialog");
   dialog.id="factoryShelfDesk"; dialog.setAttribute("aria-labelledby","factoryShelfTitle");
   dialog.innerHTML=`<header><div><small>Factory dispatch</small><h2 id="factoryShelfTitle" tabindex="-1">Shelf transfers</h2></div><button type="button" id="shelfClose">Close</button></header>
-    <div class="fsBody"><section><div class="fsEndpoints" aria-label="Choose which end of the transfer to edit">
+    <div class="fsBody"><section><details id="shelfFinder"><summary>Find stocked cargo</summary>
+      <label for="shelfCargoQuery">Cargo ID, contents or bay</label><input id="shelfCargoQuery" type="search" autocomplete="off"
+        placeholder="e.g. F-N2-L3-B5" aria-controls="shelfCargoMatches">
+      <p id="shelfCargoCount" role="status"></p><ul id="shelfCargoMatches" aria-label="Stocked cargo and current locations"></ul>
+    </details><div class="fsEndpoints" aria-label="Choose which end of the transfer to edit">
       <button type="button" id="shelfFrom"><small>Pick up from</small><strong></strong></button>
       <button type="button" id="shelfTo"><small>Deliver to</small><strong></strong></button></div>
     <div class="fsFilters"><label>Department<select id="shelfZone"></select></label><label>Rack<select id="shelfRack"></select></label>
@@ -134,6 +138,50 @@ function installFactoryShelfDesk({catalog,rack,openShipping,activateShipping,sen
   const name=loc=>loc?.id || "Choose a location";
   const height=loc=>loc ? loc.xyz_m[2].toFixed(3)+" m" : "—";
   const state=loc=>loc.reserved ? "Reserved" : loc.category==="intake" ? "Receiving point" : loc.occupied ? "Occupied" : "Empty";
+  const finder=get("shelfFinder"), query=get("shelfCargoQuery"), matches=get("shelfCargoMatches");
+  let matchKey="",locateMatch=false;
+  function refreshSearch(list){
+    if(!finder.open)return;
+    const terms=query.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const results=list.filter(loc=>{
+      if(!loc.occupied || !loc.cargo_id)return false;
+      const text=[loc.cargo_id,loc.id,loc.contents,zones[loc.zone]].join(" ").toLowerCase();
+      return terms.every(term=>text.includes(term));
+    });
+    if(terms.length){
+      const exact=query.value.trim().toLowerCase();
+      results.sort((a,b)=>Number(b.cargo_id.toLowerCase()===exact)-Number(a.cargo_id.toLowerCase()===exact));
+    }
+    const key=JSON.stringify([locateMatch,results.map(loc=>[loc.id,loc.cargo_id,loc.contents])]);
+    if(key===matchKey)return;
+    matchKey=key;
+    matches.replaceChildren(...results.map(loc=>{
+      const line=document.createElement("li"),button=document.createElement("button");
+      button.type="button";button.dataset.cargoLocation=loc.id;
+      const title=document.createElement("strong"),detail=document.createElement("small");
+      title.textContent=loc.contents || loc.cargo_id;
+      detail.textContent=zones[loc.zone]+" · "+loc.id+(loc.cargo_id===loc.id?"":" · Cargo "+loc.cargo_id);
+      button.append(title,detail);line.append(button);return line;
+    }));
+    get("shelfCargoCount").textContent=results.length
+      ? results.length+" stocked "+(results.length===1?"item":"items")+
+        (locateMatch?" · Select to show on the map.":" · Select a pickup.") : "No stocked cargo matches this search.";
+  }
+  function chooseCargo(id){
+    const loc=model.locations().find(l=>l.id===id && l.occupied);
+    if(!loc){refresh();return;}
+    intent="from";fromId=loc.id;focusLocation(loc);notice="";finder.open=false;refresh();
+    if(locateMatch)get("shelfLocate").click();
+    else get("shelfLocate").focus();
+  }
+  finder.addEventListener("toggle",()=>{if(finder.open)refreshSearch(model.locations());});
+  query.oninput=()=>refreshSearch(model.locations());
+  matches.onclick=e=>{const btn=e.target.closest("[data-cargo-location]");if(btn)chooseCargo(btn.dataset.cargoLocation);};
+  query.onkeydown=e=>{
+    if(e.key!=="Enter")return;
+    const first=matches.querySelector("button");
+    if(first){e.preventDefault();if(matches.children.length===1)first.click();else first.focus();}
+  };
   function options(el,values,format) {
     const key=values.join("|");
     if (el.dataset.options===key) return;
@@ -145,6 +193,7 @@ function installFactoryShelfDesk({catalog,rack,openShipping,activateShipping,sen
   function refresh() {
     if(!dialog.open)return;
     const list=model.locations(), from=list.find(l=>l.id===fromId), to=list.find(l=>l.id===toId);
+    refreshSearch(list);
     for (const [id,side,loc] of [["shelfFrom","from",from],["shelfTo","to",to]]) {
       get(id).setAttribute("aria-pressed",String(intent===side));get(id).querySelector("strong").textContent=name(loc);
     }
@@ -248,20 +297,30 @@ function installFactoryShelfDesk({catalog,rack,openShipping,activateShipping,sen
     const a=document.createElement("a");a.href=url;a.download="factory-shelf-requests.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   };
   get("shelfLocate").onclick=()=>{const loc=currentLocation(model.locations());if(!loc)return;
-    const end=intent;close();showSection(loc.zone);window.shippingRackMap.markLocation(loc,id=>open(id,end));
-    document.getElementById("map").scrollIntoView({block:"center",behavior:"instant"});};
+    const end=intent,reopen=id=>open(id,end);opener=null;close();
+    if(loc.category==="slot" && locateShipping){locateShipping(loc.id,reopen);return;}
+    showSection(loc.zone);window.shippingRackMap.markLocation(loc,reopen);
+    const pin=document.getElementById("factoryShelfPin");
+    pin.setAttribute("aria-controls","factoryShelfDesk");
+    document.getElementById("map").scrollIntoView({block:"center",behavior:"instant"});
+    requestAnimationFrame(()=>{if(!pin.hidden)pin.focus({preventScroll:true});});};
   get("shelfSpecial").onclick=()=>{const loc=currentLocation(model.locations());if(!loc)return;close();
     if(loc.category==="intake")sendPartsCase(loc.tier);else if(loc.category==="slot")openShipping(loc.id);};
   get("shelfClose").onclick=close;
   dialog.addEventListener("close",()=>{if(opener?.isConnected&&!document.querySelector("dialog[open]"))opener.focus({preventScroll:true});});
   function close(){if(dialog.open)dialog.close();}
   function open(address,endpoint){
+    locateMatch=false;
     const list=model.locations(), target=list.find(l=>l.id===address);
     if(target){intent=endpoint || (target.occupied?"from":"to");if(intent==="from")fromId=target.id;else toId=target.id;focusLocation(target);}
     else if(Object.hasOwn(zones,address)){zone=address;bank="";level=1;}
     notice="";if(!dialog.open){opener=document.activeElement;dialog.showModal();get("factoryShelfTitle").focus({preventScroll:true});}
     refresh();
   }
-  return {open,close,refresh,requests:model.requests,moves:model.moves,reset(){model.reset();window.shippingRackMap.markLocation(null);
+  function openFinder(returnTo){
+    open();if(returnTo)opener=returnTo;
+    locateMatch=true;query.value="";finder.open=true;refreshSearch(model.locations());query.focus();
+  }
+  return {open,openFinder,close,refresh,requests:model.requests,moves:model.moves,reset(){model.reset();window.shippingRackMap.markLocation(null);
     fromId=toId=null;notice="";intent="from";refresh();}};
 }

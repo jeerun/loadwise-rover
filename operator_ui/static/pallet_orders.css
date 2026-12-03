@@ -231,6 +231,43 @@ body.deliveryEdition{--deck:#191b1c;--deep:#111213;--edge:#383b3c;--text:#f7f5ef
   color:#fff1cd; background:#332a20; font:650 11px/1.2 system-ui;
 }
 .deliveryEdition #rackFloorPin::after {content:"";position:absolute;top:100%;left:45%;border:4px solid transparent;border-top-color:#f4cd83}
+.deliveryEdition[data-fleet-stock-lens] #fleetLayer #factoryShelfPin:not([hidden]) { visibility:visible; }
+.deliveryEdition[data-fleet-stock-lens="carton"] #map:has(#factoryShelfPin:not([hidden])) #fleetStockTag { visibility:hidden; }
+.deliveryEdition #deliveryFindBox {
+  background:transparent; color:var(--lw-map-accent,#8cebdd); font:650 13px/1.3 system-ui;
+  padding:3px 0; border:0; cursor:pointer; text-decoration:underline; text-underline-offset:3px;
+}
+
+.deliveryEdition #rackSlotDesk .rsSelectedBay {
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 14px;
+  margin-top:9px; padding:9px 11px; border-left:3px solid var(--lw-map-accent,#8cebdd); background:#20303a;
+}
+.deliveryEdition #rackSlotDesk .rsSelectedBay :is(small,strong) { display:block; }
+.deliveryEdition #rackSlotDesk .rsSelectedBay small { color:#a8d4d4; font:600 11px/1.4 system-ui; }
+.deliveryEdition #rackSlotDesk .rsSelectedBay strong { color:#f5f8fb; font-size:13px; overflow-wrap:anywhere; }
+.deliveryEdition #rackSlotDesk #rackFindCargo { margin-top:6px; }
+.deliveryEdition #rackSlotDesk .rsCell[aria-pressed=true]::before {
+  content:"✓"; position:absolute; top:1px; left:2px; z-index:1; padding:0 3px;
+  border-radius:2px; background:#ffb976; color:#171e21; font:bold 11px/1.3 system-ui;
+}
+.deliveryEdition #factoryShelfDesk #shelfFinder { margin:0 0 12px; }
+.deliveryEdition #factoryShelfDesk #shelfFinder summary {
+  cursor:pointer; width:fit-content; padding:9px 0; color:var(--lw-map-accent,#8cebdd); font-weight:650;
+}
+.deliveryEdition #factoryShelfDesk #shelfFinder label { display:block; color:#d7e5ed; font-weight:600; }
+.deliveryEdition #factoryShelfDesk #shelfCargoQuery {
+  box-sizing:border-box; width:100%; min-height:44px; margin:4px 0 3px; padding:5px 10px;
+  background:#0e1b24; color:#f7fafb; border:1px solid #648087; border-radius:4px; font:inherit;
+}
+.deliveryEdition #factoryShelfDesk #shelfCargoCount { color:#b6c9cd; font-size:12px; }
+.deliveryEdition #factoryShelfDesk #shelfCargoMatches {
+  list-style:none; padding:0; margin:4px 0; max-height:min(185px,26dvh); overflow:auto; overscroll-behavior:contain;
+}
+.deliveryEdition #factoryShelfDesk #shelfCargoMatches button {
+  display:block; width:100%; min-height:44px; text-align:left; border:0; border-bottom:1px solid #41515c; border-radius:0;
+}
+.deliveryEdition #factoryShelfDesk #shelfCargoMatches :is(strong,small) { display:block; overflow-wrap:anywhere; }
+.deliveryEdition #factoryShelfDesk #shelfCargoMatches small { color:#bccecf; }
 
 .deliveryEdition #deliveryTrip {
   flex: 1 1 300px;
@@ -268,6 +305,11 @@ body.deliveryEdition{--deck:#191b1c;--deep:#111213;--edge:#383b3c;--text:#f7f5ef
 .deliveryEdition #deliveryTrip .tripAssignment { max-width: 25ch; padding-left: 12px; border-left: 1px solid var(--lw-rule, #44535c); }
 .deliveryEdition #tripPhase { color: var(--lw-accent, #ff9252); font: 650 12px/1.4 system-ui; }
 @media (max-width: 640px) {
+  .deliveryEdition #deliveryForm #deliveryFindBox {
+    grid-area:2/1/3/2; min-height:44px; padding:5px 8px; color:var(--lw-map-accent,#8cebdd);
+    border:1px solid #4d898b; background:#193a43; border-radius:4px; text-decoration:none;
+  }
+  .deliveryEdition #deliveryForm #deliverySend { grid-area:2/2/3/3; }
   .deliveryEdition #deliveryTrip {
     flex-basis: 100%;
     grid-template-columns: minmax(0, 1fr) 26px minmax(0, 1.15fr);

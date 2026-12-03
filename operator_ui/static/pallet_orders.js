@@ -187,6 +187,7 @@
     const picker = $("deliveryTo"), loadField = $("deliveryLoad");
     const signature = () => loadField.value + "/" + picker.value;
     const vehicleName = id => Array.from($("fleetVehicle").options).find(o => o.value === id)?.text || id;
+    installFleetMotionMonitor($("map"), snapshot, vehicleName);
     for (const pin of document.querySelectorAll("#fleetLayer .fleetCarPin")) {
       pin.dataset.vehicleName = vehicleName(pin.dataset.fleetActor);
     }
@@ -395,15 +396,29 @@
     selectDestinations();
     const cartons = installCartons(snapshot, desk);
     const rackMap = window.shippingRackMap;
-    const rackDesk = installRackSlotDesk({rack:rackMap.rack, onMap:cartons.show, onReplay:cartons.replay});
+    const rackDesk = installRackSlotDesk({rack:rackMap.rack, onMap:cartons.show, onReplay:cartons.replay,
+      onFind:() => shelves.openFinder(rackButton)});
     const rackButton = document.createElement("button");
     rackButton.type="button";
     rackButton.id="deliveryRackMap";
-    rackButton.textContent="Rack map";
-    rackButton.setAttribute("aria-label","Shipping F rack map · choose a shelf and bay");
+    rackButton.textContent="Choose a box";
+    rackButton.setAttribute("aria-label","Choose a box · Shipping F rack map");
     rackButton.setAttribute("aria-controls","rackSlotDesk");
     rackButton.setAttribute("aria-haspopup","dialog");
     $("deliveryCartons").before(rackButton);
+    const findBox = document.createElement("button");
+    findBox.type="button";findBox.id="deliveryFindBox";findBox.textContent="Find a box";
+    findBox.setAttribute("aria-controls","factoryShelfDesk");findBox.setAttribute("aria-haspopup","dialog");
+    findBox.onclick=()=>shelves.openFinder(findBox);
+    const phoneActions = matchMedia("(max-width:640px)");
+    function positionFinder() {
+      const focused = document.activeElement === findBox;
+      if (phoneActions.matches) $("deliverySend").before(findBox);
+      else $("tourStart").before(findBox);
+      if (focused) findBox.focus({preventScroll:true});
+    }
+    positionFinder();
+    phoneActions.addEventListener("change", positionFinder);
     function openRackMap(slotId) {
       rackMap.activate();
       rackDesk.open(slotId || snapshot().stock.selected);
@@ -418,6 +433,7 @@
     }
     const shelves=installFactoryShelfDesk({catalog:survey.shelves,rack:rackMap.rack,
       activateShipping:()=>rackMap.activate(),openShipping:openRackMap,
+      locateShipping:cartons.show,
       showSection:zone=>setField("fleetSection",zone),
       sendPartsCase:tier=>prepareOrder("parts-case","storage-"+tier)});
     const plant=installFactoryControls({data:survey,launch,shelves,prepareOrder,openRackMap,
@@ -635,7 +651,9 @@
       }
       groups.get(title).append(new Option(rack + " / Shelf " + item.level + " / Bay " + item.bay, item.id));
     }
+    let returnToPickupButton = true;
     opener.onclick = () => {
+      returnToPickupButton = true;
       const selected = snapshot().stock.selected;
       if (byAddress.has(selected)) slots.value = selected;
       dialog.showModal();
@@ -658,19 +676,24 @@
       if (dialog.open) $("deliveryInspect").focus({preventScroll:true});
       else if ($("rackSlotDesk")?.open) $("rackSlotReplay").focus({preventScroll:true});
     });
-    $("deliveryOnMap").onclick = () => {
-      mapCarton(); dialog.close(); $("fleetStockDetail").click();
-      $("map").scrollIntoView({block:"center", behavior:"instant"});
-    };
+    function show(id, reopen) {
+      const item = mapCarton(id);
+      if (!item) return;
+      const registry = window.shippingRackMap;
+      registry.activate();
+      registry.markLocation({id:item.id,zone:"F",xyz_m:item.center_xyz_m}, reopen || (bay => registry.open(bay)));
+      const pin = $("factoryShelfPin");
+      pin.textContent = "Open " + item.id;
+      pin.setAttribute("aria-controls", reopen ? "factoryShelfDesk" : "rackSlotDesk");
+      $("fleetStockDetail").click();
+      $("map").scrollIntoView({block:"center",behavior:"instant"});
+      requestAnimationFrame(() => (pin.hidden ? $("deliveryRackMap") : pin).focus({preventScroll:true}));
+    }
+    $("deliveryOnMap").onclick = () => { returnToPickupButton=false; dialog.close(); show(slots.value); };
     $("deliveryCartonClose").onclick = () => dialog.close();
-    dialog.addEventListener("close", () => opener.focus({preventScroll:true}));
+    dialog.addEventListener("close", () => { if(returnToPickupButton) opener.focus({preventScroll:true}); });
     return {
-      show(id) {
-        if (!mapCarton(id)) return;
-        $("fleetStockDetail").click();
-        $("map").scrollIntoView({block:"center",behavior:"instant"});
-        $("deliveryRackMap").focus({preventScroll:true});
-      },
+      show,
       replay(id) {
         if (mapCarton(id) && $("palletWorkcell").dataset.slot === id) $("palletWorkcell").click();
       }

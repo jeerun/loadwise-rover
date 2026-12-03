@@ -1,7 +1,24 @@
 /* Control-room framing: product line, evidence legend, QNX proof and the "What runs where" disclosure. */
-.deliveryEdition #mapSizeToggle{display:none}
+.deliveryEdition #mapNavigation{display:none}
+.deliveryEdition[data-fleet=true]:not([data-photo=true]) #mapNavigation{
+  position:absolute;z-index:4;top:9px;right:9px;display:flex;align-items:stretch;gap:2px
+}
+.deliveryEdition #mapNavigation :is(#mapZoomOut,#mapZoomIn){
+  width:40px;min-height:40px;padding:0;border-radius:4px;color:#eff9fa;
+  background:#101a29f5;border:1px solid #8da9b9;font:550 19px/1 system-ui,sans-serif
+}
+.deliveryEdition #mapNavigation :is(#mapZoomOut,#mapZoomIn):hover{color:#b5f7e8;border-color:#72e5ea}
+.deliveryEdition #mapNavigation button:focus-visible{outline:3px solid #ffc35b;outline-offset:1px}
+.deliveryEdition :is(#mapNavigation,.fleetTools,.fleetSectionBar) button{touch-action:manipulation}
+.deliveryEdition :is(.fleetCarPin,.fleetStationPin,#pins .pin){touch-action:none}
+@media(max-width:640px){
+  .deliveryEdition[data-fleet=true]:not([data-photo=true]) .fleetSectionBar > #mapNavigation{
+    position:static;flex:0 0 auto;gap:2px
+  }
+  .deliveryEdition[data-fleet=true] #mapNavigation :is(#mapZoomOut,#mapZoomIn){width:44px;min-height:44px}
+}
 .deliveryEdition[data-fleet=true]:not([data-photo=true]) #mapSizeToggle{
-  position:absolute;z-index:4;top:10px;right:10px;display:inline-flex;align-items:center;gap:7px;
+  display:inline-flex;align-items:center;gap:7px;
   min-height:40px;padding:6px 11px;color:#f3f9ff;background:#101a29f5;border:1px solid #8da9b9;
   border-radius:4px;font:650 12px/1.2 system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 6px #07131d55;
 }
@@ -17,6 +34,103 @@
 .deliveryEdition[data-fleet=true] .workspace.mapExpanded #map{height:max(310px,79vh);height:max(310px,79dvh)}
 .deliveryEdition #drawing{scroll-margin-top:3.5rem}
 @media (pointer:coarse){.deliveryEdition[data-fleet=true] #mapSizeToggle{min-height:44px}}
+
+/* Leave the underlying map draggable; only disclosures and links intercept pointer input. */
+.deliveryEdition #motionMonitor { display: none; }
+.deliveryEdition[data-fleet=true]:not([data-photo=true]) #motionMonitor {
+  position: absolute; z-index: 2; inset: 10px auto auto 10px; display: block;
+  width: fit-content; max-width: calc(100% - 132px); margin: 0;
+  background: #132438; color: #ecf6fa; border: 1px solid #5a7183; border-radius: 5px;
+  font: 500 12px/1.25 system-ui, sans-serif; pointer-events: none;
+}
+.deliveryEdition[data-fleet=true] #motionMonitor[open] { width: 186px; }
+.deliveryEdition #motionMonitor:focus-within { z-index: 4; }
+.deliveryEdition #motionMonitor > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  min-height: 32px; padding: 4px 9px; cursor: pointer; pointer-events: auto;
+  color: #f1f6fa; font: 670 12px/1.2 system-ui, sans-serif; list-style: none;
+}
+.deliveryEdition #motionMonitor > summary::-webkit-details-marker { display: none; }
+.deliveryEdition #motionMonitor > summary::after {
+  content: ""; display: block; width: 6px; height: 6px; margin-right: 1px;
+  border: solid #afc2d1; border-width: 0 1.5px 1.5px 0; transform: translateY(-1px) rotate(45deg);
+}
+.deliveryEdition #motionMonitor[open] > summary::after { transform: translateY(1px) rotate(225deg); }
+.deliveryEdition #motionMonitor > summary:hover { color: #adf0e1; }
+.deliveryEdition #motionMonitor :is(summary,button,a):focus-visible { outline: 2px solid #ffcf92; outline-offset: -2px; }
+.deliveryEdition #motionMonitor .motionPanel {
+  display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 4px 6px;
+  grid-template-areas: "heading heading" "plot plot" "metric time" "command command";
+  margin: 0 8px 6px; padding-top: 5px; border-top: 1px solid #394e60;
+}
+.deliveryEdition #motionMonitor .motionHeading {
+  grid-area: heading; display: flex; align-items: baseline; justify-content: space-between; gap: 4px;
+  color: #d2e0e9;
+}
+.deliveryEdition #motionMonitor .motionName { min-width: 0; }
+.deliveryEdition #motionMonitor .motionReadout {
+  flex-shrink: 0; color: #a6eee0; font: 650 13px/1.2 ui-monospace, Consolas, monospace; white-space: nowrap;
+}
+.deliveryEdition #motionMonitor .motionPlot {
+  grid-area: plot; display: block; width: 100%; min-width: 0; height: 24px; overflow: hidden; color: #8cebdd;
+}
+.deliveryEdition #motionMonitor .motionAxis { fill: none; stroke: #445b6b; stroke-width: .7; vector-effect: non-scaling-stroke; }
+.deliveryEdition #motionMonitor .motionPlot polyline { fill: none; stroke: currentColor; stroke-width: 1.8; vector-effect: non-scaling-stroke; }
+.deliveryEdition #motionMonitor .motionMetric, .deliveryEdition #motionMonitor .motionTime { color: #bccdd8; font-size: 10px; }
+.deliveryEdition #motionMonitor .motionMetric { grid-area: metric; }
+.deliveryEdition #motionMonitor .motionTime { grid-area: time; justify-self: end; }
+.deliveryEdition #motionMonitor .motionCommand { grid-area: command; border-top: 1px solid #394e60; }
+.deliveryEdition #motionMonitor .commandFeedHistory { margin: 0; font: inherit; }
+.deliveryEdition #motionMonitor .motionCommand :is(button,summary,a) { pointer-events: auto; }
+.deliveryEdition #motionMonitor .commandFeedToggle {
+  display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 1px 5px;
+  padding: 4px 0 1px; min-height: 30px; cursor: pointer; list-style: none;
+}
+.deliveryEdition #motionMonitor .commandFeedToggle::-webkit-details-marker { display: none; }
+.deliveryEdition #motionMonitor .commandFeedTitle { color: #f3ca99; font-size: 11px; font-weight: 650; }
+.deliveryEdition #motionMonitor .commandFeedToggle::after {
+  content: ""; grid-column: 2; grid-row: 1; width: 5px; height: 5px; margin-right: 2px;
+  border: solid #d6b990; border-width: 0 1px 1px 0; transform: rotate(45deg);
+}
+.deliveryEdition #motionMonitor .commandFeedHistory[open] > summary::after { transform: rotate(225deg); }
+.deliveryEdition #motionMonitor .commandFeedLatest { grid-column: 1/-1; min-width: 0; color: #cad8e2; font-size: 11px; overflow-wrap: anywhere; }
+.deliveryEdition #motionMonitor .commandFeedList {
+  list-style: none; overflow-y: auto; max-height: min(135px,24svh); overscroll-behavior: contain;
+  scrollbar-color: #7893a4 #18283a; padding: 0; margin: 4px 0 0; pointer-events: auto;
+}
+.deliveryEdition #motionMonitor .commandFeedList li { display: grid; gap: 2px; padding: 5px 1px; border-top: 1px solid #394e60; }
+.deliveryEdition #motionMonitor .commandFeedResult { color: #f8d6ad; font-weight: 650; }
+.deliveryEdition #motionMonitor .commandFeedCode { overflow-wrap: anywhere; }
+.deliveryEdition #motionMonitor .commandFeedEmpty { margin: 4px 0 0; }
+.deliveryEdition #motionMonitor .commandFeedSource { color: #bad0db; font-size: 10px; overflow-wrap: anywhere; }
+.deliveryEdition #motionMonitor .commandFeedConnection { margin: 2px 0; color: #ffceb0; font-size: 11px; }
+@media (max-width: 640px) {
+  .deliveryEdition[data-fleet=true]:not([data-photo=true]) #drawing > #motionMonitor {
+    position: static; display: grid; grid-template-columns: max-content minmax(0,1fr);
+    width: 100%; max-width: none; border: 0; border-block-end: 1px solid #4c6478; border-radius: 0;
+  }
+  .deliveryEdition #motionMonitor > summary { min-height: 36px; padding: 5px 7px; font-size: 11px; }
+  .deliveryEdition #motionMonitor[open] > summary { flex-direction: column; justify-content: center; gap: 6px; }
+  .deliveryEdition #motionMonitor .motionPanel {
+    grid-template-columns: minmax(0,1fr) auto minmax(0,1.4fr);
+    grid-template-areas: "heading heading command" "plot plot command" "metric time command";
+    margin: 0; padding: 5px 6px 5px 5px; gap: 1px 4px; border: 0; border-inline-start: 1px solid #394e60;
+  }
+  .deliveryEdition #motionMonitor .motionPlot { height: 13px; }
+  .deliveryEdition #motionMonitor .motionName { font-size: 11px; }
+  .deliveryEdition #motionMonitor .motionReadout { font-size: 12px; }
+  .deliveryEdition #motionMonitor .motionMetric,.deliveryEdition #motionMonitor .motionTime { font-size: 10px; }
+  .deliveryEdition #motionMonitor .motionCommand { align-self: stretch; padding-left: 6px; border: 0; border-left: 1px solid #394e60; }
+  .deliveryEdition #motionMonitor .commandFeedToggle { min-height: 36px; padding-block: 0; }
+  .deliveryEdition #motionMonitor:has(.commandFeedHistory[open]) > summary { align-self: start; }
+  .deliveryEdition #motionMonitor:has(.commandFeedHistory[open]) .motionPanel {
+    grid-template-columns: minmax(0,1fr) auto;
+    grid-template-areas: "heading heading" "plot plot" "metric time" "command command";
+  }
+  .deliveryEdition #motionMonitor:has(.commandFeedHistory[open]) .motionCommand {
+    margin-top: 3px; padding: 2px 0 0; border-left: 0; border-top: 1px solid #394e60;
+  }
+}
 /* An open header menu stays above the strip and the "Fleet scenarios" summary, which share its stacking level. */
 .deliveryEdition #deliveryEvidence[open]{z-index:13}
 /* While "What runs where" is open its panel covers the "Fleet scenarios" summary (11), below an open header menu (13). */

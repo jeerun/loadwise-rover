@@ -151,6 +151,16 @@ async function verify(proof) {
     assert.equal(v.focus_on_close,"deliveryRackMap");
     assert.deepEqual(v.map_entry,{cell:name==="desktop"?"F-N1-L3-B3":"F-N1-L1-B4",method:name==="desktop"?"mesh":"plan"});
     assert.equal(v.address_entry,B);
+    if(!release || appHash===pageHash || v.box_locator){
+      const found=v.box_locator;
+      assert.deepEqual([found.query,found.first_match,found.marked,found.section,found.lens,found.returned],
+        [A,B,B,"F","carton",B]);
+      assert.equal(found.pin_label,"Open "+B);
+      assert.equal(found.screen_visible,true);
+      assert.ok(found.entry_visible && found.focused_search,"Find cargo must open directly from the first screen");
+      assert.deepEqual(found.jobs_after,found.jobs_before,"Locating cargo must not dispatch a reach truck");
+      assert.equal(sha(await readFile(join(out,name+"-located-box.jpg"))),v.images.located);
+    }
     assert.deepEqual(v.graph,{label:"Can the truck tip?",href:"../"+graphFile,
       dimensions:[graph.readUInt32BE(16),graph.readUInt32BE(20)],opened:true,sha256:sha(graph)});
     for (const action of ["deliveryRackMap","rackSlotSend","rackSlotClose","saveShiftLog"]) {
@@ -348,6 +358,27 @@ if(check) {
         await unlink(file).catch(e=>{if(e.code!=="ENOENT")throw e;});await rmdir(tmp);
       }
       v.interactions=await evaluate("window.rackInputs");
+      // Search the cargo ID after the actual exchange: its current bay differs from its original address.
+      await evaluate("window.scrollTo({top:0,behavior:'instant'})");
+      const found={query:A,jobs_before:(await rack()).jobs.map(job=>job.id)};
+      found.entry_visible=await evaluate(`(()=>{const b=document.getElementById('deliveryFindBox'),r=b.getBoundingClientRect();
+        return r.top>=0&&r.bottom<=innerHeight&&b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))})()`);
+      await tap("#deliveryFindBox");
+      found.focused_search=await evaluate("document.activeElement.id==='shelfCargoQuery'");
+      await cdp("Input.insertText",{text:A});
+      found.first_match=await evaluate("document.querySelector('#shelfCargoMatches button')?.dataset.cargoLocation");
+      await tap('#shelfCargoMatches [data-cargo-location="'+B+'"]');
+      const marked=await until(async()=>evaluate(`(()=>{const s=squareFleetInspection(),pin=document.getElementById('factoryShelfPin');
+        if(pin.hidden||s.stock.lens!=='carton')return false;
+        const r=pin.getBoundingClientRect();return {marked:s.stock.selected,section:s.section,lens:s.stock.lens,pin_label:pin.textContent,
+        screen_visible:pin.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))};})()`),"surveyed box marker");
+      Object.assign(found,marked);
+      const locatedPhoto=Buffer.from((await cdp("Page.captureScreenshot",{format:"jpeg",quality:90})).data,"base64");
+      await writeFile(join(out,name+"-located-box.jpg"),locatedPhoto);v.images.located=sha(locatedPhoto);
+      await tap("#factoryShelfPin");
+      found.returned=await evaluate("document.querySelector('#shelfFrom strong').textContent");
+      found.jobs_after=(await rack()).jobs.map(job=>job.id);
+      v.box_locator=found;
       // Use the geometry's projected address to aim the pointer. The application performs the hit test.
       const floorUrl=new URL(url);floorUrl.searchParams.set("section","F");
       await cdp("Page.navigate",{url:floorUrl.href});

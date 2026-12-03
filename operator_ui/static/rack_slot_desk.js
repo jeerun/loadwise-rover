@@ -1,5 +1,5 @@
 // Select locations in the front elevation of the registered Shipping F racks.
-function installRackSlotDesk({rack, onMap, onReplay}) {
+function installRackSlotDesk({rack, onMap, onReplay, onFind}) {
   const dialog = document.createElement("dialog");
   dialog.id = "rackSlotDesk";
   dialog.setAttribute("aria-labelledby", "rackSlotTitle");
@@ -7,8 +7,11 @@ function installRackSlotDesk({rack, onMap, onReplay}) {
     <button type="button" id="rackSlotClose">Close</button></header>
     <div class="rsBody"><section class="rsMap" aria-label="Shipping F storage map">
       <div class="rsTop"><h3>Rack map</h3><div id="rackSlotBanks" role="group" aria-label="Rack"></div></div>
-      <p id="rackSlotHint">Select a carton by its net weight. Use arrow keys to move between bays.</p>
+      <p id="rackSlotHint">Select a box by its net weight, or use the arrow keys to move between bays.</p>
       <div class="rsElevation" id="rackSlotFace" role="group" aria-label="Storage bays" aria-describedby="rackSlotHint"></div>
+      <div class="rsSelectedBay"><div><small>Selected bay</small><strong id="rackLocationReadout"></strong></div>
+        <button type="button" id="rackSlotMap">Show on map</button></div>
+      <button type="button" id="rackFindCargo">Find cargo across the factory</button>
       <div class="rsStaging"><h3>Transfer stands</h3><div id="rackSlotStands" role="group" aria-label="Transfer stands"></div></div>
     </section><section class="rsOrder" aria-label="Reach truck order">
       <div class="rsOrderHead"><h3>Reach truck F-RT</h3><span id="rackSlotTruck"></span></div>
@@ -21,8 +24,7 @@ function installRackSlotDesk({rack, onMap, onReplay}) {
       <dl class="rsMasses"><div><dt>Carton net</dt><dd id="rackSlotNet"></dd></div><div><dt>Pallet</dt><dd id="rackSlotTare"></dd></div><div><dt>Total on forks</dt><dd id="rackSlotGross"></dd></div></dl>
       <button type="button" id="rackSlotSend" aria-describedby="rackSlotFeedback">Send reach truck</button>
       <p id="rackSlotFeedback" role="status" aria-live="polite" aria-atomic="true"></p>
-      <div class="rsInspect"><button type="button" id="rackSlotMap">Show bay on factory map</button>
-        <button type="button" id="rackSlotReplay" aria-describedby="rackSlotScope">Replay recorded pickup</button></div>
+      <div class="rsInspect"><button type="button" id="rackSlotReplay" aria-describedby="rackSlotScope">Replay recorded pickup</button></div>
       <p id="rackSlotScope"></p>
       <details class="rsStability" id="rackSlotStability"><summary>Can the truck tip?</summary>
         <p>A high load raises the centre of mass. The browser truck lifts while stationary, creeps straight to clear the shelf, then lowers the load before moving across bays.</p>
@@ -158,6 +160,7 @@ function installRackSlotDesk({rack, onMap, onReplay}) {
     for (const el of dialog.querySelectorAll("[data-rack-operation]"))
       setAttr(el,"aria-pressed",String(el.dataset.rackOperation===operation));
     const [from,to] = isPick ? [slot,stand] : [stand,slot];
+    setText(find("rackLocationReadout"),locationName(slot)+" · "+(slot.contents || "Empty"));
     setText(find("rackSlotFrom"),locationName(from));
     setText(find("rackSlotTo"),locationName(to));
     const active = state.active;
@@ -245,7 +248,9 @@ function installRackSlotDesk({rack, onMap, onReplay}) {
     notice = result.ok ? "" : result.reason;
     refresh();
   };
-  find("rackSlotMap").onclick = () => { close(); onMap(slotId); };
+  find("rackSlotMap").onclick = () => { opener=null; close(); onMap(slotId); };
+  find("rackFindCargo").hidden = !onFind;
+  find("rackFindCargo").onclick = () => { close(); onFind(); };
   find("rackSlotReplay").onclick = () => onReplay(slotId);
   find("rackSlotClose").onclick = close;
   function close() { if (dialog.open) dialog.close(); }

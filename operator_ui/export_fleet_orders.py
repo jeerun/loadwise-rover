@@ -38,6 +38,27 @@ def control_room_facts(data):
             "requests": native["sample_count"], "admitted": counts["ADMIT"], "held": counts["HOLD"]}
 
 
+def navigation_map_edits():
+    hook = '  for(const el of document.querySelectorAll("[data-mode]"))el.onclick='
+    binding = """  const bindNavigation = () => installFleetMapNavigation({
+    area, canvas, plan, project, getZoom: () => zoom, orbitView: () => mode === "orbit",
+    enabled: () => fleet?.active && !streetView && !rail?.following && !params.has("photo"),
+    setView(x, y, scale) {
+      focus = [Math.max(xmin-3, Math.min(xmax+3, x)), Math.max(ymin-3, Math.min(ymax+3, y))];
+      zoom = scale; render();
+    },
+    rotate(dx, dy) {
+      az -= dx * .007;
+      el = Math.max(.25, Math.min(1.4, (el ?? overviewElevation()) + dy * .006)); render();
+    },
+    fit: () => $("whole").click()
+  });
+  if (typeof installFleetMapNavigation === "function") bindNavigation();
+  else window.addEventListener("loadwise:map-navigation-ready", bindNavigation, {once:true});
+"""
+    return {hook: binding + hook}
+
+
 def render():
     original = SOURCE.read_bytes()
     if original.count(b"</body>") != 1 or b'id="deliveryEdition"' in original:
@@ -72,13 +93,19 @@ def render():
     script = "\n".join((STATIC / name).read_text(encoding="utf-8")
                        for name in ("fleet_shift_log.js", "rack_slot_desk.js", "factory_shelf_directory.js",
                                     "factory_berth_release.js", "factory_conveyor_control.js", "factory_rail_control.js",
-                                    "factory_controls.js", "pallet_orders.js", "fleet_control_room.js"))
+                                    "factory_controls.js", "fleet_map_navigation.js", "fleet_command_feed.js", "fleet_motion_monitor.js",
+                                    "pallet_orders.js", "fleet_control_room.js"))
     facts = json.dumps(control_room_facts(data), separators=(",", ":"), allow_nan=False).replace("<", "\\u003c")
     block = (f'<style id="deliveryStyle">{style}\n{brand}</style>\n'
              f'<script id="deliveryCatalog" type="application/json">{payload}</script>\n'
              f'<script id="controlRoomFacts" type="application/json">{facts}</script>\n'
              f'<script id="deliveryEdition" data-pallet-sha256="{digest}">\n{script}\n</script>\n{ident}\n')
     current = rack_order_edition(current_practice(original))
+    # Install operator gestures after the archived survey camera handlers are bound.
+    for hook, replacement in navigation_map_edits().items():
+        if current.count(hook.encode()) != 1:
+            raise ValueError("Expected one operator map camera binding")
+        current = current.replace(hook.encode(), replacement.encode())
     return current.replace(b"</body>", block.encode("utf-8") + b"</body>")
 
 
