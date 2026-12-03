@@ -46,7 +46,13 @@
       label.textContent = expanded ? "Restore map" : "Expand map";
       if (expanded) {
         if (tools.parentElement === map) drawing.scrollIntoView({block: "start", behavior: "instant"});
-        else toggle.scrollIntoView({block: "end", behavior: "instant"});
+        else {
+          // Leave room above the viewport edge for a newly assigned job's
+          // route and status to wrap above the map on a narrow screen.
+          const bottom = toggle.getBoundingClientRect().bottom;
+          const room = Math.min(2 * toggle.offsetHeight, innerHeight / 8);
+          window.scrollBy({top: bottom + room - innerHeight, behavior: "instant"});
+        }
       } else window.scrollBy({top: drawing.getBoundingClientRect().top - previousTop, behavior: "instant"});
       toggle.focus({preventScroll: true});
     }
