@@ -8461,10 +8461,11 @@ body.deliveryEdition{--deck:#191b1c;--deep:#111213;--edge:#383b3c;--text:#f7f5ef
 .deliveryEdition[data-fleet=true]:not([data-photo=true]) #motionMonitor {
   position: absolute; z-index: 2; inset: 10px auto auto 10px; display: block;
   width: fit-content; max-width: calc(100% - 132px); margin: 0;
-  background: #132438; color: #ecf6fa; border: 1px solid #5a7183; border-radius: 5px;
+  background: #101e2c; color: #ecf6fa; border: 1px solid #567282; border-radius: 5px;
+  box-shadow: 0 3px 12px #05101b4d;
   font: 500 12px/1.25 system-ui, sans-serif; pointer-events: none;
 }
-.deliveryEdition[data-fleet=true] #motionMonitor[open] { width: 186px; }
+.deliveryEdition[data-fleet=true] #motionMonitor[open] { width: 194px; }
 .deliveryEdition #motionMonitor:focus-within { z-index: 4; }
 .deliveryEdition #motionMonitor > summary {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -8486,20 +8487,45 @@ body.deliveryEdition{--deck:#191b1c;--deep:#111213;--edge:#383b3c;--text:#f7f5ef
 }
 .deliveryEdition #motionMonitor .motionHeading {
   grid-area: heading; display: flex; align-items: baseline; justify-content: space-between; gap: 4px;
-  color: #d2e0e9;
+  color: #d3e2e9; font-weight: 640;
 }
 .deliveryEdition #motionMonitor .motionName { min-width: 0; }
 .deliveryEdition #motionMonitor .motionReadout {
-  flex-shrink: 0; color: #a6eee0; font: 650 13px/1.2 ui-monospace, Consolas, monospace; white-space: nowrap;
+  flex-shrink: 0; color: #b4fff0; font: 650 17px/1.1 ui-monospace, Consolas, monospace;
+  font-variant-numeric: tabular-nums; letter-spacing: -.04em; white-space: nowrap;
+}
+.deliveryEdition #motionMonitor .motionChart {
+  grid-area: plot; position: relative; display: grid; align-items: stretch;
+  grid-template-columns: minmax(0,1fr) 3.5ch; gap: 7px; padding: 4px 2px 3px;
 }
 .deliveryEdition #motionMonitor .motionPlot {
-  grid-area: plot; display: block; width: 100%; min-width: 0; height: 24px; overflow: hidden; color: #8cebdd;
+  display: block; width: 100%; min-width: 0; height: 32px; overflow: visible; color: #60e5ce;
 }
-.deliveryEdition #motionMonitor .motionAxis { fill: none; stroke: #445b6b; stroke-width: .7; vector-effect: non-scaling-stroke; }
-.deliveryEdition #motionMonitor .motionPlot polyline { fill: none; stroke: currentColor; stroke-width: 1.8; vector-effect: non-scaling-stroke; }
-.deliveryEdition #motionMonitor .motionMetric, .deliveryEdition #motionMonitor .motionTime { color: #bccdd8; font-size: 10px; }
+.deliveryEdition #motionMonitor .motionGrid, .deliveryEdition #motionMonitor .motionAxis {
+  fill: none; stroke: #496574; stroke-width: .7; vector-effect: non-scaling-stroke;
+}
+.deliveryEdition #motionMonitor .motionGrid { stroke: #354f60; stroke-dasharray: 2 3; }
+.deliveryEdition #motionMonitor .motionPlot polyline {
+  fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke;
+}
+.deliveryEdition #motionMonitor .motionMarker { fill: #e0fff5; stroke: #27a79c; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.deliveryEdition #motionMonitor .motionScale {
+  display: flex; flex-direction: column; justify-content: space-between; color: #b7cad4;
+  font: 500 10px/1 ui-monospace, Consolas, monospace; white-space: nowrap;
+}
+.deliveryEdition #motionMonitor .motionEmpty {
+  display: none; position: absolute; place-self: center; padding: 2px 6px; color: #b4c6cf;
+  background: #101e2c; font-size: 10px;
+}
+.deliveryEdition #motionMonitor[data-eta=""] .motionMarker { display: none; }
+.deliveryEdition #motionMonitor[data-eta=""] .motionScale { visibility: hidden; }
+.deliveryEdition #motionMonitor[data-eta=""] .motionEmpty { display: block; }
+.deliveryEdition #motionMonitor[data-eta=""] .motionReadout { color: #9fb4c0; }
+.deliveryEdition #motionMonitor .motionMetric, .deliveryEdition #motionMonitor .motionTime {
+  color: #a9bfc9; font: 500 10px/1.1 ui-monospace, Consolas, monospace;
+}
 .deliveryEdition #motionMonitor .motionMetric { grid-area: metric; }
-.deliveryEdition #motionMonitor .motionTime { grid-area: time; justify-self: end; }
+.deliveryEdition #motionMonitor .motionTime { grid-area: time; justify-self: end; padding-right: 3.7ch; }
 .deliveryEdition #motionMonitor .motionCommand { grid-area: command; border-top: 1px solid #394e60; }
 .deliveryEdition #motionMonitor .commandFeedHistory { margin: 0; font: inherit; }
 .deliveryEdition #motionMonitor .motionCommand :is(button,summary,a) { pointer-events: auto; }
@@ -8528,19 +8554,21 @@ body.deliveryEdition{--deck:#191b1c;--deep:#111213;--edge:#383b3c;--text:#f7f5ef
 @media (max-width: 640px) {
   .deliveryEdition[data-fleet=true]:not([data-photo=true]) #drawing > #motionMonitor {
     position: static; display: grid; grid-template-columns: max-content minmax(0,1fr);
-    width: 100%; max-width: none; border: 0; border-block-end: 1px solid #4c6478; border-radius: 0;
+    width: 100%; max-width: none; border: 0; border-block-end: 1px solid #4c6478; border-radius: 0; box-shadow: none;
   }
   .deliveryEdition #motionMonitor > summary { min-height: 36px; padding: 5px 7px; font-size: 11px; }
   .deliveryEdition #motionMonitor[open] > summary { flex-direction: column; justify-content: center; gap: 6px; }
   .deliveryEdition #motionMonitor .motionPanel {
-    grid-template-columns: minmax(0,1fr) auto minmax(0,1.4fr);
+    grid-template-columns: minmax(0,1fr) auto minmax(0,1.25fr);
     grid-template-areas: "heading heading command" "plot plot command" "metric time command";
     margin: 0; padding: 5px 6px 5px 5px; gap: 1px 4px; border: 0; border-inline-start: 1px solid #394e60;
   }
-  .deliveryEdition #motionMonitor .motionPlot { height: 13px; }
+  .deliveryEdition #motionMonitor .motionChart { grid-template-columns: minmax(0,1fr) 3ch; gap: 3px; padding: 2px 0; }
+  .deliveryEdition #motionMonitor .motionPlot { height: 20px; }
+  .deliveryEdition #motionMonitor .motionScale { font-size: 9px; }
   .deliveryEdition #motionMonitor .motionName { font-size: 11px; }
-  .deliveryEdition #motionMonitor .motionReadout { font-size: 12px; }
-  .deliveryEdition #motionMonitor .motionMetric,.deliveryEdition #motionMonitor .motionTime { font-size: 10px; }
+  .deliveryEdition #motionMonitor .motionReadout { font-size: 13px; }
+  .deliveryEdition #motionMonitor .motionMetric,.deliveryEdition #motionMonitor .motionTime { font-size: 9px; }
   .deliveryEdition #motionMonitor .motionCommand { align-self: stretch; padding-left: 6px; border: 0; border-left: 1px solid #394e60; }
   .deliveryEdition #motionMonitor .commandFeedToggle { min-height: 36px; padding-block: 0; }
   .deliveryEdition #motionMonitor:has(.commandFeedHistory[open]) > summary { align-self: start; }
@@ -10502,12 +10530,21 @@ function installFleetMotionMonitor(map, snapshot, vehicleName) {
   monitor.innerHTML = `<summary aria-label="Arrival estimate and QNX route decisions">ETA &amp; QNX</summary>
     <div class="motionPanel">
       <div class="motionHeading"><span class="motionName"></span><strong class="motionReadout">—</strong></div>
-      <span class="motionMetric">Arrival estimate</span>
-      <svg class="motionPlot" viewBox="0 0 120 32" preserveAspectRatio="none" aria-hidden="true">
-        <title>Scheduled time to the receiver over the last 12 simulation seconds</title>
-        <path class="motionAxis" d="M1 1 H119 M1 31 H119"></path><polyline points=""></polyline>
-      </svg>
-      <div class="motionTime">Last 12 sim s</div>
+      <div class="motionChart">
+        <svg class="motionPlot" viewBox="0 0 120 32" preserveAspectRatio="none" role="img" aria-labelledby="arrivalTraceTitle">
+          <title id="arrivalTraceTitle">No scheduled arrival</title>
+          <defs><linearGradient id="arrivalTraceFill" x2="0" y2="1" gradientUnits="objectBoundingBox">
+            <stop offset="0" stop-color="#45d8c4" stop-opacity=".34"/><stop offset="1" stop-color="#45d8c4" stop-opacity=".04"/>
+          </linearGradient></defs>
+          <path class="motionGrid" d="M1 1H119 M1 16H119 M30.5 1V31 M60 1V31 M89.5 1V31"></path>
+          <path class="motionAxis" d="M1 31H119"></path>
+          <path class="motionArea" fill="url(#arrivalTraceFill)" d=""></path>
+          <polyline points=""></polyline><circle class="motionMarker" r="2"></circle>
+        </svg>
+        <span class="motionScale" aria-hidden="true"><span class="motionScaleTop"></span><span>0 s</span></span>
+        <span class="motionEmpty" aria-hidden="true">No ETA yet</span>
+      </div>
+      <span class="motionMetric">−12 sim s</span><span class="motionTime">Latest</span>
       <div class="motionCommand"></div>
     </div>`;
   // Mobile map pins use the full projection. Keep the same instrument at its top edge.
@@ -10524,6 +10561,10 @@ function installFleetMotionMonitor(map, snapshot, vehicleName) {
   const name = monitor.querySelector(".motionName");
   const readout = monitor.querySelector(".motionReadout");
   const line = monitor.querySelector("polyline");
+  const area = monitor.querySelector(".motionArea");
+  const marker = monitor.querySelector(".motionMarker");
+  const scaleTop = monitor.querySelector(".motionScaleTop");
+  const plotTitle = monitor.querySelector("#arrivalTraceTitle");
   const updateCommands = installFleetCommandFeed(monitor.querySelector(".motionCommand"));
   const samples = [];
   let vehicleId, orderId, previousClock, scale = 1;
@@ -10561,6 +10602,11 @@ function installFleetMotionMonitor(map, snapshot, vehicleName) {
         readout.textContent = "—";
         readout.title = "No scheduled arrival";
         line.setAttribute("points", "");
+        area.setAttribute("d", "");
+        marker.removeAttribute("cx");
+        marker.removeAttribute("cy");
+        scaleTop.textContent = "";
+        plotTitle.textContent = name.textContent + " has no scheduled arrival.";
         monitor.dataset.eta = "";
         delete monitor.dataset.time;
         delete monitor.dataset.windowStart;
@@ -10579,12 +10625,21 @@ function installFleetMotionMonitor(map, snapshot, vehicleName) {
     const points = samples.map(sample => {
       const x = 1 + 118 * (sample.time - left) / windowSeconds;
       const y = 31 - 30 * sample.eta / scale;
-      return x.toFixed(2) + "," + y.toFixed(2);
+      return [x.toFixed(2), y.toFixed(2)];
     });
-    line.setAttribute("points", points.join(" "));
+    const trace = points.join(" ");
+    const [lastX, lastY] = points.at(-1);
+    line.setAttribute("points", trace);
+    area.setAttribute("d", points.length > 1 ? "M" + trace + " V31 H" + points[0][0] + " Z" : "");
+    marker.setAttribute("cx", lastX);
+    marker.setAttribute("cy", lastY);
+    const scaleLabel = scale + " s";
+    if (scaleTop.textContent !== scaleLabel) scaleTop.textContent = scaleLabel;
     const display = eta.toFixed(1) + " s";
     if (display !== readout.textContent) readout.textContent = display;
     readout.title = "Simulation seconds until arrival at the bay";
+    plotTitle.textContent = name.textContent + " arrival estimate, oldest to latest sample: " +
+      samples[0].eta.toFixed(1) + " to " + display + ". Window 12 simulation seconds. Scale 0 to " + scaleLabel + ".";
     monitor.dataset.time = time;
     monitor.dataset.eta = eta;
     monitor.dataset.windowStart = left;

@@ -67,15 +67,45 @@ function motionState() {
   const line = panel.querySelector(".motionPlot polyline");
   const number = value => value == null || value === "" ? null : Number(value);
   const feed = panel.querySelector(".fleetCommandFeed");
+  const marker = panel.querySelector(".motionMarker"), area = panel.querySelector(".motionArea");
+  const fill = area.getAttribute("d") ? area.getBBox() : null;
   return {open:panel.open, vehicle:d.vehicle, order:number(d.order), time:number(d.time), eta:number(d.eta),
     window:number(d.windowS), start:number(d.windowStart), scale:number(d.scaleS), selected:fleet.selected,
     now:fleet.time_s, paused:fleet.paused, end:actor.end_s, actualEta:actor.eta_remaining_s,
     label:panel.querySelector(".motionReadout").textContent.trim(), latest:fleet.history.at(-1),
     command:feed.querySelector("summary").innerText, run:feed.querySelector("details[open] .commandFeedRun")?.innerText,
+    marker:[number(marker.getAttribute("cx")), number(marker.getAttribute("cy"))],
+    area:fill && [fill.x, fill.x + fill.width],
+    scaleLabel:panel.querySelector(".motionScaleTop").textContent.trim(),
+    emptyVisible:panel.querySelector(".motionEmpty").checkVisibility({visibilityProperty:true}),
     points:Array.from(line.points, p => [p.x, p.y])};
 }
 
+function checkEmptyChart(row) {
+  assert.equal(row.eta, null);
+  assert.equal(row.points.length, 0);
+  assert.equal(row.area, null, "An unscheduled vehicle has a shaded trace");
+  assert.deepEqual(row.marker, [null, null], "Latest reading marker survived without an ETA");
+  assert.equal(row.scaleLabel, "");
+  assert.ok(row.emptyVisible, "No scheduled ETA should be visible");
+}
+
+function checkChartInk(row) {
+  assert.equal(row.emptyVisible, false);
+  assert.equal(row.scaleLabel, row.scale + " s");
+  const last = row.points.at(-1);
+  assert.ok(last && row.marker.every((v, i) => Number.isFinite(v) && Math.abs(v - last[i]) < .02),
+    "Marker must land on the last observed sample");
+  if (row.points.length === 1) {
+    assert.equal(row.area, null, "One reading cannot establish a shaded trend");
+  } else {
+    assert.ok(row.area && Math.abs(row.area[0] - row.points[0][0]) < .02 && Math.abs(row.area[1] - last[0]) < .02,
+      "The shaded history must begin and end at observed samples");
+  }
+}
+
 function checkTrace(row) {
+  checkChartInk(row);
   assert.equal(row.vehicle, row.selected);
   assert.equal(row.order, row.latest.order);
   assert.equal(row.window, 12);
@@ -148,7 +178,7 @@ await withBrowser(python, chrome, async ({cdp, evaluate, exceptions, info}) => {
     }
     const idle = await motion();
     assert.ok(idle.open && idle.vehicle === idle.selected && idle.actualEta === null);
-    assert.equal(idle.eta, null);
+    checkEmptyChart(idle);
     assert.match(idle.label, /—/);
     await activate("deliverySend");
     await until(() => evaluate("squareFleetInspection().history.length === 1"), "one delivery assigned");
@@ -212,6 +242,7 @@ await withBrowser(python, chrome, async ({cdp, evaluate, exceptions, info}) => {
         const r = await motion(); return r.open && r.time > closedAt + 3 && r;
       }, "current sample after reopening telemetry");
       assert.ok(reopened.points.length < 3, "Line bridges an unobserved interval");
+      checkChartInk(reopened);
       const rolling = await until(async () => {
         const r = await motion(); return r.time > reopened.time + 13 && r;
       }, "sliding ETA window");
@@ -229,6 +260,7 @@ await withBrowser(python, chrome, async ({cdp, evaluate, exceptions, info}) => {
     const held = await motion();
     assert.ok(held.paused && held.now === stopped.now && held.time === stopped.time);
     assert.deepEqual(held.points, stopped.points);
+    checkChartInk(held);
     if (proof && width !== 320) {
       await evaluate("document.getElementById('drawing').scrollIntoView({block:'start',behavior:'instant'})");
       const visible = await evaluate(`[".motionPlot", ".motionReadout", ".commandFeedLatest"].map(selector => {
@@ -255,9 +287,20 @@ await withBrowser(python, chrome, async ({cdp, evaluate, exceptions, info}) => {
         command:{mode:held.latest.mode, sequence:held.latest.seq, run_id:held.latest.run_id, decision:held.latest.decision,
           vehicle:held.latest.vehicle, from:held.latest.from, to:held.latest.to}};
     }
+    if (!touch) {
+      await pressAt("#fleetPause");
+      const arrived = await until(async () => {
+        const r = await motion();
+        return Number.isFinite(r.latest?.arrived_at) && r.eta === 0 && r;
+      }, "final ETA sample at the receiver", 30000);
+      checkChartInk(arrived);
+      assert.equal(arrived.time, arrived.latest.arrived_at, "Zero ETA must be stamped at the actual browser arrival");
+      assert.equal(arrived.label, "0.0 s");
+      assert.ok(arrived.latest.placed_at == null, "Vehicle arrival must precede operator unloading");
+    }
     await pressAt("#fleetRoster [data-fleet-vehicle='scout']");
     const other = await until(async () => {const r = await motion(); return r.vehicle === "scout" && r;}, "selected stationary Scout");
-    assert.equal(other.eta, null);
+    checkEmptyChart(other);
     assert.equal(other.order, null);
     assert.equal(other.points.length, 0, "New selection retained a moving forklift trace");
     assert.match(other.label, /—/);
@@ -265,7 +308,7 @@ await withBrowser(python, chrome, async ({cdp, evaluate, exceptions, info}) => {
     await pressAt("#fleetReset");
     const cleared = await until(async () => {const r = await motion(); return !r.latest && !r.paused && r.vehicle === r.selected && r;}, "cleared shift");
     assert.equal(cleared.order, null);
-    assert.equal(cleared.eta, null);
+    checkEmptyChart(cleared);
     assert.equal(cleared.points.length, 0);
     assert.match(cleared.command, /no decisions yet/i, "Old shift commands survived a reset");
     console.log("PASS", width + "x" + height, touch ? "touch emulation" : "keyboard", JSON.stringify({

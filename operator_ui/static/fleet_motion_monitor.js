@@ -9,12 +9,21 @@ function installFleetMotionMonitor(map, snapshot, vehicleName) {
   monitor.innerHTML = `<summary aria-label="Arrival estimate and QNX route decisions">ETA &amp; QNX</summary>
     <div class="motionPanel">
       <div class="motionHeading"><span class="motionName"></span><strong class="motionReadout">—</strong></div>
-      <span class="motionMetric">Arrival estimate</span>
-      <svg class="motionPlot" viewBox="0 0 120 32" preserveAspectRatio="none" aria-hidden="true">
-        <title>Scheduled time to the receiver over the last 12 simulation seconds</title>
-        <path class="motionAxis" d="M1 1 H119 M1 31 H119"></path><polyline points=""></polyline>
-      </svg>
-      <div class="motionTime">Last 12 sim s</div>
+      <div class="motionChart">
+        <svg class="motionPlot" viewBox="0 0 120 32" preserveAspectRatio="none" role="img" aria-labelledby="arrivalTraceTitle">
+          <title id="arrivalTraceTitle">No scheduled arrival</title>
+          <defs><linearGradient id="arrivalTraceFill" x2="0" y2="1" gradientUnits="objectBoundingBox">
+            <stop offset="0" stop-color="#45d8c4" stop-opacity=".34"/><stop offset="1" stop-color="#45d8c4" stop-opacity=".04"/>
+          </linearGradient></defs>
+          <path class="motionGrid" d="M1 1H119 M1 16H119 M30.5 1V31 M60 1V31 M89.5 1V31"></path>
+          <path class="motionAxis" d="M1 31H119"></path>
+          <path class="motionArea" fill="url(#arrivalTraceFill)" d=""></path>
+          <polyline points=""></polyline><circle class="motionMarker" r="2"></circle>
+        </svg>
+        <span class="motionScale" aria-hidden="true"><span class="motionScaleTop"></span><span>0 s</span></span>
+        <span class="motionEmpty" aria-hidden="true">No ETA yet</span>
+      </div>
+      <span class="motionMetric">−12 sim s</span><span class="motionTime">Latest</span>
       <div class="motionCommand"></div>
     </div>`;
   // Mobile map pins use the full projection. Keep the same instrument at its top edge.
@@ -31,6 +40,10 @@ function installFleetMotionMonitor(map, snapshot, vehicleName) {
   const name = monitor.querySelector(".motionName");
   const readout = monitor.querySelector(".motionReadout");
   const line = monitor.querySelector("polyline");
+  const area = monitor.querySelector(".motionArea");
+  const marker = monitor.querySelector(".motionMarker");
+  const scaleTop = monitor.querySelector(".motionScaleTop");
+  const plotTitle = monitor.querySelector("#arrivalTraceTitle");
   const updateCommands = installFleetCommandFeed(monitor.querySelector(".motionCommand"));
   const samples = [];
   let vehicleId, orderId, previousClock, scale = 1;
@@ -68,6 +81,11 @@ function installFleetMotionMonitor(map, snapshot, vehicleName) {
         readout.textContent = "—";
         readout.title = "No scheduled arrival";
         line.setAttribute("points", "");
+        area.setAttribute("d", "");
+        marker.removeAttribute("cx");
+        marker.removeAttribute("cy");
+        scaleTop.textContent = "";
+        plotTitle.textContent = name.textContent + " has no scheduled arrival.";
         monitor.dataset.eta = "";
         delete monitor.dataset.time;
         delete monitor.dataset.windowStart;
@@ -86,12 +104,21 @@ function installFleetMotionMonitor(map, snapshot, vehicleName) {
     const points = samples.map(sample => {
       const x = 1 + 118 * (sample.time - left) / windowSeconds;
       const y = 31 - 30 * sample.eta / scale;
-      return x.toFixed(2) + "," + y.toFixed(2);
+      return [x.toFixed(2), y.toFixed(2)];
     });
-    line.setAttribute("points", points.join(" "));
+    const trace = points.join(" ");
+    const [lastX, lastY] = points.at(-1);
+    line.setAttribute("points", trace);
+    area.setAttribute("d", points.length > 1 ? "M" + trace + " V31 H" + points[0][0] + " Z" : "");
+    marker.setAttribute("cx", lastX);
+    marker.setAttribute("cy", lastY);
+    const scaleLabel = scale + " s";
+    if (scaleTop.textContent !== scaleLabel) scaleTop.textContent = scaleLabel;
     const display = eta.toFixed(1) + " s";
     if (display !== readout.textContent) readout.textContent = display;
     readout.title = "Simulation seconds until arrival at the bay";
+    plotTitle.textContent = name.textContent + " arrival estimate, oldest to latest sample: " +
+      samples[0].eta.toFixed(1) + " to " + display + ". Window 12 simulation seconds. Scale 0 to " + scaleLabel + ".";
     monitor.dataset.time = time;
     monitor.dataset.eta = eta;
     monitor.dataset.windowStart = left;
