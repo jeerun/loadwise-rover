@@ -27,12 +27,15 @@ const pairHash = sha(await readFile(pairFile));
 // the logo as seen and redirected at once, so none of their visits showed it; stored online /2 receipts keep that
 // expectation against the release they observed. /5 keeps the original visits and adds frame-accurate crossing
 // playback and its independent media/graph checks. /6 identifies the actual curved driving desk opened on all
-// three visits by hashing the HTML consumed by the map document. (/3, recorded
+// three visits by hashing the HTML consumed by the map document. /7 also records the independently loaded
+// environment script and the scene version actually installed after the verified document write. (/3, recorded
 // only at 134832c on December 2, left the logo to the map once per tab; no /3 receipt is kept.)
-const schema = "loadwise-map-first-visit/6";
+const schema = "loadwise-map-first-visit/7";
+const drivingSchema = "loadwise-map-first-visit/6";
 const shutterSchema = "loadwise-map-first-visit/5";
 const drivingModel = "forklift-corner/1";
 const driveBundle = "submission/forklift-drive.min.js";
+const environmentBundle = "submission/factory-environment.min.js";
 const logoSchema = "loadwise-map-first-visit/4";
 const earlierSchema = "loadwise-map-first-visit/2";
 // After the map is ready, how long a visit watches for the map's own logo, which must not play.
@@ -101,9 +104,10 @@ function observe(observed) {
     film:release.application(filmFile)};
 }
 async function verify(r) {
-  assert.ok(r.schema === schema || (published && [earlierSchema,logoSchema,shutterSchema].includes(r.schema)), "Unexpected first-visit schema " + r.schema);
+  assert.ok(r.schema === schema || (published && [earlierSchema,logoSchema,shutterSchema,drivingSchema].includes(r.schema)), "Unexpected first-visit schema " + r.schema);
   const entrance = r.schema !== earlierSchema;
-  const driving = r.schema === schema;
+  const environment = r.schema === schema;
+  const driving = environment || r.schema === drivingSchema;
   const cinematic = driving || r.schema === shutterSchema;
   assert.equal(r.scope.includes("touch emulation"),true);
   assert.equal(r.source.startsWith("https://"), online);
@@ -118,6 +122,7 @@ async function verify(r) {
     const bundleHash=release?release.manifestFile(driveBundle):sha(await readFile("operator_ui/static/forklift-drive.min.js"));
     assert.equal(r.drive_bundle_sha256,bundleHash);
   }
+  if(environment)assert.equal(r.environment_sha256,release?release.manifestFile(environmentBundle):sha(await readFile("operator_ui/static/factory-environment.min.js")));
   assert.equal(r.manifest_landing_sha256, expected.landing);
   assert.equal(r.public_pair_identity.application_html_sha256,expected.pair);
   assert.equal(r.tour_bookmark.request,"?tour=1");
@@ -155,6 +160,8 @@ async function verify(r) {
       assert.deepEqual(v.drive,{requested:"curves",model:drivingModel,document_sha256:r.driving_application_sha256,
         driver_integrity:"sha256-"+Buffer.from(r.drive_bundle_sha256,"hex").toString("base64")});
     }
+    if(environment)assert.deepEqual(v.environment,{model:"industrial-floor/1",
+      integrity:"sha256-"+Buffer.from(r.environment_sha256,"hex").toString("base64")});
     assert.ok(v.map.height>=220 && v.map.visible_height>=55,"Map must occupy part of the first viewport");
     assert.ok(v.map.width>200 && v.map.drawn,"Rendered map should be visible");
     assert.match(v.operator_path,/\/submission\/Fleet-Orders(?:\.html)?\/?$/i);
@@ -404,6 +411,7 @@ await withBrowser(python, chrome, async ({cdp:mainCDP,evaluate:mainEvaluate,info
         drive:{requested:url.searchParams.get("drive"),model:document.documentElement.dataset.driveEdition,
           document_sha256:await window.firstVisitDriveDigest,
           driver_integrity:document.querySelector('script[src="forklift-drive.min.js"]')?.integrity},
+        environment:{model:window.fleetEnvironmentInspection?.()?.version,integrity:document.querySelector('script[src="factory-environment.min.js"]')?.integrity},
         reduced_motion:matchMedia("(prefers-reduced-motion:reduce)").matches,home_fits:document.documentElement.scrollWidth<=innerWidth+1,
         saw_first_visit_logo:firstVisitLogoSeen,saw_opening_hero:firstVisitHeroSeen};})()`);
     Object.assign(v,initial);
@@ -424,6 +432,8 @@ await withBrowser(python, chrome, async ({cdp:mainCDP,evaluate:mainEvaluate,info
       report.map_application_sha256=m.fleet_orders_application_sha256;
       report.driving_application_sha256=m.forklift_driving_application_sha256;
       report.drive_bundle_sha256=m.files["submission/forklift-drive.min.js"].sha256;
+      report.environment_sha256=m.factory_environment_sha256;
+      assert.equal(report.environment_sha256,m.files[environmentBundle].sha256);
       assert.equal(v.drive.document_sha256,report.driving_application_sha256,"Bytes consumed by the map document");
       report.manifest_landing_sha256=m.files["index.html"].sha256;
       // The entrance is the site's own index (../ from submission/), so a project path such as /loadwise-rover/ works too.

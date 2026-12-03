@@ -22,7 +22,8 @@ const sourceHashes = {};
 for (const [publicPath, local] of [[scenario,"operator_ui/static/paired_dispatch.html"],
   [publicScript,"operator_ui/static/paired_dispatch.js"],
   ["submission/paired-optics.min.js","operator_ui/static/paired-optics.min.js"],
-  ["submission/forklift-drive.min.js","operator_ui/static/forklift-drive.min.js"]]) {
+  ["submission/forklift-drive.min.js","operator_ui/static/forklift-drive.min.js"],
+  ["submission/factory-environment.min.js","operator_ui/static/factory-environment.min.js"]]) {
   sourceHashes[publicPath] = sha((await readFile(local, "utf8")).replaceAll("\r\n","\n"));
 }
 const mapDigest = sha(await readFile(map));
@@ -84,15 +85,17 @@ function verifyLenses(view, narrow, turns) {
 }
 
 async function verify(r, jpg, splitJpg, phoneJpg) {
-  assert.equal(r.schema,"loadwise-paired-shift-entry/3");
+  assert.equal(r.schema,"loadwise-paired-shift-entry/4");
   assert.deepEqual(r.served,sourceHashes);
   assert.equal(r.map_application_sha256,mapDigest);
   assert.match(r.driving_application_sha256,/^[0-9a-f]{64}$/);
+  assert.equal(r.environment_sha256,sourceHashes["submission/factory-environment.min.js"]);
   assert.equal(r.native_run,routes.run_id);
   assert.equal(r.native_wire_sha256,sha(await readFile(native+"wire.json.gz")));
   assert.deepEqual(r.viewport,[1440,900]);
   assert.deepEqual(r.entry, {frame:driveMap,study:"Twin-Mobile-Pick.html?case=offset",new_shift:driveMap,
-    expanded:true,scope:"browser kinematics",model:"forklift-corner/1",rate:1,source:"moving"});
+    expanded:true,scope:"browser kinematics",model:"forklift-corner/1",environment:"industrial-floor/1",
+    environment_integrity:"sha256-"+Buffer.from(r.environment_sha256,"hex").toString("base64"),rate:1,source:"moving"});
   assert.deepEqual(r.final.orders.map(o=>[o.order,o.vehicle,o.from,o.to,o.seq]),expected);
   const moving = r.samples;
   assert.equal(moving.length,2);
@@ -165,12 +168,16 @@ if (python==="--check") {
         return {id,xy:v.xy,seq:v.seq,cargo:v.cargo_aboard?.mass_kg,state:v.state,eta_s:v.eta_remaining_s};})};
     });
     const staged=JSON.parse(await required("manifest.json"));
-    const r={schema:"loadwise-paired-shift-entry/3",browser:info.product,viewport:[1440,900],served,
+    const r={schema:"loadwise-paired-shift-entry/4",browser:info.product,viewport:[1440,900],served,
       driving_application_sha256:staged.forklift_driving_application_sha256,
+      environment_sha256:staged.factory_environment_sha256,
       map_application_sha256:mapDigest,native_run:routes.run_id,native_wire_sha256:sha(await readFile(native+"wire.json.gz"))};
+    await until(()=>inside(()=>!!window.fleetEnvironmentInspection?.()?.version),"factory environment installed");
     r.entry=await inside(()=>({frame:window.frameElement.getAttribute("src"),study:document.getElementById("deliveryLiftLink").getAttribute("href"),
       new_shift:parent.document.querySelector("header a").getAttribute("href"),expanded:!!document.querySelector(".mapExpanded"),
       scope:squareFleetInspection().physical_motion_source,model:document.documentElement.dataset.driveEdition,
+      environment:window.fleetEnvironmentInspection().version,
+      environment_integrity:document.querySelector('script[src="factory-environment.min.js"]').integrity,
       rate:squareFleetInspection().rate,source:document.getElementById("motionSource").value}));
     await inside(()=>{window.placeInputs=[];document.addEventListener("click",e=>{
       const button=e.target.closest("[data-handoff-order]"); if(button&&e.isTrusted)placeInputs.push(Number(button.dataset.handoffOrder));
