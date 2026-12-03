@@ -61,7 +61,7 @@
 .deliveryEdition #motionMonitor :is(summary,button,a):focus-visible { outline: 2px solid #ffcf92; outline-offset: -2px; }
 .deliveryEdition #motionMonitor .motionPanel {
   display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 4px 6px;
-  grid-template-areas: "heading heading" "plot plot" "metric time" "command command";
+  grid-template-areas: "heading heading" "job job" "plot plot" "metric time" "command command";
   margin: 0 8px 6px; padding-top: 5px; border-top: 1px solid #394e60;
 }
 .deliveryEdition #motionMonitor .motionHeading {
@@ -73,6 +73,19 @@
   flex-shrink: 0; color: #b4fff0; font: 650 17px/1.1 ui-monospace, Consolas, monospace;
   font-variant-numeric: tabular-nums; letter-spacing: -.04em; white-space: nowrap;
 }
+.deliveryEdition #motionMonitor .motionJob {
+  grid-area: job; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 7px; min-width: 0;
+}
+.deliveryEdition #motionMonitor .motionJob[hidden],
+.deliveryEdition #motionMonitor .motionReadout[hidden] { display: none; }
+.deliveryEdition #motionMonitor .motionRoute {
+  color: #c0d1dc; font-size: 10px; overflow-wrap: anywhere;
+}
+.deliveryEdition #motionMonitor .motionRoute:empty { display: none; }
+.deliveryEdition #motionMonitor .motionPhase { color: #9fcac7; font-size: 11px; font-weight: 650; }
+.deliveryEdition #motionMonitor:is([data-phase="held"],[data-phase="unavailable"],[data-phase="waiting"],[data-phase="awaiting-unload"]) .motionPhase { color: #ffcc8f; }
+.deliveryEdition #motionMonitor:is([data-phase="placed"],[data-phase="visit-complete"],[data-phase="placing"]) .motionPhase { color: #a7f5df; }
+.deliveryEdition #motionMonitor .motionEventTime { flex: 1 0 100%; color: #c0d1dc; font-size: 10px; font-variant-numeric: tabular-nums; }
 .deliveryEdition #motionMonitor .motionChart {
   grid-area: plot; position: relative; display: grid; align-items: stretch;
   grid-template-columns: minmax(0,1fr) 3.5ch; gap: 7px; padding: 4px 2px 3px;
@@ -119,6 +132,34 @@
   border: solid #d6b990; border-width: 0 1px 1px 0; transform: rotate(45deg);
 }
 .deliveryEdition #motionMonitor .commandFeedHistory[open] > summary::after { transform: rotate(225deg); }
+.deliveryEdition #motionMonitor .commandFeedScopes {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2px; margin: 4px 0;
+  padding: 2px; border: 1px solid #556877; border-radius: 4px;
+}
+.deliveryEdition #motionMonitor .commandFeedScopes button {
+  min-width: 0; min-height: 29px; margin: 0; padding: 3px 1px; color: #cad8e2;
+  background: transparent; border: 0; border-radius: 2px; font: 600 11px/1.2 system-ui,sans-serif;
+}
+.deliveryEdition #motionMonitor .commandFeedScopes button[aria-pressed=true] { background: #344b57; color: #edfffa; }
+.deliveryEdition #motionMonitor .commandFeedScopes button:hover { background: #293b47; color: #fff; }
+.deliveryEdition #motionMonitor .commandFeedFacts { display: grid; grid-template-columns: 1fr; gap: 2px; margin: 3px 0; }
+.deliveryEdition #motionMonitor .commandFeedFacts > div {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 6px; padding: 1px 0;
+}
+.deliveryEdition #motionMonitor .commandFeedFacts dt { margin: 0; color: #b4c6d2; font-size: 10px; }
+.deliveryEdition #motionMonitor .commandFeedFacts dd {
+  margin: 0; color: #dce9ec; font: 500 10px/1.25 ui-monospace,Consolas,monospace; text-align: right; overflow-wrap: anywhere;
+}
+.deliveryEdition #motionMonitor .nativeExchange { min-width: 0; margin: 2px 0; }
+.deliveryEdition #motionMonitor .nativeExchange > summary {
+  padding: 5px 0; color: #badedc; font: 650 11px/1.3 system-ui,sans-serif; cursor: pointer;
+}
+.deliveryEdition #motionMonitor .nativeExchange pre {
+  margin: 3px 0; padding: 5px; color: #e5f9fa; background: #0a1521; border: 1px solid #405b6e;
+  font: 500 11px/1.4 ui-monospace,Consolas,monospace; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text;
+}
+.deliveryEdition #motionMonitor .nativeExchange p,
+.deliveryEdition #motionMonitor .nativeExchange small { display: block; margin: 3px 0; color: #c3d2dc; font-size: 10px; overflow-wrap: anywhere; }
 .deliveryEdition #motionMonitor .commandFeedLatest { grid-column: 1/-1; min-width: 0; color: #cad8e2; font-size: 11px; overflow-wrap: anywhere; }
 .deliveryEdition #motionMonitor .commandFeedList {
   list-style: none; overflow-y: auto; max-height: min(135px,24svh); overscroll-behavior: contain;
@@ -139,7 +180,7 @@
   .deliveryEdition #motionMonitor[open] > summary { flex-direction: column; justify-content: center; gap: 6px; }
   .deliveryEdition #motionMonitor .motionPanel {
     grid-template-columns: minmax(0,1fr) auto minmax(0,1.25fr);
-    grid-template-areas: "heading heading command" "plot plot command" "metric time command";
+    grid-template-areas: "heading heading command" "plot plot command" "metric time command" "job job job";
     margin: 0; padding: 5px 6px 5px 5px; gap: 1px 4px; border: 0; border-inline-start: 1px solid #394e60;
   }
   .deliveryEdition #motionMonitor .motionChart { grid-template-columns: minmax(0,1fr) 3ch; gap: 3px; padding: 2px 0; }
@@ -149,11 +190,14 @@
   .deliveryEdition #motionMonitor .motionReadout { font-size: 13px; }
   .deliveryEdition #motionMonitor .motionMetric,.deliveryEdition #motionMonitor .motionTime { font-size: 9px; }
   .deliveryEdition #motionMonitor .motionCommand { align-self: stretch; padding-left: 6px; border: 0; border-left: 1px solid #394e60; }
+  .deliveryEdition #motionMonitor .motionJob { border-top: 1px solid #394e60; margin-top: 3px; padding-top: 3px; }
+  .deliveryEdition #motionMonitor .motionEventTime { flex-basis: auto; }
+  .deliveryEdition #motionMonitor .commandFeedScopes button { min-height: 36px; }
   .deliveryEdition #motionMonitor .commandFeedToggle { min-height: 36px; padding-block: 0; }
   .deliveryEdition #motionMonitor:has(.commandFeedHistory[open]) > summary { align-self: start; }
   .deliveryEdition #motionMonitor:has(.commandFeedHistory[open]) .motionPanel {
     grid-template-columns: minmax(0,1fr) auto;
-    grid-template-areas: "heading heading" "plot plot" "metric time" "command command";
+    grid-template-areas: "heading heading" "plot plot" "metric time" "job job" "command command";
   }
   .deliveryEdition #motionMonitor:has(.commandFeedHistory[open]) .motionCommand {
     margin-top: 3px; padding: 2px 0 0; border-left: 0; border-top: 1px solid #394e60;

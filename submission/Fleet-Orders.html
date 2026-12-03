@@ -5715,7 +5715,18 @@ function squareFleetSchedule(site,cases,inventory,runId,catalog=null){
           [e.a,e.b].includes(c.waypoints[i])&&[e.a,e.b].includes(c.waypoints[i+1])&&c.waypoints[i]!==c.waypoints[i+1]))))throw Error("Unregistered live waypoints");
     }
     if(c.decision==="ADMIT"&&globalThis.loadWiseFreightRoad?.issue(c.xy_m,a.radius)){if(a.state==="Requesting")a.state="Ready";return false;}a.job={ordinal:++serial,route:c,manifest:ticket};a.waitFor=null;
-    history.push({order:serial,vehicle:id,from:a.station,to:destination,seq:c.seq,decision:c.decision,mode:live?"LIVE_QNX":"RECORDED_QNX",run_id:c.run_id||null,manifest:ticket,requested_at:clock});
+    const evidence = {};
+    if (typeof c.reason === "string" && c.reason) evidence.reason = c.reason;
+    const fields = ["required_margin_m", "guest_decision_ns", "host_roundtrip_ns"];
+    if (c.decision === "ADMIT") fields.push("distance_m", "min_clearance_m");
+    for (const field of fields) {
+      if (Number.isFinite(c[field]) && c[field] >= 0) evidence[field] = c[field];
+    }
+    if (live && typeof c.request === "string" && typeof c.reply === "string") {
+      evidence.request = c.request;
+      evidence.reply = c.reply;
+    }
+    history.push({order:serial,vehicle:id,from:a.station,to:destination,route_evidence:Object.freeze(evidence),seq:c.seq,decision:c.decision,mode:live?"LIVE_QNX":"RECORDED_QNX",run_id:c.run_id||null,manifest:ticket,requested_at:clock});
     if(c.decision==="HOLD"){a.state="QNX hold";return true;}
     if(c.decision!=="ADMIT"||c.xy_m.length<2||c.xy_m.length!==c.waypoints.length)throw Error("Invalid recorded route");
     if(!ensurePickup(a,ticket)){a.state="Waiting";reserve(a);}return true;
@@ -8482,7 +8493,7 @@ body.deliveryEdition{--deck:#191b1c;--deep:#111213;--edge:#383b3c;--text:#f7f5ef
 .deliveryEdition #motionMonitor :is(summary,button,a):focus-visible { outline: 2px solid #ffcf92; outline-offset: -2px; }
 .deliveryEdition #motionMonitor .motionPanel {
   display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 4px 6px;
-  grid-template-areas: "heading heading" "plot plot" "metric time" "command command";
+  grid-template-areas: "heading heading" "job job" "plot plot" "metric time" "command command";
   margin: 0 8px 6px; padding-top: 5px; border-top: 1px solid #394e60;
 }
 .deliveryEdition #motionMonitor .motionHeading {
@@ -8494,6 +8505,19 @@ body.deliveryEdition{--deck:#191b1c;--deep:#111213;--edge:#383b3c;--text:#f7f5ef
   flex-shrink: 0; color: #b4fff0; font: 650 17px/1.1 ui-monospace, Consolas, monospace;
   font-variant-numeric: tabular-nums; letter-spacing: -.04em; white-space: nowrap;
 }
+.deliveryEdition #motionMonitor .motionJob {
+  grid-area: job; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 7px; min-width: 0;
+}
+.deliveryEdition #motionMonitor .motionJob[hidden],
+.deliveryEdition #motionMonitor .motionReadout[hidden] { display: none; }
+.deliveryEdition #motionMonitor .motionRoute {
+  color: #c0d1dc; font-size: 10px; overflow-wrap: anywhere;
+}
+.deliveryEdition #motionMonitor .motionRoute:empty { display: none; }
+.deliveryEdition #motionMonitor .motionPhase { color: #9fcac7; font-size: 11px; font-weight: 650; }
+.deliveryEdition #motionMonitor:is([data-phase="held"],[data-phase="unavailable"],[data-phase="waiting"],[data-phase="awaiting-unload"]) .motionPhase { color: #ffcc8f; }
+.deliveryEdition #motionMonitor:is([data-phase="placed"],[data-phase="visit-complete"],[data-phase="placing"]) .motionPhase { color: #a7f5df; }
+.deliveryEdition #motionMonitor .motionEventTime { flex: 1 0 100%; color: #c0d1dc; font-size: 10px; font-variant-numeric: tabular-nums; }
 .deliveryEdition #motionMonitor .motionChart {
   grid-area: plot; position: relative; display: grid; align-items: stretch;
   grid-template-columns: minmax(0,1fr) 3.5ch; gap: 7px; padding: 4px 2px 3px;
@@ -8540,6 +8564,34 @@ body.deliveryEdition{--deck:#191b1c;--deep:#111213;--edge:#383b3c;--text:#f7f5ef
   border: solid #d6b990; border-width: 0 1px 1px 0; transform: rotate(45deg);
 }
 .deliveryEdition #motionMonitor .commandFeedHistory[open] > summary::after { transform: rotate(225deg); }
+.deliveryEdition #motionMonitor .commandFeedScopes {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2px; margin: 4px 0;
+  padding: 2px; border: 1px solid #556877; border-radius: 4px;
+}
+.deliveryEdition #motionMonitor .commandFeedScopes button {
+  min-width: 0; min-height: 29px; margin: 0; padding: 3px 1px; color: #cad8e2;
+  background: transparent; border: 0; border-radius: 2px; font: 600 11px/1.2 system-ui,sans-serif;
+}
+.deliveryEdition #motionMonitor .commandFeedScopes button[aria-pressed=true] { background: #344b57; color: #edfffa; }
+.deliveryEdition #motionMonitor .commandFeedScopes button:hover { background: #293b47; color: #fff; }
+.deliveryEdition #motionMonitor .commandFeedFacts { display: grid; grid-template-columns: 1fr; gap: 2px; margin: 3px 0; }
+.deliveryEdition #motionMonitor .commandFeedFacts > div {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 6px; padding: 1px 0;
+}
+.deliveryEdition #motionMonitor .commandFeedFacts dt { margin: 0; color: #b4c6d2; font-size: 10px; }
+.deliveryEdition #motionMonitor .commandFeedFacts dd {
+  margin: 0; color: #dce9ec; font: 500 10px/1.25 ui-monospace,Consolas,monospace; text-align: right; overflow-wrap: anywhere;
+}
+.deliveryEdition #motionMonitor .nativeExchange { min-width: 0; margin: 2px 0; }
+.deliveryEdition #motionMonitor .nativeExchange > summary {
+  padding: 5px 0; color: #badedc; font: 650 11px/1.3 system-ui,sans-serif; cursor: pointer;
+}
+.deliveryEdition #motionMonitor .nativeExchange pre {
+  margin: 3px 0; padding: 5px; color: #e5f9fa; background: #0a1521; border: 1px solid #405b6e;
+  font: 500 11px/1.4 ui-monospace,Consolas,monospace; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text;
+}
+.deliveryEdition #motionMonitor .nativeExchange p,
+.deliveryEdition #motionMonitor .nativeExchange small { display: block; margin: 3px 0; color: #c3d2dc; font-size: 10px; overflow-wrap: anywhere; }
 .deliveryEdition #motionMonitor .commandFeedLatest { grid-column: 1/-1; min-width: 0; color: #cad8e2; font-size: 11px; overflow-wrap: anywhere; }
 .deliveryEdition #motionMonitor .commandFeedList {
   list-style: none; overflow-y: auto; max-height: min(135px,24svh); overscroll-behavior: contain;
@@ -8560,7 +8612,7 @@ body.deliveryEdition{--deck:#191b1c;--deep:#111213;--edge:#383b3c;--text:#f7f5ef
   .deliveryEdition #motionMonitor[open] > summary { flex-direction: column; justify-content: center; gap: 6px; }
   .deliveryEdition #motionMonitor .motionPanel {
     grid-template-columns: minmax(0,1fr) auto minmax(0,1.25fr);
-    grid-template-areas: "heading heading command" "plot plot command" "metric time command";
+    grid-template-areas: "heading heading command" "plot plot command" "metric time command" "job job job";
     margin: 0; padding: 5px 6px 5px 5px; gap: 1px 4px; border: 0; border-inline-start: 1px solid #394e60;
   }
   .deliveryEdition #motionMonitor .motionChart { grid-template-columns: minmax(0,1fr) 3ch; gap: 3px; padding: 2px 0; }
@@ -8570,11 +8622,14 @@ body.deliveryEdition{--deck:#191b1c;--deep:#111213;--edge:#383b3c;--text:#f7f5ef
   .deliveryEdition #motionMonitor .motionReadout { font-size: 13px; }
   .deliveryEdition #motionMonitor .motionMetric,.deliveryEdition #motionMonitor .motionTime { font-size: 9px; }
   .deliveryEdition #motionMonitor .motionCommand { align-self: stretch; padding-left: 6px; border: 0; border-left: 1px solid #394e60; }
+  .deliveryEdition #motionMonitor .motionJob { border-top: 1px solid #394e60; margin-top: 3px; padding-top: 3px; }
+  .deliveryEdition #motionMonitor .motionEventTime { flex-basis: auto; }
+  .deliveryEdition #motionMonitor .commandFeedScopes button { min-height: 36px; }
   .deliveryEdition #motionMonitor .commandFeedToggle { min-height: 36px; padding-block: 0; }
   .deliveryEdition #motionMonitor:has(.commandFeedHistory[open]) > summary { align-self: start; }
   .deliveryEdition #motionMonitor:has(.commandFeedHistory[open]) .motionPanel {
     grid-template-columns: minmax(0,1fr) auto;
-    grid-template-areas: "heading heading" "plot plot" "metric time" "command command";
+    grid-template-areas: "heading heading" "plot plot" "metric time" "job job" "command command";
   }
   .deliveryEdition #motionMonitor:has(.commandFeedHistory[open]) .motionCommand {
     margin-top: 3px; padding: 2px 0 0; border-left: 0; border-top: 1px solid #394e60;
@@ -8911,7 +8966,7 @@ body.deliveryEdition { --deep: var(--lw-canvas); --deck: var(--lw-panel); --text
 }
 </style>
 <script id="deliveryCatalog" type="application/json">{"departments":[{"id":"A","name":"Parts storage","anchor_xy_m":[36.6,20],"href":"index.html#shelftransfer"},{"id":"B","name":"Production infeed","anchor_xy_m":[40.9,27.2],"href":"index.html#conveyor"},{"id":"C","name":"Scout service","anchor_xy_m":[27.5,21.1],"href":"Scout-Factory.html"},{"id":"D","name":"Packing","anchor_xy_m":[49.5,25.4],"href":"index.html#packing"},{"id":"E","name":"Outbound","anchor_xy_m":[33.9,5.7],"href":"Mixed-Floor-3D.html"},{"id":"F","name":"Shipping","anchor_xy_m":[48.7,5.8],"href":"Shipping-F.html"}],"shelves":{"schema":"loadwise-factory-shelf-directory/1","slots":[{"id":"A-R01-L1-B1","zone":"A","rack":"R01","level":1,"bay":1,"xyz_m":[26.215,24.1,0.149],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.49]},{"id":"A-R01-L1-B2","zone":"A","rack":"R01","level":1,"bay":2,"xyz_m":[26.985,24.1,0.149],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.567]},{"id":"A-R01-L1-B3","zone":"A","rack":"R01","level":1,"bay":3,"xyz_m":[27.915,24.1,0.149],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.567]},{"id":"A-R01-L1-B4","zone":"A","rack":"R01","level":1,"bay":4,"xyz_m":[28.685,24.1,0.149],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.644]},{"id":"A-R01-L1-B5","zone":"A","rack":"R01","level":1,"bay":5,"xyz_m":[29.615,24.1,0.149],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.644]},{"id":"A-R01-L1-B6","zone":"A","rack":"R01","level":1,"bay":6,"xyz_m":[30.385,24.1,0.149],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.49]},{"id":"A-R01-L1-B7","zone":"A","rack":"R01","level":1,"bay":7,"xyz_m":[31.315,24.1,0.149],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.49]},{"id":"A-R01-L1-B8","zone":"A","rack":"R01","level":1,"bay":8,"xyz_m":[32.085,24.1,0.149],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.567]},{"id":"A-R01-L2-B1","zone":"A","rack":"R01","level":2,"bay":1,"xyz_m":[26.215,24.1,0.939],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.567]},{"id":"A-R01-L2-B2","zone":"A","rack":"R01","level":2,"bay":2,"xyz_m":[26.985,24.1,0.939],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.644]},{"id":"A-R01-L2-B3","zone":"A","rack":"R01","level":2,"bay":3,"xyz_m":[27.915,24.1,0.939],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.644]},{"id":"A-R01-L2-B4","zone":"A","rack":"R01","level":2,"bay":4,"xyz_m":[28.685,24.1,0.939],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.49]},{"id":"A-R01-L2-B5","zone":"A","rack":"R01","level":2,"bay":5,"xyz_m":[29.615,24.1,0.939],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.49]},{"id":"A-R01-L2-B6","zone":"A","rack":"R01","level":2,"bay":6,"xyz_m":[30.385,24.1,0.939],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.567]},{"id":"A-R01-L2-B7","zone":"A","rack":"R01","level":2,"bay":7,"xyz_m":[31.315,24.1,0.939],"contents":null,"category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":null},{"id":"A-R01-L2-B8","zone":"A","rack":"R01","level":2,"bay":8,"xyz_m":[32.085,24.1,0.939],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.644]},{"id":"A-R01-L3-B1","zone":"A","rack":"R01","level":3,"bay":1,"xyz_m":[26.215,24.1,1.729],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.644]},{"id":"A-R01-L3-B2","zone":"A","rack":"R01","level":3,"bay":2,"xyz_m":[26.985,24.1,1.729],"contents":null,"category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":null},{"id":"A-R01-L3-B3","zone":"A","rack":"R01","level":3,"bay":3,"xyz_m":[27.915,24.1,1.729],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.49]},{"id":"A-R01-L3-B4","zone":"A","rack":"R01","level":3,"bay":4,"xyz_m":[28.685,24.1,1.729],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.567]},{"id":"A-R01-L3-B5","zone":"A","rack":"R01","level":3,"bay":5,"xyz_m":[29.615,24.1,1.729],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.567]},{"id":"A-R01-L3-B6","zone":"A","rack":"R01","level":3,"bay":6,"xyz_m":[30.385,24.1,1.729],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.644]},{"id":"A-R01-L3-B7","zone":"A","rack":"R01","level":3,"bay":7,"xyz_m":[31.315,24.1,1.729],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.644]},{"id":"A-R01-L3-B8","zone":"A","rack":"R01","level":3,"bay":8,"xyz_m":[32.085,24.1,1.729],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.49]},{"id":"A-R02-L1-B1","zone":"A","rack":"R02","level":1,"bay":1,"xyz_m":[26.215,26.13,0.149],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.49]},{"id":"A-R02-L1-B2","zone":"A","rack":"R02","level":1,"bay":2,"xyz_m":[26.985,26.13,0.149],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.567]},{"id":"A-R02-L1-B3","zone":"A","rack":"R02","level":1,"bay":3,"xyz_m":[27.915,26.13,0.149],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.567]},{"id":"A-R02-L1-B4","zone":"A","rack":"R02","level":1,"bay":4,"xyz_m":[28.685,26.13,0.149],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.644]},{"id":"A-R02-L1-B5","zone":"A","rack":"R02","level":1,"bay":5,"xyz_m":[29.615,26.13,0.149],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.644]},{"id":"A-R02-L1-B6","zone":"A","rack":"R02","level":1,"bay":6,"xyz_m":[30.385,26.13,0.149],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.49]},{"id":"A-R02-L1-B7","zone":"A","rack":"R02","level":1,"bay":7,"xyz_m":[31.315,26.13,0.149],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.49]},{"id":"A-R02-L1-B8","zone":"A","rack":"R02","level":1,"bay":8,"xyz_m":[32.085,26.13,0.149],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.567]},{"id":"A-R02-L2-B1","zone":"A","rack":"R02","level":2,"bay":1,"xyz_m":[26.215,26.13,0.939],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.567]},{"id":"A-R02-L2-B2","zone":"A","rack":"R02","level":2,"bay":2,"xyz_m":[26.985,26.13,0.939],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.644]},{"id":"A-R02-L2-B3","zone":"A","rack":"R02","level":2,"bay":3,"xyz_m":[27.915,26.13,0.939],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.644]},{"id":"A-R02-L2-B4","zone":"A","rack":"R02","level":2,"bay":4,"xyz_m":[28.685,26.13,0.939],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.49]},{"id":"A-R02-L2-B5","zone":"A","rack":"R02","level":2,"bay":5,"xyz_m":[29.615,26.13,0.939],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.49]},{"id":"A-R02-L2-B6","zone":"A","rack":"R02","level":2,"bay":6,"xyz_m":[30.385,26.13,0.939],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.567]},{"id":"A-R02-L2-B7","zone":"A","rack":"R02","level":2,"bay":7,"xyz_m":[31.315,26.13,0.939],"contents":null,"category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":null},{"id":"A-R02-L2-B8","zone":"A","rack":"R02","level":2,"bay":8,"xyz_m":[32.085,26.13,0.939],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.644]},{"id":"A-R02-L3-B1","zone":"A","rack":"R02","level":3,"bay":1,"xyz_m":[26.215,26.13,1.729],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.644]},{"id":"A-R02-L3-B2","zone":"A","rack":"R02","level":3,"bay":2,"xyz_m":[26.985,26.13,1.729],"contents":null,"category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":null},{"id":"A-R02-L3-B3","zone":"A","rack":"R02","level":3,"bay":3,"xyz_m":[27.915,26.13,1.729],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.49]},{"id":"A-R02-L3-B4","zone":"A","rack":"R02","level":3,"bay":4,"xyz_m":[28.685,26.13,1.729],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.567]},{"id":"A-R02-L3-B5","zone":"A","rack":"R02","level":3,"bay":5,"xyz_m":[29.615,26.13,1.729],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.567]},{"id":"A-R02-L3-B6","zone":"A","rack":"R02","level":3,"bay":6,"xyz_m":[30.385,26.13,1.729],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.644]},{"id":"A-R02-L3-B7","zone":"A","rack":"R02","level":3,"bay":7,"xyz_m":[31.315,26.13,1.729],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.644]},{"id":"A-R02-L3-B8","zone":"A","rack":"R02","level":3,"bay":8,"xyz_m":[32.085,26.13,1.729],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.49]},{"id":"A-R03-L1-B1","zone":"A","rack":"R03","level":1,"bay":1,"xyz_m":[26.265,28.59,0.149],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.49]},{"id":"A-R03-L1-B2","zone":"A","rack":"R03","level":1,"bay":2,"xyz_m":[27.035,28.59,0.149],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.567]},{"id":"A-R03-L1-B3","zone":"A","rack":"R03","level":1,"bay":3,"xyz_m":[27.965,28.59,0.149],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.567]},{"id":"A-R03-L1-B4","zone":"A","rack":"R03","level":1,"bay":4,"xyz_m":[28.735,28.59,0.149],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.644]},{"id":"A-R03-L1-B5","zone":"A","rack":"R03","level":1,"bay":5,"xyz_m":[29.665,28.59,0.149],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.644]},{"id":"A-R03-L1-B6","zone":"A","rack":"R03","level":1,"bay":6,"xyz_m":[30.435,28.59,0.149],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.49]},{"id":"A-R03-L1-B7","zone":"A","rack":"R03","level":1,"bay":7,"xyz_m":[31.365,28.59,0.149],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.49]},{"id":"A-R03-L1-B8","zone":"A","rack":"R03","level":1,"bay":8,"xyz_m":[32.135,28.59,0.149],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.567]},{"id":"A-R03-L1-B9","zone":"A","rack":"R03","level":1,"bay":9,"xyz_m":[33.065,28.59,0.149],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.567]},{"id":"A-R03-L1-B10","zone":"A","rack":"R03","level":1,"bay":10,"xyz_m":[33.835,28.59,0.149],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.644]},{"id":"A-R03-L2-B1","zone":"A","rack":"R03","level":2,"bay":1,"xyz_m":[26.265,28.59,0.939],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.567]},{"id":"A-R03-L2-B2","zone":"A","rack":"R03","level":2,"bay":2,"xyz_m":[27.035,28.59,0.939],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.644]},{"id":"A-R03-L2-B3","zone":"A","rack":"R03","level":2,"bay":3,"xyz_m":[27.965,28.59,0.939],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.644]},{"id":"A-R03-L2-B4","zone":"A","rack":"R03","level":2,"bay":4,"xyz_m":[28.735,28.59,0.939],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.49]},{"id":"A-R03-L2-B5","zone":"A","rack":"R03","level":2,"bay":5,"xyz_m":[29.665,28.59,0.939],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.49]},{"id":"A-R03-L2-B6","zone":"A","rack":"R03","level":2,"bay":6,"xyz_m":[30.435,28.59,0.939],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.567]},{"id":"A-R03-L2-B7","zone":"A","rack":"R03","level":2,"bay":7,"xyz_m":[31.365,28.59,0.939],"contents":null,"category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":null},{"id":"A-R03-L2-B8","zone":"A","rack":"R03","level":2,"bay":8,"xyz_m":[32.135,28.59,0.939],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.644]},{"id":"A-R03-L2-B9","zone":"A","rack":"R03","level":2,"bay":9,"xyz_m":[33.065,28.59,0.939],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.644]},{"id":"A-R03-L2-B10","zone":"A","rack":"R03","level":2,"bay":10,"xyz_m":[33.835,28.59,0.939],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.49]},{"id":"A-R03-L3-B1","zone":"A","rack":"R03","level":3,"bay":1,"xyz_m":[26.265,28.59,1.729],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.644]},{"id":"A-R03-L3-B2","zone":"A","rack":"R03","level":3,"bay":2,"xyz_m":[27.035,28.59,1.729],"contents":null,"category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":null},{"id":"A-R03-L3-B3","zone":"A","rack":"R03","level":3,"bay":3,"xyz_m":[27.965,28.59,1.729],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.49]},{"id":"A-R03-L3-B4","zone":"A","rack":"R03","level":3,"bay":4,"xyz_m":[28.735,28.59,1.729],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.567]},{"id":"A-R03-L3-B5","zone":"A","rack":"R03","level":3,"bay":5,"xyz_m":[29.665,28.59,1.729],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.567]},{"id":"A-R03-L3-B6","zone":"A","rack":"R03","level":3,"bay":6,"xyz_m":[30.435,28.59,1.729],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.644]},{"id":"A-R03-L3-B7","zone":"A","rack":"R03","level":3,"bay":7,"xyz_m":[31.365,28.59,1.729],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.644]},{"id":"A-R03-L3-B8","zone":"A","rack":"R03","level":3,"bay":8,"xyz_m":[32.135,28.59,1.729],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.49]},{"id":"A-R03-L3-B9","zone":"A","rack":"R03","level":3,"bay":9,"xyz_m":[33.065,28.59,1.729],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.49]},{"id":"A-R03-L3-B10","zone":"A","rack":"R03","level":3,"bay":10,"xyz_m":[33.835,28.59,1.729],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.567]},{"id":"A-INTAKE-L1-B1","zone":"A","rack":"INTAKE","level":1,"bay":1,"xyz_m":[35.93,22.83,0.259],"contents":null,"category":"intake","tier":"low","reference_kg":30.0,"run_id":"handoff-cell-a-f2eca1c706c59aaa"},{"id":"A-INTAKE-L2-B1","zone":"A","rack":"INTAKE","level":2,"bay":1,"xyz_m":[35.93,22.83,0.679],"contents":null,"category":"intake","tier":"raised","reference_kg":30.0,"run_id":"handoff-cell-a-934dda19e684131b"},{"id":"D-D01-L1-B1","zone":"D","rack":"D01","level":1,"bay":1,"xyz_m":[46.47,29.72,0.17],"contents":"Flat carton stock","category":"stock","support_size_m":[0.88,0.66,0.612],"retention":"flat","unit_size_m":[0.664,0.6080000000000001,0.15650000000000003]},{"id":"D-D01-L1-B2","zone":"D","rack":"D01","level":1,"bay":2,"xyz_m":[47.39,29.72,0.17],"contents":"Supply carton","category":"stock","support_size_m":[0.92,0.66,0.612],"retention":"flat","unit_size_m":[0.525,0.584,0.245]},{"id":"D-D01-L1-B3","zone":"D","rack":"D01","level":1,"bay":3,"xyz_m":[48.31,29.72,0.17],"contents":"Flat carton stock","category":"stock","support_size_m":[0.92,0.66,0.612],"retention":"flat","unit_size_m":[0.664,0.6080000000000001,0.15650000000000003]},{"id":"D-D01-L1-B4","zone":"D","rack":"D01","level":1,"bay":4,"xyz_m":[49.23,29.72,0.17],"contents":"Supply carton","category":"stock","support_size_m":[0.88,0.66,0.612],"retention":"flat","unit_size_m":[0.47500000000000003,0.584,0.245]},{"id":"D-D01-L2-B1","zone":"D","rack":"D01","level":2,"bay":1,"xyz_m":[46.47,29.72,0.87],"contents":"Flat carton stock","category":"stock","support_size_m":[0.88,0.66,0.612],"retention":"flat","unit_size_m":[0.664,0.6080000000000001,0.18250000000000002]},{"id":"D-D01-L2-B2","zone":"D","rack":"D01","level":2,"bay":2,"xyz_m":[47.39,29.72,0.87],"contents":"Supply carton","category":"stock","support_size_m":[0.92,0.66,0.612],"retention":"flat","unit_size_m":[0.525,0.584,0.292]},{"id":"D-D01-L2-B3","zone":"D","rack":"D01","level":2,"bay":3,"xyz_m":[48.31,29.72,0.87],"contents":"Flat carton stock","category":"stock","support_size_m":[0.92,0.66,0.612],"retention":"flat","unit_size_m":[0.664,0.6080000000000001,0.18250000000000002]},{"id":"D-D01-L2-B4","zone":"D","rack":"D01","level":2,"bay":4,"xyz_m":[49.23,29.72,0.87],"contents":"Supply carton","category":"stock","support_size_m":[0.88,0.66,0.612],"retention":"flat","unit_size_m":[0.47500000000000003,0.584,0.292]},{"id":"D-D01-L3-B1","zone":"D","rack":"D01","level":3,"bay":1,"xyz_m":[46.47,29.72,1.57],"contents":"Flat carton stock","category":"stock","support_size_m":[0.88,0.66,0.612],"retention":"flat","unit_size_m":[0.664,0.6080000000000001,0.20850000000000002]},{"id":"D-D01-L3-B2","zone":"D","rack":"D01","level":3,"bay":2,"xyz_m":[47.39,29.72,1.57],"contents":"Supply carton","category":"stock","support_size_m":[0.92,0.66,0.612],"retention":"flat","unit_size_m":[0.525,0.584,0.33899999999999997]},{"id":"D-D01-L3-B3","zone":"D","rack":"D01","level":3,"bay":3,"xyz_m":[48.31,29.72,1.57],"contents":"Flat carton stock","category":"stock","support_size_m":[0.92,0.66,0.612],"retention":"flat","unit_size_m":[0.664,0.6080000000000001,0.20850000000000002]},{"id":"D-D01-L3-B4","zone":"D","rack":"D01","level":3,"bay":4,"xyz_m":[49.23,29.72,1.57],"contents":"Supply carton","category":"stock","support_size_m":[0.88,0.66,0.612],"retention":"flat","unit_size_m":[0.47500000000000003,0.584,0.33899999999999997]},{"id":"D-D02-L1-B1","zone":"D","rack":"D02","level":1,"bay":1,"xyz_m":[50.87,29.72,0.17],"contents":"Kraft rolls","category":"stock","support_size_m":[0.88,0.66,0.612],"retention":"roll-chocks","unit_size_m":[0.5640000000000001,0.5216000000000001,0.279]},{"id":"D-D02-L1-B2","zone":"D","rack":"D02","level":1,"bay":2,"xyz_m":[51.79,29.72,0.17],"contents":"Supply carton","category":"stock","support_size_m":[0.92,0.66,0.612],"retention":"flat","unit_size_m":[0.525,0.584,0.245]},{"id":"D-D02-L1-B3","zone":"D","rack":"D02","level":1,"bay":3,"xyz_m":[52.71,29.72,0.17],"contents":"Kraft rolls","category":"stock","support_size_m":[0.92,0.66,0.612],"retention":"roll-chocks","unit_size_m":[0.5640000000000001,0.5216000000000001,0.279]},{"id":"D-D02-L1-B4","zone":"D","rack":"D02","level":1,"bay":4,"xyz_m":[53.63,29.72,0.17],"contents":"Supply carton","category":"stock","support_size_m":[0.88,0.66,0.612],"retention":"flat","unit_size_m":[0.47500000000000003,0.584,0.245]},{"id":"D-D02-L2-B1","zone":"D","rack":"D02","level":2,"bay":1,"xyz_m":[50.87,29.72,0.87],"contents":"Supply carton","category":"stock","support_size_m":[0.88,0.66,0.612],"retention":"flat","unit_size_m":[0.55,0.584,0.292]},{"id":"D-D02-L2-B2","zone":"D","rack":"D02","level":2,"bay":2,"xyz_m":[51.79,29.72,0.87],"contents":"Kraft rolls","category":"stock","support_size_m":[0.92,0.66,0.612],"retention":"roll-chocks","unit_size_m":[0.5640000000000001,0.5216000000000001,0.279]},{"id":"D-D02-L2-B3","zone":"D","rack":"D02","level":2,"bay":3,"xyz_m":[52.71,29.72,0.87],"contents":"Supply carton","category":"stock","support_size_m":[0.92,0.66,0.612],"retention":"flat","unit_size_m":[0.5,0.584,0.292]},{"id":"D-D02-L2-B4","zone":"D","rack":"D02","level":2,"bay":4,"xyz_m":[53.63,29.72,0.87],"contents":"Kraft rolls","category":"stock","support_size_m":[0.88,0.66,0.612],"retention":"roll-chocks","unit_size_m":[0.5640000000000001,0.5216000000000001,0.279]},{"id":"D-D02-L3-B1","zone":"D","rack":"D02","level":3,"bay":1,"xyz_m":[50.87,29.72,1.57],"contents":"Kraft rolls","category":"stock","support_size_m":[0.88,0.66,0.612],"retention":"roll-chocks","unit_size_m":[0.5640000000000001,0.5216000000000001,0.279]},{"id":"D-D02-L3-B2","zone":"D","rack":"D02","level":3,"bay":2,"xyz_m":[51.79,29.72,1.57],"contents":"Supply carton","category":"stock","support_size_m":[0.92,0.66,0.612],"retention":"flat","unit_size_m":[0.525,0.584,0.33899999999999997]},{"id":"D-D02-L3-B3","zone":"D","rack":"D02","level":3,"bay":3,"xyz_m":[52.71,29.72,1.57],"contents":"Kraft rolls","category":"stock","support_size_m":[0.92,0.66,0.612],"retention":"roll-chocks","unit_size_m":[0.5640000000000001,0.5216000000000001,0.279]},{"id":"D-D02-L3-B4","zone":"D","rack":"D02","level":3,"bay":4,"xyz_m":[53.63,29.72,1.57],"contents":"Supply carton","category":"stock","support_size_m":[0.88,0.66,0.612],"retention":"flat","unit_size_m":[0.47500000000000003,0.584,0.33899999999999997]},{"id":"E-E01-L1-B1","zone":"E","rack":"E01","level":1,"bay":1,"xyz_m":[25.68,7.27,0.236],"contents":"Pallet of cartons","category":"stock","support_size_m":[1.47,1.2400000000000002,1.019],"retention":"flat","unit_size_m":[1.14,0.9,0.812]},{"id":"E-E01-L1-B2","zone":"E","rack":"E01","level":1,"bay":2,"xyz_m":[27.15,7.27,0.236],"contents":"Pallet of cartons","category":"stock","support_size_m":[1.47,1.2400000000000002,1.019],"retention":"flat","unit_size_m":[1.14,0.9,0.852]},{"id":"E-E01-L1-B3","zone":"E","rack":"E01","level":1,"bay":3,"xyz_m":[28.62,7.27,0.236],"contents":"Pallet with bin","category":"stock","support_size_m":[1.47,1.2400000000000002,1.019],"retention":"flat","unit_size_m":[1.14,0.9,0.82]},{"id":"E-E01-L2-B1","zone":"E","rack":"E01","level":2,"bay":1,"xyz_m":[25.68,7.27,1.436],"contents":"Pallet of cartons","category":"stock","support_size_m":[1.47,1.2400000000000002,1.009],"retention":"flat","unit_size_m":[1.14,0.9,0.812]},{"id":"E-E01-L2-B2","zone":"E","rack":"E01","level":2,"bay":2,"xyz_m":[27.15,7.27,1.436],"contents":"Pallet of cartons","category":"stock","support_size_m":[1.47,1.2400000000000002,1.009],"retention":"flat","unit_size_m":[1.14,0.9,0.852]},{"id":"E-E01-L2-B3","zone":"E","rack":"E01","level":2,"bay":3,"xyz_m":[28.62,7.27,1.436],"contents":"Pallet with bin","category":"stock","support_size_m":[1.47,1.2400000000000002,1.009],"retention":"flat","unit_size_m":[1.14,0.9,0.82]},{"id":"E-E01-L3-B1","zone":"E","rack":"E01","level":3,"bay":1,"xyz_m":[25.68,7.27,2.626],"contents":"Pallet of cartons","category":"stock","support_size_m":[1.47,1.2400000000000002,0.909],"retention":"flat","unit_size_m":[1.14,0.9,0.812]},{"id":"E-E01-L3-B2","zone":"E","rack":"E01","level":3,"bay":2,"xyz_m":[27.15,7.27,2.626],"contents":"Pallet with bin","category":"stock","support_size_m":[1.47,1.2400000000000002,0.909],"retention":"flat","unit_size_m":[1.14,0.9,0.82]},{"id":"E-E01-L3-B3","zone":"E","rack":"E01","level":3,"bay":3,"xyz_m":[28.62,7.27,2.626],"contents":"Pallet of cartons","category":"stock","support_size_m":[1.47,1.2400000000000002,0.909],"retention":"flat","unit_size_m":[1.14,0.9,0.812]},{"id":"E-E02-L1-B1","zone":"E","rack":"E02","level":1,"bay":1,"xyz_m":[30.88,7.27,0.236],"contents":"Pallet of cartons","category":"stock","support_size_m":[1.47,1.2400000000000002,1.019],"retention":"flat","unit_size_m":[1.14,0.9,0.852]},{"id":"E-E02-L1-B2","zone":"E","rack":"E02","level":1,"bay":2,"xyz_m":[32.35,7.27,0.236],"contents":"Pallet with bin","category":"stock","support_size_m":[1.47,1.2400000000000002,1.019],"retention":"flat","unit_size_m":[1.14,0.9,0.82]},{"id":"E-E02-L1-B3","zone":"E","rack":"E02","level":1,"bay":3,"xyz_m":[33.82,7.27,0.236],"contents":"Pallet of cartons","category":"stock","support_size_m":[1.47,1.2400000000000002,1.019],"retention":"flat","unit_size_m":[1.14,0.9,0.852]},{"id":"E-E02-L2-B1","zone":"E","rack":"E02","level":2,"bay":1,"xyz_m":[30.88,7.27,1.436],"contents":"Pallet of cartons","category":"stock","support_size_m":[1.47,1.2400000000000002,1.009],"retention":"flat","unit_size_m":[1.14,0.9,0.852]},{"id":"E-E02-L2-B2","zone":"E","rack":"E02","level":2,"bay":2,"xyz_m":[32.35,7.27,1.436],"contents":"Pallet with bin","category":"stock","support_size_m":[1.47,1.2400000000000002,1.009],"retention":"flat","unit_size_m":[1.14,0.9,0.82]},{"id":"E-E02-L2-B3","zone":"E","rack":"E02","level":2,"bay":3,"xyz_m":[33.82,7.27,1.436],"contents":"Pallet of cartons","category":"stock","support_size_m":[1.47,1.2400000000000002,1.009],"retention":"flat","unit_size_m":[1.14,0.9,0.852]},{"id":"E-E02-L3-B1","zone":"E","rack":"E02","level":3,"bay":1,"xyz_m":[30.88,7.27,2.626],"contents":"Pallet with bin","category":"stock","support_size_m":[1.47,1.2400000000000002,0.909],"retention":"flat","unit_size_m":[1.14,0.9,0.82]},{"id":"E-E02-L3-B2","zone":"E","rack":"E02","level":3,"bay":2,"xyz_m":[32.35,7.27,2.626],"contents":"Pallet of cartons","category":"stock","support_size_m":[1.47,1.2400000000000002,0.909],"retention":"flat","unit_size_m":[1.14,0.9,0.812]},{"id":"E-E02-L3-B3","zone":"E","rack":"E02","level":3,"bay":3,"xyz_m":[33.82,7.27,2.626],"contents":"Pallet of cartons","category":"stock","support_size_m":[1.47,1.2400000000000002,0.909],"retention":"flat","unit_size_m":[1.14,0.9,0.852]},{"id":"E-E03-L1-B1","zone":"E","rack":"E03","level":1,"bay":1,"xyz_m":[36.08,7.27,0.236],"contents":"Pallet with bin","category":"stock","support_size_m":[1.47,1.2400000000000002,1.019],"retention":"flat","unit_size_m":[1.14,0.9,0.82]},{"id":"E-E03-L1-B2","zone":"E","rack":"E03","level":1,"bay":2,"xyz_m":[37.55,7.27,0.236],"contents":"Pallet of cartons","category":"stock","support_size_m":[1.47,1.2400000000000002,1.019],"retention":"flat","unit_size_m":[1.14,0.9,0.852]},{"id":"E-E03-L1-B3","zone":"E","rack":"E03","level":1,"bay":3,"xyz_m":[39.02,7.27,0.236],"contents":"Pallet of cartons","category":"stock","support_size_m":[1.47,1.2400000000000002,1.019],"retention":"flat","unit_size_m":[1.14,0.9,0.812]},{"id":"E-E03-L2-B1","zone":"E","rack":"E03","level":2,"bay":1,"xyz_m":[36.08,7.27,1.436],"contents":"Pallet with bin","category":"stock","support_size_m":[1.47,1.2400000000000002,1.009],"retention":"flat","unit_size_m":[1.14,0.9,0.82]},{"id":"E-E03-L2-B2","zone":"E","rack":"E03","level":2,"bay":2,"xyz_m":[37.55,7.27,1.436],"contents":"Pallet of cartons","category":"stock","support_size_m":[1.47,1.2400000000000002,1.009],"retention":"flat","unit_size_m":[1.14,0.9,0.852]},{"id":"E-E03-L2-B3","zone":"E","rack":"E03","level":2,"bay":3,"xyz_m":[39.02,7.27,1.436],"contents":"Pallet of cartons","category":"stock","support_size_m":[1.47,1.2400000000000002,1.009],"retention":"flat","unit_size_m":[1.14,0.9,0.812]},{"id":"E-E03-L3-B1","zone":"E","rack":"E03","level":3,"bay":1,"xyz_m":[36.08,7.27,2.626],"contents":"Pallet of cartons","category":"stock","support_size_m":[1.47,1.2400000000000002,0.909],"retention":"flat","unit_size_m":[1.14,0.9,0.812]},{"id":"E-E03-L3-B2","zone":"E","rack":"E03","level":3,"bay":2,"xyz_m":[37.55,7.27,2.626],"contents":"Pallet of cartons","category":"stock","support_size_m":[1.47,1.2400000000000002,0.909],"retention":"flat","unit_size_m":[1.14,0.9,0.852]},{"id":"E-E03-L3-B3","zone":"E","rack":"E03","level":3,"bay":3,"xyz_m":[39.02,7.27,2.626],"contents":"Pallet of cartons","category":"stock","support_size_m":[1.47,1.2400000000000002,0.909],"retention":"flat","unit_size_m":[1.14,0.9,0.812]}]},"conveyor":{"equipment":{"id":"sorter_b","name":"Roller infeed","kind":"roller","department":"B","xy_m":[37.75,25.25],"yaw_deg":0,"envelope_m":[2.2,0.8,0.95],"state":"Workcell","href":"index.html#conveyor","purpose":"Receive a case at the production line."},"trial":{"clear":{"run_id":"handoff-cell-b-a86c894ab18f4370","arrival_run_id":"curve-94ccedcb579aff4b","mass_kg":30.0,"states":[["WAIT","DOCK_SETTLING",false,false,false,false],["TRANSFER","DRIVE_RECEIVER",true,false,false,false],["TRANSFER","DRIVE_RECEIVER",true,false,true,false],["SETTLE","VERIFY_RETENTION",false,false,true,false],["SETTLE","VERIFY_RETENTION",false,false,true,true],["SETTLE","WITHDRAW_PUSHER",false,false,true,true],["CONVEY","OUTFEED_DRIVE",false,true,true,true],["CONVEY","OUTFEED_DRIVE",false,true,true,false],["COMPLETE","OUTBOUND_RECEIVED",false,false,true,false],["COMPLETE","OUTBOUND_RECEIVED",false,false,true,true]],"samples":[[0.0,1,0,0],[0.1,6,0,1],[0.2,11,0,1],[0.4,21,0,1],[0.6,31,0,1],[0.8,41,0,1],[1.0,51,2,1],[1.2,61,24,1],[1.4,71,57,1],[1.6,81,80,1],[1.8,91,104,1],[2.0,101,133,1],[2.2,111,158,1],[2.4,121,183,1],[2.6,131,210,1],[2.8,141,236,1],[2.98,150,259,2],[3.0,151,262,2],[3.2,161,289,2],[3.36,169,310,1],[3.38,170,312,2],[3.4,171,314,2],[3.6,181,340,2],[3.8,191,366,2],[4.0,201,392,2],[4.2,211,417,2],[4.4,221,444,2],[4.6,231,470,2],[4.8,241,495,2],[5.0,251,522,2],[5.2,261,548,2],[5.4,271,574,2],[5.6,281,600,2],[5.8,291,626,2],[6.0,301,652,2],[6.2,311,678,2],[6.32,317,693,3],[6.4,321,702,3],[6.48,325,706,4],[6.6,331,707,4],[6.68,335,707,5],[6.8,341,707,5],[7.0,351,707,5],[7.2,361,707,5],[7.4,371,707,5],[7.6,381,707,5],[7.8,391,707,5],[8.0,401,707,5],[8.2,411,707,5],[8.4,421,707,5],[8.6,431,707,5],[8.8,441,707,5],[8.84,443,707,6],[8.88,445,708,7],[9.0,451,720,7],[9.2,461,745,7],[9.4,471,769,7],[9.6,481,794,7],[9.8,491,818,7],[10.0,501,843,7],[10.2,511,867,7],[10.4,521,892,7],[10.6,531,916,7],[10.8,541,941,7],[11.0,551,965,7],[11.2,561,990,7],[11.4,571,1015,7],[11.6,581,1039,7],[11.8,591,1064,7],[12.0,601,1088,7],[12.2,611,1113,7],[12.28,615,1122,8]],"decision_count":1151,"complete_s":12.28,"trace_sha256":"d43b5bca0251bb747d70c68de425babbcf3a2b90bd43c83e29bde672f48de0a9","wire_sha256":"b1e07513936db3484fa597993d56aaecd592a041e487c0caf3f8f046e34acc2d"},"occupied":{"run_id":"handoff-cell-b-bba9771d6421cd7f","arrival_run_id":"curve-94ccedcb579aff4b","mass_kg":30.0,"states":[["WAIT","SHELF_OCCUPIED",false,false,false,false]],"samples":[[0.0,1,0,0]],"decision_count":151,"complete_s":null,"trace_sha256":"70fb1858f2e111e191992d0c18675d1fe175bf3b5ecf7a502170f80522d0182f","wire_sha256":"92fde5278bf31d13d36dd742f9de08215ffd6cf0e48d9cec30a527732fd66ede"}}},"loads":[{"id":"parts-case","name":"Parts case","mass_kg":30.0,"vehicles":["carrier"]},{"id":"loaded-pallet","name":"Loaded pallet","mass_kg":33.0,"vehicles":["forklift"]},{"id":"travel","name":"Travel only","mass_kg":null,"vehicles":["carrier","forklift","scout"]}],"stations":[{"id":"storage","name":"Parts storage","node":"store","vehicles":["carrier","forklift"],"department":"A"},{"id":"conveyor","name":"Production conveyor","node":"infeed","vehicles":["carrier"],"department":"B"},{"id":"service","name":"Narrow service bay","node":"scout_bay","vehicles":["scout"],"department":"C"},{"id":"packing","name":"Packing handoff","node":"pack","vehicles":["carrier","forklift","scout"],"department":"D"},{"id":"dispatch","name":"Outbound dispatch","node":"outbound","vehicles":["carrier","forklift","scout"],"department":"E"},{"id":"shipping","name":"Shipping gate exit","node":"ship","vehicles":["carrier","forklift"],"department":"F"}],"height_m":{"low":0.259,"raised":0.679,"conveyor":0.259},"routes":[["carrier","storage","conveyor",true,9.64],["carrier","storage","conveyor",false,9.64],["carrier","storage","packing",true,17.54],["carrier","storage","packing",false,17.54],["carrier","storage","dispatch",true,20.62],["carrier","storage","dispatch",false,20.62],["carrier","storage","shipping",true,24.319999999999997],["carrier","storage","shipping",false,46.32],["carrier","conveyor","storage",true,9.64],["carrier","conveyor","storage",false,9.64],["carrier","conveyor","packing",true,12.54],["carrier","conveyor","packing",false,12.54],["carrier","conveyor","dispatch",true,25.62],["carrier","conveyor","dispatch",false,25.62],["carrier","conveyor","shipping",true,29.319999999999997],["carrier","conveyor","shipping",false,41.32],["carrier","service","storage",true,13.740000000000002],["carrier","service","storage",false,13.740000000000002],["carrier","service","conveyor",true,18.740000000000002],["carrier","service","conveyor",false,18.740000000000002],["carrier","service","packing",true,26.64],["carrier","service","packing",false,26.64],["carrier","service","dispatch",true,29.720000000000006],["carrier","service","dispatch",false,29.720000000000006],["carrier","service","shipping",true,33.42],["carrier","service","shipping",false,55.42],["carrier","packing","storage",true,17.54],["carrier","packing","storage",false,17.54],["carrier","packing","conveyor",true,12.54],["carrier","packing","conveyor",false,12.54],["carrier","packing","dispatch",true,24.52],["carrier","packing","dispatch",false,24.52],["carrier","packing","shipping",true,28.219999999999995],["carrier","packing","shipping",false,33.42],["carrier","dispatch","storage",true,20.62],["carrier","dispatch","storage",false,20.62],["carrier","dispatch","conveyor",true,25.62],["carrier","dispatch","conveyor",false,25.62],["carrier","dispatch","packing",true,24.520000000000003],["carrier","dispatch","packing",false,24.520000000000003],["carrier","dispatch","shipping",true,6.699999999999996],["carrier","dispatch","shipping",false,47.4],["carrier","shipping","storage",true,24.32],["carrier","shipping","storage",false,46.32],["carrier","shipping","conveyor",true,29.32],["carrier","shipping","conveyor",false,41.32],["carrier","shipping","packing",true,28.22],["carrier","shipping","packing",false,33.42],["carrier","shipping","dispatch",true,6.699999999999996],["carrier","shipping","dispatch",false,47.4],["forklift","storage","packing",true,17.54],["forklift","storage","packing",false,17.54],["forklift","storage","dispatch",true,43.42],["forklift","storage","dispatch",false,43.42],["forklift","storage","shipping",true,46.32],["forklift","storage","shipping",false,46.32],["forklift","conveyor","storage",true,9.64],["forklift","conveyor","storage",false,9.64],["forklift","conveyor","packing",true,12.54],["forklift","conveyor","packing",false,12.54],["forklift","conveyor","dispatch",true,48.019999999999996],["forklift","conveyor","dispatch",false,48.42],["forklift","conveyor","shipping",true,41.32],["forklift","conveyor","shipping",false,41.32],["forklift","packing","storage",true,17.54],["forklift","packing","storage",false,17.54],["forklift","packing","dispatch",true,40.12],["forklift","packing","dispatch",false,56.32000000000001],["forklift","packing","shipping",true,33.42],["forklift","packing","shipping",false,33.42],["forklift","dispatch","storage",true,43.42],["forklift","dispatch","storage",false,43.42],["forklift","dispatch","packing",true,40.12],["forklift","dispatch","packing",false,56.32],["forklift","dispatch","shipping",true,6.699999999999996],["forklift","dispatch","shipping",false,79.2],["forklift","shipping","storage",true,46.32],["forklift","shipping","storage",false,46.32],["forklift","shipping","packing",true,33.42],["forklift","shipping","packing",false,33.42],["forklift","shipping","dispatch",true,6.699999999999996],["forklift","shipping","dispatch",false,79.2],["scout","storage","service",true,13.740000000000002],["scout","storage","service",false,13.740000000000002],["scout","storage","packing",true,17.54],["scout","storage","packing",false,17.54],["scout","storage","dispatch",true,20.62],["scout","storage","dispatch",false,20.62],["scout","conveyor","service",true,18.740000000000002],["scout","conveyor","service",false,18.740000000000002],["scout","conveyor","packing",true,12.54],["scout","conveyor","packing",false,12.54],["scout","conveyor","dispatch",true,25.62],["scout","conveyor","dispatch",false,25.62],["scout","service","packing",true,26.64],["scout","service","packing",false,26.64],["scout","service","dispatch",true,29.720000000000006],["scout","service","dispatch",false,29.720000000000006],["scout","packing","service",true,26.64],["scout","packing","service",false,26.64],["scout","packing","dispatch",true,24.52],["scout","packing","dispatch",false,24.52],["scout","dispatch","service",true,29.720000000000002],["scout","dispatch","service",false,29.720000000000002],["scout","dispatch","packing",true,24.520000000000003],["scout","dispatch","packing",false,24.520000000000003],["scout","shipping","service",true,33.42],["scout","shipping","service",false,55.42],["scout","shipping","packing",true,28.22],["scout","shipping","packing",false,33.42],["scout","shipping","dispatch",true,6.699999999999996],["scout","shipping","dispatch",false,47.4]]}</script>
-<script id="controlRoomFacts" type="application/json">{"guest":"QNX 8.0.0 x86_64","route_run":"square-dispatch-4f26b7cb870805aa","requests":186,"admitted":114,"held":72}</script>
+<script id="controlRoomFacts" type="application/json">{"guest":"QNX 8.0.0 x86_64","route_run":"square-dispatch-4f26b7cb870805aa","route_site_sha256":"3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803","route_wire_sha256":"3231d8a24ec4d365f04b7ed45673026bbadcfe11ec484b495a56b4e1b98b97bc","requests":186,"admitted":114,"held":72}</script>
 <script id="deliveryEdition" data-pallet-sha256="8a48f5feae3eabb6baeee75c2d9f847d16e4fad77c4b3b75058b85af930b66c7">
 /* The factory clock and the governor's route reply are recorded separately. */
 function fleetShiftLog(state, sourceMapHash) {
@@ -8934,7 +8989,8 @@ function fleetShiftLog(state, sourceMapHash) {
       from: row.from,
       to: row.to,
       phase: phase(row),
-      qnx: {mode: row.mode, sequence: row.seq, decision: row.decision, run_id: row.run_id},
+      qnx: {mode: row.mode, sequence: row.seq, decision: row.decision, run_id: row.run_id,
+        ...(row.route_evidence ? {evidence: row.route_evidence} : {})},
       manifest: row.manifest,
       timeline: {
         requested_s: row.requested_at,
@@ -10411,7 +10467,92 @@ function installFleetMapNavigation({area, canvas, plan, enabled, project, getZoo
 }
 window.dispatchEvent(new Event("loadwise:map-navigation-ready"));
 
-/* Fleet route replies come from the dispatch journal. A failed connection creates no QNX reply. */
+/* Inspect the native exchange belonging to one route grant. The public map already carries the compressed journal. */
+const fleetRouteExchange = (() => {
+  let journalUrl, journalPromise;
+  let facts, stations;
+
+  async function loadJournal(url) {
+    if (url !== journalUrl || !journalPromise) {
+      journalUrl = url;
+      journalPromise = (async () => {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error("Journal unavailable");
+        const data = await response.arrayBuffer();
+        const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", data));
+        const hex = Array.from(digest, byte => byte.toString(16).padStart(2, "0")).join("");
+        if (hex !== facts.route_wire_sha256) throw new Error("Journal identity differs");
+        const stream = new Blob([data]).stream().pipeThrough(new DecompressionStream("gzip"));
+        return new Response(stream).json();
+      })().catch(error => { journalPromise = null; throw error; });
+    }
+    return journalPromise;
+  }
+
+  return function addExchange(parent, order, vehicleKind) {
+    const details = document.createElement("details");
+    details.className = "nativeExchange";
+    const summary = document.createElement("summary");
+    summary.textContent = "Native exchange";
+    const body = document.createElement("div");
+    details.append(summary, body);
+    parent.append(details);
+    details.addEventListener("toggle", async () => {
+      if (!details.open || body.childElementCount) return;
+      const status = document.createElement("p");
+      status.setAttribute("role", "status");
+      status.textContent = "Reading exchange…";
+      body.append(status);
+      try {
+        facts ??= JSON.parse(document.getElementById("controlRoomFacts").textContent);
+        stations ??= new Map(JSON.parse(document.getElementById("deliveryCatalog").textContent).stations.map(s => [s.id, s.node]));
+        let request, reply;
+        if (order.mode === "RECORDED_QNX" && order.run_id === facts.route_run) {
+          const url = document.getElementById("wireDownload")?.href;
+          if (!url?.startsWith("blob:")) throw new Error("No local journal");
+          const journal = await loadJournal(url);
+          // This run's registered protocol uses contiguous one-based sequences.
+          const entry = journal[order.seq - 1];
+          request = entry?.request;
+          reply = entry?.command;
+        } else if (order.mode === "LIVE_QNX") {
+          request = order.route_evidence?.request;
+          reply = order.route_evidence?.reply;
+        }
+        if (!matchesFleetExchange(order, request, reply, vehicleKind, stations, facts.route_site_sha256)) {
+          throw new Error("Exchange identity differs");
+        }
+        body.replaceChildren();
+        for (const [key, label, value] of [["request", "Host request", request], ["reply", "QNX reply", reply]]) {
+          const heading = document.createElement("small");
+          heading.textContent = label;
+          const line = document.createElement("pre");
+          line.dataset.wire = key;
+          line.textContent = value;
+          body.append(heading, line);
+        }
+      } catch {
+        status.textContent = "Verified exchange unavailable for this order.";
+      }
+    });
+  };
+})();
+
+function matchesFleetExchange(order, request, reply, kind, stations, siteHash) {
+  if (typeof request !== "string" || typeof reply !== "string" || !kind || !stations.has(order.from) || !stations.has(order.to)) return false;
+  const q = request.trim().split(/\s+/), c = reply.trim().split(/\s+/);
+  const e = order.route_evidence;
+  if (!e || q.length !== 10 || q[0] !== "LWSQ1" || q[1] !== order.run_id || q[2] !== siteHash ||
+      q[3] !== String(order.seq) || q[4] !== kind || q[5] !== stations.get(order.from) || q[6] !== order.to ||
+      c.length < 10 || c[0] !== "LWSQ1" || c[1] !== "C" || c[2] !== order.run_id ||
+      c[3] !== q[3] || c[4] !== order.decision || c[5] !== e.reason || Number(c.at(-1)) !== e.guest_decision_ns ||
+      Number(c[8]) !== c.length - 10) return false;
+  if (order.decision === "HOLD") return c.length === 10 && Number(c[6]) === 0 && Number(c[7]) === 0;
+  return order.decision === "ADMIT" && c.length >= 12 && c[9] === q[5] && c.at(-2) === stations.get(order.to) &&
+    Number(c[6]) === e.distance_m && Number(c[7]) === e.min_clearance_m;
+}
+
+/* The public map replays native route replies; the presenter may supply a live one. */
 function installFleetCommandFeed(container) {
   const element = (tag, className, text) => {
     const node = document.createElement(tag);
@@ -10422,19 +10563,21 @@ function installFleetCommandFeed(container) {
   const feed = element("div", "fleetCommandFeed");
   const history = element("details", "commandFeedHistory");
   const toggle = element("summary", "commandFeedToggle");
-  const title = element("span", "commandFeedTitle", "QNX routes");
+  const title = element("span", "commandFeedTitle", "QNX · This vehicle");
   const latest = element("span", "commandFeedLatest", "No decisions yet");
   latest.setAttribute("role", "status");
   latest.setAttribute("aria-atomic", "true");
+  const scopes = element("div", "commandFeedScopes");
+  scopes.setAttribute("role", "group");
+  scopes.setAttribute("aria-label", "QNX route decisions to show");
   const list = element("ol", "commandFeedList");
-  list.setAttribute("aria-label", "Latest fleet route decisions, newest first");
-  const empty = element("p", "commandFeedEmpty", "Send a delivery to inspect its route decision.");
+  const empty = element("p", "commandFeedEmpty");
   list.hidden = true;
   const connection = element("div", "commandFeedConnection");
   connection.setAttribute("role", "status");
   connection.hidden = true;
   toggle.append(title, latest);
-  history.append(toggle, list, empty);
+  history.append(toggle, scopes, list, empty);
   feed.append(history, connection);
   container.append(feed);
 
@@ -10443,7 +10586,8 @@ function installFleetCommandFeed(container) {
   const vehicleName = id => names.get(id) || id;
   const station = id => id.charAt(0).toUpperCase() + id.slice(1);
   const modes = {LIVE_QNX:"Live", RECORDED_QNX:"Recorded"};
-  const holdReasons = {
+  const reasons = {
+    ADMITTED:"Route approved",
     INCOMPATIBLE:"This destination does not accept the vehicle.",
     INSUFFICIENT_WIDTH:"The route has too little side clearance.",
     AISLE_CLOSED:"A required aisle is closed.",
@@ -10452,76 +10596,126 @@ function installFleetCommandFeed(container) {
     NO_CLEAR_ROUTE:"No clear route reaches this destination."
   };
   const reply = row => modes[row.mode] + " #" + row.seq + " · " + row.decision;
-  let previous = "";
-  let previousClock = 0;
-  let observedReasons = new Map();
-  function item({row, reason}) {
+  const verified = row => row && Object.hasOwn(modes, row.mode) &&
+    ["ADMIT", "HOLD"].includes(row.decision) && Number.isInteger(row.seq) &&
+    Boolean(row.run_id) && Number.isFinite(row.requested_at);
+  let scope = "selected", current, previousClock = 0, visible = new Map();
+  const buttons = [["selected", "This vehicle"], ["fleet", "Whole fleet"]].map(([value, label]) => {
+    const button = element("button", "commandFeedScope", label);
+    button.type = "button";
+    button.dataset.commandScope = value;
+    button.setAttribute("aria-pressed", String(value === scope));
+    button.addEventListener("click", () => {
+      scope = value;
+      if (current) render(...current);
+    });
+    scopes.append(button);
+    return button;
+  });
+
+  function facts(evidence) {
+    const dl = element("dl", "commandFeedFacts");
+    const scales = [
+      ["distance_m", "Route length", 1, 2, "m"],
+      ["min_clearance_m", "Min. side clearance", 1, 2, "m"],
+      ["required_margin_m", "Required per side", 1, 2, "m"],
+      ["guest_decision_ns", "QNX decision", 1000, 3, "µs"],
+      ["host_roundtrip_ns", "Host round trip", 1000000, 3, "ms"]
+    ];
+    for (const [field, label, divisor, digits, unit] of scales) {
+      const value = evidence[field];
+      if (!Number.isFinite(value)) continue;
+      const pair = document.createElement("div");
+      const dd = element("dd", "commandFeedValue", (value / divisor).toFixed(digits) + " " + unit);
+      dd.dataset.routeField = field;
+      dd.dataset.value = String(value);
+      pair.append(element("dt", "commandFeedField", label), dd);
+      dl.append(pair);
+    }
+    return dl;
+  }
+  function item(row, kind) {
     const li = element("li", "commandFeedEntry");
-    li.dataset.authority = row.mode;
-    li.dataset.decision = row.decision;
+    Object.assign(li.dataset, {authority:row.mode, decision:row.decision, order:row.order,
+      vehicle:row.vehicle, seq:row.seq, run:row.run_id});
     const result = element("strong", "commandFeedResult", reply(row));
     const route = element("span", "commandFeedRoute",
       vehicleName(row.vehicle) + " · " + station(row.from) + " → " + station(row.to));
     const source = element("small", "commandFeedSource");
-    source.append("Order " + row.order + " · Shift " + row.requested_at.toFixed(1) + " s · Run ",
+    source.append("Order " + row.order + " · Requested at " + row.requested_at.toFixed(1) + " sim s · Run ",
       element("code", "commandFeedRun", row.run_id));
     li.append(result, route);
-    if (reason) {
-      const explanation = element("span", "commandFeedReason");
-      explanation.append((Object.hasOwn(holdReasons, reason) ? holdReasons[reason] : "Hold reason") + " ",
-        element("code", "commandFeedCode", reason));
-      li.append(explanation);
+    const evidence = row.route_evidence;
+    if (evidence) {
+      if (evidence.reason) {
+        const explanation = element("span", "commandFeedReason");
+        const description = Object.hasOwn(reasons, evidence.reason) ? reasons[evidence.reason] : "Reason";
+        explanation.append(description + " ", element("code", "commandFeedCode", evidence.reason));
+        li.append(explanation);
+      }
+      const metrics = facts(evidence);
+      if (metrics.childElementCount) li.append(metrics);
     }
     li.append(source);
+    fleetRouteExchange(li, row, kind);
     return li;
   }
-  return function update(fleet) {
-    const rows = fleet.history.slice(-4).filter(row => Object.hasOwn(modes, row.mode) &&
-      ["ADMIT", "HOLD"].includes(row.decision) && Number.isInteger(row.seq) &&
-      row.run_id && Number.isFinite(row.requested_at)).reverse();
-    if (fleet.time_s < previousClock) observedReasons.clear();
-    previousClock = fleet.time_s;
-    const retained = new Map();
-    const entries = rows.map(row => {
-      let reason = "";
-      if (row.decision === "HOLD") {
-        const id = JSON.stringify([row.order, row.mode, row.run_id, row.seq, row.vehicle, row.requested_at]);
-        const actor = fleet.vehicles.find(v => v.id === row.vehicle && v.order_id === row.order &&
-          v.authority === row.mode && v.run_id === row.run_id && v.seq === row.seq && v.decision === "HOLD");
-        reason = actor?.reason || observedReasons.get(id) || "";
-        if (reason) retained.set(id, reason);
-      }
-      return {row, reason};
-    });
-    observedReasons = retained;
-    // Motion, unloading and arrival mutate existing orders but never change the route reply.
-    const key = JSON.stringify(entries.map(({row:r, reason}) => [r.order, r.vehicle, r.from, r.to, r.mode,
-      r.seq, r.decision, r.run_id, r.requested_at, reason]));
-    if (key !== previous) {
-      previous = key;
-      const last = rows[0];
-      const text = last ? reply(last) + " · " + vehicleName(last.vehicle) : "No decisions yet";
-      if (latest.textContent !== text) latest.textContent = text;
-      latest.dataset.authority = last?.mode || "";
-      latest.dataset.decision = last?.decision || "";
-      list.replaceChildren(...entries.map(item));
-      empty.hidden = Boolean(last);
-      list.hidden = !last;
-      if (!last) history.open = false;
+
+  function render(fleet, actor, order) {
+    const selected = scope === "selected";
+    if (feed.dataset.scope !== scope) {
+      feed.dataset.scope = scope;
+      title.textContent = selected ? "QNX · This vehicle" : "QNX · Whole fleet";
+      for (const button of buttons) button.setAttribute("aria-pressed", String(button.dataset.commandScope === scope));
+      list.setAttribute("aria-label", selected ? "Route decision for the selected job" : "Latest fleet decisions, newest first");
+      empty.textContent = selected ? "No route reply for this vehicle’s current job." : "No fleet route replies yet.";
     }
-    const pending = fleet.vehicles.filter(v => v.state === "Requesting" || v.state === "Live hold")
+    const rows = selected ? [order].filter(row => verified(row) && row.vehicle === actor.id)
+      : fleet.history.slice(-4).reverse().filter(verified);
+    const newest = rows[0];
+    const summary = newest ? reply(newest) + " · " + vehicleName(newest.vehicle) : "No decisions yet";
+    if (latest.textContent !== summary) latest.textContent = summary;
+    latest.dataset.authority = newest?.mode || "";
+    latest.dataset.decision = newest?.decision || "";
+    empty.hidden = Boolean(newest);
+    list.hidden = !newest;
+
+    // Keep an open exchange and keyboard focus when another vehicle receives a reply.
+    const retained = new Map();
+    rows.forEach((row, index) => {
+      const key = JSON.stringify([row.vehicle, row.order, row.mode, row.run_id, row.seq, row.requested_at]);
+      const kind = fleet.vehicles.find(vehicle => vehicle.id === row.vehicle)?.kind;
+      const node = visible.get(key) || item(row, kind);
+      retained.set(key, node);
+      if (list.children[index] !== node) list.insertBefore(node, list.children[index] || null);
+    });
+    for (const [key, node] of visible) if (!retained.has(key)) node.remove();
+    visible = retained;
+
+    const pending = (selected ? [actor] : fleet.vehicles)
+      .filter(v => v.state === "Requesting" || v.state === "Live hold")
       .map(v => vehicleName(v.id) + (v.state === "Requesting" ? " · Awaiting QNX reply" : " · Held without a verified reply"));
     const notice = pending.join(". ");
     if (connection.textContent !== notice) {
       connection.hidden = !notice;
       connection.textContent = notice;
     }
+  }
+  return function update(fleet, actor, order) {
+    if (fleet.time_s < previousClock || (current?.[0].history.length && !fleet.history.length)) {
+      scope = "selected";
+      list.replaceChildren();
+      visible.clear();
+    }
+    previousClock = fleet.time_s;
+    current = [fleet, actor, order];
+    render(fleet, actor, order);
   };
 }
 
 // The map's ETA is the browser scheduler's countdown to arrival at the bay.
 // Native QNX route decisions are displayed separately in the same instrument.
-function installFleetMotionMonitor(map, snapshot, vehicleName) {
+function installFleetMotionMonitor(map, snapshot, vehicleName, stationLabel, receiverHold) {
   const monitor = document.createElement("details");
   monitor.id = "motionMonitor";
   monitor.open = true;
@@ -10530,6 +10724,10 @@ function installFleetMotionMonitor(map, snapshot, vehicleName) {
   monitor.innerHTML = `<summary aria-label="Arrival estimate and QNX route decisions">ETA &amp; QNX</summary>
     <div class="motionPanel">
       <div class="motionHeading"><span class="motionName"></span><strong class="motionReadout">—</strong></div>
+      <div class="motionJob" hidden>
+        <span class="motionRoute"></span><strong class="motionPhase" role="status"></strong>
+        <span class="motionEventTime" title="Seconds since the start of the browser shift" hidden></span>
+      </div>
       <div class="motionChart">
         <svg class="motionPlot" viewBox="0 0 120 32" preserveAspectRatio="none" role="img" aria-labelledby="arrivalTraceTitle">
           <title id="arrivalTraceTitle">No scheduled arrival</title>
@@ -10565,22 +10763,66 @@ function installFleetMotionMonitor(map, snapshot, vehicleName) {
   const marker = monitor.querySelector(".motionMarker");
   const scaleTop = monitor.querySelector(".motionScaleTop");
   const plotTitle = monitor.querySelector("#arrivalTraceTitle");
+  const work = monitor.querySelector(".motionJob");
+  const route = work.querySelector(".motionRoute");
+  const phase = work.querySelector(".motionPhase");
+  const eventTime = work.querySelector(".motionEventTime");
+  const timeLabel = monitor.querySelector(".motionTime");
   const updateCommands = installFleetCommandFeed(monitor.querySelector(".motionCommand"));
   const samples = [];
   let vehicleId, orderId, previousClock, scale = 1;
+  function setText(node, value) {
+    if (node.textContent !== value) node.textContent = value;
+  }
+  function jobProgress(state, actor, row) {
+    if (actor.state === "Requesting") return ["requesting", "Requesting route"];
+    if (actor.state === "Live hold") return ["unavailable", "No verified QNX reply"];
+    if (!row) return ["idle", ""];
+    if (row.cancelled_at != null) return ["cancelled", "Cancelled"];
+    if (row.decision === "HOLD") return ["held", "Route held"];
+    if (row.placed_at != null) return ["placed", "Placed"];
+    if (row.placement_started_at != null) return ["placing", "Placing load"];
+    if (row.arrived_at != null) {
+      if (row.manifest?.cargo_id === "travel") return ["visit-complete", "Visit complete"];
+      if (actor.place_option) return ["awaiting-unload", "Arrived · " + (receiverHold(state, actor) || "Waiting to unload")];
+      return ["arrived", actor.cargo_aboard ? "Arrived · Load aboard" : "Arrived"];
+    }
+    if (actor.handling?.phase === "pickup") return ["pickup", "Picking up"];
+    if (actor.state === "Waiting") return ["waiting", actor.wait_for ? "Waiting for " + vehicleName(actor.wait_for) : "Waiting to move"];
+    return actor.state === "Moving" ? ["en-route", "En route"] : ["assigned", "Assigned"];
+  }
   function update() {
     if (!monitor.open || document.hidden || !document.body.matches('[data-fleet="true"]')) return;
     const state = snapshot();
     const actor = state.vehicles.find(vehicle => vehicle.id === state.selected);
     if (!actor) return;
-    updateCommands(state);
+    const recent = state.history.findLast(entry => entry.vehicle === actor.id);
+    // Cancelling a waiting order clears the job from the vehicle. Retain that
+    // receipt until the next request, without carrying it into pending requests.
+    const cancelled = actor.order_id == null && actor.state === "Ready" && recent?.cancelled_at != null;
+    const row = cancelled || (actor.order_id != null && recent?.order === actor.order_id) ? recent : null;
+    updateCommands(state, actor, row);
+    const [phaseKey, phaseLabel] = jobProgress(state, actor, row);
+    if (monitor.dataset.phase !== phaseKey) monitor.dataset.phase = phaseKey;
+    work.hidden = phaseKey === "idle";
+    setText(phase, phaseLabel);
+    setText(route, row ? "Order " + row.order + " · " + stationLabel(row.from) + " → " + stationLabel(row.to) : "");
+    const arrived = Number.isFinite(row?.arrived_at);
+    const stamps = arrived ? "Arrived " + row.arrived_at.toFixed(1) + " s" +
+      (Number.isFinite(row.placed_at) ? " · Placed " + row.placed_at.toFixed(1) + " s" : "") : "";
+    eventTime.hidden = !arrived;
+    setText(eventTime, stamps);
+    // The trace still ends at the recorded arrival; the operator now needs the handoff state.
+    readout.hidden = arrived;
+    setText(timeLabel, arrived ? "Arrival" : "Latest");
     const clock = state.time_s;
-    const changed = vehicleId !== actor.id || orderId !== actor.order_id || clock < previousClock;
+    const activeOrder = row?.order ?? actor.order_id;
+    const changed = vehicleId !== actor.id || orderId !== activeOrder || clock < previousClock;
     if (changed) {
       samples.length = 0;
       scale = 1;
       vehicleId = actor.id;
-      orderId = actor.order_id;
+      orderId = activeOrder;
       monitor.dataset.vehicle = vehicleId;
       monitor.dataset.order = orderId ?? "";
       name.textContent = vehicleName(vehicleId);
@@ -10588,12 +10830,9 @@ function installFleetMotionMonitor(map, snapshot, vehicleName) {
     previousClock = clock;
     let eta = actor.eta_remaining_s;
     let time = clock;
-    if (eta == null && orderId != null) {
-      const arrival = state.history.find(row => row.vehicle === vehicleId && row.order === orderId)?.arrived_at;
-      if (Number.isFinite(arrival)) {
-        eta = 0;
-        time = arrival;
-      }
+    if (eta == null && arrived) {
+      eta = 0;
+      time = row.arrived_at;
     }
     if (!Number.isFinite(eta)) {
       // An unscheduled wait has no ETA. Do not draw a line to zero.
@@ -10841,7 +11080,8 @@ function installFleetMotionMonitor(map, snapshot, vehicleName) {
     const picker = $("deliveryTo"), loadField = $("deliveryLoad");
     const signature = () => loadField.value + "/" + picker.value;
     const vehicleName = id => Array.from($("fleetVehicle").options).find(o => o.value === id)?.text || id;
-    installFleetMotionMonitor($("map"), snapshot, vehicleName);
+    const stationLabel = id => stations.has(id) ? target(id).label : id;
+    installFleetMotionMonitor($("map"), snapshot, vehicleName, stationLabel, receiverHold);
     for (const pin of document.querySelectorAll("#fleetLayer .fleetCarPin")) {
       pin.dataset.vehicleName = vehicleName(pin.dataset.fleetActor);
     }

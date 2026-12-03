@@ -1,4 +1,4 @@
-/* Fleet route replies come from the dispatch journal. A failed connection creates no QNX reply. */
+/* The public map replays native route replies; the presenter may supply a live one. */
 function installFleetCommandFeed(container) {
   const element = (tag, className, text) => {
     const node = document.createElement(tag);
@@ -9,19 +9,21 @@ function installFleetCommandFeed(container) {
   const feed = element("div", "fleetCommandFeed");
   const history = element("details", "commandFeedHistory");
   const toggle = element("summary", "commandFeedToggle");
-  const title = element("span", "commandFeedTitle", "QNX routes");
+  const title = element("span", "commandFeedTitle", "QNX · This vehicle");
   const latest = element("span", "commandFeedLatest", "No decisions yet");
   latest.setAttribute("role", "status");
   latest.setAttribute("aria-atomic", "true");
+  const scopes = element("div", "commandFeedScopes");
+  scopes.setAttribute("role", "group");
+  scopes.setAttribute("aria-label", "QNX route decisions to show");
   const list = element("ol", "commandFeedList");
-  list.setAttribute("aria-label", "Latest fleet route decisions, newest first");
-  const empty = element("p", "commandFeedEmpty", "Send a delivery to inspect its route decision.");
+  const empty = element("p", "commandFeedEmpty");
   list.hidden = true;
   const connection = element("div", "commandFeedConnection");
   connection.setAttribute("role", "status");
   connection.hidden = true;
   toggle.append(title, latest);
-  history.append(toggle, list, empty);
+  history.append(toggle, scopes, list, empty);
   feed.append(history, connection);
   container.append(feed);
 
@@ -30,7 +32,8 @@ function installFleetCommandFeed(container) {
   const vehicleName = id => names.get(id) || id;
   const station = id => id.charAt(0).toUpperCase() + id.slice(1);
   const modes = {LIVE_QNX:"Live", RECORDED_QNX:"Recorded"};
-  const holdReasons = {
+  const reasons = {
+    ADMITTED:"Route approved",
     INCOMPATIBLE:"This destination does not accept the vehicle.",
     INSUFFICIENT_WIDTH:"The route has too little side clearance.",
     AISLE_CLOSED:"A required aisle is closed.",
@@ -39,69 +42,119 @@ function installFleetCommandFeed(container) {
     NO_CLEAR_ROUTE:"No clear route reaches this destination."
   };
   const reply = row => modes[row.mode] + " #" + row.seq + " · " + row.decision;
-  let previous = "";
-  let previousClock = 0;
-  let observedReasons = new Map();
-  function item({row, reason}) {
+  const verified = row => row && Object.hasOwn(modes, row.mode) &&
+    ["ADMIT", "HOLD"].includes(row.decision) && Number.isInteger(row.seq) &&
+    Boolean(row.run_id) && Number.isFinite(row.requested_at);
+  let scope = "selected", current, previousClock = 0, visible = new Map();
+  const buttons = [["selected", "This vehicle"], ["fleet", "Whole fleet"]].map(([value, label]) => {
+    const button = element("button", "commandFeedScope", label);
+    button.type = "button";
+    button.dataset.commandScope = value;
+    button.setAttribute("aria-pressed", String(value === scope));
+    button.addEventListener("click", () => {
+      scope = value;
+      if (current) render(...current);
+    });
+    scopes.append(button);
+    return button;
+  });
+
+  function facts(evidence) {
+    const dl = element("dl", "commandFeedFacts");
+    const scales = [
+      ["distance_m", "Route length", 1, 2, "m"],
+      ["min_clearance_m", "Min. side clearance", 1, 2, "m"],
+      ["required_margin_m", "Required per side", 1, 2, "m"],
+      ["guest_decision_ns", "QNX decision", 1000, 3, "µs"],
+      ["host_roundtrip_ns", "Host round trip", 1000000, 3, "ms"]
+    ];
+    for (const [field, label, divisor, digits, unit] of scales) {
+      const value = evidence[field];
+      if (!Number.isFinite(value)) continue;
+      const pair = document.createElement("div");
+      const dd = element("dd", "commandFeedValue", (value / divisor).toFixed(digits) + " " + unit);
+      dd.dataset.routeField = field;
+      dd.dataset.value = String(value);
+      pair.append(element("dt", "commandFeedField", label), dd);
+      dl.append(pair);
+    }
+    return dl;
+  }
+  function item(row, kind) {
     const li = element("li", "commandFeedEntry");
-    li.dataset.authority = row.mode;
-    li.dataset.decision = row.decision;
+    Object.assign(li.dataset, {authority:row.mode, decision:row.decision, order:row.order,
+      vehicle:row.vehicle, seq:row.seq, run:row.run_id});
     const result = element("strong", "commandFeedResult", reply(row));
     const route = element("span", "commandFeedRoute",
       vehicleName(row.vehicle) + " · " + station(row.from) + " → " + station(row.to));
     const source = element("small", "commandFeedSource");
-    source.append("Order " + row.order + " · Shift " + row.requested_at.toFixed(1) + " s · Run ",
+    source.append("Order " + row.order + " · Requested at " + row.requested_at.toFixed(1) + " sim s · Run ",
       element("code", "commandFeedRun", row.run_id));
     li.append(result, route);
-    if (reason) {
-      const explanation = element("span", "commandFeedReason");
-      explanation.append((Object.hasOwn(holdReasons, reason) ? holdReasons[reason] : "Hold reason") + " ",
-        element("code", "commandFeedCode", reason));
-      li.append(explanation);
+    const evidence = row.route_evidence;
+    if (evidence) {
+      if (evidence.reason) {
+        const explanation = element("span", "commandFeedReason");
+        const description = Object.hasOwn(reasons, evidence.reason) ? reasons[evidence.reason] : "Reason";
+        explanation.append(description + " ", element("code", "commandFeedCode", evidence.reason));
+        li.append(explanation);
+      }
+      const metrics = facts(evidence);
+      if (metrics.childElementCount) li.append(metrics);
     }
     li.append(source);
+    fleetRouteExchange(li, row, kind);
     return li;
   }
-  return function update(fleet) {
-    const rows = fleet.history.slice(-4).filter(row => Object.hasOwn(modes, row.mode) &&
-      ["ADMIT", "HOLD"].includes(row.decision) && Number.isInteger(row.seq) &&
-      row.run_id && Number.isFinite(row.requested_at)).reverse();
-    if (fleet.time_s < previousClock) observedReasons.clear();
-    previousClock = fleet.time_s;
-    const retained = new Map();
-    const entries = rows.map(row => {
-      let reason = "";
-      if (row.decision === "HOLD") {
-        const id = JSON.stringify([row.order, row.mode, row.run_id, row.seq, row.vehicle, row.requested_at]);
-        const actor = fleet.vehicles.find(v => v.id === row.vehicle && v.order_id === row.order &&
-          v.authority === row.mode && v.run_id === row.run_id && v.seq === row.seq && v.decision === "HOLD");
-        reason = actor?.reason || observedReasons.get(id) || "";
-        if (reason) retained.set(id, reason);
-      }
-      return {row, reason};
-    });
-    observedReasons = retained;
-    // Motion, unloading and arrival mutate existing orders but never change the route reply.
-    const key = JSON.stringify(entries.map(({row:r, reason}) => [r.order, r.vehicle, r.from, r.to, r.mode,
-      r.seq, r.decision, r.run_id, r.requested_at, reason]));
-    if (key !== previous) {
-      previous = key;
-      const last = rows[0];
-      const text = last ? reply(last) + " · " + vehicleName(last.vehicle) : "No decisions yet";
-      if (latest.textContent !== text) latest.textContent = text;
-      latest.dataset.authority = last?.mode || "";
-      latest.dataset.decision = last?.decision || "";
-      list.replaceChildren(...entries.map(item));
-      empty.hidden = Boolean(last);
-      list.hidden = !last;
-      if (!last) history.open = false;
+
+  function render(fleet, actor, order) {
+    const selected = scope === "selected";
+    if (feed.dataset.scope !== scope) {
+      feed.dataset.scope = scope;
+      title.textContent = selected ? "QNX · This vehicle" : "QNX · Whole fleet";
+      for (const button of buttons) button.setAttribute("aria-pressed", String(button.dataset.commandScope === scope));
+      list.setAttribute("aria-label", selected ? "Route decision for the selected job" : "Latest fleet decisions, newest first");
+      empty.textContent = selected ? "No route reply for this vehicle’s current job." : "No fleet route replies yet.";
     }
-    const pending = fleet.vehicles.filter(v => v.state === "Requesting" || v.state === "Live hold")
+    const rows = selected ? [order].filter(row => verified(row) && row.vehicle === actor.id)
+      : fleet.history.slice(-4).reverse().filter(verified);
+    const newest = rows[0];
+    const summary = newest ? reply(newest) + " · " + vehicleName(newest.vehicle) : "No decisions yet";
+    if (latest.textContent !== summary) latest.textContent = summary;
+    latest.dataset.authority = newest?.mode || "";
+    latest.dataset.decision = newest?.decision || "";
+    empty.hidden = Boolean(newest);
+    list.hidden = !newest;
+
+    // Keep an open exchange and keyboard focus when another vehicle receives a reply.
+    const retained = new Map();
+    rows.forEach((row, index) => {
+      const key = JSON.stringify([row.vehicle, row.order, row.mode, row.run_id, row.seq, row.requested_at]);
+      const kind = fleet.vehicles.find(vehicle => vehicle.id === row.vehicle)?.kind;
+      const node = visible.get(key) || item(row, kind);
+      retained.set(key, node);
+      if (list.children[index] !== node) list.insertBefore(node, list.children[index] || null);
+    });
+    for (const [key, node] of visible) if (!retained.has(key)) node.remove();
+    visible = retained;
+
+    const pending = (selected ? [actor] : fleet.vehicles)
+      .filter(v => v.state === "Requesting" || v.state === "Live hold")
       .map(v => vehicleName(v.id) + (v.state === "Requesting" ? " · Awaiting QNX reply" : " · Held without a verified reply"));
     const notice = pending.join(". ");
     if (connection.textContent !== notice) {
       connection.hidden = !notice;
       connection.textContent = notice;
     }
+  }
+  return function update(fleet, actor, order) {
+    if (fleet.time_s < previousClock || (current?.[0].history.length && !fleet.history.length)) {
+      scope = "selected";
+      list.replaceChildren();
+      visible.clear();
+    }
+    previousClock = fleet.time_s;
+    current = [fleet, actor, order];
+    render(fleet, actor, order);
   };
 }

@@ -1,6 +1,6 @@
 // The map's ETA is the browser scheduler's countdown to arrival at the bay.
 // Native QNX route decisions are displayed separately in the same instrument.
-function installFleetMotionMonitor(map, snapshot, vehicleName) {
+function installFleetMotionMonitor(map, snapshot, vehicleName, stationLabel, receiverHold) {
   const monitor = document.createElement("details");
   monitor.id = "motionMonitor";
   monitor.open = true;
@@ -9,6 +9,10 @@ function installFleetMotionMonitor(map, snapshot, vehicleName) {
   monitor.innerHTML = `<summary aria-label="Arrival estimate and QNX route decisions">ETA &amp; QNX</summary>
     <div class="motionPanel">
       <div class="motionHeading"><span class="motionName"></span><strong class="motionReadout">—</strong></div>
+      <div class="motionJob" hidden>
+        <span class="motionRoute"></span><strong class="motionPhase" role="status"></strong>
+        <span class="motionEventTime" title="Seconds since the start of the browser shift" hidden></span>
+      </div>
       <div class="motionChart">
         <svg class="motionPlot" viewBox="0 0 120 32" preserveAspectRatio="none" role="img" aria-labelledby="arrivalTraceTitle">
           <title id="arrivalTraceTitle">No scheduled arrival</title>
@@ -44,22 +48,66 @@ function installFleetMotionMonitor(map, snapshot, vehicleName) {
   const marker = monitor.querySelector(".motionMarker");
   const scaleTop = monitor.querySelector(".motionScaleTop");
   const plotTitle = monitor.querySelector("#arrivalTraceTitle");
+  const work = monitor.querySelector(".motionJob");
+  const route = work.querySelector(".motionRoute");
+  const phase = work.querySelector(".motionPhase");
+  const eventTime = work.querySelector(".motionEventTime");
+  const timeLabel = monitor.querySelector(".motionTime");
   const updateCommands = installFleetCommandFeed(monitor.querySelector(".motionCommand"));
   const samples = [];
   let vehicleId, orderId, previousClock, scale = 1;
+  function setText(node, value) {
+    if (node.textContent !== value) node.textContent = value;
+  }
+  function jobProgress(state, actor, row) {
+    if (actor.state === "Requesting") return ["requesting", "Requesting route"];
+    if (actor.state === "Live hold") return ["unavailable", "No verified QNX reply"];
+    if (!row) return ["idle", ""];
+    if (row.cancelled_at != null) return ["cancelled", "Cancelled"];
+    if (row.decision === "HOLD") return ["held", "Route held"];
+    if (row.placed_at != null) return ["placed", "Placed"];
+    if (row.placement_started_at != null) return ["placing", "Placing load"];
+    if (row.arrived_at != null) {
+      if (row.manifest?.cargo_id === "travel") return ["visit-complete", "Visit complete"];
+      if (actor.place_option) return ["awaiting-unload", "Arrived · " + (receiverHold(state, actor) || "Waiting to unload")];
+      return ["arrived", actor.cargo_aboard ? "Arrived · Load aboard" : "Arrived"];
+    }
+    if (actor.handling?.phase === "pickup") return ["pickup", "Picking up"];
+    if (actor.state === "Waiting") return ["waiting", actor.wait_for ? "Waiting for " + vehicleName(actor.wait_for) : "Waiting to move"];
+    return actor.state === "Moving" ? ["en-route", "En route"] : ["assigned", "Assigned"];
+  }
   function update() {
     if (!monitor.open || document.hidden || !document.body.matches('[data-fleet="true"]')) return;
     const state = snapshot();
     const actor = state.vehicles.find(vehicle => vehicle.id === state.selected);
     if (!actor) return;
-    updateCommands(state);
+    const recent = state.history.findLast(entry => entry.vehicle === actor.id);
+    // Cancelling a waiting order clears the job from the vehicle. Retain that
+    // receipt until the next request, without carrying it into pending requests.
+    const cancelled = actor.order_id == null && actor.state === "Ready" && recent?.cancelled_at != null;
+    const row = cancelled || (actor.order_id != null && recent?.order === actor.order_id) ? recent : null;
+    updateCommands(state, actor, row);
+    const [phaseKey, phaseLabel] = jobProgress(state, actor, row);
+    if (monitor.dataset.phase !== phaseKey) monitor.dataset.phase = phaseKey;
+    work.hidden = phaseKey === "idle";
+    setText(phase, phaseLabel);
+    setText(route, row ? "Order " + row.order + " · " + stationLabel(row.from) + " → " + stationLabel(row.to) : "");
+    const arrived = Number.isFinite(row?.arrived_at);
+    const stamps = arrived ? "Arrived " + row.arrived_at.toFixed(1) + " s" +
+      (Number.isFinite(row.placed_at) ? " · Placed " + row.placed_at.toFixed(1) + " s" : "") : "";
+    eventTime.hidden = !arrived;
+    setText(eventTime, stamps);
+    // The trace still ends at the recorded arrival; the operator now needs the handoff state.
+    readout.hidden = arrived;
+    setText(timeLabel, arrived ? "Arrival" : "Latest");
     const clock = state.time_s;
-    const changed = vehicleId !== actor.id || orderId !== actor.order_id || clock < previousClock;
+    const activeOrder = row?.order ?? actor.order_id;
+    const changed = vehicleId !== actor.id || orderId !== activeOrder || clock < previousClock;
     if (changed) {
       samples.length = 0;
       scale = 1;
       vehicleId = actor.id;
-      orderId = actor.order_id;
+      orderId = activeOrder;
       monitor.dataset.vehicle = vehicleId;
       monitor.dataset.order = orderId ?? "";
       name.textContent = vehicleName(vehicleId);
@@ -67,12 +115,9 @@ function installFleetMotionMonitor(map, snapshot, vehicleName) {
     previousClock = clock;
     let eta = actor.eta_remaining_s;
     let time = clock;
-    if (eta == null && orderId != null) {
-      const arrival = state.history.find(row => row.vehicle === vehicleId && row.order === orderId)?.arrived_at;
-      if (Number.isFinite(arrival)) {
-        eta = 0;
-        time = arrival;
-      }
+    if (eta == null && arrived) {
+      eta = 0;
+      time = row.arrived_at;
     }
     if (!Number.isFinite(eta)) {
       // An unscheduled wait has no ETA. Do not draw a line to zero.

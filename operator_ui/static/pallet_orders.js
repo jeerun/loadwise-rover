@@ -187,7 +187,8 @@
     const picker = $("deliveryTo"), loadField = $("deliveryLoad");
     const signature = () => loadField.value + "/" + picker.value;
     const vehicleName = id => Array.from($("fleetVehicle").options).find(o => o.value === id)?.text || id;
-    installFleetMotionMonitor($("map"), snapshot, vehicleName);
+    const stationLabel = id => stations.has(id) ? target(id).label : id;
+    installFleetMotionMonitor($("map"), snapshot, vehicleName, stationLabel, receiverHold);
     for (const pin of document.querySelectorAll("#fleetLayer .fleetCarPin")) {
       pin.dataset.vehicleName = vehicleName(pin.dataset.fleetActor);
     }

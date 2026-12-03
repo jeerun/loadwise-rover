@@ -32,13 +32,17 @@ def control_room_facts(data):
     if (report["mode"] != "QNX" or native["mode"] != "QNX" or report["run_id"] != native["run_id"]
             or data["dispatch"]["run_id"] != report["run_id"] or native["exit_code"] != 0
             or counts["ADMIT"] + counts["HOLD"] != native["sample_count"]
-            or len(report["cases"]) != native["sample_count"] or guest["system"] != "QNX"):
+            or len(report["cases"]) != native["sample_count"] or guest["system"] != "QNX"
+            or report["site_sha256"] != native["site_sha256"]
+            or report["wire_sha256"] != native["files"]["wire.json.gz"]
+            or report["wire_sha256"] != data["dispatch"]["files"]["wire.json.gz"]):
         raise ValueError("The map's routes and the recorded QNX route-admission run disagree")
     return {"guest": f'{guest["system"]} {guest["release"]} {guest["processor"]}', "route_run": report["run_id"],
+            "route_site_sha256": report["site_sha256"], "route_wire_sha256": report["wire_sha256"],
             "requests": native["sample_count"], "admitted": counts["ADMIT"], "held": counts["HOLD"]}
 
 
-def navigation_map_edits():
+def operator_map_edits():
     hook = '  for(const el of document.querySelectorAll("[data-mode]"))el.onclick='
     binding = """  const bindNavigation = () => installFleetMapNavigation({
     area, canvas, plan, project, getZoom: () => zoom, orbitView: () => mode === "orbit",
@@ -56,7 +60,22 @@ def navigation_map_edits():
   if (typeof installFleetMapNavigation === "function") bindNavigation();
   else window.addEventListener("loadwise:map-navigation-ready", bindNavigation, {once:true});
 """
-    return {hook: binding + hook}
+    order_row = "    history.push({order:serial,vehicle:id,from:a.station,to:destination,"
+    # Persist the fields of this particular reply before another order replaces
+    # the actor's job. A held route has no traversed distance or side clearance.
+    receipt = """    const evidence = {};
+    if (typeof c.reason === "string" && c.reason) evidence.reason = c.reason;
+    const fields = ["required_margin_m", "guest_decision_ns", "host_roundtrip_ns"];
+    if (c.decision === "ADMIT") fields.push("distance_m", "min_clearance_m");
+    for (const field of fields) {
+      if (Number.isFinite(c[field]) && c[field] >= 0) evidence[field] = c[field];
+    }
+    if (live && typeof c.request === "string" && typeof c.reply === "string") {
+      evidence.request = c.request;
+      evidence.reply = c.reply;
+    }
+"""
+    return {hook: binding + hook, order_row: receipt + order_row + "route_evidence:Object.freeze(evidence),"}
 
 
 def render():
@@ -93,7 +112,8 @@ def render():
     script = "\n".join((STATIC / name).read_text(encoding="utf-8")
                        for name in ("fleet_shift_log.js", "rack_slot_desk.js", "factory_shelf_directory.js",
                                     "factory_berth_release.js", "factory_conveyor_control.js", "factory_rail_control.js",
-                                    "factory_controls.js", "fleet_map_navigation.js", "fleet_command_feed.js", "fleet_motion_monitor.js",
+                                    "factory_controls.js", "fleet_map_navigation.js", "fleet_route_exchange.js",
+                                    "fleet_command_feed.js", "fleet_motion_monitor.js",
                                     "pallet_orders.js", "fleet_control_room.js"))
     facts = json.dumps(control_room_facts(data), separators=(",", ":"), allow_nan=False).replace("<", "\\u003c")
     block = (f'<style id="deliveryStyle">{style}\n{brand}</style>\n'
@@ -101,10 +121,9 @@ def render():
              f'<script id="controlRoomFacts" type="application/json">{facts}</script>\n'
              f'<script id="deliveryEdition" data-pallet-sha256="{digest}">\n{script}\n</script>\n{ident}\n')
     current = rack_order_edition(current_practice(original))
-    # Install operator gestures after the archived survey camera handlers are bound.
-    for hook, replacement in navigation_map_edits().items():
+    for hook, replacement in operator_map_edits().items():
         if current.count(hook.encode()) != 1:
-            raise ValueError("Expected one operator map camera binding")
+            raise ValueError(f"Expected one operator map binding for {hook!r}")
         current = current.replace(hook.encode(), replacement.encode())
     return current.replace(b"</body>", block.encode("utf-8") + b"</body>")
 

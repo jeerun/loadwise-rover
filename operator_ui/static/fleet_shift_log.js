@@ -19,7 +19,8 @@ function fleetShiftLog(state, sourceMapHash) {
       from: row.from,
       to: row.to,
       phase: phase(row),
-      qnx: {mode: row.mode, sequence: row.seq, decision: row.decision, run_id: row.run_id},
+      qnx: {mode: row.mode, sequence: row.seq, decision: row.decision, run_id: row.run_id,
+        ...(row.route_evidence ? {evidence: row.route_evidence} : {})},
       manifest: row.manifest,
       timeline: {
         requested_s: row.requested_at,

@@ -74,6 +74,7 @@ assert.equal(filmedText.split(legacyStartup).length, 2);
 const publishedBase = Buffer.from(filmedText.replace(recordedPilot, () => driver).replace(legacyStartup, () => install));
 const publishedBaseHash = sha(publishedBase);
 const routes = await readJson(source("results/endurance-v2/square-dispatch/report.json"));
+const archivedWire = JSON.parse(gunzipSync(await readFile(source("results/endurance-v2/square-dispatch/wire.json.gz"))));
 const mobilePick = await readJson(source("results/endurance-v2/twin-mobile-pick/report.json"));
 const cargoFiles = ["results/endurance-v2/mixed-floor/report.json", "results/endurance-v2/shelf/raised/trial.json"];
 const [pallet, raisedShelf] = await Promise.all(cargoFiles.map(name => readJson(source(name))));
@@ -289,7 +290,25 @@ function checkLog(log, history, inventory) {
     const o=history[i], row=log.orders[i];
     assert.deepEqual([row.order,row.vehicle,row.from,row.to,row.manifest,row.placed_height_m],
       [o.order,o.vehicle,o.from,o.to,o.manifest,o.placed_height_m??null]);
-    assert.deepEqual(row.qnx,{mode:o.mode,sequence:o.seq,decision:o.decision,run_id:o.run_id});
+    const {evidence, ...identity} = row.qnx;
+    assert.deepEqual(identity,{mode:o.mode,sequence:o.seq,decision:o.decision,run_id:o.run_id});
+    if (!release || appHash === deskHash || evidence) {
+      assert.deepEqual(evidence, o.route_evidence);
+      assert.ok(evidence, "Current deliveries must retain their verified route evidence");
+      if (identity.mode === "RECORDED_QNX") {
+        const registered = routes.cases.find(route => route.seq === o.seq);
+        const wire = archivedWire.find(exchange => exchange.case === registered.case);
+        const fields = wire.command.split(" ");
+        assert.deepEqual([fields[2], fields[3], fields[4], fields[5]], [o.run_id, String(o.seq), o.decision, evidence.reason]);
+        assert.equal(evidence.guest_decision_ns, Number(fields.at(-1)));
+        assert.equal(evidence.host_roundtrip_ns, wire.host_recv_ns - wire.host_send_ns);
+        assert.equal(evidence.required_margin_m, registered.required_margin_m);
+        if (o.decision === "ADMIT") {
+          assert.equal(evidence.distance_m, Number(fields[6]));
+          assert.equal(evidence.min_clearance_m, Number(fields[7]));
+        }
+      }
+    }
     for (const event of ['requested','loaded','arrived','placement_started','placed','cancelled']) {
       const value=o[event+'_at']??null;
       assert.equal(row.timeline[event+'_s'],value);
