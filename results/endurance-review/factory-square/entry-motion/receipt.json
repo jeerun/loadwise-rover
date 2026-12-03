@@ -1,0 +1,42 @@
+{
+  "schema": "loadwise-opening-encode/1",
+  "source": {
+    "run_id": "ground-freight-ce2f0dd17c897d11",
+    "source_movie": "results/endurance-review/factory-square/ground-optics/passage.mp4",
+    "source_movie_sha256": "08609fc9481d2e1f257f9d08501e018545ebd9eb441c5b0274aab136aaf2edcb",
+    "camera_sha256": "3f0e743c923b47d301b077d935382a02c918ae1dd3328cc644c1b783643ece2e",
+    "first_frame": 380,
+    "frame_count": 98,
+    "poster_frame": 380
+  },
+  "container": {
+    "codec": "H.264",
+    "width": 1152,
+    "height": 648,
+    "fps": 25,
+    "frames": 98
+  },
+  "encoder": {
+    "version": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "sha256": "5fac30e5d8a2b4d1da25824f2739e4c3df6d416b600b3fb40ed11237d80aca8f",
+    "filter": "trim=start_frame=380:end_frame=478,setpts=PTS-STARTPTS,scale=1152:648:flags=lanczos",
+    "preset": "slow",
+    "crf": 30.5,
+    "jpeg_q": 7
+  },
+  "quality": {
+    "frames_compared": 98,
+    "ssim_all": 0.965717,
+    "comparison": "decoded preview against the same scaled original shutters"
+  },
+  "files": {
+    "opening.mp4": {
+      "bytes": 226454,
+      "sha256": "d02e0579f411251d69db405a6ccd1aa54b429d2f42185c50d99b038d6df01245"
+    },
+    "opening.jpg": {
+      "bytes": 47256,
+      "sha256": "0513f8853ef05f6d77c3f7a228dbc63bffade14c23f231d56a621e3d147f2e69"
+    }
+  }
+}
