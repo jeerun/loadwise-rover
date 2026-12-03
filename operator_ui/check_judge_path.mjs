@@ -64,6 +64,7 @@ async function verify(receipt) {
     const row = routes.cases.find(c => c.seq === order.seq);
     assert.deepEqual([order.mode, order.run_id, order.decision, order.to], ["RECORDED_QNX", routes.run_id, "ADMIT", "shipping"]);
     assert.deepEqual([row.decision, row.destination, row.origin_station], [order.decision, order.to, order.from]);
+    assert.deepEqual(view.map_view, {expanded: true, restored: true, assigned_order: order.order});
     assert.equal(view.rack.slot, "F-N2-L3-B5");
     assert.ok(view.rack.open);
     assert.deepEqual([view.rack.run, view.rack.world, matrix.mode], [matrix.run_id, matrix.world_sha256, "QNX"], "The rack workcell is the recorded QNX trial");
@@ -151,6 +152,13 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions}) => {
     view.order = {order: order.order, vehicle: order.vehicle, from: order.from, to: order.to, seq: order.seq, decision: order.decision,
       mode: order.mode, run_id: order.run_id, feedback: await evaluate("deliveryFeedback.innerText")};
     await collect();
+    await press("#deliveryLocate");
+    await press("#mapSizeToggle");
+    const expanded = await until(() => evaluate("mapSizeToggle.getAttribute('aria-expanded') === 'true'"), name + " expanded map");
+    await collect();
+    await press("#mapSizeToggle");
+    const restored = await until(() => evaluate("mapSizeToggle.getAttribute('aria-expanded') === 'false'"), name + " restored map");
+    view.map_view = {expanded, restored, assigned_order: await evaluate("squareFleetInspection().history[0].order")};
     // 3. A rack carton opens its own recorded QNX and Gazebo trial.
     await press("#deliveryCartons");
     await until(() => evaluate("deliveryCartonDialog.open"), name + " carton dialog");

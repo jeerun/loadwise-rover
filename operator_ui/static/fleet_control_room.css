@@ -1,4 +1,22 @@
 /* Control-room framing: product line, evidence legend, QNX proof and the "What runs where" disclosure. */
+.deliveryEdition #mapSizeToggle{display:none}
+.deliveryEdition[data-fleet=true]:not([data-photo=true]) #mapSizeToggle{
+  position:absolute;z-index:4;top:10px;right:10px;display:inline-flex;align-items:center;gap:7px;
+  min-height:40px;padding:6px 11px;color:#f3f9ff;background:#101a29f5;border:1px solid #8da9b9;
+  border-radius:4px;font:650 12px/1.2 system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 6px #07131d55;
+}
+.deliveryEdition[data-fleet=true] #mapSizeToggle:is(:hover,[aria-expanded=true]){background:#133b4a;border-color:#72e5ea;color:#e0ffff}
+.deliveryEdition #mapSizeToggle:focus-visible{outline:3px solid #ffc35b;outline-offset:2px}
+.mapSizeIcon{display:inline-block;width:13px;height:13px;position:relative}
+.mapSizeIcon::before,.mapSizeIcon::after{content:"";position:absolute;width:6px;height:6px;border:solid currentColor}
+.mapSizeIcon::before{right:0;top:0;border-width:2px 2px 0 0}
+.mapSizeIcon::after{bottom:0;left:0;border-width:0 0 2px 2px}
+[aria-expanded=true]>.mapSizeIcon::before{border-width:0 0 2px 2px}
+[aria-expanded=true]>.mapSizeIcon::after{border-width:2px 2px 0 0}
+.deliveryEdition[data-fleet=true] .workspace.mapExpanded{grid-template-columns:minmax(0,1fr)}
+.deliveryEdition[data-fleet=true] .workspace.mapExpanded #map{height:max(310px,79vh);height:max(310px,79dvh)}
+.deliveryEdition #drawing{scroll-margin-top:3.5rem}
+@media (pointer:coarse){.deliveryEdition[data-fleet=true] #mapSizeToggle{min-height:44px}}
 /* An open header menu stays above the strip and the "Fleet scenarios" summary, which share its stacking level. */
 .deliveryEdition #deliveryEvidence[open]{z-index:13}
 /* While "What runs where" is open its panel covers the "Fleet scenarios" summary (11), below an open header menu (13). */
@@ -61,4 +79,134 @@
   .deliveryEdition #controlRoom .crBrand{display:none}
   .deliveryEdition #controlRoom .crLegendRow{gap:0 8px}
   .deliveryEdition #controlRoom .crLegend li{gap:4px}
+}
+
+/* The operator desk uses orange for dispatch and cyan to locate a vehicle or change the map. */
+body.fleetEdition.deliveryEdition {
+  --lw-canvas: #0d1627;
+  --lw-panel: #17253b;
+  --lw-control: #22344d;
+  --lw-rule: #435b74;
+  --lw-type: #f3f7fb;
+  --lw-muted: #b8cbdb;
+  --lw-accent: #ff935c;
+  --lw-map-accent: #8cebdd;
+  --lw-focus: #ffdda8;
+  --edge: var(--lw-rule);
+}
+.deliveryEdition > header {
+  background: #142b4e;
+  border-bottom: 1px solid #385eab;
+  box-shadow: none;
+}
+.deliveryEdition > header .brand { color: white; }
+.deliveryEdition > header .brand b { color: #0e1d30; background: var(--lw-accent); }
+.deliveryEdition > header .sectionName { color: #deebfb; border-color: #4d6887; }
+.deliveryEdition > header :is(#qnxCoverageLink,#deliveryEvidence > summary) { color: #f2f6ff; }
+.deliveryEdition main { padding-top: clamp(9px,1.3vw,22px); }
+.deliveryEdition #controlRoom {
+  background: #101d33;
+  border: 1px solid #354963;
+  border-inline-start: 3px solid var(--lw-accent);
+}
+.deliveryEdition #controlRoom .crProduct b:last-child { color: #ffba8d; }
+.deliveryEdition #controlRoom .crLegend { color: var(--lw-muted); }
+.deliveryEdition .fleetMast h1 { letter-spacing: -.048em; }
+.deliveryEdition #fleetLaunch { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; }
+.deliveryEdition #fleetLaunch :is(#factoryControlButton,#tourStart) { margin: 0; }
+.deliveryEdition #fleetLaunch #factoryControlButton { border-color: #63839c; color: #e6f0f7; }
+.deliveryEdition #fleetLaunch #tourStart { color: var(--lw-map-accent); }
+.deliveryEdition #deliverySend:not(:disabled) { box-shadow: inset 0 -2px 0 #b84e23; }
+.deliveryEdition .workspace { border-color: #506b83; background: var(--lw-panel); }
+.deliveryEdition #drawing { background: #15263b; }
+.deliveryEdition .fleetTools {
+  background: #1c2c40;
+  color: #e5edf4;
+  border-bottom: 1px solid #496079;
+}
+.deliveryEdition .fleetTools #whole, .deliveryEdition .fleetTools #whole[aria-pressed=true],
+.deliveryEdition .fleetTools #viewTools > summary { color: #e0eaef; }
+.deliveryEdition .fleetTools :is(#whole,#viewTools > summary):hover { background: #30455d; }
+.deliveryEdition .fleetTools .modes {
+  padding: 2px;
+  border: 1px solid #485d74;
+  border-radius: 5px;
+  background: #162336;
+}
+.deliveryEdition .fleetTools .modes [data-mode] { color: #c8d7e4; }
+.deliveryEdition .fleetTools .modes [aria-pressed=true] {
+  color: #e9fffb;
+  background: #264b54;
+  box-shadow: inset 0 -3px 0 #7ce4cc;
+}
+.deliveryEdition .fleetTools .fleetSectionBar { color: #c3d4e0; border-color: #4c6178; }
+.deliveryEdition .fleetTools .fleetSectionBar select {
+  color-scheme: dark;
+  background: #233850;
+  color: #f2f7f9;
+  border-color: #698098;
+}
+.deliveryEdition .fleetTools .fleetSectionBar :is(#fleetStockZoom,#deliveryCartons,#fleetSectionStudy) { color: #badce4; }
+.deliveryEdition .fleetTools .fleetSectionBar #deliveryRackMap { background: #203e47; border-color: #547d81; color: #b4f2e5; }
+.deliveryEdition .fleetTools :is(button,select,summary,a):focus-visible { outline-color: #95f4e3; }
+.deliveryEdition #map { background: radial-gradient(ellipse at 50% 47%,#415a68,#21394a 66%,#182b3d); }
+.deliveryEdition #fleetLayer .fleetCarPin[aria-pressed=true] {
+  color: #0a2831;
+  background: var(--lw-map-accent);
+  border-color: #0e3543;
+  box-shadow: 0 0 0 1px #d0fff6, 0 3px 7px #0a182ac4;
+}
+.deliveryEdition #fleetLayer .fleetCarPin[aria-pressed=true] b { color: #103b47; }
+.deliveryEdition #fleetRoster button[aria-pressed=true] { background: #1d3d4a; box-shadow: inset 3px 0 var(--lw-map-accent); }
+.deliveryEdition #fleetRoster progress::-webkit-progress-value { background: var(--lw-map-accent); }
+.deliveryEdition #fleetPanel .fleetHeading h2 { color: #f6fbff; }
+.deliveryEdition #fleetPanel #shiftMoving { color: var(--lw-map-accent); }
+.deliveryEdition #fleetPanel #shiftUnload { color: var(--lw-accent); }
+@media (min-width: 1080px) {
+  .deliveryEdition[data-fleet=true] .deliveryCommand:has(#controlRoom) { row-gap: 12px; margin-bottom: 14px; }
+}
+@media (max-width: 800px) {
+  .deliveryEdition[data-fleet=true] #drawing > .fleetSectionBar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px;
+    margin: 0; padding: 5px 8px; border-block: 1px solid #415770; background: #192b43;
+  }
+  .deliveryEdition #drawing > .fleetSectionBar select { color: var(--lw-type); background: var(--lw-control); border-color: var(--lw-rule); }
+  .deliveryEdition #drawing > .fleetSectionBar :is(#fleetSectionStudy,#deliveryCartons,#fleetStockZoom) { color: var(--lw-map-accent); }
+  .deliveryEdition #drawing > .fleetSectionBar #deliveryRackMap { color: #b7f7ec; background: #193a43; border-color: #4d898b; }
+  .deliveryEdition #drawing > .fleetSectionBar :is(select,button,a) { min-height: 44px; }
+}
+@media (max-width: 640px) {
+  .deliveryEdition main { padding-top: 6px; }
+  .deliveryEdition #controlRoom { flex-wrap: nowrap; gap: 4px; padding: 0 4px 0 8px; margin-bottom: 8px; }
+  .deliveryEdition #controlRoom .crBrand, .deliveryEdition #controlRoom .crContext { display: none; }
+  .deliveryEdition #controlRoom .crProduct { flex: 0 0 auto; white-space: nowrap; }
+  .deliveryEdition #controlRoom .crActions { gap: 3px; }
+  .deliveryEdition #controlRoom .crLegendRow { margin-left: auto; order: 0; }
+  .deliveryEdition #controlRoomProof, .deliveryEdition #controlRoomShift, .deliveryEdition #controlRoomDetail > summary { min-height: 44px; }
+  .deliveryEdition #controlRoomProof { margin-left: 0; padding-inline: 4px; }
+  .deliveryEdition #controlRoomProof::after { content: none; }
+  .deliveryEdition #controlRoomShift { padding-inline: 5px; border: 0; box-shadow: inset 0 -2px #b08157; border-radius: 0; }
+  .deliveryEdition #controlRoomDetail > summary { padding-inline: 4px; }
+  .deliveryEdition .fleetMast .fleetIntro .fleetDirections { margin-block: 3px 2px; }
+  .deliveryEdition #fleetLaunch { gap: 0 4px; }
+  .deliveryEdition #fleetLaunch #factoryControlButton, .deliveryEdition #fleetLaunch #tourStart, .deliveryEdition #fleetLaunch #deliveryScenarios > summary {
+    min-height: 44px; padding-inline: 7px; font-size: 12px;
+  }
+  .deliveryEdition #drawing > .fleetSectionBar select { flex: 1 1 100px; min-width: 0; }
+  .deliveryEdition .fleetTools { padding-inline: 6px; }
+  .deliveryEdition[data-fleet=true] #map { height: clamp(270px,48svh,490px); }
+}
+@media (min-width: 641px) and (max-width: 1079px) {
+  .deliveryEdition #controlRoom { flex-wrap: nowrap; gap: 4px 8px; padding-block: 2px; }
+  .deliveryEdition #controlRoom .crLegend { display: none; }
+  .deliveryEdition #controlRoom .crLegendRow { margin-left: auto; }
+  .deliveryEdition #controlRoom .crActions { gap: 6px; margin-left: 0; }
+  .deliveryEdition #controlRoom :is(#controlRoomProof,#controlRoomShift,#controlRoomDetail > summary) { min-height: 44px; }
+  .deliveryEdition #fleetLaunch { gap: 0 4px; }
+  .deliveryEdition #fleetLaunch :is(#factoryControlButton,#tourStart,#deliveryScenarios > summary) { padding-inline: 6px; }
+}
+@media (max-width: 370px) {
+  .deliveryEdition #controlRoom { gap: 2px; padding-inline: 5px; }
+  .deliveryEdition #controlRoomDetail > summary { padding-inline: 1px; white-space: nowrap; }
+  .deliveryEdition #controlRoomProof,.deliveryEdition #controlRoomShift { padding-inline: 3px; }
 }

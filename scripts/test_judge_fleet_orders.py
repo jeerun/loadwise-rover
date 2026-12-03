@@ -1,6 +1,8 @@
 """The public delivery loader carries one committed gzip encoding, never a build-time compression."""
 import gzip
+import json
 from pathlib import Path
+import re
 import tempfile
 import unittest
 from unittest import mock
@@ -61,6 +63,25 @@ class RegisteredExtension(unittest.TestCase):
             fresh = judge_fleet_orders.register_extension(self.extension)
         self.assertEqual(fresh[9], 0xFF)
         self.assertEqual(gzip.decompress(fresh), self.extension)
+
+    def test_inline_map_edits_round_trip_without_ending_the_data_block(self):
+        base = b'<body>sample rack</body>'
+        replacement = 'rack </ScRiPt><b>$&</b>\n@EXTENSION@ \u2014 \U0001f69a'
+        edits = {"sample rack": replacement}
+        page = b'<body>' + replacement.encode() + self.extension + b'</body>'
+        self.stored.write_bytes(canonical(self.extension, 9))
+        wrapper = judge_fleet_orders.compact_page(base, page, edits)
+        block = re.search(rb'<script id="fleetMapEdits" type="application/json">([^<]*)</script>', wrapper)
+        self.assertIsNotNone(block)
+        self.assertEqual(json.loads(block[1]), [["sample rack", replacement]])
+        self.assertIn(b'\\u003c/ScRiPt', block[1])
+        self.assertNotIn(replacement.encode(), wrapper)
+
+    def test_dispatch_loader_reads_an_empty_edits_array(self):
+        dispatch = b'<body>dispatch</body>'
+        base = dispatch.replace(b'</body>', b'<script id="palletFleetEdition"></script>\n</body>')
+        wrapper = judge_fleet_orders.compact_page(base, dispatch)
+        self.assertIn(b'<script id="fleetMapEdits" type="application/json">[]</script>', wrapper)
 
 
 if __name__ == "__main__":

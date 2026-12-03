@@ -90,11 +90,22 @@ function documentRoutes(href) {
   return [href, canonical.href];
 }
 
-function applyPublishedMapEdits(encoded) {
+function mapEditsText(transport) {
+  if (Object.hasOwn(transport, "map_edits_json")) {
+    assert.ok(!Object.hasOwn(transport, "map_edits_base64"), "Conflicting map edit encodings");
+    assert.equal(typeof transport.map_edits_json, "string");
+    assert.ok(!transport.map_edits_json.includes("<"), "Unescaped map edit data");
+    return transport.map_edits_json;
+  }
+  const encoded = transport.map_edits_base64;
   assert.equal(typeof encoded, "string", "Missing public rack-map edits");
   const bytes = Buffer.from(encoded, "base64");
   assert.equal(bytes.toString("base64"),encoded,"Noncanonical map edits");
-  const edits = JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes));
+  return new TextDecoder("utf-8",{fatal:true}).decode(bytes);
+}
+
+function applyPublishedMapEdits(transport) {
+  const edits = JSON.parse(mapEditsText(transport));
   assert.ok(Array.isArray(edits) && edits.length > 0);
   let html = publishedBase.toString("utf8");
   for (const pair of edits) {
@@ -114,8 +125,10 @@ async function captureIdentity(response, evaluate) {
   if (wrapper.application_html_sha256 === deskHash) return {...wrapper, transport: "standalone"};
   const html = main.toString("utf8");
   const payload = html.match(/<script id="fleetOrderExtension" type="text\/plain">(gz\.)?([A-Za-z0-9+/=]+)<\/script>/);
-  const mapEdits = [...html.matchAll(/<script id="fleetMapEdits" type="text\/plain">([A-Za-z0-9+/=]+)<\/script>/g)];
+  const mapEdits = [...html.matchAll(/<script id="fleetMapEdits" type="(application\/json|text\/plain)">([^<]*)<\/script>/g)];
   assert.equal(mapEdits.length,1,"Expected one registered set of rack hooks");
+  const [,editType,editPayload] = mapEdits[0];
+  const edits = editType === "application/json" ? {map_edits_json:editPayload} : {map_edits_base64:editPayload};
   assert.ok(payload && html.includes('data-base-sha256="' + publishedBaseHash + '"') &&
     html.includes('data-offline-sha256="' + deskHash + '"'), "Unregistered public map loader");
   const manifest = await evaluate(`fetch(new URL('../manifest.json',location.href),{cache:'reload',credentials:'omit'}).then(r=>{if(!r.ok)throw Error('Missing public manifest');return r.json()})`);
@@ -127,7 +140,7 @@ async function captureIdentity(response, evaluate) {
   const base = await publicSquareIdentity(fetched.bytes);
   assert.equal(base.application_html_sha256, publishedBaseHash, "Browser fetched a different base map");
   assert.equal(base.application_html_sha256, manifest.files[baseline].sha256);
-  const signed = applyPublishedMapEdits(mapEdits[0][1]);
+  const signed = applyPublishedMapEdits(edits);
   const end = signed.indexOf("</body>");
   assert.ok(end >= 0 && end === signed.lastIndexOf("</body>"), "Expected one insertion point");
   const wire = Buffer.from(payload[2], "base64");
@@ -138,7 +151,7 @@ async function captureIdentity(response, evaluate) {
   return {transport: "verified-extension", application_html_sha256: sha(assembled), loader: wrapper,
     requested_url: url, loader_url: mainResponse.url, baseline_url: fetched.url,
     manifest_wrapper_sha256: expected, onboard_optics_sha256: manifest.onboard_optics_sha256,
-    baseline: base, map_edits_base64:mapEdits[0][1], extension_sha256: sha(extension),
+    baseline: base, ...edits, extension_sha256: sha(extension),
     ...(payload[1] ? {gzip_base64:payload[2]} : {})};
 }
 
@@ -322,7 +335,7 @@ async function verify(record) {
       assert.equal(transport.baseline.application_html_sha256, publishedBaseHash);
       assert.equal(transport.loader.application_html_sha256, transport.manifest_wrapper_sha256);
       if (release) assert.equal(transport.manifest_wrapper_sha256, release.manifestFile(filename));
-      const signed = applyPublishedMapEdits(transport.map_edits_base64), end = signed.indexOf("</body>");
+      const signed = applyPublishedMapEdits(transport), end = signed.indexOf("</body>");
       assert.ok(end >= 0);
       // A published release is rebuilt from the extension its receipt stored; the checkout's page may be newer.
       let extension;
@@ -345,8 +358,9 @@ async function verify(record) {
       const encoded = transport.gzip_base64 ? "gz." + transport.gzip_base64 : extension.toString("base64");
       // The Fleet-Orders loader's link text (scripts/judge_fleet_orders.py ORDERS_MAP_LINK); the November 27 template has none.
       const loader = template.replace("@BASE_SHA@", publishedBaseHash).replace("@APP_SHA@", appHash)
-        .replace("@MAP_EDITS@", transport.map_edits_base64).replace("@EXTENSION@", encoded).replace("@BASE_BYTES@", String(publishedBase.length))
-        .replace("@MAP_LINK@", "Earlier edition of the factory map");
+        .replace("@EXTENSION@", encoded).replace("@BASE_BYTES@", String(publishedBase.length))
+        .replace("@MAP_LINK@", "Earlier edition of the factory map")
+        .replace("@MAP_EDITS@", () => transport.map_edits_json ?? transport.map_edits_base64);
       assert.equal(transport.loader.application_html_sha256, sha(loader), "Loader must match its versioned template");
     } else assert.equal(record.served.transport, "standalone");
   }
@@ -357,6 +371,15 @@ async function verify(record) {
   assert.equal(record.placement.fork_state, "Placed");
   assert.equal(record.placement.freight_aboard, null);
   assert.match(record.placement.after_feedback, /placed/i);
+  if (!release || appHash === deskHash || record.placement.itinerary) {
+    const [atReceiver, placed] = record.placement.itinerary;
+    assert.equal(atReceiver.phase, "Ready to unload");
+    assert.equal(placed.phase, "Placed");
+    for (const sample of [atReceiver, placed]) {
+      assert.deepEqual([sample.shown, sample.from, sample.to, sample.ticket, sample.vehicle],
+        [true, "Packing handoff · D", "Shipping F", "Order 1", "Forklift 01"]);
+    }
+  }
   const pendingLog=record.placement.pending_export;
   checkLog(pendingLog.log, pendingLog.orders, []);
   assert.ok(pendingLog.log.orders[0].timeline.arrived_s!=null && pendingLog.log.orders[0].timeline.placed_s===null);
@@ -434,6 +457,27 @@ async function verify(record) {
     assert.deepEqual(view.orders.map(o => o.manifest.source_sha256), cargoHashes);
     assert.deepEqual(view.orders.map(o => o.manifest.source_run_id), [pallet.run_id, raisedShelf.run_id]);
     assert.notEqual(view.orders[0].vehicle, view.orders[1].vehicle);
+    if (!release || appHash === deskHash || view.itinerary) {
+      const upper = "Storage A · upper shelf (" + Math.round(view.orders[1].manifest.height_m * 1000) + " mm)";
+      for (const [draft, assigned, order, from, to, name] of [
+        [view.itinerary.pallet, view.itinerary.first, view.orders[0], "Packing handoff · D", "Shipping F", "Forklift 01"],
+        [view.itinerary.case, view.itinerary.second, view.orders[1], "Production conveyor · B", upper, "Endurance 02"]
+      ]) {
+        for (const sample of [draft, assigned]) {
+          assert.deepEqual([sample.shown, sample.from, sample.to, sample.vehicle], [true, from, to, name]);
+        }
+        assert.deepEqual([draft.ticket, draft.phase, assigned.ticket], ["Vehicle", "", "Order " + order.order]);
+        assert.ok(assigned.phase, "The accepted order shows a handling or movement state");
+      }
+      const blocked = view.handoffs.no_vehicle;
+      assert.equal(blocked.shown, false, "Do not show an old route when both forklifts are committed");
+      assert.equal(blocked.send_disabled, true);
+      assert.equal(blocked.notice_visible, true);
+      assert.match(blocked.notice, /No available vehicle/);
+      assert.deepEqual(view.itinerary.workspace,
+        {dialog:"deliveryCartonDialog", focus_inside:true, dispatch_preview_inside:false},
+        "The rack workspace must focus its own controls and exclude the dispatch itinerary");
+    }
     if (!release || appHash === deskHash || view.locate) {
       assert.equal(view.locate.length, 2);
       view.locate.forEach((sample, i) => {
@@ -501,7 +545,7 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, onEve
   let entryRequests = null;
   if (remote) {
     onEvent("Network.requestWillBeSent", ({request}) => {
-      if (entryRequests && request.url.startsWith("https:")) entryRequests.add(new URL(request.url).pathname);
+      if (entryRequests && /^https?:\/\//.test(request.url)) entryRequests.add(new URL(request.url).pathname);
     });
     await cdp("Network.enable");
     // Copy each original response before Blink evicts the large base from its inspector cache.
@@ -601,6 +645,14 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, onEve
         const r=e.getBoundingClientRect(), l=Math.max(r.left,0), t=Math.max(r.top,0), right=Math.min(r.right,innerWidth), bottom=Math.min(r.bottom,innerHeight);
         return right>l && bottom>t && e.contains(document.elementFromPoint((l+right)/2,(t+bottom)/2));});
       return {submit_y:b.top,submit_bottom:b.bottom,viewport_controls:visible.length,horizontal_overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),map_height:document.getElementById("map").getBoundingClientRect().height}})()`);
+  }
+  function itinerary() {
+    return evaluate(`(()=>{const $=id=>document.getElementById(id);
+      if(!$("deliveryTrip").checkVisibility()) return {shown:false,send_disabled:$("deliverySend").disabled,
+        notice_visible:$("deliveryFeedback").getBoundingClientRect().width>1,notice:$("deliveryFeedback").innerText};
+      return {shown:true,from:$("tripFrom").innerText,to:$("tripTo").innerText,vehicle:$("tripVehicle").innerText,
+        ticket:$("tripTicket").textContent,phase:$("tripPhase").textContent};
+    })()`);
   }
   async function waitOrder(count) {
     return untilMoment(async () => {const jobs = await history(); return jobs.length === count ? jobs : false;}, count + " dispatched orders");
@@ -788,6 +840,9 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, onEve
     tour.resize_observers=await evaluate("window.removeTourProbe();window.tourObservers");
     tour.study_description_after=await evaluate("document.getElementById('deliveryLiftLink').getAttribute('aria-describedby').split(/\\s+/)");
     tour.inputs = await evaluate("window.tourInputs");
+    // Both forklifts still own their cargo. A new draft must clear the last order's itinerary.
+    await choose('deliveryTo','dispatch');
+    const noVehicle = await itinerary();
     // Editing another task breaks any implicit link to the most recently submitted load.
     await choose('deliveryLoad','scout-visit');
     await choose('deliveryTo','packing');
@@ -798,7 +853,7 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, onEve
     const ready=await until(async()=>{const opts=await buttons();return opts.length===2?opts:false;},'both loaded forklifts ready for individual handoff');
     shift.arrived = await totals();
     const confirmed=mobile?[2,1]:[1,2];
-    const trial={orders:await history(),ready,confirmed,placed:[],tour,shift};
+    const trial={orders:await history(),ready,confirmed,placed:[],tour,shift,no_vehicle:noVehicle};
     await evaluate(`document.getElementById('deliveryHandoffs').scrollIntoView({block:'center',behavior:'instant'})`);
     await screenshot(name+'-handoffs.jpg');
     for(const id of confirmed){
@@ -940,6 +995,7 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, onEve
     await open(url, "deliverySend");
     if (remote && !record.served) record.served = await captureIdentity(received, evaluate);
     const current = {width, height, touch_emulation: mobile, baseline: old, entry: await entry("deliverySend")};
+    current.itinerary = {pallet:await itinerary()};
     current.action_labels = await evaluate("Object.fromEntries(Object.entries({send:'#deliverySend',cartons:'#deliveryCartons',advanced:'#deliveryAdvanced > summary'}).map(([k,selector])=>[k,document.querySelector(selector).textContent.trim()]))");
     const origin = await evaluate("performance.timeOrigin");
     await evaluate(`window.quickVisitInputs=[];for(const type of ['click','touchstart','keydown']) document.addEventListener(type,e=>{
@@ -950,6 +1006,7 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, onEve
     else { current.tab_stops_to_send = await tabTo("deliverySend"); await key("Enter", "Enter", 13); }
     current.current_actions = ["Send order"];
     await waitOrder(1);
+    current.itinerary.first = await itinerary();
     current.locate = [await locateFromSection("A", mobile)];
     current.upper_shelf_actions = [];
     assert.notEqual(await readValue("deliveryLoad"), "parts-case");
@@ -957,16 +1014,21 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, onEve
     current.upper_shelf_actions.push("Select Parts case");
     assert.notEqual(await readValue("deliveryTo"), "storage-raised");
     await choose("deliveryTo", "storage-raised");
+    current.itinerary.case = await itinerary();
     current.upper_shelf_actions.push("Select upper shelf at Storage A");
     await press("deliverySend", mobile);
     current.upper_shelf_actions.push("Send order");
     current.orders = await waitOrder(2);
+    current.itinerary.second = await itinerary();
     current.locate.push(await locateFromSection("F", mobile));
     current.feedback = await evaluate("document.getElementById('deliveryFeedback').innerText");
     await evaluate("scrollTo({top:0,behavior:'instant'})");
     await screenshot(name + "-assigned.jpg");
     current.input_log = await evaluate("window.quickVisitInputs");
     await press("deliveryCartons", mobile);
+    current.itinerary.workspace = await evaluate(`(() => {const modal=document.querySelector('dialog:modal');
+      return {dialog:modal?.id,focus_inside:modal?.contains(document.activeElement),
+        dispatch_preview_inside:modal?.contains(document.getElementById('deliveryTrip'))};})()`);
     const slots = await evaluate("[...document.getElementById('deliveryCartonSlot').options].map(o=>o.value)");
     assert.equal(new Set(slots).size, 30);
     const slot = "F-N2-L3-B5";
@@ -1007,11 +1069,13 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, onEve
       await press("deliveryAdvanced", false, true, "summary");
       await until(() => evaluate("!document.getElementById('deliveryPlace').hidden && !document.getElementById('deliveryPlace').disabled"), "loaded forklift arrived");
       const pending = await downloadShiftLog();
+      const atReceiver = await itinerary();
       await press("deliveryPlace", false);
       const delivered = await until(() => evaluate(`(()=>{const s=squareFleetInspection();const o=s.history[0],v=s.vehicles.find(a=>a.id===o?.vehicle);
         return o?.placed_at!=null && v.state==='Placed'?{order:o,fork_state:v.state,freight_aboard:v.cargo_aboard,
           after_feedback:document.getElementById('deliveryFeedback').innerText}:null})()`), "browser pallet placed on receiver");
       record.placement = delivered;
+      record.placement.itinerary = [atReceiver, await itinerary()];
       record.placement.pending_export = {log:pending.log,orders:pending.orders};
       await choose("deliveryLoad", "scout-visit");
       await choose("deliveryTo", "packing");

@@ -23,7 +23,7 @@
   <a href="Pallet-Fleet.html">@MAP_LINK@</a>
 </main>
 <script id="fleetOrderExtension" type="text/plain">@EXTENSION@</script>
-<script id="fleetMapEdits" type="text/plain">@MAP_EDITS@</script>
+<script id="fleetMapEdits" type="application/json">@MAP_EDITS@</script>
 <script>
 (async function openFleetOrders() {
   const hashes = document.documentElement.dataset;
@@ -62,8 +62,8 @@
     }
     let base = withoutEdgeDetector(decoder.decode(await new Blob(parts).arrayBuffer()));
     if (await digest(encoder.encode(base)) !== hashes.baseSha256) throw Error("Base map mismatch");
-    const edits = decoder.decode(Uint8Array.from(atob(document.getElementById("fleetMapEdits").textContent), ch => ch.charCodeAt(0)));
-    for (const [before,after] of JSON.parse(edits)) {
+    const edits = JSON.parse(document.getElementById("fleetMapEdits").textContent);
+    for (const [before,after] of edits) {
       const start = base.indexOf(before);
       if (start < 0 || start !== base.lastIndexOf(before)) throw Error("Unknown rack map attachment");
       base = base.slice(0,start) + after + base.slice(start+before.length);

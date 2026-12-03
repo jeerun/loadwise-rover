@@ -101,7 +101,13 @@
       <label><span id="deliveryTargetLabel">Deliver to</span><select id="deliveryTo"></select></label>
       <button id="deliverySend" type="submit" aria-describedby="deliveryFeedback">Send delivery</button>
     </form><div id="deliveryMessage">
-      <span id="deliveryFeedback" role="status" aria-live="polite"></span>
+      <span id="deliveryFeedback" role="status" aria-live="polite" aria-atomic="true"></span>
+      <div id="deliveryTrip" aria-hidden="true" hidden>
+        <div class="tripStop"><small id="tripFromLabel">Pickup</small><strong id="tripFrom"></strong></div>
+        <span class="tripLine"></span>
+        <div class="tripStop"><small id="tripToLabel">Receiver</small><strong id="tripTo"></strong></div>
+        <div class="tripAssignment"><small id="tripTicket">Vehicle</small><strong id="tripVehicle"></strong><span id="tripPhase" hidden></span></div>
+      </div>
       <button type="button" id="deliveryPlace" hidden></button>
       <button type="button" id="deliveryLocate" aria-controls="map" hidden>Find on map</button>
       <button type="button" id="deliveryAnother" hidden>New order</button>
@@ -272,27 +278,49 @@
         setCopy($("tourFocus"), step === 3 ? "Find experiment" : "Show control");
         setCopy($("tourEnd"), step === 3 ? "Finish tour" : "End tour");
       }
-      let message;
-      if (feedback) message = feedback;
-      else if (committed && actor && (row || actor.state === "Requesting" || actor.state === "Live hold")) {
-        const prefix = (row ? "Order " + row.order + " · " : "") + vehicleName(actor.id) + " · ";
-        if (actor.state === "Requesting") message = prefix + "Requesting a route from QNX.";
-        else if (actor.state === "Live hold") message = prefix + "Live QNX unavailable. Vehicle held.";
-        else if (row.placed_at != null) message = prefix + "Placed at " + latest.label + ".";
-        else if (row.cancelled_at != null) message = prefix + "Cancelled.";
-        else if (row.decision === "HOLD") message = prefix + "QNX held the route.";
-        else if (row.arrived_at != null) message = prefix + (visit ? "Visit complete at " : "Arrived at ") + latest.label + ".";
-        else if (actor.wait_for) message = prefix + "Waiting for " + vehicleName(actor.wait_for) + " on the way to " + latest.label + ".";
-        else message = prefix + actor.state + " · " + latest.label + ".";
-      } else if (next) {
-        const origin = compact(next.station);
-        message = vehicleName(next.id) + (visit
-          ? " will travel empty from " + origin + " to " + dest.label + "."
-          : " will collect at " + origin + " and deliver to " + dest.label + ".");
-      } else {
-        message = "No available vehicle has an approved route to this destination. Choose another destination or use manual controls.";
+      const vehicle = committed ? actor : next;
+      const trip = $("deliveryTrip"), announcement = $("deliveryFeedback");
+      trip.hidden = Boolean(feedback) || !vehicle;
+      announcement.classList.toggle("fleetSr", !trip.hidden);
+      if (trip.hidden) {
+        setCopy(announcement, feedback || "No available vehicle has an approved route to this destination. Choose another destination or use manual controls.");
+        return;
       }
-      setCopy($("deliveryFeedback"), message);
+      const from = compact(committed ? row?.from ?? latest.origin : vehicle.station);
+      const to = committed ? latest.label : dest.label;
+      const name = vehicleName(vehicle.id);
+      const phase = committed ? orderPhase(state, row, vehicle, visit) : "";
+      setCopy($("tripFromLabel"), visit ? "From" : "Pickup");
+      setCopy($("tripToLabel"), visit ? "Visit" : "Receiver");
+      setCopy($("tripFrom"), from);
+      setCopy($("tripTo"), to);
+      setCopy($("tripTicket"), row && committed ? "Order " + row.order : "Vehicle");
+      setCopy($("tripVehicle"), name);
+      setCopy($("tripPhase"), phase);
+      $("tripPhase").hidden = !phase;
+      if (committed) {
+        const ticket = row ? "Order " + row.order + ". " : "";
+        const journey = visit && row?.arrived_at != null
+          ? "Visit complete at " + to + ". Started at " + from
+          : "From " + from + " to " + to + ". " + phase;
+        setCopy(announcement, ticket + name + ". " + journey + ".");
+      } else {
+        const direction = visit ? " will travel empty from " + from + " to " : " will collect at " + from + " and deliver to ";
+        setCopy(announcement, name + direction + to + ".");
+      }
+    }
+    function orderPhase(state, row, vehicle, visit) {
+      if (!row) return vehicle.state === "Live hold" ? "Live QNX unavailable · held" : "Requesting QNX route";
+      if (row.placed_at != null) return "Placed";
+      if (row.cancelled_at != null) return "Cancelled";
+      if (row.decision === "HOLD") return "QNX held the route";
+      if (row.arrived_at != null) {
+        if (visit) return "Visit complete";
+        if (vehicle.order_id !== row.order) return "Arrived";
+        if (vehicle.handling?.phase === "place") return vehicle.state;
+        return vehicle.place_option ? receiverHold(state, vehicle) || "Ready to unload" : "Arrived";
+      }
+      return vehicle.wait_for ? "Waiting for " + vehicleName(vehicle.wait_for) : vehicle.state;
     }
     function previewVehicle() {
       const state = snapshot(), next = candidate(state, target(picker.value));
@@ -346,7 +374,7 @@
           feedback = $("fleetStatus").textContent;
           return;
         }
-        const intent = {vehicle:actor.id, label:dest.label, order:null};
+        const intent = {vehicle:actor.id, origin:actor.station, label:dest.label, order:null};
         latest = intent;
         sentChoice = choice;
         render();
@@ -485,19 +513,20 @@
     };
   }
 
+  function receiverHold(state, actor) {
+    if (actor.place_option.occupied) return "Receiver occupied";
+    const key = actor.place_option.key;
+    const reserved = state.vehicles.some(other => other.id !== actor.id && other.handling?.phase === "place" &&
+      key === other.station + "/" + (other.manifest.shelf_level || other.manifest.target_kind));
+    return reserved ? "Receiver in use" : "";
+  }
+
   function installHandoffs(snapshot, vehicleName) {
     const section = $("deliveryHandoffs"), list = section.querySelector("ul");
     const emptyPlace = $("deliveryPlace");
     const status = $("deliveryHandoffStatus");
     const rows = new Map();
     let currentPlace = emptyPlace;
-    function receiverHold(state, actor) {
-      if (actor.place_option.occupied) return "Receiver occupied";
-      const key = actor.place_option?.key;
-      const reserved = state.vehicles.some(other => other.id !== actor.id && other.handling?.phase === "place" &&
-        key === other.station + "/" + (other.manifest.shelf_level || other.manifest.target_kind));
-      return reserved ? "Receiver in use" : "";
-    }
     function makeRow(actor) {
       const row = document.createElement("li");
       row.innerHTML = '<div><strong></strong><small></small></div><button type="button"></button>';

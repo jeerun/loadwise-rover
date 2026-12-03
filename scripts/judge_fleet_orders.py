@@ -93,9 +93,11 @@ def compact_page(base, application, edits=None, *, register=False):
         b"@BASE_SHA@": signed_hash,
         b"@BASE_BYTES@": signed_bytes,
         b"@MAP_LINK@": map_link.encode("utf-8"),
-        b"@MAP_EDITS@": base64.b64encode(json.dumps(list((edits or {}).items()), separators=(",", ":")).encode()),
         b"@APP_SHA@": hashlib.sha256(application).hexdigest().encode("ascii"),
         b"@EXTENSION@": instruction,
+        # Substitute this last so replacement code can contain template markers. A script
+        # data block is raw text in HTML: escape every '<', including in closing tags.
+        b"@MAP_EDITS@": json.dumps(list((edits or {}).items()), separators=(",", ":")).replace("<", "\\u003c").encode(),
     }
     wrapper = TEMPLATE.read_text(encoding="utf-8").encode("utf-8")
     for key, value in values.items():

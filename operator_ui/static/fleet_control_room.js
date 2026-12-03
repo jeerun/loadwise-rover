@@ -16,10 +16,39 @@
     if (id) a.id = id;
     return a;
   }
+  function installMapSizeControl() {
+    const map = $("map");
+    const drawing = $("drawing");
+    const workspace = drawing.closest(".workspace");
+    const label = element("span", {text: "Expand map"});
+    const toggle = element("button", {id: "mapSizeToggle", type: "button", "aria-controls": "map", "aria-expanded": "false"}, [
+      element("span", {class: "mapSizeIcon", "aria-hidden": "true"}), label
+    ]);
+    map.append(toggle);
+    let previousTop;
+    function resize(expanded) {
+      if (expanded) previousTop = drawing.getBoundingClientRect().top;
+      workspace.classList.toggle("mapExpanded", expanded);
+      toggle.setAttribute("aria-expanded", String(expanded));
+      label.textContent = expanded ? "Restore map" : "Expand map";
+      if (expanded) drawing.scrollIntoView({block: "start", behavior: "instant"});
+      else window.scrollBy({top: drawing.getBoundingClientRect().top - previousTop, behavior: "instant"});
+      toggle.focus({preventScroll: true});
+    }
+    toggle.addEventListener("click", () => resize(!workspace.classList.contains("mapExpanded")));
+    workspace.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !event.defaultPrevented && workspace.classList.contains("mapExpanded") &&
+          !event.target.closest("dialog, details[open], select, input, textarea")) {
+        event.preventDefault();
+        resize(false);
+      }
+    });
+  }
   function install() {
     const command = document.querySelector(".deliveryCommand");
     if (!document.body.classList.contains("deliveryEdition") || !command || !$("deliveryDesk")) return false;
     if ($("controlRoom")) return true;
+    installMapSizeControl();
     const facts = JSON.parse($("controlRoomFacts").textContent);
     document.title = "Factory control room · LoadWise on QNX 8.0";
     // The inherited wordmark opens the Mixed-Floor desk (its href stays in the archived map); here it is home.
@@ -28,11 +57,28 @@
     const mast = document.querySelector(".fleetMast");
     mast.querySelector("h1 .dispatchOn").textContent = "Factory control room";
     mast.querySelector(".fleetDirections").textContent =
-      "Choose a task and destination. The fleet picks an available vehicle.";
+      "Choose the load and destination. The fleet assigns the vehicle.";
+
+    // On a handheld the section picker sits beside the floor it controls, just below the map.
+    // Move the existing controls so their selection, listeners and focus order stay together.
+    const map = $("map");
+    const toolbar = document.querySelector(".fleetTools");
+    const sectionBar = toolbar.querySelector(".fleetSectionBar");
+    const compactMap = matchMedia("(max-width: 800px)");
+    function positionSectionBar() {
+      if (compactMap.matches ? map.nextElementSibling === sectionBar : sectionBar.parentElement === toolbar) return;
+      const focused = sectionBar.contains(document.activeElement) ? document.activeElement : null;
+      if (compactMap.matches) map.after(sectionBar);
+      else toolbar.append(sectionBar);
+      if (focused) focused.focus({preventScroll: true});
+    }
+    positionSectionBar();
+    compactMap.addEventListener("change", positionSectionBar);
 
     const room = element("section", {id: "controlRoom", "aria-labelledby": "controlRoomProduct"});
     const product = element("p", {id: "controlRoomProduct", class: "crProduct"},
-      [element("span", {class: "crBrand"}, [element("b", {text: "LoadWise"}), " · "]), "factory control on ", element("b", {text: "QNX 8.0"})]);
+      [element("span", {class: "crBrand"}, [element("b", {text: "LoadWise"}), " · "]),
+       element("span", {class: "crContext", text: "factory control on "}), element("b", {text: "QNX 8.0"})]);
     const legend = element("ul", {class: "crLegend", "aria-label": "Where each part of this map runs"}, [
       element("li", {"data-source": "qnx"}, [element("b", {text: "QNX 8.0"}), " recorded decisions"]),
       element("li", {"data-source": "browser"}, [element("b", {text: "Browser"}), " live motion"]),
