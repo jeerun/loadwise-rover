@@ -103,7 +103,7 @@ def operator_map_edits():
       }
       gl.render(world,camera());"""
     stage_ready = "for(const a of model.actors.values())makeRig(a);world.add(stage);"
-    workshop_lighting = """const finishWorkshop = () => installFleetWorkshopLighting(T, world, rigs);
+    workshop_lighting = """const finishWorkshop = () => installFleetWorkshopLighting(T, world, rigs, site, shipping, reg);
       if (typeof installFleetWorkshopLighting === "function") finishWorkshop();
       else window.addEventListener("loadwise:workshop-ready", finishWorkshop, {once:true});"""
     return {hook: binding + hook, order_row: receipt + order_row + "route_evidence:Object.freeze(evidence),",

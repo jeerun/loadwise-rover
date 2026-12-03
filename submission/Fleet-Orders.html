@@ -6214,7 +6214,7 @@ function installSquareFleet({T,world,reg,site,shipping,cases,runId,render,projec
   }
   function open(){
     if(active||photo)return;
-    if(reg&&!rigs.size){reg.root.updateWorldMatrix(true,true);for(const a of model.actors.values())makeRig(a);world.add(stage);const finishWorkshop = () => installFleetWorkshopLighting(T, world, rigs);
+    if(reg&&!rigs.size){reg.root.updateWorldMatrix(true,true);for(const a of model.actors.values())makeRig(a);world.add(stage);const finishWorkshop = () => installFleetWorkshopLighting(T, world, rigs, site, shipping, reg);
       if (typeof installFleetWorkshopLighting === "function") finishWorkshop();
       else window.addEventListener("loadwise:workshop-ready", finishWorkshop, {once:true});}
     if(reg)for(const o of [...reg.binds.rover,reg.equipment.forklift_d,reg.equipment.scout_c]){hiddenOriginals.set(o,o.visible);o.visible=false;}
@@ -11591,7 +11591,7 @@ function installFleetMotionMonitor(map, snapshot, vehicleName, stationLabel, rec
 }
 
 /* Appearance of the operating fleet. The orbit and onboard renderers share this scene. */
-function installFleetWorkshopLighting(T, world, rigs) {
+function installFleetWorkshopLighting(T, world, rigs, site, shipping, reg) {
   const sky = world.children.find(light => light.isHemisphereLight);
   if (sky) {
     // THREE's default hemisphere points along +Y. The warehouse uses +Z for height.
@@ -11674,6 +11674,15 @@ function installFleetWorkshopLighting(T, world, rigs) {
     }
   });
   for (const mat of surfaces) finishFloor(mat);
+  const panels = new Set();
+  world.traverse(node => {
+    const mat = node.material;
+    if (mat?.isMeshStandardMaterial && ["Shipping / wall", "Court / mist", "Hall panel"].includes(mat.name))
+      panels.add(mat);
+  });
+  for (const mat of panels) profileWorkshopSheet(mat);
+  reg.packingCeiling = buildPackingCeiling(T, site, shipping.packing.clear_height_m);
+  world.add(reg.packingCeiling);
 
   // A contact shade belongs to the rig, so it follows the exact same registered
   // transform (including in a second camera). Derive every lobe from a wheel
@@ -11745,6 +11754,131 @@ function installFleetWorkshopLighting(T, world, rigs) {
       }
     });
   }
+}
+
+// Formed sheet reads through grazing reflections as well as its diffuse colour.
+// The profile is in metres, including on instances scaled to different lengths.
+function profileWorkshopSheet(material, roof = false) {
+  const previous = material.onBeforeCompile, previousKey = material.customProgramCacheKey();
+  material.onBeforeCompile = function(shader, renderer) {
+    previous.call(this, shader, renderer);
+    shader.vertexShader = "varying vec3 sheetWorld;\n" + shader.vertexShader.replace(
+      "#include <project_vertex>", `#include <project_vertex>
+      vec4 sheetPosition = vec4(transformed, 1.0);
+      #ifdef USE_INSTANCING
+        sheetPosition = instanceMatrix * sheetPosition;
+      #endif
+      sheetWorld = (modelMatrix * sheetPosition).xyz;`);
+    shader.fragmentShader = "varying vec3 sheetWorld;\n" + shader.fragmentShader.replace(
+      "#include <normal_fragment_maps>", `#include <normal_fragment_maps>
+      vec3 sheetNormal = inverseTransformDirection(normal, viewMatrix);
+      vec3 sheetAcross = ${roof ? "vec3(0.0, 1.0, 0.0)" :
+        "(abs(sheetNormal.x) > abs(sheetNormal.y) ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0))"};
+      float rib = dot(sheetWorld, sheetAcross) / ${roof ? "0.215" : "0.146"};
+      float visibleRibs = 1.0 - smoothstep(0.10, 0.42, fwidth(rib));
+      float flange = fract(rib);
+      float upFold = smoothstep(0.60, 0.65, flange) - smoothstep(0.71, 0.76, flange);
+      float downFold = smoothstep(0.80, 0.85, flange) - smoothstep(0.91, 0.96, flange);
+      float amplitude = ${roof ? "0.68" : "0.42 * (1.0 - smoothstep(0.3, 0.8, abs(sheetNormal.z)))"} * visibleRibs;
+      normal = normalize(normal + mat3(viewMatrix) * sheetAcross * (upFold - downFold) * amplitude);
+      diffuseColor.rgb *= 1.0 - amplitude * (0.12 * downFold + 0.04 * upFold);`);
+  };
+  material.customProgramCacheKey = () => previousKey + (roof ? "/liner-1" : "/cladding-1");
+  material.needsUpdate = true;
+}
+
+// D was represented as a cutaway. Close only the roofed packing footprint for
+// onboard lenses. E/F already share the authored Shipping F architectural roof.
+function buildPackingCeiling(T, site, clearHeight) {
+  const bank = site.banks.find(b => b.id === "packing");
+  const [x0, x1, y0, y1] = bank.bounds_xy_m;
+  const w = x1 - x0, d = y1 - y0, xMid = (x0 + x1) / 2, yMid = (y0 + y1) / 2;
+  const roof = new T.Group();
+  roof.name = "Removable Packing D roof";
+  roof.visible = false;
+  const cube = new T.BoxGeometry(1, 1, 1), transform = new T.Object3D(), parts = new Map();
+  const beam = new T.MeshStandardMaterial({name: "D / galvanized portal frame", color: 0x708184, roughness: .52, metalness: .52});
+  const liner = new T.MeshStandardMaterial({name: "D / pressed roof liner", color: 0xaab4b0, roughness: .65, metalness: .27});
+  profileWorkshopSheet(liner, true);
+  const housing = new T.MeshStandardMaterial({name: "D / linear light housing", color: 0x3e5157, roughness: .56, metalness: .52});
+  const lamp = new T.MeshStandardMaterial({name: "D / opal diffuser", color: 0xe8ecdf, emissive: 0xffedd3, emissiveIntensity: 1.75, roughness: .46});
+  const glass = new T.MeshStandardMaterial({name: "D / wired clerestory glass", color: 0xb1cbd0, emissive: 0x70939a,
+    emissiveIntensity: .38, roughness: .38, metalness: .12, transparent: true, opacity: .75, depthWrite: false});
+  // Daylight glazing uses a fine embedded wire grid. Mipmapping fades it at a distance.
+  const tile = document.createElement("canvas");
+  tile.width = tile.height = 128;
+  const ctx = tile.getContext("2d");
+  const frost = ctx.createLinearGradient(0, 0, 0, 128);
+  frost.addColorStop(0, "#eef4ef"); frost.addColorStop(.6, "#d8e1da"); frost.addColorStop(1, "#c3cfc8");
+  ctx.fillStyle = frost; ctx.fillRect(0, 0, 128, 128);
+  ctx.strokeStyle = "rgba(69,89,87,.26)"; ctx.lineWidth = .85;
+  ctx.beginPath();
+  for (let p = .5; p < 128; p += 8) { ctx.moveTo(p, 0); ctx.lineTo(p, 128); ctx.moveTo(0, p); ctx.lineTo(128, p); }
+  ctx.stroke();
+  glass.map = new T.CanvasTexture(tile);
+  glass.map.colorSpace = T.SRGBColorSpace;
+  glass.map.anisotropy = 4;
+  function member(mat, x, y, z, width, depth, height, angle = 0) {
+    if (!parts.has(mat)) parts.set(mat, []);
+    transform.position.set(x, y, z);
+    transform.scale.set(width, depth, height);
+    transform.rotation.set(0, angle, 0);
+    transform.updateMatrix();
+    parts.get(mat).push(transform.matrix.clone());
+  }
+  // The 2.70 m route envelope stays clear below the fixtures. The top of the
+  // annex survey's north wall is at 3.14 m and the court-side fire main at 3.09 m.
+  const lower = clearHeight + .205, upper = clearHeight + .485, deck = upper + .10;
+  member(liner, xMid, yMid, deck, w - .07, d - .07, .065);
+  for (const y of [y0 + .078, y1 - .078]) member(beam, xMid, y, upper - .062, w - .09, .085, .28);
+  for (const x of [x0 + .078, x1 - .078]) member(beam, x, yMid, upper - .062, .085, d - .09, .28);
+  const columns = Math.ceil(w / 1.52), pitch = (w - .18) / columns;
+  for (let i = 0; i < 5; i++) {
+    const y = y0 + .68 + i * (d - 1.36) / 4;
+    member(beam, xMid, y, upper, w - .13, .095, .105);
+    member(beam, xMid, y, lower, w - .13, .078, .059);
+    for (let n = 0; n < columns; n++) {
+      const sign = n % 2 ? -1 : 1;
+      member(beam, x0 + .09 + (n + .5) * pitch, y, (lower + upper) / 2,
+        Math.hypot(pitch, upper - lower), .043, .042, -sign * Math.atan2(upper - lower, pitch));
+    }
+  }
+  for (let i = 0; i < 6; i++) {
+    const x = x0 + (i + .5) * w / 6;
+    member(beam, x, yMid, upper + .06, .062, d - .12, .065);
+  }
+  for (const y of [y0 + 1.46, yMid, y1 - 1.46]) {
+    for (const x of [x0 + 1.14, xMid, x1 - 1.14]) {
+      const led = clearHeight + .15;
+      for (const sign of [-1, 1]) member(beam, x + sign * .61, y, (led + upper) / 2, .016, .020, upper - led);
+      member(housing, x, y, led, 1.49, .205, .069);
+      member(lamp, x, y, led - .038, 1.42, .156, .014);
+    }
+  }
+  // Fit panes into the existing east and south mullions. Shared portal widths
+  // leave the actual gateway open, including its head and reveal.
+  function paneRow(id, alongX, fixed, lo, hi) {
+    const p = site.portals.find(portal => portal.id === id);
+    const center = p.xy_m[alongX ? 0 : 1], half = p.width_m / 2 + .085;
+    for (const [start, end] of [[lo, center - half], [center + half, hi]]) {
+      const bays = Math.ceil((end - start) / 2.55), step = (end - start) / bays;
+      for (let i = 0; i < bays; i++) {
+        const s = start + (i + .5) * step;
+        member(glass, alongX ? s : fixed, alongX ? fixed : s, 1.858,
+          alongX ? step - .07 : .008, alongX ? .008 : step - .07, 1.48);
+      }
+    }
+  }
+  paneRow("north_d", true, y0 + .042, x0, x1);
+  paneRow("north_e", false, x1 - .042, y0, y1);
+  for (const [mat, matrices] of parts) {
+    const mesh = new T.InstancedMesh(cube, mat, matrices.length);
+    mesh.name = mat.name;
+    matrices.forEach((matrix, i) => mesh.setMatrixAt(i, matrix));
+    mesh.raycast = () => {};
+    roof.add(mesh);
+  }
+  return roof;
 }
 window.dispatchEvent(new Event("loadwise:workshop-ready"));
 
@@ -11905,6 +12039,7 @@ window.dispatchEvent(new Event("loadwise:workshop-ready"));
       // The roof is removable for the overhead map. Route traces are
       // screen annotations. Restore both before returning to its draw loop.
       setVisible(scene.reg.aisleFinish?.ceiling, true);
+      setVisible(scene.reg.packingCeiling, true);
       for (const trail of scene.trails.values()) setVisible(trail, false);
       // Three stores shadow textures on lights. Separate contexts cannot
       // share the overhead map's texture. Give this pass its own shadow

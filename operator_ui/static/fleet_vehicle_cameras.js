@@ -155,6 +155,7 @@
       // The roof is removable for the overhead map. Route traces are
       // screen annotations. Restore both before returning to its draw loop.
       setVisible(scene.reg.aisleFinish?.ceiling, true);
+      setVisible(scene.reg.packingCeiling, true);
       for (const trail of scene.trails.values()) setVisible(trail, false);
       // Three stores shadow textures on lights. Separate contexts cannot
       // share the overhead map's texture. Give this pass its own shadow
