@@ -2,7 +2,7 @@
  "schema": "loadwise-judge-path/1",
  "scope": "Scripted offline walk of the five-minute judge path with real pointer or touch input. Browser JavaScript only: routes are replayed from the recorded QNX route-admission run; no QNX guest is contacted.",
  "pages": {
-  "orders": "84b87ae1d75e92db4d0729576f429bd31e3f3c5f76132b378893f92e6b43537c",
+  "orders": "24efba899f9bb9227014885823b8a16f85c4ce614151691a15f6c52965ef5191",
   "proof": "44656828a96176058ae9ccaa1fbc5fb80d0baefe392435c947406ea711e8b7f4",
   "control": "a54cbeb9ff9957f9e01182328457a2fe928851c2ea38d08c60b783e47a18f070"
  },
@@ -37,7 +37,12 @@
     "decision": "ADMIT",
     "mode": "RECORDED_QNX",
     "run_id": "square-dispatch-4f26b7cb870805aa",
-    "feedback": "Order 1 · Forklift 01 · Lifting · Shipping F."
+    "feedback": "Order 1. Forklift 01. From Packing handoff · D to Shipping F. Lifting."
+   },
+   "map_view": {
+    "expanded": true,
+    "restored": true,
+    "assigned_order": 1
    },
    "rack": {
     "option": "Rack N2 / Shelf 3 / Bay 5",
@@ -344,14 +349,16 @@
     "Every route on this map is a recorded reply from the native route-admission process (run square-dispatch-4f26b7cb870805aa: 186 requests, 114 admitted, 72 held). Rack picks, the paired forklifts, the West transfer and the roller zones open their own recorded QNX trials.",
     "Evidence",
     "Evidence and scope",
+    "Expand map",
     "F",
     "F · Shipping",
     "F · Shipping gate exit",
     "FL1",
-    "FL1 Forklift 01 Lifting 33 kg · 14% · 4 s to load",
-    "FL1 Forklift 01 Lifting 33 kg · 18% · 4 s to load",
+    "FL1 Forklift 01 Lifting 33 kg · 19% · 4 s to load",
     "FL1 Forklift 01 Lifting 33 kg · 2% · 4 s to load",
-    "FL1 Forklift 01 Lifting 33 kg · 4% · 4 s to load",
+    "FL1 Forklift 01 Lifting 33 kg · 22% · 4 s to load",
+    "FL1 Forklift 01 Lifting 33 kg · 6% · 4 s to load",
+    "FL1 Forklift 01 Lifting 33 kg · 9% · 4 s to load",
     "FL1 Forklift 01 Ready",
     "FL1 · F",
     "FL2",
@@ -705,6 +712,7 @@
     "Replay pallet pickup",
     "Request pick",
     "Reset",
+    "Restore map",
     "Retrieve a pallet by rack, tier and bay",
     "Retrieve a selected Shipping F carton",
     "Return to map",
@@ -861,7 +869,7 @@
    "input": "emulated touch",
    "room": {
     "title": "Factory control room · LoadWise on QNX 8.0",
-    "product": "LoadWise · factory control on QNX 8.0",
+    "product": "QNX 8.0",
     "legend": [
      "QNX 8.0 recorded decisions",
      "Browser live motion",
@@ -883,7 +891,12 @@
     "decision": "ADMIT",
     "mode": "RECORDED_QNX",
     "run_id": "square-dispatch-4f26b7cb870805aa",
-    "feedback": "Order 1 · Forklift 01 · Lifting · Shipping F."
+    "feedback": "Order 1. Forklift 01. From Packing handoff · D to Shipping F. Lifting."
+   },
+   "map_view": {
+    "expanded": true,
+    "restored": true,
+    "assigned_order": 1
    },
    "rack": {
     "option": "Rack N2 / Shelf 3 / Bay 5",
@@ -1190,15 +1203,17 @@
     "Every route on this map is a recorded reply from the native route-admission process (run square-dispatch-4f26b7cb870805aa: 186 requests, 114 admitted, 72 held). Rack picks, the paired forklifts, the West transfer and the roller zones open their own recorded QNX trials.",
     "Evidence",
     "Evidence and scope",
+    "Expand map",
     "F",
     "F · Shipping",
     "F · Shipping gate exit",
     "FL1",
+    "FL1 Forklift 01 Lifting 33 kg · 19% · 4 s to load",
     "FL1 Forklift 01 Lifting 33 kg · 2% · 4 s to load",
-    "FL1 Forklift 01 Lifting 33 kg · 21% · 4 s to load",
-    "FL1 Forklift 01 Lifting 33 kg · 26% · 3 s to load",
-    "FL1 Forklift 01 Lifting 33 kg · 29% · 3 s to load",
-    "FL1 Forklift 01 Lifting 33 kg · 6% · 4 s to load",
+    "FL1 Forklift 01 Lifting 33 kg · 33% · 3 s to load",
+    "FL1 Forklift 01 Lifting 33 kg · 37% · 3 s to load",
+    "FL1 Forklift 01 Lifting 33 kg · 42% · 3 s to load",
+    "FL1 Forklift 01 Lifting 33 kg · 9% · 4 s to load",
     "FL1 Forklift 01 Ready",
     "FL1 · F",
     "FL2",
@@ -1423,7 +1438,6 @@
     "Load shelf cartons on the shuttle…",
     "Load the parked railcar",
     "Load, lift, contact and door outcomes in the linked trials were measured in Gazebo/DART or advanced by a host kinematic model. Each trial page names which one.",
-    "LoadWise · factory control on QNX 8.0",
     "Loaded carrier through packing",
     "Loaded ground delivery",
     "Loaded pallet · 33 kg",
@@ -1492,6 +1506,7 @@
     "Prepare order · Shipping",
     "Previous incident",
     "Process set",
+    "QNX 8.0",
     "QNX 8.0.0 x86_64 guest · recorded",
     "QNX action",
     "QNX decisions",
@@ -1547,6 +1562,7 @@
     "Replay pallet pickup",
     "Request pick",
     "Reset",
+    "Restore map",
     "Retrieve a pallet by rack, tier and bay",
     "Retrieve a selected Shipping F carton",
     "Return to map",
