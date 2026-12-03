@@ -44,6 +44,7 @@ window.installFleetCameraDock = function installFleetCameraDock() {
   const tiles = new Map();
   const covered = new Set();
   let viewed = "", opener = null, timer, nextPaint, visible = false;
+  let lensDeadline = 0;
   let mapSampleAt = -Infinity, frozenMap = "";
   const movingCount = document.getElementById("shiftMoving");
   function text(node, value) {
@@ -142,10 +143,13 @@ window.installFleetCameraDock = function installFleetCameraDock() {
     }
     return views.every(({canvas}) => canvas.dataset.cameraStatus === "ready");
   }
+  function animateLens(now) {
+    if (now + 1 >= lensDeadline) refresh();
+    else nextPaint = requestAnimationFrame(animateLens);
+  }
   function refresh() {
     clearTimeout(timer);
     cancelAnimationFrame(nextPaint);
-    const started = performance.now();
     const active = desktop.matches && document.body.matches('[data-fleet="true"]:not([data-photo="true"])');
     if (!active && viewed) returnToMap(dock.contains(document.activeElement));
     if (!active || !visible || document.hidden) return;
@@ -201,11 +205,12 @@ window.installFleetCameraDock = function installFleetCameraDock() {
     }
     const ready = render(views, paused);
     if (ready && viewed && !paused) {
-      // Target film cadence for the one open lens. Align the draw with a paint
-      // and charge the previous render against the interval on slower GPUs.
-      const remaining = 1000 / 24 - (performance.now() - started);
-      timer = setTimeout(() => { nextPaint = requestAnimationFrame(refresh); }, Math.max(0, remaining));
+      // Preserve frame phase on fast displays and drop missed frames. The rig
+      // always supplies the current pose, even after a slow frame or tab switch.
+      lensDeadline = Math.max(performance.now(), lensDeadline + 1000 / 60);
+      nextPaint = requestAnimationFrame(animateLens);
     } else {
+      lensDeadline = 0;
       timer = setTimeout(refresh, !ready ? 900 : paused || !views.length ? 350 : 170);
     }
   }
