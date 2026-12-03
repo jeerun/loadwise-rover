@@ -1,0 +1,311 @@
+{
+  "schema": "loadwise-first-delivery-film/1",
+  "application": {
+    "file": "submission/Fleet-Orders.html",
+    "revision": "80e1b4401ac567ef33ff25084e232195e12fc929",
+    "sha256": "9c05b1c744a25503022dee9ff244c2a3d975e270ab3fe7b74ee8bd1ee7a4ea55"
+  },
+  "browser_viewport": [
+    1440,
+    900
+  ],
+  "scope": "One uncut desktop browser delivery with a recorded QNX route admission. Simulation time and movie time are separate clocks.",
+  "clock_rate": 1,
+  "events": [
+    {
+      "id": "ready",
+      "video_s": 0,
+      "sim_s": 0.2985,
+      "rate": 1,
+      "paused": false,
+      "state": "Ready",
+      "xy_m": [
+        49.5,
+        16.12
+      ],
+      "order": null,
+      "view": "map"
+    },
+    {
+      "id": "dispatch",
+      "video_s": 2.355,
+      "sim_s": 2.5533999999999972,
+      "rate": 1,
+      "paused": false,
+      "state": "Lifting",
+      "xy_m": [
+        49.5,
+        16.12
+      ],
+      "order": 1,
+      "view": "map",
+      "selector": "#deliverySend"
+    },
+    {
+      "id": "admitted",
+      "video_s": 4.644,
+      "sim_s": 4.879999999999991,
+      "rate": 1,
+      "paused": false,
+      "state": "Lifting",
+      "xy_m": [
+        49.5,
+        16.12
+      ],
+      "order": 1,
+      "view": "map",
+      "selector": "#fleetWireConsole"
+    },
+    {
+      "id": "onboard",
+      "video_s": 9.933,
+      "sim_s": 9.056299999999977,
+      "rate": 1,
+      "paused": false,
+      "state": "Moving",
+      "xy_m": [
+        49.5,
+        13.785979000000005
+      ],
+      "order": 1,
+      "view": "camera",
+      "camera_sample": {
+        "vehicle": "forklift",
+        "kind": "forklift",
+        "xy_m": [
+          49.5,
+          13.785979000000005
+        ],
+        "heading_rad": -1.5707963267948966,
+        "eye_m": [
+          49.5,
+          13.505979000000005,
+          0.916
+        ],
+        "forward": [
+          2.220446049250313e-16,
+          -0.9781476007338057,
+          -0.20791169081775931
+        ],
+        "local_mount_m": [
+          0.28,
+          0,
+          0.916
+        ],
+        "pitch_rad": -0.20943951023931953,
+        "elapsed_s": 9.056299999999977,
+        "frame": 2
+      },
+      "selector": "#fleetCameraPreviews [data-camera-preview='forklift']"
+    },
+    {
+      "id": "map",
+      "video_s": 21.06,
+      "sim_s": 20.17040000000013,
+      "rate": 1,
+      "paused": false,
+      "state": "Moving",
+      "xy_m": [
+        56.900134000000136,
+        10.85
+      ],
+      "order": 1,
+      "view": "map",
+      "selector": "#fleetCameraBack"
+    },
+    {
+      "id": "arrived",
+      "video_s": 43.437,
+      "sim_s": 42.53190000000066,
+      "rate": 1,
+      "paused": false,
+      "state": "Arrived",
+      "xy_m": [
+        46.3,
+        1.5
+      ],
+      "order": 1,
+      "view": "map",
+      "selector": "#fleetMapHandoffs button[data-handoff-order='1'][data-handoff-vehicle='forklift']"
+    },
+    {
+      "id": "place",
+      "video_s": 46.512,
+      "sim_s": 45.5902000000008,
+      "rate": 1,
+      "paused": false,
+      "state": "Placing",
+      "xy_m": [
+        46.3,
+        1.5
+      ],
+      "order": 1,
+      "view": "map",
+      "selector": "#fleetMapHandoffs button[data-handoff-order='1'][data-handoff-vehicle='forklift']"
+    },
+    {
+      "id": "placed",
+      "video_s": 50.16,
+      "sim_s": 49.251800000000905,
+      "rate": 1,
+      "paused": false,
+      "state": "Placed",
+      "xy_m": [
+        46.3,
+        1.5
+      ],
+      "order": 1,
+      "view": "map"
+    },
+    {
+      "id": "receipt",
+      "video_s": 54.367,
+      "sim_s": 53.46620000000111,
+      "rate": 1,
+      "paused": false,
+      "state": "Placed",
+      "xy_m": [
+        46.3,
+        1.5
+      ],
+      "order": 1,
+      "view": "map",
+      "selector": "#saveShiftLog"
+    }
+  ],
+  "browser": "Chrome/158.0.8127.91",
+  "wire": {
+    "request": "LWSQ1 square-dispatch-4f26b7cb870805aa 3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803 99 forklift pack shipping 1 0 00000000000000000000000000000000",
+    "reply": "LWSQ1 C square-dispatch-4f26b7cb870805aa 99 ADMIT ADMITTED 33.420000000000002 0.37 6 pack hi_d lo_d lo_east east_s ship 4174",
+    "source": "results/endurance-v2/square-dispatch/wire.json.gz",
+    "sha256": "3231d8a24ec4d365f04b7ed45673026bbadcfe11ec484b495a56b4e1b98b97bc",
+    "sequence": 99
+  },
+  "order": {
+    "order": 1,
+    "vehicle": "forklift",
+    "from": "packing",
+    "to": "shipping",
+    "phase": "placed",
+    "qnx": {
+      "mode": "RECORDED_QNX",
+      "sequence": 99,
+      "decision": "ADMIT",
+      "run_id": "square-dispatch-4f26b7cb870805aa",
+      "evidence": {
+        "reason": "ADMITTED",
+        "required_margin_m": 0.16,
+        "guest_decision_ns": 4174,
+        "host_roundtrip_ns": 954800,
+        "distance_m": 33.42,
+        "min_clearance_m": 0.37
+      }
+    },
+    "manifest": {
+      "ok": true,
+      "cargo_id": "loaded-pallet",
+      "cargo_label": "Loaded pallet",
+      "mass_kg": 33,
+      "reference": "",
+      "vehicle_id": "forklift",
+      "vehicle_kind": "forklift",
+      "station_id": "shipping",
+      "shelf_level": null,
+      "height_m": null,
+      "target_label": "Shipping gate exit",
+      "target_kind": "approach",
+      "source_run_id": "mixed-d6a58c1a61c2bafb",
+      "source_sha256": "e8c1d275a72bd1aafafcbb75e6d8bf328df2142857f054042b568a8fbc7b0a97",
+      "source_href": "Forklift-Replay.html",
+      "completion_event": "station_arrival"
+    },
+    "timeline": {
+      "requested_s": 2.546399999999997,
+      "loaded_s": 6.546399999999997,
+      "arrived_s": 42.48208387096772,
+      "placement_started_s": 45.583000000000794,
+      "placed_s": 49.183000000000796,
+      "cancelled_s": null
+    },
+    "placed_height_m": 0
+  },
+  "station_inventory": [
+    {
+      "cargo_id": "loaded-pallet",
+      "cargo_label": "Loaded pallet",
+      "mass_kg": 33,
+      "reference": "",
+      "station": "shipping",
+      "height_m": 0,
+      "order": 1,
+      "vehicle": "forklift",
+      "xy": [
+        46.3,
+        1.5
+      ],
+      "heading_rad": 3.141592653589793
+    }
+  ],
+  "shift_log_sha256": "de8e5dea1a68210ec76b326fda1b20b81db5eb3316591eb892d89c4b9f92f9d3",
+  "inputs": [
+    {
+      "control": "#deliverySend",
+      "trusted": true,
+      "sim_s": 2.546399999999997
+    },
+    {
+      "control": "#mapSizeToggle",
+      "trusted": true,
+      "sim_s": 4.727999999999991
+    },
+    {
+      "control": "#fleetCameraPreviews [data-camera-preview='forklift']",
+      "trusted": true,
+      "sim_s": 9.016599999999977
+    },
+    {
+      "control": "#fleetCameraBack",
+      "trusted": true,
+      "sim_s": 20.081400000000123
+    },
+    {
+      "control": "#fleetMapHandoffs button[data-handoff-order='1']",
+      "trusted": true,
+      "sim_s": 45.583000000000794
+    },
+    {
+      "control": "#mapSizeToggle",
+      "trusted": true,
+      "sim_s": 50.901800000000954
+    },
+    {
+      "control": "#saveShiftLog",
+      "trusted": true,
+      "sim_s": 53.3399000000011
+    }
+  ],
+  "movie": {
+    "file": "first-delivery.mp4",
+    "sha256": "dab70a83d2bcef98a66390501d22564d78dcc781f62e42509797e62605de409a",
+    "bytes": 6550618,
+    "codec": "H.264",
+    "fps": 30,
+    "frames": 1701,
+    "duration_s": 56.7,
+    "observed_compositor_s": 56.68256142934163,
+    "captured_compositor_frames": 2175,
+    "distinct_compositor_frames_used": 1572,
+    "width": 1440,
+    "height": 900
+  },
+  "captions": {
+    "file": "first-delivery.en.vtt",
+    "sha256": "0a75e17ccb90e0c0f6b05ccbf9ecdf86e0c28d72917f9039f01dd75f4c5820da"
+  },
+  "poster": {
+    "file": "first-delivery-poster.jpg",
+    "video_s": 6.644,
+    "sha256": "b4ced562440837df6986291c49a48ce30f27abdd64a4561446538b58a480026a",
+    "bytes": 102225
+  }
+}
