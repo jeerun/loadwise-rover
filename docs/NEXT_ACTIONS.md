@@ -1,6 +1,6 @@
 # Next executable work
 
-For the operator handoff, assign two pallet deliveries, select each forklift, and inspect its QNX reply. Leave one load aboard at its destination while the other is placed. The two orders should retain their individual outcomes in **Save shift log**. The UI owner can repeat this check with `operator_ui/check_map_workspace.mjs` and a workstation browser. [Commands and captures](TEAM_ONBOARDING.md)
+For a first-time operator, send one pallet to Shipping F and one to Packing D. From the expanded map or a front camera, place one load and leave the other aboard. Compare the two orders in **Save shift log**. The automated handoff check can be repeated with `node operator_ui/check_map_handoffs.mjs PYTHON CHROME`. A first-time operator on a physical phone remains the next usability check. [Commands and captures](TEAM_ONBOARDING.md)
 
 ## Land the integration line on main
 

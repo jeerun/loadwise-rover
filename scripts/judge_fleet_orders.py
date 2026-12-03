@@ -51,7 +51,11 @@ def register_extension(extension, *, path=None):
         return registered_extension(extension, path=path)
     except ValueError:
         pass
-    zipped = gzip.compress(extension, compresslevel=9, mtime=0)
+    # The map mixes source text and encoded media. Smaller deflate blocks can
+    # encode that mixture more compactly. Only compare encodings at registration.
+    small_blocks = zlib.compressobj(level=9, wbits=16 + zlib.MAX_WBITS, memLevel=6)
+    zipped = min(gzip.compress(extension, compresslevel=9, mtime=0),
+                 small_blocks.compress(extension) + small_blocks.flush(), key=len)
     zipped = zipped[:9] + b"\xff" + zipped[10:]
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(zipped)
