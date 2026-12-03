@@ -7692,6 +7692,7 @@ function installFleetRackStock({T,world,reg,shipping,camera,focusRack,project,re
       gl.setSize(area.clientWidth,area.clientHeight,false);gl.render(world,camera());drawn=true;
     }
     positionPins();
+    window.observeFleetMapCanvas?.(mode === "plan" || !gl ? plan : canvas);
     fleet?.positionPins();
     rail?.positionPin();
     $("whole").setAttribute("aria-pressed",String(!focus&&!streetView));$("floorCamera").setAttribute("aria-pressed",String(streetView&&mode==="orbit"));
@@ -8939,8 +8940,15 @@ body.fleetEdition.deliveryEdition {
   #fleetCameraName { font-size: clamp(16px,1.3vw,21px); letter-spacing: -.025em; }
   #fleetCameras .cameraViewHead div span { color: #b4c7d1; }
   #fleetCameras #fleetCameraBack {
-    flex-shrink: 0; padding: 7px 11px; min-height: 36px; color: #e9f5f2; border-radius: 4px;
-    background: #233b46; border: 1px solid #668b91; font-weight: 650;
+    position: relative; flex: 0 0 96px; height: 54px; overflow: hidden; padding: 0; color: #e9f5f2;
+    border-radius: 4px; background: #233b46; border: 1px solid #668b91; font-weight: 650;
+  }
+  #fleetCameras #fleetCameraBack:hover { border-color: #a4eadc; }
+  .deliveryEdition #map #fleetCameraMapPreview:not([data-map-status=ready]) { visibility: hidden; }
+  #fleetCameras .cameraMapCaption {
+    position: absolute; left: 3px; bottom: 3px; display: flex; align-items: center; gap: 5px;
+    padding: 2px 5px; background: #0d1b24ec; color: #ecfaf7; border-radius: 3px;
+    font-size: 11px; line-height: 1.15; white-space: nowrap;
   }
   #fleetCameras .cameraViewBar {
     display: flex; align-items: stretch; gap: 7px; background: #152330; padding: 7px;
@@ -11043,6 +11051,41 @@ function installFleetMotionMonitor(map, snapshot, vehicleName, stationLabel, rec
   const frames = new WeakMap();
   const localShadows = new Map();
   let lastShadowClock = -Infinity;
+  let mapSurface;
+  let mapFrame = 0;
+
+  // The ordinary map renderer owns the orbit and plan canvases. Orbit
+  // preserves its framebuffer. Keep a reference after a finished map draw
+  // and copy pixels only when a visible camera switcher requests them.
+  window.observeFleetMapCanvas = source => {
+    mapSurface = source;
+    mapFrame++;
+  };
+
+  window.renderFleetMapThumbnail = canvas => {
+    if (document.hidden) return false;
+    const plan = document.getElementById("diagram");
+    const source = mapSurface && !mapSurface.hidden ? mapSurface :
+      (plan && !plan.hidden ? plan : document.getElementById("world"));
+    const ctx = canvas.getContext("2d", {alpha: false});
+    if (!ctx || !source?.width || !source.height || !canvas.width || !canvas.height) {
+      canvas.dataset.mapStatus = canvas.dataset.cameraStatus = "unavailable";
+      delete canvas.dataset.mapSource;
+      delete canvas.dataset.mapSample;
+      return false;
+    }
+    const scale = Math.min(canvas.width / source.width, canvas.height / source.height);
+    const w = Math.round(source.width * scale), h = Math.round(source.height * scale);
+    const x = Math.floor((canvas.width - w) / 2), y = Math.floor((canvas.height - h) / 2);
+    ctx.fillStyle = "#31453d";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(source, x, y, w, h);
+    canvas.dataset.mapSource = source.id;
+    canvas.dataset.mapSample = JSON.stringify({source: source.id, width: source.width, height: source.height,
+      dest: [x, y, w, h], frame: mapFrame});
+    canvas.dataset.mapStatus = canvas.dataset.cameraStatus = "ready";
+    return true;
+  };
 
   function start(T) {
     if (renderer || contextUnavailable) return;
@@ -11206,7 +11249,10 @@ window.installFleetCameraDock = function installFleetCameraDock() {
     </header>
     <div class="cameraPicture"><canvas id="fleetCameraPicture" aria-labelledby="fleetCameraName"></canvas><span class="cameraFallback" role="status"></span></div>
     <div class="cameraViewBar">
-      <button id="fleetCameraBack" type="button"><span aria-hidden="true">← </span>Back to map</button>
+      <button id="fleetCameraBack" type="button" aria-label="Return to factory map" title="Return to factory map">
+        <canvas id="fleetCameraMapPreview" width="192" height="108" aria-hidden="true"></canvas>
+        <span class="cameraMapCaption"><span aria-hidden="true">←</span> Map</span>
+      </button>
       <div id="fleetCameraVehicles" role="group" aria-label="Choose a vehicle camera"></div>
     </div>
   </section>`;
@@ -11218,11 +11264,13 @@ window.installFleetCameraDock = function installFleetCameraDock() {
   const picture = dock.querySelector("#fleetCameraPicture");
   const header = dock.querySelector("#fleetCameraName");
   const back = dock.querySelector("#fleetCameraBack");
+  const overhead = dock.querySelector("#fleetCameraMapPreview");
   const switcher = dock.querySelector("#fleetCameraVehicles");
   const switches = new Map();
   const tiles = new Map();
   const covered = new Set();
   let viewed = "", opener = null, timer, visible = false;
+  let mapSampleAt = -Infinity, frozenMap = "";
   const movingCount = document.getElementById("shiftMoving");
   function text(node, value) {
     if (node.textContent !== value) node.textContent = value;
@@ -11243,6 +11291,9 @@ window.installFleetCameraDock = function installFleetCameraDock() {
       viewer.hidden = false;
       browse.setAttribute("aria-expanded", "true");
       dock.dataset.view = "camera";
+      mapSampleAt = -Infinity;
+      frozenMap = "";
+      overhead.dataset.mapStatus = "pending";
     }
     viewed = id;
     dock.dataset.vehicle = id;
@@ -11347,6 +11398,18 @@ window.installFleetCameraDock = function installFleetCameraDock() {
       }
     }
     if (viewed) {
+      const timestamp = performance.now();
+      const mapView = paused ? [scene?.selected(), document.getElementById("fleetSection")?.value,
+        document.getElementById("diagram").hidden, map.clientWidth, map.clientHeight].join("/") : "";
+      if (timestamp - mapSampleAt >= 250 && (!paused || mapView !== frozenMap || overhead.dataset.mapStatus !== "ready")) {
+        mapSampleAt = timestamp;
+        frozenMap = mapView;
+        try {
+          if (!window.renderFleetMapThumbnail?.(overhead)) overhead.dataset.mapStatus = "unavailable";
+        } catch {
+          overhead.dataset.mapStatus = "unavailable";
+        }
+      }
       const rect = picture.getBoundingClientRect();
       const scale = Math.min(devicePixelRatio || 1, 960 / Math.max(1,rect.width), 540 / Math.max(1,rect.height));
       const width = Math.max(1, Math.round(rect.width * scale));

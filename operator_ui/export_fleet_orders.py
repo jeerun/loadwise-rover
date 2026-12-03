@@ -81,8 +81,10 @@ def operator_map_edits():
     active: () => active, paused: () => paused, selected: () => selected, clock: () => model.time
   });
 """
+    map_painted = "    fleet?.positionPins();"
     return {hook: binding + hook, order_row: receipt + order_row + "route_evidence:Object.freeze(evidence),",
-            fleet_ready: camera_scene + fleet_ready}
+            fleet_ready: camera_scene + fleet_ready,
+            map_painted: '    window.observeFleetMapCanvas?.(mode === "plan" || !gl ? plan : canvas);\n' + map_painted}
 
 
 def render():

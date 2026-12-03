@@ -19,7 +19,10 @@ window.installFleetCameraDock = function installFleetCameraDock() {
     </header>
     <div class="cameraPicture"><canvas id="fleetCameraPicture" aria-labelledby="fleetCameraName"></canvas><span class="cameraFallback" role="status"></span></div>
     <div class="cameraViewBar">
-      <button id="fleetCameraBack" type="button"><span aria-hidden="true">← </span>Back to map</button>
+      <button id="fleetCameraBack" type="button" aria-label="Return to factory map" title="Return to factory map">
+        <canvas id="fleetCameraMapPreview" width="192" height="108" aria-hidden="true"></canvas>
+        <span class="cameraMapCaption"><span aria-hidden="true">←</span> Map</span>
+      </button>
       <div id="fleetCameraVehicles" role="group" aria-label="Choose a vehicle camera"></div>
     </div>
   </section>`;
@@ -31,11 +34,13 @@ window.installFleetCameraDock = function installFleetCameraDock() {
   const picture = dock.querySelector("#fleetCameraPicture");
   const header = dock.querySelector("#fleetCameraName");
   const back = dock.querySelector("#fleetCameraBack");
+  const overhead = dock.querySelector("#fleetCameraMapPreview");
   const switcher = dock.querySelector("#fleetCameraVehicles");
   const switches = new Map();
   const tiles = new Map();
   const covered = new Set();
   let viewed = "", opener = null, timer, visible = false;
+  let mapSampleAt = -Infinity, frozenMap = "";
   const movingCount = document.getElementById("shiftMoving");
   function text(node, value) {
     if (node.textContent !== value) node.textContent = value;
@@ -56,6 +61,9 @@ window.installFleetCameraDock = function installFleetCameraDock() {
       viewer.hidden = false;
       browse.setAttribute("aria-expanded", "true");
       dock.dataset.view = "camera";
+      mapSampleAt = -Infinity;
+      frozenMap = "";
+      overhead.dataset.mapStatus = "pending";
     }
     viewed = id;
     dock.dataset.vehicle = id;
@@ -160,6 +168,18 @@ window.installFleetCameraDock = function installFleetCameraDock() {
       }
     }
     if (viewed) {
+      const timestamp = performance.now();
+      const mapView = paused ? [scene?.selected(), document.getElementById("fleetSection")?.value,
+        document.getElementById("diagram").hidden, map.clientWidth, map.clientHeight].join("/") : "";
+      if (timestamp - mapSampleAt >= 250 && (!paused || mapView !== frozenMap || overhead.dataset.mapStatus !== "ready")) {
+        mapSampleAt = timestamp;
+        frozenMap = mapView;
+        try {
+          if (!window.renderFleetMapThumbnail?.(overhead)) overhead.dataset.mapStatus = "unavailable";
+        } catch {
+          overhead.dataset.mapStatus = "unavailable";
+        }
+      }
       const rect = picture.getBoundingClientRect();
       const scale = Math.min(devicePixelRatio || 1, 960 / Math.max(1,rect.width), 540 / Math.max(1,rect.height));
       const width = Math.max(1, Math.round(rect.width * scale));

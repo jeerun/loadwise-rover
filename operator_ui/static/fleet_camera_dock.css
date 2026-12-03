@@ -60,8 +60,15 @@
   #fleetCameraName { font-size: clamp(16px,1.3vw,21px); letter-spacing: -.025em; }
   #fleetCameras .cameraViewHead div span { color: #b4c7d1; }
   #fleetCameras #fleetCameraBack {
-    flex-shrink: 0; padding: 7px 11px; min-height: 36px; color: #e9f5f2; border-radius: 4px;
-    background: #233b46; border: 1px solid #668b91; font-weight: 650;
+    position: relative; flex: 0 0 96px; height: 54px; overflow: hidden; padding: 0; color: #e9f5f2;
+    border-radius: 4px; background: #233b46; border: 1px solid #668b91; font-weight: 650;
+  }
+  #fleetCameras #fleetCameraBack:hover { border-color: #a4eadc; }
+  .deliveryEdition #map #fleetCameraMapPreview:not([data-map-status=ready]) { visibility: hidden; }
+  #fleetCameras .cameraMapCaption {
+    position: absolute; left: 3px; bottom: 3px; display: flex; align-items: center; gap: 5px;
+    padding: 2px 5px; background: #0d1b24ec; color: #ecfaf7; border-radius: 3px;
+    font-size: 11px; line-height: 1.15; white-space: nowrap;
   }
   #fleetCameras .cameraViewBar {
     display: flex; align-items: stretch; gap: 7px; background: #152330; padding: 7px;

@@ -67,7 +67,7 @@ node isaac_bridge/export_square_factory_stage.mjs .venv/Scripts/python.exe "C:/P
 
 Before sending a delivery, select **Pickup** or **Receiver** below the destination field to inspect that section of the factory. The mint circle marks the departure station, and the orange square marks the destination. **Fit map** returns to the whole factory. **Send delivery** submits the order.
 
-On desktop, the vehicle camera previews show the moving robots from their own forward-facing viewpoints. Select a preview to enlarge it, use the vehicle controls below the image to switch to another robot, and return to the map to resume the overview. Parked robots can also be inspected. These are browser-rendered views of the current simulated shift. QNX route decisions are available in the map's **ETA & QNX** panel.
+On desktop, the vehicle camera previews show the moving robots from their own forward-facing viewpoints. Select a preview to enlarge it. In the strip below the image, select a vehicle to switch cameras or select the **Map** thumbnail to return to the same part of the factory. Parked robots can also be inspected. These are browser-rendered views of the current simulated shift. QNX route decisions are available in the map's **ETA & QNX** panel.
 
 For the operator desk, the UI owner edits `operator_ui/static/pallet_orders.js` and `pallet_orders.css` and runs `python -m operator_ui.export_fleet_orders`. The edition shares fleet simulation, cargo definitions and native route records with the filmed desk. Integration runs `node operator_ui/check_pallet_quick.mjs --check` and stages the online build with `python -m scripts.stage_judge_site`. [Operator desk](../submission/Fleet-Orders.html)
 

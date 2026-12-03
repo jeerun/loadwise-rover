@@ -16,6 +16,41 @@
   const frames = new WeakMap();
   const localShadows = new Map();
   let lastShadowClock = -Infinity;
+  let mapSurface;
+  let mapFrame = 0;
+
+  // The ordinary map renderer owns the orbit and plan canvases. Orbit
+  // preserves its framebuffer. Keep a reference after a finished map draw
+  // and copy pixels only when a visible camera switcher requests them.
+  window.observeFleetMapCanvas = source => {
+    mapSurface = source;
+    mapFrame++;
+  };
+
+  window.renderFleetMapThumbnail = canvas => {
+    if (document.hidden) return false;
+    const plan = document.getElementById("diagram");
+    const source = mapSurface && !mapSurface.hidden ? mapSurface :
+      (plan && !plan.hidden ? plan : document.getElementById("world"));
+    const ctx = canvas.getContext("2d", {alpha: false});
+    if (!ctx || !source?.width || !source.height || !canvas.width || !canvas.height) {
+      canvas.dataset.mapStatus = canvas.dataset.cameraStatus = "unavailable";
+      delete canvas.dataset.mapSource;
+      delete canvas.dataset.mapSample;
+      return false;
+    }
+    const scale = Math.min(canvas.width / source.width, canvas.height / source.height);
+    const w = Math.round(source.width * scale), h = Math.round(source.height * scale);
+    const x = Math.floor((canvas.width - w) / 2), y = Math.floor((canvas.height - h) / 2);
+    ctx.fillStyle = "#31453d";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(source, x, y, w, h);
+    canvas.dataset.mapSource = source.id;
+    canvas.dataset.mapSample = JSON.stringify({source: source.id, width: source.width, height: source.height,
+      dest: [x, y, w, h], frame: mapFrame});
+    canvas.dataset.mapStatus = canvas.dataset.cameraStatus = "ready";
+    return true;
+  };
 
   function start(T) {
     if (renderer || contextUnavailable) return;
