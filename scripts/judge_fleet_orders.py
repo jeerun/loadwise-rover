@@ -4,6 +4,8 @@ import gzip
 import hashlib
 import json
 from pathlib import Path
+import shutil
+import subprocess
 import zlib
 
 
@@ -56,6 +58,17 @@ def register_extension(extension, *, path=None):
     small_blocks = zlib.compressobj(level=9, wbits=16 + zlib.MAX_WBITS, memLevel=6)
     zipped = min(gzip.compress(extension, compresslevel=9, mtime=0),
                  small_blocks.compress(extension) + small_blocks.flush(), key=len)
+    # Registration may use libdeflate for mixed source and JPEG data. Builds
+    # and offline checks only read the verified, committed gzip member.
+    encoder = shutil.which("libdeflate-gzip")
+    if encoder:
+        candidate = subprocess.run([encoder, "-12", "-c"], input=extension,
+                                   stdout=subprocess.PIPE, check=True).stdout
+        if len(candidate) < len(zipped):
+            if (candidate[:8] != b"\x1f\x8b\x08\x00" + bytes(4)
+                    or gzip.decompress(candidate) != extension):
+                raise ValueError("Unexpected gzip output from libdeflate")
+            zipped = candidate
     zipped = zipped[:9] + b"\xff" + zipped[10:]
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(zipped)

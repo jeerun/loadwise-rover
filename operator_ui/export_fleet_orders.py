@@ -83,8 +83,34 @@ def operator_map_edits():
   });
 """
     map_painted = "    fleet?.positionPins();"
+    map_start = """  function render(){
+    if($("pilot")?.open||!area.clientWidth)return;
+    rail?.sync(fleet?.active);"""
+    budget_covered_map = """
+    // The onboard viewer covers the map except for its 4 Hz return thumbnail.
+    // The fleet still advances and synchronizes its rigs on every animation frame.
+    if (fleet?.active && $("fleetCameras")?.dataset.view === "camera") {
+      const now = performance.now();
+      if (now - lastCoveredMapPaint < 200) return;
+      lastCoveredMapPaint = now;
+    } else {
+      lastCoveredMapPaint = -Infinity;
+    }"""
+    map_resize = "gl.setSize(area.clientWidth,area.clientHeight,false);gl.render(world,camera());"
+    size_if_changed = """const w = area.clientWidth, h = area.clientHeight, ratio = gl.getPixelRatio();
+      if (canvas.width !== Math.floor(w * ratio) || canvas.height !== Math.floor(h * ratio)) {
+        gl.setSize(w, h, false);
+      }
+      gl.render(world,camera());"""
+    stage_ready = "for(const a of model.actors.values())makeRig(a);world.add(stage);"
+    workshop_lighting = """const finishWorkshop = () => installFleetWorkshopLighting(T, world, rigs);
+      if (typeof installFleetWorkshopLighting === "function") finishWorkshop();
+      else window.addEventListener("loadwise:workshop-ready", finishWorkshop, {once:true});"""
     return {hook: binding + hook, order_row: receipt + order_row + "route_evidence:Object.freeze(evidence),",
             fleet_ready: camera_scene + fleet_ready,
+            map_start: "  let lastCoveredMapPaint = -Infinity;\n" + map_start + budget_covered_map,
+            map_resize: size_if_changed,
+            stage_ready: stage_ready + workshop_lighting,
             map_painted: '    window.observeFleetMapCanvas?.(mode === "plan" || !gl ? plan : canvas);\n' + map_painted}
 
 
@@ -125,7 +151,7 @@ def render():
                                     "factory_berth_release.js", "factory_conveyor_control.js", "factory_rail_control.js",
                                     "factory_controls.js", "fleet_map_navigation.js", "fleet_route_exchange.js",
                                     "fleet_command_feed.js", "fleet_wire_console.js", "fleet_motion_monitor.js",
-                                    "fleet_vehicle_cameras.js", "fleet_camera_dock.js",
+                                    "fleet_workshop_lighting.js", "fleet_vehicle_cameras.js", "fleet_camera_dock.js",
                                     "pallet_orders.js", "fleet_control_room.js"))
     facts = json.dumps(control_room_facts(data), separators=(",", ":"), allow_nan=False).replace("<", "\\u003c")
     block = (f'<style id="deliveryStyle">{style}\n{brand}</style>\n'

@@ -43,7 +43,7 @@ window.installFleetCameraDock = function installFleetCameraDock() {
   const switches = new Map();
   const tiles = new Map();
   const covered = new Set();
-  let viewed = "", opener = null, timer, visible = false;
+  let viewed = "", opener = null, timer, nextPaint, visible = false;
   let mapSampleAt = -Infinity, frozenMap = "";
   const movingCount = document.getElementById("shiftMoving");
   function text(node, value) {
@@ -144,6 +144,8 @@ window.installFleetCameraDock = function installFleetCameraDock() {
   }
   function refresh() {
     clearTimeout(timer);
+    cancelAnimationFrame(nextPaint);
+    const started = performance.now();
     const active = desktop.matches && document.body.matches('[data-fleet="true"]:not([data-photo="true"])');
     if (!active && viewed) returnToMap(dock.contains(document.activeElement));
     if (!active || !visible || document.hidden) return;
@@ -187,7 +189,7 @@ window.installFleetCameraDock = function installFleetCameraDock() {
         }
       }
       const rect = picture.getBoundingClientRect();
-      const scale = Math.min(devicePixelRatio || 1, 960 / Math.max(1,rect.width), 540 / Math.max(1,rect.height));
+      const scale = Math.min(devicePixelRatio || 1, 1440 / Math.max(1,rect.width), 810 / Math.max(1,rect.height));
       const width = Math.max(1, Math.round(rect.width * scale));
       const height = Math.max(1, Math.round(rect.height * scale));
       if (picture.width !== width || picture.height !== height) {
@@ -198,7 +200,14 @@ window.installFleetCameraDock = function installFleetCameraDock() {
       views.push({vehicle:viewed, canvas:picture});
     }
     const ready = render(views, paused);
-    timer = setTimeout(refresh, !ready ? 900 : paused || !views.length ? 350 : viewed ? 100 : 170);
+    if (ready && viewed && !paused) {
+      // Target film cadence for the one open lens. Align the draw with a paint
+      // and charge the previous render against the interval on slower GPUs.
+      const remaining = 1000 / 24 - (performance.now() - started);
+      timer = setTimeout(() => { nextPaint = requestAnimationFrame(refresh); }, Math.max(0, remaining));
+    } else {
+      timer = setTimeout(refresh, !ready ? 900 : paused || !views.length ? 350 : 170);
+    }
   }
   browse.onclick = () => selectCamera(window.fleetVehicleCameraScene?.()?.selected() || document.getElementById("fleetVehicle").value, browse);
   back.onclick = () => { returnToMap(true); refresh(); };

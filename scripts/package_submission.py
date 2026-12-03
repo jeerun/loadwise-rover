@@ -637,6 +637,8 @@ def expanded_assets(archive,prefix=""):
             studio_code+=("operator_ui/static/factory_entry.html",)
         if b"fleet_shift_log.js" in archive.read(prefix+"operator_ui/export_fleet_orders.py"):
             studio_code+=("operator_ui/static/fleet_shift_log.js",)
+        if b"fleet_workshop_lighting.js" in archive.read(prefix+"operator_ui/export_fleet_orders.py"):
+            studio_code+=("operator_ui/static/fleet_workshop_lighting.js",)
         if b"fleet_vehicle_cameras.js" in archive.read(prefix+"operator_ui/export_fleet_orders.py"):
             studio_code+=("operator_ui/static/fleet_vehicle_cameras.js", "operator_ui/static/fleet_camera_dock.js",
                           "operator_ui/static/fleet_camera_dock.css", "operator_ui/check_fleet_cameras.mjs")
