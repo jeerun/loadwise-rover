@@ -480,6 +480,7 @@ jobs:
           node operator_ui/check_map_workspace.mjs --check
           node operator_ui/check_fleet_cameras.mjs --check
           node operator_ui/check_map_handoffs.mjs --check
+          python -m operator_ui.check_fleet_motion_capture --check
           node operator_ui/check_fleet_route_exchange.mjs
           node operator_ui/check_factory_surface.mjs --check
           python -m scripts.check_public_release --history

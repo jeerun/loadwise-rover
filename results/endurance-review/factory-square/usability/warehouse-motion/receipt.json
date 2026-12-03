@@ -1,0 +1,728 @@
+{
+  "schema": "loadwise-warehouse-motion/1",
+  "before": {
+    "html_sha256": "a52cb89d3cf0c69eef93efb34da5b8dd48315f49dd225bc3fb05880e6b91adb9",
+    "browser": "Chrome/158.0.8127.91",
+    "gpu": {
+      "api": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "vendor": "Google Inc. (NVIDIA)",
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "unmasked": true
+    },
+    "browser_viewport": [
+      1600,
+      1000
+    ],
+    "front_resolution": {
+      "buffer": [
+        812,
+        540
+      ],
+      "display": [
+        1202,
+        799
+      ]
+    },
+    "metrics": {
+      "front_parked": {
+        "wall_s": 2.8052000000059607,
+        "raf_count": 403,
+        "raf_fps": 143.6617709964151,
+        "raf_median_ms": 7.099999999999454,
+        "raf_p95_ms": 7.200000000000728,
+        "front_frames": 27,
+        "front_interval_s": 2.721,
+        "front_observed_fps": 9.555310547592796,
+        "front_p95_ms": 108.69999999999982
+      },
+      "map_lifting_and_departing_while_recording": {
+        "wall_s": 2.8031,
+        "raf_count": 320,
+        "raf_fps": 114.15932360600763,
+        "raf_median_ms": 7.100000000000364,
+        "raf_p95_ms": 7.299999999999272,
+        "map_paint_count": 321,
+        "map_paint_fps": 114.01289770832696,
+        "map_median_gap_ms": 7,
+        "map_p95_gap_ms": 9.400000005960464
+      },
+      "front_moving_while_recording": {
+        "wall_s": 2.8027999999940403,
+        "raf_count": 399,
+        "raf_fps": 142.35764235794505,
+        "raf_median_ms": 7.100000000000364,
+        "raf_p95_ms": 7.200000000000728,
+        "front_frames": 27,
+        "front_interval_s": 2.731299999999999,
+        "front_observed_fps": 9.519276534983344,
+        "front_p95_ms": 113.70000000000073
+      }
+    },
+    "optics": {
+      "horizontal_fov_deg": 100,
+      "vertical_fov_deg": 76.7968511031414,
+      "aspect": 1.5037037037037038,
+      "tire_shades": [],
+      "roof_in_front_draw": null,
+      "roof_after_return": null
+    },
+    "errors": {
+      "javascript": [],
+      "console": [],
+      "webgl": []
+    }
+  },
+  "after": {
+    "html_sha256": "9c05b1c744a25503022dee9ff244c2a3d975e270ab3fe7b74ee8bd1ee7a4ea55",
+    "browser": "Chrome/158.0.8127.91",
+    "gpu": {
+      "api": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "vendor": "Google Inc. (NVIDIA)",
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "unmasked": true
+    },
+    "browser_viewport": [
+      1600,
+      1000
+    ],
+    "front_resolution": {
+      "buffer": [
+        1202,
+        799
+      ],
+      "display": [
+        1202,
+        799
+      ]
+    },
+    "metrics": {
+      "front_parked": {
+        "wall_s": 2.8005999999880786,
+        "raf_count": 425,
+        "raf_fps": 151.75319574441517,
+        "raf_median_ms": 6.399999999999636,
+        "raf_p95_ms": 7.200000000000728,
+        "front_frames": 168,
+        "front_interval_s": 2.7830999999999992,
+        "front_observed_fps": 60.005030361826755,
+        "front_p95_ms": 20.599999999999454
+      },
+      "map_lifting_and_departing_while_recording": {
+        "wall_s": 2.800399999982119,
+        "raf_count": 335,
+        "raf_fps": 119.62576774822848,
+        "raf_median_ms": 6.399999999999636,
+        "raf_p95_ms": 7.200000000000728,
+        "map_paint_count": 335,
+        "map_paint_fps": 119.29849626796519,
+        "map_median_gap_ms": 6.699999988079071,
+        "map_p95_gap_ms": 8.800000011920929
+      },
+      "front_moving_while_recording": {
+        "wall_s": 2.8019999999821192,
+        "raf_count": 427,
+        "raf_fps": 152.3911491801302,
+        "raf_median_ms": 6.300000000001091,
+        "raf_p95_ms": 7.200000000000728,
+        "front_frames": 169,
+        "front_interval_s": 2.7931000000000004,
+        "front_observed_fps": 60.14822240521284,
+        "front_p95_ms": 21
+      }
+    },
+    "optics": {
+      "horizontal_fov_deg": 100.00000000000001,
+      "vertical_fov_deg": 76.77175257888483,
+      "aspect": 1.5043804755944932,
+      "tire_shades": [
+        "carrier",
+        "forklift",
+        "scout",
+        "forklift-2",
+        "carrier-2"
+      ],
+      "roof_in_front_draw": true,
+      "roof_after_return": false
+    },
+    "errors": {
+      "javascript": [],
+      "console": [],
+      "webgl": []
+    }
+  },
+  "source_commits": {
+    "before": "c73560424eb6ffac8741696f3d1055766d0bf16b",
+    "after": "f6a3c9f9ffa2878288c84094600af3b352833642"
+  },
+  "comparison": {
+    "packing-parked": {
+      "before": {
+        "clip": {
+          "x": 384,
+          "y": 50,
+          "width": 1216,
+          "height": 890,
+          "scale": 1
+        },
+        "pose": {
+          "station": "packing",
+          "state": "Ready",
+          "xy": [
+            49.5,
+            16.12
+          ],
+          "heading_rad": 0,
+          "kind": "forklift",
+          "carrying": null,
+          "rendered": {
+            "visible": true,
+            "xy": [
+              49.5,
+              16.12
+            ],
+            "mesh_parts": 234,
+            "load_visible": false,
+            "load_link_xyz_m": [
+              0.6943653675153492,
+              0,
+              -7.180363431613657e-08
+            ],
+            "fork_link_z_m": 0.021999978173390944
+          },
+          "camera": [
+            66.34614469719892,
+            90.98116827470852,
+            43.76305401858457
+          ],
+          "rotation": [
+            0.055701415592787705,
+            0.5024987561403891,
+            0.8575294041551529,
+            0.09505615912517192
+          ],
+          "orthographic": [
+            -1.6612721274608429,
+            1.6612721274608429,
+            -1.2158981853948603,
+            1.2158981853948603
+          ],
+          "projection": "orbit",
+          "front": null
+        }
+      },
+      "after": {
+        "clip": {
+          "x": 384,
+          "y": 50,
+          "width": 1216,
+          "height": 890,
+          "scale": 1
+        },
+        "pose": {
+          "station": "packing",
+          "state": "Ready",
+          "xy": [
+            49.5,
+            16.12
+          ],
+          "heading_rad": 0,
+          "kind": "forklift",
+          "carrying": null,
+          "rendered": {
+            "visible": true,
+            "xy": [
+              49.5,
+              16.12
+            ],
+            "mesh_parts": 234,
+            "load_visible": false,
+            "load_link_xyz_m": [
+              0.6943653675153492,
+              0,
+              -7.180363431613657e-08
+            ],
+            "fork_link_z_m": 0.021999978173390944
+          },
+          "camera": [
+            66.34614469719892,
+            90.98116827470852,
+            43.76305401858457
+          ],
+          "rotation": [
+            0.055701415592787705,
+            0.5024987561403891,
+            0.8575294041551529,
+            0.09505615912517192
+          ],
+          "orthographic": [
+            -1.6612721274608429,
+            1.6612721274608429,
+            -1.2158981853948603,
+            1.2158981853948603
+          ],
+          "projection": "orbit",
+          "front": null
+        }
+      }
+    },
+    "packing-front": {
+      "before": {
+        "clip": {
+          "x": 0,
+          "y": 103,
+          "width": 1202,
+          "height": 799.0625,
+          "scale": 1
+        },
+        "pose": {
+          "station": "packing",
+          "state": "Ready",
+          "xy": [
+            49.5,
+            16.12
+          ],
+          "heading_rad": 0,
+          "kind": "forklift",
+          "carrying": null,
+          "rendered": {
+            "visible": true,
+            "xy": [
+              49.5,
+              16.12
+            ],
+            "mesh_parts": 234,
+            "load_visible": false,
+            "load_link_xyz_m": [
+              0.6943653675153492,
+              0,
+              -7.180363431613657e-08
+            ],
+            "fork_link_z_m": 0.021999978173390944
+          },
+          "camera": [
+            66.34614469719892,
+            90.98116827470852,
+            43.76305401858457
+          ],
+          "rotation": [
+            0.055701415592787705,
+            0.5024987561403891,
+            0.8575294041551529,
+            0.09505615912517192
+          ],
+          "orthographic": [
+            -1.6612721274608426,
+            1.6612721274608426,
+            -0.9562697683696475,
+            0.9562697683696475
+          ],
+          "projection": "orbit",
+          "front": {
+            "eye_m": [
+              49.78,
+              16.12,
+              0.916
+            ],
+            "forward": [
+              0.9781476007338057,
+              0,
+              -0.20791169081775931
+            ],
+            "local_mount_m": [
+              0.28,
+              0,
+              0.916
+            ],
+            "pitch_rad": -0.20943951023931953
+          }
+        }
+      },
+      "after": {
+        "clip": {
+          "x": 0,
+          "y": 103,
+          "width": 1202,
+          "height": 799.0625,
+          "scale": 1
+        },
+        "pose": {
+          "station": "packing",
+          "state": "Ready",
+          "xy": [
+            49.5,
+            16.12
+          ],
+          "heading_rad": 0,
+          "kind": "forklift",
+          "carrying": null,
+          "rendered": {
+            "visible": true,
+            "xy": [
+              49.5,
+              16.12
+            ],
+            "mesh_parts": 234,
+            "load_visible": false,
+            "load_link_xyz_m": [
+              0.6943653675153492,
+              0,
+              -7.180363431613657e-08
+            ],
+            "fork_link_z_m": 0.021999978173390944
+          },
+          "camera": [
+            66.34614469719892,
+            90.98116827470852,
+            43.76305401858457
+          ],
+          "rotation": [
+            0.055701415592787705,
+            0.5024987561403891,
+            0.8575294041551529,
+            0.09505615912517192
+          ],
+          "orthographic": [
+            -1.6612721274608426,
+            1.6612721274608426,
+            -0.9562697683696475,
+            0.9562697683696475
+          ],
+          "projection": "orbit",
+          "front": {
+            "eye_m": [
+              49.78,
+              16.12,
+              0.916
+            ],
+            "forward": [
+              0.9781476007338057,
+              0,
+              -0.20791169081775931
+            ],
+            "local_mount_m": [
+              0.28,
+              0,
+              0.916
+            ],
+            "pitch_rad": -0.20943951023931953
+          }
+        }
+      }
+    }
+  },
+  "files": {
+    "packing-parked-before.jpg": "f75e4068f051d262a7717d7a2664a9bd349466812fc3ba443730e6860129e9e6",
+    "packing-parked-after.jpg": "2b30e7ff8d986603c310beb720569275d9396fe3f25579d54ef9ef0f93a447e2",
+    "packing-front-before.jpg": "46ce1e9ef4a274aaf3e6bac511e61ba0f480d198cdf4de5b8ed0da47c47c58f3",
+    "packing-front-after.jpg": "d59e555e57757369508a1f84ab34f0392d0800df81195948258febe7903b251e",
+    "packing-moving.jpg": "ee91a725ad65ddec3c81990881f18d37640f3ef1d71367f875704e1a38bb5a99",
+    "packing-motion.mp4": "5f6bdfb020adcba1ca4509e9fa00b05f99ce192525c3147bd8dfafd582d35e63"
+  },
+  "presentation": {
+    "html_sha256": "9c05b1c744a25503022dee9ff244c2a3d975e270ab3fe7b74ee8bd1ee7a4ea55",
+    "movie": {
+      "file": "packing-motion.mp4",
+      "sha256": "5f6bdfb020adcba1ca4509e9fa00b05f99ce192525c3147bd8dfafd582d35e63",
+      "bytes": 5532106,
+      "codec": "H.264",
+      "fps": 60,
+      "frames": 906,
+      "duration_s": 15.1,
+      "observed_compositor_s": 15.087542788187664,
+      "captured_compositor_frames": 987,
+      "distinct_compositor_frames_used": 768
+    },
+    "job_samples": [
+      {
+        "label": "pickup started",
+        "sim_s": 4.123699999999994,
+        "rate": 1,
+        "paused": false,
+        "state": "Lifting",
+        "xy": [
+          49.5,
+          16.12
+        ],
+        "heading_rad": 0,
+        "mast_z_m": 0.023089896327274553,
+        "cargo_visible": true,
+        "mass_kg": 33,
+        "handling_progress": 0.029424999999999812,
+        "seq": 99,
+        "run": "square-dispatch-4f26b7cb870805aa",
+        "authority": "RECORDED_QNX",
+        "camera_vehicle": ""
+      },
+      {
+        "label": "lifting",
+        "sim_s": 5.4323999999999755,
+        "rate": 1,
+        "paused": false,
+        "state": "Lifting",
+        "xy": [
+          49.5,
+          16.12
+        ],
+        "heading_rad": 0,
+        "mast_z_m": 0.1464613633888121,
+        "cargo_visible": true,
+        "mass_kg": 33,
+        "handling_progress": 0.35659999999999514,
+        "seq": 99,
+        "run": "square-dispatch-4f26b7cb870805aa",
+        "authority": "RECORDED_QNX",
+        "camera_vehicle": ""
+      },
+      {
+        "label": "toward travel height",
+        "sim_s": 6.937399999999958,
+        "rate": 1,
+        "paused": false,
+        "state": "Lifting",
+        "xy": [
+          49.5,
+          16.12
+        ],
+        "heading_rad": 0,
+        "mast_z_m": 0.37468274436433524,
+        "cargo_visible": true,
+        "mass_kg": 33,
+        "handling_progress": 0.7328499999999907,
+        "seq": 99,
+        "run": "square-dispatch-4f26b7cb870805aa",
+        "authority": "RECORDED_QNX",
+        "camera_vehicle": ""
+      },
+      {
+        "label": "travel started",
+        "sim_s": 8.088399999999938,
+        "rate": 1,
+        "paused": false,
+        "state": "Moving",
+        "xy": [
+          49.5,
+          16.049041000000003
+        ],
+        "heading_rad": -1.5707963267948966,
+        "mast_z_m": 0.44999997817339094,
+        "cargo_visible": true,
+        "mass_kg": 33,
+        "handling_progress": null,
+        "seq": 99,
+        "run": "square-dispatch-4f26b7cb870805aa",
+        "authority": "RECORDED_QNX",
+        "camera_vehicle": ""
+      },
+      {
+        "label": "leaving pickup",
+        "sim_s": 9.439599999999968,
+        "rate": 1,
+        "paused": false,
+        "state": "Moving",
+        "xy": [
+          49.5,
+          14.792424999999973
+        ],
+        "heading_rad": -1.5707963267948966,
+        "mast_z_m": 0.44999997817339094,
+        "cargo_visible": true,
+        "mass_kg": 33,
+        "handling_progress": null,
+        "seq": 99,
+        "run": "square-dispatch-4f26b7cb870805aa",
+        "authority": "RECORDED_QNX",
+        "camera_vehicle": ""
+      },
+      {
+        "label": "opened front camera",
+        "sim_s": 9.48849999999997,
+        "rate": 1,
+        "paused": false,
+        "state": "Moving",
+        "xy": [
+          49.5,
+          14.746947999999971
+        ],
+        "heading_rad": -1.5707963267948966,
+        "mast_z_m": 0.44999997817339094,
+        "cargo_visible": true,
+        "mass_kg": 33,
+        "handling_progress": null,
+        "seq": 99,
+        "run": "square-dispatch-4f26b7cb870805aa",
+        "authority": "RECORDED_QNX",
+        "camera_vehicle": "forklift",
+        "front_sample": {
+          "vehicle": "forklift",
+          "kind": "forklift",
+          "xy_m": [
+            49.5,
+            14.746947999999971
+          ],
+          "heading_rad": -1.5707963267948966,
+          "eye_m": [
+            49.5,
+            14.466947999999972,
+            0.916
+          ],
+          "forward": [
+            2.220446049250313e-16,
+            -0.9781476007338057,
+            -0.20791169081775931
+          ],
+          "local_mount_m": [
+            0.28,
+            0,
+            0.916
+          ],
+          "pitch_rad": -0.20943951023931953,
+          "elapsed_s": 9.48849999999997,
+          "frame": 178
+        }
+      },
+      {
+        "label": "moving front camera",
+        "sim_s": 12.344900000000003,
+        "rate": 1,
+        "paused": false,
+        "state": "Moving",
+        "xy": [
+          49.5,
+          12.090495999999941
+        ],
+        "heading_rad": -1.5707963267948966,
+        "mast_z_m": 0.44999997817339094,
+        "cargo_visible": true,
+        "mass_kg": 33,
+        "handling_progress": null,
+        "seq": 99,
+        "run": "square-dispatch-4f26b7cb870805aa",
+        "authority": "RECORDED_QNX",
+        "camera_vehicle": "forklift",
+        "front_sample": {
+          "vehicle": "forklift",
+          "kind": "forklift",
+          "xy_m": [
+            49.5,
+            12.096912999999939
+          ],
+          "heading_rad": -1.5707963267948966,
+          "eye_m": [
+            49.5,
+            11.81691299999994,
+            0.916
+          ],
+          "forward": [
+            2.220446049250313e-16,
+            -0.9781476007338057,
+            -0.20791169081775931
+          ],
+          "local_mount_m": [
+            0.28,
+            0,
+            0.916
+          ],
+          "pitch_rad": -0.20943951023931953,
+          "elapsed_s": 12.338000000000005,
+          "frame": 349
+        }
+      },
+      {
+        "label": "moving through packing aisle",
+        "sim_s": 17.12199999999999,
+        "rate": 1,
+        "paused": false,
+        "state": "Moving",
+        "xy": [
+          52.702207000000044,
+          10.85
+        ],
+        "heading_rad": 0,
+        "mast_z_m": 0.44999997817339094,
+        "cargo_visible": true,
+        "mass_kg": 33,
+        "handling_progress": null,
+        "seq": 99,
+        "run": "square-dispatch-4f26b7cb870805aa",
+        "authority": "RECORDED_QNX",
+        "camera_vehicle": "forklift",
+        "front_sample": {
+          "vehicle": "forklift",
+          "kind": "forklift",
+          "xy_m": [
+            52.702207000000044,
+            10.85
+          ],
+          "heading_rad": 0,
+          "eye_m": [
+            52.982207000000045,
+            10.85,
+            0.916
+          ],
+          "forward": [
+            0.9781476007338057,
+            0,
+            -0.20791169081775931
+          ],
+          "local_mount_m": [
+            0.28,
+            0,
+            0.916
+          ],
+          "pitch_rad": -0.20943951023931953,
+          "elapsed_s": 17.12199999999999,
+          "frame": 636
+        }
+      },
+      {
+        "label": "end of cut",
+        "sim_s": 18.910500000000088,
+        "rate": 1,
+        "paused": false,
+        "state": "Moving",
+        "xy": [
+          54.36551200000014,
+          10.85
+        ],
+        "heading_rad": 0,
+        "mast_z_m": 0.44999997817339094,
+        "cargo_visible": true,
+        "mass_kg": 33,
+        "handling_progress": null,
+        "seq": 99,
+        "run": "square-dispatch-4f26b7cb870805aa",
+        "authority": "RECORDED_QNX",
+        "camera_vehicle": "forklift",
+        "front_sample": {
+          "vehicle": "forklift",
+          "kind": "forklift",
+          "xy_m": [
+            54.35900200000014,
+            10.85
+          ],
+          "heading_rad": 0,
+          "eye_m": [
+            54.63900200000014,
+            10.85,
+            0.916
+          ],
+          "forward": [
+            0.9781476007338057,
+            0,
+            -0.20791169081775931
+          ],
+          "local_mount_m": [
+            0.28,
+            0,
+            0.916
+          ],
+          "pitch_rad": -0.20943951023931953,
+          "elapsed_s": 18.903500000000086,
+          "frame": 743
+        }
+      }
+    ],
+    "observed_front_displacement_m": 6.233731686305493,
+    "scope": "Browser kinematics of FL1 on the existing route with a modeled 33 kg pallet. QNX route admission is the archived reply, not a new guest run. Frame cadence is observed in this Chrome instance. Encoding resamples actual compositor images on their capture timestamps."
+  }
+}

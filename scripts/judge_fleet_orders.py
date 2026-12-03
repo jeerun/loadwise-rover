@@ -125,6 +125,11 @@ def compact_page(base, application, edits=None, *, register=False):
         b"@MAP_EDITS@": packed_edits,
     }
     wrapper = TEMPLATE.read_text(encoding="utf-8").encode("utf-8")
+    if instruction != b"-":
+        # The loader has no whitespace-sensitive blocks or multiline string
+        # literals. Keep its editable template indented and ship just the lines.
+        # The shared dispatch loader retains its registered representation.
+        wrapper = b"\n".join(line.lstrip(b" ") for line in wrapper.split(b"\n"))
     for key, value in values.items():
         if wrapper.count(key) != 1:
             raise ValueError("Invalid public delivery template")

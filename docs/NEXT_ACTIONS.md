@@ -1,5 +1,7 @@
 # Next executable work
 
+The matched warehouse camera run covers desktop Chrome on an RTX 5080. Use the same Packing D departure on an integrated-GPU laptop for the next graphics comparison. Record delivered camera updates, gaps and actual drawing-buffer size. [Workstation baseline and film](../results/endurance-review/factory-square/usability/warehouse-motion/)
+
 For a first-time operator, send one pallet to Shipping F and one to Packing D. From the expanded map or a front camera, place one load and leave the other aboard. Compare the two orders in **Save shift log**. The automated handoff check can be repeated with `node operator_ui/check_map_handoffs.mjs PYTHON CHROME`. A first-time operator on a physical phone remains the next usability check. [Commands and captures](TEAM_ONBOARDING.md)
 
 ## Land the integration line on main
