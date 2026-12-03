@@ -1,0 +1,60 @@
+{
+  "schema": "loadwise-map-telemetry/1",
+  "scope": "Chromium on a workstation with desktop and touch-emulated viewports. The browser shift clock is paused at each photograph.",
+  "application_sha256": "1df5ebc2c72b79d933db6698e742514f4a6ef7c6d1e730b6f74e03f3b343d912",
+  "views": {
+    "desktop": {
+      "file": "desktop.jpg",
+      "sha256": "a1dabe283a66027fe7ee65d8dcc7ea11baa586946d987d04f3c5356069ba3376",
+      "viewport": [
+        1440,
+        900
+      ],
+      "touch_emulation": false,
+      "selected_vehicle": "forklift",
+      "order": 1,
+      "simulated_time_s": 23.930199999999942,
+      "sample_time_s": 23.930199999999942,
+      "scheduled_arrival_s": 40.707883870967734,
+      "eta_s": 16.777683870967792,
+      "eta_readout": "16.8 s",
+      "trace_points": 18,
+      "command": {
+        "mode": "RECORDED_QNX",
+        "sequence": 99,
+        "run_id": "square-dispatch-4f26b7cb870805aa",
+        "decision": "ADMIT",
+        "vehicle": "forklift",
+        "from": "packing",
+        "to": "shipping"
+      }
+    },
+    "phone": {
+      "file": "phone.jpg",
+      "sha256": "f778f5e2de3eaa4f2fcc022bab539be98f226926838f2f7ba1e750add3fec731",
+      "viewport": [
+        390,
+        844
+      ],
+      "touch_emulation": true,
+      "selected_vehicle": "forklift",
+      "order": 1,
+      "simulated_time_s": 10.851799999999942,
+      "sample_time_s": 10.851799999999942,
+      "scheduled_arrival_s": 40.224583870967734,
+      "eta_s": 29.372783870967794,
+      "eta_readout": "29.4 s",
+      "trace_points": 38,
+      "command": {
+        "mode": "RECORDED_QNX",
+        "sequence": 99,
+        "run_id": "square-dispatch-4f26b7cb870805aa",
+        "decision": "ADMIT",
+        "vehicle": "forklift",
+        "from": "packing",
+        "to": "shipping"
+      }
+    }
+  },
+  "browser": "Chrome/158.0.8127.91"
+}

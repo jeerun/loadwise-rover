@@ -1,6 +1,6 @@
 {
   "schema": "loadwise-aisle-body-visibility/1",
-  "page_sha256": "24efba899f9bb9227014885823b8a16f85c4ce614151691a15f6c52965ef5191",
+  "page_sha256": "1df5ebc2c72b79d933db6698e742514f4a6ef7c6d1e730b6f74e03f3b343d912",
   "source": "submission/Fleet-Orders.html",
   "views": {
     "desktop": {
@@ -48,7 +48,7 @@
             "routeRun": "",
             "camera": "start",
             "reversing": "false",
-            "cinemaFrames": "4",
+            "cinemaFrames": "3",
             "onboardOptics": "false",
             "onboardStations": "",
             "sceneDepth": "true",
@@ -91,12 +91,12 @@
           }
         },
         "gate": {
-          "body_pixels": 159662,
+          "body_pixels": 159623,
           "unstable_pixels": 0,
           "outside_mesh_pixels": 0,
-          "central_body_pixels": 72453,
-          "scene_color_bins": 255,
-          "unobstructed_samples": 2489,
+          "central_body_pixels": 72431,
+          "scene_color_bins": 250,
+          "unobstructed_samples": 2487,
           "bbox": [
             393,
             114,
@@ -106,7 +106,7 @@
           "redraw_attempts": 1,
           "occlusion": {
             "buried_body_pixels": 0,
-            "without_floor_depth": 17371
+            "without_floor_depth": 17346
           },
           "visible_links": 9,
           "link_count": 9,
@@ -118,7 +118,7 @@
           "pose": {
             "stickPresent": "true",
             "stickButtons": "false",
-            "x": "41.910",
+            "x": "41.907",
             "y": "1.500",
             "speed": "1.200",
             "steering": "0.0000",
@@ -167,7 +167,7 @@
               -7.000536091141188e-15,
               1,
               0,
-              41.909868745833435,
+              41.90746655138898,
               1.5,
               -3.234972222295231e-9,
               1
@@ -178,8 +178,8 @@
           "body_pixels": 162555,
           "unstable_pixels": 0,
           "outside_mesh_pixels": 0,
-          "central_body_pixels": 63999,
-          "scene_color_bins": 219,
+          "central_body_pixels": 63995,
+          "scene_color_bins": 220,
           "unobstructed_samples": 2516,
           "bbox": [
             374,
@@ -212,7 +212,7 @@
             "routeRun": "square-dispatch-4f26b7cb870805aa",
             "camera": "dock",
             "reversing": "false",
-            "cinemaFrames": "1139",
+            "cinemaFrames": "1147",
             "onboardOptics": "false",
             "onboardStations": "",
             "sceneDepth": "true",
@@ -247,7 +247,7 @@
               -7.000536091141188e-15,
               1,
               0,
-              46.25513792756093,
+              46.255142390340225,
               1.5,
               -3.234972222295231e-9,
               1
@@ -255,16 +255,16 @@
           }
         },
         "reverse": {
-          "body_pixels": 254217,
+          "body_pixels": 253617,
           "unstable_pixels": 0,
           "outside_mesh_pixels": 0,
-          "central_body_pixels": 64825,
-          "scene_color_bins": 274,
-          "unobstructed_samples": 3345,
+          "central_body_pixels": 64855,
+          "scene_color_bins": 276,
+          "unobstructed_samples": 3356,
           "bbox": [
             434,
-            125,
-            1257,
+            126,
+            1255,
             899
           ],
           "redraw_attempts": 1,
@@ -278,7 +278,7 @@
           "pose": {
             "stickPresent": "true",
             "stickButtons": "false",
-            "x": "43.018",
+            "x": "43.015",
             "y": "1.500",
             "speed": "-0.800",
             "steering": "0.0000",
@@ -292,7 +292,7 @@
             "routeRun": "square-dispatch-4f26b7cb870805aa",
             "camera": "gate",
             "reversing": "true",
-            "cinemaFrames": "1780",
+            "cinemaFrames": "1784",
             "onboardOptics": "false",
             "onboardStations": "",
             "sceneDepth": "true",
@@ -327,7 +327,7 @@
               -7.000536091141188e-15,
               1,
               0,
-              43.01780864006054,
+              43.01532355283993,
               1.5,
               -3.234972222295231e-9,
               1
@@ -335,12 +335,12 @@
           }
         },
         "dispatch": {
-          "body_pixels": 176106,
+          "body_pixels": 176157,
           "unstable_pixels": 0,
           "outside_mesh_pixels": 0,
-          "central_body_pixels": 61459,
-          "scene_color_bins": 245,
-          "unobstructed_samples": 2727,
+          "central_body_pixels": 61447,
+          "scene_color_bins": 244,
+          "unobstructed_samples": 2734,
           "bbox": [
             359,
             147,
@@ -370,86 +370,6 @@
             "routeSeq": "59",
             "routeAuthority": "RECORDED_QNX",
             "routeRun": "square-dispatch-4f26b7cb870805aa",
-            "camera": "start",
-            "reversing": "false",
-            "cinemaFrames": "2626",
-            "onboardOptics": "false",
-            "onboardStations": "",
-            "sceneDepth": "true",
-            "shopLighting": "true",
-            "subjectSurface": "true"
-          },
-          "follow": {
-            "mode": "floor"
-          },
-          "camera": {
-            "eye": [
-              41.91,
-              0.29,
-              0.66
-            ],
-            "axis": [
-              -0.8826089223153369,
-              0.4601636261644072,
-              -0.09618174153436398
-            ],
-            "vertical_fov_deg": 28.754064379470325,
-            "base_world": [
-              1,
-              7.21535512926815e-31,
-              1.5790503222791271e-10,
-              0,
-              -1.1054205986198284e-24,
-              1,
-              7.000536091141188e-15,
-              0,
-              -1.5790503222791271e-10,
-              -7.000536091141188e-15,
-              1,
-              0,
-              39.644823965453135,
-              1.5,
-              -3.234972222295231e-9,
-              1
-            ]
-          }
-        },
-        "restart": {
-          "body_pixels": 168761,
-          "unstable_pixels": 0,
-          "outside_mesh_pixels": 0,
-          "central_body_pixels": 61978,
-          "scene_color_bins": 238,
-          "unobstructed_samples": 2627,
-          "bbox": [
-            367,
-            149,
-            1037,
-            815
-          ],
-          "redraw_attempts": 1,
-          "visible_links": 9,
-          "link_count": 9,
-          "width": 1440,
-          "height": 900,
-          "dpr": 1,
-          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
-          "depth_writes": true,
-          "pose": {
-            "stickPresent": "true",
-            "stickButtons": "false",
-            "x": "39.600",
-            "y": "1.500",
-            "speed": "0.000",
-            "steering": "0.0000",
-            "heading": "0.0000",
-            "complete": "false",
-            "blocked": "false",
-            "mission": "ready",
-            "route": "",
-            "routeSeq": "0",
-            "routeAuthority": "",
-            "routeRun": "",
             "camera": "start",
             "reversing": "false",
             "cinemaFrames": "2629",
@@ -487,7 +407,87 @@
               -7.000536091141188e-15,
               1,
               0,
-              39.6,
+              39.64505668897679,
+              1.5,
+              -3.234972222295231e-9,
+              1
+            ]
+          }
+        },
+        "restart": {
+          "body_pixels": 176156,
+          "unstable_pixels": 0,
+          "outside_mesh_pixels": 0,
+          "central_body_pixels": 61447,
+          "scene_color_bins": 244,
+          "unobstructed_samples": 2734,
+          "bbox": [
+            359,
+            147,
+            1043,
+            825
+          ],
+          "redraw_attempts": 1,
+          "visible_links": 9,
+          "link_count": 9,
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "depth_writes": true,
+          "pose": {
+            "stickPresent": "true",
+            "stickButtons": "false",
+            "x": "39.600",
+            "y": "1.500",
+            "speed": "0.000",
+            "steering": "0.0000",
+            "heading": "0.0000",
+            "complete": "false",
+            "blocked": "false",
+            "mission": "ready",
+            "route": "",
+            "routeSeq": "0",
+            "routeAuthority": "",
+            "routeRun": "",
+            "camera": "start",
+            "reversing": "false",
+            "cinemaFrames": "2632",
+            "onboardOptics": "false",
+            "onboardStations": "",
+            "sceneDepth": "true",
+            "shopLighting": "true",
+            "subjectSurface": "true"
+          },
+          "follow": {
+            "mode": "floor"
+          },
+          "camera": {
+            "eye": [
+              41.91,
+              0.29,
+              0.66
+            ],
+            "axis": [
+              -0.8826089223153369,
+              0.4601636261644072,
+              -0.09618174153436398
+            ],
+            "vertical_fov_deg": 28.754064379470325,
+            "base_world": [
+              1,
+              7.21535512926815e-31,
+              1.5790503222791271e-10,
+              0,
+              -1.1054205986198284e-24,
+              1,
+              7.000536091141188e-15,
+              0,
+              -1.5790503222791271e-10,
+              -7.000536091141188e-15,
+              1,
+              0,
+              39.64505668897679,
               1.5,
               -3.234972222295231e-9,
               1
@@ -705,10 +705,10 @@
           }
         },
         "gate": {
-          "body_pixels": 51702,
+          "body_pixels": 51668,
           "unstable_pixels": 0,
           "outside_mesh_pixels": 0,
-          "central_body_pixels": 30227,
+          "central_body_pixels": 30205,
           "scene_color_bins": 198,
           "unobstructed_samples": 809,
           "bbox": [
@@ -727,7 +727,7 @@
           "pose": {
             "stickPresent": "true",
             "stickButtons": "false",
-            "x": "42.096",
+            "x": "42.053",
             "y": "1.500",
             "speed": "1.200",
             "steering": "0.0000",
@@ -751,34 +751,34 @@
           "follow": {
             "mode": "follow",
             "eye_m": [
-              39.54610592500011,
+              39.5026638875001,
               1,
               1.44
             ],
             "aim_m": [
-              43.04792410681829,
+              43.00448206931828,
               1.5,
               0.42
             ],
             "heading_rad": 0,
             "reverse_blend": 0,
             "subject_uv": [
-              0.46876136507981636,
-              0.5755699105598852
+              0.46876136507981647,
+              0.5755699105598854
             ],
             "road_uv": [
-              0.517506029357701,
-              0.5304425956548842
+              0.5175060293577011,
+              0.5304425956548846
             ],
             "road_m": [
-              43.94610592500011,
+              43.9026638875001,
               1.5,
               0.02
             ]
           },
           "camera": {
             "eye": [
-              39.54610592500011,
+              39.5026638875001,
               1,
               1.44
             ],
@@ -801,7 +801,7 @@
               -7.000536091141188e-15,
               1,
               0,
-              42.09610592500011,
+              42.052663887500096,
               1.5,
               -3.234972222295231e-9,
               1
@@ -809,10 +809,10 @@
           }
         },
         "shipping": {
-          "body_pixels": 51318,
+          "body_pixels": 51316,
           "unstable_pixels": 0,
           "outside_mesh_pixels": 0,
-          "central_body_pixels": 32300,
+          "central_body_pixels": 32299,
           "scene_color_bins": 172,
           "unobstructed_samples": 801,
           "bbox": [
@@ -855,34 +855,34 @@
           "follow": {
             "mode": "follow",
             "eye_m": [
-              43.704871344163344,
+              43.705147649410236,
               1,
               1.44
             ],
             "aim_m": [
-              47.024871344163344,
+              47.025147649410236,
               1.5,
               0.42
             ],
             "heading_rad": 0,
             "reverse_blend": 0,
             "subject_uv": [
-              0.47340852541318174,
-              0.5608200700848698
+              0.473408525413182,
+              0.560820070084869
             ],
             "road_uv": [
-              0.522175536333694,
-              0.515947113069679
+              0.5221755363336941,
+              0.5159471130696787
             ],
             "road_m": [
-              48.10487134416334,
+              48.105147649410235,
               1.5,
               0.02
             ]
           },
           "camera": {
             "eye": [
-              43.704871344163344,
+              43.705147649410236,
               1,
               1.44
             ],
@@ -905,7 +905,7 @@
               -7.000536091141188e-15,
               1,
               0,
-              46.25487134416334,
+              46.25514764941023,
               1.5,
               -3.234972222295231e-9,
               1
@@ -913,12 +913,12 @@
           }
         },
         "reverse": {
-          "body_pixels": 43403,
+          "body_pixels": 43418,
           "unstable_pixels": 0,
           "outside_mesh_pixels": 0,
-          "central_body_pixels": 28763,
-          "scene_color_bins": 174,
-          "unobstructed_samples": 684,
+          "central_body_pixels": 28776,
+          "scene_color_bins": 167,
+          "unobstructed_samples": 682,
           "bbox": [
             640,
             142,
@@ -935,7 +935,7 @@
           "pose": {
             "stickPresent": "true",
             "stickButtons": "false",
-            "x": "43.301",
+            "x": "43.274",
             "y": "1.500",
             "speed": "-0.800",
             "steering": "0.0000",
@@ -959,41 +959,41 @@
           "follow": {
             "mode": "follow",
             "eye_m": [
-              40.53117361366563,
+              40.50406233499216,
               1,
-              1.5399993093171513
+              1.5399993872354645
             ],
             "aim_m": [
-              42.57118245440609,
+              42.54407017837822,
               1.5,
-              0.2400012432291276
+              0.24000110297616395
             ],
             "heading_rad": 0,
-            "reverse_blend": 0.9999930931715133,
+            "reverse_blend": 0.9999938723546447,
             "subject_uv": [
-              0.5377848056920956,
-              0.299190395106541
+              0.5377848835712724,
+              0.2991901029336261
             ],
             "road_uv": [
-              0.4860425800298391,
-              0.6277172894163832
+              0.4860426493182964,
+              0.6277169759645601
             ],
             "road_m": [
-              42.35117209416336,
+              42.32406098691018,
               1.5,
               0.02
             ]
           },
           "camera": {
             "eye": [
-              40.53117361366563,
+              40.50406233499216,
               1,
-              1.5399993093171513
+              1.5399993872354645
             ],
             "axis": [
-              0.8258650321435346,
-              0.20241702282127616,
-              -0.5262834764219088
+              0.8258648653795295,
+              0.2024170809090463,
+              -0.5262837157730725
             ],
             "vertical_fov_deg": 52,
             "base_world": [
@@ -1009,7 +1009,7 @@
               -7.000536091141188e-15,
               1,
               0,
-              43.30117209416336,
+              43.274060986910186,
               1.5,
               -3.234972222295231e-9,
               1
@@ -1017,11 +1017,11 @@
           }
         },
         "dispatch": {
-          "body_pixels": 43452,
+          "body_pixels": 43454,
           "unstable_pixels": 0,
           "outside_mesh_pixels": 0,
-          "central_body_pixels": 28756,
-          "scene_color_bins": 153,
+          "central_body_pixels": 28757,
+          "scene_color_bins": 154,
           "unobstructed_samples": 687,
           "bbox": [
             640,
@@ -1063,34 +1063,34 @@
           "follow": {
             "mode": "follow",
             "eye_m": [
-              36.874942618280336,
+              36.87502797951047,
               1,
               1.5399999999999914
             ],
             "aim_m": [
-              38.91494261828045,
+              38.91502797951058,
               1.5,
-              0.2400000000000156
+              0.24000000000001528
             ],
             "heading_rad": 0,
-            "reverse_blend": 0.9999999999999134,
+            "reverse_blend": 0.9999999999999151,
             "subject_uv": [
-              0.5377854960306793,
-              0.2991878052232697
+              0.5377854960306794,
+              0.2991878052232695
             ],
             "road_uv": [
               0.48604319421758696,
-              0.627714510914967
+              0.6277145109149672
             ],
             "road_m": [
-              38.694942618280315,
+              38.69502797951045,
               1.5,
               0.02
             ]
           },
           "camera": {
             "eye": [
-              36.874942618280336,
+              36.87502797951047,
               1,
               1.5399999999999914
             ],
@@ -1113,7 +1113,7 @@
               -7.000536091141188e-15,
               1,
               0,
-              39.64494261828032,
+              39.64502797951045,
               1.5,
               -3.234972222295231e-9,
               1
@@ -1121,17 +1121,17 @@
           }
         },
         "steering": {
-          "body_pixels": 53734,
+          "body_pixels": 53746,
           "unstable_pixels": 0,
           "outside_mesh_pixels": 0,
-          "central_body_pixels": 33109,
-          "scene_color_bins": 173,
-          "unobstructed_samples": 832,
+          "central_body_pixels": 33162,
+          "scene_color_bins": 165,
+          "unobstructed_samples": 835,
           "bbox": [
-            522,
-            385,
+            523,
+            384,
             809,
-            743
+            742
           ],
           "redraw_attempts": 1,
           "visible_links": 9,
@@ -1143,11 +1143,11 @@
           "pose": {
             "stickPresent": "true",
             "stickButtons": "false",
-            "x": "39.801",
-            "y": "1.486",
-            "speed": "0.706",
+            "x": "39.788",
+            "y": "1.488",
+            "speed": "0.682",
             "steering": "-0.5600",
-            "heading": "-0.1485",
+            "heading": "-0.1388",
             "complete": "false",
             "blocked": "false",
             "mission": "manual",
@@ -1167,58 +1167,58 @@
           "follow": {
             "mode": "follow",
             "eye_m": [
-              37.21660033141024,
-              1.214353151734059,
+              37.20545692990092,
+              1.1977352241385673,
               1.44
             ],
             "aim_m": [
-              40.67432351021564,
-              1.4086531532954327,
+              40.65814594665703,
+              1.4168698707017042,
               0.42
             ],
-            "heading_rad": -0.0887483846160467,
+            "heading_rad": -0.08164897125512464,
             "reverse_blend": 0,
             "subject_uv": [
-              0.4706200555217308,
-              0.5696549033315789
+              0.4707107731283215,
+              0.5693667323691469
             ],
             "road_uv": [
-              0.5345264551405641,
-              0.5259335669062815
+              0.5339477470840955,
+              0.5255843586710603
             ],
             "road_m": [
-              41.63050732631069,
-              1.2125744536094303,
+              41.619948244827086,
+              1.2321342283316126,
               0.02
             ]
           },
           "camera": {
             "eye": [
-              37.21660033141024,
-              1.214353151734059,
+              37.20545692990092,
+              1.1977352241385673,
               1.44
             ],
             "axis": [
-              0.9577481645940791,
-              0.05381878775510425,
-              -0.282527859336463
+              0.9572546184076557,
+              0.060754864239923656,
+              -0.2827939921716902
             ],
             "vertical_fov_deg": 52,
             "base_world": [
-              0.9889874012236372,
-              -0.14799973047582415,
+              0.990382329697354,
+              -0.13835765617862184,
               1.5790503222791271e-10,
               0,
-              0.14799973047582415,
-              0.9889874012236372,
+              0.13835765617862184,
+              0.990382329697354,
               7.000536091141188e-15,
               0,
-              -1.5616712354067274e-10,
-              2.3362978768511458e-11,
+              -1.5638732226658153e-10,
+              2.1840436950620674e-11,
               1,
               0,
-              39.80088063404696,
-              1.486373954989705,
+              39.78774093488698,
+              1.488095892262063,
               -3.234972222295231e-9,
               1
             ]
@@ -1307,7 +1307,7 @@
                 0.07398472054485283,
                 0.019702452754062984
               ],
-              "frames": 6,
+              "frames": 5,
               "ground": true,
               "errors": []
             }
@@ -1421,7 +1421,7 @@
                 0.07398472054474795,
                 0.01970245275404931
               ],
-              "frames": 24,
+              "frames": 19,
               "ground": true,
               "errors": []
             }
@@ -1463,11 +1463,11 @@
           "unstable_pixels": 0,
           "outside_mesh_pixels": 0,
           "central_body_pixels": 0,
-          "scene_color_bins": 167,
+          "scene_color_bins": 156,
           "unobstructed_samples": 0,
           "bbox": null,
           "redraw_attempts": 1,
-          "optical_pixel_delta_fraction": 0.9869259259259259,
+          "optical_pixel_delta_fraction": 0.9884938271604938,
           "visible_links": 9,
           "link_count": 9,
           "width": 1440,
@@ -1477,11 +1477,11 @@
           "pose": {
             "stickPresent": "true",
             "stickButtons": "false",
-            "x": "39.410",
-            "y": "1.488",
-            "speed": "-0.687",
+            "x": "39.405",
+            "y": "1.487",
+            "speed": "-0.695",
             "steering": "-0.5600",
-            "heading": "0.1399",
+            "heading": "0.1448",
             "complete": "false",
             "blocked": "false",
             "mission": "manual",
@@ -1512,28 +1512,28 @@
               -0.07845909572784494
             ],
             "eye_m": [
-              38.887740082317634,
-              1.4143992456427843,
+              38.88346994999254,
+              1.4109928425797384,
               0.1599999966818118
             ],
             "aim_m": [
-              37.900565426523826,
-              1.2753655474569032,
-              0.0815409007965486
+              37.89698943725233,
+              1.2671166171056254,
+              0.08154090079654859
             ],
             "forward_world": [
-              -0.9871746557938086,
-              -0.13903369818588104,
-              -0.0784590958852632
+              -0.9864805127402109,
+              -0.14387622547411308,
+              -0.07845909588526322
             ],
             "vertical_fov_deg": 62,
             "optics": {
               "active": true,
               "stations": "start-rear,approach-rear,gate-rear",
               "weights": [
-                0.906917263573008,
-                0.0719148629876722,
-                0.02116787343932004
+                0.9065249443905639,
+                0.0721813387316826,
+                0.021293716877753464
               ],
               "frames": 111,
               "ground": true,
@@ -1542,31 +1542,31 @@
           },
           "camera": {
             "eye": [
-              38.887740082317634,
-              1.4143992456427843,
+              38.88346994999254,
+              1.4109928425797384,
               0.1599999966818118
             ],
             "axis": [
-              -0.9871746557938086,
-              -0.13903369818588127,
-              -0.07845909588526347
+              -0.9864805127402108,
+              -0.14387622547411347,
+              -0.0784590958852631
             ],
             "vertical_fov_deg": 62,
             "base_world": [
-              0.9902271957790438,
-              0.13946361797820678,
+              0.9895309062973402,
+              0.14432111932203284,
               1.5790503222791271e-10,
               0,
-              -0.13946361797820678,
-              0.9902271957790438,
+              -0.14432111932203284,
+              0.9895309062973402,
               7.000536091141188e-15,
               0,
-              -1.563608809423545e-10,
-              -2.202893921269253e-11,
+              -1.5625089932419264e-10,
+              -2.279595824453687e-11,
               1,
               0,
-              39.409589814518206,
-              1.487896572320824,
+              39.404952737636236,
+              1.487050072466097,
               -3.234972222295231e-9,
               1
             ]
@@ -1577,11 +1577,11 @@
           "unstable_pixels": 0,
           "outside_mesh_pixels": 0,
           "central_body_pixels": 0,
-          "scene_color_bins": 156,
+          "scene_color_bins": 155,
           "unobstructed_samples": 0,
           "bbox": null,
           "redraw_attempts": 1,
-          "optical_pixel_delta_fraction": 0.9776666666666667,
+          "optical_pixel_delta_fraction": 0.9773827160493828,
           "visible_links": 9,
           "link_count": 9,
           "width": 1440,
@@ -1593,9 +1593,9 @@
             "stickButtons": "false",
             "x": "39.315",
             "y": "1.471",
-            "speed": "-0.563",
-            "steering": "-0.3360",
-            "heading": "0.2045",
+            "speed": "-0.583",
+            "steering": "-0.3676",
+            "heading": "0.2085",
             "complete": "false",
             "blocked": "false",
             "mission": "manual",
@@ -1626,28 +1626,28 @@
               -0.07845909572784494
             ],
             "eye_m": [
-              39.83122823722317,
-              1.5945112433761883,
+              39.83110266236644,
+              1.596272180369128,
               0.15199999684884385
             ],
             "aim_m": [
-              40.807376810226046,
-              1.7969418086244457,
-              0.07354090127841717
+              40.80642782347493,
+              1.8026335150008181,
+              0.07354090127841718
             ],
             "forward_world": [
-              0.9761485730028712,
-              0.20243056524825742,
-              -0.07845909557042668
+              0.9753251611084881,
+              0.20636133463169026,
+              -0.07845909557042667
             ],
             "vertical_fov_deg": 62,
             "optics": {
               "active": true,
               "stations": "start-front,approach-front,start-left",
               "weights": [
-                0.8774203689475081,
-                0.07537402159596544,
-                0.04720560945652646
+                0.8754835812522423,
+                0.07528184607505634,
+                0.0492345726727014
               ],
               "frames": 118,
               "ground": true,
@@ -1656,31 +1656,31 @@
           },
           "camera": {
             "eye": [
-              39.83122823722317,
-              1.5945112433761883,
+              39.83110266236644,
+              1.596272180369128,
               0.15199999684884385
             ],
             "axis": [
-              0.9761485730028714,
-              0.20243056524825703,
+              0.9753251611084881,
+              0.20636133463169049,
               -0.0784590955704263
             ],
             "vertical_fov_deg": 62,
             "base_world": [
-              0.9791670181271546,
-              0.2030565207324716,
+              0.9783410600797712,
+              0.20699944483497923,
               1.5790503222791271e-10,
               0,
-              -0.2030565207324716,
-              0.9791670181271546,
+              -0.20699944483497923,
+              0.9783410600797712,
               7.000536091141188e-15,
               0,
-              -1.546139780493756e-10,
-              -3.207050114439841e-11,
+              -1.5448352751470214e-10,
+              -3.269310291972797e-11,
               1,
               0,
-              39.3147352883565,
-              1.4710621698862327,
+              39.31511121881694,
+              1.4707434180944141,
               -3.234972222295231e-9,
               1
             ]
@@ -1963,7 +1963,7 @@
             "routeRun": "",
             "camera": "start",
             "reversing": "false",
-            "cinemaFrames": "3",
+            "cinemaFrames": "2",
             "onboardOptics": "false",
             "onboardStations": "",
             "sceneDepth": "true",
@@ -2006,12 +2006,12 @@
           }
         },
         "gate": {
-          "body_pixels": 89122,
+          "body_pixels": 89162,
           "unstable_pixels": 0,
           "outside_mesh_pixels": 0,
-          "central_body_pixels": 63081,
-          "scene_color_bins": 184,
-          "unobstructed_samples": 1390,
+          "central_body_pixels": 63121,
+          "scene_color_bins": 187,
+          "unobstructed_samples": 1384,
           "bbox": [
             48,
             383,
@@ -2021,7 +2021,7 @@
           "redraw_attempts": 1,
           "occlusion": {
             "buried_body_pixels": 0,
-            "without_floor_depth": 12000
+            "without_floor_depth": 12035
           },
           "visible_links": 9,
           "link_count": 9,
@@ -2033,7 +2033,7 @@
           "pose": {
             "stickPresent": "true",
             "stickButtons": "false",
-            "x": "41.921",
+            "x": "41.925",
             "y": "1.500",
             "speed": "1.200",
             "steering": "0.0000",
@@ -2047,7 +2047,7 @@
             "routeRun": "square-dispatch-4f26b7cb870805aa",
             "camera": "gate",
             "reversing": "false",
-            "cinemaFrames": "352",
+            "cinemaFrames": "367",
             "onboardOptics": "false",
             "onboardStations": "",
             "sceneDepth": "true",
@@ -2082,7 +2082,7 @@
               -7.000536091141188e-15,
               1,
               0,
-              41.920910638889005,
+              41.92524578611112,
               1.5,
               -3.234972222295231e-9,
               1
@@ -2090,12 +2090,12 @@
           }
         },
         "shipping": {
-          "body_pixels": 83595,
+          "body_pixels": 83599,
           "unstable_pixels": 0,
           "outside_mesh_pixels": 0,
-          "central_body_pixels": 58218,
-          "scene_color_bins": 183,
-          "unobstructed_samples": 1320,
+          "central_body_pixels": 58223,
+          "scene_color_bins": 182,
+          "unobstructed_samples": 1318,
           "bbox": [
             45,
             419,
@@ -2127,7 +2127,7 @@
             "routeRun": "square-dispatch-4f26b7cb870805aa",
             "camera": "dock",
             "reversing": "false",
-            "cinemaFrames": "1162",
+            "cinemaFrames": "1217",
             "onboardOptics": "false",
             "onboardStations": "",
             "sceneDepth": "true",
@@ -2162,7 +2162,7 @@
               -7.000536091141188e-15,
               1,
               0,
-              46.25517017594052,
+              46.255026775446765,
               1.5,
               -3.234972222295231e-9,
               1
@@ -2170,17 +2170,17 @@
           }
         },
         "reverse": {
-          "body_pixels": 81133,
+          "body_pixels": 82421,
           "unstable_pixels": 0,
           "outside_mesh_pixels": 0,
-          "central_body_pixels": 56435,
-          "scene_color_bins": 203,
-          "unobstructed_samples": 1275,
+          "central_body_pixels": 57152,
+          "scene_color_bins": 211,
+          "unobstructed_samples": 1299,
           "bbox": [
             43,
-            450,
-            506,
-            884
+            445,
+            508,
+            893
           ],
           "redraw_attempts": 1,
           "visible_links": 9,
@@ -2193,7 +2193,7 @@
           "pose": {
             "stickPresent": "true",
             "stickButtons": "false",
-            "x": "43.028",
+            "x": "42.967",
             "y": "1.500",
             "speed": "-0.800",
             "steering": "0.0000",
@@ -2207,7 +2207,7 @@
             "routeRun": "square-dispatch-4f26b7cb870805aa",
             "camera": "gate",
             "reversing": "true",
-            "cinemaFrames": "1822",
+            "cinemaFrames": "1914",
             "onboardOptics": "false",
             "onboardStations": "",
             "sceneDepth": "true",
@@ -2242,7 +2242,7 @@
               -7.000536091141188e-15,
               1,
               0,
-              43.02792297594059,
+              42.96733497544656,
               1.5,
               -3.234972222295231e-9,
               1
@@ -2250,12 +2250,12 @@
           }
         },
         "dispatch": {
-          "body_pixels": 83346,
+          "body_pixels": 83328,
           "unstable_pixels": 0,
           "outside_mesh_pixels": 0,
-          "central_body_pixels": 57932,
-          "scene_color_bins": 184,
-          "unobstructed_samples": 1296,
+          "central_body_pixels": 57926,
+          "scene_color_bins": 182,
+          "unobstructed_samples": 1294,
           "bbox": [
             44,
             425,
@@ -2287,7 +2287,7 @@
             "routeRun": "square-dispatch-4f26b7cb870805aa",
             "camera": "start",
             "reversing": "false",
-            "cinemaFrames": "2674",
+            "cinemaFrames": "2811",
             "onboardOptics": "false",
             "onboardStations": "",
             "sceneDepth": "true",
@@ -2322,7 +2322,7 @@
               -7.000536091141188e-15,
               1,
               0,
-              39.644796056852755,
+              39.64504771191302,
               1.5,
               -3.234972222295231e-9,
               1
@@ -2330,12 +2330,12 @@
           }
         },
         "restart": {
-          "body_pixels": 83346,
+          "body_pixels": 83328,
           "unstable_pixels": 0,
           "outside_mesh_pixels": 0,
-          "central_body_pixels": 57932,
-          "scene_color_bins": 184,
-          "unobstructed_samples": 1296,
+          "central_body_pixels": 57926,
+          "scene_color_bins": 182,
+          "unobstructed_samples": 1294,
           "bbox": [
             44,
             425,
@@ -2367,7 +2367,7 @@
             "routeRun": "",
             "camera": "start",
             "reversing": "false",
-            "cinemaFrames": "2680",
+            "cinemaFrames": "2817",
             "onboardOptics": "false",
             "onboardStations": "",
             "sceneDepth": "true",
@@ -2402,7 +2402,7 @@
               -7.000536091141188e-15,
               1,
               0,
-              39.644796056852755,
+              39.64504771191302,
               1.5,
               -3.234972222295231e-9,
               1
@@ -2620,12 +2620,12 @@
           }
         },
         "gate": {
-          "body_pixels": 69115,
+          "body_pixels": 69065,
           "unstable_pixels": 0,
           "outside_mesh_pixels": 0,
-          "central_body_pixels": 47601,
-          "scene_color_bins": 120,
-          "unobstructed_samples": 1085,
+          "central_body_pixels": 47561,
+          "scene_color_bins": 124,
+          "unobstructed_samples": 1084,
           "bbox": [
             99,
             551,
@@ -2642,7 +2642,7 @@
           "pose": {
             "stickPresent": "true",
             "stickButtons": "false",
-            "x": "42.070",
+            "x": "42.085",
             "y": "1.500",
             "speed": "1.200",
             "steering": "0.0000",
@@ -2666,34 +2666,34 @@
           "follow": {
             "mode": "follow",
             "eye_m": [
-              39.01037521861209,
+              39.025440097778734,
               1.1668525229997213,
               1.44
             ],
             "aim_m": [
-              43.02202055404053,
+              43.037085433207174,
               1.5,
               0.42
             ],
             "heading_rad": 0,
             "reverse_blend": 0,
             "subject_uv": [
-              0.445700460117373,
-              0.5556864788408096
+              0.4457004601173729,
+              0.5556864788408098
             ],
             "road_uv": [
-              0.532218151414796,
-              0.5336243394218261
+              0.5322181514147961,
+              0.5336243394218262
             ],
             "road_m": [
-              43.92020237222235,
+              43.93526725138899,
               1.5,
               0.02
             ]
           },
           "camera": {
             "eye": [
-              39.01037521861209,
+              39.025440097778734,
               1.1668525229997213,
               1.44
             ],
@@ -2716,7 +2716,7 @@
               -7.000536091141188e-15,
               1,
               0,
-              42.07020237222235,
+              42.08526725138899,
               1.5,
               -3.234972222295231e-9,
               1
@@ -2724,10 +2724,10 @@
           }
         },
         "shipping": {
-          "body_pixels": 68609,
+          "body_pixels": 68606,
           "unstable_pixels": 0,
           "outside_mesh_pixels": 0,
-          "central_body_pixels": 51338,
+          "central_body_pixels": 51337,
           "scene_color_bins": 111,
           "unobstructed_samples": 1065,
           "bbox": [
@@ -2770,34 +2770,34 @@
           "follow": {
             "mode": "follow",
             "eye_m": [
-              43.1952449679699,
+              43.19527744162898,
               1.1668525229997213,
               1.44
             ],
             "aim_m": [
-              47.02507212158016,
+              47.02510459523924,
               1.5,
               0.42
             ],
             "heading_rad": 0,
             "reverse_blend": 0,
             "subject_uv": [
-              0.4540317571250414,
-              0.5441623386136263
+              0.45403175712504096,
+              0.5441623386136264
             ],
             "road_uv": [
-              0.5405558704500915,
+              0.5405558704500912,
               0.5221642030196844
             ],
             "road_m": [
-              48.10507212158016,
+              48.10510459523924,
               1.5,
               0.02
             ]
           },
           "camera": {
             "eye": [
-              43.1952449679699,
+              43.19527744162898,
               1.1668525229997213,
               1.44
             ],
@@ -2820,7 +2820,7 @@
               -7.000536091141188e-15,
               1,
               0,
-              46.255072121580156,
+              46.25510459523924,
               1.5,
               -3.234972222295231e-9,
               1
@@ -2828,17 +2828,17 @@
           }
         },
         "reverse": {
-          "body_pixels": 59827,
+          "body_pixels": 59820,
           "unstable_pixels": 0,
           "outside_mesh_pixels": 0,
-          "central_body_pixels": 40656,
-          "scene_color_bins": 98,
-          "unobstructed_samples": 931,
+          "central_body_pixels": 40655,
+          "scene_color_bins": 97,
+          "unobstructed_samples": 932,
           "bbox": [
             181,
             278,
             443,
-            668
+            667
           ],
           "redraw_attempts": 1,
           "visible_links": 9,
@@ -2850,7 +2850,7 @@
           "pose": {
             "stickPresent": "true",
             "stickButtons": "false",
-            "x": "43.285",
+            "x": "43.286",
             "y": "1.500",
             "speed": "-0.800",
             "steering": "0.0000",
@@ -2874,41 +2874,41 @@
           "follow": {
             "mode": "follow",
             "eye_m": [
-              40.00542128679898,
+              40.006301864508664,
               1.1668525229997213,
-              1.5399993607595057
+              1.539999353236468
             ],
             "aim_m": [
-              42.555256622687565,
+              42.55613729669213,
               1.5,
-              0.2400011506328897
+              0.2400011641743576
             ],
             "heading_rad": 0,
-            "reverse_blend": 0.9999936075950571,
+            "reverse_blend": 0.9999935323646799,
             "subject_uv": [
-              0.5613643075791789,
-              0.3378666604694237
+              0.5613642959226532,
+              0.33786668234364503
             ],
             "road_uv": [
-              0.4773026078594393,
-              0.608462373386683
+              0.47730259686090987,
+              0.6084623966319018
             ],
             "road_m": [
-              42.33524703408015,
+              42.33612759523915,
               1.5,
               0.02
             ]
           },
           "camera": {
             "eye": [
-              40.00542128679898,
+              40.006301864508664,
               1.1668525229997213,
-              1.5399993607595057
+              1.539999353236468
             ],
             "axis": [
-              0.88491989195463,
-              0.11561877161346451,
-              -0.4511641436036331
+              0.8849199021224448,
+              0.1156187685755769,
+              -0.45116412443884557
             ],
             "vertical_fov_deg": 52,
             "base_world": [
@@ -2924,7 +2924,7 @@
               -7.000536091141188e-15,
               1,
               0,
-              43.28524703408015,
+              43.28612759523915,
               1.5,
               -3.234972222295231e-9,
               1
@@ -2932,12 +2932,12 @@
           }
         },
         "dispatch": {
-          "body_pixels": 59831,
+          "body_pixels": 59816,
           "unstable_pixels": 0,
           "outside_mesh_pixels": 0,
-          "central_body_pixels": 40654,
-          "scene_color_bins": 120,
-          "unobstructed_samples": 935,
+          "central_body_pixels": 40644,
+          "scene_color_bins": 121,
+          "unobstructed_samples": 934,
           "bbox": [
             181,
             278,
@@ -2978,41 +2978,41 @@
           "follow": {
             "mode": "follow",
             "eye_m": [
-              36.36494199307347,
+              36.365243733965485,
               1.1668525229997213,
-              1.5399999999999916
+              1.5399999999999914
             ],
             "aim_m": [
-              38.91476914668384,
+              38.91507088757586,
               1.5,
-              0.2400000000000152
+              0.24000000000001545
             ],
             "heading_rad": 0,
-            "reverse_blend": 0.9999999999999155,
+            "reverse_blend": 0.9999999999999142,
             "subject_uv": [
-              0.5613652980496942,
-              0.3378648017890031
+              0.5613652980496936,
+              0.3378648017890051
             ],
             "road_uv": [
-              0.4773035424182962,
-              0.6084603982124038
+              0.47730354241829476,
+              0.6084603982124053
             ],
             "road_m": [
-              38.69476914668371,
+              38.695070887575724,
               1.5,
               0.02
             ]
           },
           "camera": {
             "eye": [
-              36.36494199307347,
+              36.365243733965485,
               1.1668525229997213,
-              1.5399999999999916
+              1.5399999999999914
             ],
             "axis": [
-              0.8849190279810868,
-              0.11561902974639315,
-              -0.45116577205890906
+              0.884919027981087,
+              0.1156190297463931,
+              -0.4511657720589082
             ],
             "vertical_fov_deg": 52,
             "base_world": [
@@ -3028,7 +3028,7 @@
               -7.000536091141188e-15,
               1,
               0,
-              39.644769146683714,
+              39.64507088757573,
               1.5,
               -3.234972222295231e-9,
               1
@@ -3036,11 +3036,11 @@
           }
         },
         "steering": {
-          "body_pixels": 70234,
+          "body_pixels": 70241,
           "unstable_pixels": 0,
           "outside_mesh_pixels": 0,
-          "central_body_pixels": 49383,
-          "scene_color_bins": 121,
+          "central_body_pixels": 49380,
+          "scene_color_bins": 119,
           "unobstructed_samples": 1097,
           "bbox": [
             94,
@@ -3058,11 +3058,11 @@
           "pose": {
             "stickPresent": "true",
             "stickButtons": "false",
-            "x": "39.869",
+            "x": "39.868",
             "y": "1.484",
-            "speed": "0.817",
+            "speed": "0.816",
             "steering": "-0.3455",
-            "heading": "-0.1232",
+            "heading": "-0.1228",
             "complete": "false",
             "blocked": "false",
             "mission": "manual",
@@ -3082,58 +3082,58 @@
           "follow": {
             "mode": "follow",
             "eye_m": [
-              36.792568070217584,
-              1.4000385357631733,
+              36.79175929218081,
+              1.3989387415462584,
               1.44
             ],
             "aim_m": [
-              40.76021637817328,
-              1.411240675630338,
+              40.75925189393371,
+              1.4117052960681193,
               0.42
             ],
-            "heading_rad": -0.08124125948457868,
+            "heading_rad": -0.08085005069669825,
             "reverse_blend": 0,
             "subject_uv": [
-              0.44827699147796635,
-              0.552115703172952
+              0.4482838191337052,
+              0.5521062488157481
             ],
             "road_uv": [
-              0.5683510649911896,
-              0.5305267457267703
+              0.5683542936055395,
+              0.5305173000572918
             ],
             "road_m": [
-              41.70531718290886,
-              1.2564374805447718,
+              41.704565226119776,
+              1.2572678654535259,
               0.02
             ]
           },
           "camera": {
             "eye": [
-              36.792568070217584,
-              1.4000385357631733,
+              36.79175929218081,
+              1.3989387415462584,
               1.44
             ],
             "axis": [
-              0.9685041715725906,
-              0.002734445784958795,
-              -0.24898231353399286
+              0.9685007329449682,
+              0.003116431119781161,
+              -0.24899120093315624
             ],
             "vertical_fov_deg": 52,
             "base_world": [
-              0.9924208085124625,
-              -0.12288587726614603,
+              0.9924693575168715,
+              -0.12249316058477891,
               1.5790503222791271e-10,
               0,
-              0.12288587726614603,
-              0.9924208085124625,
+              0.12249316058477891,
+              0.9924693575168715,
               7.000536091141188e-15,
               0,
-              -1.5670910001883047e-10,
-              1.9397350932378523e-11,
+              -1.56716763401709e-10,
+              1.9335338652281752e-11,
               1,
               0,
-              39.8693386871608,
-              1.483776353487142,
+              39.86849691471356,
+              1.483880212535367,
               -3.234972222295231e-9,
               1
             ]
@@ -3222,7 +3222,7 @@
                 0.07398472054485283,
                 0.019702452754062984
               ],
-              "frames": 8,
+              "frames": 7,
               "ground": true,
               "errors": []
             }
@@ -3294,7 +3294,7 @@
             "reversing": "false",
             "cinemaFrames": "0",
             "onboardOptics": "true",
-            "onboardStations": "start-rear,approach-rear,gate-rear",
+            "onboardStations": "start-rear,approach-rear",
             "sceneDepth": "false",
             "shopLighting": "false",
             "subjectSurface": "false"
@@ -3330,13 +3330,12 @@
             "vertical_fov_deg": 96.8117871467573,
             "optics": {
               "active": true,
-              "stations": "start-rear,approach-rear,gate-rear",
+              "stations": "start-rear,approach-rear",
               "weights": [
-                0.9063128267012028,
-                0.07398472054474795,
-                0.01970245275404931
+                0.9245283018889513,
+                0.07547169811104876
               ],
-              "frames": 22,
+              "frames": 20,
               "ground": true,
               "errors": []
             }
@@ -3378,11 +3377,11 @@
           "unstable_pixels": 0,
           "outside_mesh_pixels": 0,
           "central_body_pixels": 0,
-          "scene_color_bins": 102,
+          "scene_color_bins": 103,
           "unobstructed_samples": 0,
           "bbox": null,
           "redraw_attempts": 1,
-          "optical_pixel_delta_fraction": 0.990484654066239,
+          "optical_pixel_delta_fraction": 0.9892708513958731,
           "visible_links": 9,
           "link_count": 9,
           "width": 585,
@@ -3392,11 +3391,11 @@
           "pose": {
             "stickPresent": "true",
             "stickButtons": "false",
-            "x": "39.328",
+            "x": "39.321",
             "y": "1.484",
             "speed": "-0.695",
             "steering": "-0.3227",
-            "heading": "0.1161",
+            "heading": "0.1190",
             "complete": "false",
             "blocked": "false",
             "mission": "manual",
@@ -3427,18 +3426,18 @@
               -0.07845909572784494
             ],
             "eye_m": [
-              38.80427553884762,
-              1.4234577232186045,
+              38.79780506946098,
+              1.4211485095533836,
               0.1599999966818118
             ],
             "aim_m": [
-              37.8140677965807,
-              1.3079899899442213,
+              37.80793759630445,
+              1.3027992135707753,
               0.0815409007965486
             ],
             "forward_world": [
-              -0.9902077422669159,
-              -0.11546773327438316,
+              -0.9898674731565271,
+              -0.1183492959826083,
               -0.0784590958852632
             ],
             "vertical_fov_deg": 96.8117871467573,
@@ -3446,42 +3445,42 @@
               "active": true,
               "stations": "start-rear,approach-rear,gate-rear",
               "weights": [
-                0.9017683401803305,
-                0.07520627014153294,
-                0.023025389678136596
+                0.9010926089484846,
+                0.07566947711200546,
+                0.023237913939510007
               ],
-              "frames": 129,
+              "frames": 130,
               "ground": true,
               "errors": []
             }
           },
           "camera": {
             "eye": [
-              38.80427553884762,
-              1.4234577232186045,
+              38.79780506946098,
+              1.4211485095533836,
               0.1599999966818118
             ],
             "axis": [
-              -0.9902077422669161,
-              -0.11546773327438306,
-              -0.07845909588526324
+              -0.9898674731565272,
+              -0.11834929598260802,
+              -0.0784590958852629
             ],
             "vertical_fov_deg": 96.8117871467573,
             "base_world": [
-              0.9932696611575794,
-              0.11582478242546947,
+              0.9929283398675596,
+              0.11871525549756505,
               1.5790503222791271e-10,
               0,
-              -0.11582478242546947,
-              0.9932696611575794,
+              -0.11871525549756505,
+              0.9929283398675596,
               7.000536091141188e-15,
               0,
-              -1.5684146702052592e-10,
-              -1.8296269421795905e-11,
+              -1.567875504363642e-10,
+              -1.875268727596706e-11,
               1,
               0,
-              39.32772865030276,
-              1.4844973835597544,
+              39.32107830459627,
+              1.4837114492036008,
               -3.234972222295231e-9,
               1
             ]
@@ -3492,11 +3491,11 @@
           "unstable_pixels": 0,
           "outside_mesh_pixels": 0,
           "central_body_pixels": 0,
-          "scene_color_bins": 114,
+          "scene_color_bins": 118,
           "unobstructed_samples": 0,
           "bbox": null,
           "redraw_attempts": 1,
-          "optical_pixel_delta_fraction": 0.8776226807698977,
+          "optical_pixel_delta_fraction": 0.8852956476504248,
           "visible_links": 9,
           "link_count": 9,
           "width": 585,
@@ -3506,11 +3505,11 @@
           "pose": {
             "stickPresent": "true",
             "stickButtons": "false",
-            "x": "39.220",
-            "y": "1.470",
-            "speed": "-0.582",
-            "steering": "-0.0713",
-            "heading": "0.1489",
+            "x": "39.291",
+            "y": "1.480",
+            "speed": "-0.689",
+            "steering": "-0.3105",
+            "heading": "0.1321",
             "complete": "false",
             "blocked": "false",
             "mission": "manual",
@@ -3522,7 +3521,7 @@
             "reversing": "true",
             "cinemaFrames": "0",
             "onboardOptics": "true",
-            "onboardStations": "start-front,approach-front,start-left",
+            "onboardStations": "start-front",
             "sceneDepth": "false",
             "shopLighting": "false",
             "subjectSurface": "false"
@@ -3541,61 +3540,59 @@
               -0.07845909572784494
             ],
             "eye_m": [
-              39.74251405967603,
-              1.5642985447375695,
+              39.815133841156694,
+              1.565677890010817,
               0.15199999684884385
             ],
             "aim_m": [
-              40.7284032888836,
-              1.712172132828155,
-              0.07354090127841718
+              40.8033706114419,
+              1.6969495784228168,
+              0.07354090127841717
             ],
             "forward_world": [
-              0.9858892292075648,
-              0.14787358809058546,
-              -0.07845909557042667
+              0.9882367702852052,
+              0.13127168841199988,
+              -0.07845909557042668
             ],
             "vertical_fov_deg": 96.8117871467573,
             "optics": {
               "active": true,
-              "stations": "start-front,approach-front,start-left",
+              "stations": "start-front",
               "weights": [
-                0.8839008666816519,
-                0.08283117438882245,
-                0.033267958929525644
+                1
               ],
-              "frames": 145,
+              "frames": 134,
               "ground": true,
               "errors": []
             }
           },
           "camera": {
             "eye": [
-              39.74251405967603,
-              1.5642985447375695,
+              39.815133841156694,
+              1.565677890010817,
               0.15199999684884385
             ],
             "axis": [
-              0.9858892292075652,
-              0.14787358809058543,
-              -0.07845909557042641
+              0.9882367702852053,
+              0.13127168841199985,
+              -0.07845909557042675
             ],
             "vertical_fov_deg": 96.8117871467573,
             "base_world": [
-              0.9889377943740647,
-              0.14833084257348525,
+              0.9912925945146344,
+              0.13167760652610844,
               1.5790503222791271e-10,
               0,
-              -0.14833084257348525,
-              0.9889377943740647,
+              -0.13167760652610844,
+              0.9912925945146344,
               7.000536091141188e-15,
               0,
-              -1.5615721589662075e-10,
-              -2.3429109571681045e-11,
+              -1.5652916727028767e-10,
+              -2.0799496281784344e-11,
               1,
               0,
-              39.219959171927194,
-              1.4697415287931397,
+              39.29106257371654,
+              1.479922734957686,
               -3.234972222295231e-9,
               1
             ]
@@ -3636,7 +3633,7 @@
             "reversing": "false",
             "cinemaFrames": "0",
             "onboardOptics": "true",
-            "onboardStations": "start-front,approach-front,gate-front",
+            "onboardStations": "start-front,approach-front",
             "sceneDepth": "false",
             "shopLighting": "false",
             "subjectSurface": "false"
@@ -3672,13 +3669,12 @@
             "vertical_fov_deg": 96.8117871467573,
             "optics": {
               "active": true,
-              "stations": "start-front,approach-front,gate-front",
+              "stations": "start-front,approach-front",
               "weights": [
-                0.9063128267010843,
-                0.07398472054485283,
-                0.019702452754062984
+                0.9245283018888432,
+                0.07547169811115681
               ],
-              "frames": 4,
+              "frames": 3,
               "ground": true,
               "errors": []
             }
@@ -3836,12 +3832,12 @@
     }
   },
   "images": {
-    "desktop-shipping.jpg": "e9cd837290ece8d6c5b1f90ce46d488f9719e670e970beecd8437604719e2d43",
-    "desktop-follow.jpg": "df1b89cc07ecb7930c6fa14cf0c03a67241abd6421a983e1bb3ff5d25dc408e3",
+    "desktop-shipping.jpg": "9555cedd858a5f690a36203a2ff56434acdf080d6a92fe8cbb502dacef2d3aeb",
+    "desktop-follow.jpg": "428e79546d7a96381cb3d433e953b27037ad4589a1766df9a2552a8e426936f4",
     "desktop-onboard-front.jpg": "6a70e4437a754802afa9dd87aaefdac7a10e9dea63f69fcab535e8188d295f52",
     "desktop-onboard-rear.jpg": "52d992f347d7a4cf794aec40c899086d9c0421e7f367db119bfc65af01233d93",
-    "phone-shipping.jpg": "540410fa3ceec680b3e9032d49c4ef7dee8a424b072d72577609e9dc219711c4",
-    "phone-follow.jpg": "4c93a44e461863c83191ced704ab37f18b9a436863744b8563818b3cad233f81",
+    "phone-shipping.jpg": "698c22e080faeec2ad190f3b431cbb6a39ff5ede851eb4bea8c96bf791e5a6be",
+    "phone-follow.jpg": "9276fefa19ec92a3594a8082ff365a8ac72edc92738cbf2fd5c321d0066f1e2a",
     "phone-onboard-front.jpg": "d0b1e1b2b72b8b7b8f4cb0eccb4d13b4d20369dd9ca9f0a39f6fccdcc1c6e7fd",
     "phone-onboard-rear.jpg": "c116367d2e352c5fce592429af94f79b8378e779d725989f7b6e66e3315e3b38"
   },
