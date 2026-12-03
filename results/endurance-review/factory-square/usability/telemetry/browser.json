@@ -1,11 +1,11 @@
 {
   "schema": "loadwise-map-telemetry/1",
   "scope": "Chromium on a workstation with desktop and touch-emulated viewports. The browser shift clock is paused at each photograph.",
-  "application_sha256": "7549f857d587800e594aa9e504fed1938b835fb63911fae25673971503026113",
+  "application_sha256": "1ff59c1adc7f8ab44e4478e8623aa06ad9f09e8283e0f34b00a2a4edd2ab84ff",
   "views": {
     "desktop": {
       "file": "desktop.jpg",
-      "sha256": "e87b63ed0a22dd5f9b4e6ce4b27bdde6d83f3c1a87383a16f0945765565e3db8",
+      "sha256": "4abfe550aacdabc1e220c2e099ae5d563de599391135c7e716b6d437292351f7",
       "viewport": [
         1440,
         900
@@ -13,11 +13,11 @@
       "touch_emulation": false,
       "selected_vehicle": "forklift",
       "order": 1,
-      "simulated_time_s": 22.976899999999944,
-      "sample_time_s": 22.976899999999944,
-      "scheduled_arrival_s": 40.51828387096772,
-      "eta_s": 17.541383870967778,
-      "eta_readout": "17.5 s",
+      "simulated_time_s": 33.66300000000004,
+      "sample_time_s": 33.66300000000004,
+      "scheduled_arrival_s": 47.75728387096776,
+      "eta_s": 14.094283870967722,
+      "eta_readout": "14.1 s",
       "trace_points": 18,
       "command": {
         "mode": "RECORDED_QNX",
@@ -30,7 +30,7 @@
       },
       "concurrent": {
         "file": "desktop-orders.jpg",
-        "sha256": "47619b4a0c55b5bce54023813961a8f3d4993a0af93194df873fa158ec7b2e1e",
+        "sha256": "05b6666006723acfe2de0dacc940450568e9e4708e7d04e2677eba7ef84745a3",
         "scope": "fleet",
         "orders": [
           {
@@ -42,7 +42,7 @@
             "run_id": "square-dispatch-4f26b7cb870805aa",
             "seq": 99,
             "decision": "ADMIT",
-            "requested_at": 0.9950000000000004
+            "requested_at": 1.2513999999999976
           },
           {
             "order": 2,
@@ -53,7 +53,7 @@
             "run_id": "square-dispatch-4f26b7cb870805aa",
             "seq": 65,
             "decision": "ADMIT",
-            "requested_at": 1.332200000000001
+            "requested_at": 1.6580999999999977
           }
         ],
         "replies": [
@@ -133,7 +133,7 @@
             "source_href": null,
             "completion_event": "station_arrival"
           },
-          "requested_at": 0.6572000000000009
+          "requested_at": 0.7807999999999958
         },
         "reply": {
           "vehicle": "forklift",
@@ -155,7 +155,7 @@
     },
     "phone": {
       "file": "phone.jpg",
-      "sha256": "c52b0a592f00fb624bc9269dd31e7f359772bacf77977bc745e5396b6e824edc",
+      "sha256": "e34dc91976f1082e5897ae7119537aa8da692657ddcb0112e5120d0e60935752",
       "viewport": [
         390,
         844
@@ -163,11 +163,11 @@
       "touch_emulation": true,
       "selected_vehicle": "forklift",
       "order": 1,
-      "simulated_time_s": 10.843799999999991,
-      "sample_time_s": 10.843799999999991,
-      "scheduled_arrival_s": 40.30248387096774,
-      "eta_s": 29.45868387096775,
-      "eta_readout": "29.5 s",
+      "simulated_time_s": 12.760600000000018,
+      "sample_time_s": 12.760600000000018,
+      "scheduled_arrival_s": 42.209783870967726,
+      "eta_s": 29.44918387096771,
+      "eta_readout": "29.4 s",
       "trace_points": 38,
       "command": {
         "mode": "RECORDED_QNX",
@@ -180,7 +180,7 @@
       },
       "concurrent": {
         "file": "phone-orders.jpg",
-        "sha256": "77fb2ea4ed67bd27c8f9d56c2dadfca0226384ad09b70a83145566f97120a6d7",
+        "sha256": "998d88111f82ee4ba9591e23790ab1401c7964ae87f313810983351acc8934da",
         "scope": "fleet",
         "orders": [
           {
@@ -203,7 +203,7 @@
             "run_id": "square-dispatch-4f26b7cb870805aa",
             "seq": 65,
             "decision": "ADMIT",
-            "requested_at": 0.5670000000000002
+            "requested_at": 0.5859000000000015
           }
         ],
         "replies": [

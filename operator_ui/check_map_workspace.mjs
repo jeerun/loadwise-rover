@@ -13,6 +13,7 @@ const sha = bytes => createHash("sha256").update(bytes).digest("hex");
 const telemetryDir = "results/endurance-review/factory-square/usability/telemetry";
 const routeFile = "results/endurance-v2/square-dispatch/report.json";
 const corpus = JSON.parse(await readFile(routeFile, "utf8"));
+const survey = JSON.parse(await readFile("sim/factory_square.json", "utf8"));
 const wire = JSON.parse(gunzipSync(await readFile("results/endurance-v2/square-dispatch/wire.json.gz")));
 const timingKeys = ["guest_decision_ns", "host_roundtrip_ns"];
 const routeKeys = ["required_margin_m", "min_clearance_m", "distance_m"];
@@ -287,6 +288,43 @@ await withBrowser(python, chrome, async ({cdp, evaluate, exceptions, info}) => {
       }
       return rows;
     }
+    async function previewRoute(load, destination, origin, receiver, visit) {
+      const formState = () => evaluate(`(() => {
+        const s = squareFleetInspection();
+        return [deliveryLoad.value, deliveryTo.value, s.selected, s.destination, s.history.length];
+      })()`);
+      const before = await formState();
+      assert.deepEqual([before[0],before[1],before[4]], [load,destination,0]);
+      const endpoints = [[origin,visit ? "From" : "Pickup","tripPickup"], [receiver,visit ? "Visit" : "Receiver","tripReceiver"]];
+      const marked = await evaluate(`Object.fromEntries(Array.from(document.querySelectorAll("#fleetLayer [data-trip-stop]"),
+        pin => [pin.dataset.fleetStation, pin.dataset.tripStop]))`);
+      assert.deepEqual(marked,Object.fromEntries(endpoints.map(([id,role])=>[id,role])));
+      for (const [station, role, button] of endpoints) {
+        const department = survey.stations.find(s=>s.id===station).department;
+        const anchor = survey.departments.find(d=>d.id===department).anchor_xy_m;
+        const control = await evaluate(`(() => {
+          const btn=document.getElementById(${JSON.stringify(button)});
+          return [btn.dataset.station,btn.querySelector("small").textContent,btn.getAttribute("aria-controls"),btn.getAttribute("aria-label")];
+        })()`);
+        assert.deepEqual(control.slice(0,3),[station,role,"map"]);
+        assert.match(control[3], /^Show .+ on the map$/);
+        await activate(button);
+        const seen = await evaluate(`(() => {
+          const s=squareFleetInspection(), pin=document.activeElement;
+          return [s.section,s.section_anchor_xy_m,pin.dataset.fleetStation,pin.dataset.tripStop,pin.getAttribute("aria-description")];
+        })()`);
+        assert.deepEqual(seen,[department,anchor,station,role,role + " for the delivery shown above"]);
+        assert.deepEqual(await formState(),before,"Map inspection changed the order, cargo, receiver or active vehicle");
+      }
+    }
+    await previewRoute("loaded-pallet","shipping","packing","shipping",false);
+    await choose("deliveryLoad","scout-visit");
+    await choose("deliveryTo","dispatch");
+    await previewRoute("scout-visit","dispatch","service","dispatch",true);
+    await choose("deliveryLoad","loaded-pallet");
+    await choose("deliveryTo","shipping");
+    await pressAt("#whole");
+    assert.equal(await evaluate("squareFleetInspection().section"),null);
     const idleCounters = await checkShiftCounters([0,0,0]);
     if (!touch) assert.ok(idleCounters[1].lines > idleCounters[0].lines, "Desktop must exercise the wrapped Awaiting unload label");
     const idle = await motion();
