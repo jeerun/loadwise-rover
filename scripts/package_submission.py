@@ -651,6 +651,10 @@ def expanded_assets(archive,prefix=""):
             studio_code+=("operator_ui/static/fleet_wire_console.js",)
             studio_code+=tuple("results/endurance-review/factory-square/usability/cameras/"+name
                                for name in ("moving.jpg","expanded.jpg"))
+        if b"fleetMapHandoffs" in archive.read(prefix+"operator_ui/static/pallet_orders.js"):
+            studio_code+=("operator_ui/check_map_handoffs.mjs",)
+            studio_code+=tuple("results/endurance-review/factory-square/usability/handoffs/"+name
+                               for name in ("browser.json","desktop-camera.jpg","phone-map.jpg"))
         if b"fleet_motion_monitor.js" in archive.read(prefix+"operator_ui/export_fleet_orders.py"):
             studio_code+=("operator_ui/static/fleet_motion_monitor.js", "operator_ui/static/fleet_command_feed.js",
                           "operator_ui/static/fleet_map_navigation.js", "operator_ui/static/fleet_control_room.js",
