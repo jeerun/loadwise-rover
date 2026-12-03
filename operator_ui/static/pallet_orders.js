@@ -102,10 +102,10 @@
       <button id="deliverySend" type="submit" aria-describedby="deliveryFeedback">Send delivery</button>
     </form><div id="deliveryMessage">
       <span id="deliveryFeedback" role="status" aria-live="polite" aria-atomic="true"></span>
-      <div id="deliveryTrip" aria-hidden="true" hidden>
-        <div class="tripStop"><small id="tripFromLabel">Pickup</small><strong id="tripFrom"></strong></div>
-        <span class="tripLine"></span>
-        <div class="tripStop"><small id="tripToLabel">Receiver</small><strong id="tripTo"></strong></div>
+      <div id="deliveryTrip" role="group" aria-label="Delivery route on the map" hidden>
+        <button type="button" class="tripStop" id="tripPickup" aria-controls="map"><small id="tripFromLabel">Pickup</small><strong id="tripFrom"></strong></button>
+        <span class="tripLine" aria-hidden="true"></span>
+        <button type="button" class="tripStop" id="tripReceiver" aria-controls="map"><small id="tripToLabel">Receiver</small><strong id="tripTo"></strong></button>
         <div class="tripAssignment"><small id="tripTicket">Vehicle</small><strong id="tripVehicle"></strong><span id="tripPhase" hidden></span></div>
       </div>
       <button type="button" id="deliveryPlace" hidden></button>
@@ -237,6 +237,30 @@
       return options.sort((a,b) => a.distance - b.distance)[0]?.vehicle || null;
     }
     function setCopy(node, value) { if (node.textContent !== value) node.textContent = value; }
+    const stationPins = Array.from(document.querySelectorAll("#fleetLayer [data-fleet-station]"));
+    function mapStops(origin, destination, visit) {
+      for (const pin of stationPins) {
+        const role = pin.dataset.fleetStation === origin ? (visit ? "From" : "Pickup") :
+          pin.dataset.fleetStation === destination ? (visit ? "Visit" : "Receiver") : "";
+        if ((pin.dataset.tripStop || "") === role) continue;
+        if (role) {
+          pin.dataset.tripStop = role;
+          pin.setAttribute("aria-description", role + " for the delivery shown above");
+        } else {
+          delete pin.dataset.tripStop;
+          pin.removeAttribute("aria-description");
+        }
+      }
+    }
+    for (const field of [$("tripPickup"), $("tripReceiver")]) {
+      field.onclick = () => {
+        const station = stations.get(field.dataset.station);
+        if (!station) return;
+        setField("fleetSection", station.department);
+        $("map").scrollIntoView({block:"center", behavior:"instant"});
+        stationPins.find(pin => pin.dataset.fleetStation === station.id)?.focus({preventScroll:true});
+      };
+    }
     function render() {
       updateScope();
       const state = snapshot(), dest = target(picker.value), next = candidate(state, dest);
@@ -285,10 +309,13 @@
       trip.hidden = Boolean(feedback) || !vehicle;
       announcement.classList.toggle("fleetSr", !trip.hidden);
       if (trip.hidden) {
+        mapStops(null, null, visit);
         setCopy(announcement, feedback || "No available vehicle has an approved route to this destination. Choose another destination or use manual controls.");
         return;
       }
-      const from = compact(committed ? row?.from ?? latest.origin : vehicle.station);
+      const origin = committed ? row?.from ?? latest.origin : vehicle.station;
+      const receiver = committed ? row?.to ?? dest.station : dest.station;
+      const from = compact(origin);
       const to = committed ? latest.label : dest.label;
       const name = vehicleName(vehicle.id);
       const phase = committed ? orderPhase(state, row, vehicle, visit) : "";
@@ -296,6 +323,14 @@
       setCopy($("tripToLabel"), visit ? "Visit" : "Receiver");
       setCopy($("tripFrom"), from);
       setCopy($("tripTo"), to);
+      mapStops(origin, receiver, visit);
+      for (const [button, stationId, label] of [[$("tripPickup"), origin, from], [$("tripReceiver"), receiver, to]]) {
+        if (button.dataset.station !== stationId || button.title !== label) {
+          button.dataset.station = stationId;
+          button.title = label;
+          button.setAttribute("aria-label", "Show " + label + " on the map");
+        }
+      }
       setCopy($("tripTicket"), row && committed ? "Order " + row.order : "Vehicle");
       setCopy($("tripVehicle"), name);
       setCopy($("tripPhase"), phase);

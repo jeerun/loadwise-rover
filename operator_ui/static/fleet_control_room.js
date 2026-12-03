@@ -78,7 +78,7 @@
     const mast = document.querySelector(".fleetMast");
     mast.querySelector("h1 .dispatchOn").textContent = "Factory control room";
     mast.querySelector(".fleetDirections").textContent =
-      "Choose the load and destination. The fleet assigns the vehicle.";
+      "Choose a load and destination. Select either stop to see it on the map.";
 
     // On a handheld the section picker sits beside the floor it controls, just below the map.
     // Move the existing controls so their selection, listeners and focus order stay together.
