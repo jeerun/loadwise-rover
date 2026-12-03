@@ -1,0 +1,20 @@
+{
+  "schema": "loadwise-forklift-drive-build/1",
+  "compiler": "esbuild 0.25.12",
+  "flags": [
+    "--minify",
+    "--target=es2020",
+    "--charset=utf8",
+    "--legal-comments=none"
+  ],
+  "sources": {
+    "operator_ui/static/fleet_corner_motion.js": "696985de9658b68e6771b9b596469fc7ac54a806d9c9d052ebe045045e5e7588",
+    "operator_ui/static/fleet_bay_light.js": "0bdc2fa880b64502b69e5cd1f99db2722d511087bf1338737cb390b394cd2ef5"
+  },
+  "output": {
+    "path": "operator_ui/static/forklift-drive.min.js",
+    "public_path": "submission/forklift-drive.min.js",
+    "bytes": 17450,
+    "sha256": "364604d2778c31d29e8d13aeb235d75aa7bf28e77c35011ec97fee2f846a88cb"
+  }
+}

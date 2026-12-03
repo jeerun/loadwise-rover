@@ -11,6 +11,7 @@
   const track = document.getElementById("pairTracking"), tracker = document.getElementById("trackingRoom");
   const surface = document.getElementById("trackingCanvas"), vehicle = document.getElementById("trackingVehicle");
   const trackingError = document.getElementById("trackingError");
+  const turnReadout = document.getElementById("turnReadout");
   const expandCamera=document.getElementById("trackExpand"), header=document.querySelector("header");
   let cameraRig, layout;
   const views = Array.from(panel.querySelectorAll("canvas"), canvas => ({vehicle:canvas.dataset.vehicle, canvas}));
@@ -26,6 +27,17 @@
         } catch { /* A missing WebGL context leaves the map and onboard cameras available. */ }
         trackingError.hidden=drawn;
         if (!drawn) trackingError.textContent="Tracking camera unavailable. Open the map or a front camera.";
+        if (drawn && now-lastCaption>=120) {
+          lastCaption=now;
+          const actor=frame.contentWindow.fleetVehicleCameraScene().actors.get(vehicle.value);
+          const motion=actor?.turnState;
+          let line=actor?.state || "";
+          if (motion && line==="Moving") {
+            const bend={entry:"Turning in",exit:"Straightening",core:"Radius "+motion.radius?.toFixed(2)+" m"};
+            line=(bend[motion.phase] || (motion.gear<0?"Reversing":"Straight"))+" · "+motion.speed.toFixed(2)+" m/s";
+          }
+          if(turnReadout.textContent!==line)turnReadout.textContent=line;
+        }
         nextPaint=now+(drawn?Math.max(1000/30,(performance.now()-now)*1.5):1200);
       }
       animation=requestAnimationFrame(paint);
@@ -130,13 +142,15 @@
   }
   try {
     try { sessionStorage.setItem("loadwise.ident.seen","1"); } catch {}
-    frame.src = "Fleet-Orders.html";
+    frame.src = "Fleet-Orders.html?drive=curves";
     await until(() => field("motionSource") && field("fleetMapHandoffs") && snapshot()?.active &&
       field("deliverySend")?.disabled === false && !frame.contentDocument.querySelector("[data-loadwise-intro]"),
       90000, "The factory map is taking longer than expected. Open a new shift to try again.");
     recordedOnly();
     if (snapshot().history.length) throw Error("This shift already has orders.");
     const target=frame.contentWindow;
+    if(target.document.documentElement.dataset.driveEdition!=="forklift-corner/1" || !target.fleetCornerMotion)
+      throw Error("The forklift driving model did not load. Open a new shift to try again.");
     if (target.fleetVehicleCameraScene?.()?.reg) {
       try {
         const response=await fetch("paired-camera-layout.json");
@@ -145,12 +159,15 @@
         window.installPairedScene(target);
         window.installPairedMaterials(target);
       } catch { layout=null; }
+      if (layout) {
+        try { target.installFleetBayLight(target); } catch { /* The cameras also work with base materials. */ }
+      }
     }
     select("deliveryLoad", "loaded-pallet");
     const first = await send("shipping");
     const second = await send("packing");
     if (first.vehicle === second.vehicle) throw Error("Review the assigned forklifts on the map.");
-    select("fleetRate", "4");
+    select("fleetRate", "1");
     select("motionSource", "moving");
     const expand = field("mapSizeToggle");
     if (expand.getAttribute("aria-expanded") === "false") expand.click();

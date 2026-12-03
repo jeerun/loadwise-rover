@@ -1,0 +1,71 @@
+"""Register the interactive forklift drive without rewriting a recorded map."""
+import base64
+from hashlib import sha256
+import json
+
+from operator_ui.forklift_turn_attachments import scheduler_edits
+from operator_ui.paired_optics_build import DRIVE_PUBLIC, checked_bundle
+
+
+MODEL = "forklift-corner/1"
+EDITS = "submission/forklift-drive-edition.json"
+
+
+def register(files, application, loader_name):
+    """Verify every insertion against the offline application the loader reconstructs."""
+    script = checked_bundle(drive=True)
+    sri = base64.b64encode(sha256(script).digest()).decode()
+    tag = '<script src="forklift-drive.min.js" integrity="sha256-' + sri + '" crossorigin="anonymous"></script>'
+    edits = dict(scheduler_edits())
+    # Standalone dispatch has no parent camera desk to initialize the optical pass.
+    opened = "stage.visible=true;panel.hidden=false;"
+    edits[opened] = opened + "if(window.top===window)queueMicrotask(()=>window.installFleetBayLight(window));"
+    log = "const log = fleetShiftLog(snapshot(), sourceMapHash);"
+    edits[log] = log + f'\n    log.browser_motion_model = "{MODEL}";'
+    edits["</head>"] = tag + "</head>"
+    # Mark the document itself so a captured shift can identify its motion model.
+    html_start = application.decode().split("<html", 1)[1].split(">", 1)[0]
+    html_tag = "<html" + html_start + ">"
+    edits[html_tag] = html_tag[:-1] + ' data-drive-edition="' + MODEL + '">'
+    enhanced = application.decode()
+    for before, after in edits.items():
+        if enhanced.count(before) != 1:
+            raise ValueError(f"Forklift drive attachment did not match one location: {before[:90]!r}")
+        enhanced = enhanced.replace(before, after, 1)
+    target = sha256(enhanced.encode()).hexdigest()
+    patch = json.dumps(dict(model=MODEL, base=sha256(application).hexdigest(), result=target,
+                            edits=list(edits.items())), separators=(",", ":"), ensure_ascii=False).encode()
+    files[DRIVE_PUBLIC] = script
+    files[EDITS] = patch
+    loader = files[loader_name]
+    anchor = b"document.write(application);"
+    if loader.count(anchor) != 1:
+        raise ValueError("Missing verified map writer")
+    # Finish all network work *before* document.open() destroys the loader.
+    opening = b"document.open();"
+    if loader.count(opening) != 1:
+        raise ValueError("Missing verified map document")
+    extension = """    if (new URLSearchParams(location.search).get("drive") === "curves") {
+      const response = await fetch("forklift-drive-edition.json", {mode:"same-origin"});
+      if (!response.ok) throw Error("Forklift drive edition unavailable");
+      const bytes = await response.arrayBuffer();
+      if (await digest(bytes) !== "@PATCH_SHA@") throw Error("Forklift drive registration mismatch");
+      const edition = JSON.parse(decoder.decode(bytes));
+      if (edition.base !== hashes.offlineSha256) throw Error("Forklift drive base mismatch");
+      for (const [before, after] of edition.edits) {
+        const at = application.indexOf(before);
+        if (at < 0 || at !== application.lastIndexOf(before)) throw Error("Forklift drive attachment mismatch");
+        application = application.slice(0, at) + after + application.slice(at + before.length);
+      }
+      if (await digest(encoder.encode(application)) !== edition.result) throw Error("Forklift drive application mismatch");
+    }
+"""
+    start = loader.index(b"<script>\n(async function openFleetOrders()")
+    body = start + len(b"<script>\n")
+    end = loader.index(b"\n</script>", body)
+    launcher = loader[body:end].replace(opening, extension.replace("@PATCH_SHA@", sha256(patch).hexdigest()).encode() + opening)
+    launcher_sri = base64.b64encode(sha256(launcher).digest())
+    files["submission/open-fleet.js"] = launcher
+    files[loader_name] = (loader[:start] + b'<script src="open-fleet.js" integrity="sha256-' + launcher_sri
+                          + b'" crossorigin="anonymous">' + loader[end:])
+    return target, len(script) + len(patch) + len(launcher)

@@ -13,6 +13,7 @@ window.createForkliftTrackingCamera = function createForkliftTrackingCamera(w, s
   const lens = new T.PerspectiveCamera(34,1,.045,135);
   lens.up.set(0,0,1);
   const target = new T.Vector3(), eye = new T.Vector3(), desired = new T.Vector3(), direction = new T.Vector3();
+  const candidate = new T.Vector3(), cornerEye = new T.Vector3(), step = new T.Vector3();
   const candidates = [[-1.25,-2.15,.96],[-1.25,2.15,.96],[1.85,-1.75,1.02],[1.85,1.75,1.02],
                       [-2.55,-.46,1.2],[-2.55,.46,1.2],[2.55,.46,1.2]];
   const sightPoints = [new T.Vector3(),new T.Vector3(),new T.Vector3(),new T.Vector3()];
@@ -52,7 +53,7 @@ window.createForkliftTrackingCamera = function createForkliftTrackingCamera(w, s
     }
     return true;
   }
-  let previousId, lastTime, lastShadow = -Infinity, frame = 0, preference = 0;
+  let previousId, lastTime, lastShadow = -Infinity, frame = 0, preference = 0, heldCorner;
   const daylight = world.children.find(light=>light.isDirectionalLight && light.castShadow);
   const key = daylight?.clone(false);
   if (key) {
@@ -74,16 +75,36 @@ window.createForkliftTrackingCamera = function createForkliftTrackingCamera(w, s
     target.set(.09,0,.51).applyMatrix4(rig.matrixWorld);
     for (let i=0;i<sightPoints.length;i++) sightPoints[i].fromArray(localChecks[i]).applyMatrix4(rig.matrixWorld);
     const visibleBody=position=>sightPoints.every(point=>clearSight(point,position));
-    if (id !== previousId) preference=0;
-    let clear = false;
-    for (const i of [preference,...candidates.keys()]) {
-      desired.fromArray(candidates[i]).applyMatrix4(rig.matrixWorld);
-      if (visibleBody(desired)) { preference=i; clear=true; break; }
+    if (id !== previousId) {preference=0;heldCorner=null;}
+    const corner = actor.turnState?.waypoint;
+    // Hold the observer beside the corner when the floor and truck are both visible.
+    // This lets the viewer see the pallet sweep across fixed floor markings.
+    if (corner && corner!==heldCorner && previousId===id) cornerEye.copy(eye);
+    heldCorner=corner;
+    let clear=false;
+    if (corner && previousId===id && cornerEye.distanceTo(target)>1.65 &&
+        cornerEye.distanceTo(target)<3.9 && visibleBody(cornerEye)) {
+      desired.copy(cornerEye);clear=true;
+    } else {
+      let nearest=Infinity, selected=preference;
+      for (const i of candidates.keys()) {
+        candidate.fromArray(candidates[i]).applyMatrix4(rig.matrixWorld);
+        if(!visibleBody(candidate))continue;
+        if(i===preference){desired.copy(candidate);selected=i;clear=true;break;}
+        const distance=candidate.distanceToSquared(eye);
+        if(distance<nearest){desired.copy(candidate);selected=i;nearest=distance;clear=true;}
+      }
+      preference=selected;
     }
     if (!clear) desired.set(target.x+.03,target.y+.04,target.z+2.7);
     const dt = (now-lastTime)/1000;
-    if (previousId !== id || !Number.isFinite(dt) || dt>.45 || !visibleBody(eye)) eye.copy(desired);
-    else eye.lerp(desired,1-Math.exp(-Math.max(0,dt)*8));
+    if (previousId !== id || !Number.isFinite(dt) || dt>.45) eye.copy(desired);
+    else {
+      step.copy(desired).sub(eye).multiplyScalar(1-Math.exp(-Math.max(0,dt)*6)).clampLength(0,3.8*Math.max(0,dt));
+      candidate.copy(eye).add(step);
+      if(visibleBody(candidate))eye.copy(candidate);
+      else if(!visibleBody(eye))eye.copy(desired);
+    }
     previousId=id; lastTime=now;
     const width=Math.min(1600,Math.round(surface.clientWidth*Math.min(devicePixelRatio,1.4)));
     const height=Math.max(1,Math.round(width*surface.clientHeight/surface.clientWidth));

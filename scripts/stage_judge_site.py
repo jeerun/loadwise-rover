@@ -215,6 +215,8 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
         files[path]=(ROOT/path).read_bytes()
     first_delivery_movie = None
     delivery_viewer_bytes = 0
+    forklift_drive_bytes = 0
+    forklift_drive_hash = None
     if b'href="First-Delivery.html"' in files["submission/Factory-Photographs.html"]:
         from operator_ui.export_first_delivery import DIRECTORY, MOVIE, PAGE, registered_files, render
         movie, assets = registered_files()
@@ -459,6 +461,10 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
             raw=json.dumps(layout,separators=(",",":")).encode()
             files["submission/paired-camera-layout.json"]=raw
             delivery_viewer_bytes+=len(raw)
+            from operator_ui.forklift_drive_edition import register as register_forklift_drive
+            forklift_drive_hash, forklift_drive_bytes = register_forklift_drive(files, orders_app, orders_page)
+            # Every fleet visit fetches the shared loader. Only the drive bundle and edits are optional.
+            forklift_drive_bytes -= len(files["submission/open-fleet.js"])
             need(delivery_viewer_bytes <= 256 * 1024, "Delivery viewer and interactive companion exceed 256 KiB")
             anchor = b'<a href="submission/First-Delivery.html">Watch a delivery</a>'
             need(files[gallery_page].count(anchor) == 1, "Missing showroom playback navigation")
@@ -651,9 +657,12 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
         core_bytes-=desk_bytes
         desk_limit=(5*1024*1024)+(128*1024 if ground_guide else 0)
         need(desk_bytes<=desk_limit,"Unexpected offline freight-viewer size")
-    if first_delivery_movie:
-        print(f"Factory core {core_bytes - delivery_viewer_bytes:,} bytes; delivery viewer and companions {delivery_viewer_bytes:,} bytes")
     core_bytes -= delivery_viewer_bytes
+    need(forklift_drive_bytes <= 32*1024, "Unexpected optional forklift driving edition size")
+    core_bytes -= forklift_drive_bytes
+    if first_delivery_movie:
+        print(f"Factory core {core_bytes:,} bytes; delivery viewer and companions {delivery_viewer_bytes:,} bytes; "
+              f"optional forklift drive {forklift_drive_bytes:,} bytes")
     oversized = [k for k,v in files.items() if len(v) > CAP and k != first_delivery_movie]
     need(not oversized, f"Public file exceeds {CAP:,} bytes: {oversized}")
     need(core_bytes <= 40*1024*1024, f"Factory core exceeds 40 MiB: {core_bytes:,} bytes")
@@ -696,6 +705,8 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
         manifest["pallet_rack_camera_sha256"]=digest((ROOT/"results/endurance-review/pallet-rack/camera.json").read_bytes())
     if orders_page in files:
         manifest["fleet_orders_application_sha256"]=digest(orders_app)
+        if forklift_drive_hash:
+            manifest["forklift_driving_application_sha256"]=forklift_drive_hash
         manifest["fleet_dispatch_application_sha256"]=dispatch_application_hash
         manifest["onboard_optics_sha256"]=digest(optics_assets["results/endurance-review/factory-square/onboard-optics/optics.json"])
     files["manifest.json"]=(json.dumps(manifest,indent=2)+"\n").encode()

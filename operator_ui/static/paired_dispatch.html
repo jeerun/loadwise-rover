@@ -22,6 +22,7 @@
     .trackingInfo label{display:block;font:11px/1.4 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}
     .trackingInfo select{font:600 15px/1.4 system-ui,sans-serif;padding:2px 3px;color:#fff;background:#17262b;border:0}
     .trackingInfo select:focus-visible{outline:2px solid #ffad6b}#trackingError{position:absolute;top:12px;left:12px;background:#17262b;padding:5px 8px}
+    #turnReadout{display:block;margin-top:3px;color:#e4c9a4;font:12px/1.4 ui-monospace,monospace;font-variant-numeric:tabular-nums}
     #trackExpand{position:absolute;top:12px;right:12px;padding:.45rem .75rem;color:#f8f4ea;background:#142329e8;border:1px solid #688088;border-radius:3px;cursor:pointer}
     #trackingRoom[data-large]{position:fixed;inset:0;z-index:20;height:100%;width:100%}
     a{color:#b4e8df;text-underline-offset:.2em}a:focus-visible{outline:2px solid #ffad6b;outline-offset:2px}
@@ -30,11 +31,11 @@
   </style>
 </head>
 <body>
-  <header><strong>Two forklift deliveries</strong><p id="pairStatus" role="status">Opening the factory map…</p><nav aria-label="Camera views"><button type="button" id="pairTracking" aria-expanded="false" aria-controls="trackingRoom" disabled>Tracking camera</button><button type="button" id="pairCameras" aria-expanded="false" aria-controls="pairLenses" disabled>Two front cameras</button></nav><a href="Fleet-Orders.html">New shift ↗</a></header>
+  <header><strong>Two forklift deliveries</strong><p id="pairStatus" role="status">Opening the factory map…</p><nav aria-label="Camera views"><button type="button" id="pairTracking" aria-expanded="false" aria-controls="trackingRoom" disabled>Tracking camera</button><button type="button" id="pairCameras" aria-expanded="false" aria-controls="pairLenses" disabled>Two front cameras</button></nav><a href="Fleet-Orders.html?drive=curves">New shift ↗</a></header>
   <section id="trackingRoom" aria-label="Tracking camera in browser simulation" hidden>
     <canvas id="trackingCanvas" aria-label="Moving forklift viewed from alongside the vehicle"></canvas>
     <button type="button" id="trackExpand" aria-pressed="false">Expand camera ↗</button>
-    <div class="trackingInfo"><label for="trackingVehicle">Tracking camera</label><select id="trackingVehicle"><option value="forklift">Forklift 01 · Shipping F</option><option value="forklift-2">Forklift 02 · Packing D</option></select></div>
+    <div class="trackingInfo"><label for="trackingVehicle">Tracking camera</label><select id="trackingVehicle"><option value="forklift">Forklift 01 · Shipping F</option><option value="forklift-2">Forklift 02 · Packing D</option></select><span id="turnReadout"></span></div>
     <span id="trackingError" role="status" hidden></span>
   </section>
   <section id="pairLenses" aria-label="Onboard cameras in browser simulation" hidden>
