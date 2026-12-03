@@ -69,8 +69,6 @@ Before sending a delivery, select **Pickup** or **Receiver** below the destinati
 
 On desktop, select a moving vehicle’s camera preview to follow it. In the strip below the image, select another vehicle or use the **Map** thumbnail to return to the same part of the factory. The images and ETA traces follow the browser shift clock. [Watch the December 3 camera walkthrough from PR 64](../results/endurance-review/factory-square/usability/cameras/desktop-fleet-cameras.mp4)
 
-The visual team can use the [forklift concept artwork](../assets/concepts/loadwise-forklift-warehouse.png) as a presentation cover. It is a generated illustration. Use the browser captures below when presenting the behavior of the operator map.
-
 Use the selector in **ETA & QNX** to follow the map selection or the front camera, pin one vehicle by name, or show **All moving**. Each moving vehicle has its own arrival estimate, recent trace and route decision. Selecting a telemetry source leaves dispatch assignments intact. **Expand map** opens the larger chart and the **QNX wire log**. Each exchange identifies the order and vehicle and displays the host request and QNX response as recorded. On the public site those packets come from the registered guest run. A new line appears when there is another route exchange.
 
 For the operator desk, the UI owner edits `operator_ui/static/pallet_orders.js` and `pallet_orders.css` and runs `python -m operator_ui.export_fleet_orders`. The edition shares fleet simulation, cargo definitions and native route records with the filmed desk. Integration runs `node operator_ui/check_pallet_quick.mjs --check` and stages the online build with `python -m scripts.stage_judge_site`. [Operator desk](../submission/Fleet-Orders.html)
