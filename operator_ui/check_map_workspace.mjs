@@ -188,8 +188,15 @@ await withBrowser(python, chrome, async ({cdp, evaluate, exceptions, info}) => {
     assert.equal(before.expanded, "false");
     assert.equal(before.label, "Expand map");
     assert.equal(before.assignments[0][2], "shipping");
+    // A newly received QNX reply may wrap on a narrow screen and shift the map
+    // between locating the control and activating it. Observe its position at activation.
+    await evaluate(`document.getElementById("mapSizeToggle").addEventListener("click", event => {
+      event.currentTarget.dataset.testTopAtExpand = document.getElementById("drawing").getBoundingClientRect().top;
+    }, {capture:true, once:true})`);
     await activate("mapSizeToggle", false);
     const large = await state();
+    const topAtExpand = await evaluate("Number(document.getElementById('mapSizeToggle').dataset.testTopAtExpand)");
+    assert.ok(Number.isFinite(topAtExpand), "Missing map position at activation");
     assert.equal(large.expanded, "true");
     assert.equal(large.label, "Restore map");
     assert.equal(large.focus, "mapSizeToggle");
@@ -202,7 +209,7 @@ await withBrowser(python, chrome, async ({cdp, evaluate, exceptions, info}) => {
     assert.equal(restored.focus, "mapSizeToggle");
     assert.equal(restored.width, before.width);
     assert.equal(restored.height, before.height);
-    assert.ok(Math.abs(restored.top - before.top) <= 2, "Restore lost the original scroll position");
+    assert.ok(Math.abs(restored.top - topAtExpand) <= 2, "Restore lost the original scroll position");
     assert.deepEqual(large.assignments, before.assignments);
     assert.deepEqual(restored.assignments, before.assignments);
     assert.ok([before, large, restored].every(s => s.overflow <= 1), "Map causes horizontal scrolling");
@@ -313,7 +320,7 @@ await withBrowser(python, chrome, async ({cdp, evaluate, exceptions, info}) => {
     assert.match(cleared.command, /no decisions yet/i, "Old shift commands survived a reset");
     console.log("PASS", width + "x" + height, touch ? "touch emulation" : "keyboard", JSON.stringify({
       assignment:before.assignments[0], map:[before.width, before.height], expanded:[large.width, large.height],
-      restore_scroll_delta:restored.top - before.top, tour_target:target, trace_points:travelling.points.length,
+      restore_scroll_delta:restored.top - topAtExpand, tour_target:target, trace_points:travelling.points.length,
       selected_eta_s:travelling.eta, command:travelling.latest.seq}));
   }
   assert.deepEqual(exceptions, []);
