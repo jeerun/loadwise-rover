@@ -1,11 +1,11 @@
 {
   "schema": "loadwise-map-telemetry/1",
   "scope": "Chromium on a workstation with desktop and touch-emulated viewports. The browser shift clock is paused at each photograph.",
-  "application_sha256": "3e6dd20e219a7f139c1dd51761da7d3166ac6c1c62960987e3660971836882a7",
+  "application_sha256": "699cd7602d0234f0e27ac173efa65be36ced7cd78cda0e6d407570b43d2e8dcf",
   "views": {
     "desktop": {
       "file": "desktop.jpg",
-      "sha256": "dbd56e10cd108f9c46cad997607a4f7667f271ff673e143f611422fa8f6c452e",
+      "sha256": "931d7b75b0f91e5472b1f21eeba8d0323bc24243f7128a6ec8bd9d716054f014",
       "viewport": [
         1440,
         900
@@ -13,11 +13,11 @@
       "touch_emulation": false,
       "selected_vehicle": "forklift",
       "order": 1,
-      "simulated_time_s": 30.92649999999995,
-      "sample_time_s": 30.92649999999995,
-      "scheduled_arrival_s": 45.93198387096773,
-      "eta_s": 15.005483870967776,
-      "eta_readout": "15.0 s",
+      "simulated_time_s": 28.142199999999892,
+      "sample_time_s": 28.142199999999892,
+      "scheduled_arrival_s": 45.04748387096771,
+      "eta_s": 16.905283870967818,
+      "eta_readout": "16.9 s",
       "trace_points": 18,
       "command": {
         "mode": "RECORDED_QNX",
@@ -30,7 +30,7 @@
       },
       "concurrent": {
         "file": "desktop-orders.jpg",
-        "sha256": "d7b72ed68888b5acc3f5bae17b8437497bd1f5a7ba4e2a9631985ea7d15ff0ae",
+        "sha256": "c855708218ba733beac47f4789cf44c8c07dd32bf5c3d57d63a1f67b69af8763",
         "scope": "fleet",
         "orders": [
           {
@@ -42,7 +42,7 @@
             "run_id": "square-dispatch-4f26b7cb870805aa",
             "seq": 99,
             "decision": "ADMIT",
-            "requested_at": 0.9860000000000008
+            "requested_at": 0.8177999999999997
           },
           {
             "order": 2,
@@ -53,7 +53,7 @@
             "run_id": "square-dispatch-4f26b7cb870805aa",
             "seq": 65,
             "decision": "ADMIT",
-            "requested_at": 1.301099999999999
+            "requested_at": 1.1672999999999996
           }
         ],
         "replies": [
@@ -133,7 +133,7 @@
             "source_href": null,
             "completion_event": "station_arrival"
           },
-          "requested_at": 0.5937000000000044
+          "requested_at": 0.5565000000000002
         },
         "reply": {
           "vehicle": "forklift",
@@ -155,7 +155,7 @@
     },
     "phone": {
       "file": "phone.jpg",
-      "sha256": "a1d557097b210bcfcd97a00370c9c90b176d5d1ed68c70ed8ea010ba8d65bb56",
+      "sha256": "8d3857a98d2ee4d06c849014f38fbb31671f3fda5c1aeb8f4c02d1e19b357912",
       "viewport": [
         390,
         844
@@ -163,11 +163,11 @@
       "touch_emulation": true,
       "selected_vehicle": "forklift",
       "order": 1,
-      "simulated_time_s": 11.87399999999999,
-      "sample_time_s": 11.87399999999999,
-      "scheduled_arrival_s": 41.39068387096773,
-      "eta_s": 29.51668387096774,
-      "eta_readout": "29.5 s",
+      "simulated_time_s": 11.707399999999941,
+      "sample_time_s": 11.707399999999941,
+      "scheduled_arrival_s": 41.13948387096774,
+      "eta_s": 29.432083870967794,
+      "eta_readout": "29.4 s",
       "trace_points": 38,
       "command": {
         "mode": "RECORDED_QNX",
@@ -180,7 +180,7 @@
       },
       "concurrent": {
         "file": "phone-orders.jpg",
-        "sha256": "31ac9c200fc0af37e66e13401bff31b3329f5c7eb396c84ee938e4ee667a3b32",
+        "sha256": "fd825643a9315a1f50eac4d9bf1c242d34ae539fb12966dc1fe76982c915aa1f",
         "scope": "fleet",
         "orders": [
           {
@@ -192,7 +192,7 @@
             "run_id": "square-dispatch-4f26b7cb870805aa",
             "seq": 99,
             "decision": "ADMIT",
-            "requested_at": 0.263
+            "requested_at": 0.2655000000000001
           },
           {
             "order": 2,
@@ -203,7 +203,7 @@
             "run_id": "square-dispatch-4f26b7cb870805aa",
             "seq": 65,
             "decision": "ADMIT",
-            "requested_at": 0.590699999999999
+            "requested_at": 0.5565000000000001
           }
         ],
         "replies": [

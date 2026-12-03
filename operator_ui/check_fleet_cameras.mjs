@@ -4,6 +4,7 @@ import {createHash} from "node:crypto";
 import {mkdir, readFile, writeFile} from "node:fs/promises";
 import {join, resolve} from "node:path";
 import {fileURLToPath, pathToFileURL} from "node:url";
+import {gunzipSync} from "node:zlib";
 import {until, withBrowser} from "./chromium.mjs";
 
 const [python, chrome, entry = "submission/Fleet-Orders.html", output] = process.argv.slice(2);
@@ -12,6 +13,8 @@ const evidenceDir = "results/endurance-review/factory-square/usability/cameras";
 const corpusPath = "results/endurance-v2/square-dispatch/report.json";
 const corpusBytes = await readFile(corpusPath);
 const corpus = JSON.parse(corpusBytes);
+const wireBytes = await readFile("results/endurance-v2/square-dispatch/wire.json.gz");
+const exchanges = JSON.parse(gunzipSync(wireBytes));
 const sha = data => createHash("sha256").update(data).digest("hex");
 const mounts = {
   carrier: {position:[.5308, .016, .152], pitch:-4.5},
@@ -89,8 +92,99 @@ function verifyMap(record, source) {
     "The return-button miniature is not the map frame shown immediately before the camera opened");
 }
 
+function verifyTelemetry(proof, orders) {
+  assert.equal(proof.wire_sha256,sha(wireBytes));
+  const verifyTrace = (graph, order) => {
+    assert.equal(graph.vehicle,order.vehicle);
+    assert.equal(graph.order,order.order);
+    assert.ok(graph.points.length >= 2 && graph.scale > 0, "Missing vehicle ETA history");
+    near(graph.time - graph.start,12,"rolling trace window");
+    near(graph.eta,order.arrived_at-graph.time,"vehicle countdown");
+    assert.match(graph.label,new RegExp(graph.eta.toFixed(1).replace(".","\\.")+"\\s*s"));
+    let last = -Infinity;
+    for (const [x,y] of graph.points) {
+      assert.ok(x > last && x >= .99 && x <= 119.01 && y >= .99 && y <= 31.01);
+      const time = graph.start+(x-1)*12/118;
+      near((31-y)*graph.scale/30,order.arrived_at-time,"drawn ETA at observed shift time",.04);
+      last = x;
+    }
+    near(last,119,"latest observed point",.02);
+  };
+  const verifyPacket = item => {
+    const order = orders.find(o=>o.order===item.order);
+    assert.ok(order,"Fleet command refers to an unknown order");
+    const decision = corpus.cases.find(c=>c.seq===order.seq);
+    const packet = exchanges.find(w=>w.case===decision.case);
+    assert.deepEqual([item.vehicle,item.seq,item.authority,item.run,item.reason,item.request,item.reply],
+      [order.vehicle,decision.seq,"RECORDED_QNX",corpus.run_id,decision.reason,packet.request,packet.command]);
+  };
+  const [first,second] = orders;
+  for (const [sample,expected,context,mode,camera] of [
+    [proof.map,second,"map","follow",""],[proof.onboard,second,"camera","follow",second.vehicle],
+    [proof.other,first,"camera","follow",first.vehicle],[proof.pinned,second,"camera","vehicle","scout"],
+    [proof.chosen,first,"camera","vehicle",second.vehicle],[proof.returned,second,"map","follow",""]
+  ]) {
+    assert.deepEqual([sample.mode,sample.context,sample.camera,sample.selected,sample.count],
+      [mode,context,camera,second.vehicle,1]);
+    assert.equal(sample.insideCamera,context==="camera");
+    assert.ok(sample.paused);
+    verifyTrace(sample.graph,expected);
+  }
+  const all = proof.all;
+  assert.deepEqual([all.mode,all.context,all.camera,all.selected,all.paused,all.insideCamera],
+    ["moving","camera",second.vehicle,second.vehicle,true,true]);
+  assert.deepEqual(all.rows.map(r=>r.vehicle).sort(),orders.map(o=>o.vehicle).sort());
+  for (const row of all.rows) {
+    const order = orders.find(o=>o.vehicle===row.vehicle);
+    verifyTrace(row,order);
+    assert.deepEqual([row.seq,row.run,row.decision],[order.seq,corpus.run_id,"ADMIT"]);
+    assert.ok(row.qnx.includes("#"+order.seq) && /Recorded/i.test(row.qnx) && row.qnx.includes("ADMIT"));
+  }
+  assert.notDeepEqual(all.rows[0].points,all.rows[1].points,"Independent vehicle traces unexpectedly coincide");
+  assert.deepEqual(all.rows,proof.afterPause,"The paused chart advanced");
+  assert.deepEqual(proof.vehiclePackets.map(r=>r.seq),[second.seq,first.seq]);
+  assert.deepEqual(proof.fleetPackets.map(r=>r.seq).sort((a,b)=>a-b),[first.seq,second.seq].sort((a,b)=>a-b));
+  [...proof.vehiclePackets,...proof.fleetPackets].forEach(verifyPacket);
+  for (const [sample,phase] of [[proof.idle,"idle"],[proof.reset,"idle"]]) {
+    assert.deepEqual([sample.phase,sample.graph.order,sample.graph.eta,sample.graph.points,sample.packetOrders],
+      [phase,null,null,[],[]]);
+    assert.equal(sample.mode,"follow");
+  }
+  assert.equal(proof.idle.graph.vehicle,"scout");
+  assert.deepEqual(proof.incoming.map(r=>r.vehicle),[first.vehicle]);
+  assert.deepEqual(proof.empty,{rows:0,shown:true,packetOrders:[]});
+  assert.deepEqual([proof.arrived.phase,proof.arrived.graph.eta,proof.arrived.countdownShown,proof.arrived.graph.vehicle],
+    ["awaiting-unload",0,false,second.vehicle]);
+  near(proof.arrived.graph.time,second.arrived_at,"completed arrival point");
+  for (const narrow of proof.narrow) {
+    assert.ok(narrow.foreground && !narrow.insideCamera && narrow.overflow <= 1);
+    assert.deepEqual([narrow.count,narrow.mode,narrow.vehicles,narrow.drilldown], [1,"moving",["forklift"],"forklift"]);
+  }
+  assert.deepEqual(proof.narrow.map(r=>r.width),[390,320]);
+  for (const [tag,expected] of [["expanded",[second]],["fleet",orders],["pinned",[first]],["onboard",[second]],["reset",[]]]) {
+    const state=proof.console[tag];
+    assert.ok(state.open && state.visible);
+    assert.deepEqual(state.lines.map(r=>r.order).sort((a,b)=>a-b),expected.map(o=>o.order).sort((a,b)=>a-b));
+    for (const r of state.lines) {
+      const order=expected.find(o=>o.order===r.order);
+      const source=corpus.cases.find(c=>c.seq===order.seq);
+      const packet=exchanges.find(w=>w.case===source.case);
+      assert.deepEqual([r.vehicle,r.seq,r.mode,r.request,r.reply],[order.vehicle,order.seq,"RECORDED_QNX",packet.request,packet.command]);
+      assert.ok(r.visible && r.lineWidth>60 && r.font>=10,"QNX message must be readable in the console");
+      assert.deepEqual(r.directions,["Host → QNX","QNX → Host"]);
+      if (tag==="fleet") assert.ok(r.onScreen,"Offscreen expanded order "+r.order+": "+JSON.stringify(r.viewport));
+    }
+  }
+  const area=([w,h])=>w*h;
+  for(const [small,large] of [["normal","expanded"],["onboard","expandedOnboard"]]) {
+    assert.ok(area(proof.plotSize[large]) > area(proof.plotSize[small])*1.25,
+      "Expansion should enlarge the "+small+" plot: "+JSON.stringify(proof.plotSize));
+  }
+  assert.deepEqual(proof.restore,{expanded:false,camera:"map",selected:second.vehicle});
+}
+
 function verify(record) {
-  assert.equal(record.schema, "loadwise-fleet-cameras/1");
+  assert.equal(record.schema, "loadwise-fleet-cameras/2");
   assert.equal(record.native_routes_sha256, sha(corpusBytes));
   assert.equal(corpus.mode, "QNX");
   assert.deepEqual(record.desktop, [1440,900]);
@@ -148,13 +242,14 @@ function verify(record) {
   assert.match(record.shift_before_sha256, /^[0-9a-f]{64}$/);
   assert.deepEqual(record.phone, {viewport:[390,844],touch_emulated:true,visible:false,visible_previews:0});
   assert.equal(record.wide_touch_visible, false, "A touch-only tablet exposed desktop camera controls");
+  verifyTelemetry(record.telemetry,record.orders);
 }
 
 async function verifySaved(directory) {
   const record = JSON.parse(await readFile(join(directory, "browser.json")));
   verify(record);
   assert.equal(record.application_sha256, sha(await readFile(canonical)));
-  assert.deepEqual(Object.keys(record.photos).sort(), ["onboard.jpg","previews.jpg"]);
+  assert.deepEqual(Object.keys(record.photos).sort(), ["expanded.jpg","moving.jpg","onboard.jpg","previews.jpg"]);
   for (const [name, digest] of Object.entries(record.photos)) {
     const bytes = await readFile(join(directory,name));
     assert.ok(bytes.length > 16000 && bytes[0] === 255 && bytes[1] === 216, "Invalid screen capture " + name);
@@ -164,7 +259,7 @@ async function verifySaved(directory) {
 
 if (python === "--check") {
   await verifySaved(chrome || evidenceDir);
-  console.log("PASS saved vehicle-camera images, both QNX admissions, sampled pixels, camera optics and shift isolation");
+  console.log("PASS saved camera and fullscreen images, map pixels, observed vehicle traces and both registered native QNX exchanges");
   process.exit(0);
 }
 assert.ok(python && chrome, "PYTHON CHROME [FILE_OR_URL] [OFFLINE_DIR]");
@@ -172,7 +267,8 @@ const url = /^https?:\/\//.test(entry) ? new URL(entry) : pathToFileURL(resolve(
 assert.ok(url.protocol === "file:" || ["localhost","127.0.0.1","[::1]"].includes(url.hostname) ||
   (url.origin === "https://jeerun.github.io" && url.pathname.startsWith("/loadwise-rover/")));
 assert.ok(!output || url.protocol === "file:", "Capture receipts from the standalone file");
-const record = {schema:"loadwise-fleet-cameras/1", desktop:[1440,900], native_routes_sha256:sha(corpusBytes),
+const openingDigest = url.protocol==="file:" ? sha(await readFile(fileURLToPath(url))) : null;
+const record = {schema:"loadwise-fleet-cameras/2", desktop:[1440,900], native_routes_sha256:sha(corpusBytes),
   scope:"Browser vehicle kinematics and simulated camera pixels. Dispatch admission uses archived QNX route records.",
   photos:{}};
 const screenshots = new Map();
@@ -247,7 +343,35 @@ function readMapTile(samplePixels) {
     caption:caption.innerText.trim(), contrast:(Math.max(a,b)+.05)/(Math.min(a,b)+.05),button_box:[width,height]};
 }
 
-await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions}) => {
+// Read the SVG and text the operator sees. The oracle reconstructs times and
+// values from these vertices and the separate order arrival and native packet.
+function readTelemetry() {
+  const m=document.getElementById("motionMonitor"), d=m.dataset, fleet=squareFleetInspection();
+  const num = n => n == null || n === "" ? null : Number(n);
+  const trace = (el, plot, label) => {
+    const data=el.dataset, line=el.querySelector(plot+" polyline");
+    return {vehicle:data.vehicle,order:num(data.order),time:num(data.time),eta:num(data.eta),
+      scale:num(data.scaleS),start:num(data.windowStart),points:Array.from(line.points,p=>[Number(p.x.toFixed(2)),Number(p.y.toFixed(2))]),
+      label:el.querySelector(label).textContent.trim()};
+  };
+  const rows=Array.from(d.mode==="moving" ? m.querySelectorAll("button.motionFleetRow") : [],r=>({
+    ...trace(r,".motionFleetPlot",".motionFleetEta"),seq:num(r.dataset.seq),run:r.dataset.run,
+    decision:r.dataset.decision,qnx:r.querySelector(".motionFleetReply").textContent.trim()}));
+  return {mode:d.mode,context:d.context,camera:document.getElementById("fleetCameras").dataset.vehicle||"",
+    selected:fleet.selected,count:document.querySelectorAll("#motionMonitor").length,
+    insideCamera:!!m.closest("#fleetCameraMonitor"),paused:d.paused==="true",phase:d.phase,
+    graph:d.mode==="moving" ? null : trace(m,".motionPlot",".motionReadout"),rows,
+    empty:m.querySelector(".motionFleetEmpty").checkVisibility({visibilityProperty:true}),
+    countdownShown:m.querySelector(".motionReadout").checkVisibility({visibilityProperty:true}),
+    packetOrders:Array.from(m.querySelectorAll(".commandFeedEntry"),li=>Number(li.dataset.order))};
+}
+
+await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, onEvent}) => {
+  const browserErrors=new Set();
+  onEvent("Runtime.exceptionThrown", event=>{
+    const details=event.exceptionDetails;
+    browserErrors.add(details.exception?.description || details.text);
+  });
   record.browser = info.product;
   const js = (fn, ...args) => evaluate("(" + fn + ")(" + args.map(arg=>JSON.stringify(arg)).join(",") + ")");
   const panel = "#fleetCameras", drawer = "#fleetCameraView", browse = "#fleetCameraBrowse";
@@ -260,6 +384,7 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions}) => {
   const withPixels = (fn, ...args) => evaluate("(" + fn + ")(" + [...args.map(arg=>JSON.stringify(arg)), "(" + pixels + ")"].join(",") + ")");
   const read = selector => withPixels(readFrame,selector);
   const pose = () => js(mapPose);
+  const telemetry = () => js(readTelemetry);
   const settle = () => evaluate("new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(true))))");
   const span = p => Math.hypot(...p.corners[0].map((x,i)=>x-p.corners[1][i]));
   async function setup(width, height, touch) {
@@ -270,16 +395,32 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions}) => {
       "fleet dispatch map and camera controls");
   }
   async function press(selector) {
-    const p = await js(sel => {
+    let last;
+    const p = await until(async()=>{
+      last=await js(sel => {
       const el = document.querySelector(sel);
+      if (!el) return {usable:false,missing:true};
       el.scrollIntoView({block:"center",behavior:"instant"});
       const box = el.getBoundingClientRect(), x = box.left + box.width/2, y = box.top + box.height/2;
       const hit = document.elementFromPoint(x,y);
-      return {x,y,usable:!el.disabled && el.contains(hit),hit:hit?.id || hit?.className};
-    },selector);
-    assert.ok(p.usable, "Unreachable control " + selector + ": " + JSON.stringify(p));
-    for (const type of ["mousePressed","mouseReleased"]) {
-      await cdp("Input.dispatchMouseEvent", {type,x:p.x,y:p.y,button:"left",clickCount:1});
+      return {x,y,usable:!el.disabled && el.contains(hit),hit:hit?.id || hit?.className,width:box.width,height:box.height,
+        parent:el.parentElement.getBoundingClientRect().toJSON(),scroll:el.parentElement.scrollHeight,display:getComputedStyle(el).display};
+      },selector);
+      return last.usable && last;
+    },"an unobscured pointer target "+selector,2800).catch(async error=>{
+      if(output?.startsWith("build/")) {
+        await mkdir(output,{recursive:true});
+        await writeFile(join(output,"obstruction.jpg"),Buffer.from((await cdp("Page.captureScreenshot",{format:"jpeg",quality:90})).data,"base64"));
+      }
+      throw Error(error.message+" "+JSON.stringify(last));
+    });
+    if (await evaluate("navigator.maxTouchPoints>0")) {
+      await cdp("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[{x:p.x,y:p.y}]});
+      await cdp("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});
+    } else {
+      for (const type of ["mousePressed","mouseReleased"]) {
+        await cdp("Input.dispatchMouseEvent", {type,x:p.x,y:p.y,button:"left",clickCount:1});
+      }
     }
   }
   async function choose(id, value) {
@@ -298,7 +439,8 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions}) => {
   }
   async function shot(name) {
     if (!output) return;
-    const selectors = name === "previews.jpg" ? [tile("forklift"),tile("forklift-2")] : ["#fleetCameraBack",switcher("forklift-2")];
+    const selectors = name === "previews.jpg" ? [tile("forklift"),tile("forklift-2")] :
+      name === "expanded.jpg" ? ["#mapSizeToggle","#fleetWireConsole > summary"] : ["#fleetCameraBack",switcher("forklift-2")];
     for (const selector of selectors) {
       const visible = await js(sel => {
         const el = document.querySelector(sel), r = el.getBoundingClientRect();
@@ -311,8 +453,84 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions}) => {
     const bytes = Buffer.from(data.data, "base64");
     screenshots.set(name,bytes);
     record.photos[name] = sha(bytes);
+    // Build-directory previews help diagnose layout regressions before a receipt is registered.
+    if (output.startsWith("build/")) {
+      await mkdir(output,{recursive:true});
+      await writeFile(join(output,name),bytes);
+    }
   }
   const intoMap = () => evaluate("document.getElementById('map').scrollIntoView({block:'center',behavior:'instant'})");
+  const t = record.telemetry = {wire_sha256:sha(wireBytes),vehiclePackets:[],fleetPackets:[],narrow:[],console:{},plotSize:{}};
+  const observed = (id, mode, context) => until(async () => {
+    const s=await telemetry();
+    return s.mode===mode && s.context===context && (mode==="moving" || s.graph.vehicle===id) && s;
+  },"monitor "+mode+" "+context+" "+id,12000);
+  async function source(value) {
+    await choose("motionSource",value);
+    assert.equal(await evaluate("document.getElementById('motionSource').value"),value);
+  }
+  const history="#motionMonitor .commandFeedHistory";
+  async function toggleHistory(open) {
+    if ((await js(sel=>document.querySelector(sel).open,history))!==open) await press(history+" > summary");
+  }
+  async function packet(order) {
+    const li=history+" .commandFeedEntry[data-order='"+order+"']";
+    await toggleHistory(true);
+    await until(()=>js(sel=>!!document.querySelector(sel),li),"job-specific QNX packet "+order);
+    if (!(await js(sel=>document.querySelector(sel).open,li+" .nativeExchange"))) await press(li+" .nativeExchange > summary");
+    const result=await until(()=>js(sel=>{
+      const row=document.querySelector(sel), d=row.dataset;
+      const request=row.querySelector("pre[data-wire=request]"), reply=row.querySelector("pre[data-wire=reply]");
+      if(!request?.checkVisibility() || !reply?.checkVisibility()) return false;
+      return {vehicle:d.vehicle,order:Number(d.order),seq:Number(d.seq),authority:d.authority,
+        run:row.querySelector(".commandFeedRun").textContent,reason:row.querySelector(".commandFeedCode").textContent,
+        request:request.textContent,reply:reply.textContent};
+    },li),"visible request and reply for order "+order);
+    await press(li+" .nativeExchange > summary");
+    await toggleHistory(false);
+    return result;
+  }
+  const plotSize=()=>js(()=>{const {width,height}=document.querySelector("#motionMonitor .motionPlot").getBoundingClientRect();return [width,height];});
+  async function directOrders(ids) {
+    let last;
+    return until(async()=>{
+      const data=await js(()=>{
+        const panel=document.getElementById("fleetWireConsole");
+        const visible=el=>!!el?.checkVisibility({visibilityProperty:true});
+        const onScreen=el=>{
+          if (!el) return [0,0];
+          const bounds=el.getBoundingClientRect();
+          let top=Math.max(0,bounds.top), bottom=Math.min(innerHeight,bounds.bottom);
+          let left=Math.max(0,bounds.left), right=Math.min(innerWidth,bounds.right);
+          for(let p=el.parentElement;p;p=p.parentElement){
+            const r=p.getBoundingClientRect(),style=getComputedStyle(p);
+            if (["auto","hidden","scroll","clip"].includes(style.overflowY)) {top=Math.max(top,r.top);bottom=Math.min(bottom,r.bottom);}
+            if (["auto","hidden","scroll","clip"].includes(style.overflowX)) {left=Math.max(left,r.left);right=Math.min(right,r.right);}
+          }
+          return [Math.max(0,right-left),Math.max(0,bottom-top)];
+        };
+        const lines=Array.from(panel.querySelectorAll(".wireEntries > .wireEntry"),row=>{
+          const request=row.querySelector(".wireLine code[data-wire=request]"),reply=row.querySelector(".wireLine code[data-wire=reply]");
+          const viewport=[onScreen(request),onScreen(reply)];
+          return {vehicle:row.dataset.vehicle,order:Number(row.dataset.order),seq:Number(row.dataset.seq),mode:row.dataset.mode,
+            request:request?.textContent,reply:reply?.textContent,visible:visible(request)&&visible(reply),lineWidth:request?.getBoundingClientRect().width,
+            font:request ? parseFloat(getComputedStyle(request).fontSize):0,viewport,onScreen:viewport.every(([w,h])=>w>=60&&h>=10),
+            directions:Array.from(row.querySelectorAll(".wireDirection"),label=>label.textContent.trim())};
+        });
+        return {visible:visible(panel),open:panel.open,lines};
+      });
+      last=data;
+      return data.visible && data.open && data.lines.length===ids.length && data.lines.every(line=>line.visible && ids.includes(line.order)) && data;
+    },"visible wire console for orders "+ids.join(", "),15000).catch(async error=>{
+      const state=await js(()=>({source:document.getElementById("motionSource").value,monitor:document.getElementById("motionMonitor").dataset.mode,
+        statuses:Array.from(document.querySelectorAll(".wireEntry"),node=>node.innerText.slice(0,150)),
+        moving:squareFleetInspection().vehicles.filter(v=>v.state==="Moving").map(v=>[v.id,v.order_id,v.seq])}));
+      throw Error(error.message+" "+JSON.stringify({last,state,errors:[...browserErrors].slice(-2)}));
+    });
+  }
+  async function escape() {
+    for(const type of ["rawKeyDown","keyUp"]) await cdp("Input.dispatchKeyEvent",{type,key:"Escape",code:"Escape",windowsVirtualKeyCode:27});
+  }
   await setup(1440,900,false);
   await intoMap();
   assert.equal(await js(sel=>document.querySelector(sel).checkVisibility(),browse), true);
@@ -342,6 +560,28 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions}) => {
     record.pair.push(await frame(tile(id) + " canvas",id,true));
   }
   await shot("previews.jpg");
+  t.map = await observed("forklift-2","follow","map");
+  t.plotSize.normal=await plotSize();
+  await press("#mapSizeToggle");
+  t.console.expanded=await directOrders([2]);
+  t.plotSize.expanded=await plotSize();
+  await source("moving");
+  t.console.fleet=await directOrders([1,2]);
+  await shot("expanded.jpg");
+  await source("forklift");
+  t.console.pinned=await directOrders([1]);
+  await source("follow");
+  await press(tile("forklift-2"));
+  await frame(expanded,"forklift-2",true);
+  await observed("forklift-2","follow","camera");
+  t.plotSize.expandedOnboard=await plotSize();
+  await press("#fleetCameraRestore");
+  t.restore=await until(()=>evaluate("(() => { const expanded=mapSizeToggle.getAttribute('aria-expanded')==='true',camera=fleetCameras.dataset.view;return !expanded && camera==='map' && {expanded,camera,selected:squareFleetInspection().selected};})()"),"return from expanded front camera");
+  await press("#mapSizeToggle");
+  await directOrders([2]);
+  await evaluate("document.getElementById('world').focus({preventScroll:true})");
+  await escape();
+  await until(()=>evaluate("mapSizeToggle.getAttribute('aria-expanded')==='false'"),"Escape restores expanded map");
   record.shift_before_sha256 = await shiftDigest();
   record.actor_ids = await evaluate("squareFleetInspection().vehicles.map(v=>v.id)");
   record.map = {orbit:{before:await pose(), ...await withPixels(referenceMap,"world")}};
@@ -352,13 +592,37 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions}) => {
   assert.equal(await js(sel=>document.querySelector(sel).dataset.view,panel),"camera");
   assert.ok(await js(sel=>document.querySelector(sel).checkVisibility(),drawer));
   assert.equal(await focused(),"fleetCameraBack");
+  t.onboard = await observed("forklift-2","follow","camera");
+  t.plotSize.onboard=await plotSize();
+  t.console.onboard=await directOrders([2]);
   await shot("onboard.jpg");
   record.switches = await evaluate("Array.from(document.querySelectorAll('#fleetCameraVehicles [data-camera-switch]'), el=>el.dataset.cameraSwitch)");
+  t.vehiclePackets.push(await packet(2));
+  await press(switcher("forklift"));
+  t.other = await observed("forklift","follow","camera");
+  t.vehiclePackets.push(await packet(1));
+  await source("forklift-2");
   await press(switcher("scout"));
   record.idle = await frame(expanded,"scout",true);
+  t.pinned = await observed("forklift-2","vehicle","camera");
+  await source("follow");
+  t.idle = await observed("scout","follow","camera");
   assert.equal(await js(sel=>document.querySelector(sel).getAttribute("aria-pressed"),switcher("scout")),"true");
   assert.equal(await js(sel=>document.querySelector(sel).getAttribute("aria-pressed"),switcher("forklift-2")),"false");
   assert.equal(await js(sel=>document.querySelector(sel).dataset.vehicle,panel),"scout");
+  await press(switcher("forklift-2"));
+  await frame(expanded,"forklift-2",true);
+  await source("moving");
+  await observed(null,"moving","camera");
+  t.all = await until(async()=>{const s=await telemetry();return s.rows.length===2 && s.rows.every(r=>r.points.length>=2) && s;},
+    "both preexisting vehicle histories on paused overview",12000);
+  await intoMap();
+  await shot("moving.jpg");
+  for (const order of [1,2]) t.fleetPackets.push(await packet(order));
+  t.afterPause=(await telemetry()).rows;
+  await press("button.motionFleetRow[data-vehicle='forklift']");
+  t.chosen=await observed("forklift","vehicle","camera");
+  await source("follow");
   await press(switcher("carrier"));
   record.carrier = await frame(expanded,"carrier",true);
   // Native keyboard dismissal must return control to the originating tile, even after switching vehicles.
@@ -367,6 +631,7 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions}) => {
   }
   record.focus = {escape:await focused()};
   record.map.orbit.after = await pose();
+  t.returned=await observed("forklift-2","follow","map");
   assert.equal(await js(sel=>document.querySelector(sel).dataset.view,panel),"map");
   await press(browse);
   const selected = await evaluate("squareFleetInspection().selected");
@@ -393,18 +658,41 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions}) => {
   await settle();
   record.map.zoom_span_px = {initial:initialSpan,after:span(planPose),restored:span(await pose())};
   await press("button[data-mode='orbit']");
-  await choose("fleetRate","12");
+  await source("moving");
+  await choose("fleetRate","4");
   await press("#fleetPause");
   await intoMap();
+  t.incoming=await until(async()=>{
+    const s=await telemetry();
+    return s.rows.length===1 && s.rows[0].vehicle==="forklift" && s.rows;
+  },"arrival retires only the completed vehicle from the overview");
   await until(()=>evaluate("squareFleetInspection().history.length === 2 && squareFleetInspection().history.every(o=>Number.isFinite(o.arrived_at))"),
     "both independently admitted actors to arrive");
   await until(async () => (await previews()).length === 0,"moving thumbnails to retire on arrival");
   record.completed = await previews();
   record.orders = await evaluate("squareFleetInspection().history.map(({order,vehicle,from,to,mode,run_id,decision,seq,arrived_at})=>({order,vehicle,from,to,mode,run_id,decision,seq,arrived_at}))");
+  const empty=await until(async()=>{const s=await telemetry();return s.empty && s.rows.length===0 && s;},"stationary fleet overview");
+  t.empty={rows:empty.rows.length,shown:empty.empty,packetOrders:empty.packetOrders};
+  await source("forklift-2");
+  t.arrived=await observed("forklift-2","vehicle","map");
+  await press("#fleetReset");
+  t.reset=await until(async()=>{const s=await telemetry();return s.mode==="follow" && s.phase==="idle" && !s.packetOrders.length && s;},"cleared shift and source");
+  await press("#mapSizeToggle");
+  t.console.reset=await directOrders([]);
   await setup(390,844,true);
   await press("#deliverySend");
   await until(()=>evaluate("squareFleetInspection().vehicles.some(v=>v.state==='Moving')"),"moving order on touch viewport");
   record.phone = await evaluate("({viewport:[innerWidth,innerHeight],touch_emulated:navigator.maxTouchPoints>0,visible:document.getElementById('fleetCameras').checkVisibility(),visible_previews:Array.from(document.querySelectorAll('[data-camera-preview]')).filter(e=>e.checkVisibility()).length})");
+  await press("#fleetPause");
+  for (const width of [390,320]) {
+    await cdp("Emulation.setDeviceMetricsOverride",{width,height:844,deviceScaleFactor:1,mobile:true});
+    await source("moving");
+    const s=await until(async()=>{const v=await telemetry();return v.mode==="moving" && v.rows.length===1 && v;},"touch overview at "+width);
+    const layout=await evaluate("({width:innerWidth,foreground:document.getElementById('map').previousElementSibling===document.getElementById('motionMonitor'),overflow:document.documentElement.scrollWidth-innerWidth})");
+    await press("button.motionFleetRow[data-vehicle='forklift']");
+    const pinned=await observed("forklift","vehicle","map");
+    t.narrow.push({...layout,insideCamera:s.insideCamera,count:s.count,mode:s.mode,vehicles:s.rows.map(r=>r.vehicle),drilldown:pinned.graph.vehicle});
+  }
   await cdp("Emulation.setDeviceMetricsOverride", {width:1280,height:800,deviceScaleFactor:1,mobile:true});
   await until(()=>evaluate("innerWidth>=1080 && !matchMedia('(any-hover:hover)').matches"),"wide touch-only viewport");
   record.wide_touch_visible = await js(sel=>document.querySelector(sel).checkVisibility(),panel);
@@ -414,6 +702,7 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions}) => {
 verify(record);
 if (output) {
   const application = await readFile(fileURLToPath(url));
+  assert.equal(sha(application),openingDigest,"The local application changed during the camera check");
   assert.equal(sha(application),sha(await readFile(canonical)),"Cannot register photos for a different build");
   record.application_sha256 = sha(application);
   await mkdir(output,{recursive:true});
@@ -421,4 +710,4 @@ if (output) {
   await writeFile(join(output,"browser.json"),JSON.stringify(record,null,2) + "\n");
   await verifySaved(output);
 }
-console.log("PASS camera dock 0 → 1 → 2 → 0, two actual simulated lenses, idle inspection, focus restoration, model isolation and phone layout");
+console.log("PASS camera dock 0 → 1 → 2 → 0, map thumbnail, independent ETA histories, exact QNX requests and replies, fullscreen controls, and 390/320 px touch layouts");

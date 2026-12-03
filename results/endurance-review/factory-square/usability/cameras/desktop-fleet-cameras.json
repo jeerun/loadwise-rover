@@ -1,8 +1,8 @@
 {
-  "schema": "loadwise-browser-camera-walkthrough/1",
+  "schema": "loadwise-browser-camera-walkthrough/2",
   "application": "submission/Fleet-Orders.html",
-  "scope": "Uncut browser camera walkthrough at the normal simulator clock rate. Vehicle movement and front-camera pixels are browser simulation. The two dispatch authorizations are recorded QNX replies.",
-  "application_sha256": "3e6dd20e219a7f139c1dd51761da7d3166ac6c1c62960987e3660971836882a7",
+  "scope": "Uncut map, camera and route telemetry walkthrough at the normal simulator clock rate. Vehicle movement and front-camera pixels are browser simulation. The two dispatch authorizations are recorded QNX replies.",
+  "application_sha256": "699cd7602d0234f0e27ac173efa65be36ced7cd78cda0e6d407570b43d2e8dcf",
   "source": "Chromium compositor",
   "size": [
     1440,
@@ -16,61 +16,94 @@
   "actions": [
     {
       "selector": "#deliverySend",
-      "wall_ms": 1796278081795,
-      "sim_s": 0.25590000000000007,
+      "wall_ms": 1796284042888,
+      "sim_s": 0.3249000000000006,
       "positions": []
     },
     {
       "selector": "#deliverySend",
-      "wall_ms": 1796278103731,
-      "sim_s": 21.66869999999998,
+      "wall_ms": 1796284064922,
+      "sim_s": 21.611199999999997,
       "positions": [
         [
           "forklift",
           [
             57.3,
-            7.716796000000006
+            7.839834999999999
           ]
         ]
       ]
     },
     {
-      "selector": "#fleetCameraPreviews [data-camera-preview=\"forklift-2\"]",
-      "wall_ms": 1796278110153,
-      "sim_s": 28.10089999999991,
+      "selector": "#mapSizeToggle",
+      "wall_ms": 1796284070367,
+      "sim_s": 27.0482,
       "positions": [
         [
           "forklift",
           [
             57.3,
-            1.7348500000000708
+            2.783424999999996
           ]
         ],
         [
           "forklift-2",
           [
             36.6,
-            13.860286000000029
+            14.786101000000004
           ]
         ]
       ]
     },
     {
-      "selector": "#fleetCameraVehicles [data-camera-switch=\"forklift\"]",
-      "wall_ms": 1796278113206,
-      "sim_s": 31.044499999999907,
+      "selector": "#motionSource",
+      "value": "moving",
+      "wall_ms": 1796284072248,
+      "sim_s": 28.950499999999987
+    },
+    {
+      "selector": "#fleetCameraPreviews [data-camera-preview=\"forklift-2\"]",
+      "wall_ms": 1796284075758,
+      "sim_s": 32.401700000000005,
       "positions": [
         [
           "forklift",
           [
-            54.79730200000007,
+            53.60466999999999,
             1.5
           ]
         ],
         [
           "forklift-2",
           [
-            39.27726199999997,
+            40.592654,
+            13.8
+          ]
+        ]
+      ]
+    },
+    {
+      "selector": "#motionSource",
+      "value": "follow",
+      "wall_ms": 1796284076898,
+      "sim_s": 33.600400000000086
+    },
+    {
+      "selector": "#fleetCameraVehicles [data-camera-switch=\"forklift\"]",
+      "wall_ms": 1796284078732,
+      "sim_s": 35.4042000000002,
+      "positions": [
+        [
+          "forklift",
+          [
+            50.81234499999981,
+            1.5
+          ]
+        ],
+        [
+          "forklift-2",
+          [
+            43.384979000000186,
             13.8
           ]
         ]
@@ -78,24 +111,30 @@
     },
     {
       "selector": "#fleetCameraBack",
-      "wall_ms": 1796278116289,
-      "sim_s": 34.18409999999994,
+      "wall_ms": 1796284081358,
+      "sim_s": 38.005500000000325,
       "positions": [
         [
           "forklift",
           [
-            51.87747400000004,
+            48.39313599999969,
             1.5
           ]
         ],
         [
           "forklift-2",
           [
-            42.197089999999996,
+            45.8041880000003,
             13.8
           ]
         ]
       ]
+    },
+    {
+      "selector": "#motionSource",
+      "value": "moving",
+      "wall_ms": 1796284082361,
+      "sim_s": 39.05020000000036
     }
   ],
   "cameraSamples": [
@@ -103,18 +142,18 @@
       "vehicle": "forklift-2",
       "kind": "forklift",
       "xy_m": [
-        36.6,
-        13.87981600000003
+        40.579634,
+        13.8
       ],
-      "heading_rad": -1.5707963267948966,
+      "heading_rad": 0,
       "eye_m": [
-        36.6,
-        13.59981600000003,
+        40.859634,
+        13.8,
         0.916
       ],
       "forward": [
-        2.220446049250313e-16,
-        -0.9781476007338057,
+        0.9781476007338057,
+        0,
         -0.20791169081775931
       ],
       "local_mount_m": [
@@ -123,19 +162,19 @@
         0.916
       ],
       "pitch_rad": -0.20943951023931953,
-      "elapsed_s": 28.07989999999991,
+      "elapsed_s": 32.3877,
       "frame": 1
     },
     {
       "vehicle": "forklift",
       "kind": "forklift",
       "xy_m": [
-        54.81683200000007,
+        50.831874999999805,
         1.5
       ],
       "heading_rad": 3.141592653589793,
       "eye_m": [
-        54.53683200000007,
+        50.551874999999804,
         1.5,
         0.916
       ],
@@ -150,8 +189,8 @@
         0.916
       ],
       "pitch_rad": -0.20943951023931953,
-      "elapsed_s": 31.023499999999906,
-      "frame": 22
+      "elapsed_s": 35.3832000000002,
+      "frame": 26
     }
   ],
   "browser": "Chrome/158.0.8127.91",
@@ -174,7 +213,122 @@
       "mode": "RECORDED_QNX"
     }
   ],
-  "start_wall_ms": 1796278108147,
+  "start_wall_ms": 1796284069032,
+  "wire": [
+    {
+      "mode": "follow",
+      "rows": [
+        {
+          "vehicle": "forklift-2",
+          "seq": 65,
+          "direction": [
+            "request",
+            "reply"
+          ],
+          "request": "LWSQ1 square-dispatch-4f26b7cb870805aa 3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803 65 forklift store packing 1 0 00000000000000000000000000000000",
+          "reply": "LWSQ1 C square-dispatch-4f26b7cb870805aa 65 ADMIT ADMITTED 17.539999999999999 0.27000000000000002 6 store hi_a hi_ej hi_b hi_d pack 2663"
+        }
+      ]
+    },
+    {
+      "mode": "moving",
+      "rows": [
+        {
+          "vehicle": "forklift",
+          "seq": 99,
+          "direction": [
+            "request",
+            "reply"
+          ],
+          "request": "LWSQ1 square-dispatch-4f26b7cb870805aa 3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803 99 forklift pack shipping 1 0 00000000000000000000000000000000",
+          "reply": "LWSQ1 C square-dispatch-4f26b7cb870805aa 99 ADMIT ADMITTED 33.420000000000002 0.37 6 pack hi_d lo_d lo_east east_s ship 4174"
+        },
+        {
+          "vehicle": "forklift-2",
+          "seq": 65,
+          "direction": [
+            "request",
+            "reply"
+          ],
+          "request": "LWSQ1 square-dispatch-4f26b7cb870805aa 3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803 65 forklift store packing 1 0 00000000000000000000000000000000",
+          "reply": "LWSQ1 C square-dispatch-4f26b7cb870805aa 65 ADMIT ADMITTED 17.539999999999999 0.27000000000000002 6 store hi_a hi_ej hi_b hi_d pack 2663"
+        }
+      ]
+    },
+    {
+      "mode": "follow",
+      "rows": [
+        {
+          "vehicle": "forklift-2",
+          "seq": 65,
+          "direction": [
+            "request",
+            "reply"
+          ],
+          "request": "LWSQ1 square-dispatch-4f26b7cb870805aa 3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803 65 forklift store packing 1 0 00000000000000000000000000000000",
+          "reply": "LWSQ1 C square-dispatch-4f26b7cb870805aa 65 ADMIT ADMITTED 17.539999999999999 0.27000000000000002 6 store hi_a hi_ej hi_b hi_d pack 2663"
+        }
+      ]
+    },
+    {
+      "mode": "follow",
+      "rows": [
+        {
+          "vehicle": "forklift",
+          "seq": 99,
+          "direction": [
+            "request",
+            "reply"
+          ],
+          "request": "LWSQ1 square-dispatch-4f26b7cb870805aa 3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803 99 forklift pack shipping 1 0 00000000000000000000000000000000",
+          "reply": "LWSQ1 C square-dispatch-4f26b7cb870805aa 99 ADMIT ADMITTED 33.420000000000002 0.37 6 pack hi_d lo_d lo_east east_s ship 4174"
+        }
+      ]
+    },
+    {
+      "mode": "moving",
+      "rows": [
+        {
+          "vehicle": "forklift",
+          "seq": 99,
+          "direction": [
+            "request",
+            "reply"
+          ],
+          "request": "LWSQ1 square-dispatch-4f26b7cb870805aa 3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803 99 forklift pack shipping 1 0 00000000000000000000000000000000",
+          "reply": "LWSQ1 C square-dispatch-4f26b7cb870805aa 99 ADMIT ADMITTED 33.420000000000002 0.37 6 pack hi_d lo_d lo_east east_s ship 4174"
+        },
+        {
+          "vehicle": "forklift-2",
+          "seq": 65,
+          "direction": [
+            "request",
+            "reply"
+          ],
+          "request": "LWSQ1 square-dispatch-4f26b7cb870805aa 3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803 65 forklift store packing 1 0 00000000000000000000000000000000",
+          "reply": "LWSQ1 C square-dispatch-4f26b7cb870805aa 65 ADMIT ADMITTED 17.539999999999999 0.27000000000000002 6 store hi_a hi_ej hi_b hi_d pack 2663"
+        }
+      ]
+    }
+  ],
+  "sparks": [
+    {
+      "vehicle": "forklift",
+      "order": 1,
+      "seq": 99,
+      "eta_s": 11.31968387096775,
+      "time_s": 28.936499999999988,
+      "observed_samples": 71
+    },
+    {
+      "vehicle": "forklift-2",
+      "order": 2,
+      "seq": 65,
+      "eta_s": 15.537615053763453,
+      "time_s": 28.936499999999988,
+      "observed_samples": 21
+    }
+  ],
   "map_button": {
     "accessible_name": "Return to factory map",
     "source_state": "ready",
@@ -188,23 +342,22 @@
     ]
   },
   "simulated_time_s": [
-    25.731099999999937,
-    36.74370000000002
+    25.648800000000005,
+    40.7779000000004
   ],
+  "frame_timing": "Each 25 fps presentation frame uses the latest available Chrome compositor frame at that timestamp.",
   "encoded": {
     "codec_name": "h264",
     "width": 1440,
     "height": 900,
     "pix_fmt": "yuvj420p",
     "avg_frame_rate": "25/1",
-    "duration": "10.960000",
-    "nb_frames": "274",
-    "nb_read_frames": "274"
+    "duration": "15.160000",
+    "nb_frames": "379"
   },
   "file": "desktop-fleet-cameras.mp4",
-  "sha256": "c7d9041875e27805216f7821aa4f8d6b6e2655764b3ff6f678e0758b44b4977d",
-  "bytes": 2125975,
-  "captured_frames": 241,
-  "wall_s": 10.966923990249633,
-  "frame_timing": "Each 25 fps presentation frame uses the latest available Chrome compositor frame at that timestamp."
+  "sha256": "775f4bec2408161e40f50ea19a81de06d380440ff23b41fbad0eab1ab4c1aeb1",
+  "bytes": 3010880,
+  "captured_frames": 709,
+  "wall_s": 15.149293937683105
 }
