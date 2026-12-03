@@ -577,6 +577,42 @@
     const section = $("deliveryHandoffs"), list = section.querySelector("ul");
     const emptyPlace = $("deliveryPlace");
     const status = $("deliveryHandoffStatus");
+    const deskPosition = document.createComment("Load handoffs in the delivery desk");
+    status.before(deskPosition);
+    const monitor = $("motionMonitor"), monitorTitle = monitor.querySelector(":scope > summary");
+    const monitorLabel = monitorTitle.getAttribute("aria-label");
+    const badge = document.createElement("span");
+    badge.className = "motionHandoffCount";
+    badge.setAttribute("aria-hidden", "true");
+    badge.hidden = true;
+    monitorTitle.append(badge);
+    const queue = document.createElement("details");
+    queue.id = "fleetMapHandoffs";
+    queue.hidden = true;
+    queue.innerHTML = '<summary><strong></strong><small></small></summary>';
+    monitor.querySelector(".motionPanel").before(queue);
+    const queueTitle = queue.querySelector("strong"), queueState = queue.querySelector("small");
+    let immersive = false;
+    function positionHandoffs() {
+      const inWorkspace = monitor.dataset.context === "camera" || Boolean(monitor.closest(".mapExpanded"));
+      if (inWorkspace !== immersive) {
+        immersive = inWorkspace;
+        queue.open = immersive;
+      }
+      // Move the actual confirmation controls. There is one guarded handler and one live
+      // announcement even when an operator switches views halfway through a placement.
+      const showInMonitor = queue.open && (immersive || monitor.open);
+      const focused = section.contains(document.activeElement) ? document.activeElement : null;
+      if (showInMonitor && section.parentElement !== queue) queue.append(section);
+      if (!showInMonitor && section.parentElement === queue) deskPosition.after(section);
+      if ((immersive || showInMonitor) && status.parentElement !== monitor) queue.before(status);
+      if (!immersive && !showInMonitor && status.parentElement === monitor) deskPosition.after(status);
+      if (focused && document.activeElement !== focused && !focused.closest("[inert]")) focused.focus({preventScroll:true});
+    }
+    queue.addEventListener("toggle", positionHandoffs);
+    monitor.addEventListener("toggle", positionHandoffs);
+    document.addEventListener("loadwise:camera-vehicle", positionHandoffs);
+    document.addEventListener("loadwise:map-expanded", positionHandoffs);
     const rows = new Map();
     let currentPlace = emptyPlace;
     function makeRow(actor) {
@@ -599,7 +635,7 @@
       const state = snapshot();
       const actor = state.vehicles.find(v => v.id === button.dataset.handoffVehicle &&
         String(v.order_id) === button.dataset.handoffOrder);
-      if (!actor?.place_option || receiverHold(state, actor)) return;
+      if (button.disabled || !actor?.place_option || actor.handling?.phase === "place" || receiverHold(state, actor)) return;
       const wasFocused = document.activeElement === button;
       setField("fleetVehicle", actor.id);
       const action = $("fleetEditMapOrder");
@@ -607,12 +643,13 @@
       action.click();
       if (wasFocused) {
         const next = Array.from(list.querySelectorAll("button:not(:disabled)")).find(b => b !== button);
-        (next || $("deliveryLoad")).focus({preventScroll:true});
+        (next || (section.parentElement === queue ? $("motionSource") : $("deliveryLoad"))).focus({preventScroll:true});
       }
     });
     return (state, latest) => {
       const active = new Set();
       const transitions = [];
+      const counts = {ready:0, occupied:0, placing:0};
       let latestPlace = emptyPlace;
       for (const actor of state.vehicles) {
         const placing = actor.handling?.phase === "place";
@@ -635,6 +672,7 @@
         button.disabled = placing || Boolean(blocked);
         button.setAttribute("aria-label", action + " · " + receiving + " · " + description);
         row.dataset.phase = placing ? "placing" : blocked ? "occupied" : "ready";
+        counts[row.dataset.phase]++;
         if (actor.place_option && latest?.order === id && latest.vehicle === actor.id) latestPlace = button;
       }
       if (currentPlace !== latestPlace) {
@@ -652,6 +690,22 @@
         rows.delete(id);
       }
       section.hidden = !active.size;
+      const countText = active.size + (active.size === 1 ? " handoff" : " handoffs");
+      const statuses = [];
+      if (counts.ready) statuses.push(counts.ready + " ready");
+      if (counts.occupied) statuses.push(counts.occupied + " blocked");
+      if (counts.placing) statuses.push(counts.placing + " placing");
+      if (!active.size && queue.contains(document.activeElement)) monitorTitle.focus({preventScroll:true});
+      queue.hidden = badge.hidden = !active.size;
+      if (!active.size && !immersive && queue.open) queue.open = false;
+      if (active.size) {
+        if (badge.textContent !== countText) badge.textContent = countText;
+        if (queueTitle.textContent !== countText) queueTitle.textContent = countText;
+        const stateText = statuses.join(" · ");
+        if (queueState.textContent !== stateText) queueState.textContent = stateText;
+      }
+      const label = active.size ? monitorLabel + ", " + countText : monitorLabel;
+      if (monitorTitle.getAttribute("aria-label") !== label) monitorTitle.setAttribute("aria-label", label);
       if (transitions.length) status.textContent = transitions.join(" ");
       else if (!state.history.length && status.textContent) status.textContent = "";
     };

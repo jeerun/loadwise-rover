@@ -8494,6 +8494,46 @@ body.deliveryEdition{--deck:#191b1c;--deep:#111213;--edge:#383b3c;--text:#f7f5ef
 }
 .deliveryEdition #motionMonitor[open] > summary::after { transform: translateY(1px) rotate(225deg); }
 .deliveryEdition #motionMonitor > summary:hover { color: #adf0e1; }
+.deliveryEdition #motionMonitor .motionHandoffCount {
+  padding: 2px 5px; margin-inline-start: auto; color: #ffdaa6; background: #392e23;
+  border: 1px solid #7f6443; border-radius: 3px; font-size: 10px; font-variant-numeric: tabular-nums;
+}
+.deliveryEdition #motionMonitor[open] .motionHandoffCount,
+.deliveryEdition #motionMonitor .motionHandoffCount[hidden],
+.deliveryEdition #motionMonitor #fleetMapHandoffs[hidden] { display: none; }
+.deliveryEdition #fleetMapHandoffs {
+  margin: 0; min-width: 0; border-block: 1px solid #685740; background: #222a2e;
+  pointer-events: auto;
+}
+.deliveryEdition #fleetMapHandoffs > summary {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 2px 6px; min-height: 40px;
+  padding: 5px 9px; color: #ffe0ad; cursor: pointer; font: 650 12px/1.3 system-ui,sans-serif;
+  list-style: none;
+}
+.deliveryEdition #fleetMapHandoffs > summary::-webkit-details-marker { display: none; }
+.deliveryEdition #fleetMapHandoffs > summary::after { content: "+"; margin-inline-start: auto; }
+.deliveryEdition #fleetMapHandoffs[open] > summary::after { content: "−"; }
+.deliveryEdition #fleetMapHandoffs > summary small { color: #d2d9d9; font-weight: 500; }
+.deliveryEdition #fleetMapHandoffs #deliveryHandoffs {
+  padding: 0 9px 7px; margin: 0; border: 0; max-height: min(31dvh,245px);
+  overflow-y: auto; overscroll-behavior: contain; scrollbar-color: #677376 #20292d;
+}
+.deliveryEdition #fleetMapHandoffs #deliveryHandoffTitle { display: none; }
+.deliveryEdition #fleetMapHandoffs #deliveryHandoffs ul { grid-template-columns: minmax(0,1fr); gap: 3px; }
+.deliveryEdition #fleetMapHandoffs #deliveryHandoffs li { flex-wrap: wrap; gap: 3px 6px; border-color: #464c4b; }
+.deliveryEdition #fleetMapHandoffs #deliveryHandoffs li > div { flex: 1 1 100px; }
+.deliveryEdition #fleetMapHandoffs #deliveryHandoffs strong { color: #f1f6f5; font-size: 12px; }
+.deliveryEdition #fleetMapHandoffs #deliveryHandoffs small { color: #bfcece; font-size: 11px; }
+.deliveryEdition #fleetMapHandoffs #deliveryHandoffs button {
+  max-width: 100%; min-height: 36px; padding: 4px 7px; white-space: normal;
+  line-height: 1.25; font-size: 12px;
+}
+@media (max-width: 640px) {
+  .deliveryEdition[data-fleet=true]:not([data-photo=true]) #drawing > #motionMonitor:has(#fleetMapHandoffs:not([hidden])) { display: block; }
+  .deliveryEdition #motionMonitor:has(#fleetMapHandoffs:not([hidden])) > summary { flex-direction: row; justify-content: space-between; }
+  .deliveryEdition #fleetMapHandoffs > summary,
+  .deliveryEdition #fleetMapHandoffs #deliveryHandoffs button { min-height: 44px; }
+}
 .deliveryEdition #motionMonitor :is(summary,button,a):focus-visible { outline: 2px solid #ffcf92; outline-offset: -2px; }
 .deliveryEdition #motionMonitor .motionPanel {
   display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 4px 6px;
@@ -12538,6 +12578,42 @@ window.installFleetCameraDock = function installFleetCameraDock() {
     const section = $("deliveryHandoffs"), list = section.querySelector("ul");
     const emptyPlace = $("deliveryPlace");
     const status = $("deliveryHandoffStatus");
+    const deskPosition = document.createComment("Load handoffs in the delivery desk");
+    status.before(deskPosition);
+    const monitor = $("motionMonitor"), monitorTitle = monitor.querySelector(":scope > summary");
+    const monitorLabel = monitorTitle.getAttribute("aria-label");
+    const badge = document.createElement("span");
+    badge.className = "motionHandoffCount";
+    badge.setAttribute("aria-hidden", "true");
+    badge.hidden = true;
+    monitorTitle.append(badge);
+    const queue = document.createElement("details");
+    queue.id = "fleetMapHandoffs";
+    queue.hidden = true;
+    queue.innerHTML = '<summary><strong></strong><small></small></summary>';
+    monitor.querySelector(".motionPanel").before(queue);
+    const queueTitle = queue.querySelector("strong"), queueState = queue.querySelector("small");
+    let immersive = false;
+    function positionHandoffs() {
+      const inWorkspace = monitor.dataset.context === "camera" || Boolean(monitor.closest(".mapExpanded"));
+      if (inWorkspace !== immersive) {
+        immersive = inWorkspace;
+        queue.open = immersive;
+      }
+      // Move the actual confirmation controls. There is one guarded handler and one live
+      // announcement even when an operator switches views halfway through a placement.
+      const showInMonitor = queue.open && (immersive || monitor.open);
+      const focused = section.contains(document.activeElement) ? document.activeElement : null;
+      if (showInMonitor && section.parentElement !== queue) queue.append(section);
+      if (!showInMonitor && section.parentElement === queue) deskPosition.after(section);
+      if ((immersive || showInMonitor) && status.parentElement !== monitor) queue.before(status);
+      if (!immersive && !showInMonitor && status.parentElement === monitor) deskPosition.after(status);
+      if (focused && document.activeElement !== focused && !focused.closest("[inert]")) focused.focus({preventScroll:true});
+    }
+    queue.addEventListener("toggle", positionHandoffs);
+    monitor.addEventListener("toggle", positionHandoffs);
+    document.addEventListener("loadwise:camera-vehicle", positionHandoffs);
+    document.addEventListener("loadwise:map-expanded", positionHandoffs);
     const rows = new Map();
     let currentPlace = emptyPlace;
     function makeRow(actor) {
@@ -12560,7 +12636,7 @@ window.installFleetCameraDock = function installFleetCameraDock() {
       const state = snapshot();
       const actor = state.vehicles.find(v => v.id === button.dataset.handoffVehicle &&
         String(v.order_id) === button.dataset.handoffOrder);
-      if (!actor?.place_option || receiverHold(state, actor)) return;
+      if (button.disabled || !actor?.place_option || actor.handling?.phase === "place" || receiverHold(state, actor)) return;
       const wasFocused = document.activeElement === button;
       setField("fleetVehicle", actor.id);
       const action = $("fleetEditMapOrder");
@@ -12568,12 +12644,13 @@ window.installFleetCameraDock = function installFleetCameraDock() {
       action.click();
       if (wasFocused) {
         const next = Array.from(list.querySelectorAll("button:not(:disabled)")).find(b => b !== button);
-        (next || $("deliveryLoad")).focus({preventScroll:true});
+        (next || (section.parentElement === queue ? $("motionSource") : $("deliveryLoad"))).focus({preventScroll:true});
       }
     });
     return (state, latest) => {
       const active = new Set();
       const transitions = [];
+      const counts = {ready:0, occupied:0, placing:0};
       let latestPlace = emptyPlace;
       for (const actor of state.vehicles) {
         const placing = actor.handling?.phase === "place";
@@ -12596,6 +12673,7 @@ window.installFleetCameraDock = function installFleetCameraDock() {
         button.disabled = placing || Boolean(blocked);
         button.setAttribute("aria-label", action + " · " + receiving + " · " + description);
         row.dataset.phase = placing ? "placing" : blocked ? "occupied" : "ready";
+        counts[row.dataset.phase]++;
         if (actor.place_option && latest?.order === id && latest.vehicle === actor.id) latestPlace = button;
       }
       if (currentPlace !== latestPlace) {
@@ -12613,6 +12691,22 @@ window.installFleetCameraDock = function installFleetCameraDock() {
         rows.delete(id);
       }
       section.hidden = !active.size;
+      const countText = active.size + (active.size === 1 ? " handoff" : " handoffs");
+      const statuses = [];
+      if (counts.ready) statuses.push(counts.ready + " ready");
+      if (counts.occupied) statuses.push(counts.occupied + " blocked");
+      if (counts.placing) statuses.push(counts.placing + " placing");
+      if (!active.size && queue.contains(document.activeElement)) monitorTitle.focus({preventScroll:true});
+      queue.hidden = badge.hidden = !active.size;
+      if (!active.size && !immersive && queue.open) queue.open = false;
+      if (active.size) {
+        if (badge.textContent !== countText) badge.textContent = countText;
+        if (queueTitle.textContent !== countText) queueTitle.textContent = countText;
+        const stateText = statuses.join(" · ");
+        if (queueState.textContent !== stateText) queueState.textContent = stateText;
+      }
+      const label = active.size ? monitorLabel + ", " + countText : monitorLabel;
+      if (monitorTitle.getAttribute("aria-label") !== label) monitorTitle.setAttribute("aria-label", label);
       if (transitions.length) status.textContent = transitions.join(" ");
       else if (!state.history.length && status.textContent) status.textContent = "";
     };
