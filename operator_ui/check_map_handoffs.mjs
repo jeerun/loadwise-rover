@@ -1,19 +1,25 @@
 // Replay the operator's path from two independent arrivals to their individual handoffs.
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
-import {mkdir, readFile, writeFile} from "node:fs/promises";
-import {join, resolve} from "node:path";
+import {mkdir, mkdtemp, readFile, rmdir, unlink, writeFile} from "node:fs/promises";
+import {tmpdir} from "node:os";
+import {dirname, join, resolve} from "node:path";
 import {fileURLToPath, pathToFileURL} from "node:url";
 import {until, withBrowser} from "./chromium.mjs";
 
-const [python, chrome, entry = "submission/Fleet-Orders.html", out] = process.argv.slice(2);
 const app = "submission/Fleet-Orders.html";
+const [python, chrome, target = app, directory] = process.argv.slice(2);
+const capturePending = target === "--capture-pending";
+if (capturePending && !directory) throw Error("Pass a fresh output directory after --capture-pending.");
+const entry = capturePending ? app : target;
+const out = capturePending ? null : directory;
 const dir = "results/endurance-review/factory-square/usability/handoffs";
 const routes = JSON.parse(await readFile("results/endurance-v2/square-dispatch/report.json"));
 const sha = bytes => createHash("sha256").update(bytes).digest("hex");
 const appHash = sha(await readFile(app));
 const receipt = {schema:"loadwise-map-handoffs/1", application_sha256:appHash, views:{}, photos:{}};
 const photos = new Map();
+let pendingDownload;
 
 function verify(result) {
   assert.equal(result.schema, receipt.schema);
@@ -234,6 +240,58 @@ await withBrowser(python, chrome, async ({cdp,evaluate,info,exceptions}) => {
       await js(()=>squareFleetInspection().station_inventory.find(i=>i.station==="shipping").order)};
     assert.ok(await visible(sel(5)),"The occupied receiver reason must stay visible inside the control surface");
     await press("#mapSizeToggle",touch);
+    if (capturePending && !touch) {
+      const stockBefore = await js(()=>squareFleetInspection().station_inventory);
+      assert.ok(stockBefore.some(item=>item.order===2 && item.station==="packing"));
+      await choose("fleetVehicle","forklift");
+      await choose("fleetCargo","loaded-pallet");
+      await choose("fleetDestination","storage");
+      await press("#fleetAssign",false);
+      await press("#mapSizeToggle",false);
+      const rows = await until(async()=>{
+        const pending = await ready();
+        return pending.some(b=>b.order===6 && b.phase==="ready" && !b.disabled) && pending;
+      },"second forklift ready at Storage A while Shipping F is occupied");
+      assert.ok(rows.some(b=>b.order===5 && b.phase==="occupied" && b.disabled));
+      const summary = await js(()=>document.querySelector("#fleetMapHandoffs > summary").textContent);
+      const stock = await js(()=>squareFleetInspection().station_inventory);
+      const observedOrders = await past();
+      assert.ok(observedOrders[5].requested_at >= observedOrders[4].arrived_at);
+      assert.equal(stock.length,1);
+      assert.equal(stock[0].order,1);
+      await press("#mapSizeToggle",false);
+      if (!await visible("#saveShiftLog")) await press("#deliveryAdvanced > summary",false);
+      const downloads = await mkdtemp(join(tmpdir(),"loadwise-pending-handoffs-"));
+      const filename = "loadwise-shift-log.json";
+      const downloadPath = join(downloads, filename);
+      try {
+        await cdp("Browser.setDownloadBehavior",{behavior:"allow", downloadPath:downloads});
+        await press("#saveShiftLog",false);
+        const bytes = await until(async()=>{
+          try { return await readFile(downloadPath); }
+          catch (error) { if (error.code==="ENOENT") return false; throw error; }
+        },"Save shift log download");
+        const log=JSON.parse(bytes);
+        assert.equal(log.schema,"loadwise-shift-log/1");
+        assert.deepEqual(log.station_inventory,stock);
+        assert.deepEqual(log.orders.map(o=>o.phase),["placed","placed","arrived","arrived","arrived","arrived"]);
+        for (const [index,row] of log.orders.entries()) {
+          const observed=observedOrders[index];
+          assert.deepEqual([row.order,row.vehicle,row.from,row.to,row.timeline.arrived_s,row.timeline.placed_s,
+            row.qnx.sequence,row.qnx.run_id,row.qnx.decision],
+            [observed.order,observed.vehicle,observed.from,observed.to,observed.arrived_at,
+             observed.placed_at,observed.seq,observed.run_id,observed.decision]);
+        }
+        pendingDownload={bytes,proof:{schema:"loadwise-pending-handoffs/1",application_sha256:appHash,
+          browser:info.product,viewport:v.viewport,scope:"Browser simulation at 4x with archived native QNX route admissions.",
+          filename,shift_log_sha256:sha(bytes),held_before_dispatch:v.held,inventory_before_dispatch:stockBefore,
+          handoffs_at_capture:rows,queue_summary:summary,observed_orders:observedOrders,inventory_at_capture:stock}};
+      } finally {
+        await cdp("Browser.setDownloadBehavior",{behavior:"default"});
+        await unlink(downloadPath).catch(error=>{ if (error.code !== "ENOENT") throw error; });
+        await rmdir(downloads);
+      }
+    }
     if(!await visible("#fleetReset")) await press("#deliveryAdvanced > summary",touch);
     await press("#fleetReset",touch);
     await until(()=>js(()=>squareFleetInspection().history.length===0 && document.getElementById("fleetMapHandoffs").hidden),"clear attention on shift reset");
@@ -243,6 +301,15 @@ await withBrowser(python, chrome, async ({cdp,evaluate,info,exceptions}) => {
   assert.deepEqual(exceptions,[]);
 });
 verify(receipt);
+if (capturePending) {
+  assert.ok(pendingDownload);
+  assert.equal(sha(await readFile(fileURLToPath(url))),appHash,"Map changed while collecting its shift log");
+  await mkdir(dirname(resolve(directory)),{recursive:true});
+  await mkdir(directory);
+  await writeFile(join(directory,"shift-log.json"),pendingDownload.bytes);
+  await writeFile(join(directory,"receipt.json"),JSON.stringify(pendingDownload.proof,null,2)+"\n");
+  console.log("Saved original pending-handoff download and independent queue observations to "+directory);
+}
 if(out) {
   if (url.protocol === "file:") assert.equal(sha(await readFile(fileURLToPath(url))),appHash,"Tested map changed during capture");
   await mkdir(out,{recursive:true});

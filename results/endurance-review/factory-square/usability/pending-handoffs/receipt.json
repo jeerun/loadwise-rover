@@ -1,0 +1,187 @@
+{
+  "schema": "loadwise-pending-handoffs/1",
+  "application_sha256": "9c05b1c744a25503022dee9ff244c2a3d975e270ab3fe7b74ee8bd1ee7a4ea55",
+  "browser": "Chrome/158.0.8127.91",
+  "viewport": [
+    1440,
+    900
+  ],
+  "scope": "Browser simulation at 4x with archived native QNX route admissions.",
+  "filename": "loadwise-shift-log.json",
+  "shift_log_sha256": "063b4691db155be535ee09556eb05d55f2f8e33f8dcdf8f704e65f2807c8c58d",
+  "held_before_dispatch": {
+    "order": {
+      "order": 5,
+      "vehicle": "forklift-2",
+      "from": "storage",
+      "to": "shipping",
+      "decision": "ADMIT",
+      "mode": "RECORDED_QNX",
+      "seq": 69,
+      "run_id": "square-dispatch-4f26b7cb870805aa",
+      "requested_at": 105.93850000000103,
+      "arrived_at": 159.74815161290428,
+      "placement_started_at": null,
+      "placed_at": null
+    },
+    "phase": "occupied",
+    "disabled": true,
+    "label": "Receiver occupied · Shipping F · Forklift 02 · Loaded pallet · Order 5",
+    "summary": "1 handoff1 blocked",
+    "inventory_order": 1
+  },
+  "inventory_before_dispatch": [
+    {
+      "cargo_id": "loaded-pallet",
+      "cargo_label": "Loaded pallet",
+      "mass_kg": 33,
+      "reference": "",
+      "station": "packing",
+      "height_m": 0,
+      "order": 2,
+      "vehicle": "forklift-2",
+      "xy": [
+        49.5,
+        16.12
+      ],
+      "heading_rad": 1.5707963267948966
+    },
+    {
+      "cargo_id": "loaded-pallet",
+      "cargo_label": "Loaded pallet",
+      "mass_kg": 33,
+      "reference": "",
+      "station": "shipping",
+      "height_m": 0,
+      "order": 1,
+      "vehicle": "forklift",
+      "xy": [
+        46.3,
+        1.5
+      ],
+      "heading_rad": 3.141592653589793
+    }
+  ],
+  "handoffs_at_capture": [
+    {
+      "order": 5,
+      "vehicle": "forklift-2",
+      "phase": "occupied",
+      "label": "Receiver occupied · Shipping F · Forklift 02 · Loaded pallet · Order 5",
+      "receiving": "Shipping F",
+      "disabled": true
+    },
+    {
+      "order": 6,
+      "vehicle": "forklift",
+      "phase": "ready",
+      "label": "Place pallet · Storage A · Forklift 01 · Loaded pallet · Order 6",
+      "receiving": "Storage A",
+      "disabled": false
+    }
+  ],
+  "queue_summary": "2 handoffs1 ready · 1 blocked",
+  "observed_orders": [
+    {
+      "order": 1,
+      "vehicle": "forklift",
+      "from": "packing",
+      "to": "shipping",
+      "decision": "ADMIT",
+      "mode": "RECORDED_QNX",
+      "seq": 99,
+      "run_id": "square-dispatch-4f26b7cb870805aa",
+      "requested_at": 0.2535,
+      "arrived_at": 40.206383870967734,
+      "placement_started_at": 45.03929999999997,
+      "placed_at": 48.63929999999997
+    },
+    {
+      "order": 2,
+      "vehicle": "forklift-2",
+      "from": "storage",
+      "to": "packing",
+      "decision": "ADMIT",
+      "mode": "RECORDED_QNX",
+      "seq": 65,
+      "run_id": "square-dispatch-4f26b7cb870805aa",
+      "requested_at": 0.3450000000000005,
+      "arrived_at": 23.53111505376344,
+      "placement_started_at": 41.02129999999988,
+      "placed_at": 44.621299999999884
+    },
+    {
+      "order": 3,
+      "vehicle": "forklift-2",
+      "from": "packing",
+      "to": "storage",
+      "decision": "ADMIT",
+      "mode": "RECORDED_QNX",
+      "seq": 91,
+      "run_id": "square-dispatch-4f26b7cb870805aa",
+      "requested_at": 49.92089999999991,
+      "arrived_at": 68.78111505376336,
+      "placement_started_at": null,
+      "placed_at": null
+    },
+    {
+      "order": 4,
+      "vehicle": "forklift",
+      "from": "shipping",
+      "to": "packing",
+      "decision": "ADMIT",
+      "mode": "RECORDED_QNX",
+      "seq": 117,
+      "run_id": "square-dispatch-4f26b7cb870805aa",
+      "requested_at": 69.22249999999994,
+      "arrived_at": 105.15798387096768,
+      "placement_started_at": null,
+      "placed_at": null
+    },
+    {
+      "order": 5,
+      "vehicle": "forklift-2",
+      "from": "storage",
+      "to": "shipping",
+      "decision": "ADMIT",
+      "mode": "RECORDED_QNX",
+      "seq": 69,
+      "run_id": "square-dispatch-4f26b7cb870805aa",
+      "requested_at": 105.93850000000103,
+      "arrived_at": 159.74815161290428,
+      "placement_started_at": null,
+      "placed_at": null
+    },
+    {
+      "order": 6,
+      "vehicle": "forklift",
+      "from": "packing",
+      "to": "storage",
+      "decision": "ADMIT",
+      "mode": "RECORDED_QNX",
+      "seq": 91,
+      "run_id": "square-dispatch-4f26b7cb870805aa",
+      "requested_at": 160.59170000000304,
+      "arrived_at": 183.45631505376676,
+      "placement_started_at": null,
+      "placed_at": null
+    }
+  ],
+  "inventory_at_capture": [
+    {
+      "cargo_id": "loaded-pallet",
+      "cargo_label": "Loaded pallet",
+      "mass_kg": 33,
+      "reference": "",
+      "station": "shipping",
+      "height_m": 0,
+      "order": 1,
+      "vehicle": "forklift",
+      "xy": [
+        46.3,
+        1.5
+      ],
+      "heading_rad": 3.141592653589793
+    }
+  ]
+}

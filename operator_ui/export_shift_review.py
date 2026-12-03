@@ -3,6 +3,7 @@ import argparse
 import gzip
 import hashlib
 import json
+import math
 from pathlib import Path
 
 
@@ -14,7 +15,52 @@ PAGE = ROOT / "submission/Shift-Review.html"
 EXAMPLES = {
     "two-truck": (FLOOR / "usability", "browser.json"),
     "first-delivery": (FLOOR / "first-delivery", "receipt.json"),
+    "awaiting-placement": (FLOOR / "usability/pending-handoffs", "receipt.json"),
 }
+
+
+def check_pending_handoffs(log, receipt):
+    """Bind the two pending orders to the controls and stock seen before the download."""
+    if receipt["schema"] != "loadwise-pending-handoffs/1" or receipt["filename"] != "loadwise-shift-log.json":
+        raise ValueError("Unrecognized pending-handoff capture")
+    # This acquisition used the operator edition archived with the first-delivery film.
+    film = json.loads((FLOOR / "first-delivery/receipt.json").read_bytes())
+    if receipt["application_sha256"] != film["application"]["sha256"]:
+        raise ValueError("The saved handoffs refer to another operator application")
+    orders = log["orders"]
+    observed = receipt["observed_orders"]
+    if len(orders) != 6 or len(observed) != len(orders):
+        raise ValueError("Expected six observed orders in the occupied-receiver example")
+    for order, row in zip(orders, observed):
+        timeline = order["timeline"]
+        route = order["qnx"]
+        actual = (order["order"], order["vehicle"], order["from"], order["to"], route["sequence"], route["decision"],
+                  route["mode"], route["run_id"], timeline["requested_s"], timeline["arrived_s"],
+                  timeline["placement_started_s"], timeline["placed_s"])
+        if actual != tuple(row[k] for k in ("order", "vehicle", "from", "to", "seq", "decision", "mode", "run_id",
+                                            "requested_at", "arrived_at", "placement_started_at", "placed_at")):
+            raise ValueError("Saved order differs from the dispatch desk at capture")
+    held = receipt["held_before_dispatch"]
+    if (held["order"] != observed[4] or held["phase"] != "occupied" or held["disabled"] is not True
+            or held["inventory_order"] != 1):
+        raise ValueError("The first receiver was not already occupied before the second dispatch")
+    rows = [(r["order"], r["vehicle"], r["phase"], r["disabled"]) for r in receipt["handoffs_at_capture"]]
+    if sorted(rows) != [(5, "forklift-2", "occupied", True), (6, "forklift", "ready", False)]:
+        raise ValueError("The map did not show one occupied and one ready handoff")
+    stock = log["station_inventory"]
+    if (stock != receipt["inventory_at_capture"] or [(s["order"], s["station"]) for s in stock] != [(1, "shipping")]
+            or sorted((s["order"], s["station"]) for s in receipt["inventory_before_dispatch"])
+            != [(1, "shipping"), (2, "packing")]):
+        raise ValueError("The receiver stock does not match the observed transfer")
+    blocked, ready = (order["timeline"] for order in orders[4:])
+    times = [blocked["loaded_s"], blocked["arrived_s"], ready["requested_s"], ready["loaded_s"],
+             ready["arrived_s"], log["captured_sim_s"]]
+    if (any(type(t) not in (int, float) or not math.isfinite(t) or t < 0 for t in times) or times != sorted(times)
+            or any(o["timeline"][key] is not None for o in orders[4:] for key in ("placement_started_s", "placed_s"))
+            or [o["phase"] for o in orders] != ["placed", "placed", "arrived", "arrived", "arrived", "arrived"]
+            or [o["manifest"]["cargo_id"] for o in orders] !=
+            ["loaded-pallet", "loaded-pallet", "travel", "travel", "loaded-pallet", "loaded-pallet"]):
+        raise ValueError("The available handoff did not follow the occupied arrival")
 
 
 def verified_download(folder, receipt_name):
@@ -29,7 +75,12 @@ def verified_download(folder, receipt_name):
     log = json.loads(original)
     # The viewer needs orders and receiving inventory; machine states can be much larger.
     keys = ("schema", "clock", "source_map_sha256", "captured_sim_s", "orders", "station_inventory")
-    return {"log": {key: log[key] for key in keys}, "sha256": expected}
+    example = {"log": {key: log[key] for key in keys}, "sha256": expected}
+    if folder == EXAMPLES["awaiting-placement"][0]:
+        check_pending_handoffs(log, receipt)
+        example["observed_handoffs"] = [{key: row[key] for key in ("order", "phase", "disabled")}
+                                        for row in receipt["handoffs_at_capture"]]
+    return example
 
 
 def check_recorded_routes(examples):
