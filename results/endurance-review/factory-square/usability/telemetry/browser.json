@@ -1,11 +1,11 @@
 {
   "schema": "loadwise-map-telemetry/1",
   "scope": "Chromium on a workstation with desktop and touch-emulated viewports. The browser shift clock is paused at each photograph.",
-  "application_sha256": "114a5142c24b23dc853cd988dc659889b057549db493957a0dd2306704a88634",
+  "application_sha256": "a60d0eb0b79f153c95b69a618f643627950eada14e5c9defc2c2607ec0112c3b",
   "views": {
     "desktop": {
       "file": "desktop.jpg",
-      "sha256": "f89800978b56ca99060a5c24a96eea9daf075ac12386888a465ad1cc15e7f260",
+      "sha256": "947fda1943ccc25a92598b6bf24506e9c1a64809e06ea02b955ad8ed3f140d38",
       "viewport": [
         1440,
         900
@@ -13,10 +13,10 @@
       "touch_emulation": false,
       "selected_vehicle": "forklift",
       "order": 1,
-      "simulated_time_s": 23.448499999999967,
-      "sample_time_s": 23.448499999999967,
-      "scheduled_arrival_s": 40.536483870967736,
-      "eta_s": 17.08798387096777,
+      "simulated_time_s": 23.699099999999962,
+      "sample_time_s": 23.699099999999962,
+      "scheduled_arrival_s": 40.75888387096773,
+      "eta_s": 17.059783870967767,
       "eta_readout": "17.1 s",
       "trace_points": 18,
       "command": {
@@ -27,11 +27,135 @@
         "vehicle": "forklift",
         "from": "packing",
         "to": "shipping"
+      },
+      "concurrent": {
+        "file": "desktop-orders.jpg",
+        "sha256": "690d4f41e21f435b670c81b64f953eb788536ac41ea0a2b6ab70176b5d99678b",
+        "scope": "fleet",
+        "orders": [
+          {
+            "order": 1,
+            "vehicle": "forklift",
+            "from": "packing",
+            "to": "shipping",
+            "mode": "RECORDED_QNX",
+            "run_id": "square-dispatch-4f26b7cb870805aa",
+            "seq": 99,
+            "decision": "ADMIT",
+            "requested_at": 0.8939000000000018
+          },
+          {
+            "order": 2,
+            "vehicle": "forklift-2",
+            "from": "storage",
+            "to": "packing",
+            "mode": "RECORDED_QNX",
+            "run_id": "square-dispatch-4f26b7cb870805aa",
+            "seq": 65,
+            "decision": "ADMIT",
+            "requested_at": 1.173400000000002
+          }
+        ],
+        "replies": [
+          {
+            "vehicle": "forklift",
+            "order": 1,
+            "authority": "RECORDED_QNX",
+            "seq": 99,
+            "run": "square-dispatch-4f26b7cb870805aa",
+            "decision": "ADMIT",
+            "reason": "ADMITTED",
+            "fields": {
+              "distance_m": 33.42,
+              "min_clearance_m": 0.37,
+              "required_margin_m": 0.16,
+              "guest_decision_ns": 4174,
+              "host_roundtrip_ns": 954800
+            },
+            "request": "LWSQ1 square-dispatch-4f26b7cb870805aa 3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803 99 forklift pack shipping 1 0 00000000000000000000000000000000",
+            "reply": "LWSQ1 C square-dispatch-4f26b7cb870805aa 99 ADMIT ADMITTED 33.420000000000002 0.37 6 pack hi_d lo_d lo_east east_s ship 4174"
+          },
+          {
+            "vehicle": "forklift-2",
+            "order": 2,
+            "authority": "RECORDED_QNX",
+            "seq": 65,
+            "run": "square-dispatch-4f26b7cb870805aa",
+            "decision": "ADMIT",
+            "reason": "ADMITTED",
+            "fields": {
+              "distance_m": 17.54,
+              "min_clearance_m": 0.27,
+              "required_margin_m": 0.16,
+              "guest_decision_ns": 2663,
+              "host_roundtrip_ns": 923800
+            },
+            "request": "LWSQ1 square-dispatch-4f26b7cb870805aa 3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803 65 forklift store packing 1 0 00000000000000000000000000000000",
+            "reply": "LWSQ1 C square-dispatch-4f26b7cb870805aa 65 ADMIT ADMITTED 17.539999999999999 0.27000000000000002 6 store hi_a hi_ej hi_b hi_d pack 2663"
+          }
+        ],
+        "fleet_orders": [
+          2,
+          1
+        ]
+      },
+      "refusal": {
+        "order": {
+          "order": 1,
+          "vehicle": "forklift",
+          "from": "packing",
+          "to": "service",
+          "route_evidence": {
+            "reason": "INCOMPATIBLE",
+            "required_margin_m": 0.16,
+            "guest_decision_ns": 199,
+            "host_roundtrip_ns": 1224300
+          },
+          "seq": 95,
+          "decision": "HOLD",
+          "mode": "RECORDED_QNX",
+          "run_id": "square-dispatch-4f26b7cb870805aa",
+          "manifest": {
+            "ok": true,
+            "cargo_id": "travel",
+            "cargo_label": "Travel only",
+            "mass_kg": null,
+            "reference": "",
+            "vehicle_id": "forklift",
+            "vehicle_kind": "forklift",
+            "station_id": "service",
+            "shelf_level": null,
+            "height_m": null,
+            "target_label": "Narrow service bay",
+            "target_kind": "approach",
+            "source_run_id": null,
+            "source_sha256": null,
+            "source_href": null,
+            "completion_event": "station_arrival"
+          },
+          "requested_at": 0.6566999999999973
+        },
+        "reply": {
+          "vehicle": "forklift",
+          "order": 1,
+          "authority": "RECORDED_QNX",
+          "seq": 95,
+          "run": "square-dispatch-4f26b7cb870805aa",
+          "decision": "HOLD",
+          "reason": "INCOMPATIBLE",
+          "fields": {
+            "required_margin_m": 0.16,
+            "guest_decision_ns": 199,
+            "host_roundtrip_ns": 1224300
+          },
+          "request": "LWSQ1 square-dispatch-4f26b7cb870805aa 3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803 95 forklift pack service 1 0 00000000000000000000000000000000",
+          "reply": "LWSQ1 C square-dispatch-4f26b7cb870805aa 95 HOLD INCOMPATIBLE 0 0 0 199"
+        }
       }
     },
     "phone": {
       "file": "phone.jpg",
-      "sha256": "4f557532375693f34743dc81f723f4418a5f18bdec2d41e8ceb0e19c86019980",
+      "sha256": "581c5779ec1e7c66ce5c2d3890523c0ec7292454d1d1c93b5df8e15fd55ba057",
       "viewport": [
         390,
         844
@@ -39,11 +163,11 @@
       "touch_emulation": true,
       "selected_vehicle": "forklift",
       "order": 1,
-      "simulated_time_s": 10.879399999999933,
-      "sample_time_s": 10.879399999999933,
-      "scheduled_arrival_s": 40.21488387096773,
-      "eta_s": 29.3354838709678,
-      "eta_readout": "29.3 s",
+      "simulated_time_s": 10.910599999999963,
+      "sample_time_s": 10.910599999999963,
+      "scheduled_arrival_s": 40.26108387096773,
+      "eta_s": 29.350483870967768,
+      "eta_readout": "29.4 s",
       "trace_points": 38,
       "command": {
         "mode": "RECORDED_QNX",
@@ -53,6 +177,77 @@
         "vehicle": "forklift",
         "from": "packing",
         "to": "shipping"
+      },
+      "concurrent": {
+        "file": "phone-orders.jpg",
+        "sha256": "07f2a4a8d482b4bb48e49facd74817420f4923ca1447ff3cb9403a834757ad91",
+        "scope": "fleet",
+        "orders": [
+          {
+            "order": 1,
+            "vehicle": "forklift",
+            "from": "packing",
+            "to": "shipping",
+            "mode": "RECORDED_QNX",
+            "run_id": "square-dispatch-4f26b7cb870805aa",
+            "seq": 99,
+            "decision": "ADMIT",
+            "requested_at": 0.2583999999999997
+          },
+          {
+            "order": 2,
+            "vehicle": "forklift-2",
+            "from": "storage",
+            "to": "packing",
+            "mode": "RECORDED_QNX",
+            "run_id": "square-dispatch-4f26b7cb870805aa",
+            "seq": 65,
+            "decision": "ADMIT",
+            "requested_at": 0.591200000000001
+          }
+        ],
+        "replies": [
+          {
+            "vehicle": "forklift",
+            "order": 1,
+            "authority": "RECORDED_QNX",
+            "seq": 99,
+            "run": "square-dispatch-4f26b7cb870805aa",
+            "decision": "ADMIT",
+            "reason": "ADMITTED",
+            "fields": {
+              "distance_m": 33.42,
+              "min_clearance_m": 0.37,
+              "required_margin_m": 0.16,
+              "guest_decision_ns": 4174,
+              "host_roundtrip_ns": 954800
+            },
+            "request": "LWSQ1 square-dispatch-4f26b7cb870805aa 3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803 99 forklift pack shipping 1 0 00000000000000000000000000000000",
+            "reply": "LWSQ1 C square-dispatch-4f26b7cb870805aa 99 ADMIT ADMITTED 33.420000000000002 0.37 6 pack hi_d lo_d lo_east east_s ship 4174"
+          },
+          {
+            "vehicle": "forklift-2",
+            "order": 2,
+            "authority": "RECORDED_QNX",
+            "seq": 65,
+            "run": "square-dispatch-4f26b7cb870805aa",
+            "decision": "ADMIT",
+            "reason": "ADMITTED",
+            "fields": {
+              "distance_m": 17.54,
+              "min_clearance_m": 0.27,
+              "required_margin_m": 0.16,
+              "guest_decision_ns": 2663,
+              "host_roundtrip_ns": 923800
+            },
+            "request": "LWSQ1 square-dispatch-4f26b7cb870805aa 3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803 65 forklift store packing 1 0 00000000000000000000000000000000",
+            "reply": "LWSQ1 C square-dispatch-4f26b7cb870805aa 65 ADMIT ADMITTED 17.539999999999999 0.27000000000000002 6 store hi_a hi_ej hi_b hi_d pack 2663"
+          }
+        ],
+        "fleet_orders": [
+          2,
+          1
+        ]
       }
     }
   },

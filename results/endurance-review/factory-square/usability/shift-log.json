@@ -2,7 +2,7 @@
   "schema": "loadwise-shift-log/1",
   "source_map_sha256": "8a48f5feae3eabb6baeee75c2d9f847d16e4fad77c4b3b75058b85af930b66c7",
   "clock": "browser_simulation_seconds",
-  "captured_sim_s": 48.31730000000079,
+  "captured_sim_s": 48.45830000000115,
   "orders": [
     {
       "order": 1,
@@ -14,7 +14,15 @@
         "mode": "RECORDED_QNX",
         "sequence": 99,
         "decision": "ADMIT",
-        "run_id": "square-dispatch-4f26b7cb870805aa"
+        "run_id": "square-dispatch-4f26b7cb870805aa",
+        "evidence": {
+          "reason": "ADMITTED",
+          "required_margin_m": 0.16,
+          "guest_decision_ns": 4174,
+          "host_roundtrip_ns": 954800,
+          "distance_m": 33.42,
+          "min_clearance_m": 0.37
+        }
       },
       "manifest": {
         "ok": true,
@@ -35,11 +43,11 @@
         "completion_event": "station_arrival"
       },
       "timeline": {
-        "requested_s": 0.6026999999999999,
-        "loaded_s": 4.6027,
-        "arrived_s": 40.59478387096773,
-        "placement_started_s": 40.87210000000057,
-        "placed_s": 44.47210000000057,
+        "requested_s": 0.6757,
+        "loaded_s": 4.6757,
+        "arrived_s": 40.62188387096773,
+        "placement_started_s": 40.98940000000076,
+        "placed_s": 44.58940000000076,
         "cancelled_s": null
       },
       "placed_height_m": 0
@@ -54,7 +62,15 @@
         "mode": "RECORDED_QNX",
         "sequence": 65,
         "decision": "ADMIT",
-        "run_id": "square-dispatch-4f26b7cb870805aa"
+        "run_id": "square-dispatch-4f26b7cb870805aa",
+        "evidence": {
+          "reason": "ADMITTED",
+          "required_margin_m": 0.16,
+          "guest_decision_ns": 2663,
+          "host_roundtrip_ns": 923800,
+          "distance_m": 17.54,
+          "min_clearance_m": 0.27
+        }
       },
       "manifest": {
         "ok": true,
@@ -75,11 +91,11 @@
         "completion_event": "station_arrival"
       },
       "timeline": {
-        "requested_s": 2.570199999999999,
-        "loaded_s": 6.570199999999999,
-        "arrived_s": 25.444015053763426,
-        "placement_started_s": 44.531200000000744,
-        "placed_s": 48.131200000000746,
+        "requested_s": 3.153999999999996,
+        "loaded_s": 7.153999999999996,
+        "arrived_s": 26.016115053763425,
+        "placement_started_s": 44.63950000000094,
+        "placed_s": 48.239500000000945,
         "cancelled_s": null
       },
       "placed_height_m": 0
@@ -119,7 +135,7 @@
   ],
   "rack_workcell": {
     "scope": "browser workcell",
-    "time_s": 48.31730000000079,
+    "time_s": 48.45830000000115,
     "revision": 0,
     "vehicle_id": "F-RT",
     "catalog_id": "shipping-f-parts-shift-v1",

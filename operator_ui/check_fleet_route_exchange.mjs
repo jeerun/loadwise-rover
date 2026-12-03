@@ -33,6 +33,10 @@ for (const route of report.cases) {
     wire.request, wire.command), false, "Guest timing differs");
 }
 const presenter = JSON.parse(await readFile(within("../square-dispatch-live/receipt.json"), "utf8"));
+assert.deepEqual(presenter.cases.map(({result}) => [result.seq, result.decision, result.reason]), [
+  [1, "ADMIT", "ADMITTED"], [2, "ADMIT", "ADMITTED"],
+  [3, "HOLD", "DOOR_CLOSED"], [4, "HOLD", "STALE_INPUT"]
+], "The archived presenter comparison must include all four native replies");
 for (const trial of presenter.cases) {
   const reply = trial.result;
   assert.equal(trial.http, 200);

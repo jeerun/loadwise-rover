@@ -6,12 +6,20 @@
   ],
   "scope": "Scripted browser practice linked to archived QNX and Gazebo transfer decisions.",
   "source": "standalone export",
-  "standalone_sha256": "114a5142c24b23dc853cd988dc659889b057549db493957a0dd2306704a88634",
+  "standalone_sha256": "a60d0eb0b79f153c95b69a618f643627950eada14e5c9defc2c2607ec0112c3b",
   "order": {
     "order": 1,
     "vehicle": "carrier",
     "from": "dispatch",
     "to": "conveyor",
+    "route_evidence": {
+      "reason": "ADMITTED",
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 3396,
+      "host_roundtrip_ns": 835800,
+      "distance_m": 25.62,
+      "min_clearance_m": 0.37500000000000006
+    },
     "seq": 43,
     "decision": "ADMIT",
     "mode": "RECORDED_QNX",
@@ -34,11 +42,11 @@
       "source_href": "index.html#conveyor",
       "completion_event": "station_arrival"
     },
-    "requested_at": 13.548399999999909,
-    "loaded_at": 16.748399999999908,
-    "arrived_at": 62.501760869565096,
-    "placement_started_at": 62.91429999999998,
-    "placed_at": 67.31429999999999,
+    "requested_at": 13.825899999999924,
+    "loaded_at": 17.025899999999925,
+    "arrived_at": 62.85396086956512,
+    "placement_started_at": 63.926499999999876,
+    "placed_at": 68.32649999999988,
     "placed_height_m": 0.259
   },
   "first_blocker": "carrier-2",
@@ -47,6 +55,14 @@
     "vehicle": "carrier-2",
     "from": "conveyor",
     "to": "shipping",
+    "route_evidence": {
+      "reason": "ADMITTED",
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 4037,
+      "host_roundtrip_ns": 834200,
+      "distance_m": 29.319999999999997,
+      "min_clearance_m": 0.37500000000000006
+    },
     "seq": 19,
     "decision": "ADMIT",
     "mode": "RECORDED_QNX",
@@ -69,7 +85,7 @@
       "source_href": null,
       "completion_event": "station_arrival"
     },
-    "requested_at": 19.05549999999989
+    "requested_at": 19.40649999999993
   },
   "fleet_receipts": [
     1
@@ -126,5 +142,5 @@
       "retained": false
     }
   },
-  "screenshot_sha256": "2f9ef60f51a3fa36b2afbbad8816448794aede91e085d04148f82af75c4bccc3"
+  "screenshot_sha256": "598fbc1ec6f63b6557f950b7d1ad8e3260b097671b33c4ddd69737e6c381917c"
 }

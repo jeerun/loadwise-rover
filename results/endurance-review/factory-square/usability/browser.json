@@ -1,6 +1,6 @@
 {
   "schema": "loadwise-fleet-first-order/1",
-  "page_sha256": "114a5142c24b23dc853cd988dc659889b057549db493957a0dd2306704a88634",
+  "page_sha256": "a60d0eb0b79f153c95b69a618f643627950eada14e5c9defc2c2607ec0112c3b",
   "baseline_sha256": "8a48f5feae3eabb6baeee75c2d9f847d16e4fad77c4b3b75058b85af930b66c7",
   "views": {
     "desktop": {
@@ -46,7 +46,7 @@
             "source_href": "Forklift-Replay.html",
             "completion_event": "station_arrival"
           },
-          "requested_at": 1.2192999999999996
+          "requested_at": 1.4845999999999997
         }
       },
       "entry": {
@@ -131,6 +131,14 @@
           "vehicle": "forklift",
           "from": "packing",
           "to": "shipping",
+          "route_evidence": {
+            "reason": "ADMITTED",
+            "required_margin_m": 0.16,
+            "guest_decision_ns": 4174,
+            "host_roundtrip_ns": 954800,
+            "distance_m": 33.42,
+            "min_clearance_m": 0.37
+          },
           "seq": 99,
           "decision": "ADMIT",
           "mode": "RECORDED_QNX",
@@ -153,13 +161,21 @@
             "source_href": "Forklift-Replay.html",
             "completion_event": "station_arrival"
           },
-          "requested_at": 0.7702999999999999
+          "requested_at": 0.6516000000000002
         },
         {
           "order": 2,
           "vehicle": "carrier-2",
           "from": "conveyor",
           "to": "storage",
+          "route_evidence": {
+            "reason": "ADMITTED",
+            "required_margin_m": 0.12,
+            "guest_decision_ns": 1249,
+            "host_roundtrip_ns": 730300,
+            "distance_m": 9.64,
+            "min_clearance_m": 0.6000000000000001
+          },
           "seq": 11,
           "decision": "ADMIT",
           "mode": "RECORDED_QNX",
@@ -182,7 +198,7 @@
             "source_href": "index.html#shelftransfer",
             "completion_event": "station_arrival"
           },
-          "requested_at": 4.4020999999999875
+          "requested_at": 4.572099999999991
         }
       ],
       "feedback": "Order 2. Endurance 02. From Production conveyor · B to Storage A · upper shelf (679 mm). Loading.",
@@ -227,6 +243,14 @@
             "vehicle": "forklift",
             "from": "packing",
             "to": "shipping",
+            "route_evidence": {
+              "reason": "ADMITTED",
+              "required_margin_m": 0.16,
+              "guest_decision_ns": 4174,
+              "host_roundtrip_ns": 954800,
+              "distance_m": 33.42,
+              "min_clearance_m": 0.37
+            },
             "seq": 99,
             "decision": "ADMIT",
             "mode": "RECORDED_QNX",
@@ -249,15 +273,23 @@
               "source_href": "Forklift-Replay.html",
               "completion_event": "station_arrival"
             },
-            "requested_at": 0.6026999999999999,
-            "loaded_at": 4.6027,
-            "arrived_at": 40.59478387096773
+            "requested_at": 0.6757,
+            "loaded_at": 4.6757,
+            "arrived_at": 40.62188387096773
           },
           {
             "order": 2,
             "vehicle": "forklift-2",
             "from": "storage",
             "to": "packing",
+            "route_evidence": {
+              "reason": "ADMITTED",
+              "required_margin_m": 0.16,
+              "guest_decision_ns": 2663,
+              "host_roundtrip_ns": 923800,
+              "distance_m": 17.54,
+              "min_clearance_m": 0.27
+            },
             "seq": 65,
             "decision": "ADMIT",
             "mode": "RECORDED_QNX",
@@ -280,9 +312,9 @@
               "source_href": "Forklift-Replay.html",
               "completion_event": "station_arrival"
             },
-            "requested_at": 2.570199999999999,
-            "loaded_at": 6.570199999999999,
-            "arrived_at": 25.444015053763426
+            "requested_at": 3.153999999999996,
+            "loaded_at": 7.153999999999996,
+            "arrived_at": 26.016115053763425
           }
         ],
         "ready": [
@@ -312,6 +344,14 @@
               "vehicle": "forklift",
               "from": "packing",
               "to": "shipping",
+              "route_evidence": {
+                "reason": "ADMITTED",
+                "required_margin_m": 0.16,
+                "guest_decision_ns": 4174,
+                "host_roundtrip_ns": 954800,
+                "distance_m": 33.42,
+                "min_clearance_m": 0.37
+              },
               "seq": 99,
               "decision": "ADMIT",
               "mode": "RECORDED_QNX",
@@ -334,11 +374,11 @@
                 "source_href": "Forklift-Replay.html",
                 "completion_event": "station_arrival"
               },
-              "requested_at": 0.6026999999999999,
-              "loaded_at": 4.6027,
-              "arrived_at": 40.59478387096773,
-              "placement_started_at": 40.87210000000057,
-              "placed_at": 44.47210000000057,
+              "requested_at": 0.6757,
+              "loaded_at": 4.6757,
+              "arrived_at": 40.62188387096773,
+              "placement_started_at": 40.98940000000076,
+              "placed_at": 44.58940000000076,
               "placed_height_m": 0
             },
             "state": "Placed",
@@ -357,6 +397,14 @@
               "vehicle": "forklift-2",
               "from": "storage",
               "to": "packing",
+              "route_evidence": {
+                "reason": "ADMITTED",
+                "required_margin_m": 0.16,
+                "guest_decision_ns": 2663,
+                "host_roundtrip_ns": 923800,
+                "distance_m": 17.54,
+                "min_clearance_m": 0.27
+              },
               "seq": 65,
               "decision": "ADMIT",
               "mode": "RECORDED_QNX",
@@ -379,11 +427,11 @@
                 "source_href": "Forklift-Replay.html",
                 "completion_event": "station_arrival"
               },
-              "requested_at": 2.570199999999999,
-              "loaded_at": 6.570199999999999,
-              "arrived_at": 25.444015053763426,
-              "placement_started_at": 44.531200000000744,
-              "placed_at": 48.131200000000746,
+              "requested_at": 3.153999999999996,
+              "loaded_at": 7.153999999999996,
+              "arrived_at": 26.016115053763425,
+              "placement_started_at": 44.63950000000094,
+              "placed_at": 48.239500000000945,
               "placed_height_m": 0
             },
             "state": "Placed",
@@ -866,7 +914,7 @@
             "source_href": "Forklift-Replay.html",
             "completion_event": "station_arrival"
           },
-          "requested_at": 1.0747999999999993
+          "requested_at": 1.2612999999999985
         }
       },
       "entry": {
@@ -950,6 +998,14 @@
           "vehicle": "forklift",
           "from": "packing",
           "to": "shipping",
+          "route_evidence": {
+            "reason": "ADMITTED",
+            "required_margin_m": 0.16,
+            "guest_decision_ns": 4174,
+            "host_roundtrip_ns": 954800,
+            "distance_m": 33.42,
+            "min_clearance_m": 0.37
+          },
           "seq": 99,
           "decision": "ADMIT",
           "mode": "RECORDED_QNX",
@@ -972,13 +1028,21 @@
             "source_href": "Forklift-Replay.html",
             "completion_event": "station_arrival"
           },
-          "requested_at": 0.3676000000000002
+          "requested_at": 0.3793999999999998
         },
         {
           "order": 2,
           "vehicle": "carrier-2",
           "from": "conveyor",
           "to": "storage",
+          "route_evidence": {
+            "reason": "ADMITTED",
+            "required_margin_m": 0.12,
+            "guest_decision_ns": 1249,
+            "host_roundtrip_ns": 730300,
+            "distance_m": 9.64,
+            "min_clearance_m": 0.6000000000000001
+          },
           "seq": 11,
           "decision": "ADMIT",
           "mode": "RECORDED_QNX",
@@ -1001,7 +1065,7 @@
             "source_href": "index.html#shelftransfer",
             "completion_event": "station_arrival"
           },
-          "requested_at": 2.828700000000001
+          "requested_at": 3.0886999999999976
         }
       ],
       "feedback": "Order 2. Endurance 02. From Production conveyor · B to Storage A · upper shelf (679 mm). Loading.",
@@ -1051,6 +1115,14 @@
             "vehicle": "forklift",
             "from": "packing",
             "to": "shipping",
+            "route_evidence": {
+              "reason": "ADMITTED",
+              "required_margin_m": 0.16,
+              "guest_decision_ns": 4174,
+              "host_roundtrip_ns": 954800,
+              "distance_m": 33.42,
+              "min_clearance_m": 0.37
+            },
             "seq": 99,
             "decision": "ADMIT",
             "mode": "RECORDED_QNX",
@@ -1073,15 +1145,23 @@
               "source_href": "Forklift-Replay.html",
               "completion_event": "station_arrival"
             },
-            "requested_at": 0.6744,
-            "loaded_at": 4.6744,
-            "arrived_at": 40.61858387096773
+            "requested_at": 0.7375000000000003,
+            "loaded_at": 4.737500000000001,
+            "arrived_at": 40.67418387096773
           },
           {
             "order": 2,
             "vehicle": "forklift-2",
             "from": "storage",
             "to": "packing",
+            "route_evidence": {
+              "reason": "ADMITTED",
+              "required_margin_m": 0.16,
+              "guest_decision_ns": 2663,
+              "host_roundtrip_ns": 923800,
+              "distance_m": 17.54,
+              "min_clearance_m": 0.27
+            },
             "seq": 65,
             "decision": "ADMIT",
             "mode": "RECORDED_QNX",
@@ -1104,9 +1184,9 @@
               "source_href": "Forklift-Replay.html",
               "completion_event": "station_arrival"
             },
-            "requested_at": 1.0850000000000002,
-            "loaded_at": 5.085,
-            "arrived_at": 23.946615053763427
+            "requested_at": 1.1915999999999998,
+            "loaded_at": 5.191599999999999,
+            "arrived_at": 24.059215053763428
           }
         ],
         "ready": [
@@ -1136,6 +1216,14 @@
               "vehicle": "forklift-2",
               "from": "storage",
               "to": "packing",
+              "route_evidence": {
+                "reason": "ADMITTED",
+                "required_margin_m": 0.16,
+                "guest_decision_ns": 2663,
+                "host_roundtrip_ns": 923800,
+                "distance_m": 17.54,
+                "min_clearance_m": 0.27
+              },
               "seq": 65,
               "decision": "ADMIT",
               "mode": "RECORDED_QNX",
@@ -1158,11 +1246,11 @@
                 "source_href": "Forklift-Replay.html",
                 "completion_event": "station_arrival"
               },
-              "requested_at": 1.0850000000000002,
-              "loaded_at": 5.085,
-              "arrived_at": 23.946615053763427,
-              "placement_started_at": 40.865400000000804,
-              "placed_at": 44.465400000000805,
+              "requested_at": 1.1915999999999998,
+              "loaded_at": 5.191599999999999,
+              "arrived_at": 24.059215053763428,
+              "placement_started_at": 40.98280000000094,
+              "placed_at": 44.582800000000944,
               "placed_height_m": 0
             },
             "state": "Placed",
@@ -1181,6 +1269,14 @@
               "vehicle": "forklift",
               "from": "packing",
               "to": "shipping",
+              "route_evidence": {
+                "reason": "ADMITTED",
+                "required_margin_m": 0.16,
+                "guest_decision_ns": 4174,
+                "host_roundtrip_ns": 954800,
+                "distance_m": 33.42,
+                "min_clearance_m": 0.37
+              },
               "seq": 99,
               "decision": "ADMIT",
               "mode": "RECORDED_QNX",
@@ -1203,11 +1299,11 @@
                 "source_href": "Forklift-Replay.html",
                 "completion_event": "station_arrival"
               },
-              "requested_at": 0.6744,
-              "loaded_at": 4.6744,
-              "arrived_at": 40.61858387096773,
-              "placement_started_at": 44.61890000000089,
-              "placed_at": 48.21890000000089,
+              "requested_at": 0.7375000000000003,
+              "loaded_at": 4.737500000000001,
+              "arrived_at": 40.67418387096773,
+              "placement_started_at": 44.796500000001146,
+              "placed_at": 48.39650000000115,
               "placed_height_m": 0
             },
             "state": "Placed",
@@ -1687,15 +1783,15 @@
     }
   },
   "images": {
-    "desktop-intro.jpg": "756f97381854f30813bd8ec42f576c8c0097244b38023fd21a45b3b3f7068e10",
-    "desktop-ready.jpg": "9f0443aac6117802c56241431e73e86c7b0fea983fb2b8dd173286853ea10011",
-    "desktop-assigned.jpg": "02f9bf3483f4f353da697ac113b1bb45f5fea66fb2ea4b38e2251788e66eaa23",
-    "desktop-tour.jpg": "81fd75f360b10e5f15dbfe871fc1e5938588d1c446b5145c7140984e9085e92c",
-    "desktop-handoffs.jpg": "91f8d3e00129230dc705511228ff340bb56c0fe9f7db1c3971a2b9b90a188d89",
-    "phone-ready.jpg": "fec21181912ec34493eaad2cf96f47db3f18920225258a4f2d19790ebdb66eae",
-    "phone-assigned.jpg": "a2fdf71802bb007f75044eca2776e1d81dcfbe7fcaee6a9c3d98101fafa290a5",
-    "phone-tour.jpg": "cf4f42ebaaba9e46852d3c4a67ae42021a67927b0a7ad0e35dafc68e111a31b3",
-    "phone-handoffs.jpg": "9c60358d48454c7fd26af97a5ddd2a948a254a7d58300a9d68e343d595412805"
+    "desktop-intro.jpg": "3a6e49cfeacfcf2d47fcac4a7cfdb955bdfa175621d61c7432536b4bb9551e21",
+    "desktop-ready.jpg": "5294fe6d3a4d5aae4b077553f0a9c2fbc448176babcaca78daf848ffe5dcb8c0",
+    "desktop-assigned.jpg": "7bb0d3952e143a5ffb370103bb411be09d66cca5e06f0d882d99c7c199687d6d",
+    "desktop-tour.jpg": "7c00eaf6b7448d05718e783e32293106ca18f8ea4a78926cd84187ec5b7600ce",
+    "desktop-handoffs.jpg": "7b5eb597dbdbb1c4ee6bd4ab9322f7378d9b8d04f4a4d403a81dd6e7424a4c82",
+    "phone-ready.jpg": "e533b1a054b4618ef8becc08a5928820092053e80c986428ee02324838d8218a",
+    "phone-assigned.jpg": "e00ddabcefb25ca216019d21fd0115ee6a63f4c33e88e6f63eea1a77d1a9ad7d",
+    "phone-tour.jpg": "6b0871c2c3e1a81f286c64c1dd8126f6837a6e6838288b10faea260b482fa677",
+    "phone-handoffs.jpg": "245e6af158295521fac238425edd171d3b17fae3d5065bea373a63d4dfd14131"
   },
   "browser": "Chrome/158.0.8127.91",
   "intro": {
@@ -1709,13 +1805,13 @@
     "intercepts_pointer": false,
     "initial_key": null,
     "entry": "offline fleet map",
-    "natural_ms": 3938.2000000178814,
+    "natural_ms": 3940.300000011921,
     "return_key": "1",
     "mounts_on_return": 0,
     "reduced_motion": true,
     "mounts_with_reduced_motion": 0,
     "escape_pressed": true,
-    "escape_ms": 27.69999998807907
+    "escape_ms": 26.599999994039536
   },
   "placement": {
     "order": {
@@ -1723,6 +1819,14 @@
       "vehicle": "forklift",
       "from": "packing",
       "to": "shipping",
+      "route_evidence": {
+        "reason": "ADMITTED",
+        "required_margin_m": 0.16,
+        "guest_decision_ns": 4174,
+        "host_roundtrip_ns": 954800,
+        "distance_m": 33.42,
+        "min_clearance_m": 0.37
+      },
       "seq": 99,
       "decision": "ADMIT",
       "mode": "RECORDED_QNX",
@@ -1745,11 +1849,11 @@
         "source_href": "Forklift-Replay.html",
         "completion_event": "station_arrival"
       },
-      "requested_at": 0.21040000000000011,
-      "loaded_at": 4.2104,
-      "arrived_at": 40.263983870967735,
-      "placement_started_at": 43.92129999999997,
-      "placed_at": 47.52129999999997,
+      "requested_at": 0.23950000000000002,
+      "loaded_at": 4.2395,
+      "arrived_at": 40.211383870967744,
+      "placement_started_at": 45.6855,
+      "placed_at": 49.2855,
       "placed_height_m": 0
     },
     "fork_state": "Placed",
@@ -1778,7 +1882,7 @@
         "schema": "loadwise-shift-log/1",
         "source_map_sha256": "8a48f5feae3eabb6baeee75c2d9f847d16e4fad77c4b3b75058b85af930b66c7",
         "clock": "browser_simulation_seconds",
-        "captured_sim_s": 41.63889999999995,
+        "captured_sim_s": 41.828699999999984,
         "orders": [
           {
             "order": 1,
@@ -1790,7 +1894,15 @@
               "mode": "RECORDED_QNX",
               "sequence": 99,
               "decision": "ADMIT",
-              "run_id": "square-dispatch-4f26b7cb870805aa"
+              "run_id": "square-dispatch-4f26b7cb870805aa",
+              "evidence": {
+                "reason": "ADMITTED",
+                "required_margin_m": 0.16,
+                "guest_decision_ns": 4174,
+                "host_roundtrip_ns": 954800,
+                "distance_m": 33.42,
+                "min_clearance_m": 0.37
+              }
             },
             "manifest": {
               "ok": true,
@@ -1811,9 +1923,9 @@
               "completion_event": "station_arrival"
             },
             "timeline": {
-              "requested_s": 0.21040000000000011,
-              "loaded_s": 4.2104,
-              "arrived_s": 40.263983870967735,
+              "requested_s": 0.23950000000000002,
+              "loaded_s": 4.2395,
+              "arrived_s": 40.211383870967744,
               "placement_started_s": null,
               "placed_s": null,
               "cancelled_s": null
@@ -1824,7 +1936,7 @@
         "station_inventory": [],
         "rack_workcell": {
           "scope": "browser workcell",
-          "time_s": 41.63889999999995,
+          "time_s": 41.828699999999984,
           "revision": 0,
           "vehicle_id": "F-RT",
           "catalog_id": "shipping-f-parts-shift-v1",
@@ -3466,6 +3578,14 @@
           "vehicle": "forklift",
           "from": "packing",
           "to": "shipping",
+          "route_evidence": {
+            "reason": "ADMITTED",
+            "required_margin_m": 0.16,
+            "guest_decision_ns": 4174,
+            "host_roundtrip_ns": 954800,
+            "distance_m": 33.42,
+            "min_clearance_m": 0.37
+          },
           "seq": 99,
           "decision": "ADMIT",
           "mode": "RECORDED_QNX",
@@ -3488,9 +3608,9 @@
             "source_href": "Forklift-Replay.html",
             "completion_event": "station_arrival"
           },
-          "requested_at": 0.21040000000000011,
-          "loaded_at": 4.2104,
-          "arrived_at": 40.263983870967735
+          "requested_at": 0.23950000000000002,
+          "loaded_at": 4.2395,
+          "arrived_at": 40.211383870967744
         }
       ]
     }
@@ -3505,6 +3625,14 @@
       "vehicle": "scout",
       "from": "service",
       "to": "packing",
+      "route_evidence": {
+        "reason": "ADMITTED",
+        "required_margin_m": 0.1,
+        "guest_decision_ns": 3699,
+        "host_roundtrip_ns": 856600,
+        "distance_m": 26.64,
+        "min_clearance_m": 0.23000000000000004
+      },
       "seq": 145,
       "decision": "ADMIT",
       "mode": "RECORDED_QNX",
@@ -3527,8 +3655,8 @@
         "source_href": null,
         "completion_event": "station_arrival"
       },
-      "requested_at": 51.296500000000016,
-      "arrived_at": 76.6679285714286
+      "requested_at": 53.19390000000002,
+      "arrived_at": 78.56532857142861
     },
     "freight_aboard": null,
     "completion": "Order 2. Service Scout. Visit complete at Packing D. Started at Narrow service bay · C.",
@@ -3536,7 +3664,7 @@
   },
   "shift_export": {
     "filename": "loadwise-shift-log.json",
-    "sha256": "fad9aa7f92b7ff401d1fd84dd674b1d904d0014ab15e50d374765b145f7fdd88"
+    "sha256": "7c81f856e7880e12d9c8f59ded659b5f4a9277261447a62b3ea14fa9c7d8d582"
   },
   "exceptions": []
 }
