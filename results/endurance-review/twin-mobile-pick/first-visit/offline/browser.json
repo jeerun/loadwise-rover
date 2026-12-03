@@ -2,7 +2,7 @@
   "schema": "loadwise-map-first-visit/4",
   "scope": "Scripted first visits to the factory dispatch map. Chrome uses keyboard or touch emulation on a workstation. The site root first plays the LoadWise logo, also with reduced motion; the narrow visit skips it with its Skip button, the bookmarked tour with a key. Timings measure the logo, map readiness and navigation, not human comprehension.",
   "source": "loopback staged release",
-  "map_application_sha256": "1ff59c1adc7f8ab44e4478e8623aa06ad9f09e8283e0f34b00a2a4edd2ab84ff",
+  "map_application_sha256": "3e6dd20e219a7f139c1dd51761da7d3166ac6c1c62960987e3660971836882a7",
   "paired_application_sha256": "5d1066630a8abd8da57c03982f507f0f2cde544870e95bdd565c266908dc4126",
   "views": {
     "desktop": {
@@ -14,8 +14,8 @@
       "entrance": {
         "path": "/loadwise-rover/",
         "reduced_motion": false,
-        "photo_ms": 2501,
-        "running_animations": 2,
+        "photo_ms": 2505,
+        "running_animations": 4,
         "skip": {
           "text": "Skip intro",
           "href": null,
@@ -27,9 +27,9 @@
           "hit": true
         },
         "skipped": false,
-        "left_ms": 4004
+        "left_ms": 4301
       },
-      "home_to_entry_ms": 7992,
+      "home_to_entry_ms": 8595,
       "map": {
         "width": 1048.609375,
         "height": 627,
@@ -88,7 +88,7 @@
           "source_href": "Forklift-Replay.html",
           "completion_event": "station_arrival"
         },
-        "requested_at": 4.770999999999991
+        "requested_at": 4.711699999999992
       },
       "optional_media_requests_after_dispatch": [],
       "entry_keyboard": [
@@ -106,7 +106,7 @@
         "visible": true,
         "hit": true
       },
-      "activation_to_answer_ms": 236,
+      "activation_to_answer_ms": 264,
       "offset": {
         "run": "twin-mobile-62a9b5eb41209fd4",
         "seq": 720,
@@ -191,7 +191,7 @@
       "entrance": {
         "path": "/loadwise-rover/",
         "reduced_motion": true,
-        "photo_ms": 2502,
+        "photo_ms": 2504,
         "running_animations": 1,
         "skip": {
           "text": "Skip intro",
@@ -204,9 +204,9 @@
           "hit": true
         },
         "skipped": false,
-        "left_ms": 3970
+        "left_ms": 3964
       },
-      "home_to_entry_ms": 6412,
+      "home_to_entry_ms": 6721,
       "map": {
         "width": 376,
         "height": 405.109375,
@@ -265,7 +265,7 @@
           "source_href": "Forklift-Replay.html",
           "completion_event": "station_arrival"
         },
-        "requested_at": 4.413699999999991
+        "requested_at": 4.495599999999989
       },
       "optional_media_requests_after_dispatch": [],
       "entry": {
@@ -279,7 +279,7 @@
         "visible": true,
         "hit": true
       },
-      "activation_to_answer_ms": 358,
+      "activation_to_answer_ms": 368,
       "offset": {
         "run": "twin-mobile-62a9b5eb41209fd4",
         "seq": 720,
@@ -370,11 +370,11 @@
           "hit": true
         },
         "skipped": true,
-        "skip_input_ms": 2538,
-        "skip_click_ms": 2545,
-        "left_ms": 2558
+        "skip_input_ms": 2539,
+        "skip_click_ms": 2546,
+        "left_ms": 2560
       },
-      "home_to_entry_ms": 5036,
+      "home_to_entry_ms": 5321,
       "map": {
         "width": 306,
         "height": 336,
@@ -433,7 +433,7 @@
           "source_href": "Forklift-Replay.html",
           "completion_event": "station_arrival"
         },
-        "requested_at": 4.415399999999989
+        "requested_at": 4.383999999999992
       },
       "optional_media_requests_after_dispatch": [],
       "entry": {
@@ -447,7 +447,7 @@
         "visible": true,
         "hit": true
       },
-      "activation_to_answer_ms": 349,
+      "activation_to_answer_ms": 265,
       "offset": {
         "run": "twin-mobile-62a9b5eb41209fd4",
         "seq": 720,
@@ -518,19 +518,19 @@
     }
   },
   "screenshots": {
-    "desktop-logo.jpg": "8a2424bb7856b25202e3ede11cb5962335201c47aacd048e5c1fd341ae83a932",
-    "desktop-home.jpg": "ba4b014ea8580e64f66a178d73069ad5eda4e25d28b92d8f33a47ffa17c0e87e",
-    "desktop-dispatched.jpg": "fe2c3be884fef344457d2811480628b0ef22e400381f65968cb622bf90e02818",
+    "desktop-logo.jpg": "26ca645e21c800dd235ce8733ea43acdc0c86dfa3b2c5db82e9c28b64c145f8c",
+    "desktop-home.jpg": "1d40981f092c2833e1191a4b794f7abefe7654ce20ce5508e00383046919f67f",
+    "desktop-dispatched.jpg": "64989da0b01f8174cd29b17de565be9c476d48bf03ac2a449d8dac3f79f09edb",
     "desktop-offset.jpg": "1f714eb4102ac8bf5d17ce299c6c886af530a5cd367fc1a8bbda3df2d2105924",
     "desktop-aligned.jpg": "8b50bdf4c89cf1cd5125da4cb130044a84afa88f825bcaf471e65f8bc29eb6b1",
-    "phone-logo.jpg": "594e702c3ce672d961ee990db8b24482ccf72fb4cfc3d5ffd33ae9841465939f",
+    "phone-logo.jpg": "2a7fc8824b0392a097fc0b9994ce222d9131ed9d51c4da5f10a14b27c2404400",
     "phone-home.jpg": "8d0a41916e739998f2f1aa3d91462cdf286a80da88e533098eadec6e95fdf02b",
-    "phone-dispatched.jpg": "065a8684e515d82f23e222d9578b0c501c49b5e0b5f665c4fbc12ebe13e79a6c",
+    "phone-dispatched.jpg": "4c0422338bad0064bde2762df333c71e4b0932cd7310073d8ace5589b8ab4576",
     "phone-offset.jpg": "55605ddbd14d67f70ce21100d15544f7aa2e70e916fb6faf2d9ed05a1a9fe1b5",
     "phone-aligned.jpg": "388bbae2cd751ed41b6c06dc8861835a8e65c646f7b3682462a4028d036e314b",
-    "narrow-logo.jpg": "1062bcef2820b5be12abc132929301b20a082ff0d890438c46168393105cc2f4",
-    "narrow-home.jpg": "2cd683f6aaddd87fa53ae9af059a9299e732fbbb0d8633b958debbb78bd0ff14",
-    "narrow-dispatched.jpg": "93a907f39a3c6faec5e18702d82bc57f898f1933dd456cd9ef131304941c5420",
+    "narrow-logo.jpg": "4271f00e127cedd60a7fe74af7c2122c50e7f854184f267ed1f26a37e943345f",
+    "narrow-home.jpg": "08f13ceaa1818b9d745792f23f6a8e88cc5c0d704afdd1b721051edece59381e",
+    "narrow-dispatched.jpg": "2fc4d88efbc4e968a15ba710b2fd5763822dc8848b37af844993863294726304",
     "narrow-offset.jpg": "0d15a18fb2afbc0b7d364cc9529c88c76bdc83f6f8ef02e7eef2c0810e632d59",
     "narrow-aligned.jpg": "6f56fb657405060fdb9c7a59bf2f13c7aabde1299fcd81d4d0718f9bee38e9d0"
   },
@@ -548,14 +548,14 @@
     "request": "?tour=1",
     "entrance": {
       "skipped_by": "Escape",
-      "left_ms": 61
+      "left_ms": 59
     }
   },
   "showroom_url": "/loadwise-rover/showroom.html#shipping",
   "film": {
     "file": "submission/Paired-Pickup.mp4",
     "duration_s": 20,
-    "played_s": 0.1926,
+    "played_s": 0.1047,
     "paused": true,
     "controls": true,
     "plays_inline": true,

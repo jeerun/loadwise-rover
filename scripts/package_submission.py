@@ -641,7 +641,8 @@ def expanded_assets(archive,prefix=""):
             studio_code+=("operator_ui/static/fleet_vehicle_cameras.js", "operator_ui/static/fleet_camera_dock.js",
                           "operator_ui/static/fleet_camera_dock.css", "operator_ui/check_fleet_cameras.mjs")
             studio_code+=tuple("results/endurance-review/factory-square/usability/cameras/"+name
-                               for name in ("browser.json","previews.jpg","onboard.jpg"))
+                               for name in ("browser.json","previews.jpg","onboard.jpg",
+                                            "desktop-fleet-cameras.mp4","desktop-fleet-cameras.json"))
         if b"fleet_route_exchange.js" in archive.read(prefix+"operator_ui/export_fleet_orders.py"):
             studio_code+=("operator_ui/static/fleet_route_exchange.js","operator_ui/check_fleet_route_exchange.mjs")
             studio_code+=tuple("results/endurance-review/factory-square/usability/telemetry/"+name

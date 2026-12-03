@@ -71,6 +71,24 @@ function verifyRig(frame) {
   verifyImage(frame);
 }
 
+function verifyMap(record, source) {
+  const {before, after, reference, tile, name, caption, sample} = record;
+  assert.deepEqual(after,before,"Returning from a camera changed the map projection or dispatch selection");
+  assert.equal(before.mode,source==="world" ? "orbit" : "plan");
+  assert.equal(sample.source,source);
+  assert.ok(Number.isInteger(sample.frame) && sample.frame > 0);
+  assert.deepEqual([sample.width,sample.height],record.source_size);
+  assert.deepEqual(sample.dest,reference.dest);
+  assert.deepEqual([tile.width,tile.height],[192,108]);
+  assert.match(name,/return to (the )?factory map/i);
+  assert.match(caption,/^(?:←\s*)?Map$/);
+  assert.ok(record.contrast >= 4.5,"Map caption needs sufficient contrast against its backplate");
+  assert.ok(record.button_box[0] >= 80 && record.button_box[1] >= 44);
+  assert.ok(tile.display[0] >= 45 && tile.display[1] >= 24 && tile.displayed);
+  assert.ok(imageDifference(reference,tile) < 1,
+    "The return-button miniature is not the map frame shown immediately before the camera opened");
+}
+
 function verify(record) {
   assert.equal(record.schema, "loadwise-fleet-cameras/1");
   assert.equal(record.native_routes_sha256, sha(corpusBytes));
@@ -122,6 +140,11 @@ function verify(record) {
   assert.deepEqual([...new Set(record.switches)].sort(), record.actor_ids.slice().sort());
   assert.deepEqual(record.focus, {escape:"forklift-2",back:"fleetCameraBrowse"});
   assert.equal(record.shift_before_sha256, record.shift_after_sha256);
+  verifyMap(record.map.orbit,"world");
+  verifyMap(record.map.plan,"diagram");
+  assert.ok(imageDifference(record.map.orbit.tile,record.map.plan.tile) > 5,"The two map projections share one thumbnail");
+  assert.ok(record.map.zoom_span_px.after > record.map.zoom_span_px.initial * 1.05);
+  assert.ok(record.map.zoom_span_px.restored < record.map.zoom_span_px.after / 1.05);
   assert.match(record.shift_before_sha256, /^[0-9a-f]{64}$/);
   assert.deepEqual(record.phone, {viewport:[390,844],touch_emulated:true,visible:false,visible_previews:0});
   assert.equal(record.wide_touch_visible, false, "A touch-only tablet exposed desktop camera controls");
@@ -154,12 +177,8 @@ const record = {schema:"loadwise-fleet-cameras/1", desktop:[1440,900], native_ro
   photos:{}};
 const screenshots = new Map();
 
-// Execute in the inspected document. Sample only pixels already drawn into a visible UI canvas.
-function readFrame(selector) {
-  const canvas = document.querySelector(selector);
-  if (canvas?.dataset.cameraStatus !== "ready") return null;
-  const sample = JSON.parse(canvas.dataset.cameraSample), fleet = squareFleetInspection();
-  const actor = fleet.vehicles.find(v => v.id === canvas.dataset.cameraVehicle);
+// Execute in the inspected document. Downsample the actual raster into a portable, inspectable receipt.
+function pixels(canvas) {
   const small = document.createElement("canvas");
   small.width = 32;
   small.height = 18;
@@ -173,10 +192,59 @@ function readFrame(selector) {
     if (data[i+3] !== 255) opaque = false;
   }
   const box = canvas.getBoundingClientRect();
+  return {width:canvas.width, height:canvas.height, display:[box.width,box.height],
+    displayed:canvas.checkVisibility({visibilityProperty:true}), opaque, rgb:btoa(String.fromCharCode(...rgb))};
+}
+
+function readFrame(selector, samplePixels) {
+  const canvas = document.querySelector(selector);
+  if (canvas?.dataset.cameraStatus !== "ready") return null;
+  const sample = JSON.parse(canvas.dataset.cameraSample), fleet = squareFleetInspection();
+  const actor = fleet.vehicles.find(v => v.id === canvas.dataset.cameraVehicle);
   return {sample, actor:{id:actor.id, kind:actor.kind, state:actor.state, xy:actor.xy,
     heading_rad:actor.heading_rad, order_id:actor.order_id, seq:actor.seq},
-    time_s:fleet.time_s, width:canvas.width, height:canvas.height, display:[box.width,box.height],
-    displayed:canvas.checkVisibility({visibilityProperty:true}), opaque, rgb:btoa(String.fromCharCode(...rgb))};
+    time_s:fleet.time_s, ...samplePixels(canvas)};
+}
+
+function mapPose() {
+  const scene = squareInspection(), fleet = squareFleetInspection();
+  return {mode:scene.mode, department:scene.department, camera:scene.camera, quaternion:scene.cameraQuaternion,
+    projection:scene.orthographic, corners:scene.world_corners.map(c=>c.screen), selected:fleet.selected,
+    orders:fleet.history.map(h=>[h.order,h.vehicle,h.to,h.seq])};
+}
+
+function referenceMap(sourceId, samplePixels) {
+  const source = document.getElementById(sourceId), tile = document.getElementById("fleetCameraMapPreview");
+  const ref = document.createElement("canvas");
+  ref.width = tile.width;
+  ref.height = tile.height;
+  const ctx = ref.getContext("2d",{alpha:false});
+  ctx.fillStyle = "#31453d";
+  ctx.fillRect(0,0,ref.width,ref.height);
+  const scale = Math.min(ref.width/source.width,ref.height/source.height);
+  const w = Math.round(source.width*scale), h = Math.round(source.height*scale);
+  const dest = [Math.floor((ref.width-w)/2),Math.floor((ref.height-h)/2),w,h];
+  ctx.drawImage(source,...dest);
+  return {source_size:[source.width,source.height],reference:{...samplePixels(ref),dest}};
+}
+
+function readMapTile(samplePixels) {
+  const button = document.getElementById("fleetCameraBack"), tile = button.querySelector("canvas");
+  if (tile?.dataset.mapStatus !== "ready") return null;
+  const caption = button.querySelector(".cameraMapCaption");
+  const luminance = rgbValues => {
+    const rgb = rgbValues.map(v=>v/255).map(v=>v <= .04045 ? v/12.92 : ((v+.055)/1.055)**2.4);
+    return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2];
+  };
+  const style = getComputedStyle(caption);
+  const fg = style.color.match(/[\d.]+/g).map(Number);
+  const bg = style.backgroundColor.match(/[\d.]+/g).map(Number);
+  const alpha = bg[3] ?? 1;
+  // This light caption sits above a moving image. Test its translucent backplate on pure white.
+  const a = luminance(fg.slice(0,3)), b = luminance(bg.slice(0,3).map(v=>v*alpha+255*(1-alpha)));
+  const {width,height} = button.getBoundingClientRect();
+  return {tile:samplePixels(tile), sample:JSON.parse(tile.dataset.mapSample), name:button.getAttribute("aria-label"),
+    caption:caption.innerText.trim(), contrast:(Math.max(a,b)+.05)/(Math.min(a,b)+.05),button_box:[width,height]};
 }
 
 await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions}) => {
@@ -189,7 +257,11 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions}) => {
   const previews = () => evaluate("Array.from(document.querySelectorAll('#fleetCameraPreviews [data-camera-preview]'), e=>e.dataset.cameraPreview).sort()");
   const focused = () => evaluate("document.activeElement.dataset.cameraPreview || document.activeElement.id");
   const shiftDigest = async () => sha(await evaluate("JSON.stringify(squareFleetInspection())"));
-  const read = selector => js(readFrame,selector);
+  const withPixels = (fn, ...args) => evaluate("(" + fn + ")(" + [...args.map(arg=>JSON.stringify(arg)), "(" + pixels + ")"].join(",") + ")");
+  const read = selector => withPixels(readFrame,selector);
+  const pose = () => js(mapPose);
+  const settle = () => evaluate("new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(true))))");
+  const span = p => Math.hypot(...p.corners[0].map((x,i)=>x-p.corners[1][i]));
   async function setup(width, height, touch) {
     await cdp("Emulation.setDeviceMetricsOverride", {width,height,deviceScaleFactor:1,mobile:touch});
     await cdp("Emulation.setTouchEmulationEnabled", {enabled:touch});
@@ -272,9 +344,11 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions}) => {
   await shot("previews.jpg");
   record.shift_before_sha256 = await shiftDigest();
   record.actor_ids = await evaluate("squareFleetInspection().vehicles.map(v=>v.id)");
+  record.map = {orbit:{before:await pose(), ...await withPixels(referenceMap,"world")}};
   await press(tile("forklift-2"));
   record.expanded = await frame(expanded,"forklift-2",true);
   await intoMap();
+  Object.assign(record.map.orbit,await until(()=>withPixels(readMapTile),"current 3D map miniature"));
   assert.equal(await js(sel=>document.querySelector(sel).dataset.view,panel),"camera");
   assert.ok(await js(sel=>document.querySelector(sel).checkVisibility(),drawer));
   assert.equal(await focused(),"fleetCameraBack");
@@ -292,6 +366,7 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions}) => {
     await cdp("Input.dispatchKeyEvent",{type,key:"Escape",code:"Escape",windowsVirtualKeyCode:27});
   }
   record.focus = {escape:await focused()};
+  record.map.orbit.after = await pose();
   assert.equal(await js(sel=>document.querySelector(sel).dataset.view,panel),"map");
   await press(browse);
   const selected = await evaluate("squareFleetInspection().selected");
@@ -300,6 +375,24 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions}) => {
   record.focus.back = await focused();
   record.shift_after_sha256 = await shiftDigest();
   assert.equal(record.shift_before_sha256, record.shift_after_sha256, "Inspecting cameras changed the dispatch model");
+  // A zoomed 2D map must also return as it was. A fixed beauty shot cannot match both source canvases.
+  await press("button[data-mode='plan']");
+  await settle();
+  const initialSpan = span(await pose());
+  await press("#mapZoomIn");
+  await settle();
+  const planPose = await pose();
+  record.map.plan = {before:planPose,...await withPixels(referenceMap,"diagram")};
+  await press(browse);
+  await frame(expanded,selected,true);
+  Object.assign(record.map.plan,await until(()=>withPixels(readMapTile),"current 2D map miniature"));
+  await press("#fleetCameraBack");
+  await settle();
+  record.map.plan.after = await pose();
+  await press("#mapZoomOut");
+  await settle();
+  record.map.zoom_span_px = {initial:initialSpan,after:span(planPose),restored:span(await pose())};
+  await press("button[data-mode='orbit']");
   await choose("fleetRate","12");
   await press("#fleetPause");
   await intoMap();

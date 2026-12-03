@@ -327,7 +327,11 @@ await withBrowser(python, chrome, async ({cdp, evaluate, exceptions, info}) => {
     assert.equal(await evaluate("squareFleetInspection().section"),null);
     const idleCounters = await checkShiftCounters([0,0,0]);
     if (!touch) assert.ok(idleCounters[1].lines > idleCounters[0].lines, "Desktop must exercise the wrapped Awaiting unload label");
-    const idle = await motion();
+    // The chart samples the selected actor separately from the route preview controls.
+    const idle = await until(async () => {
+      const row = await motion();
+      return row.vehicle === row.selected && row;
+    }, "first telemetry sample for the restored pallet preview", 3000);
     assert.ok(idle.open && idle.vehicle === idle.selected && idle.actualEta === null);
     assert.equal(idle.scope, "selected");
     checkEmptyChart(idle);

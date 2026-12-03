@@ -1,0 +1,210 @@
+{
+  "schema": "loadwise-browser-camera-walkthrough/1",
+  "application": "submission/Fleet-Orders.html",
+  "scope": "Uncut browser camera walkthrough at the normal simulator clock rate. Vehicle movement and front-camera pixels are browser simulation. The two dispatch authorizations are recorded QNX replies.",
+  "application_sha256": "3e6dd20e219a7f139c1dd51761da7d3166ac6c1c62960987e3660971836882a7",
+  "source": "Chromium compositor",
+  "size": [
+    1440,
+    900
+  ],
+  "observedMoving": [
+    0,
+    1,
+    2
+  ],
+  "actions": [
+    {
+      "selector": "#deliverySend",
+      "wall_ms": 1796278081795,
+      "sim_s": 0.25590000000000007,
+      "positions": []
+    },
+    {
+      "selector": "#deliverySend",
+      "wall_ms": 1796278103731,
+      "sim_s": 21.66869999999998,
+      "positions": [
+        [
+          "forklift",
+          [
+            57.3,
+            7.716796000000006
+          ]
+        ]
+      ]
+    },
+    {
+      "selector": "#fleetCameraPreviews [data-camera-preview=\"forklift-2\"]",
+      "wall_ms": 1796278110153,
+      "sim_s": 28.10089999999991,
+      "positions": [
+        [
+          "forklift",
+          [
+            57.3,
+            1.7348500000000708
+          ]
+        ],
+        [
+          "forklift-2",
+          [
+            36.6,
+            13.860286000000029
+          ]
+        ]
+      ]
+    },
+    {
+      "selector": "#fleetCameraVehicles [data-camera-switch=\"forklift\"]",
+      "wall_ms": 1796278113206,
+      "sim_s": 31.044499999999907,
+      "positions": [
+        [
+          "forklift",
+          [
+            54.79730200000007,
+            1.5
+          ]
+        ],
+        [
+          "forklift-2",
+          [
+            39.27726199999997,
+            13.8
+          ]
+        ]
+      ]
+    },
+    {
+      "selector": "#fleetCameraBack",
+      "wall_ms": 1796278116289,
+      "sim_s": 34.18409999999994,
+      "positions": [
+        [
+          "forklift",
+          [
+            51.87747400000004,
+            1.5
+          ]
+        ],
+        [
+          "forklift-2",
+          [
+            42.197089999999996,
+            13.8
+          ]
+        ]
+      ]
+    }
+  ],
+  "cameraSamples": [
+    {
+      "vehicle": "forklift-2",
+      "kind": "forklift",
+      "xy_m": [
+        36.6,
+        13.87981600000003
+      ],
+      "heading_rad": -1.5707963267948966,
+      "eye_m": [
+        36.6,
+        13.59981600000003,
+        0.916
+      ],
+      "forward": [
+        2.220446049250313e-16,
+        -0.9781476007338057,
+        -0.20791169081775931
+      ],
+      "local_mount_m": [
+        0.28,
+        0,
+        0.916
+      ],
+      "pitch_rad": -0.20943951023931953,
+      "elapsed_s": 28.07989999999991,
+      "frame": 1
+    },
+    {
+      "vehicle": "forklift",
+      "kind": "forklift",
+      "xy_m": [
+        54.81683200000007,
+        1.5
+      ],
+      "heading_rad": 3.141592653589793,
+      "eye_m": [
+        54.53683200000007,
+        1.5,
+        0.916
+      ],
+      "forward": [
+        -0.9781476007338057,
+        1.1978853283323184e-16,
+        -0.20791169081775931
+      ],
+      "local_mount_m": [
+        0.28,
+        0,
+        0.916
+      ],
+      "pitch_rad": -0.20943951023931953,
+      "elapsed_s": 31.023499999999906,
+      "frame": 22
+    }
+  ],
+  "browser": "Chrome/158.0.8127.91",
+  "route_run": "square-dispatch-4f26b7cb870805aa",
+  "orders": [
+    {
+      "vehicle": "forklift",
+      "from": "packing",
+      "to": "shipping",
+      "seq": 99,
+      "decision": "ADMIT",
+      "mode": "RECORDED_QNX"
+    },
+    {
+      "vehicle": "forklift-2",
+      "from": "storage",
+      "to": "packing",
+      "seq": 65,
+      "decision": "ADMIT",
+      "mode": "RECORDED_QNX"
+    }
+  ],
+  "start_wall_ms": 1796278108147,
+  "map_button": {
+    "accessible_name": "Return to factory map",
+    "source_state": "ready",
+    "buffer": [
+      192,
+      108
+    ],
+    "display": [
+      94,
+      52
+    ]
+  },
+  "simulated_time_s": [
+    25.731099999999937,
+    36.74370000000002
+  ],
+  "encoded": {
+    "codec_name": "h264",
+    "width": 1440,
+    "height": 900,
+    "pix_fmt": "yuvj420p",
+    "avg_frame_rate": "25/1",
+    "duration": "10.960000",
+    "nb_frames": "274",
+    "nb_read_frames": "274"
+  },
+  "file": "desktop-fleet-cameras.mp4",
+  "sha256": "c7d9041875e27805216f7821aa4f8d6b6e2655764b3ff6f678e0758b44b4977d",
+  "bytes": 2125975,
+  "captured_frames": 241,
+  "wall_s": 10.966923990249633,
+  "frame_timing": "Each 25 fps presentation frame uses the latest available Chrome compositor frame at that timestamp."
+}
