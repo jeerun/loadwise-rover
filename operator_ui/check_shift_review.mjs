@@ -21,6 +21,7 @@ const sources = {
   film: base + "/first-delivery/shift-log.json",
   older: base + "/usability/online/shift-log.json",
   waiting: base + "/rack-slot-orders/offline/phone-shift.json",
+  occupied: base + "/usability/pending-handoffs/shift-log.json",
 };
 const logs = {}, hashes = {};
 for (const [name, file] of Object.entries(sources)) {
@@ -28,6 +29,10 @@ for (const [name, file] of Object.entries(sources)) {
   logs[name] = JSON.parse(bytes);
   hashes[file] = sha(bytes);
 }
+const controlSource = base + "/usability/pending-handoffs/receipt.json";
+const controlBytes = await readFile(path.join(root,controlSource));
+const controls = JSON.parse(controlBytes);
+hashes[controlSource] = sha(controlBytes);
 const receiptPath = path.join(out, "browser.json");
 const profiles = {desktop:[1440,900],phone:[390,844]};
 const literal = "Spare <b>bolts</b> & spacers";
@@ -67,10 +72,18 @@ function checkOrder(view, order, cargoLabel = order.manifest.cargo_label) {
 }
 
 async function verify(record) {
-  assert.equal(record.schema, "loadwise-shift-review-browser/1");
+  assert.equal(record.schema, "loadwise-shift-review-browser/2");
   assert.equal(record.page_sha256, sha(pageBytes));
   assert.deepEqual(record.source_sha256, hashes);
   assert.match(record.browser, /^Chrome\//);
+  assert.equal(controls.shift_log_sha256, hashes[sources.occupied]);
+  const enabled = controls.handoffs_at_capture.filter(row => row.phase === "ready" && !row.disabled);
+  const blocked = controls.handoffs_at_capture.filter(row => row.phase === "occupied" && row.disabled);
+  assert.deepEqual(enabled.map(row => row.order), [6]);
+  assert.deepEqual(blocked.map(row => row.order), [5]);
+  assert.deepEqual(controls.inventory_at_capture, logs.occupied.station_inventory);
+  const blocker = logs.occupied.station_inventory.find(row => places[row.station] === blocked[0].receiving);
+  assert.equal(blocker.order, 1);
   for (const [name, viewport] of Object.entries(profiles)) {
     const view = record.views[name];
     assert.deepEqual(view.viewport, viewport);
@@ -97,6 +110,41 @@ async function verify(record) {
     assert.equal(view.film.file_sha256, hashes[sources.film]);
     assert.equal(view.film_has_comparison, false);
     assert.deepEqual(view.film_order_ids, ["1"]);
+    const queue = view.queue;
+    assert.deepEqual(queue.actions, ["queueFilter","allOrdersFilter","allOrdersFilter","queueFilter","allOrdersFilter"]);
+    assert.equal(queue.completed.count, 0);
+    assert.equal(queue.completed.filter, "true");
+    assert.deepEqual(queue.completed.ids, []);
+    assert.equal(queue.completed.detail_visible, false);
+    assert.match(queue.completed.empty, /no .*await|no .*pending/i);
+    assert.deepEqual(queue.completed_cleared.ids, ["1","2"]);
+    assert.equal(queue.completed_cleared.filter, "false");
+    assert.equal(queue.initial.filter, "true");
+    assert.deepEqual(queue.initial.ids, queue.occupied.ids);
+    assert.equal(queue.occupied.count, queue.occupied.ids.length);
+    assert.equal(queue.occupied.filter, "true");
+    assert.deepEqual([...queue.occupied.ids].sort(), ["5","6"]);
+    const clearOrder = logs.occupied.orders.find(row=>row.order === 6);
+    checkOrder(queue.clear_order, clearOrder);
+    assert.equal(queue.clear_order.file_sha256, hashes[sources.occupied]);
+    assert.ok(Math.abs(parseFloat(queue.clear_order.wait) - (logs.occupied.captured_sim_s - clearOrder.timeline.arrived_s)) < .000501);
+    assert.equal(queue.initial.title, "Ready to place at export");
+    assert.deepEqual(queue.initial.ids, [...enabled,...blocked].map(row => String(row.order)));
+    assert.match(queue.initial.row_notes["6"], /ready to place/i);
+    assert.match(queue.initial.row_notes["5"], /occupied.*#1/i);
+    assert.equal(queue.occupied.detail_visible, true);
+    assert.equal(queue.occupied.advice_visible, true);
+    assert.match(queue.occupied.title, /receiver occupied/i);
+    assert.match(queue.occupied.message, /order\s*#?\s*1\b/i);
+    assert.match(queue.occupied.message, /Forklift 02/i);
+    assert.ok(queue.occupied.summary.includes("1") && /occupied/i.test(queue.occupied.summary));
+    assert.deepEqual(queue.occupied_cleared.ids, logs.occupied.orders.map(row=>String(row.order)));
+    assert.equal(queue.occupied_cleared.all, "true");
+    const waitingOrder = logs.occupied.orders.find(row=>row.order === 5);
+    checkOrder(queue.order, waitingOrder);
+    assert.equal(queue.order.file_sha256, hashes[sources.occupied]);
+    assert.match(queue.order.source_note, /recorded example/i);
+    assert.ok(Math.abs(parseFloat(queue.order.wait) - (logs.occupied.captured_sim_s - waitingOrder.timeline.arrived_s)) < .000501);
     assert.deepEqual(view.exceptions, []);
     assert.deepEqual(view.additional_http_requests, []);
     const image = await readFile(path.join(out, name+".jpg"));
@@ -111,6 +159,13 @@ async function verify(record) {
   checkOrder(uploads.waiting, logs.waiting.orders[0]);
   assert.equal(uploads.waiting.file_sha256, hashes[sources.waiting]);
   assert.match(uploads.waiting.inventory, /no |not |await|pending|aboard/i);
+  assert.equal(uploads.waiting_queue.count, 1);
+  assert.match(uploads.waiting_queue.title, /pending/i);
+  assert.doesNotMatch(uploads.waiting_queue.title, /occupied/i);
+  assert.equal(uploads.pending_copy.count, 2);
+  assert.equal(uploads.pending_copy.title, "Set-down pending at export");
+  assert.doesNotMatch(uploads.pending_copy.row_notes["6"], /ready to place/i);
+  assert.match(uploads.pending_copy.row_notes["5"], /occupied.*#1/i);
   assert.ok(uploads.error.trim());
   assert.deepEqual(uploads.after_error, uploads.waiting);
   checkOrder(uploads.literal, logs.film.orders[0], literal);
@@ -118,6 +173,38 @@ async function verify(record) {
   assert.equal(uploads.cleared_error, true);
   assert.match(uploads.older.source_note, /from your file/i);
   assert.match(record.views.desktop.film.source_note, /recorded example/i);
+  assert.equal(record.filter_fixture.scope, "Synthetic UI eligibility test only");
+  assert.deepEqual(record.filter_fixture.before.ids, ["1","2","3","4","5","6","7","8"]);
+  assert.equal(record.filter_fixture.before.count, 1);
+  assert.match(record.filter_fixture.before.title, /reassigned/i);
+  assert.deepEqual(record.filter_fixture.after.ids, ["8"]);
+  assert.equal(record.filter_fixture.after.filter, "true");
+  assert.deepEqual(record.filter_fixture.searched.ids, []);
+  assert.match(record.filter_fixture.searched.empty, /search/i);
+  assert.deepEqual(record.filter_fixture.search_cleared.ids, ["8"]);
+}
+
+function filterFixture() {
+  // Test-only orders cover dispatch states that do not all occur in one saved shift.
+  const form = (id, vehicle, kind, cargo, target, phase, start) => ({
+    order:id, vehicle, from:"packing", to:"shipping", phase,
+    qnx:{mode:"RECORDED_QNX",sequence:id,decision:phase==="held"?"HOLD":"ADMIT",run_id:"ui-test-only"},
+    manifest:{vehicle_kind:kind,cargo_id:cargo,cargo_label:"Test load",target_kind:target},
+    timeline:{requested_s:start,arrived_s:["arrived","placing","placed"].includes(phase)?start+1:null,
+      placement_started_s:["placing","placed"].includes(phase)?start+2:null,
+      placed_s:phase==="placed"?start+3:null,cancelled_s:phase==="cancelled"?start+1:null}
+  });
+  return {schema:"loadwise-shift-log/1",clock:"browser_simulation_seconds",captured_sim_s:32,
+    source_map_sha256:"0".repeat(64),station_inventory:[],orders:[
+      form(1,"forklift","forklift","loaded-pallet","approach","arrived",0),
+      form(2,"scout","scout","travel","approach","arrived",1),
+      form(3,"carrier","carrier","parts-case","approach","arrived",2),
+      form(4,"carrier-2","carrier","parts-case","shelf","held",3),
+      form(5,"forklift-2","forklift","loaded-pallet","approach","cancelled",4),
+      form(6,"forklift-2","forklift","loaded-pallet","approach","placing",5),
+      form(7,"scout","scout","service-part","approach","arrived",6),
+      form(8,"forklift","forklift","loaded-pallet","approach","arrived",7),
+    ]};
 }
 
 const [python, chrome, stage] = process.argv.slice(2);
@@ -141,13 +228,15 @@ if (python === "--check") {
   const temp = await mkdtemp(path.join(tmpdir(), "loadwise-log-review-"));
   try {
     const bad = path.join(temp, "invalid.json"), custom = path.join(temp, "literal.json");
+    const synthetic = path.join(temp, "test-only-filter-states.json");
+    await writeFile(synthetic, JSON.stringify(filterFixture()));
     const edited = structuredClone(logs.film);
     edited.orders[0].manifest.cargo_label = literal;
     edited.station_inventory[0].cargo_label = literal;
     await writeFile(custom, JSON.stringify(edited));
     await writeFile(bad, "{");
     await mkdir(out, {recursive:true});
-    const record = {schema:"loadwise-shift-review-browser/1",page_sha256:sha(pageBytes),source_sha256:hashes,
+    const record = {schema:"loadwise-shift-review-browser/2",page_sha256:sha(pageBytes),source_sha256:hashes,
       scope:"Chrome on the workstation. The phone profile emulates a 390 px touch viewport. Import tests read local files.",views:{}};
     await withBrowser(python,chrome,async ({cdp,evaluate,onEvent,exceptions,info}) => {
       record.browser = info.product;
@@ -155,7 +244,7 @@ if (python === "--check") {
       const requests = [];
       onEvent("Network.requestWillBeSent", ({request,type}) => {
         if (!/^https?:/.test(request.url)) return;
-        const pageRequest = type==="Document" && [httpUrl,httpUrl+"?example=first-delivery"].includes(request.url);
+        const pageRequest = type==="Document" && [httpUrl,httpUrl+"?example=first-delivery",httpUrl+"?example=awaiting-placement"].includes(request.url);
         const favicon = request.url === new URL("/favicon.ico",httpUrl).href;
         if (request.method !== "GET" || (!pageRequest && !favicon)) requests.push(request.url);
       });
@@ -173,13 +262,22 @@ if (python === "--check") {
           decision:text('qnxDecision'),mode:text('qnxMode'),sequence:text('qnxSequence'),run:text('qnxRun'),evidence:text('qnxEvidence'),
           inventory:text('inventory'),wait:text('waitTime'),timeline,overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth)};
       })()`);
-      async function chooseOrder(number, touch) {
-        const selector = '#shiftOrders [data-order="'+number+'"]';
+      const queueState = () => evaluate(`(() => {
+        const el=id=>document.getElementById(id);
+        const shown=id=>!!el(id).getClientRects().length;
+        return {count:Number(el('pendingCount').textContent),filter:el('queueFilter').getAttribute('aria-pressed'),
+          all:el('allOrdersFilter').getAttribute('aria-pressed'),ids:[...el('shiftOrders').querySelectorAll('button')].map(b=>b.dataset.order),
+          row_notes:Object.fromEntries([...el('shiftOrders').querySelectorAll('button .row-handoff')].map(label=>[label.closest('button').dataset.order,label.innerText])),
+          summary:el('queueSummary').innerText,empty:shown('emptyOrders')?el('emptyOrders').innerText:'',detail_visible:shown('shiftDetail'),
+          advice_visible:shown('handoffAdvice'),title:shown('handoffAdvice')?el('handoffTitle').innerText:'',
+          message:shown('handoffAdvice')?el('handoffMessage').innerText:''};
+      })()`);
+      async function activate(selector, touch) {
         const pt = await evaluate(`(() => {const b=document.querySelector(${JSON.stringify(selector)});
           b.focus({preventScroll:true}); b.scrollIntoView({block:'center',behavior:'instant'});
           const r=b.getBoundingClientRect(), x=r.x+r.width/2, y=r.y+r.height/2;
           return b.contains(document.elementFromPoint(x,y)) ? {x,y} : null;})()`);
-        assert.ok(pt, "Order button covered: "+number);
+        assert.ok(pt, "Control covered: "+selector);
         if (touch) {
           await cdp("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[pt]});
           await cdp("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});
@@ -188,6 +286,9 @@ if (python === "--check") {
           await cdp("Input.dispatchKeyEvent",{type:"keyDown",text:"\r",...key});
           await cdp("Input.dispatchKeyEvent",{type:"keyUp",...key});
         }
+      }
+      async function chooseOrder(number, touch) {
+        await activate('#shiftOrders [data-order="'+number+'"]', touch);
         await until(() => evaluate(`document.querySelector('#shiftOrders [aria-pressed=true]')?.dataset.order === '${number}'`),
           "selection of order "+number,5000);
         return snapshot();
@@ -202,6 +303,17 @@ if (python === "--check") {
         const {nodeId} = await cdp("DOM.querySelector",{nodeId:doc.nodeId,selector:"#shiftFile"});
         await cdp("DOM.setFileInputFiles",{nodeId,files:[file]});
         await until(() => evaluate(expected), "file selection: "+path.basename(file),5000);
+      }
+      async function trackFilters() {
+        await evaluate(`window.filterActions=[]; document.addEventListener('click',e=>{
+          const b=e.target.closest('#queueFilter,#allOrdersFilter'); if(b && e.isTrusted) window.filterActions.push(b.id);
+        },true)`);
+      }
+      async function chooseFilter(id,touch) {
+        await activate("#"+id,touch);
+        await until(() => evaluate(`document.getElementById('${id}').getAttribute('aria-pressed')==='true'`),
+          "activate "+id,5000);
+        return queueState();
       }
       for (const [name,[width,height]] of Object.entries(profiles)) {
         const touch = name === "phone", url = touch ? httpUrl : pathToFileURL(path.join(root,page)).href;
@@ -227,11 +339,27 @@ if (python === "--check") {
             return {order:Number(button.dataset.order),width:track.width,centres,
               labels:[...button.querySelectorAll('.clock-values [aria-label]')].map(t=>t.getAttribute('aria-label'))};
           })})`);
-        await evaluate(touch ? "document.getElementById('shiftDetail').scrollIntoView({block:'start',behavior:'instant'})" : "scrollTo(0,0)");
+        const queue = view.queue = {};
+        await trackFilters();
+        queue.completed = await chooseFilter("queueFilter",touch);
+        queue.completed_cleared = await chooseFilter("allOrdersFilter",touch);
+        queue.actions = await evaluate("window.filterActions");
+        await open(url+"?example=awaiting-placement");
+        assert.equal(await evaluate("document.getElementById('shiftSource').value"), "awaiting-placement");
+        await trackFilters();
+        queue.initial = await queueState();
+        queue.clear_order = await snapshot();
+        await chooseFilter("allOrdersFilter",touch);
+        await chooseFilter("queueFilter",touch);
+        queue.order = await chooseOrder(5,touch);
+        queue.occupied = await queueState();
+        await evaluate(touch ? "document.getElementById('routeTitle').scrollIntoView({block:'start',behavior:'instant'})" : "scrollTo(0,0)");
         await evaluate("new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)))");
         const image = Buffer.from((await cdp("Page.captureScreenshot",{format:"jpeg",quality:91,fromSurface:true})).data,"base64");
         await writeFile(path.join(out,name+".jpg"),image);
         view.screenshot_sha256 = sha(image);
+        queue.occupied_cleared = await chooseFilter("allOrdersFilter",touch);
+        queue.actions.push(...await evaluate("window.filterActions"));
         await open(url+"?example=first-delivery");
         view.film = await snapshot();
         view.film_order_ids = await evaluate("[...document.querySelectorAll('#shiftOrders button')].map(x=>x.dataset.order)");
@@ -241,8 +369,12 @@ if (python === "--check") {
           const imports = record.imports = {};
           await upload(path.join(root,sources.older),"document.getElementById('shiftSource').value==='imported' && document.querySelectorAll('#shiftOrders button').length===2");
           imports.older = await chooseOrder(2,true);
-          await upload(path.join(root,sources.waiting),"document.getElementById('orderPhase').textContent.trim()==='Awaiting placement'");
+          await upload(path.join(root,sources.occupied),"document.querySelectorAll('#shiftOrders button').length===6 && document.getElementById('shiftSource').value==='imported'");
+          await chooseOrder(6,true);
+          imports.pending_copy = await queueState();
+          await upload(path.join(root,sources.waiting),`document.getElementById('sourceHash').textContent===${JSON.stringify(hashes[sources.waiting])} && document.getElementById('orderPhase').textContent.trim()==='Awaiting placement'`);
           imports.waiting = await snapshot();
+          imports.waiting_queue = await queueState();
           await upload(bad,"!!document.getElementById('shiftError').innerText.trim()");
           imports.error = await evaluate("document.getElementById('shiftError').innerText.trim()");
           imports.after_error = await snapshot();
@@ -250,6 +382,18 @@ if (python === "--check") {
           imports.literal = await snapshot();
           imports.literal_markup = await evaluate("!!document.querySelector('#orderCargo b')");
           imports.cleared_error = await evaluate("!document.getElementById('shiftError').innerText.trim() || !document.getElementById('shiftError').getClientRects().length");
+          await upload(synthetic, "document.querySelectorAll('#shiftOrders button').length===8");
+          record.filter_fixture = {scope:"Synthetic UI eligibility test only",before:await queueState(),
+            after:await chooseFilter("queueFilter",touch)};
+          await evaluate("document.getElementById('orderSearch').focus()");
+          await cdp("Input.insertText",{text:"Service Scout"});
+          await until(() => evaluate("document.querySelectorAll('#shiftOrders button').length===0"),"search within awaiting rows");
+          record.filter_fixture.searched = await queueState();
+          await evaluate("document.getElementById('orderSearch').select()");
+          await cdp("Input.dispatchKeyEvent",{type:"keyDown",key:"Backspace",code:"Backspace",windowsVirtualKeyCode:8});
+          await cdp("Input.dispatchKeyEvent",{type:"keyUp",key:"Backspace",code:"Backspace",windowsVirtualKeyCode:8});
+          await until(() => evaluate("document.getElementById('orderSearch').value===''"),"clear order search");
+          record.filter_fixture.search_cleared = await queueState();
         }
         view.exceptions = exceptions.slice(firstError);
         view.additional_http_requests = requests.slice(firstRequest);
@@ -259,8 +403,8 @@ if (python === "--check") {
     await writeFile(receiptPath, JSON.stringify(record,null,2)+"\n");
   } finally {
     await new Promise(resolve=>server.close(resolve));
-    for (const fixture of ["invalid.json", "literal.json"]) await rm(path.join(temp,fixture),{force:true});
+    for (const fixture of ["invalid.json", "literal.json", "test-only-filter-states.json"]) await rm(path.join(temp,fixture),{force:true});
     await rmdir(temp);
   }
 }
-console.log("PASS shift review: two orders, source-specific times and route replies, film example, local imports and recovery");
+console.log("PASS shift review: pending handoffs, occupied receiver, route replies, comparison, local imports and recovery");

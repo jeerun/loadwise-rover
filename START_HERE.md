@@ -1,6 +1,6 @@
 # Start here
 
-To inspect an order after dispatch, choose **Save shift log** on the factory map. Open **Review a shift** in the factory showroom and select that JSON file. The file is read on your device. The two-truck example opens without a file. [Open the offline reviewer](submission/Shift-Review.html) · [Open the web reviewer](https://jeerun.github.io/loadwise-rover/submission/Shift-Review.html)
+To inspect an order after dispatch, choose **Save shift log** on the factory map. Open **Review a shift** in the factory showroom and select that JSON file. Choose **Awaiting placement** to find loads that were still on their vehicles when the file was saved. Open an order to see the truck and receiving point to check on the map. The file is read on your device. [Open the offline reviewer](submission/Shift-Review.html) · [Try the pending-handoff example](https://jeerun.github.io/loadwise-rover/submission/Shift-Review.html?example=awaiting-placement)
 
 To see an order from start to finish, watch the captioned Packing D delivery. The player links back to the map so you can send the same pallet yourself. [Watch in the offline kit](submission/First-Delivery.html) · [Watch online](https://jeerun.github.io/loadwise-rover/submission/First-Delivery.html)
 

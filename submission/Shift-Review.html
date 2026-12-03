@@ -38,6 +38,17 @@ input[type=file]::file-selector-button{margin:0 .55rem 0 0;min-height:2.65rem;pa
 .order-head,.section-title,.timeline-foot{display:flex;align-items:baseline;justify-content:space-between;gap:.65rem;flex-wrap:wrap}
 .order-head{margin-bottom:.6rem}
 .order-head h2{font-size:1.2rem}
+.order-filters{display:flex;gap:.35rem;flex-wrap:wrap;margin:.2rem 0 .65rem}
+.order-filters button{display:inline-flex;align-items:center;gap:.42rem;min-height:2.5rem;padding:.35rem .65rem;font-size:.84rem;color:var(--sub);background:transparent;border:1px solid var(--edge);border-radius:.25rem}
+.order-filters button[aria-pressed=true]{border-color:var(--mint);color:var(--txt);background:#213330}
+.order-filters button:hover{border-color:var(--mint)}
+#pendingCount{font-family:var(--mono);color:var(--amber)}
+#queueSummary{margin:-.2rem 0 .6rem;color:var(--amber);font-size:.8rem}
+.row-handoff{color:var(--mint);font-size:.8rem}
+.row-handoff[data-occupied=true]{color:var(--amber)}
+#handoffAdvice{margin-top:1rem;padding:.2rem 0 .2rem .85rem;border-left:2px solid var(--mint)}
+#handoffAdvice[data-occupied=true]{border-color:var(--amber)}
+#handoffMessage{margin-top:.25rem;color:var(--sub);font-size:.9rem}
 .mono,time,code{font-family:var(--mono);font-variant-numeric:tabular-nums}
 .count,.caption,.label{font-size:.82rem;color:var(--sub)}
 .caption{line-height:1.5}
@@ -110,14 +121,19 @@ details dd,.evidence-grid dd{font-family:var(--mono);font-size:.84rem;color:var(
 <h1>Shift review</h1>
 <p class="lead">Follow each order from dispatch to receiving. Choose a recorded shift or open a log from the factory map.</p>
 <div class="controls">
-  <label class="control">Shift<select id="shiftSource"><option value="two-truck">Two forklift deliveries</option><option value="first-delivery">First delivery film</option></select></label>
+  <label class="control">Shift<select id="shiftSource"><option value="two-truck">Two forklift deliveries</option><option value="awaiting-placement">Pallets awaiting placement</option><option value="first-delivery">First delivery film</option></select></label>
   <label class="control">Open a saved shift log<input id="shiftFile" type="file" accept=".json,application/json" aria-describedby="fileHelp"></label>
   <p class="hint" id="fileHelp">Use <strong>Save shift log</strong> on the map. Your file stays in this browser.</p>
 </div>
 <p id="shiftError" role="alert"></p>
 <div class="workspace">
   <aside aria-labelledby="ordersHeading">
-    <div class="order-head"><h2 id="ordersHeading" tabindex="-1">Orders</h2><span class="count mono" id="orderCount"></span></div>
+    <div class="order-head"><h2 id="ordersHeading" tabindex="-1">Orders</h2><span class="count mono" id="orderCount" role="status"></span></div>
+    <div class="order-filters" role="group" aria-label="Filter orders">
+      <button id="allOrdersFilter" type="button" aria-controls="shiftOrders" aria-pressed="true">All orders</button>
+      <button id="queueFilter" type="button" aria-controls="shiftOrders" aria-pressed="false">Awaiting placement <span id="pendingCount">0</span></button>
+    </div>
+    <p id="queueSummary" hidden></p>
     <div id="compareKey" class="compare-key" hidden><span><b class="arrival-ink" aria-hidden="true">○</b> Arrival</span><span><b class="placed-ink" aria-hidden="true">◆</b> Placement</span><span id="sharedScale"></span></div>
     <label class="control" id="searchWrap" hidden>Find an order<input type="search" id="orderSearch" placeholder="Order, vehicle, station or load"></label>
     <ul id="shiftOrders" class="ledger"></ul>
@@ -133,6 +149,7 @@ details dd,.evidence-grid dd{font-family:var(--mono);font-size:.84rem;color:var(
         <div><dt>Vehicle</dt><dd id="vehicleName"></dd></div><div><dt>Load</dt><dd id="orderCargo"></dd></div>
         <div id="targetWrap"><dt>Receiving point</dt><dd id="orderTarget"></dd></div><div id="referenceWrap"><dt>Load reference</dt><dd id="orderReference"></dd></div>
       </dl>
+      <div id="handoffAdvice" hidden><h3 id="handoffTitle"></h3><p id="handoffMessage"></p></div>
     </div>
     <section class="timing" aria-labelledby="timelineHeading">
       <div class="section-title"><h3 id="timelineHeading">Order timeline</h3><span class="label">Browser simulation clock</span></div>
@@ -151,7 +168,7 @@ details dd,.evidence-grid dd{font-family:var(--mono);font-size:.84rem;color:var(
   </article>
 </div>
 </main>
-<script id="shiftExamples" type="application/json">{"two-truck":{"log":{"schema":"loadwise-shift-log/1","clock":"browser_simulation_seconds","source_map_sha256":"8a48f5feae3eabb6baeee75c2d9f847d16e4fad77c4b3b75058b85af930b66c7","captured_sim_s":48.70760000000133,"orders":[{"order":1,"vehicle":"forklift","from":"packing","to":"shipping","phase":"placed","qnx":{"mode":"RECORDED_QNX","sequence":99,"decision":"ADMIT","run_id":"square-dispatch-4f26b7cb870805aa","evidence":{"reason":"ADMITTED","required_margin_m":0.16,"guest_decision_ns":4174,"host_roundtrip_ns":954800,"distance_m":33.42,"min_clearance_m":0.37}},"manifest":{"ok":true,"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","vehicle_id":"forklift","vehicle_kind":"forklift","station_id":"shipping","shelf_level":null,"height_m":null,"target_label":"Shipping gate exit","target_kind":"approach","source_run_id":"mixed-d6a58c1a61c2bafb","source_sha256":"e8c1d275a72bd1aafafcbb75e6d8bf328df2142857f054042b568a8fbc7b0a97","source_href":"Forklift-Replay.html","completion_event":"station_arrival"},"timeline":{"requested_s":0.7404000000000003,"loaded_s":4.7404,"arrived_s":40.68818387096772,"placement_started_s":41.12640000000068,"placed_s":44.72640000000068,"cancelled_s":null},"placed_height_m":0},{"order":2,"vehicle":"forklift-2","from":"storage","to":"packing","phase":"placed","qnx":{"mode":"RECORDED_QNX","sequence":65,"decision":"ADMIT","run_id":"square-dispatch-4f26b7cb870805aa","evidence":{"reason":"ADMITTED","required_margin_m":0.16,"guest_decision_ns":2663,"host_roundtrip_ns":923800,"distance_m":17.54,"min_clearance_m":0.27}},"manifest":{"ok":true,"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","vehicle_id":"forklift-2","vehicle_kind":"forklift","station_id":"packing","shelf_level":null,"height_m":null,"target_label":"Packing handoff","target_kind":"approach","source_run_id":"mixed-d6a58c1a61c2bafb","source_sha256":"e8c1d275a72bd1aafafcbb75e6d8bf328df2142857f054042b568a8fbc7b0a97","source_href":"Forklift-Replay.html","completion_event":"station_arrival"},"timeline":{"requested_s":3.525399999999988,"loaded_s":7.525399999999988,"arrived_s":26.406415053763414,"placement_started_s":44.791300000001,"placed_s":48.391300000001,"cancelled_s":null},"placed_height_m":0}],"station_inventory":[{"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","station":"shipping","height_m":0,"order":1,"vehicle":"forklift","xy":[46.3,1.5],"heading_rad":3.141592653589793},{"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","station":"packing","height_m":0,"order":2,"vehicle":"forklift-2","xy":[49.5,16.12],"heading_rad":1.5707963267948966}]},"sha256":"7c172ecfa2e31b3bd34fd73b2d2fd15e9e501de6bea966dfaa56e360cd265882"},"first-delivery":{"log":{"schema":"loadwise-shift-log/1","clock":"browser_simulation_seconds","source_map_sha256":"8a48f5feae3eabb6baeee75c2d9f847d16e4fad77c4b3b75058b85af930b66c7","captured_sim_s":53.3399000000011,"orders":[{"order":1,"vehicle":"forklift","from":"packing","to":"shipping","phase":"placed","qnx":{"mode":"RECORDED_QNX","sequence":99,"decision":"ADMIT","run_id":"square-dispatch-4f26b7cb870805aa","evidence":{"reason":"ADMITTED","required_margin_m":0.16,"guest_decision_ns":4174,"host_roundtrip_ns":954800,"distance_m":33.42,"min_clearance_m":0.37}},"manifest":{"ok":true,"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","vehicle_id":"forklift","vehicle_kind":"forklift","station_id":"shipping","shelf_level":null,"height_m":null,"target_label":"Shipping gate exit","target_kind":"approach","source_run_id":"mixed-d6a58c1a61c2bafb","source_sha256":"e8c1d275a72bd1aafafcbb75e6d8bf328df2142857f054042b568a8fbc7b0a97","source_href":"Forklift-Replay.html","completion_event":"station_arrival"},"timeline":{"requested_s":2.546399999999997,"loaded_s":6.546399999999997,"arrived_s":42.48208387096772,"placement_started_s":45.583000000000794,"placed_s":49.183000000000796,"cancelled_s":null},"placed_height_m":0}],"station_inventory":[{"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","station":"shipping","height_m":0,"order":1,"vehicle":"forklift","xy":[46.3,1.5],"heading_rad":3.141592653589793}]},"sha256":"de8e5dea1a68210ec76b326fda1b20b81db5eb3316591eb892d89c4b9f92f9d3"}}</script>
+<script id="shiftExamples" type="application/json">{"two-truck":{"log":{"schema":"loadwise-shift-log/1","clock":"browser_simulation_seconds","source_map_sha256":"8a48f5feae3eabb6baeee75c2d9f847d16e4fad77c4b3b75058b85af930b66c7","captured_sim_s":48.70760000000133,"orders":[{"order":1,"vehicle":"forklift","from":"packing","to":"shipping","phase":"placed","qnx":{"mode":"RECORDED_QNX","sequence":99,"decision":"ADMIT","run_id":"square-dispatch-4f26b7cb870805aa","evidence":{"reason":"ADMITTED","required_margin_m":0.16,"guest_decision_ns":4174,"host_roundtrip_ns":954800,"distance_m":33.42,"min_clearance_m":0.37}},"manifest":{"ok":true,"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","vehicle_id":"forklift","vehicle_kind":"forklift","station_id":"shipping","shelf_level":null,"height_m":null,"target_label":"Shipping gate exit","target_kind":"approach","source_run_id":"mixed-d6a58c1a61c2bafb","source_sha256":"e8c1d275a72bd1aafafcbb75e6d8bf328df2142857f054042b568a8fbc7b0a97","source_href":"Forklift-Replay.html","completion_event":"station_arrival"},"timeline":{"requested_s":0.7404000000000003,"loaded_s":4.7404,"arrived_s":40.68818387096772,"placement_started_s":41.12640000000068,"placed_s":44.72640000000068,"cancelled_s":null},"placed_height_m":0},{"order":2,"vehicle":"forklift-2","from":"storage","to":"packing","phase":"placed","qnx":{"mode":"RECORDED_QNX","sequence":65,"decision":"ADMIT","run_id":"square-dispatch-4f26b7cb870805aa","evidence":{"reason":"ADMITTED","required_margin_m":0.16,"guest_decision_ns":2663,"host_roundtrip_ns":923800,"distance_m":17.54,"min_clearance_m":0.27}},"manifest":{"ok":true,"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","vehicle_id":"forklift-2","vehicle_kind":"forklift","station_id":"packing","shelf_level":null,"height_m":null,"target_label":"Packing handoff","target_kind":"approach","source_run_id":"mixed-d6a58c1a61c2bafb","source_sha256":"e8c1d275a72bd1aafafcbb75e6d8bf328df2142857f054042b568a8fbc7b0a97","source_href":"Forklift-Replay.html","completion_event":"station_arrival"},"timeline":{"requested_s":3.525399999999988,"loaded_s":7.525399999999988,"arrived_s":26.406415053763414,"placement_started_s":44.791300000001,"placed_s":48.391300000001,"cancelled_s":null},"placed_height_m":0}],"station_inventory":[{"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","station":"shipping","height_m":0,"order":1,"vehicle":"forklift","xy":[46.3,1.5],"heading_rad":3.141592653589793},{"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","station":"packing","height_m":0,"order":2,"vehicle":"forklift-2","xy":[49.5,16.12],"heading_rad":1.5707963267948966}]},"sha256":"7c172ecfa2e31b3bd34fd73b2d2fd15e9e501de6bea966dfaa56e360cd265882"},"first-delivery":{"log":{"schema":"loadwise-shift-log/1","clock":"browser_simulation_seconds","source_map_sha256":"8a48f5feae3eabb6baeee75c2d9f847d16e4fad77c4b3b75058b85af930b66c7","captured_sim_s":53.3399000000011,"orders":[{"order":1,"vehicle":"forklift","from":"packing","to":"shipping","phase":"placed","qnx":{"mode":"RECORDED_QNX","sequence":99,"decision":"ADMIT","run_id":"square-dispatch-4f26b7cb870805aa","evidence":{"reason":"ADMITTED","required_margin_m":0.16,"guest_decision_ns":4174,"host_roundtrip_ns":954800,"distance_m":33.42,"min_clearance_m":0.37}},"manifest":{"ok":true,"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","vehicle_id":"forklift","vehicle_kind":"forklift","station_id":"shipping","shelf_level":null,"height_m":null,"target_label":"Shipping gate exit","target_kind":"approach","source_run_id":"mixed-d6a58c1a61c2bafb","source_sha256":"e8c1d275a72bd1aafafcbb75e6d8bf328df2142857f054042b568a8fbc7b0a97","source_href":"Forklift-Replay.html","completion_event":"station_arrival"},"timeline":{"requested_s":2.546399999999997,"loaded_s":6.546399999999997,"arrived_s":42.48208387096772,"placement_started_s":45.583000000000794,"placed_s":49.183000000000796,"cancelled_s":null},"placed_height_m":0}],"station_inventory":[{"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","station":"shipping","height_m":0,"order":1,"vehicle":"forklift","xy":[46.3,1.5],"heading_rad":3.141592653589793}]},"sha256":"de8e5dea1a68210ec76b326fda1b20b81db5eb3316591eb892d89c4b9f92f9d3"},"awaiting-placement":{"log":{"schema":"loadwise-shift-log/1","clock":"browser_simulation_seconds","source_map_sha256":"8a48f5feae3eabb6baeee75c2d9f847d16e4fad77c4b3b75058b85af930b66c7","captured_sim_s":184.21530000000408,"orders":[{"order":1,"vehicle":"forklift","from":"packing","to":"shipping","phase":"placed","qnx":{"mode":"RECORDED_QNX","sequence":99,"decision":"ADMIT","run_id":"square-dispatch-4f26b7cb870805aa","evidence":{"reason":"ADMITTED","required_margin_m":0.16,"guest_decision_ns":4174,"host_roundtrip_ns":954800,"distance_m":33.42,"min_clearance_m":0.37}},"manifest":{"ok":true,"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","vehicle_id":"forklift","vehicle_kind":"forklift","station_id":"shipping","shelf_level":null,"height_m":null,"target_label":"Shipping gate exit","target_kind":"approach","source_run_id":"mixed-d6a58c1a61c2bafb","source_sha256":"e8c1d275a72bd1aafafcbb75e6d8bf328df2142857f054042b568a8fbc7b0a97","source_href":"Forklift-Replay.html","completion_event":"station_arrival"},"timeline":{"requested_s":0.2535,"loaded_s":4.2535,"arrived_s":40.206383870967734,"placement_started_s":45.03929999999997,"placed_s":48.63929999999997,"cancelled_s":null},"placed_height_m":0},{"order":2,"vehicle":"forklift-2","from":"storage","to":"packing","phase":"placed","qnx":{"mode":"RECORDED_QNX","sequence":65,"decision":"ADMIT","run_id":"square-dispatch-4f26b7cb870805aa","evidence":{"reason":"ADMITTED","required_margin_m":0.16,"guest_decision_ns":2663,"host_roundtrip_ns":923800,"distance_m":17.54,"min_clearance_m":0.27}},"manifest":{"ok":true,"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","vehicle_id":"forklift-2","vehicle_kind":"forklift","station_id":"packing","shelf_level":null,"height_m":null,"target_label":"Packing handoff","target_kind":"approach","source_run_id":"mixed-d6a58c1a61c2bafb","source_sha256":"e8c1d275a72bd1aafafcbb75e6d8bf328df2142857f054042b568a8fbc7b0a97","source_href":"Forklift-Replay.html","completion_event":"station_arrival"},"timeline":{"requested_s":0.3450000000000005,"loaded_s":4.345000000000001,"arrived_s":23.53111505376344,"placement_started_s":41.02129999999988,"placed_s":44.621299999999884,"cancelled_s":null},"placed_height_m":0},{"order":3,"vehicle":"forklift-2","from":"packing","to":"storage","phase":"arrived","qnx":{"mode":"RECORDED_QNX","sequence":91,"decision":"ADMIT","run_id":"square-dispatch-4f26b7cb870805aa","evidence":{"reason":"ADMITTED","required_margin_m":0.16,"guest_decision_ns":2411,"host_roundtrip_ns":1064500,"distance_m":17.54,"min_clearance_m":0.27}},"manifest":{"ok":true,"cargo_id":"travel","cargo_label":"Travel only","mass_kg":null,"reference":"","vehicle_id":"forklift-2","vehicle_kind":"forklift","station_id":"storage","shelf_level":null,"height_m":null,"target_label":"Storage approach","target_kind":"approach","source_run_id":null,"source_sha256":null,"source_href":null,"completion_event":"station_arrival"},"timeline":{"requested_s":49.92089999999991,"loaded_s":null,"arrived_s":68.78111505376336,"placement_started_s":null,"placed_s":null,"cancelled_s":null},"placed_height_m":null},{"order":4,"vehicle":"forklift","from":"shipping","to":"packing","phase":"arrived","qnx":{"mode":"RECORDED_QNX","sequence":117,"decision":"ADMIT","run_id":"square-dispatch-4f26b7cb870805aa","evidence":{"reason":"ADMITTED","required_margin_m":0.16,"guest_decision_ns":2413,"host_roundtrip_ns":857700,"distance_m":33.42,"min_clearance_m":0.27}},"manifest":{"ok":true,"cargo_id":"travel","cargo_label":"Travel only","mass_kg":null,"reference":"","vehicle_id":"forklift","vehicle_kind":"forklift","station_id":"packing","shelf_level":null,"height_m":null,"target_label":"Packing handoff","target_kind":"approach","source_run_id":null,"source_sha256":null,"source_href":null,"completion_event":"station_arrival"},"timeline":{"requested_s":69.22249999999994,"loaded_s":null,"arrived_s":105.15798387096768,"placement_started_s":null,"placed_s":null,"cancelled_s":null},"placed_height_m":null},{"order":5,"vehicle":"forklift-2","from":"storage","to":"shipping","phase":"arrived","qnx":{"mode":"RECORDED_QNX","sequence":69,"decision":"ADMIT","run_id":"square-dispatch-4f26b7cb870805aa","evidence":{"reason":"ADMITTED","required_margin_m":0.16,"guest_decision_ns":2817,"host_roundtrip_ns":1040100,"distance_m":46.32,"min_clearance_m":0.37}},"manifest":{"ok":true,"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","vehicle_id":"forklift-2","vehicle_kind":"forklift","station_id":"shipping","shelf_level":null,"height_m":null,"target_label":"Shipping gate exit","target_kind":"approach","source_run_id":"mixed-d6a58c1a61c2bafb","source_sha256":"e8c1d275a72bd1aafafcbb75e6d8bf328df2142857f054042b568a8fbc7b0a97","source_href":"Forklift-Replay.html","completion_event":"station_arrival"},"timeline":{"requested_s":105.93850000000103,"loaded_s":109.93850000000103,"arrived_s":159.74815161290428,"placement_started_s":null,"placed_s":null,"cancelled_s":null},"placed_height_m":null},{"order":6,"vehicle":"forklift","from":"packing","to":"storage","phase":"arrived","qnx":{"mode":"RECORDED_QNX","sequence":91,"decision":"ADMIT","run_id":"square-dispatch-4f26b7cb870805aa","evidence":{"reason":"ADMITTED","required_margin_m":0.16,"guest_decision_ns":2411,"host_roundtrip_ns":1064500,"distance_m":17.54,"min_clearance_m":0.27}},"manifest":{"ok":true,"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","vehicle_id":"forklift","vehicle_kind":"forklift","station_id":"storage","shelf_level":null,"height_m":null,"target_label":"Storage approach","target_kind":"approach","source_run_id":"mixed-d6a58c1a61c2bafb","source_sha256":"e8c1d275a72bd1aafafcbb75e6d8bf328df2142857f054042b568a8fbc7b0a97","source_href":"Forklift-Replay.html","completion_event":"station_arrival"},"timeline":{"requested_s":160.59170000000304,"loaded_s":164.59170000000304,"arrived_s":183.45631505376676,"placement_started_s":null,"placed_s":null,"cancelled_s":null},"placed_height_m":null}],"station_inventory":[{"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","station":"shipping","height_m":0,"order":1,"vehicle":"forklift","xy":[46.3,1.5],"heading_rad":3.141592653589793}]},"sha256":"063b4691db155be535ee09556eb05d55f2f8e33f8dcdf8f704e65f2807c8c58d","observed_handoffs":[{"order":5,"phase":"occupied","disabled":true},{"order":6,"phase":"ready","disabled":false}]}}</script>
 <script>
 /* Read the order portion of a downloaded dispatch snapshot. Workcell payloads and
    imported links never enter the review model. No file contents leave the browser. */
@@ -279,13 +296,48 @@ function validateShiftLog(raw) {
   const visit = row => row.manifest?.cargo_id === "travel";
   function canPlace(row) {
     const m = row.manifest;
-    return m?.cargo_id === "loaded-pallet" || (m?.cargo_id === "parts-case" && ["shelf","conveyor"].includes(m.target_kind));
+    return m?.vehicle_kind === "forklift" && m.cargo_id === "loaded-pallet" ||
+      m?.vehicle_kind === "carrier" && m.cargo_id === "parts-case" && ["shelf","conveyor"].includes(m.target_kind);
+  }
+  function placeAction(row) {
+    if (row.manifest.vehicle_kind === "forklift") return "Place pallet";
+    return row.manifest.target_kind === "conveyor" ? "Hand off to belt" : "Place on shelf";
+  }
+  function receivingPoint(row) {
+    const m = row?.manifest, surface = m?.shelf_level || m?.target_kind;
+    return surface ? JSON.stringify([row.to,surface]) : null;
+  }
+  function indexHandoffs(log,observed) {
+    const orders = new Map(log.orders.map(row => [row.order,row]));
+    const latest = new Map(), occupied = new Map(), uncertain = new Set(), pending = new Map();
+    const enabled = new Set(observed.filter(item => item.phase === "ready" && item.disabled === false).map(item => item.order));
+    for (const row of log.orders) {
+      if (row.order > (latest.get(row.vehicle) || 0)) latest.set(row.vehicle,row.order);
+    }
+    // The map keys inventory by station and receiving surface. The saved
+    // inventory row identifies the placing order, whose manifest names that surface.
+    for (const stock of log.station_inventory) {
+      const owner = orders.get(stock.order);
+      const key = receivingPoint(owner);
+      if (key && owner.to === stock.station && owner.vehicle === stock.vehicle && owner.phase === "placed") {
+        occupied.set(key,stock);
+      } else {
+        uncertain.add(stock.station);
+      }
+    }
+    for (const row of log.orders) {
+      if (latest.get(row.vehicle) !== row.order || row.phase !== "arrived" || !canPlace(row)) continue;
+      const key = receivingPoint(row);
+      const blocker = occupied.get(key);
+      pending.set(row.order,{blocker, uncertain:!key || uncertain.has(row.to), ready:!blocker && enabled.has(row.order)});
+    }
+    return {latest,pending};
   }
   function phase(row) {
     switch (row.phase) {
       case "placed": return "Placed";
       case "placing": return "Placing";
-      case "arrived": return visit(row) ? "Visit complete" : canPlace(row) ? "Awaiting placement" : "Arrived";
+      case "arrived": return visit(row) ? "Visit complete" : handoffs.pending.has(row.order) ? "Awaiting placement" : "Arrived";
       case "held": return "QNX hold";
       case "cancelled": return "Cancelled";
       default: return "In progress";
@@ -302,20 +354,20 @@ function validateShiftLog(raw) {
     group.append(element("dt",label),element("dd",value));
     list.append(group);
   }
-  let activeLog, imported, selected, generation = 0;
+  let activeLog, imported, selected, handoffs, awaitingOnly = false, generation = 0;
   function clockRange(row) {
     const t = row.timeline;
     if (row.phase === "cancelled") return [t.cancelled_s, "Time to cancellation"];
     if (row.phase === "placed") return [t.placed_s, "Time to placement"];
     if (row.phase === "held") return [t.requested_s, "Request time"];
-    if (!canPlace(row) && t.arrived_s != null) return [t.arrived_s, "Time to arrival"];
+    if (row.phase === "arrived" && !handoffs.pending.has(row.order)) return [t.arrived_s, "Time to arrival"];
     return [activeLog.captured_sim_s, "Elapsed at export"];
   }
   function renderTimeline(row) {
     const t = row.timeline, [end,label] = clockRange(row);
     $("elapsedLabel").textContent = label;
     $("elapsedTime").textContent = time(row.phase === "held" ? t.requested_s : end-t.requested_s);
-    const waitEnd = t.placement_started_s ?? (row.phase === "arrived" ? activeLog.captured_sim_s : null);
+    const waitEnd = t.placement_started_s ?? (handoffs.pending.has(row.order) ? activeLog.captured_sim_s : null);
     $("waitMetric").hidden = !canPlace(row) || t.arrived_s == null || waitEnd == null;
     $("waitTime").textContent = time($("waitMetric").hidden ? null : waitEnd - t.arrived_s);
     const relevant = events.filter(([key]) => key === "cancelled_s" ? t[key] != null :
@@ -374,6 +426,29 @@ function validateShiftLog(raw) {
     }
     $("capturedTime").textContent = "Snapshot at "+time(activeLog.captured_sim_s);
   }
+  function renderHandoff(row) {
+    const entry = handoffs.pending.get(row.order);
+    const latest = handoffs.latest.get(row.vehicle);
+    const reassigned = !entry && canPlace(row) && row.phase === "arrived" && latest !== row.order;
+    const advice = $("handoffAdvice");
+    advice.hidden = !entry && !reassigned;
+    if (advice.hidden) return;
+    advice.dataset.occupied = String(Boolean(entry?.blocker));
+    if (reassigned) {
+      $("handoffTitle").textContent = "Vehicle reassigned";
+      $("handoffMessage").textContent = vehicle(row.vehicle)+" received a later assignment, order #"+latest+". This arrival has no recorded set-down.";
+    } else if (entry.blocker) {
+      $("handoffTitle").textContent = "Receiver occupied at export";
+      $("handoffMessage").textContent = "Order #"+entry.blocker.order+" held this receiving point at "+station(row.to)+". Its load must leave before "+vehicle(row.vehicle)+" can use “"+placeAction(row)+"” in that shift.";
+    } else if (entry.ready) {
+      $("handoffTitle").textContent = "Ready to place at export";
+      $("handoffMessage").textContent = "The map showed “"+placeAction(row)+"” enabled for "+vehicle(row.vehicle)+" at "+station(row.to)+". The operator could unload this pallet immediately.";
+    } else {
+      $("handoffTitle").textContent = "Set-down pending at export";
+      const evidence = entry.uncertain ? "The saved inventory does not identify an exact receiving surface." : "The saved inventory shows no stock at this receiving point.";
+      $("handoffMessage").textContent = evidence+" In the running shift, check the receiver at "+station(row.to)+", then choose “"+placeAction(row)+"” for "+vehicle(row.vehicle)+".";
+    }
+  }
   function showOrder(row) {
     selected = row.order;
     for (const button of $("shiftOrders").querySelectorAll("button")) button.setAttribute("aria-pressed",String(Number(button.dataset.order)===selected));
@@ -387,7 +462,7 @@ function validateShiftLog(raw) {
     $("orderCargo").textContent = visit(row) ? "Station visit" : (m?.cargo_label || "Load unspecified")+(m?.mass_kg==null?"":" · "+m.mass_kg+" kg");
     $("targetWrap").hidden = !m?.target_label; $("orderTarget").textContent = m?.target_label || "";
     $("referenceWrap").hidden = !m?.reference; $("orderReference").textContent = m?.reference || "";
-    renderTimeline(row); renderDecision(row); renderStock(row);
+    renderHandoff(row); renderTimeline(row); renderDecision(row); renderStock(row);
   }
   function compareRow(button,row) {
     const strip = element("span",null,"clock-strip"), values = element("span",null,"clock-values");
@@ -412,16 +487,29 @@ function validateShiftLog(raw) {
   }
   function renderOrders() {
     const query = $("orderSearch").value.trim().toLowerCase();
-    const rows = activeLog.orders.filter(row => !query || ["#"+row.order,vehicle(row.vehicle),route(row),row.manifest?.cargo_label,row.manifest?.reference,phase(row)].join(" ").toLowerCase().includes(query));
+    const rows = activeLog.orders.filter(row =>
+      (!awaitingOnly || handoffs.pending.has(row.order)) &&
+      (!query || ["#"+row.order,vehicle(row.vehicle),route(row),row.manifest?.cargo_label,row.manifest?.reference,phase(row)].join(" ").toLowerCase().includes(query)));
+    if (awaitingOnly) rows.sort((a,b) => Number(handoffs.pending.get(b.order).ready) - Number(handoffs.pending.get(a.order).ready));
+    $("allOrdersFilter").setAttribute("aria-pressed",String(!awaitingOnly));
+    $("queueFilter").setAttribute("aria-pressed",String(awaitingOnly));
     const compare = activeLog.orders.length > 1;
     $("compareKey").hidden = !compare;
     $("sharedScale").textContent = "Shift clock 0–"+time(activeLog.captured_sim_s);
-    $("orderCount").textContent = query ? rows.length+" of "+activeLog.orders.length : String(rows.length);
+    $("orderCount").textContent = awaitingOnly || query ? rows.length+" of "+activeLog.orders.length : String(rows.length);
     $("shiftOrders").replaceChildren(...rows.map(row => {
       const li = element("li"), button = element("button"), top = element("span",null,"order-meta mono");
       top.append(element("span","#"+row.order),element("span",phase(row)));
       button.type="button"; button.dataset.order=row.order;
       button.append(top,element("strong",vehicle(row.vehicle)),element("span",route(row),"route"));
+      const pending = handoffs.pending.get(row.order);
+      if (pending) {
+        const label = pending.blocker ? "Receiver occupied · order #"+pending.blocker.order :
+          (pending.ready ? "Ready to place" : pending.uncertain ? "Check receiver" : "No stock recorded")+" · "+placeAction(row);
+        const notice = element("span",label,"row-handoff");
+        notice.dataset.occupied = String(Boolean(pending.blocker));
+        button.append(notice);
+      }
       if (compare) compareRow(button,row);
       button.addEventListener("click",() => {
         showOrder(row);
@@ -431,14 +519,24 @@ function validateShiftLog(raw) {
       return li;
     }));
     $("emptyOrders").hidden = Boolean(rows.length);
-    $("emptyOrders").textContent = query ? "No orders match this search." : "This shift contains no orders.";
-    if (rows.length) showOrder(rows.find(row => row.order === selected) || rows[0]);
+    $("emptyOrders").textContent = query ? "No orders match this search." : awaitingOnly ? "No orders were awaiting placement at export." : "This shift contains no orders.";
+    if (rows.length) {
+      const first = awaitingOnly ? rows.find(row => !handoffs.pending.get(row.order).blocker) : null;
+      showOrder(rows.find(row => row.order === selected) || first || rows[0]);
+    }
     else $("shiftDetail").hidden = true;
   }
   function openShift(key) {
     const entry = key === "imported" ? imported : examples[key];
     const log = validateShiftLog(entry.log);
     activeLog = log; selected = null;
+    // Imported files contain no independent observation of the map's action buttons.
+    handoffs = indexHandoffs(log,key === "awaiting-placement" ? entry.observed_handoffs : []);
+    awaitingOnly = key === "awaiting-placement";
+    $("pendingCount").textContent = handoffs.pending.size;
+    const occupiedReceivers = new Set([...handoffs.pending.values()].filter(entry => entry.blocker).map(entry => entry.blocker.order)).size;
+    $("queueSummary").hidden = !occupiedReceivers;
+    $("queueSummary").textContent = occupiedReceivers+" occupied "+(occupiedReceivers === 1 ? "receiver" : "receivers")+" at export";
     $("shiftSource").value = key; $("shiftError").textContent = "";
     $("orderSearch").value = ""; $("searchWrap").hidden = log.orders.length < 8;
     $("sourceMap").textContent = log.source_map_sha256 || "Not recorded";
@@ -447,6 +545,8 @@ function validateShiftLog(raw) {
     renderOrders();
   }
   $("shiftSource").addEventListener("change",event => { generation++; openShift(event.target.value); });
+  $("allOrdersFilter").addEventListener("click",() => { awaitingOnly=false; renderOrders(); });
+  $("queueFilter").addEventListener("click",() => { awaitingOnly=true; renderOrders(); });
   $("orderSearch").addEventListener("input",renderOrders);
   $("shiftFile").addEventListener("change",async event => {
     const file = event.target.files[0];
@@ -475,7 +575,8 @@ function validateShiftLog(raw) {
       if (token===generation) $("shiftError").textContent = error.message || "Unable to open this shift log.";
     } finally { if (token===generation) $("shiftFile").value=""; }
   });
-  openShift(new URLSearchParams(location.search).get("example")==="first-delivery"?"first-delivery":"two-truck");
+  const requested = new URLSearchParams(location.search).get("example");
+  openShift(Object.hasOwn(examples,requested) ? requested : "two-truck");
 })();
 </script>
 </body>

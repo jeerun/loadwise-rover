@@ -1,11 +1,13 @@
 {
-  "schema": "loadwise-shift-review-browser/1",
-  "page_sha256": "2d116267628786a425f9e28dc72896fc274388d3a3928e169046f1e8ffbcc844",
+  "schema": "loadwise-shift-review-browser/2",
+  "page_sha256": "c3abb93277acada843f49fae08f235d6278be16daf9b2425a8467259f7e1e771",
   "source_sha256": {
     "results/endurance-review/factory-square/usability/shift-log.json": "7c172ecfa2e31b3bd34fd73b2d2fd15e9e501de6bea966dfaa56e360cd265882",
     "results/endurance-review/factory-square/first-delivery/shift-log.json": "de8e5dea1a68210ec76b326fda1b20b81db5eb3316591eb892d89c4b9f92f9d3",
     "results/endurance-review/factory-square/usability/online/shift-log.json": "4075c4681aff5092d84a6f682a5006e5ebdc1810a2ced70af7f0fe9b00d6bda4",
-    "results/endurance-review/factory-square/rack-slot-orders/offline/phone-shift.json": "e23bab0327913ca45b401afe4260fcfd5b292243e84a1705b150a90ed3b164e5"
+    "results/endurance-review/factory-square/rack-slot-orders/offline/phone-shift.json": "e23bab0327913ca45b401afe4260fcfd5b292243e84a1705b150a90ed3b164e5",
+    "results/endurance-review/factory-square/usability/pending-handoffs/shift-log.json": "063b4691db155be535ee09556eb05d55f2f8e33f8dcdf8f704e65f2807c8c58d",
+    "results/endurance-review/factory-square/usability/pending-handoffs/receipt.json": "80c28e54ce68bdf82e28927cc3beee60e21c60a405ddd3e2eeb428145e777918"
   },
   "scope": "Chrome on the workstation. The phone profile emulates a 390 px touch viewport. Import tests read local files.",
   "views": {
@@ -127,7 +129,184 @@
           }
         ]
       },
-      "screenshot_sha256": "2c9cd5f60852d6a303d97498b63b8a1d17de598970a8512ea15cf4810c14d8cb",
+      "queue": {
+        "completed": {
+          "count": 0,
+          "filter": "true",
+          "all": "false",
+          "ids": [],
+          "row_notes": {},
+          "summary": "0 occupied receivers at export",
+          "empty": "No orders were awaiting placement at export.",
+          "detail_visible": false,
+          "advice_visible": false,
+          "title": "",
+          "message": ""
+        },
+        "completed_cleared": {
+          "count": 0,
+          "filter": "false",
+          "all": "true",
+          "ids": [
+            "1",
+            "2"
+          ],
+          "row_notes": {},
+          "summary": "0 occupied receivers at export",
+          "empty": "",
+          "detail_visible": true,
+          "advice_visible": false,
+          "title": "",
+          "message": ""
+        },
+        "actions": [
+          "queueFilter",
+          "allOrdersFilter",
+          "allOrdersFilter",
+          "queueFilter",
+          "allOrdersFilter"
+        ],
+        "initial": {
+          "count": 2,
+          "filter": "true",
+          "all": "false",
+          "ids": [
+            "6",
+            "5"
+          ],
+          "row_notes": {
+            "5": "Receiver occupied · order #1",
+            "6": "Ready to place · Place pallet"
+          },
+          "summary": "1 occupied receiver at export",
+          "empty": "",
+          "detail_visible": true,
+          "advice_visible": true,
+          "title": "Ready to place at export",
+          "message": "The map showed “Place pallet” enabled for Forklift 01 at Storage A. The operator could unload this pallet immediately."
+        },
+        "clear_order": {
+          "selected": "6",
+          "file_sha256": "063b4691db155be535ee09556eb05d55f2f8e33f8dcdf8f704e65f2807c8c58d",
+          "source_note": "Recorded example · route decisions checked against the QNX journal.",
+          "vehicle": "Forklift 01",
+          "route": "Packing D → Storage A",
+          "phase": "Awaiting placement",
+          "cargo": "Loaded pallet · 33 kg",
+          "decision": "ADMIT",
+          "mode": "Recorded QNX",
+          "sequence": "#91",
+          "run": "square-dispatch-4f26b7cb870805aa",
+          "evidence": "ReasonADMITTEDRoute length17.54 mMinimum clearance0.27 mRequired margin0.16 mGuest decision2411 nsHost round trip1064500 ns",
+          "inventory": "No receiving stock for this order at export.",
+          "wait": "0.759 s",
+          "timeline": {
+            "requested_s": {
+              "seconds": 160.59170000000304,
+              "text": "160.592 s"
+            },
+            "loaded_s": {
+              "seconds": 164.59170000000304,
+              "text": "164.592 s"
+            },
+            "arrived_s": {
+              "seconds": 183.45631505376676,
+              "text": "183.456 s"
+            },
+            "placement_started_s": {
+              "seconds": null,
+              "text": "—"
+            },
+            "placed_s": {
+              "seconds": null,
+              "text": "—"
+            }
+          },
+          "overflow": 0
+        },
+        "order": {
+          "selected": "5",
+          "file_sha256": "063b4691db155be535ee09556eb05d55f2f8e33f8dcdf8f704e65f2807c8c58d",
+          "source_note": "Recorded example · route decisions checked against the QNX journal.",
+          "vehicle": "Forklift 02",
+          "route": "Storage A → Shipping F",
+          "phase": "Awaiting placement",
+          "cargo": "Loaded pallet · 33 kg",
+          "decision": "ADMIT",
+          "mode": "Recorded QNX",
+          "sequence": "#69",
+          "run": "square-dispatch-4f26b7cb870805aa",
+          "evidence": "ReasonADMITTEDRoute length46.32 mMinimum clearance0.37 mRequired margin0.16 mGuest decision2817 nsHost round trip1040100 ns",
+          "inventory": "No receiving stock for this order at export.",
+          "wait": "24.467 s",
+          "timeline": {
+            "requested_s": {
+              "seconds": 105.93850000000103,
+              "text": "105.939 s"
+            },
+            "loaded_s": {
+              "seconds": 109.93850000000103,
+              "text": "109.939 s"
+            },
+            "arrived_s": {
+              "seconds": 159.74815161290428,
+              "text": "159.748 s"
+            },
+            "placement_started_s": {
+              "seconds": null,
+              "text": "—"
+            },
+            "placed_s": {
+              "seconds": null,
+              "text": "—"
+            }
+          },
+          "overflow": 0
+        },
+        "occupied": {
+          "count": 2,
+          "filter": "true",
+          "all": "false",
+          "ids": [
+            "6",
+            "5"
+          ],
+          "row_notes": {
+            "5": "Receiver occupied · order #1",
+            "6": "Ready to place · Place pallet"
+          },
+          "summary": "1 occupied receiver at export",
+          "empty": "",
+          "detail_visible": true,
+          "advice_visible": true,
+          "title": "Receiver occupied at export",
+          "message": "Order #1 held this receiving point at Shipping F. Its load must leave before Forklift 02 can use “Place pallet” in that shift."
+        },
+        "occupied_cleared": {
+          "count": 2,
+          "filter": "false",
+          "all": "true",
+          "ids": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "row_notes": {
+            "5": "Receiver occupied · order #1",
+            "6": "Ready to place · Place pallet"
+          },
+          "summary": "1 occupied receiver at export",
+          "empty": "",
+          "detail_visible": true,
+          "advice_visible": true,
+          "title": "Receiver occupied at export",
+          "message": "Order #1 held this receiving point at Shipping F. Its load must leave before Forklift 02 can use “Place pallet” in that shift."
+        }
+      },
+      "screenshot_sha256": "5668983762088f5f162606d0f4a8c95da546e68e98290ee632358fab02903159",
       "film": {
         "selected": "1",
         "file_sha256": "de8e5dea1a68210ec76b326fda1b20b81db5eb3316591eb892d89c4b9f92f9d3",
@@ -292,7 +471,184 @@
           }
         ]
       },
-      "screenshot_sha256": "67e7729a0d09e5c0c45ec4d34da677a94a8f7cab5316a0e460a919a2a845cc9f",
+      "queue": {
+        "completed": {
+          "count": 0,
+          "filter": "true",
+          "all": "false",
+          "ids": [],
+          "row_notes": {},
+          "summary": "0 occupied receivers at export",
+          "empty": "No orders were awaiting placement at export.",
+          "detail_visible": false,
+          "advice_visible": false,
+          "title": "",
+          "message": ""
+        },
+        "completed_cleared": {
+          "count": 0,
+          "filter": "false",
+          "all": "true",
+          "ids": [
+            "1",
+            "2"
+          ],
+          "row_notes": {},
+          "summary": "0 occupied receivers at export",
+          "empty": "",
+          "detail_visible": true,
+          "advice_visible": false,
+          "title": "",
+          "message": ""
+        },
+        "actions": [
+          "queueFilter",
+          "allOrdersFilter",
+          "allOrdersFilter",
+          "queueFilter",
+          "allOrdersFilter"
+        ],
+        "initial": {
+          "count": 2,
+          "filter": "true",
+          "all": "false",
+          "ids": [
+            "6",
+            "5"
+          ],
+          "row_notes": {
+            "5": "Receiver occupied · order #1",
+            "6": "Ready to place · Place pallet"
+          },
+          "summary": "1 occupied receiver at export",
+          "empty": "",
+          "detail_visible": true,
+          "advice_visible": true,
+          "title": "Ready to place at export",
+          "message": "The map showed “Place pallet” enabled for Forklift 01 at Storage A. The operator could unload this pallet immediately."
+        },
+        "clear_order": {
+          "selected": "6",
+          "file_sha256": "063b4691db155be535ee09556eb05d55f2f8e33f8dcdf8f704e65f2807c8c58d",
+          "source_note": "Recorded example · route decisions checked against the QNX journal.",
+          "vehicle": "Forklift 01",
+          "route": "Packing D → Storage A",
+          "phase": "Awaiting placement",
+          "cargo": "Loaded pallet · 33 kg",
+          "decision": "ADMIT",
+          "mode": "Recorded QNX",
+          "sequence": "#91",
+          "run": "square-dispatch-4f26b7cb870805aa",
+          "evidence": "ReasonADMITTEDRoute length17.54 mMinimum clearance0.27 mRequired margin0.16 mGuest decision2411 nsHost round trip1064500 ns",
+          "inventory": "No receiving stock for this order at export.",
+          "wait": "0.759 s",
+          "timeline": {
+            "requested_s": {
+              "seconds": 160.59170000000304,
+              "text": "160.592 s"
+            },
+            "loaded_s": {
+              "seconds": 164.59170000000304,
+              "text": "164.592 s"
+            },
+            "arrived_s": {
+              "seconds": 183.45631505376676,
+              "text": "183.456 s"
+            },
+            "placement_started_s": {
+              "seconds": null,
+              "text": "—"
+            },
+            "placed_s": {
+              "seconds": null,
+              "text": "—"
+            }
+          },
+          "overflow": 0
+        },
+        "order": {
+          "selected": "5",
+          "file_sha256": "063b4691db155be535ee09556eb05d55f2f8e33f8dcdf8f704e65f2807c8c58d",
+          "source_note": "Recorded example · route decisions checked against the QNX journal.",
+          "vehicle": "Forklift 02",
+          "route": "Storage A → Shipping F",
+          "phase": "Awaiting placement",
+          "cargo": "Loaded pallet · 33 kg",
+          "decision": "ADMIT",
+          "mode": "Recorded QNX",
+          "sequence": "#69",
+          "run": "square-dispatch-4f26b7cb870805aa",
+          "evidence": "ReasonADMITTEDRoute length46.32 mMinimum clearance0.37 mRequired margin0.16 mGuest decision2817 nsHost round trip1040100 ns",
+          "inventory": "No receiving stock for this order at export.",
+          "wait": "24.467 s",
+          "timeline": {
+            "requested_s": {
+              "seconds": 105.93850000000103,
+              "text": "105.939 s"
+            },
+            "loaded_s": {
+              "seconds": 109.93850000000103,
+              "text": "109.939 s"
+            },
+            "arrived_s": {
+              "seconds": 159.74815161290428,
+              "text": "159.748 s"
+            },
+            "placement_started_s": {
+              "seconds": null,
+              "text": "—"
+            },
+            "placed_s": {
+              "seconds": null,
+              "text": "—"
+            }
+          },
+          "overflow": 0
+        },
+        "occupied": {
+          "count": 2,
+          "filter": "true",
+          "all": "false",
+          "ids": [
+            "6",
+            "5"
+          ],
+          "row_notes": {
+            "5": "Receiver occupied · order #1",
+            "6": "Ready to place · Place pallet"
+          },
+          "summary": "1 occupied receiver at export",
+          "empty": "",
+          "detail_visible": true,
+          "advice_visible": true,
+          "title": "Receiver occupied at export",
+          "message": "Order #1 held this receiving point at Shipping F. Its load must leave before Forklift 02 can use “Place pallet” in that shift."
+        },
+        "occupied_cleared": {
+          "count": 2,
+          "filter": "false",
+          "all": "true",
+          "ids": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "row_notes": {
+            "5": "Receiver occupied · order #1",
+            "6": "Ready to place · Place pallet"
+          },
+          "summary": "1 occupied receiver at export",
+          "empty": "",
+          "detail_visible": true,
+          "advice_visible": true,
+          "title": "Receiver occupied at export",
+          "message": "Order #1 held this receiving point at Shipping F. Its load must leave before Forklift 02 can use “Place pallet” in that shift."
+        }
+      },
+      "screenshot_sha256": "da41c0cc0992464ba2f8ba89e2e4dd674e1cbd22244d3409ca53ee53c28f31e4",
       "film": {
         "selected": "1",
         "file_sha256": "de8e5dea1a68210ec76b326fda1b20b81db5eb3316591eb892d89c4b9f92f9d3",
@@ -381,6 +737,29 @@
       },
       "overflow": 0
     },
+    "pending_copy": {
+      "count": 2,
+      "filter": "false",
+      "all": "true",
+      "ids": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "row_notes": {
+        "5": "Receiver occupied · order #1",
+        "6": "No stock recorded · Place pallet"
+      },
+      "summary": "1 occupied receiver at export",
+      "empty": "",
+      "detail_visible": true,
+      "advice_visible": true,
+      "title": "Set-down pending at export",
+      "message": "The saved inventory shows no stock at this receiving point. In the running shift, check the receiver at Storage A, then choose “Place pallet” for Forklift 01."
+    },
     "waiting": {
       "selected": "1",
       "file_sha256": "e23bab0327913ca45b401afe4260fcfd5b292243e84a1705b150a90ed3b164e5",
@@ -419,6 +798,23 @@
         }
       },
       "overflow": 0
+    },
+    "waiting_queue": {
+      "count": 1,
+      "filter": "false",
+      "all": "true",
+      "ids": [
+        "1"
+      ],
+      "row_notes": {
+        "1": "No stock recorded · Place pallet"
+      },
+      "summary": "0 occupied receivers at export",
+      "empty": "",
+      "detail_visible": true,
+      "advice_visible": true,
+      "title": "Set-down pending at export",
+      "message": "The saved inventory shows no stock at this receiving point. In the running shift, check the receiver at Shipping F, then choose “Place pallet” for Forklift 01."
     },
     "error": "This file contains invalid JSON. Open a file created with Save shift log.",
     "after_error": {
@@ -501,5 +897,79 @@
     },
     "literal_markup": false,
     "cleared_error": true
+  },
+  "filter_fixture": {
+    "scope": "Synthetic UI eligibility test only",
+    "before": {
+      "count": 1,
+      "filter": "false",
+      "all": "true",
+      "ids": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "row_notes": {
+        "8": "No stock recorded · Place pallet"
+      },
+      "summary": "0 occupied receivers at export",
+      "empty": "",
+      "detail_visible": true,
+      "advice_visible": true,
+      "title": "Vehicle reassigned",
+      "message": "Forklift 01 received a later assignment, order #8. This arrival has no recorded set-down."
+    },
+    "after": {
+      "count": 1,
+      "filter": "true",
+      "all": "false",
+      "ids": [
+        "8"
+      ],
+      "row_notes": {
+        "8": "No stock recorded · Place pallet"
+      },
+      "summary": "0 occupied receivers at export",
+      "empty": "",
+      "detail_visible": true,
+      "advice_visible": true,
+      "title": "Set-down pending at export",
+      "message": "The saved inventory shows no stock at this receiving point. In the running shift, check the receiver at Shipping F, then choose “Place pallet” for Forklift 01."
+    },
+    "searched": {
+      "count": 1,
+      "filter": "true",
+      "all": "false",
+      "ids": [],
+      "row_notes": {},
+      "summary": "0 occupied receivers at export",
+      "empty": "No orders match this search.",
+      "detail_visible": false,
+      "advice_visible": false,
+      "title": "",
+      "message": ""
+    },
+    "search_cleared": {
+      "count": 1,
+      "filter": "true",
+      "all": "false",
+      "ids": [
+        "8"
+      ],
+      "row_notes": {
+        "8": "No stock recorded · Place pallet"
+      },
+      "summary": "0 occupied receivers at export",
+      "empty": "",
+      "detail_visible": true,
+      "advice_visible": true,
+      "title": "Set-down pending at export",
+      "message": "The saved inventory shows no stock at this receiving point. In the running shift, check the receiver at Shipping F, then choose “Place pallet” for Forklift 01."
+    }
   }
 }

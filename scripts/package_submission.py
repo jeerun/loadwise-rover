@@ -650,6 +650,9 @@ def expanded_assets(archive,prefix=""):
                           "operator_ui/check_shift_review.mjs")
             studio_code+=tuple("results/endurance-review/factory-square/usability/shift-review/"+name
                                for name in ("desktop.jpg","phone.jpg","browser.json"))
+            if b"pending-handoffs" in archive.read(prefix+"operator_ui/export_shift_review.py"):
+                studio_code+=tuple("results/endurance-review/factory-square/usability/pending-handoffs/"+name
+                                   for name in ("shift-log.json","receipt.json"))
         if b"fleet_workshop_lighting.js" in archive.read(prefix+"operator_ui/export_fleet_orders.py"):
             studio_code+=("operator_ui/static/fleet_workshop_lighting.js", "operator_ui/capture_fleet_motion.mjs",
                           "operator_ui/check_fleet_motion_capture.py")
