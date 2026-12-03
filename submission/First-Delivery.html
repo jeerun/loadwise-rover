@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d171c">
+<title>Watch a delivery · LoadWise Rover</title>
+<style>
+* { box-sizing:border-box }
+:root { color-scheme:dark; --ink:#edf2ef; --muted:#adc0c0; --line:#32454b; --mint:#8ee0ce; --amber:#ffba73 }
+body { margin:0; color:var(--ink); background:#0d171c; font:1rem/1.5 "Segoe UI",system-ui,sans-serif }
+a { color:var(--mint); text-underline-offset:.24em }
+button,summary { font:inherit; cursor:pointer }
+:focus-visible { outline:3px solid var(--amber); outline-offset:4px }
+header,main { width:min(calc(100% - 3rem),74rem); margin:auto }
+header { display:flex; align-items:center; justify-content:space-between; gap:1rem; min-height:4.5rem; border-bottom:1px solid var(--line) }
+.brand { color:var(--ink); font-weight:650; letter-spacing:-.035em; text-decoration:none }
+.mark { display:inline-block; padding:0 .25rem; margin-right:.5rem; color:#192021; background:var(--amber); transform:skew(-12deg); line-height:1.15 }
+header a:last-child { font-size:.9rem }
+main { padding:clamp(1.7rem,4vw,3.6rem) 0 3rem }
+h1 { margin:.15rem 0 .6rem; font-size:clamp(2rem,4.7vw,4rem); line-height:1.04; letter-spacing:-.055em; font-weight:650 }
+.route { margin:0; color:var(--amber); font-size:.82rem; font-weight:650; letter-spacing:.09em; text-transform:uppercase }
+.lede,.scope { margin:0; color:var(--muted); max-width:78ch }
+.screen { position:relative; margin:1.35rem 0 .7rem; overflow:hidden; background:#080f13; border:1px solid var(--line) }
+video { display:block; width:100%; height:auto; aspect-ratio:1440/900; max-height:72vh; object-fit:contain }
+#play { position:absolute; inset:0; display:flex; align-items:flex-end; width:100%; padding:clamp(.8rem,2.5vw,1.8rem); border:0; color:#102024; background:linear-gradient(0deg,#0b151ca8,transparent 35%); text-align:left }
+#play span,.primary { display:inline-flex; align-items:center; gap:.6rem; background:var(--amber); color:#132022; font-weight:700; padding:.58rem 1.05rem; border-radius:.22rem; text-decoration:none }
+#play:hover span,.primary:hover { background:#ffcb95 }
+#play:focus-visible { outline-offset:-5px }
+[hidden] { display:none!important }
+.metadata,.actions { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.5rem 1rem }
+.metadata { color:var(--muted); font: .86rem/1.5 ui-monospace,monospace }
+.actions { margin:1.5rem 0 }
+.scope { font-size:.93rem }
+details { border-top:1px solid var(--line); border-bottom:1px solid var(--line); margin:1.5rem 0 }
+summary { color:var(--ink); font-weight:600; padding:.9rem 0 }
+ol { padding:0; margin:0 0 .7rem; list-style:none }
+li+li { border-top:1px solid #213036 }
+.cue { display:grid; grid-template-columns:3.4rem 1fr; gap:1rem; width:100%; padding:.72rem .2rem; color:var(--ink); background:none; border:0; text-align:left }
+.cue:hover,.cue:focus-visible { background:#18282e }
+.cue time { color:var(--amber); font-family:ui-monospace,monospace }
+@media(max-width:550px) { header,main { width:calc(100% - 1.5rem) } header { min-height:3.5rem } .actions { gap:1rem;align-items:flex-start } }
+</style>
+</head>
+<body>
+<header><a class="brand" href="Fleet-Orders.html"><span class="mark" aria-hidden="true">///</span>LoadWise Rover</a><a href="Fleet-Orders.html">Open factory map ↗</a></header>
+<main>
+<p class="route">Packing D → Shipping F</p>
+<h1>Follow one delivery</h1>
+<p class="lede">Send a 33 kg pallet, ride with Forklift 01 and place the load when it reaches the receiver.</p>
+<div class="screen">
+<video id="film" aria-label="Recorded delivery from Packing D to Shipping F" preload="none" playsinline controls poster="../results/endurance-review/factory-square/first-delivery/first-delivery-poster.jpg" width="1440" height="900"></video>
+<button id="play" type="button" hidden><span>▶ Play delivery</span></button>
+</div>
+<p id="error" role="status" hidden>Playback is unavailable here. Open the film below or read the transcript.</p>
+<p id="buffering" role="status" hidden>Loading the selected chapter…</p>
+<div class="metadata"><span>Recorded browser simulation · 0:56 · English captions</span><a href="../results/endurance-review/factory-square/first-delivery/first-delivery.mp4" id="openFilm">Open MP4</a></div>
+<div class="actions"><a class="primary" href="Fleet-Orders.html">Try this delivery ↗</a><a href="Fleet-Orders.html?tour=1">Take the guided tour</a></div>
+<p class="scope">The public map replays a recorded QNX route decision. Vehicle motion, arrival and placement run in the browser.</p>
+<details id="transcript"><summary>English transcript</summary><ol><li><button type="button" class="cue" data-time="0.000" data-seek="0.0000"><time datetime="PT0.000S">0:00</time><span>Move one 33 kg pallet from Packing D to Shipping F.</span></button></li>
+<li><button type="button" class="cue" data-time="2.355" data-seek="2.3750"><time datetime="PT2.355S">0:02</time><span>Send delivery assigns Forklift 01 to the pallet.</span></button></li>
+<li><button type="button" class="cue" data-time="4.644" data-seek="4.6640"><time datetime="PT4.644S">0:04</time><span>Recorded QNX reply #99 admits the route. The browser executes the delivery.</span></button></li>
+<li><button type="button" class="cue" data-time="9.933" data-seek="9.9530"><time datetime="PT9.933S">0:09</time><span>Forklift 01 carries the pallet. Its front camera and ETA follow the same vehicle.</span></button></li>
+<li><button type="button" class="cue" data-time="21.060" data-seek="21.0800"><time datetime="PT21.060S">0:21</time><span>Back on the map, FL1 is heading toward Shipping F. The order is still in progress.</span></button></li>
+<li><button type="button" class="cue" data-time="43.437" data-seek="43.4570"><time datetime="PT43.437S">0:43</time><span>The truck has arrived. The pallet stays aboard until the operator confirms placement.</span></button></li>
+<li><button type="button" class="cue" data-time="46.512" data-seek="46.5320"><time datetime="PT46.512S">0:46</time><span>Place pallet sets the load down at Shipping F.</span></button></li>
+<li><button type="button" class="cue" data-time="50.160" data-seek="50.1800"><time datetime="PT50.160S">0:50</time><span>Placement complete. Shipping F now holds this pallet.</span></button></li>
+<li><button type="button" class="cue" data-time="54.367" data-seek="54.3870"><time datetime="PT54.367S">0:54</time><span>Save shift log records the route decision, placement time and receiver inventory.</span></button></li></ol><p><a href="../results/endurance-review/factory-square/first-delivery/first-delivery.en.vtt" download>Download captions</a></p></details>
+<a id="orderLog" href="../results/endurance-review/factory-square/first-delivery/shift-log.json" download>Download this shift log</a>
+</main>
+<script type="application/json" id="captions">"WEBVTT\n\nready\n00:00:00.000 --> 00:00:02.355\nMove one 33 kg pallet from Packing D to Shipping F.\n\ndispatch\n00:00:02.355 --> 00:00:04.644\nSend delivery assigns Forklift 01 to the pallet.\n\nadmitted\n00:00:04.644 --> 00:00:09.933\nRecorded QNX reply #99 admits the route. The browser executes the delivery.\n\nonboard\n00:00:09.933 --> 00:00:21.060\nForklift 01 carries the pallet. Its front camera and ETA follow the same vehicle.\n\nmap\n00:00:21.060 --> 00:00:43.437\nBack on the map, FL1 is heading toward Shipping F. The order is still in progress.\n\narrived\n00:00:43.437 --> 00:00:46.512\nThe truck has arrived. The pallet stays aboard until the operator confirms placement.\n\nplace\n00:00:46.512 --> 00:00:50.160\nPlace pallet sets the load down at Shipping F.\n\nplaced\n00:00:50.160 --> 00:00:54.367\nPlacement complete. Shipping F now holds this pallet.\n\nreceipt\n00:00:54.367 --> 00:00:56.700\nSave shift log records the route decision, placement time and receiver inventory.\n"</script>
+<script>
+(() => {
+  const film = document.getElementById("film");
+  const play = document.getElementById("play");
+  const error = document.getElementById("error");
+  const buffering = document.getElementById("buffering");
+  let captionsUrl, movieUrl, download, pendingSeek = null;
+  function failed() {
+    buffering.hidden = true;
+    error.hidden = false;
+    document.getElementById("transcript").open = true;
+  }
+  function resume() {
+    const started = film.play();
+    if (started) started.catch(cause => { if (cause.name !== "AbortError") failed(); });
+  }
+  function seek() {
+    if (pendingSeek === null || film.readyState < 1) return;
+    const ranges = film.seekable;
+    if (pendingSeek > 0 && /^https?:/.test(film.currentSrc) &&
+        (!ranges.length || ranges.end(ranges.length-1) < pendingSeek)) {
+      // Simple static HTTP servers may stream the MP4 without byte-range support.
+      // Only an explicit chapter selection needs a seekable, local copy.
+      if (!download) {
+        film.pause();
+        buffering.hidden = false;
+        download = fetch(film.currentSrc, {mode:"same-origin"}).then(response => {
+          if (!response.ok) throw Error("Film unavailable");
+          return response.blob();
+        }).then(blob => {
+          movieUrl = URL.createObjectURL(blob);
+          film.src = movieUrl;
+          buffering.hidden = true;
+          resume();
+        }).catch(() => { download = null; failed(); });
+      }
+      return;
+    }
+    film.currentTime = pendingSeek;
+    pendingSeek = null;
+  }
+  function start(seconds, fromPlayButton) {
+    pendingSeek = seconds;
+    if (!film.hasAttribute("src")) {
+      const track = document.createElement("track");
+      track.kind = "captions";
+      track.label = "English";
+      track.srclang = "en";
+      track.default = true;
+      // Native tracks next to a file: document can be refused as cross-origin.
+      // The inline captions are generated from the exact downloadable WebVTT.
+      captionsUrl = URL.createObjectURL(new Blob([JSON.parse(document.getElementById("captions").textContent)], {type:"text/vtt"}));
+      track.src = captionsUrl;
+      film.append(track);
+      film.src = document.getElementById("openFilm").href;
+    }
+    play.hidden = true;
+    error.hidden = true;
+    if (fromPlayButton) film.focus({preventScroll:true});
+    seek();
+    if (!download || movieUrl) resume();
+  }
+  film.addEventListener("loadedmetadata",seek);
+  film.addEventListener("error",failed);
+  film.tabIndex = 0;
+  play.hidden = false;
+  play.addEventListener("click",() => start(null,true));
+  for (const cue of document.querySelectorAll(".cue")) {
+    cue.addEventListener("click",() => start(Number(cue.dataset.seek),false));
+  }
+  window.addEventListener("pagehide",event => {
+    if (!event.persisted) {
+      if (captionsUrl) URL.revokeObjectURL(captionsUrl);
+      if (movieUrl) URL.revokeObjectURL(movieUrl);
+    }
+  });
+})();
+</script>
+</body></html>

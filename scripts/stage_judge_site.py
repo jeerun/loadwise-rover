@@ -188,6 +188,20 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
     for name in PAGES:
         path="submission/"+name
         files[path]=(ROOT/path).read_bytes()
+    first_delivery_movie = None
+    delivery_viewer_bytes = 0
+    if b'href="First-Delivery.html"' in files["submission/Factory-Photographs.html"]:
+        from operator_ui.export_first_delivery import DIRECTORY, MOVIE, PAGE, registered_files, render
+        movie, assets = registered_files()
+        first_delivery_movie = DIRECTORY + "/" + MOVIE
+        player = PAGE.read_bytes()
+        need(render(movie, assets) == player, "Regenerate the registered first-delivery player")
+        files["submission/" + PAGE.name] = player
+        files.update(assets)
+        # These files are fetched only when opening the separate viewer or its
+        # downloads. Keep it bounded independently of the 40 MiB factory core.
+        delivery_viewer_bytes = len(player) + sum(len(raw) for path, raw in assets.items() if path != first_delivery_movie)
+        need(delivery_viewer_bytes <= 256 * 1024, f"Delivery viewer and companions exceed 256 KiB: {delivery_viewer_bytes:,} bytes")
     if b"Freight-Loading.html" in files["submission/Factory-Square.html"]:
         loading="submission/Freight-Loading.html"
         files[loading]=(ROOT/loading).read_bytes()
@@ -517,7 +531,7 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
         files.update(optics_assets)
         scan_text(optics_assets["results/endurance-review/factory-square/onboard-optics/optics.json"])
     check_links(files)
-    core_bytes=sum(len(v) for k,v in files.items() if k not in ground_media and k not in pick_media and k not in forklift_media and k not in pallet_media and k not in turn_evidence)
+    core_bytes=sum(len(v) for k,v in files.items() if k != first_delivery_movie and k not in ground_media and k not in pick_media and k not in forklift_media and k not in pallet_media and k not in turn_evidence)
     if turn_evidence:
         need(sum(map(len, turn_evidence.values())) < 35*1024*1024, "Unexpected evidence payload for nine turn trials")
     if pallet_media:
@@ -584,8 +598,14 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
         core_bytes-=desk_bytes
         desk_limit=(5*1024*1024)+(128*1024 if ground_guide else 0)
         need(desk_bytes<=desk_limit,"Unexpected offline freight-viewer size")
-    need(all(len(v)<=CAP for v in files.values()) and core_bytes<=40*1024*1024 and
-         sum(map(len,ground_media.values()))<=32*1024*1024,"Unexpected public payload")
+    if first_delivery_movie:
+        print(f"Factory core {core_bytes - delivery_viewer_bytes:,} bytes; delivery viewer and companions {delivery_viewer_bytes:,} bytes")
+    core_bytes -= delivery_viewer_bytes
+    oversized = [k for k,v in files.items() if len(v) > CAP and k != first_delivery_movie]
+    need(not oversized, f"Public file exceeds {CAP:,} bytes: {oversized}")
+    need(core_bytes <= 40*1024*1024, f"Factory core exceeds 40 MiB: {core_bytes:,} bytes")
+    ground_bytes = sum(map(len,ground_media.values()))
+    need(ground_bytes <= 32*1024*1024, f"Ground media exceeds 32 MiB: {ground_bytes:,} bytes")
     shared_pages = {}
     if turn_evidence:
         from scripts.judge_shared_pages import compact_shared_pages, register_files
@@ -631,7 +651,10 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
         # to 261 MiB - 1 MiB (272,629,760 bytes): the site now also carries Factory-Control.html, the replay of the
         # registered LWFC shift, and the 35 run files and sources it links, byte for byte (about 5.0 MB). GitHub Pages
         # publishes sites of up to 1 GB; the cap stays just above this stage so that any further growth is a decision.
-        total = sum(map(len, files.values()))
+        # The explicitly requested first-delivery movie is verified against its
+        # camera receipt and limited to 25 MiB. Its player, poster and captions
+        # and the entire original site remain within the existing site budget.
+        total = sum(len(v) for k,v in files.items() if k != first_delivery_movie)
         need(total < 261*1024*1024 - 1024*1024, f"Public build exceeds the hosting budget: {total:,} bytes")
     out.mkdir(parents=True,exist_ok=True)
     present={f.relative_to(out).as_posix() for f in out.rglob("*") if f.is_file()}

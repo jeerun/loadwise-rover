@@ -152,6 +152,10 @@ def verify_recorded_trials(extracted, scratch):
             subprocess.run(["node","operator_ui/check_pallet_fleet.mjs",option],cwd=extracted,check=True)
     if (extracted/"submission/Fleet-Orders.html").is_file():
         subprocess.run([sys.executable,"-m","operator_ui.export_fleet_orders","--check"],cwd=extracted,check=True)
+        if (extracted/"submission/First-Delivery.html").is_file():
+            for module in ("operator_ui.check_first_delivery_film", "operator_ui.export_first_delivery"):
+                subprocess.run([sys.executable, "-m", module, "--check"], cwd=extracted, check=True)
+            subprocess.run(["node", "operator_ui/check_first_delivery_player.mjs", "--check"], cwd=extracted, check=True)
         for option in ("--check","--check-public"):
             subprocess.run(["node","operator_ui/check_pallet_quick.mjs",option],cwd=extracted,check=True)
         if (extracted/"operator_ui/check_practice_visibility.mjs").is_file():

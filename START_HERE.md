@@ -1,5 +1,7 @@
 # Start here
 
+To see an order from start to finish, watch the captioned Packing D delivery. The player links back to the map so you can send the same pallet yourself. [Watch in the offline kit](submission/First-Delivery.html) · [Watch online](https://jeerun.github.io/loadwise-rover/submission/First-Delivery.html)
+
 From the map, **Place cargo** opens the receiving surfaces. Choose a shelf address, a Shipping F transfer stand, the Production B conveyor or a position on the central shuttle. On the shuttle, assign a consignment to a position, check its fit, secure it and repeat for the other two. **Fit and load distribution** explains the static reactions. **Inspect the recorded lift to West P1** shows how a pallet gets up there. [Open the shuttle deck](submission/Fleet-Orders.html?workcell=rail) · [Freight shuttle online](https://jeerun.github.io/loadwise-rover/submission/Fleet-Orders.html?workcell=rail)
 
 Open the factory control room online or from the kit. Choose a task and destination on the factory map and press **Send delivery**. You can assign the next load while the first truck travels. Open **Evidence** for the recorded two-forklift comparison, its 20-second film and the camera gallery. [Open the control room](submission/Fleet-Orders.html) · [Control room online](https://jeerun.github.io/loadwise-rover/) · [Watch the opening film](submission/Paired-Pickup.mp4)

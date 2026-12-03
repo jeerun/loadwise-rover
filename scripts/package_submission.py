@@ -637,6 +637,13 @@ def expanded_assets(archive,prefix=""):
             studio_code+=("operator_ui/static/factory_entry.html",)
         if b"fleet_shift_log.js" in archive.read(prefix+"operator_ui/export_fleet_orders.py"):
             studio_code+=("operator_ui/static/fleet_shift_log.js",)
+        if b"First-Delivery.html" in archive.read(prefix+"operator_ui/static/fleet_orders_intro.html"):
+            studio_code+=("submission/First-Delivery.html","operator_ui/static/first_delivery.html",
+                          "operator_ui/export_first_delivery.py","operator_ui/capture_first_delivery.mjs",
+                          "operator_ui/check_first_delivery_film.py","operator_ui/check_first_delivery_player.mjs")
+            studio_code+=tuple("results/endurance-review/factory-square/first-delivery/"+name
+                               for name in ("first-delivery.mp4","first-delivery.en.vtt",
+                                            "first-delivery-poster.jpg","receipt.json","shift-log.json","player.json"))
         if b"fleet_workshop_lighting.js" in archive.read(prefix+"operator_ui/export_fleet_orders.py"):
             studio_code+=("operator_ui/static/fleet_workshop_lighting.js", "operator_ui/capture_fleet_motion.mjs",
                           "operator_ui/check_fleet_motion_capture.py")
