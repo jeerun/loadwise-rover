@@ -484,6 +484,8 @@ jobs:
           python -m operator_ui.check_first_delivery_film --check
           python -m operator_ui.export_first_delivery --check
           node operator_ui/check_first_delivery_player.mjs --check
+          python -m operator_ui.export_shift_review --check
+          node operator_ui/check_shift_review.mjs --check
           node operator_ui/check_fleet_route_exchange.mjs
           node operator_ui/check_factory_surface.mjs --check
           python -m scripts.check_public_release --history

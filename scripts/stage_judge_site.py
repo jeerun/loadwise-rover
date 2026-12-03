@@ -201,6 +201,12 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
         # These files are fetched only when opening the separate viewer or its
         # downloads. Keep it bounded independently of the 40 MiB factory core.
         delivery_viewer_bytes = len(player) + sum(len(raw) for path, raw in assets.items() if path != first_delivery_movie)
+        if b'href="Shift-Review.html"' in files["submission/Factory-Photographs.html"]:
+            from operator_ui.export_shift_review import PAGE as review_page, render as render_review
+            review = review_page.read_bytes()
+            need(review == render_review(), "Regenerate the shift review from its recorded examples")
+            files["submission/" + review_page.name] = review
+            delivery_viewer_bytes += len(review)
         need(delivery_viewer_bytes <= 256 * 1024, f"Delivery viewer and companions exceed 256 KiB: {delivery_viewer_bytes:,} bytes")
     if b"Freight-Loading.html" in files["submission/Factory-Square.html"]:
         loading="submission/Freight-Loading.html"

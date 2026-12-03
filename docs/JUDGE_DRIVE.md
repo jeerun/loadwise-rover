@@ -1,5 +1,7 @@
 # Drive the factory
 
+After sending two orders, download your file using **Save shift log**. In the factory showroom choose **Review a shift** and open that file to inspect either truck. Arrival and placement appear separately on the browser simulation clock. The recorded QNX reply belongs to the selected order. [Open the two-truck example](https://jeerun.github.io/loadwise-rover/submission/Shift-Review.html)
+
 For a first visit, watch Forklift 01 carry a 33 kg pallet from Packing D to Shipping F. Follow the same order from its recorded QNX route approval through arrival, then watch the operator release the pallet into receiving inventory. The player includes English captions. [Watch a delivery](https://jeerun.github.io/loadwise-rover/submission/First-Delivery.html) · [Offline player](../submission/First-Delivery.html)
 
 For a placement job, open **Place cargo**. Pick **Storage shelf** to inspect a rack address or **Receiving table** to send the Shipping F reach truck from a stocked bay to a free stand. **Conveyor B** accepts a 30 kg parts case and shows when the outfeed must be emptied. **Freight shuttle** opens a three-position deck. Load and secure one consignment per position, choose a berth, then dispatch and watch RT1 from the factory map. Inspect the west lift to see the separately recorded P1 loading cycle. [Public placement controls](https://jeerun.github.io/loadwise-rover/submission/Fleet-Orders.html?workcell=floor) · [Public rail deck](https://jeerun.github.io/loadwise-rover/submission/Fleet-Orders.html?workcell=rail)

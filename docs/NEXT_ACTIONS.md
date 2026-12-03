@@ -1,5 +1,7 @@
 # Next executable work
 
+In the next first-time operator session, ask which of the two forklifts reached its receiver first and which pallet was placed first. Then ask the operator to save and inspect a shift of their own. Record whether they can identify the receiver from the selected order. [Two-truck shift](../submission/Shift-Review.html)
+
 For the next first-time usability session, let the operator watch the captioned delivery, return to the map and send a second pallet to a different receiver. Observe whether they can tell when a pallet is aboard a parked truck and when it has entered receiving inventory. [Walkthrough and controls](../submission/First-Delivery.html)
 
 The matched warehouse camera run covers desktop Chrome on an RTX 5080. Use the same Packing D departure on an integrated-GPU laptop for the next graphics comparison. Record delivered camera updates, gaps and actual drawing-buffer size. [Workstation baseline and film](../results/endurance-review/factory-square/usability/warehouse-motion/)

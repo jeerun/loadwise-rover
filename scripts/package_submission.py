@@ -644,6 +644,12 @@ def expanded_assets(archive,prefix=""):
             studio_code+=tuple("results/endurance-review/factory-square/first-delivery/"+name
                                for name in ("first-delivery.mp4","first-delivery.en.vtt",
                                             "first-delivery-poster.jpg","receipt.json","shift-log.json","player.json"))
+        if b"Shift-Review.html" in archive.read(prefix+"operator_ui/static/fleet_orders_intro.html"):
+            studio_code+=("submission/Shift-Review.html","operator_ui/static/shift_review.html",
+                          "operator_ui/static/shift_review_data.js","operator_ui/export_shift_review.py",
+                          "operator_ui/check_shift_review.mjs")
+            studio_code+=tuple("results/endurance-review/factory-square/usability/shift-review/"+name
+                               for name in ("desktop.jpg","phone.jpg","browser.json"))
         if b"fleet_workshop_lighting.js" in archive.read(prefix+"operator_ui/export_fleet_orders.py"):
             studio_code+=("operator_ui/static/fleet_workshop_lighting.js", "operator_ui/capture_fleet_motion.mjs",
                           "operator_ui/check_fleet_motion_capture.py")
