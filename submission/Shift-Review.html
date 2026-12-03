@@ -102,12 +102,48 @@ details dd,.evidence-grid dd{font-family:var(--mono);font-size:.84rem;color:var(
 .source-record{margin-top:.9rem;overflow-wrap:anywhere}
 #inventory p+p{margin-top:.35rem}
 .mobile-back{display:none}
+#routeCheck{max-width:70rem;margin:0 auto}
+#backToOrders,.route-link{display:inline-flex;align-items:center;min-height:2.75rem;font-size:.9rem}
+#backToOrders{margin-bottom:.6rem}
+#routeCheck h1{max-width:19ch}
+.authority-grid{display:grid;grid-template-columns:minmax(15rem,.76fr) minmax(0,1.5fr);align-items:stretch;border-block:1px solid var(--edge);margin:1.35rem 0 1rem}
+.authority-console{padding:1.1rem clamp(1rem,2.6vw,2rem) 1.2rem 0;min-width:0}
+.age-choices{margin:.55rem 0 1.25rem;display:flex;gap:.5rem}
+.age-choices button{flex:1;min-height:3rem;border:1px solid #566c6b;border-radius:.25rem;background:transparent;color:var(--txt);font:600 1rem var(--mono)}
+.age-choices button:hover,.age-choices button[aria-pressed=true]{border-color:var(--mint)}
+.age-choices button[aria-pressed=true]{background:#22423c;box-shadow:inset 0 -2px 0 var(--mint)}
+.authority-outcome{border-left:3px solid var(--mint);padding:0 0 .1rem .85rem}
+#routeCheck[data-decision=HOLD] .authority-outcome{border-color:var(--amber)}
+#authorityResult{color:var(--mint);font:650 clamp(2.1rem,4.2vw,3.4rem)/1.1 var(--mono);letter-spacing:-.055em}
+#routeCheck[data-decision=HOLD] #authorityResult{color:var(--amber)}
+#authorityReason{color:var(--sub);margin-top:.45rem;line-height:1.45}
+.authority-meta{margin:.9rem 0 0;display:flex;gap:.65rem 1.8rem;flex-wrap:wrap}
+.authority-meta dd{font-family:var(--mono);color:var(--txt)}
+.authority-map{display:flex;flex-direction:column;justify-content:center;min-width:0;margin:0;background:#152022;border-inline-start:1px solid var(--edge);padding:clamp(.8rem,2.2vw,1.45rem)}
+.plan-head{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap;margin-bottom:.65rem}
+.plan-head span{color:var(--sub);font:.76rem var(--mono)}
+#authorityPlan{display:block;width:100%;height:auto;background:#192425;border:1px solid #334548}
+.plan-type{font:600 11px var(--mono);letter-spacing:.06em;fill:#b9ccc4;paint-order:stroke;stroke:#192425;stroke-width:3}
+.plan-station{font:650 18px "Segoe UI",system-ui,sans-serif;fill:#f3f2e8}
+.reply-line{stroke:var(--mint);fill:none;stroke-width:4;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+#routeCheck[data-decision=HOLD] #planOrigin{stroke:var(--amber)}
+.authority-map figcaption{margin-top:.6rem;color:var(--sub);font-size:.85rem}
+#authorityEvidence summary{padding:.25rem 0;font-weight:600}
+.authority-raw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin:.9rem 0}
+.authority-raw pre{font:.8rem/1.55 var(--mono);color:#dbe7e1;white-space:pre-wrap;overflow-wrap:anywhere;padding:.75rem;margin:.3rem 0 0;background:#172225;border:1px solid var(--edge);border-radius:.22rem}
+.authority-provenance{margin:.9rem 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem 1.4rem}
+.authority-provenance dd{overflow-wrap:anywhere}
 @media(max-width:760px){
   header,main{width:calc(100% - 1.65rem)}
   header{min-height:3.5rem}
   .workspace{grid-template-columns:minmax(0,1fr);margin-top:1rem}
   .ledger{max-height:19rem}
   .mobile-back{display:inline-block;margin-top:.8rem;font-size:.9rem}
+  .authority-grid{grid-template-columns:1fr;margin-top:.85rem}
+  .authority-console{padding:.9rem 0}.age-choices{max-width:23rem;margin-bottom:.8rem}
+  .authority-map{border-inline-start:0;border-top:1px solid var(--edge)}
+  .authority-raw,.authority-provenance{grid-template-columns:1fr}
+  .plan-type{font-size:17px}.plan-station{font-size:23px}
 }
 @media(max-width:520px){
   .controls{align-items:stretch}.control{width:100%}
@@ -118,7 +154,8 @@ details dd,.evidence-grid dd{font-family:var(--mono);font-size:.84rem;color:var(
 <body>
 <header><a class="brand" href="Fleet-Orders.html"><b aria-hidden="true">///</b>LoadWise Rover</a><a href="Fleet-Orders.html">Factory map ↗</a></header>
 <main>
-<h1>Shift review</h1>
+<section id="orderReview" aria-labelledby="shiftReviewTitle">
+<h1 id="shiftReviewTitle" tabindex="-1">Shift review</h1>
 <p class="lead">Follow each order from dispatch to receiving. Choose a recorded shift or open a log from the factory map.</p>
 <div class="controls">
   <label class="control">Shift<select id="shiftSource"><option value="two-truck">Two forklift deliveries</option><option value="awaiting-placement">Pallets awaiting placement</option><option value="first-delivery">First delivery film</option></select></label>
@@ -161,14 +198,64 @@ details dd,.evidence-grid dd{font-family:var(--mono);font-size:.84rem;color:var(
       <section aria-labelledby="qnxHeading"><h3 id="qnxHeading">QNX route decision</h3>
         <p class="decision"><span id="qnxDecision"></span> <span id="qnxSequence"></span></p><p id="qnxMode"></p>
         <details><summary>Decision evidence</summary><dl class="evidence-grid"><div><dt>Run ID</dt><dd id="qnxRun"></dd></div></dl><div id="qnxEvidence"></div></details>
+        <a class="route-link" id="openRouteCheck" href="?view=route-check">Compare a QNX admit and hold →</a>
       </section>
       <section aria-labelledby="inventoryHeading"><h3 id="inventoryHeading">Receiving inventory</h3><div id="inventory"></div><p id="capturedTime" class="stock-meta"></p></section>
     </div>
     <a href="#ordersHeading" class="mobile-back">↑ Back to orders</a>
   </article>
 </div>
+</section>
+<section id="routeCheck" hidden aria-labelledby="authorityTitle">
+  <a id="backToOrders" href="?">← Shift orders</a>
+  <h1 id="authorityTitle" tabindex="-1">Would QNX release this vehicle?</h1>
+  <p class="lead">Both requests asked for the same carrier route from Dispatch E to Shipping F. Select an input age to read the reply recorded on QNX.</p>
+  <div class="authority-grid">
+    <div class="authority-console">
+      <p id="ageLabel"><strong>Route input age</strong></p>
+      <div class="age-choices" role="group" aria-labelledby="ageLabel">
+        <button type="button" id="ageAtLimit" aria-pressed="true"></button><button type="button" id="agePastLimit" aria-pressed="false"></button>
+      </div>
+      <div class="authority-outcome" role="status" aria-live="polite" aria-atomic="true">
+        <p class="label">Recorded QNX reply <span id="authoritySequence" class="mono"></span></p>
+        <p id="authorityResult"></p><p id="authorityReason"></p>
+      </div>
+      <dl class="authority-meta"><div><dt>Maximum input age</dt><dd id="authorityAgeLimit"></dd></div><div><dt>Reply reason</dt><dd id="authorityReasonCode"></dd></div></dl>
+    </div>
+    <figure class="authority-map">
+      <div class="plan-head"><h2>Gate route</h2><span>Factory survey · plan view</span></div>
+      <svg id="authorityPlan" viewBox="0 0 600 220" role="img" aria-labelledby="planTitle planDescription" xmlns="http://www.w3.org/2000/svg">
+        <title id="planTitle">Dispatch E to Shipping F</title><desc id="planDescription"></desc>
+        <g id="planWorld">
+          <g id="planBanks"></g>
+          <path id="planGrid" fill="none" stroke="#536765" stroke-opacity=".4" stroke-width="1" vector-effect="non-scaling-stroke"/>
+          <polyline id="admittedPath" class="reply-line"/>
+          <g id="planVia"></g>
+          <circle id="planOrigin" fill="#122122" stroke="#8ad8c5" stroke-width="3" vector-effect="non-scaling-stroke"/>
+          <circle id="planDestination" fill="#182325" stroke="#efeee3" stroke-width="2" vector-effect="non-scaling-stroke"/>
+        </g>
+        <g id="planLabels"></g>
+      </svg>
+      <figcaption id="authorityMapCaption"></figcaption>
+    </figure>
+  </div>
+  <details id="authorityEvidence"><summary>Inspect request, reply and timing</summary>
+    <div class="authority-raw"><div><h3>Host request</h3><pre id="wireRequest"></pre></div><div><h3>Native QNX reply</h3><pre id="wireReply"></pre></div></div>
+    <dl class="authority-provenance">
+      <div><dt>QNX decision time · guest clock</dt><dd id="guestDecisionTime"></dd></div>
+      <div><dt>Host round trip · host clock</dt><dd id="hostRoundTrip"></dd></div>
+      <div><dt>Returned waypoints</dt><dd id="authorityNodes"></dd></div><div><dt>Admitted route length</dt><dd id="authorityDistance"></dd></div>
+      <div><dt>Minimum side clearance</dt><dd id="authorityClearance"></dd></div><div><dt>Required side margin</dt><dd id="authorityMargin"></dd></div>
+      <div><dt>Target</dt><dd id="authorityGuest"></dd></div><div><dt>Run ID</dt><dd id="authorityRun"></dd></div>
+      <div><dt>Survey SHA-256</dt><dd id="authoritySurveyHash"></dd></div><div><dt>Wire log SHA-256</dt><dd id="authorityWireHash"></dd></div>
+      <div><dt>Guest binary SHA-256</dt><dd id="authorityElfHash"></dd></div>
+    </dl>
+    <p class="hint" style="margin-top:.8rem">Input age accompanies the host request. The QNX guest times its decision. The host times the exchange. The separate shift timeline uses the browser simulation clock.</p>
+  </details>
+</section>
 </main>
 <script id="shiftExamples" type="application/json">{"two-truck":{"log":{"schema":"loadwise-shift-log/1","clock":"browser_simulation_seconds","source_map_sha256":"8a48f5feae3eabb6baeee75c2d9f847d16e4fad77c4b3b75058b85af930b66c7","captured_sim_s":48.70760000000133,"orders":[{"order":1,"vehicle":"forklift","from":"packing","to":"shipping","phase":"placed","qnx":{"mode":"RECORDED_QNX","sequence":99,"decision":"ADMIT","run_id":"square-dispatch-4f26b7cb870805aa","evidence":{"reason":"ADMITTED","required_margin_m":0.16,"guest_decision_ns":4174,"host_roundtrip_ns":954800,"distance_m":33.42,"min_clearance_m":0.37}},"manifest":{"ok":true,"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","vehicle_id":"forklift","vehicle_kind":"forklift","station_id":"shipping","shelf_level":null,"height_m":null,"target_label":"Shipping gate exit","target_kind":"approach","source_run_id":"mixed-d6a58c1a61c2bafb","source_sha256":"e8c1d275a72bd1aafafcbb75e6d8bf328df2142857f054042b568a8fbc7b0a97","source_href":"Forklift-Replay.html","completion_event":"station_arrival"},"timeline":{"requested_s":0.7404000000000003,"loaded_s":4.7404,"arrived_s":40.68818387096772,"placement_started_s":41.12640000000068,"placed_s":44.72640000000068,"cancelled_s":null},"placed_height_m":0},{"order":2,"vehicle":"forklift-2","from":"storage","to":"packing","phase":"placed","qnx":{"mode":"RECORDED_QNX","sequence":65,"decision":"ADMIT","run_id":"square-dispatch-4f26b7cb870805aa","evidence":{"reason":"ADMITTED","required_margin_m":0.16,"guest_decision_ns":2663,"host_roundtrip_ns":923800,"distance_m":17.54,"min_clearance_m":0.27}},"manifest":{"ok":true,"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","vehicle_id":"forklift-2","vehicle_kind":"forklift","station_id":"packing","shelf_level":null,"height_m":null,"target_label":"Packing handoff","target_kind":"approach","source_run_id":"mixed-d6a58c1a61c2bafb","source_sha256":"e8c1d275a72bd1aafafcbb75e6d8bf328df2142857f054042b568a8fbc7b0a97","source_href":"Forklift-Replay.html","completion_event":"station_arrival"},"timeline":{"requested_s":3.525399999999988,"loaded_s":7.525399999999988,"arrived_s":26.406415053763414,"placement_started_s":44.791300000001,"placed_s":48.391300000001,"cancelled_s":null},"placed_height_m":0}],"station_inventory":[{"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","station":"shipping","height_m":0,"order":1,"vehicle":"forklift","xy":[46.3,1.5],"heading_rad":3.141592653589793},{"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","station":"packing","height_m":0,"order":2,"vehicle":"forklift-2","xy":[49.5,16.12],"heading_rad":1.5707963267948966}]},"sha256":"7c172ecfa2e31b3bd34fd73b2d2fd15e9e501de6bea966dfaa56e360cd265882"},"first-delivery":{"log":{"schema":"loadwise-shift-log/1","clock":"browser_simulation_seconds","source_map_sha256":"8a48f5feae3eabb6baeee75c2d9f847d16e4fad77c4b3b75058b85af930b66c7","captured_sim_s":53.3399000000011,"orders":[{"order":1,"vehicle":"forklift","from":"packing","to":"shipping","phase":"placed","qnx":{"mode":"RECORDED_QNX","sequence":99,"decision":"ADMIT","run_id":"square-dispatch-4f26b7cb870805aa","evidence":{"reason":"ADMITTED","required_margin_m":0.16,"guest_decision_ns":4174,"host_roundtrip_ns":954800,"distance_m":33.42,"min_clearance_m":0.37}},"manifest":{"ok":true,"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","vehicle_id":"forklift","vehicle_kind":"forklift","station_id":"shipping","shelf_level":null,"height_m":null,"target_label":"Shipping gate exit","target_kind":"approach","source_run_id":"mixed-d6a58c1a61c2bafb","source_sha256":"e8c1d275a72bd1aafafcbb75e6d8bf328df2142857f054042b568a8fbc7b0a97","source_href":"Forklift-Replay.html","completion_event":"station_arrival"},"timeline":{"requested_s":2.546399999999997,"loaded_s":6.546399999999997,"arrived_s":42.48208387096772,"placement_started_s":45.583000000000794,"placed_s":49.183000000000796,"cancelled_s":null},"placed_height_m":0}],"station_inventory":[{"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","station":"shipping","height_m":0,"order":1,"vehicle":"forklift","xy":[46.3,1.5],"heading_rad":3.141592653589793}]},"sha256":"de8e5dea1a68210ec76b326fda1b20b81db5eb3316591eb892d89c4b9f92f9d3"},"awaiting-placement":{"log":{"schema":"loadwise-shift-log/1","clock":"browser_simulation_seconds","source_map_sha256":"8a48f5feae3eabb6baeee75c2d9f847d16e4fad77c4b3b75058b85af930b66c7","captured_sim_s":184.21530000000408,"orders":[{"order":1,"vehicle":"forklift","from":"packing","to":"shipping","phase":"placed","qnx":{"mode":"RECORDED_QNX","sequence":99,"decision":"ADMIT","run_id":"square-dispatch-4f26b7cb870805aa","evidence":{"reason":"ADMITTED","required_margin_m":0.16,"guest_decision_ns":4174,"host_roundtrip_ns":954800,"distance_m":33.42,"min_clearance_m":0.37}},"manifest":{"ok":true,"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","vehicle_id":"forklift","vehicle_kind":"forklift","station_id":"shipping","shelf_level":null,"height_m":null,"target_label":"Shipping gate exit","target_kind":"approach","source_run_id":"mixed-d6a58c1a61c2bafb","source_sha256":"e8c1d275a72bd1aafafcbb75e6d8bf328df2142857f054042b568a8fbc7b0a97","source_href":"Forklift-Replay.html","completion_event":"station_arrival"},"timeline":{"requested_s":0.2535,"loaded_s":4.2535,"arrived_s":40.206383870967734,"placement_started_s":45.03929999999997,"placed_s":48.63929999999997,"cancelled_s":null},"placed_height_m":0},{"order":2,"vehicle":"forklift-2","from":"storage","to":"packing","phase":"placed","qnx":{"mode":"RECORDED_QNX","sequence":65,"decision":"ADMIT","run_id":"square-dispatch-4f26b7cb870805aa","evidence":{"reason":"ADMITTED","required_margin_m":0.16,"guest_decision_ns":2663,"host_roundtrip_ns":923800,"distance_m":17.54,"min_clearance_m":0.27}},"manifest":{"ok":true,"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","vehicle_id":"forklift-2","vehicle_kind":"forklift","station_id":"packing","shelf_level":null,"height_m":null,"target_label":"Packing handoff","target_kind":"approach","source_run_id":"mixed-d6a58c1a61c2bafb","source_sha256":"e8c1d275a72bd1aafafcbb75e6d8bf328df2142857f054042b568a8fbc7b0a97","source_href":"Forklift-Replay.html","completion_event":"station_arrival"},"timeline":{"requested_s":0.3450000000000005,"loaded_s":4.345000000000001,"arrived_s":23.53111505376344,"placement_started_s":41.02129999999988,"placed_s":44.621299999999884,"cancelled_s":null},"placed_height_m":0},{"order":3,"vehicle":"forklift-2","from":"packing","to":"storage","phase":"arrived","qnx":{"mode":"RECORDED_QNX","sequence":91,"decision":"ADMIT","run_id":"square-dispatch-4f26b7cb870805aa","evidence":{"reason":"ADMITTED","required_margin_m":0.16,"guest_decision_ns":2411,"host_roundtrip_ns":1064500,"distance_m":17.54,"min_clearance_m":0.27}},"manifest":{"ok":true,"cargo_id":"travel","cargo_label":"Travel only","mass_kg":null,"reference":"","vehicle_id":"forklift-2","vehicle_kind":"forklift","station_id":"storage","shelf_level":null,"height_m":null,"target_label":"Storage approach","target_kind":"approach","source_run_id":null,"source_sha256":null,"source_href":null,"completion_event":"station_arrival"},"timeline":{"requested_s":49.92089999999991,"loaded_s":null,"arrived_s":68.78111505376336,"placement_started_s":null,"placed_s":null,"cancelled_s":null},"placed_height_m":null},{"order":4,"vehicle":"forklift","from":"shipping","to":"packing","phase":"arrived","qnx":{"mode":"RECORDED_QNX","sequence":117,"decision":"ADMIT","run_id":"square-dispatch-4f26b7cb870805aa","evidence":{"reason":"ADMITTED","required_margin_m":0.16,"guest_decision_ns":2413,"host_roundtrip_ns":857700,"distance_m":33.42,"min_clearance_m":0.27}},"manifest":{"ok":true,"cargo_id":"travel","cargo_label":"Travel only","mass_kg":null,"reference":"","vehicle_id":"forklift","vehicle_kind":"forklift","station_id":"packing","shelf_level":null,"height_m":null,"target_label":"Packing handoff","target_kind":"approach","source_run_id":null,"source_sha256":null,"source_href":null,"completion_event":"station_arrival"},"timeline":{"requested_s":69.22249999999994,"loaded_s":null,"arrived_s":105.15798387096768,"placement_started_s":null,"placed_s":null,"cancelled_s":null},"placed_height_m":null},{"order":5,"vehicle":"forklift-2","from":"storage","to":"shipping","phase":"arrived","qnx":{"mode":"RECORDED_QNX","sequence":69,"decision":"ADMIT","run_id":"square-dispatch-4f26b7cb870805aa","evidence":{"reason":"ADMITTED","required_margin_m":0.16,"guest_decision_ns":2817,"host_roundtrip_ns":1040100,"distance_m":46.32,"min_clearance_m":0.37}},"manifest":{"ok":true,"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","vehicle_id":"forklift-2","vehicle_kind":"forklift","station_id":"shipping","shelf_level":null,"height_m":null,"target_label":"Shipping gate exit","target_kind":"approach","source_run_id":"mixed-d6a58c1a61c2bafb","source_sha256":"e8c1d275a72bd1aafafcbb75e6d8bf328df2142857f054042b568a8fbc7b0a97","source_href":"Forklift-Replay.html","completion_event":"station_arrival"},"timeline":{"requested_s":105.93850000000103,"loaded_s":109.93850000000103,"arrived_s":159.74815161290428,"placement_started_s":null,"placed_s":null,"cancelled_s":null},"placed_height_m":null},{"order":6,"vehicle":"forklift","from":"packing","to":"storage","phase":"arrived","qnx":{"mode":"RECORDED_QNX","sequence":91,"decision":"ADMIT","run_id":"square-dispatch-4f26b7cb870805aa","evidence":{"reason":"ADMITTED","required_margin_m":0.16,"guest_decision_ns":2411,"host_roundtrip_ns":1064500,"distance_m":17.54,"min_clearance_m":0.27}},"manifest":{"ok":true,"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","vehicle_id":"forklift","vehicle_kind":"forklift","station_id":"storage","shelf_level":null,"height_m":null,"target_label":"Storage approach","target_kind":"approach","source_run_id":"mixed-d6a58c1a61c2bafb","source_sha256":"e8c1d275a72bd1aafafcbb75e6d8bf328df2142857f054042b568a8fbc7b0a97","source_href":"Forklift-Replay.html","completion_event":"station_arrival"},"timeline":{"requested_s":160.59170000000304,"loaded_s":164.59170000000304,"arrived_s":183.45631505376676,"placement_started_s":null,"placed_s":null,"cancelled_s":null},"placed_height_m":null}],"station_inventory":[{"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","station":"shipping","height_m":0,"order":1,"vehicle":"forklift","xy":[46.3,1.5],"heading_rad":3.141592653589793}]},"sha256":"063b4691db155be535ee09556eb05d55f2f8e33f8dcdf8f704e65f2807c8c58d","observed_handoffs":[{"order":5,"phase":"occupied","disabled":true},{"order":6,"phase":"ready","disabled":false}]}}</script>
+<script id="routeAgeData" type="application/json">{"run_id":"square-dispatch-4f26b7cb870805aa","site_sha256":"3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803","wire_sha256":"3231d8a24ec4d365f04b7ed45673026bbadcfe11ec484b495a56b4e1b98b97bc","native_sha256":"3511eeaa6de26b7566afaae4f19cf49e600cf3258a99d287b09b84cb14333afc","vehicle":"carrier","origin_station":"dispatch","destination":"shipping","door_open":true,"closed_edges":[],"elf_sha256":"b55b7b157fa6011401c792a882d095d4c5191b10b62b4b16d4cf3c46a2b5cc62","guest_identity":{"system":"QNX","release":"8.0.0","machine":"x86pc","processor":"x86_64"},"policy_max_age_ms":250,"cases":[{"case":"carrier-age-limit","seq":184,"input_age_ms":250,"decision":"ADMIT","reason":"ADMITTED","waypoints":["outbound","e_turn","ship"],"xy_m":[[39.6,1.5],[41.1,1.5],[46.3,1.5]],"distance_m":6.699999999999996,"min_clearance_m":0.7,"required_margin_m":0.12,"guest_decision_ns":716,"host_roundtrip_ns":832400,"request":"LWSQ1 square-dispatch-4f26b7cb870805aa 3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803 184 carrier outbound shipping 1 250 00000000000000000000000000000000","command":"LWSQ1 C square-dispatch-4f26b7cb870805aa 184 ADMIT ADMITTED 6.6999999999999957 0.69999999999999996 3 outbound e_turn ship 716"},{"case":"carrier-expired-survey","seq":183,"input_age_ms":251,"decision":"HOLD","reason":"STALE_INPUT","waypoints":[],"xy_m":[],"distance_m":0.0,"min_clearance_m":0.0,"required_margin_m":0.12,"guest_decision_ns":214,"host_roundtrip_ns":932200,"request":"LWSQ1 square-dispatch-4f26b7cb870805aa 3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803 183 carrier outbound shipping 1 251 00000000000000000000000000000000","command":"LWSQ1 C square-dispatch-4f26b7cb870805aa 183 HOLD STALE_INPUT 0 0 0 214"}],"survey":{"bounds_xy_m":[22.8,58.8,-5.55,30.45],"stations":[{"id":"dispatch","name":"Outbound dispatch","department":"E","node":"outbound","xy_m":[39.6,1.5]},{"id":"shipping","name":"Shipping gate exit","department":"F","node":"ship","xy_m":[46.3,1.5]}],"banks":[{"id":"receiving","name":"Receiving and service","bounds_xy_m":[24.6,43.8,15.55,30.45]},{"id":"packing","name":"Packing D","bounds_xy_m":[43.8,55.8,15.55,30.45]},{"id":"outbound","name":"Outbound E","bounds_xy_m":[24.6,42.6,-5.55,9.35]},{"id":"shipping","name":"Shipping F","bounds_xy_m":[42.6,54.6,-5.55,9.35]}]}}</script>
 <script>
 /* Read the order portion of a downloaded dispatch snapshot. Workcell payloads and
    imported links never enter the review model. No file contents leave the browser. */
@@ -578,6 +665,132 @@ function validateShiftLog(raw) {
   const requested = new URLSearchParams(location.search).get("example");
   openShift(Object.hasOwn(examples,requested) ? requested : "two-truck");
 })();
+</script>
+<script>
+/* Inspect the archived route exchange in survey metres. No simulation runs in this view. */
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const data = JSON.parse($("routeAgeData").textContent);
+  const panel = $("routeCheck");
+  const cases = data.cases;
+  const admit = cases.find(row => row.decision === "ADMIT");
+  const hold = cases.find(row => row.decision === "HOLD");
+  const origin = data.survey.stations.find(station => station.id === data.origin_station);
+  const target = data.survey.stations.find(station => station.id === data.destination);
+  const controls = [[$("ageAtLimit"),admit],[$("agePastLimit"),hold]];
+  const text = (id,value) => { $(id).textContent = value; };
+  function svg(tag, attributes, label) {
+    const node = document.createElementNS("http://www.w3.org/2000/svg",tag);
+    for (const [key,value] of Object.entries(attributes)) node.setAttribute(key,value);
+    if (label !== undefined) node.textContent = label;
+    return node;
+  }
+
+  function drawSurvey() {
+    const [ox,oy] = origin.xy_m, [dx,dy] = target.xy_m;
+    const width = 600, height = 220;
+    const scale = Math.min(width / (Math.abs(dx-ox)+4.8),height / (Math.abs(dy-oy)+4));
+    const left = (ox+dx)/2-width/(2*scale), top = (oy+dy)/2+height*.53/scale;
+    const screenX = x => (x-left)*scale, screenY = y => (top-y)*scale;
+    $("planWorld").setAttribute("transform","matrix("+[scale,0,0,-scale,-left*scale,top*scale].join(" ")+")");
+    for (const bank of data.survey.banks) {
+      const [west,east,south,north] = bank.bounds_xy_m;
+      $("planBanks").append(svg("rect",{x:west,y:south,width:east-west,height:north-south,
+        fill:bank.id==="shipping" ? "#213432" : "#1c2b2e",stroke:"#64827b","stroke-width":2,"vector-effect":"non-scaling-stroke"}));
+    }
+    const grid = [];
+    for (let x=Math.ceil(left); x<=left+width/scale; x++) grid.push("M",x,top,"v",-height/scale);
+    for (let y=Math.floor(top); y>=top-height/scale; y--) grid.push("M",left,y,"h",width/scale);
+    $("planGrid").setAttribute("d",grid.join(" "));
+    for (const [id,station,role] of [["planOrigin",origin,"Origin"],["planDestination",target,"Destination"]]) {
+      const [x,y] = station.xy_m, px=screenX(x), py=screenY(y);
+      const marker = $(id);
+      marker.setAttribute("cx",x); marker.setAttribute("cy",y); marker.setAttribute("r",8/scale);
+      $("planLabels").append(
+        svg("text",{x:px,y:py-38,"text-anchor":"middle",class:"plan-type"},role.toUpperCase()+" · "+station.department),
+        svg("text",{x:px,y:py-15,"text-anchor":"middle",class:"plan-station"},station.name)
+      );
+    }
+    const ruler = svg("g",{class:"plan-type","aria-hidden":"true"});
+    ruler.append(svg("path",{d:"M21 195v5h"+scale+"v-5",fill:"none",stroke:"#b9ccc4","stroke-width":1.5}),
+      svg("text",{x:21+scale/2,y:190,"text-anchor":"middle"},"1 m"));
+    $("planLabels").append(ruler);
+    for (const [x,y] of admit.xy_m.slice(1,-1)) {
+      $("planVia").append(svg("circle",{cx:x,cy:y,r:3.5/scale,fill:"#122122",stroke:"#9bdfcc","stroke-width":1.5,"vector-effect":"non-scaling-stroke"}));
+    }
+  }
+  function selectCase(row) {
+    const allowed = row.decision === "ADMIT";
+    const age = row.input_age_ms, limit = data.policy_max_age_ms;
+    panel.dataset.decision = row.decision;
+    for (const [button,record] of controls) button.setAttribute("aria-pressed",String(record === row));
+    text("authoritySequence","#"+row.seq);
+    text("authorityResult",row.decision);
+    text("authorityReasonCode",row.reason);
+    text("authorityReason",allowed
+      ? "The input was at the "+limit+" ms limit. QNX returned a route through the gate."
+      : "The input was "+(age-limit)+" ms past the limit. QNX held the request and returned no route.");
+    const caption = allowed ? "Admitted path · "+row.waypoints.length+" returned waypoints · "+row.distance_m.toFixed(2)+" m"
+                            : "No path returned · markers show the requested origin and destination.";
+    text("authorityMapCaption",caption);
+    text("planDescription",row.decision+" at "+age+" ms. "+caption+" This plan describes the route reply.");
+    $("admittedPath").setAttribute("points",row.xy_m.map(point=>point.join(",")).join(" "));
+    $("admittedPath").style.display = allowed ? "" : "none";
+    $("planVia").style.display = allowed ? "" : "none";
+    text("wireRequest",row.request); text("wireReply",row.command);
+    text("guestDecisionTime",row.guest_decision_ns+" ns"); text("hostRoundTrip",row.host_roundtrip_ns+" ns");
+    text("authorityNodes",allowed ? row.waypoints.join(" → ") : "No waypoints returned");
+    text("authorityDistance",allowed ? row.distance_m.toFixed(2)+" m" : "No route");
+    text("authorityClearance",allowed ? row.min_clearance_m.toFixed(2)+" m" : "No route");
+    text("authorityMargin",row.required_margin_m.toFixed(2)+" m");
+  }
+
+  // Retain a selected order, an imported file and keyboard focus on the way back.
+  const filePage = location.protocol === "file:";
+  let enteredFromOrder = false;
+  function viewURL(open) {
+    const url = new URL(location.href);
+    if (filePage) {
+      // Chrome permits same-document fragments on local HTML without reloading the file.
+      url.hash = open ? "route-check" : "orders";
+    } else {
+      if (open) url.searchParams.set("view","route-check"); else url.searchParams.delete("view");
+      url.hash = "";
+    }
+    return url;
+  }
+  function syncView(focus) {
+    const query = new URLSearchParams(location.search);
+    const open = location.hash === "#route-check" || (location.hash !== "#orders" && query.get("view") === "route-check");
+    const changed = panel.hidden === open;
+    $("orderReview").hidden = open; panel.hidden = !open;
+    $("openRouteCheck").href = viewURL(true).href; $("backToOrders").href = viewURL(false).href;
+    document.title = (open ? "QNX route check" : "Shift review")+" · LoadWise Rover";
+    if (changed && focus) $(open ? "authorityTitle" : enteredFromOrder ? "openRouteCheck" : "shiftReviewTitle").focus();
+  }
+  for (const [id,opening] of [["openRouteCheck",true],["backToOrders",false]]) {
+    $(id).addEventListener("click",event => {
+      if (event.button || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+      event.preventDefault();
+      if (opening) enteredFromOrder = true;
+      history.pushState(null,"",viewURL(opening));
+      syncView(true);
+    });
+  }
+  window.addEventListener("popstate",() => syncView(true));
+  window.addEventListener("hashchange",() => syncView(true));
+  text("authorityAgeLimit",data.policy_max_age_ms+" ms");
+  text("authorityRun",data.run_id);
+  text("authorityGuest",[data.guest_identity.system,data.guest_identity.release,data.guest_identity.processor].join(" "));
+  text("authoritySurveyHash",data.site_sha256); text("authorityWireHash",data.wire_sha256); text("authorityElfHash",data.elf_sha256);
+  for (const [button,row] of controls) {
+    button.textContent = row.input_age_ms+" ms";
+    button.addEventListener("click",() => selectCase(row));
+  }
+  drawSurvey(); selectCase(admit); syncView(false);
+})();
+
 </script>
 </body>
 </html>

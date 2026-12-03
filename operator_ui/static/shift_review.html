@@ -102,12 +102,48 @@ details dd,.evidence-grid dd{font-family:var(--mono);font-size:.84rem;color:var(
 .source-record{margin-top:.9rem;overflow-wrap:anywhere}
 #inventory p+p{margin-top:.35rem}
 .mobile-back{display:none}
+#routeCheck{max-width:70rem;margin:0 auto}
+#backToOrders,.route-link{display:inline-flex;align-items:center;min-height:2.75rem;font-size:.9rem}
+#backToOrders{margin-bottom:.6rem}
+#routeCheck h1{max-width:19ch}
+.authority-grid{display:grid;grid-template-columns:minmax(15rem,.76fr) minmax(0,1.5fr);align-items:stretch;border-block:1px solid var(--edge);margin:1.35rem 0 1rem}
+.authority-console{padding:1.1rem clamp(1rem,2.6vw,2rem) 1.2rem 0;min-width:0}
+.age-choices{margin:.55rem 0 1.25rem;display:flex;gap:.5rem}
+.age-choices button{flex:1;min-height:3rem;border:1px solid #566c6b;border-radius:.25rem;background:transparent;color:var(--txt);font:600 1rem var(--mono)}
+.age-choices button:hover,.age-choices button[aria-pressed=true]{border-color:var(--mint)}
+.age-choices button[aria-pressed=true]{background:#22423c;box-shadow:inset 0 -2px 0 var(--mint)}
+.authority-outcome{border-left:3px solid var(--mint);padding:0 0 .1rem .85rem}
+#routeCheck[data-decision=HOLD] .authority-outcome{border-color:var(--amber)}
+#authorityResult{color:var(--mint);font:650 clamp(2.1rem,4.2vw,3.4rem)/1.1 var(--mono);letter-spacing:-.055em}
+#routeCheck[data-decision=HOLD] #authorityResult{color:var(--amber)}
+#authorityReason{color:var(--sub);margin-top:.45rem;line-height:1.45}
+.authority-meta{margin:.9rem 0 0;display:flex;gap:.65rem 1.8rem;flex-wrap:wrap}
+.authority-meta dd{font-family:var(--mono);color:var(--txt)}
+.authority-map{display:flex;flex-direction:column;justify-content:center;min-width:0;margin:0;background:#152022;border-inline-start:1px solid var(--edge);padding:clamp(.8rem,2.2vw,1.45rem)}
+.plan-head{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap;margin-bottom:.65rem}
+.plan-head span{color:var(--sub);font:.76rem var(--mono)}
+#authorityPlan{display:block;width:100%;height:auto;background:#192425;border:1px solid #334548}
+.plan-type{font:600 11px var(--mono);letter-spacing:.06em;fill:#b9ccc4;paint-order:stroke;stroke:#192425;stroke-width:3}
+.plan-station{font:650 18px "Segoe UI",system-ui,sans-serif;fill:#f3f2e8}
+.reply-line{stroke:var(--mint);fill:none;stroke-width:4;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+#routeCheck[data-decision=HOLD] #planOrigin{stroke:var(--amber)}
+.authority-map figcaption{margin-top:.6rem;color:var(--sub);font-size:.85rem}
+#authorityEvidence summary{padding:.25rem 0;font-weight:600}
+.authority-raw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin:.9rem 0}
+.authority-raw pre{font:.8rem/1.55 var(--mono);color:#dbe7e1;white-space:pre-wrap;overflow-wrap:anywhere;padding:.75rem;margin:.3rem 0 0;background:#172225;border:1px solid var(--edge);border-radius:.22rem}
+.authority-provenance{margin:.9rem 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem 1.4rem}
+.authority-provenance dd{overflow-wrap:anywhere}
 @media(max-width:760px){
   header,main{width:calc(100% - 1.65rem)}
   header{min-height:3.5rem}
   .workspace{grid-template-columns:minmax(0,1fr);margin-top:1rem}
   .ledger{max-height:19rem}
   .mobile-back{display:inline-block;margin-top:.8rem;font-size:.9rem}
+  .authority-grid{grid-template-columns:1fr;margin-top:.85rem}
+  .authority-console{padding:.9rem 0}.age-choices{max-width:23rem;margin-bottom:.8rem}
+  .authority-map{border-inline-start:0;border-top:1px solid var(--edge)}
+  .authority-raw,.authority-provenance{grid-template-columns:1fr}
+  .plan-type{font-size:17px}.plan-station{font-size:23px}
 }
 @media(max-width:520px){
   .controls{align-items:stretch}.control{width:100%}
@@ -118,7 +154,8 @@ details dd,.evidence-grid dd{font-family:var(--mono);font-size:.84rem;color:var(
 <body>
 <header><a class="brand" href="Fleet-Orders.html"><b aria-hidden="true">///</b>LoadWise Rover</a><a href="Fleet-Orders.html">Factory map ↗</a></header>
 <main>
-<h1>Shift review</h1>
+<section id="orderReview" aria-labelledby="shiftReviewTitle">
+<h1 id="shiftReviewTitle" tabindex="-1">Shift review</h1>
 <p class="lead">Follow each order from dispatch to receiving. Choose a recorded shift or open a log from the factory map.</p>
 <div class="controls">
   <label class="control">Shift<select id="shiftSource"><option value="two-truck">Two forklift deliveries</option><option value="awaiting-placement">Pallets awaiting placement</option><option value="first-delivery">First delivery film</option></select></label>
@@ -161,14 +198,64 @@ details dd,.evidence-grid dd{font-family:var(--mono);font-size:.84rem;color:var(
       <section aria-labelledby="qnxHeading"><h3 id="qnxHeading">QNX route decision</h3>
         <p class="decision"><span id="qnxDecision"></span> <span id="qnxSequence"></span></p><p id="qnxMode"></p>
         <details><summary>Decision evidence</summary><dl class="evidence-grid"><div><dt>Run ID</dt><dd id="qnxRun"></dd></div></dl><div id="qnxEvidence"></div></details>
+        <a class="route-link" id="openRouteCheck" href="?view=route-check">Compare a QNX admit and hold →</a>
       </section>
       <section aria-labelledby="inventoryHeading"><h3 id="inventoryHeading">Receiving inventory</h3><div id="inventory"></div><p id="capturedTime" class="stock-meta"></p></section>
     </div>
     <a href="#ordersHeading" class="mobile-back">↑ Back to orders</a>
   </article>
 </div>
+</section>
+<section id="routeCheck" hidden aria-labelledby="authorityTitle">
+  <a id="backToOrders" href="?">← Shift orders</a>
+  <h1 id="authorityTitle" tabindex="-1">Would QNX release this vehicle?</h1>
+  <p class="lead">Both requests asked for the same carrier route from Dispatch E to Shipping F. Select an input age to read the reply recorded on QNX.</p>
+  <div class="authority-grid">
+    <div class="authority-console">
+      <p id="ageLabel"><strong>Route input age</strong></p>
+      <div class="age-choices" role="group" aria-labelledby="ageLabel">
+        <button type="button" id="ageAtLimit" aria-pressed="true"></button><button type="button" id="agePastLimit" aria-pressed="false"></button>
+      </div>
+      <div class="authority-outcome" role="status" aria-live="polite" aria-atomic="true">
+        <p class="label">Recorded QNX reply <span id="authoritySequence" class="mono"></span></p>
+        <p id="authorityResult"></p><p id="authorityReason"></p>
+      </div>
+      <dl class="authority-meta"><div><dt>Maximum input age</dt><dd id="authorityAgeLimit"></dd></div><div><dt>Reply reason</dt><dd id="authorityReasonCode"></dd></div></dl>
+    </div>
+    <figure class="authority-map">
+      <div class="plan-head"><h2>Gate route</h2><span>Factory survey · plan view</span></div>
+      <svg id="authorityPlan" viewBox="0 0 600 220" role="img" aria-labelledby="planTitle planDescription" xmlns="http://www.w3.org/2000/svg">
+        <title id="planTitle">Dispatch E to Shipping F</title><desc id="planDescription"></desc>
+        <g id="planWorld">
+          <g id="planBanks"></g>
+          <path id="planGrid" fill="none" stroke="#536765" stroke-opacity=".4" stroke-width="1" vector-effect="non-scaling-stroke"/>
+          <polyline id="admittedPath" class="reply-line"/>
+          <g id="planVia"></g>
+          <circle id="planOrigin" fill="#122122" stroke="#8ad8c5" stroke-width="3" vector-effect="non-scaling-stroke"/>
+          <circle id="planDestination" fill="#182325" stroke="#efeee3" stroke-width="2" vector-effect="non-scaling-stroke"/>
+        </g>
+        <g id="planLabels"></g>
+      </svg>
+      <figcaption id="authorityMapCaption"></figcaption>
+    </figure>
+  </div>
+  <details id="authorityEvidence"><summary>Inspect request, reply and timing</summary>
+    <div class="authority-raw"><div><h3>Host request</h3><pre id="wireRequest"></pre></div><div><h3>Native QNX reply</h3><pre id="wireReply"></pre></div></div>
+    <dl class="authority-provenance">
+      <div><dt>QNX decision time · guest clock</dt><dd id="guestDecisionTime"></dd></div>
+      <div><dt>Host round trip · host clock</dt><dd id="hostRoundTrip"></dd></div>
+      <div><dt>Returned waypoints</dt><dd id="authorityNodes"></dd></div><div><dt>Admitted route length</dt><dd id="authorityDistance"></dd></div>
+      <div><dt>Minimum side clearance</dt><dd id="authorityClearance"></dd></div><div><dt>Required side margin</dt><dd id="authorityMargin"></dd></div>
+      <div><dt>Target</dt><dd id="authorityGuest"></dd></div><div><dt>Run ID</dt><dd id="authorityRun"></dd></div>
+      <div><dt>Survey SHA-256</dt><dd id="authoritySurveyHash"></dd></div><div><dt>Wire log SHA-256</dt><dd id="authorityWireHash"></dd></div>
+      <div><dt>Guest binary SHA-256</dt><dd id="authorityElfHash"></dd></div>
+    </dl>
+    <p class="hint" style="margin-top:.8rem">Input age accompanies the host request. The QNX guest times its decision. The host times the exchange. The separate shift timeline uses the browser simulation clock.</p>
+  </details>
+</section>
 </main>
 <script id="shiftExamples" type="application/json">@SHIFT_REVIEW_DATA@</script>
+<script id="routeAgeData" type="application/json">@ROUTE_AGE_DATA@</script>
 <script>
 @SHIFT_REVIEW_VALIDATOR@
 (() => {
@@ -471,6 +558,9 @@ details dd,.evidence-grid dd{font-family:var(--mono);font-size:.84rem;color:var(
   const requested = new URLSearchParams(location.search).get("example");
   openShift(Object.hasOwn(examples,requested) ? requested : "two-truck");
 })();
+</script>
+<script>
+@ROUTE_AGE_SCRIPT@
 </script>
 </body>
 </html>

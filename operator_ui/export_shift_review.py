@@ -5,9 +5,16 @@ import hashlib
 import json
 import math
 from pathlib import Path
+import sys
 
 
 ROOT = Path(__file__).resolve().parents[1]
+if not __package__:
+    sys.path.insert(0, str(ROOT))
+
+from gazebo_bridge.check_square_dispatch import audit as audit_square_dispatch
+
+
 STATIC = ROOT / "operator_ui/static"
 FLOOR = ROOT / "results/endurance-review/factory-square"
 ROUTES = ROOT / "results/endurance-v2/square-dispatch"
@@ -83,13 +90,17 @@ def verified_download(folder, receipt_name):
     return example
 
 
-def check_recorded_routes(examples):
-    report = json.loads((ROUTES / "report.json").read_bytes())
-    journal = (ROUTES / "wire.json.gz").read_bytes()
-    if report["mode"] != "QNX" or hashlib.sha256(journal).hexdigest() != report["wire_sha256"]:
-        raise ValueError("The registered QNX route journal differs")
+def verified_route_records(folder):
+    """Reconstruct the report from the target receipt, original packets and survey."""
+    report = audit_square_dispatch(folder)
+    if report != json.loads((folder / "report.json").read_bytes()):
+        raise ValueError("Published QNX route report differs from the audited recording")
+    journal = json.loads(gzip.decompress((folder / "wire.json.gz").read_bytes()))
+    return report, {packet["case"]: packet for packet in journal}
+
+
+def check_recorded_routes(examples, report, packets):
     by_sequence = {case["seq"]: case for case in report["cases"]}
-    packets = {packet["case"]: packet for packet in json.loads(gzip.decompress(journal))}
     for example in examples.values():
         for order in example["log"]["orders"]:
             qnx = order["qnx"]
@@ -121,17 +132,69 @@ def check_recorded_routes(examples):
                     raise ValueError(f"Order {order['order']} has different recorded {key}")
 
 
+def route_age_comparison(folder, report, packets):
+    native = json.loads((folder / "native.json").read_bytes())
+    site = json.loads((folder / "site.json").read_bytes())
+    by_name = {case["case"]: case for case in report["cases"]}
+    admitted = by_name["carrier-age-limit"]
+    held = by_name["carrier-expired-survey"]
+    max_age = native["policy_max_age_ms"]
+    common = ("vehicle", "origin_station", "destination", "door_open", "closed_edges")
+    if any(admitted[field] != held[field] for field in common):
+        raise ValueError("The two route requests must have the same vehicle, endpoints, door and closures")
+    if ((admitted["input_age_ms"], held["input_age_ms"]) != (max_age, max_age + 1)
+            or (admitted["decision"], held["decision"], held["reason"]) != ("ADMIT", "HOLD", "STALE_INPUT")):
+        raise ValueError("The recorded decisions do not straddle the native survey age limit")
+
+    points = {node["id"]: node["xy_m"] for node in site["nodes"]}
+    stations = []
+    for station in site["stations"]:
+        if station["id"] in (admitted["origin_station"], admitted["destination"]):
+            pin = {key: station[key] for key in ("id", "name", "department", "node")}
+            stations.append({**pin, "xy_m": points[station["node"]]})
+    case_fields = ("case", "seq", "input_age_ms", "decision", "reason", "waypoints", "xy_m",
+                   "distance_m", "min_clearance_m", "required_margin_m", "guest_decision_ns", "host_roundtrip_ns")
+    records = []
+    for case in (admitted, held):
+        packet = packets[case["case"]]
+        records.append({**{key: case[key] for key in case_fields},
+                        "request": packet["request"], "command": packet["command"]})
+    return {
+        **{key: report[key] for key in ("run_id", "site_sha256", "wire_sha256", "native_sha256")},
+        **{key: admitted[key] for key in common},
+        "elf_sha256": native["guest_elf_sha256"],
+        "guest_identity": native["guest_identity"],
+        "policy_max_age_ms": max_age,
+        "cases": records,
+        "survey": {
+            "bounds_xy_m": site["bounds_xy_m"],
+            "stations": stations,
+            "banks": [{k: bank[k] for k in ("id", "name", "bounds_xy_m")} for bank in site["banks"]],
+        },
+    }
+
+
+def inline_json(data):
+    return json.dumps(data, separators=(",", ":"), ensure_ascii=True, allow_nan=False).replace("<", "\\u003c")
+
+
 def render():
     examples = {key: verified_download(*source) for key, source in EXAMPLES.items()}
-    check_recorded_routes(examples)
-    script = (STATIC / "shift_review_data.js").read_text(encoding="utf-8")
-    if "</script" in script.lower():
-        raise ValueError("Unexpected closing script element in the validator")
+    report, packets = verified_route_records(ROUTES)
+    check_recorded_routes(examples, report, packets)
+    tokens = {"@SHIFT_REVIEW_DATA@": inline_json(examples),
+              "@ROUTE_AGE_DATA@": inline_json(route_age_comparison(ROUTES, report, packets))}
+    for token, source in (("@SHIFT_REVIEW_VALIDATOR@", "shift_review_data.js"), ("@ROUTE_AGE_SCRIPT@", "route_age_check.js")):
+        script = (STATIC / source).read_text(encoding="utf-8")
+        if "</script" in script.lower():
+            raise ValueError(f"Unexpected closing script element in {source}")
+        tokens[token] = script
     template = (STATIC / "shift_review.html").read_text(encoding="utf-8")
-    if template.count("@SHIFT_REVIEW_DATA@") != 1 or template.count("@SHIFT_REVIEW_VALIDATOR@") != 1:
-        raise ValueError("The shift-review template requires the registered examples and validator")
-    data = json.dumps(examples, separators=(",", ":"), ensure_ascii=True).replace("<", "\\u003c")
-    return template.replace("@SHIFT_REVIEW_VALIDATOR@", script).replace("@SHIFT_REVIEW_DATA@", data).encode("utf-8")
+    for token, value in tokens.items():
+        if template.count(token) != 1:
+            raise ValueError(f"The shift-review template must contain {token} exactly once")
+        template = template.replace(token, value)
+    return template.encode("utf-8")
 
 
 if __name__ == "__main__":
