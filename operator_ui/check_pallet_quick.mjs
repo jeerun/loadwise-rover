@@ -379,8 +379,10 @@ async function verify(record) {
           : "The recorded base, hooks and controls must reproduce the entire current map");
       // The November archive served an earlier loader. Rebuild its recorded bytes using that template.
       let templateFile = "operator_ui/static/fleet_orders_online.html";
-      if (release?.id === "archive-20261127") templateFile = "operator_ui/static/fleet_orders_online-20261127.html";
-      else if (transport.map_edits_json?.startsWith("[")) templateFile = "operator_ui/static/fleet_orders_online-inline.html";
+      const archivedLoader = release?.id === "archive-20261127";
+      const inlineEdits = transport.map_edits_json?.startsWith("[");
+      if (archivedLoader) templateFile = "operator_ui/static/fleet_orders_online-20261127.html";
+      else if (inlineEdits) templateFile = "operator_ui/static/fleet_orders_online-inline.html";
       const template = (await readFile(source(templateFile), "utf8")).replaceAll("\r\n","\n");
       if (transport.gzip_base64) assert.deepEqual(gunzipSync(Buffer.from(transport.gzip_base64,"base64")),extension);
       const encoded = transport.gzip_base64 ? "gz." + transport.gzip_base64 : extension.toString("base64");
@@ -389,7 +391,11 @@ async function verify(record) {
         .replace("@EXTENSION@", encoded).replace("@BASE_BYTES@", String(publishedBase.length))
         .replace("@MAP_LINK@", "Earlier edition of the factory map")
         .replace("@MAP_EDITS@", () => transport.map_edits_json ?? transport.map_edits_base64);
-      assert.equal(transport.loader.application_html_sha256, sha(loader), "Loader must match its versioned template");
+      // Current Pages packaging removes leading ASCII spaces after substituting the payload.
+      // The November archive and the earlier inline-array format predate that change.
+      const legacySpacing = archivedLoader || (release && inlineEdits);
+      const servedTemplate = legacySpacing ? loader : loader.replace(/(^|\n) +/g, "$1");
+      assert.equal(transport.loader.application_html_sha256, sha(servedTemplate), "Loader must match its versioned template");
     } else assert.equal(record.served.transport, "standalone");
   }
   assert.equal(record.placement.order.decision, "ADMIT");
