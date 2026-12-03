@@ -1,5 +1,7 @@
 # Drive the factory
 
+Choose **Packing D** on the factory map and open **Road crossing**. Watch in **Map**, then switch to **Onboard** while the carrier waits. Select **Truck tail clears** and **Crossing released** to see why they occur at different times. **Clear crossing** and **Sensor unavailable** repeat the same approach with different observations. The separate QNX recording is linked below the cameras. [Open the driven-truck crossing](https://jeerun.github.io/loadwise-rover/submission/Mixed-Traffic.html)
+
 Choose **Whole factory** in the 3D map to see all six departments and the transfer court. Zoom to **Packing** to see the handoff berth. In the two-truck run, open **Two front cameras** and follow the dock signs to compare the trucks’ approaches. The operator map, windows, dock facades and yard surface all use the same running scene. [Open the factory map](https://jeerun.github.io/loadwise-rover/submission/Fleet-Orders.html?drive=curves)
 
 The paired shift opens with a low tracking shot of Forklift 01. Use the vehicle selector in the picture to follow Forklift 02. Select **Expand camera** to see the load and wheels in detail. Press Escape once to return to the split view, then again for the full factory map. With reduced motion enabled, the shift opens on the map and **Tracking camera** opens the moving view on demand. The external lens and both onboard lenses use the vehicle transforms from the running browser shift. The dock buildings and machinery are visual fittings. Route admissions, handling and inventory come from the delivery desk.

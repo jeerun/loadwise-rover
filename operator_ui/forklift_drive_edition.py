@@ -17,6 +17,12 @@ def register(files, application, loader_name):
     sri = base64.b64encode(sha256(script).digest()).decode()
     tag = '<script src="forklift-drive.min.js" integrity="sha256-' + sri + '" crossorigin="anonymous"></script>'
     edits = dict(scheduler_edits())
+    # Packing faces the road at court_d. The section action opens a separate
+    # browser simulation and keeps the operator's running shift in its tab.
+    studies = "const studyLinks={"
+    edits[studies] = studies + '\n      D:["Road crossing ↗","Mixed-Traffic.html","Open the driven-truck crossing at Packing D in a new tab"],'
+    menu = '["mapPickupReplay",'
+    edits[menu] = ('["mapRoadCrossing", "Mixed-Traffic.html", "Road crossing · driven truck"],\n      ' + menu)
     # Standalone dispatch has no parent camera desk to initialize the optical pass.
     opened = "stage.visible=true;panel.hidden=false;"
     edits[opened] = opened + "if(window.top===window)queueMicrotask(()=>window.installFleetBayLight(window));"

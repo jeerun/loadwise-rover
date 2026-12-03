@@ -54,6 +54,10 @@ def publish_verified(candidate: Path, destination: Path) -> None:
 
 def verify_recorded_trials(extracted, scratch):
     """Run portable checks against the archive's own code and files."""
+    if (extracted / "submission/Mixed-Traffic.html").is_file():
+        subprocess.run([sys.executable, "-m", "operator_ui.export_mixed_traffic", "--check"], cwd=extracted, check=True)
+        for script, flags in (("check_mixed_traffic_model.mjs", []), ("check_mixed_traffic_browser.mjs", ["--check"])):
+            subprocess.run(["node", "operator_ui/" + script, *flags], cwd=extracted, check=True)
     for script in ("scripts/check_demo.py", "results/native-recheck-20261124/verify.py",
                    "results/native-recheck-20261124/timing.py"):
         subprocess.run([sys.executable, "-I", script], cwd=extracted, check=True)

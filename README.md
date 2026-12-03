@@ -1,5 +1,7 @@
 # LoadWise Rover
 
+**A driver is coming through Packing D.** Watch from the road or the carrier's front camera as it yields to the truck. Try the same approach with an empty road or a missing crossing signal. [Open the interactive crossing](https://jeerun.github.io/loadwise-rover/submission/Mixed-Traffic.html)
+
 **Dispatch from one factory map.** Pick a receiving berth, zoom to its workcell or follow a moving forklift through Packing and Shipping. The department markings, machine service areas and loading docks are visible from the map and the vehicle cameras. [Open the factory](https://jeerun.github.io/loadwise-rover/submission/Fleet-Orders.html?drive=curves) · [Watch the factory run](results/endurance-review/twin-mobile-pick/factory-environment/LoadWise-factory-floor.mp4)
 
 **Run two forklifts.** Follow a loaded truck around the corner with both arrival estimates in view. Select **Forklift 02** to follow the second load, **Expand camera** for a closer look, or **Two front cameras** to compare their approaches. Choose which pallet to unload first. Each truck moves in the browser using its own recorded QNX route admission. [Start both deliveries](https://jeerun.github.io/loadwise-rover/submission/Run-Forklifts.html)

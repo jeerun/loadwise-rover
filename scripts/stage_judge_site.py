@@ -219,6 +219,7 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
     forklift_drive_hash = None
     environment_bytes = 0
     environment_hash = None
+    crossing_bytes = 0
     if b'href="First-Delivery.html"' in files["submission/Factory-Photographs.html"]:
         from operator_ui.export_first_delivery import DIRECTORY, MOVIE, PAGE, registered_files, render
         movie, assets = registered_files()
@@ -469,12 +470,21 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
             forklift_drive_bytes -= len(files["submission/open-fleet.js"])
             from scripts.judge_factory_environment import register as register_environment
             environment_bytes, environment_hash = register_environment(files, orders_page)
+            from operator_ui.export_mixed_traffic import render as render_crossing
+            crossing_page = "submission/Mixed-Traffic.html"
+            crossing = (ROOT / crossing_page).read_bytes()
+            need(crossing == render_crossing(), "Regenerate the Packing road crossing")
+            files[crossing_page] = crossing
+            # On-demand standalone viewer includes the local Three.js runtime for offline playback.
+            crossing_bytes = len(crossing)
+            need(crossing_bytes <= 1024*1024, "The on-demand road crossing exceeds 1 MiB")
             need(delivery_viewer_bytes <= 256 * 1024, "Delivery viewer and interactive companion exceed 256 KiB")
             anchor = b'<a href="submission/First-Delivery.html">Watch a delivery</a>'
             need(files[gallery_page].count(anchor) == 1, "Missing showroom playback navigation")
             files[gallery_page] = files[gallery_page].replace(
                 anchor, anchor + b'\n    <a href="submission/Run-Forklifts.html">Run two forklifts</a>'
-                               + b'\n    <a href="index.html?view=motion">Replay the crossing stop</a>')
+                               + b'\n    <a href="index.html?view=motion">Replay the crossing stop</a>'
+                               + b'\n    <a href="submission/Mixed-Traffic.html">Driven truck at Packing D</a>')
     # Modern section links open the measured lift itself. Older editions retain their
     # small station directory at this URL. Neither application preloads the replay.
     mixed_page = "submission/Mixed-Floor-3D.html"
@@ -666,6 +676,7 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
     core_bytes -= forklift_drive_bytes
     need(environment_bytes <= 24*1024, "Factory scenery exceeds the separate 24 KiB budget")
     core_bytes -= environment_bytes
+    core_bytes -= crossing_bytes
     if first_delivery_movie:
         print(f"Factory core {core_bytes:,} bytes; delivery viewer and companions {delivery_viewer_bytes:,} bytes; "
               f"optional forklift drive {forklift_drive_bytes:,} bytes; factory scenery {environment_bytes:,} bytes")
@@ -728,7 +739,8 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
         # and the entire original site remain within the existing site budget.
         total = sum(len(v) for k,v in files.items() if k != first_delivery_movie)
         # The separately capped optical geometry is lazy-loaded by the driving edition.
-        need(total - environment_bytes < 261*1024*1024 - 1024*1024, f"Public build exceeds the hosting budget: {total:,} bytes")
+        need(total - environment_bytes - crossing_bytes < 261*1024*1024 - 1024*1024,
+             f"Public build exceeds the hosting budget: {total:,} bytes")
     out.mkdir(parents=True,exist_ok=True)
     present={f.relative_to(out).as_posix() for f in out.rglob("*") if f.is_file()}
     need(present<=files.keys(),"Output contains off-register files; select a clean staging directory")

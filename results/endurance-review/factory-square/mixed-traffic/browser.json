@@ -1,0 +1,69 @@
+{
+  "schema": "loadwise-driven-crossing-browser/1",
+  "browser": "Chrome/158.0.8127.108",
+  "page_sha256": "bd08050934f41e98bf79c2ba6c50befa8a9bdaee07e17d59c0430a796a685e2e",
+  "images": {
+    "road.jpg": "11655fd736fd46ab0f982ff5b67dabc124055b2a7ae2d38a6ca18fad977c166b",
+    "onboard.jpg": "eb8b72d3cf3b5a6a8494a8aaf86ff8bdd2207380ff6087c68a67b38db3195027",
+    "phone.jpg": "034372ba616c3064b3b0c0e6022312bed8061d417e5fc6c7240b1c748e54dab2"
+  },
+  "map_link": "Mixed-Traffic.html",
+  "renderer": "webgl",
+  "pause_kept_clock": true,
+  "stop": {
+    "time_s": 2.1597222222222237,
+    "phase": "holding",
+    "signal": "occupied",
+    "speed_mps": 0,
+    "front_gap_m": 0.09999999999999964
+  },
+  "tail": {
+    "time_s": 6.359999999999997,
+    "phase": "holding",
+    "signal": "confirming",
+    "speed_mps": 0,
+    "front_gap_m": 0.09999999999999964
+  },
+  "camera_kept_pose": true,
+  "release": {
+    "time_s": 6.709999999999996,
+    "phase": "crossing",
+    "signal": "clear",
+    "speed_mps": 0,
+    "front_gap_m": 0.09999999999999964
+  },
+  "arrival": {
+    "time_s": 13.637579365079365,
+    "phase": "arrived",
+    "signal": "clear",
+    "speed_mps": 0,
+    "front_gap_m": -4.020000000000001
+  },
+  "clear_arrival": {
+    "time_s": 7.881944444444447,
+    "phase": "arrived",
+    "signal": "clear",
+    "speed_mps": 0,
+    "front_gap_m": -4.020000000000001
+  },
+  "blind": {
+    "time_s": 16,
+    "phase": "holding",
+    "signal": "unknown",
+    "speed_mps": 0,
+    "front_gap_m": 0.09999999999999964
+  },
+  "offline": true,
+  "touch": {
+    "width": 390,
+    "overflow_px": 0,
+    "view": "onboard"
+  },
+  "no_webgl": {
+    "mode": "plan",
+    "onboard_disabled": true,
+    "phase": "holding",
+    "painted": true
+  },
+  "exceptions": []
+}

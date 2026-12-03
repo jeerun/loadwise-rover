@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#132323">
+  <title>Crossing control · LoadWise Rover</title>
+  <style>@@CSS@@</style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="Fleet-Orders.html?drive=curves" aria-label="LoadWise Rover factory map"><i aria-hidden="true"></i>LoadWise <span>Rover</span></a>
+    <a href="Fleet-Orders.html?drive=curves">← Factory map</a>
+  </header>
+  <main>
+    <div class="heading">
+      <div><p class="location">Transfer Court / Packing D</p><h1>Crossing control</h1></div>
+      <p>Choose the traffic and watch how the robot approaches a shared crossing.</p>
+    </div>
+    <div class="workstation">
+      <section class="viewport" aria-label="Crossing simulation">
+        <div class="stage">
+          <canvas id="trafficScene" role="img" aria-label="Factory crossing viewed from above"></canvas>
+          <div class="stagebar">
+            <div class="views" role="group" aria-label="Camera">
+              <button type="button" data-view="map" aria-pressed="true">Map</button>
+              <button type="button" data-view="onboard" aria-pressed="false">Onboard</button>
+            </div>
+            <span class="modeLabel" id="sceneLabel">Browser simulation</span>
+          </div>
+          <span id="stageStatus" aria-hidden="true"></span>
+        </div>
+        <div class="transport">
+          <button id="trafficPlay" type="button" class="primary">▶ Play</button>
+          <button id="trafficRestart" type="button">Restart</button>
+          <label class="srOnly" for="trafficScrub">Simulation time</label>
+          <input id="trafficScrub" type="range" min="0" value="0" step=".1">
+          <output id="trafficClock" for="trafficScrub">0.0 s</output>
+        </div>
+      </section>
+      <aside class="controls">
+        <fieldset id="trafficCases"><legend>Traffic scenario</legend></fieldset>
+        <p id="caseBrief"></p>
+        <div class="decision" id="trafficDecision">
+          <h2>Robot decision</h2>
+          <strong id="trafficState" role="status">Ready</strong>
+          <p id="trafficReason"></p>
+        </div>
+        <dl class="metrics">
+          <div><dt>Robot speed</dt><dd id="trafficSpeed">—</dd></div>
+          <div><dt>Crossing signal</dt><dd id="trafficSignal">—</dd></div>
+        </dl>
+      </aside>
+      <section class="events" aria-labelledby="eventTitle">
+        <h2 id="eventTitle">Inspect a moment</h2>
+        <div id="trafficEvents"></div>
+      </section>
+    </div>
+    <div class="foot">
+      <p>This crossing runs in your browser. In a separate recorded trial, the native QNX controller commanded the freight carrier to stop at an occupied doorway.</p>
+      <a href="Ground-Freight.html">Inspect the recorded QNX stop <span aria-hidden="true">↗</span></a>
+    </div>
+    <noscript><p>Enable JavaScript to run the crossing simulation.</p></noscript>
+  </main>
+  <script id="trafficLayout" type="application/json">@@LAYOUT@@</script>
+  <script>@@ENGINE@@</script>
+  <script>@@MODEL@@</script>
+  <script>@@SCENE@@</script>
+  <script>@@CONTROLS@@</script>
+</body>
+</html>

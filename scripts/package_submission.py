@@ -679,6 +679,14 @@ def expanded_assets(archive,prefix=""):
                                 "factory-run-capture.json","factory-run-poster.jpg","LoadWise-factory-floor.mp4"))
                             studio_code+=tuple(scenery+version+"-"+view+".jpg" for version in ("baseline","candidate")
                                                for view in ("map-desktop","map-touch","fronts","tracking"))
+        if b"operator_ui.export_mixed_traffic" in archive.read(prefix+"scripts/stage_judge_site.py"):
+            studio_code+=("submission/Mixed-Traffic.html","operator_ui/export_mixed_traffic.py",
+                          "operator_ui/static/mixed_traffic.html","operator_ui/static/mixed_traffic.css",
+                          "operator_ui/static/mixed_traffic.js","operator_ui/static/mixed_traffic_model.js",
+                          "operator_ui/static/mixed_traffic_scene.js","operator_ui/check_mixed_traffic_model.mjs",
+                          "operator_ui/check_mixed_traffic_browser.mjs")
+            studio_code+=tuple("results/endurance-review/factory-square/mixed-traffic/"+name
+                               for name in ("browser.json","road.jpg","onboard.jpg","phone.jpg"))
         if b"fleet_shift_log.js" in archive.read(prefix+"operator_ui/export_fleet_orders.py"):
             studio_code+=("operator_ui/static/fleet_shift_log.js",)
         if b"First-Delivery.html" in archive.read(prefix+"operator_ui/static/fleet_orders_intro.html"):
