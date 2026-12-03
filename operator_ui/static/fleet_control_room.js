@@ -38,32 +38,103 @@
     $("world").setAttribute("aria-label", "3D factory map. " + hint + " Shift-drag to rotate.");
     $("diagram").setAttribute("aria-label", "2D factory plan. " + hint);
     tools.title = "Drag to pan · Scroll or pinch to zoom · Shift-drag to rotate in 3D";
-    let previousTop;
-    function resize(expanded) {
+    let previousTop, fullscreenRequest, ownsFullscreen = false, keepAnchor = true, anchorFrame = 0;
+    const covered = new Set();
+    function leaveNativeFullscreen() {
+      if (ownsFullscreen && document.fullscreenElement === document.documentElement) {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+    function enterNativeFullscreen() {
+      const root = document.documentElement;
+      if (fullscreenRequest || document.fullscreenElement || !document.fullscreenEnabled || !root.requestFullscreen) return;
+      // Layout is already expanded even if the embed disallows native fullscreen.
+      fullscreenRequest = root.requestFullscreen().then(() => {
+        if (document.fullscreenElement === root) {
+          ownsFullscreen = true;
+          if (!workspace.classList.contains("mapExpanded")) leaveNativeFullscreen();
+        }
+      }).catch(() => {}).finally(() => { fullscreenRequest = null; });
+    }
+    function restorePosition() {
+      window.scrollBy({top: drawing.getBoundingClientRect().top - previousTop, behavior: "instant"});
+    }
+    function stopAnchoring() {
+      cancelAnimationFrame(anchorFrame);
+      document.documentElement.classList.remove("mapRestoring");
+    }
+    function settlePosition() {
+      if (!keepAnchor || workspace.classList.contains("mapExpanded")) return;
+      stopAnchoring();
+      document.documentElement.classList.add("mapRestoring");
+      restorePosition();
+      // Touch fullscreen may restore the visual viewport after the inline
+      // telemetry and controls have already returned to their normal positions.
+      anchorFrame = requestAnimationFrame(() => {
+        restorePosition();
+        anchorFrame = requestAnimationFrame(() => { restorePosition(); stopAnchoring(); });
+      });
+    }
+    function resize(expanded, restoreAnchor = true) {
+      stopAnchoring();
       if (expanded) previousTop = drawing.getBoundingClientRect().top;
+      keepAnchor = restoreAnchor;
+      if (!expanded && keepAnchor) document.documentElement.classList.add("mapRestoring");
       workspace.classList.toggle("mapExpanded", expanded);
       toggle.setAttribute("aria-expanded", String(expanded));
       label.textContent = expanded ? "Restore map" : "Expand map";
+      document.dispatchEvent(new CustomEvent("loadwise:map-expanded", {detail:{expanded}}));
       if (expanded) {
-        if (tools.parentElement === map) drawing.scrollIntoView({block: "start", behavior: "instant"});
-        else {
-          // Leave room above the viewport edge for a newly assigned job's
-          // route and status to wrap above the map on a narrow screen.
-          const bottom = toggle.getBoundingClientRect().bottom;
-          const room = Math.min(2 * toggle.offsetHeight, innerHeight / 8);
-          window.scrollBy({top: bottom + room - innerHeight, behavior: "instant"});
+        // The full-viewport floor still uses the real controls and projection.
+        // Keep keyboard navigation within the visible desk and allow native rack dialogs.
+        for (let branch = drawing; branch !== document.body; branch = branch.parentElement) {
+          for (const node of branch.parentElement.children) {
+            if (node !== branch && !node.inert && !node.matches("dialog, script, style, template, link")) {
+              node.inert = true;
+              covered.add(node);
+            }
+          }
         }
-      } else window.scrollBy({top: drawing.getBoundingClientRect().top - previousTop, behavior: "instant"});
-      toggle.focus({preventScroll: true});
+      } else {
+        covered.forEach(node => { node.inert = false; });
+        covered.clear();
+        leaveNativeFullscreen();
+      }
+      if (keepAnchor) toggle.focus({preventScroll: true});
+      if (!expanded) settlePosition();
     }
-    toggle.addEventListener("click", () => resize(!workspace.classList.contains("mapExpanded")));
+    for (const name of ["pointerdown","wheel","keydown"]) {
+      document.addEventListener(name, stopAnchoring, {capture:true, passive:true});
+    }
+    toggle.addEventListener("click", event => {
+      const expanded = !workspace.classList.contains("mapExpanded");
+      resize(expanded);
+      if (expanded && event.isTrusted) enterNativeFullscreen();
+    });
+    document.addEventListener("fullscreenchange", () => {
+      if (document.fullscreenElement === document.documentElement) {
+        if (fullscreenRequest) ownsFullscreen = true;
+      } else if (ownsFullscreen) {
+        ownsFullscreen = false;
+        if (workspace.classList.contains("mapExpanded")) resize(false);
+        else settlePosition();
+      }
+    });
+    drawing.addEventListener("click", event => {
+      // These buttons move focus into the order form or history outside the floor.
+      if (workspace.classList.contains("mapExpanded") &&
+          event.target.closest("#fleetEditMapOrder:not([data-action=place]), #fleetStockApproach")) resize(false, false);
+    }, true);
     workspace.addEventListener("keydown", event => {
       if (event.key === "Escape" && !event.defaultPrevented && workspace.classList.contains("mapExpanded") &&
-          !event.target.closest("dialog, details[open], select, input, textarea")) {
+          !event.target.closest("dialog, select, input, textarea") && !drawing.querySelector("#viewTools[open]")) {
         event.preventDefault();
         resize(false);
       }
     });
+    new MutationObserver(() => {
+      if (workspace.classList.contains("mapExpanded") && !document.body.matches('[data-fleet="true"]:not([data-photo="true"])')) resize(false);
+    }).observe(document.body, {attributes:true, attributeFilter:["data-fleet", "data-photo"]});
   }
   function install() {
     const command = document.querySelector(".deliveryCommand");

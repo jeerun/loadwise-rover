@@ -1,4 +1,11 @@
 /* The public map replays native route replies; the presenter may supply a live one. */
+function fleetRouteReplyLabel(row) {
+  if (!row || !["LIVE_QNX", "RECORDED_QNX"].includes(row.mode) ||
+      !["ADMIT", "HOLD"].includes(row.decision) || !Number.isInteger(row.seq) ||
+      !row.run_id || !Number.isFinite(row.requested_at)) return "";
+  return (row.mode === "LIVE_QNX" ? "Live" : "Recorded") + " #" + row.seq + " · " + row.decision;
+}
+
 function installFleetCommandFeed(container) {
   const element = (tag, className, text) => {
     const node = document.createElement(tag);
@@ -31,7 +38,6 @@ function installFleetCommandFeed(container) {
     option => [option.value, option.text]));
   const vehicleName = id => names.get(id) || id;
   const station = id => id.charAt(0).toUpperCase() + id.slice(1);
-  const modes = {LIVE_QNX:"Live", RECORDED_QNX:"Recorded"};
   const reasons = {
     ADMITTED:"Route approved",
     INCOMPATIBLE:"This destination does not accept the vehicle.",
@@ -41,10 +47,6 @@ function installFleetCommandFeed(container) {
     STALE_INPUT:"The route request used an expired observation.",
     NO_CLEAR_ROUTE:"No clear route reaches this destination."
   };
-  const reply = row => modes[row.mode] + " #" + row.seq + " · " + row.decision;
-  const verified = row => row && Object.hasOwn(modes, row.mode) &&
-    ["ADMIT", "HOLD"].includes(row.decision) && Number.isInteger(row.seq) &&
-    Boolean(row.run_id) && Number.isFinite(row.requested_at);
   let scope = "selected", current, previousClock = 0, visible = new Map();
   const buttons = [["selected", "This vehicle"], ["fleet", "Whole fleet"]].map(([value, label]) => {
     const button = element("button", "commandFeedScope", label);
@@ -84,7 +86,7 @@ function installFleetCommandFeed(container) {
     const li = element("li", "commandFeedEntry");
     Object.assign(li.dataset, {authority:row.mode, decision:row.decision, order:row.order,
       vehicle:row.vehicle, seq:row.seq, run:row.run_id});
-    const result = element("strong", "commandFeedResult", reply(row));
+    const result = element("strong", "commandFeedResult", fleetRouteReplyLabel(row));
     const route = element("span", "commandFeedRoute",
       vehicleName(row.vehicle) + " · " + station(row.from) + " → " + station(row.to));
     const source = element("small", "commandFeedSource");
@@ -107,19 +109,24 @@ function installFleetCommandFeed(container) {
     return li;
   }
 
-  function render(fleet, actor, order) {
+  function render(fleet, actor, order, movingOrders) {
     const selected = scope === "selected";
-    if (feed.dataset.scope !== scope) {
+    const context = movingOrders ? "moving" : "vehicle";
+    if (feed.dataset.scope !== scope || feed.dataset.context !== context) {
       feed.dataset.scope = scope;
-      title.textContent = selected ? "QNX · This vehicle" : "QNX · Whole fleet";
+      feed.dataset.context = context;
+      const selectedLabel = movingOrders ? "Moving vehicles" : "This vehicle";
+      buttons[0].textContent = selectedLabel;
+      title.textContent = selected ? "QNX · " + selectedLabel : "QNX · Whole fleet";
       for (const button of buttons) button.setAttribute("aria-pressed", String(button.dataset.commandScope === scope));
-      list.setAttribute("aria-label", selected ? "Route decision for the selected job" : "Latest fleet decisions, newest first");
-      empty.textContent = selected ? "No route reply for this vehicle’s current job." : "No fleet route replies yet.";
+      list.setAttribute("aria-label", selected ? (movingOrders ? "Route decisions for moving vehicles" : "Route decision for the selected job") : "Latest fleet decisions, newest first");
+      empty.textContent = selected ? (movingOrders ? "No route replies for moving vehicles." : "No route reply for this vehicle’s current job.") : "No fleet route replies yet.";
     }
-    const rows = selected ? [order].filter(row => verified(row) && row.vehicle === actor.id)
-      : fleet.history.slice(-4).reverse().filter(verified);
+    const selectedRows = movingOrders || (order?.vehicle === actor?.id ? [order] : []);
+    const rows = (selected ? selectedRows : fleet.history.slice(-4).reverse()).filter(fleetRouteReplyLabel);
     const newest = rows[0];
-    const summary = newest ? reply(newest) + " · " + vehicleName(newest.vehicle) : "No decisions yet";
+    let summary = newest ? fleetRouteReplyLabel(newest) + " · " + vehicleName(newest.vehicle) : "No decisions yet";
+    if (selected && movingOrders && rows.length > 1) summary = rows.length + " vehicle replies";
     if (latest.textContent !== summary) latest.textContent = summary;
     latest.dataset.authority = newest?.mode || "";
     latest.dataset.decision = newest?.decision || "";
@@ -138,7 +145,7 @@ function installFleetCommandFeed(container) {
     for (const [key, node] of visible) if (!retained.has(key)) node.remove();
     visible = retained;
 
-    const pending = (selected ? [actor] : fleet.vehicles)
+    const pending = (selected && !movingOrders ? [actor] : selected ? [] : fleet.vehicles)
       .filter(v => v.state === "Requesting" || v.state === "Live hold")
       .map(v => vehicleName(v.id) + (v.state === "Requesting" ? " · Awaiting QNX reply" : " · Held without a verified reply"));
     const notice = pending.join(". ");
@@ -147,14 +154,14 @@ function installFleetCommandFeed(container) {
       connection.textContent = notice;
     }
   }
-  return function update(fleet, actor, order) {
+  return function update(fleet, actor, order, movingOrders = null) {
     if (fleet.time_s < previousClock || (current?.[0].history.length && !fleet.history.length)) {
       scope = "selected";
       list.replaceChildren();
       visible.clear();
     }
     previousClock = fleet.time_s;
-    current = [fleet, actor, order];
-    render(fleet, actor, order);
+    current = [fleet, actor, order, movingOrders];
+    render(...current);
   };
 }

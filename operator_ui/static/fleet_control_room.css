@@ -30,8 +30,6 @@
 .mapSizeIcon::after{bottom:0;left:0;border-width:0 0 2px 2px}
 [aria-expanded=true]>.mapSizeIcon::before{border-width:0 0 2px 2px}
 [aria-expanded=true]>.mapSizeIcon::after{border-width:2px 2px 0 0}
-.deliveryEdition[data-fleet=true] .workspace.mapExpanded{grid-template-columns:minmax(0,1fr)}
-.deliveryEdition[data-fleet=true] .workspace.mapExpanded #map{height:max(310px,79vh);height:max(310px,79dvh)}
 .deliveryEdition #drawing{scroll-margin-top:3.5rem}
 @media (pointer:coarse){.deliveryEdition[data-fleet=true] #mapSizeToggle{min-height:44px}}
 
@@ -61,7 +59,7 @@
 .deliveryEdition #motionMonitor :is(summary,button,a):focus-visible { outline: 2px solid #ffcf92; outline-offset: -2px; }
 .deliveryEdition #motionMonitor .motionPanel {
   display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 4px 6px;
-  grid-template-areas: "heading heading" "job job" "plot plot" "metric time" "command command";
+  grid-template-areas: "source source" "heading heading" "job job" "plot plot" "metric time" "wire wire" "command command";
   margin: 0 8px 6px; padding-top: 5px; border-top: 1px solid #394e60;
 }
 .deliveryEdition #motionMonitor .motionHeading {
@@ -171,6 +169,65 @@
 .deliveryEdition #motionMonitor .commandFeedEmpty { margin: 4px 0 0; }
 .deliveryEdition #motionMonitor .commandFeedSource { color: #bad0db; font-size: 10px; overflow-wrap: anywhere; }
 .deliveryEdition #motionMonitor .commandFeedConnection { margin: 2px 0; color: #ffceb0; font-size: 11px; }
+.deliveryEdition #motionMonitor .motionSourceBar {
+  grid-area: source; display: flex; flex-wrap: wrap; align-items: center; gap: 3px 6px; min-width: 0;
+}
+.deliveryEdition #motionMonitor .motionSourceLabel {
+  color: #b6c9d2; font-size: 11px; font-weight: 600;
+}
+.deliveryEdition #motionSource {
+  box-sizing: border-box; flex: 1 1 105px; width: auto; min-width: 0; max-width: 100%; min-height: 29px;
+  margin: 0; padding: 3px 5px; border: 1px solid #486571; border-radius: 3px;
+  color: #ecf8f6; background: #1a303e; color-scheme: dark; font: 600 11px/1.2 system-ui,sans-serif;
+  pointer-events: auto; cursor: pointer;
+}
+.deliveryEdition #motionSource:hover { border-color: #87bcb8; }
+.deliveryEdition #motionSource:focus-visible { outline: 2px solid #ffcf92; outline-offset: 1px; }
+.deliveryEdition #motionMonitor .motionPaused {
+  color: #ffd9a7; font-weight: 650; font-size: 10px;
+}
+.deliveryEdition #motionMonitor .motionFleetRows { display: none; }
+.deliveryEdition #motionMonitor[data-mode=moving] .motionPanel {
+  grid-template-areas: "source source" "fleet fleet" "wire wire" "command command";
+}
+.deliveryEdition #motionMonitor[data-mode=moving] :is(.motionHeading,.motionChart,.motionJob,.motionMetric,.motionTime) {
+  display: none;
+}
+.deliveryEdition #motionMonitor[data-mode=moving] .motionFleetRows {
+  grid-area: fleet; display: grid; align-content: start; gap: 3px; min-width: 0;
+  max-height: min(270px,29svh); overflow-y: auto; overscroll-behavior: contain;
+  scrollbar-color: #64828e #101e2c; pointer-events: auto;
+}
+.deliveryEdition #motionMonitor .motionFleetEmpty {
+  margin: 0; padding: 6px 2px; color: #b7cad3; font-size: 11px;
+}
+.deliveryEdition #motionMonitor .motionFleetRow {
+  display: grid; grid-template-columns: minmax(0,1fr) auto; grid-template-areas: "unit eta" "reply line";
+  align-items: center; gap: 2px 5px; min-width: 0; min-height: 38px;
+  margin: 0; padding: 4px 6px; border: 1px solid #3a5463; border-radius: 3px;
+  background: #152a37; color: #edf7f6; text-align: start; cursor: pointer;
+}
+.deliveryEdition #motionMonitor .motionFleetRow:hover { background: #1d3745; border-color: #75a59f; }
+.deliveryEdition #motionMonitor .motionFleetName {
+  grid-area: unit; min-width: 0; overflow-wrap: anywhere; font: 650 11px/1.2 system-ui,sans-serif;
+}
+.deliveryEdition #motionMonitor .motionFleetEta {
+  grid-area: eta; justify-self: end; color: #b6fff0; font: 650 13px/1.1 ui-monospace,Consolas,monospace;
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.deliveryEdition #motionMonitor .motionFleetReply {
+  grid-area: reply; color: #f2cda0; font: 500 10px/1.25 ui-monospace,Consolas,monospace; overflow-wrap: anywhere;
+}
+.deliveryEdition #motionMonitor .motionFleetPlot {
+  grid-area: line; justify-self: end; display: block; width: 52px; height: 14px; color: #66d9c6;
+}
+.deliveryEdition #motionMonitor .motionFleetPlot polyline {
+  fill: none; stroke: currentColor; stroke-width: 1.6; vector-effect: non-scaling-stroke;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.deliveryEdition #motionMonitor .motionFleetScale {
+  grid-column: 1/-1; color: #a7c0c9; font: 500 10px/1.2 ui-monospace,Consolas,monospace;
+}
 @media (max-width: 640px) {
   .deliveryEdition[data-fleet=true]:not([data-photo=true]) #drawing > #motionMonitor {
     position: static; display: grid; grid-template-columns: max-content minmax(0,1fr);
@@ -180,7 +237,7 @@
   .deliveryEdition #motionMonitor[open] > summary { flex-direction: column; justify-content: center; gap: 6px; }
   .deliveryEdition #motionMonitor .motionPanel {
     grid-template-columns: minmax(0,1fr) auto minmax(0,1.25fr);
-    grid-template-areas: "heading heading command" "plot plot command" "metric time command" "job job job";
+    grid-template-areas: "source source source" "heading heading command" "plot plot command" "metric time command" "job job job" "wire wire wire";
     margin: 0; padding: 5px 6px 5px 5px; gap: 1px 4px; border: 0; border-inline-start: 1px solid #394e60;
   }
   .deliveryEdition #motionMonitor .motionChart { grid-template-columns: minmax(0,1fr) 3ch; gap: 3px; padding: 2px 0; }
@@ -197,11 +254,20 @@
   .deliveryEdition #motionMonitor:has(.commandFeedHistory[open]) > summary { align-self: start; }
   .deliveryEdition #motionMonitor:has(.commandFeedHistory[open]) .motionPanel {
     grid-template-columns: minmax(0,1fr) auto;
-    grid-template-areas: "heading heading" "plot plot" "metric time" "job job" "command command";
+    grid-template-areas: "source source" "heading heading" "plot plot" "metric time" "job job" "wire wire" "command command";
   }
   .deliveryEdition #motionMonitor:has(.commandFeedHistory[open]) .motionCommand {
     margin-top: 3px; padding: 2px 0 0; border-left: 0; border-top: 1px solid #394e60;
   }
+  .deliveryEdition #motionMonitor[data-mode=moving] .motionPanel {
+    grid-template-columns: minmax(0,1fr); grid-template-areas: "source" "fleet" "wire" "command"; row-gap: 3px;
+  }
+  .deliveryEdition #motionMonitor[data-mode=moving] .motionFleetRows { max-height: 155px; }
+  .deliveryEdition #motionMonitor[data-mode=moving] .motionFleetRow { min-height: 44px; }
+  .deliveryEdition #motionMonitor[data-mode=moving] .motionCommand {
+    border: 0; border-top: 1px solid #394e60; padding: 0;
+  }
+  .deliveryEdition #motionSource { min-height: 34px; }
 }
 /* An open header menu stays above the strip and the "Fleet scenarios" summary, which share its stacking level. */
 .deliveryEdition #deliveryEvidence[open]{z-index:13}
@@ -439,4 +505,144 @@ body.fleetEdition.deliveryEdition {
 @media (max-width: 640px) {
   .deliveryEdition #deliveryTrip .tripStop { min-height: 44px; padding-inline: 7px; }
   .deliveryEdition #fleetLayer .fleetStationPin[data-trip-stop]:not(:focus-visible)::before { content: none; }
+}
+
+/* The enlarged work area keeps telemetry beside the projection so station pins stay reachable. */
+html:has(.deliveryEdition[data-fleet=true] .workspace.mapExpanded) { overflow: hidden; }
+html.mapRestoring, html:has(.deliveryEdition .workspace.mapExpanded) { overflow-anchor: none; }
+.deliveryEdition[data-fleet=true] .mapExpanded #drawing {
+  position: fixed; inset: 0; z-index: 32; box-sizing: border-box; height: 100vh; height: 100dvh;
+  display: grid; grid-template-columns: auto minmax(0,1fr); align-content: stretch;
+  grid-template-rows: auto minmax(0,1fr) auto auto auto;
+  grid-template-areas: "toolbar toolbar" "instruments projection" "sections sections" "inventory inventory" "focus legend";
+  border: 0; border-radius: 0; isolation: isolate;
+}
+.deliveryEdition[data-fleet=true] .mapExpanded #drawing:has(> #motionMonitor[open]) {
+  grid-template-columns: clamp(232px,25vw,384px) minmax(0,1fr);
+}
+.deliveryEdition .mapExpanded #drawing > .fleetTools { grid-area: toolbar; }
+.deliveryEdition .mapExpanded #drawing > .fleetSectionBar { grid-area: sections; }
+.deliveryEdition .mapExpanded #drawing > .mapLegend { grid-area: legend; }
+.deliveryEdition .mapExpanded #drawing > #fleetMapFocus { grid-area: focus; }
+.deliveryEdition .mapExpanded #drawing > #fleetRackStock {
+  grid-area: inventory; max-height: min(20dvh,170px); overflow-y: auto; overscroll-behavior: contain;
+}
+.deliveryEdition .mapExpanded #drawing:has(#fleetCameras[data-view=camera]) > #fleetMapFocus { display: none; }
+.deliveryEdition .mapExpanded #drawing:has(#fleetCameras[data-view=camera]) > #fleetRackStock { display: none; }
+.deliveryEdition .mapExpanded #drawing:has(#fleetCameras[data-view=camera]) > .mapLegend { grid-column: 1/-1; }
+.deliveryEdition[data-fleet=true] .mapExpanded #drawing > #map {
+  grid-area: projection; box-sizing: border-box; width: 100%; height: 100%; min-height: 0; min-width: 0;
+}
+.deliveryEdition .mapExpanded #drawing:not(:has(> #motionMonitor[open])) > #map { grid-column: 1/-1; }
+.deliveryEdition[data-fleet=true] .mapExpanded #drawing > #motionMonitor {
+  grid-area: instruments; position: static; align-self: stretch; justify-self: stretch;
+  width: auto; max-width: none; min-width: 0; min-height: 0; margin: 0;
+  overflow-y: auto; overscroll-behavior: contain; scrollbar-color: #577587 #111f2a;
+  border: 0; border-right: 1px solid #445e6a; border-radius: 0; box-shadow: none; pointer-events: auto;
+}
+.deliveryEdition[data-fleet=true] .mapExpanded #drawing > #motionMonitor:not([open]) {
+  grid-area: projection; z-index: 3; align-self: start; justify-self: start;
+  margin: 9px; border: 1px solid #587482; border-radius: 4px;
+}
+.deliveryEdition .mapExpanded #motionMonitor > summary {
+  position: sticky; z-index: 1; top: 0; min-height: 36px; padding-inline: 12px; background: #152b38;
+}
+.deliveryEdition .mapExpanded #motionMonitor .motionPanel {
+  grid-template-areas: "source source" "heading heading" "job job" "plot plot" "metric time" "wire wire" "command command";
+  gap: 6px; margin: 0 12px 12px; padding-top: 9px;
+}
+.deliveryEdition .mapExpanded #motionMonitor[data-mode=moving] .motionPanel {
+  grid-template-areas: "source source" "fleet fleet" "wire wire" "command command";
+}
+.deliveryEdition .mapExpanded #motionMonitor .motionReadout { font-size: 23px; }
+.deliveryEdition .mapExpanded #motionMonitor .motionPlot { height: clamp(65px,10vh,110px); }
+.deliveryEdition .mapExpanded #motionMonitor .motionFleetRow { min-height: 49px; padding: 5px 7px; }
+.deliveryEdition .mapExpanded #motionMonitor .motionFleetRow {
+  grid-template-areas: "unit eta" "line line" "reply reply"; gap: 3px 5px;
+}
+.deliveryEdition .mapExpanded #motionMonitor .motionFleetPlot {
+  width: 100%; height: 33px; border-bottom: 1px solid #425d67;
+  background: repeating-linear-gradient(to right,transparent 0 calc(25% - 1px),#29434f calc(25% - 1px) 25%);
+}
+.deliveryEdition #motionMonitor #fleetWireConsole {
+  grid-area: wire; min-width: 0; margin: 0; color: #d4e3eb; border-block-start: 1px solid #47606f;
+  user-select: text; pointer-events: auto;
+}
+.deliveryEdition #motionMonitor #fleetWireConsole[hidden] { display: none; }
+.deliveryEdition #fleetWireConsole > summary {
+  padding: 7px 1px; color: #ecf5f6; cursor: pointer; font: 650 12px/1.3 system-ui,sans-serif;
+}
+.deliveryEdition #fleetWireConsole .wireEntries {
+  max-height: min(32dvh,260px); overflow: auto; overscroll-behavior: contain;
+  scrollbar-color: #587482 #101e29;
+}
+.deliveryEdition #fleetWireConsole .wireEntry {
+  display: grid; gap: 5px; min-width: 0; margin: 0 0 5px; padding: 6px 8px;
+  background: #0c1722; border: 1px solid #385361; border-radius: 3px;
+}
+.deliveryEdition #fleetWireConsole .wireIdentity {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 6px;
+  overflow-wrap: anywhere; color: #c4d7de; font: 600 12px/1.35 system-ui,sans-serif;
+}
+.deliveryEdition #fleetWireConsole .wireIdentity small { color: #9db7c4; font: 500 11px/1.3 system-ui,sans-serif; }
+.deliveryEdition #fleetWireConsole .wireLine {
+  display: grid; grid-template-columns: max-content minmax(0,1fr); align-items: baseline; gap: 4px;
+  min-width: 0; color: #dcf2ee; font: 500 12px/1.45 ui-monospace,Consolas,monospace;
+}
+.deliveryEdition #fleetWireConsole .wireDirection { color: #90dac9; font: 600 10px/1.35 ui-monospace,Consolas,monospace; }
+.deliveryEdition #fleetWireConsole .wireLine:has([data-wire=reply]) .wireDirection { color: #fac88f; }
+.deliveryEdition #fleetWireConsole .wireLine code { min-width: 0; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+.deliveryEdition #fleetWireConsole .wireTokenProtocol { color: #a9bdcb; }
+.deliveryEdition #fleetWireConsole .wireTokenAddress { color: #a8dbff; }
+.deliveryEdition #fleetWireConsole .wireTokenDecision { color: #9ef3d9; font-weight: 700; }
+.deliveryEdition #fleetWireConsole .wireEntry[data-decision=HOLD] .wireTokenDecision { color: #ffd193; }
+.deliveryEdition #fleetWireConsole .wireEmpty { margin: 0 0 6px; color: #acc0ca; font-size: 11px; }
+@media (min-width: 641px) {
+  .deliveryEdition :is(.mapExpanded,#fleetCameraMonitor) #fleetWireConsole .wireEntries {
+    max-height: none; overflow: visible;
+  }
+}
+@media (max-width: 640px) {
+  .deliveryEdition[data-fleet=true] .mapExpanded #drawing,
+  .deliveryEdition[data-fleet=true] .mapExpanded #drawing:has(> #motionMonitor[open]) {
+    grid-template-columns: minmax(0,1fr) auto; grid-template-rows: auto minmax(0,1fr) auto auto auto auto;
+    grid-template-areas: "toolbar toolbar" "projection projection" "sections sections" "instruments instruments" "inventory inventory" "legend focus";
+  }
+  .deliveryEdition[data-fleet=true] .mapExpanded #drawing > #fleetMapFocus { gap: 3px; padding: 2px 4px; }
+  .deliveryEdition .mapExpanded #fleetMapFocus .fleetMapReadout { display: none; }
+  .deliveryEdition .mapExpanded #fleetMapFocus .fleetFocusCode { min-width: 22px; height: 23px; font-size: 10px; }
+  .deliveryEdition[data-fleet=true] .mapExpanded #fleetMapFocus #fleetEditMapOrder { min-width: 64px; min-height: 40px; }
+  .deliveryEdition .mapExpanded #drawing > .mapLegend { flex-wrap: wrap; align-content: center; gap: 2px 5px; padding: 2px 5px; }
+  .deliveryEdition .mapExpanded .mapLegend > span { gap: 3px; }
+  .deliveryEdition[data-fleet=true] .mapExpanded #drawing > .fleetSectionBar {
+    flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; white-space: nowrap;
+  }
+  .deliveryEdition .mapExpanded #drawing > .fleetSectionBar > :is(button,select,a) { flex: 0 0 auto; }
+  .deliveryEdition[data-fleet=true] .mapExpanded #drawing > #motionMonitor {
+    display: block; max-height: min(24dvh,203px); border-right: 0; border-top: 1px solid #486675;
+  }
+  .deliveryEdition[data-fleet=true] .mapExpanded #drawing > #motionMonitor:not([open]) {
+    grid-area: instruments; justify-self: stretch; margin: 0; border-radius: 0;
+  }
+  .deliveryEdition .mapExpanded #motionMonitor[open] > summary {
+    min-height: 28px; padding: 4px 9px; flex-direction: row; justify-content: space-between;
+  }
+  .deliveryEdition .mapExpanded #motionMonitor .motionPanel,
+  .deliveryEdition .mapExpanded #motionMonitor:has(.commandFeedHistory[open]) .motionPanel {
+    grid-template-columns: minmax(0,1fr) auto minmax(0,1.3fr);
+    grid-template-areas: "source source wire" "heading heading wire" "plot plot wire" "metric time wire" "job job job" "command command command";
+    gap: 3px 5px; margin: 0; padding: 4px 8px; border: 0;
+  }
+  .deliveryEdition .mapExpanded #motionMonitor[data-mode=moving] .motionPanel {
+    grid-template-columns: minmax(0,1fr) minmax(0,1.05fr); grid-template-areas: "source wire" "fleet wire" "command command";
+  }
+  .deliveryEdition .mapExpanded #motionMonitor .motionPlot { height: 48px; }
+  .deliveryEdition .mapExpanded #motionMonitor .motionReadout { font-size: 16px; }
+  .deliveryEdition .mapExpanded #motionMonitor .motionFleetPlot { width: 100%; height: 25px; }
+  .deliveryEdition .mapExpanded #motionMonitor .motionCommand { padding: 2px 0; border: 0; border-top: 1px solid #405b6a; }
+  .deliveryEdition .mapExpanded #motionMonitor #fleetWireConsole { align-self: start; border: 0; border-left: 1px solid #45606e; padding-left: 6px; }
+  .deliveryEdition #fleetWireConsole .wireEntry { padding: 4px; gap: 3px; }
+  .deliveryEdition #fleetWireConsole .wireEntries { max-height: 16dvh; }
+  .deliveryEdition #fleetWireConsole .wireLine { display: block; }
+  .deliveryEdition #fleetWireConsole .wireDirection { margin-right: .5em; }
 }

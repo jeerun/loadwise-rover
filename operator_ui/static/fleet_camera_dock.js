@@ -16,8 +16,12 @@ window.installFleetCameraDock = function installFleetCameraDock() {
   <section id="fleetCameraView" hidden aria-label="Vehicle front camera">
     <header class="cameraViewHead">
       <div><strong id="fleetCameraName"></strong><span>Front camera · Browser simulation</span></div>
+      <button id="fleetCameraRestore" type="button">Restore map</button>
     </header>
-    <div class="cameraPicture"><canvas id="fleetCameraPicture" aria-labelledby="fleetCameraName"></canvas><span class="cameraFallback" role="status"></span></div>
+    <div class="cameraViewBody">
+      <div class="cameraPicture"><canvas id="fleetCameraPicture" aria-labelledby="fleetCameraName"></canvas><span class="cameraFallback" role="status"></span></div>
+      <div id="fleetCameraMonitor"></div>
+    </div>
     <div class="cameraViewBar">
       <button id="fleetCameraBack" type="button" aria-label="Return to factory map" title="Return to factory map">
         <canvas id="fleetCameraMapPreview" width="192" height="108" aria-hidden="true"></canvas>
@@ -55,7 +59,7 @@ window.installFleetCameraDock = function installFleetCameraDock() {
     if (!viewed) {
       opener = trigger;
       for (const el of map.children) {
-        if (el !== dock && !el.inert) { el.inert = true; covered.add(el); }
+        if (el !== dock && el.id !== "motionMonitor" && !el.inert) { el.inert = true; covered.add(el); }
       }
       strip.hidden = true;
       viewer.hidden = false;
@@ -72,6 +76,7 @@ window.installFleetCameraDock = function installFleetCameraDock() {
     picture.dataset.cameraStatus = "pending";
     text(header, names.get(id));
     switches.forEach((button, vehicle) => button.setAttribute("aria-pressed", String(vehicle === id)));
+    document.dispatchEvent(new CustomEvent("loadwise:camera-vehicle", {detail:{vehicle:id}}));
     if (trigger && !switcher.contains(trigger)) back.focus({preventScroll:true});
     refresh();
   }
@@ -84,6 +89,7 @@ window.installFleetCameraDock = function installFleetCameraDock() {
     browse.setAttribute("aria-expanded", "false");
     covered.forEach(el => { el.inert = false; });
     covered.clear();
+    document.dispatchEvent(new CustomEvent("loadwise:camera-vehicle", {detail:{vehicle:null}}));
     if (restoreFocus) {
       const target = opener?.isConnected && desktop.matches ? opener : desktop.matches ? browse : document.getElementById("whole");
       target?.focus({preventScroll:true});
@@ -196,8 +202,13 @@ window.installFleetCameraDock = function installFleetCameraDock() {
   }
   browse.onclick = () => selectCamera(window.fleetVehicleCameraScene?.()?.selected() || document.getElementById("fleetVehicle").value, browse);
   back.onclick = () => { returnToMap(true); refresh(); };
+  dock.querySelector("#fleetCameraRestore").onclick = () => {
+    returnToMap(false);
+    document.getElementById("mapSizeToggle").click();
+    refresh();
+  };
   document.addEventListener("keydown", event => {
-    if (viewed && event.key === "Escape" && !document.querySelector("dialog[open]")) {
+    if (viewed && event.key === "Escape" && !event.defaultPrevented && !event.target.closest("select") && !document.querySelector("dialog[open]")) {
       event.preventDefault();
       event.stopImmediatePropagation();
       returnToMap(true);

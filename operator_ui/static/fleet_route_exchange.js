@@ -1,5 +1,5 @@
 /* Inspect the native exchange belonging to one route grant. The public map already carries the compressed journal. */
-const fleetRouteExchange = (() => {
+const readFleetExchange = (() => {
   let journalUrl, journalPromise;
   let facts, stations;
 
@@ -20,54 +20,59 @@ const fleetRouteExchange = (() => {
     return journalPromise;
   }
 
-  return function addExchange(parent, order, vehicleKind) {
-    const details = document.createElement("details");
-    details.className = "nativeExchange";
-    const summary = document.createElement("summary");
-    summary.textContent = "Native exchange";
-    const body = document.createElement("div");
-    details.append(summary, body);
-    parent.append(details);
-    details.addEventListener("toggle", async () => {
-      if (!details.open || body.childElementCount) return;
-      const status = document.createElement("p");
-      status.setAttribute("role", "status");
-      status.textContent = "Reading exchange…";
-      body.append(status);
-      try {
-        facts ??= JSON.parse(document.getElementById("controlRoomFacts").textContent);
-        stations ??= new Map(JSON.parse(document.getElementById("deliveryCatalog").textContent).stations.map(s => [s.id, s.node]));
-        let request, reply;
-        if (order.mode === "RECORDED_QNX" && order.run_id === facts.route_run) {
-          const url = document.getElementById("wireDownload")?.href;
-          if (!url?.startsWith("blob:")) throw new Error("No local journal");
-          const journal = await loadJournal(url);
-          // This run's registered protocol uses contiguous one-based sequences.
-          const entry = journal[order.seq - 1];
-          request = entry?.request;
-          reply = entry?.command;
-        } else if (order.mode === "LIVE_QNX") {
-          request = order.route_evidence?.request;
-          reply = order.route_evidence?.reply;
-        }
-        if (!matchesFleetExchange(order, request, reply, vehicleKind, stations, facts.route_site_sha256)) {
-          throw new Error("Exchange identity differs");
-        }
-        body.replaceChildren();
-        for (const [key, label, value] of [["request", "Host request", request], ["reply", "QNX reply", reply]]) {
-          const heading = document.createElement("small");
-          heading.textContent = label;
-          const line = document.createElement("pre");
-          line.dataset.wire = key;
-          line.textContent = value;
-          body.append(heading, line);
-        }
-      } catch {
-        status.textContent = "Verified exchange unavailable for this order.";
-      }
-    });
+  return async function readExchange(order, vehicleKind) {
+    facts ??= JSON.parse(document.getElementById("controlRoomFacts").textContent);
+    stations ??= new Map(JSON.parse(document.getElementById("deliveryCatalog").textContent).stations.map(s => [s.id, s.node]));
+    let request, reply;
+    if (order.mode === "RECORDED_QNX" && order.run_id === facts.route_run) {
+      const url = document.getElementById("wireDownload")?.href;
+      if (!url?.startsWith("blob:")) throw new Error("No local journal");
+      const journal = await loadJournal(url);
+      // This run's registered protocol uses contiguous one-based sequences.
+      const entry = journal[order.seq - 1];
+      request = entry?.request;
+      reply = entry?.command;
+    } else if (order.mode === "LIVE_QNX") {
+      request = order.route_evidence?.request;
+      reply = order.route_evidence?.reply;
+    }
+    if (!matchesFleetExchange(order, request, reply, vehicleKind, stations, facts.route_site_sha256)) {
+      throw new Error("Exchange identity differs");
+    }
+    return {request, reply};
   };
 })();
+
+function fleetRouteExchange(parent, order, vehicleKind) {
+  const details = document.createElement("details");
+  details.className = "nativeExchange";
+  const summary = document.createElement("summary");
+  summary.textContent = "Native exchange";
+  const body = document.createElement("div");
+  details.append(summary, body);
+  parent.append(details);
+  details.addEventListener("toggle", async () => {
+    if (!details.open || body.childElementCount) return;
+    const status = document.createElement("p");
+    status.setAttribute("role", "status");
+    status.textContent = "Reading exchange…";
+    body.append(status);
+    try {
+      const {request, reply} = await readFleetExchange(order, vehicleKind);
+      body.replaceChildren();
+      for (const [key, label, value] of [["request", "Host request", request], ["reply", "QNX reply", reply]]) {
+        const heading = document.createElement("small");
+        heading.textContent = label;
+        const line = document.createElement("pre");
+        line.dataset.wire = key;
+        line.textContent = value;
+        body.append(heading, line);
+      }
+    } catch {
+      status.textContent = "Verified exchange unavailable for this order.";
+    }
+  });
+}
 
 function matchesFleetExchange(order, request, reply, kind, stations, siteHash) {
   if (typeof request !== "string" || typeof reply !== "string" || !kind || !stations.has(order.from) || !stations.has(order.to)) return false;

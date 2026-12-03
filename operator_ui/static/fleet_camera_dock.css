@@ -52,6 +52,41 @@
     inset: 0; z-index: 9; max-width: none; background: #101b24; pointer-events: auto;
   }
   #fleetCameraView:not([hidden]) { display: grid; height: 100%; grid-template-rows: auto minmax(0,1fr) auto; }
+  #fleetCameras .cameraViewBody {
+    position: relative; display: grid; grid-template-columns: minmax(0,1fr);
+    min-height: 0; min-width: 0;
+  }
+  #fleetCameras .cameraViewBody:has(#motionMonitor[open]) {
+    grid-template-columns: minmax(0,1fr) clamp(190px,23%,290px);
+  }
+  #fleetCameraMonitor {
+    position: absolute; inset: 8px 8px auto auto; z-index: 1; max-width: 75%;
+  }
+  #fleetCameraMonitor:has(#motionMonitor[open]) {
+    position: static; max-width: none; min-width: 0; min-height: 0;
+    overflow: auto; overscroll-behavior: contain; scrollbar-color: #567483 #10202c;
+    background: #10202c; border-inline-start: 1px solid #425c6a;
+  }
+  .deliveryEdition[data-fleet=true] #map #fleetCameraMonitor > #motionMonitor {
+    position: static; width: auto; max-width: none; margin: 0; pointer-events: auto;
+  }
+  .deliveryEdition[data-fleet=true] #map #fleetCameraMonitor > #motionMonitor[open] {
+    border: 0; border-radius: 0; box-shadow: none; background: transparent;
+  }
+  #fleetCameraMonitor #motionMonitor > summary {
+    position: sticky; top: 0; z-index: 1; background: #142733;
+  }
+  #fleetCameraMonitor #motionMonitor[open] > summary { min-height: 36px; }
+  #fleetCameraMonitor #motionMonitor .commandFeedList { max-height: none; overflow: visible; }
+  #fleetCameraRestore { display: none; }
+  .mapExpanded #fleetCameras #fleetCameraRestore {
+    display: inline-flex; align-items: center; min-height: 34px; padding: 4px 10px;
+    border: 1px solid #75a3ae; background: #203b49; color: #e4fbf9;
+    font-weight: 650; white-space: nowrap;
+  }
+  .mapExpanded #fleetCameras .cameraViewBody:has(#motionMonitor[open]) {
+    grid-template-columns: minmax(0,1fr) clamp(265px,26vw,398px);
+  }
   #fleetCameras .cameraViewHead {
     position: static; display: flex; align-items: center; justify-content: space-between; gap: 12px; height: auto;
     margin: 0; padding: 9px 12px; background: #152330; color: #edf5f6; border: 0; border-bottom: 1px solid #394e5e;

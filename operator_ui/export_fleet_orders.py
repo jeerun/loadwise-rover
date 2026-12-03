@@ -76,7 +76,8 @@ def operator_map_edits():
     }
 """
     fleet_ready = "  window.squareFleetInspection=info;"
-    camera_scene = """  window.fleetVehicleCameraScene = () => ({
+    camera_scene = """  window.fleetTelemetrySnapshot = () => ({...model.snapshot(), selected, paused});
+  window.fleetVehicleCameraScene = () => ({
     T, world, reg, stage, rigs, trails, actors: model.actors,
     active: () => active, paused: () => paused, selected: () => selected, clock: () => model.time
   });
@@ -123,7 +124,7 @@ def render():
                        for name in ("fleet_shift_log.js", "rack_slot_desk.js", "factory_shelf_directory.js",
                                     "factory_berth_release.js", "factory_conveyor_control.js", "factory_rail_control.js",
                                     "factory_controls.js", "fleet_map_navigation.js", "fleet_route_exchange.js",
-                                    "fleet_command_feed.js", "fleet_motion_monitor.js",
+                                    "fleet_command_feed.js", "fleet_wire_console.js", "fleet_motion_monitor.js",
                                     "fleet_vehicle_cameras.js", "fleet_camera_dock.js",
                                     "pallet_orders.js", "fleet_control_room.js"))
     facts = json.dumps(control_room_facts(data), separators=(",", ":"), allow_nan=False).replace("<", "\\u003c")
