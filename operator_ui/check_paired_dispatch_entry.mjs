@@ -16,10 +16,13 @@ const journal = JSON.parse(gunzipSync(await readFile(native + "wire.json.gz")));
 const scenario = "submission/Run-Forklifts.html";
 const publicScript = "submission/paired-dispatch.js";
 const map = "submission/Fleet-Orders.html";
+const driveMap = "Fleet-Orders.html?drive=curves";
+const site = await json("sim/factory_square.json");
 const sourceHashes = {};
 for (const [publicPath, local] of [[scenario,"operator_ui/static/paired_dispatch.html"],
   [publicScript,"operator_ui/static/paired_dispatch.js"],
-  ["submission/paired-optics.min.js","operator_ui/static/paired-optics.min.js"]]) {
+  ["submission/paired-optics.min.js","operator_ui/static/paired-optics.min.js"],
+  ["submission/forklift-drive.min.js","operator_ui/static/forklift-drive.min.js"]]) {
   sourceHashes[publicPath] = sha((await readFile(local, "utf8")).replaceAll("\r\n","\n"));
 }
 const mapDigest = sha(await readFile(map));
@@ -28,16 +31,31 @@ const image = "paired-map.jpg";
 const cameraImage = "paired-cameras.jpg";
 const phoneImage = "paired-cameras-phone.jpg";
 
-function onPath(xy, path) {
+function onPath(xy, route, turns) {
   assert.ok(xy.length === 2 && xy.every(Number.isFinite));
-  return path.slice(1).some(([x,y],i) => {
+  const path=route.xy_m;
+  if(path.slice(1).some(([x,y],i) => {
     const [x0,y0] = path[i], dx = x-x0, dy = y-y0;
     const t = Math.min(1,Math.max(0,((xy[0]-x0)*dx+(xy[1]-y0)*dy)/(dx*dx+dy*dy)));
     return Math.hypot(xy[0]-x0-t*dx,xy[1]-y0-t*dy) < 1e-6;
+  })) return true;
+  // A truck rounds a junction inside the two admitted corridors. The independent
+  // curved-travel test checks the exact spiral, swept volume and steering rate.
+  const width=edge=>site.edges.find(e=>e.id===edge).width_m;
+  const spec=site.vehicles.forklift;
+  return turns.some(turn=>{
+    const i=route.waypoints.indexOf(turn.waypoint);
+    if(i<1 || i>=path.length-1)return false;
+    const [x,y]=path[i],e=[x-path[i-1][0],y-path[i-1][1]],f=[path[i+1][0]-x,path[i+1][1]-y];
+    const u=-((xy[0]-x)*e[0]+(xy[1]-y)*e[1])/Math.hypot(...e);
+    const w=((xy[0]-x)*f[0]+(xy[1]-y)*f[1])/Math.hypot(...f);
+    const corridor=Math.min(width(route.edge_ids[i-1]),width(route.edge_ids[i]))/2 - spec.width_m/2 - spec.margin_m;
+    return Math.abs(e[0]*f[0]+e[1]*f[1])<1e-8 && Math.min(u,w)>=-1e-6 &&
+      Math.max(u,w)<=turn.trim_m+1e-6 && Math.min(u,w)<=corridor+1e-6;
   });
 }
 
-function verifyLenses(view, narrow) {
+function verifyLenses(view, narrow, turns) {
   assert.deepEqual(view.viewport, narrow ? [390,844] : [1440,900]);
   assert.equal(view.input,narrow ? "touch" : "mouse");
   assert.equal(view.close,narrow ? "button" : "Escape");
@@ -51,12 +69,12 @@ function verifyLenses(view, narrow) {
     assert.equal(new Set(sample.lenses.map(c=>c.pixels)).size,2,"Distinct front-camera pixels");
   }
   for (const [,id,,,seq] of expected) {
-    const path=routes.cases.find(c=>c.seq===seq).xy_m;
+    const path=routes.cases.find(c=>c.seq===seq);
     const a=first.lenses.find(c=>c.vehicle===id), b=last.lenses.find(c=>c.vehicle===id);
     for(const c of [a,b]) {
       assert.ok(c.visible && c.status==="ready" && c.frame>=1);
       assert.ok(c.colors>=8 && c.width>=(narrow?160:500) && c.height>=(narrow?90:220));
-      assert.ok(c.xy.every(Number.isFinite) && onPath(c.xy,path));
+      assert.ok(c.xy.every(Number.isFinite) && onPath(c.xy,path,turns[id]));
       assert.ok(c.eye.length===3 && c.eye.every(Number.isFinite) && c.eye[2]>0);
       assert.ok(Math.abs(Math.hypot(...c.forward)-1)<1e-6);
     }
@@ -66,14 +84,15 @@ function verifyLenses(view, narrow) {
 }
 
 async function verify(r, jpg, splitJpg, phoneJpg) {
-  assert.equal(r.schema,"loadwise-paired-shift-entry/2");
+  assert.equal(r.schema,"loadwise-paired-shift-entry/3");
   assert.deepEqual(r.served,sourceHashes);
   assert.equal(r.map_application_sha256,mapDigest);
+  assert.match(r.driving_application_sha256,/^[0-9a-f]{64}$/);
   assert.equal(r.native_run,routes.run_id);
   assert.equal(r.native_wire_sha256,sha(await readFile(native+"wire.json.gz")));
   assert.deepEqual(r.viewport,[1440,900]);
-  assert.deepEqual(r.entry, {frame:"Fleet-Orders.html",study:"Twin-Mobile-Pick.html?case=offset",new_shift:"Fleet-Orders.html",
-    expanded:true,scope:"browser kinematics",rate:4,source:"moving"});
+  assert.deepEqual(r.entry, {frame:driveMap,study:"Twin-Mobile-Pick.html?case=offset",new_shift:driveMap,
+    expanded:true,scope:"browser kinematics",model:"forklift-corner/1",rate:1,source:"moving"});
   assert.deepEqual(r.final.orders.map(o=>[o.order,o.vehicle,o.from,o.to,o.seq]),expected);
   const moving = r.samples;
   assert.equal(moving.length,2);
@@ -90,7 +109,7 @@ async function verify(r, jpg, splitJpg, phoneJpg) {
     for (const s of moving) {
       const v = s.trucks.find(v=>v.id===id);
       assert.deepEqual([v.state,v.seq,v.cargo],["Moving",seq,33]);
-      assert.ok(onPath(v.xy,canonical.xy_m),id+" is on its admitted route");
+      assert.ok(onPath(v.xy,canonical,r.turns[id]),id+" is on its admitted route");
       assert.ok(Number.isFinite(v.eta_s) && v.eta_s > 0);
     }
     const a = moving[0].trucks[i], b = moving[1].trucks[i];
@@ -99,15 +118,15 @@ async function verify(r, jpg, splitJpg, phoneJpg) {
     assert.ok(tile.order===order && tile.seq===seq && tile.n_points>=2);
     const preview = r.cameras.find(v=>v.id===id);
     assert.equal(preview.status,"ready");
-    assert.ok(preview.frame>0 && onPath(preview.xy,canonical.xy_m));
+    assert.ok(preview.frame>0 && onPath(preview.xy,canonical,r.turns[id]));
   }
   assert.deepEqual(r.ready,[1,2]);
   assert.deepEqual(r.after_first, {inventory:[1],still_loaded:[2],ready:[2]});
   assert.deepEqual(r.trusted_places,[1,2]);
   assert.deepEqual(r.final.inventory,expected.map(([order,vehicle,,station])=>({order,vehicle,station,mass_kg:33})));
   assert.equal(r.final.orders[0].placed_at <= r.final.orders[1].placement_started_at,true);
-  verifyLenses(r.split,false);
-  verifyLenses(r.narrow_split,true);
+  verifyLenses(r.split,false,r.turns);
+  verifyLenses(r.narrow_split,true,r.turns);
   assert.equal(r.screenshot_sha256,sha(jpg));
   assert.equal(r.camera_screenshot_sha256,sha(splitJpg));
   assert.equal(r.phone_screenshot_sha256,sha(phoneJpg));
@@ -145,11 +164,14 @@ if (python==="--check") {
       return {time_s:s.time_s,trucks:["forklift","forklift-2"].map(id=>{const v=s.vehicles.find(a=>a.id===id);
         return {id,xy:v.xy,seq:v.seq,cargo:v.cargo_aboard?.mass_kg,state:v.state,eta_s:v.eta_remaining_s};})};
     });
-    const r={schema:"loadwise-paired-shift-entry/2",browser:info.product,viewport:[1440,900],served,
+    const staged=JSON.parse(await required("manifest.json"));
+    const r={schema:"loadwise-paired-shift-entry/3",browser:info.product,viewport:[1440,900],served,
+      driving_application_sha256:staged.forklift_driving_application_sha256,
       map_application_sha256:mapDigest,native_run:routes.run_id,native_wire_sha256:sha(await readFile(native+"wire.json.gz"))};
     r.entry=await inside(()=>({frame:window.frameElement.getAttribute("src"),study:document.getElementById("deliveryLiftLink").getAttribute("href"),
       new_shift:parent.document.querySelector("header a").getAttribute("href"),expanded:!!document.querySelector(".mapExpanded"),
-      scope:squareFleetInspection().physical_motion_source,rate:squareFleetInspection().rate,source:document.getElementById("motionSource").value}));
+      scope:squareFleetInspection().physical_motion_source,model:document.documentElement.dataset.driveEdition,
+      rate:squareFleetInspection().rate,source:document.getElementById("motionSource").value}));
     await inside(()=>{window.placeInputs=[];document.addEventListener("click",e=>{
       const button=e.target.closest("[data-handoff-order]"); if(button&&e.isTrusted)placeInputs.push(Number(button.dataset.handoffOrder));
     },true);});
@@ -158,6 +180,7 @@ if (python==="--check") {
     },"both trucks travelling after "+after);
     const a=await moving(0), b=await moving(a.time_s+2);
     r.samples=[a,b];
+    r.turns=await inside(()=>Object.fromEntries(squareFleetInspection().vehicles.filter(v=>v.kind==="forklift").map(v=>[v.id,v.turn_motion.turns])));
     r.wire=await until(()=>inside(()=>{
       const articles=[...document.querySelectorAll("#fleetWireConsole .wireEntry")];
       const pairs=articles.map(n=>[n.dataset.vehicle,[...n.querySelectorAll("code")].map(c=>c.textContent)]);

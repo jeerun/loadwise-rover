@@ -2,7 +2,7 @@
 
 **Run two forklifts.** Follow a loaded truck around the corner with the factory map and both arrival estimates in view. Select **Forklift 02** to follow the other pallet, **Expand camera** for a closer look, or **Two front cameras** to compare what each truck sees. You decide which pallet to unload first. Each truck moves in the browser using its own recorded QNX route admission. [Start the simulation](https://jeerun.github.io/loadwise-rover/submission/Run-Forklifts.html)
 
-The 16-second screen recording follows both vehicles at 1× speed and returns to the dispatch map. [Watch the browser run](results/endurance-review/twin-mobile-pick/paired-optics/LoadWise-factory-run.mp4) · [Capture details](results/endurance-review/twin-mobile-pick/paired-optics/factory-run-capture.json)
+In the exterior view, watch the front and rear wheels steer as the truck slows and arcs around the loading bay. The apron reflects the moving load. The film follows a complete corner at normal simulation speed. [Watch the browser run](results/endurance-review/twin-mobile-pick/curved-travel/LoadWise-factory-run.mp4) · [Inspect its trajectory](results/endurance-review/twin-mobile-pick/curved-travel/turns.json)
 
 **Watch a 120 kg carrier brake.** At a shipping crossing, the native command drops to zero while the carrier still rolls. Pause or scrub the recorded Isaac camera to compare the command, host speed and native request/reply at the frame on screen. [Open the crossing camera](https://jeerun.github.io/loadwise-rover/?view=motion)
 

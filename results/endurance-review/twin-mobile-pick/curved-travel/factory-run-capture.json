@@ -1,0 +1,3717 @@
+{
+  "schema": "loadwise-forklift-turn-film/1",
+  "file": "LoadWise-factory-run.mp4",
+  "manifest_sha256": "581888bbe2084046bde2aa9d5526b9eba49cde14f28ee18063457a0e3d46c1f8",
+  "source_document": "submission/Run-Forklifts.html",
+  "sha256": "f697c08023b30c7c8e61d7c391cc6fd953f1a17b0b3fb78a4e969f5659436608",
+  "bytes": 15150164,
+  "poster": "factory-run-poster.jpg",
+  "poster_sha256": "c416934a504943a067ec9cfaa58c1b11886f608af23b4362c02ae5dd8c551642",
+  "native_run": "square-dispatch-4f26b7cb870805aa",
+  "route_evidence": {
+    "path": "results/endurance-v2/square-dispatch/wire.json.gz",
+    "sha256": "3231d8a24ec4d365f04b7ed45673026bbadcfe11ec484b495a56b4e1b98b97bc",
+    "sequences": [
+      99,
+      65
+    ]
+  },
+  "browser": "Chrome/158.0.8127.108",
+  "codec": "h264",
+  "dimensions": [
+    1600,
+    900
+  ],
+  "duration_s": 16.345,
+  "actual_frames": 1201,
+  "frame_rate": "Variable rate; retains Chrome compositor timestamps rounded to milliseconds",
+  "mean_compositor_fps": 73.38928943690328,
+  "interval_p50_ms": 14,
+  "interval_p95_ms": 22,
+  "time_basis": "Browser fleet at 1x throughout the film; native QNX route decisions were recorded separately",
+  "samples": [
+    {
+      "view": "turn",
+      "seek_s": 2.6966440132139926,
+      "source_frame_ms": 2706,
+      "source_jpeg_sha256": "f58f7e7ac2864f573bcb1544c13c02c0a493e232540158ee1c4cfe9fa5577ee0",
+      "decoded_jpeg_sha256": "120a69e2f453f9309fea5f78fa5aa649f833753558783e5a07b2480cf607524a"
+    },
+    {
+      "view": "poster",
+      "seek_s": 6.009814023971558,
+      "source_frame_ms": 6013,
+      "source_jpeg_sha256": "a7c7dbd19cf6393e7c449b302986e33f6025df5e6e7bbcba1330e3840e373191",
+      "decoded_jpeg_sha256": "c416934a504943a067ec9cfaa58c1b11886f608af23b4362c02ae5dd8c551642"
+    },
+    {
+      "view": "fronts",
+      "seek_s": 10.647042989730835,
+      "source_frame_ms": 10653,
+      "source_jpeg_sha256": "759c3fd6b34024c3098389858f5ff504aa721b6bf37c0cd55884cf177947ea91",
+      "decoded_jpeg_sha256": "c64f73b868b5e1c31f34224d89403672729f175eee57fa69aa796b7ff3a71c52"
+    },
+    {
+      "view": "map",
+      "seek_s": 14.421408891677856,
+      "source_frame_ms": 14435,
+      "source_jpeg_sha256": "198eef99553dc6925560f2701a18d26b2ab804c4884cf81ba0ce165be447c68e",
+      "decoded_jpeg_sha256": "4d5a518de612f172297e8f888de7771a04e2220985a260ccc2105ed3dd879dc1"
+    }
+  ],
+  "marks": [
+    {
+      "name": "Forklift 01 • exterior tracking",
+      "s": {
+        "t": 8.259699999999976,
+        "rate": 1,
+        "rows": [
+          {
+            "seq": 99,
+            "id": 1
+          },
+          {
+            "seq": 65,
+            "id": 2
+          }
+        ],
+        "trucks": [
+          {
+            "id": "forklift",
+            "xy": [
+              49.5,
+              13.094732448275884
+            ],
+            "state": "Moving"
+          },
+          {
+            "id": "forklift-2",
+            "xy": [
+              36.67701438633421,
+              13.939163044060049
+            ],
+            "state": "Moving"
+          }
+        ],
+        "inventory": []
+      },
+      "video_s": 0.07634401321411133
+    },
+    {
+      "name": "Forklift 02 • exterior tracking",
+      "s": {
+        "t": 13.404699999999945,
+        "rate": 1,
+        "rows": [
+          {
+            "seq": 99,
+            "id": 1
+          },
+          {
+            "seq": 65,
+            "id": 2
+          }
+        ],
+        "trucks": [
+          {
+            "id": "forklift",
+            "xy": [
+              51.24149837508148,
+              10.85
+            ],
+            "state": "Moving"
+          },
+          {
+            "id": "forklift-2",
+            "xy": [
+              40.52049518324083,
+              13.8
+            ],
+            "state": "Moving"
+          }
+        ],
+        "inventory": []
+      },
+      "video_s": 5.259814023971558
+    },
+    {
+      "name": "Independent front cameras above the map",
+      "s": {
+        "t": 17.893299999999964,
+        "rate": 1,
+        "rows": [
+          {
+            "seq": 99,
+            "id": 1
+          },
+          {
+            "seq": 65,
+            "id": 2
+          }
+        ],
+        "trucks": [
+          {
+            "id": "forklift",
+            "xy": [
+              55.41589637508149,
+              10.85
+            ],
+            "state": "Moving"
+          },
+          {
+            "id": "forklift-2",
+            "xy": [
+              44.69489318324086,
+              13.8
+            ],
+            "state": "Moving"
+          }
+        ],
+        "inventory": []
+      },
+      "video_s": 9.897042989730835
+    },
+    {
+      "name": "Factory map • routes and handling status",
+      "s": {
+        "t": 21.4176,
+        "rate": 1,
+        "rows": [
+          {
+            "seq": 99,
+            "id": 1
+          },
+          {
+            "seq": 65,
+            "id": 2
+          }
+        ],
+        "trucks": [
+          {
+            "id": "forklift",
+            "xy": [
+              57.299396040712416,
+              10.082083499579163
+            ],
+            "state": "Moving"
+          },
+          {
+            "id": "forklift-2",
+            "xy": [
+              47.97249218324089,
+              13.8
+            ],
+            "state": "Moving"
+          }
+        ],
+        "inventory": []
+      },
+      "video_s": 13.421408891677856
+    }
+  ],
+  "turn_track": [
+    {
+      "frame": 155,
+      "elapsed_s": 8.190299999999976,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.5,
+        13.159274448275884
+      ],
+      "heading_rad": -1.5707963267948966,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 156,
+      "elapsed_s": 8.232099999999974,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.5,
+        13.120400448275886
+      ],
+      "heading_rad": -1.5707963267948966,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 157,
+      "elapsed_s": 8.259699999999976,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.5,
+        13.094732448275884
+      ],
+      "heading_rad": -1.5707963267948966,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 158,
+      "elapsed_s": 8.387199999999975,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.5,
+        12.976157448275885
+      ],
+      "heading_rad": -1.5707963267948966,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 159,
+      "elapsed_s": 8.429799999999977,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.5,
+        12.936539448275884
+      ],
+      "heading_rad": -1.5707963267948966,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 160,
+      "elapsed_s": 8.464599999999976,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.5,
+        12.904175448275884
+      ],
+      "heading_rad": -1.5707963267948966,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 161,
+      "elapsed_s": 8.511999999999974,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.5,
+        12.860093448275887
+      ],
+      "heading_rad": -1.5707963267948966,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 162,
+      "elapsed_s": 8.546599999999977,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.5,
+        12.827915448275883
+      ],
+      "heading_rad": -1.5707963267948966,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 163,
+      "elapsed_s": 8.619899999999976,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.5,
+        12.759746448275884
+      ],
+      "heading_rad": -1.5707963267948966,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 164,
+      "elapsed_s": 8.665899999999974,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.5,
+        12.716966448275887
+      ],
+      "heading_rad": -1.5707963267948966,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 165,
+      "elapsed_s": 8.694099999999974,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.5,
+        12.690740448275886
+      ],
+      "heading_rad": -1.5707963267948966,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 166,
+      "elapsed_s": 8.734799999999975,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.5,
+        12.652889448275886
+      ],
+      "heading_rad": -1.5707963267948966,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 167,
+      "elapsed_s": 8.769399999999973,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.5,
+        12.620711448275888
+      ],
+      "heading_rad": -1.5707963267948966,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 168,
+      "elapsed_s": 8.803899999999972,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.5,
+        12.588626448275887
+      ],
+      "heading_rad": -1.5707963267948966,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 169,
+      "elapsed_s": 8.845899999999972,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.5,
+        12.549566448275888
+      ],
+      "heading_rad": -1.5707963267948966,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 170,
+      "elapsed_s": 8.880999999999968,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.5,
+        12.516923448275891
+      ],
+      "heading_rad": -1.5707963267948966,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 171,
+      "elapsed_s": 8.908399999999972,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.5,
+        12.491441448275888
+      ],
+      "heading_rad": -1.5707963267948966,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 172,
+      "elapsed_s": 8.942899999999971,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.5,
+        12.459356448275889
+      ],
+      "heading_rad": -1.5707963267948966,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 173,
+      "elapsed_s": 8.977699999999972,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.5,
+        12.426992448275888
+      ],
+      "heading_rad": -1.5707963267948966,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 174,
+      "elapsed_s": 9.026099999999973,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.5,
+        12.381980448275886
+      ],
+      "heading_rad": -1.5707963267948966,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 175,
+      "elapsed_s": 9.06069999999997,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.5,
+        12.34980244827589
+      ],
+      "heading_rad": -1.5707963267948966,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 176,
+      "elapsed_s": 9.09549999999997,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.5,
+        12.31743844827589
+      ],
+      "heading_rad": -1.5707963267948966,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 177,
+      "elapsed_s": 9.13719999999997,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.5,
+        12.27865744827589
+      ],
+      "heading_rad": -1.5707963267948966,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 178,
+      "elapsed_s": 9.172799999999972,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.5,
+        12.245549448275888
+      ],
+      "heading_rad": -1.5707963267948966,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 179,
+      "elapsed_s": 9.20839999999997,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.5,
+        12.21244144827589
+      ],
+      "heading_rad": -1.5707963267948966,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 180,
+      "elapsed_s": 9.244299999999972,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.5,
+        12.179054448275888
+      ],
+      "heading_rad": -1.5707963267948966,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 181,
+      "elapsed_s": 9.291599999999972,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.5,
+        12.135065448275888
+      ],
+      "heading_rad": -1.5707963267948966,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 182,
+      "elapsed_s": 9.325199999999972,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.5,
+        12.103817448275887
+      ],
+      "heading_rad": -1.5707963267948966,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 183,
+      "elapsed_s": 9.358499999999971,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.5,
+        12.072848448275888
+      ],
+      "heading_rad": -1.5707963267948966,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 184,
+      "elapsed_s": 9.400199999999971,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.5,
+        12.034479684608629
+      ],
+      "heading_rad": -1.5707963267948966,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 185,
+      "elapsed_s": 9.44499999999997,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.5,
+        11.994734522063387
+      ],
+      "heading_rad": -1.5707963267948966,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 186,
+      "elapsed_s": 9.485799999999974,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.5,
+        11.959900101945395
+      ],
+      "heading_rad": -1.5707963267948966,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 187,
+      "elapsed_s": 9.531799999999974,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.5,
+        11.922183192831978
+      ],
+      "heading_rad": -1.5707963267948966,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 188,
+      "elapsed_s": 9.56649999999997,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.5,
+        11.894823637535556
+      ],
+      "heading_rad": -1.5707963267948966,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 189,
+      "elapsed_s": 9.608299999999973,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.5,
+        11.863113120610752
+      ],
+      "heading_rad": -1.5707963267948966,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 190,
+      "elapsed_s": 9.641799999999975,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.5,
+        11.8386829840825
+      ],
+      "heading_rad": -1.5707963267948966,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 191,
+      "elapsed_s": 9.682699999999974,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.5,
+        11.810043094183833
+      ],
+      "heading_rad": -1.5707963267948966,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 192,
+      "elapsed_s": 9.716199999999974,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.5,
+        11.787557029655582
+      ],
+      "heading_rad": -1.5707963267948966,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 193,
+      "elapsed_s": 9.743899999999975,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.5,
+        11.76962521840685
+      ],
+      "heading_rad": -1.5707963267948966,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 194,
+      "elapsed_s": 9.777499999999975,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.5,
+        11.748677271297918
+      ],
+      "heading_rad": -1.5707963267948966,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 195,
+      "elapsed_s": 9.812899999999976,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.5,
+        11.727559726736722
+      ],
+      "heading_rad": -1.5707963267948966,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 196,
+      "elapsed_s": 9.854699999999974,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.50000313182499,
+        11.703503523148797
+      ],
+      "heading_rad": -1.5702718873385775,
+      "phase": "entry",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 197,
+      "elapsed_s": 9.896699999999974,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.50004047535176,
+        11.679376394610642
+      ],
+      "heading_rad": -1.5679081465740912,
+      "phase": "entry",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 198,
+      "elapsed_s": 9.931199999999976,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.50012893790724,
+        11.659557860282947
+      ],
+      "heading_rad": -1.5645433773746917,
+      "phase": "entry",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 199,
+      "elapsed_s": 9.971399999999976,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.50033394840503,
+        11.636465658038066
+      ],
+      "heading_rad": -1.559003457432885,
+      "phase": "entry",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 200,
+      "elapsed_s": 10.004599999999975,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.50061312164236,
+        11.61739578099909
+      ],
+      "heading_rad": -1.553114196245944,
+      "phase": "entry",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 201,
+      "elapsed_s": 10.040099999999974,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.501048992640456,
+        11.597007291424468
+      ],
+      "heading_rad": -1.5455018778966902,
+      "phase": "entry",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 202,
+      "elapsed_s": 10.075799999999974,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.50165784394937,
+        11.576508312333823
+      ],
+      "heading_rad": -1.536476073246877,
+      "phase": "entry",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 203,
+      "elapsed_s": 10.117499999999971,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.50262308855848,
+        11.552573091730565
+      ],
+      "heading_rad": -1.524192964874407,
+      "phase": "entry",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 204,
+      "elapsed_s": 10.151599999999974,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.50364551380242,
+        11.533010940465275
+      ],
+      "heading_rad": -1.5127547506290664,
+      "phase": "entry",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 205,
+      "elapsed_s": 10.192199999999973,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.50517253251309,
+        11.50973828560651
+      ],
+      "heading_rad": -1.4975008874979066,
+      "phase": "entry",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 206,
+      "elapsed_s": 10.226899999999972,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.50677366067299,
+        11.489869234861544
+      ],
+      "heading_rad": -1.4830547967038308,
+      "phase": "entry",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 207,
+      "elapsed_s": 10.272899999999971,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.5093624690214,
+        11.463571857962426
+      ],
+      "heading_rad": -1.461902682869338,
+      "phase": "entry",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 208,
+      "elapsed_s": 10.30649999999997,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.51162016560761,
+        11.444402853130432
+      ],
+      "heading_rad": -1.4450102784930443,
+      "phase": "entry",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 209,
+      "elapsed_s": 10.34219999999997,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.51438666539049,
+        11.424082539479599
+      ],
+      "heading_rad": -1.425728073843231,
+      "phase": "entry",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 210,
+      "elapsed_s": 10.384499999999969,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.518191228971915,
+        11.400083348802033
+      ],
+      "heading_rad": -1.401102003627907,
+      "phase": "entry",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 211,
+      "elapsed_s": 10.419299999999971,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.52177878152483,
+        11.380417211045636
+      ],
+      "heading_rad": -1.3793954990953146,
+      "phase": "entry",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 212,
+      "elapsed_s": 10.46109999999997,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.52667010595862,
+        11.35690919090066
+      ],
+      "heading_rad": -1.3515962397294279,
+      "phase": "entry",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 213,
+      "elapsed_s": 10.488799999999971,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.53028008054067,
+        11.341411907500937
+      ],
+      "heading_rad": -1.3321361714157065,
+      "phase": "entry",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 214,
+      "elapsed_s": 10.528299999999971,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.53596208758298,
+        11.319444641899187
+      ],
+      "heading_rad": -1.3029549603886021,
+      "phase": "entry",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 215,
+      "elapsed_s": 10.561999999999967,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.541327811759444,
+        11.300844501525752
+      ],
+      "heading_rad": -1.2767284265875212,
+      "phase": "entry",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 216,
+      "elapsed_s": 10.59459999999997,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.54699132337764,
+        11.282994715627648
+      ],
+      "heading_rad": -1.2501925017532363,
+      "phase": "entry",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 217,
+      "elapsed_s": 10.629199999999967,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.55352961400536,
+        11.26422545710727
+      ],
+      "heading_rad": -1.2207748648937558,
+      "phase": "entry",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 218,
+      "elapsed_s": 10.663699999999967,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.56060776127444,
+        11.245714604970074
+      ],
+      "heading_rad": -1.1901567868708276,
+      "phase": "entry",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 219,
+      "elapsed_s": 10.703699999999964,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.56953526544871,
+        11.224542947281863
+      ],
+      "heading_rad": -1.1530507032295831,
+      "phase": "entry",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 220,
+      "elapsed_s": 10.744899999999966,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.57956071427391,
+        11.203105293826493
+      ],
+      "heading_rad": -1.1136359298997558,
+      "phase": "core",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 221,
+      "elapsed_s": 10.777599999999968,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.58811480715829,
+        11.18638212507368
+      ],
+      "heading_rad": -1.0823280634761216,
+      "phase": "core",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 222,
+      "elapsed_s": 10.813599999999969,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.598132357147804,
+        11.16829106779213
+      ],
+      "heading_rad": -1.0478606875968923,
+      "phase": "core",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 223,
+      "elapsed_s": 10.85329999999997,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.60989492710101,
+        11.148754204376862
+      ],
+      "heading_rad": -1.009850831418964,
+      "phase": "core",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 224,
+      "elapsed_s": 10.887499999999966,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.62061702636961,
+        11.132292633915586
+      ],
+      "heading_rad": -0.9771068243337021,
+      "phase": "core",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 225,
+      "elapsed_s": 10.922499999999966,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.63214186642946,
+        11.115818708009613
+      ],
+      "heading_rad": -0.9435968755622303,
+      "phase": "core",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 226,
+      "elapsed_s": 10.964399999999968,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.64665495481171,
+        11.096618607137561
+      ],
+      "heading_rad": -0.9034806797472378,
+      "phase": "core",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 227,
+      "elapsed_s": 10.998599999999966,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.65906417266796,
+        11.08138843882026
+      ],
+      "heading_rad": -0.8707366726619725,
+      "phase": "core",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 228,
+      "elapsed_s": 11.033199999999963,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.672119093492334,
+        11.06640192103902
+      ],
+      "heading_rad": -0.8376096947336057,
+      "phase": "core",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 229,
+      "elapsed_s": 11.07399999999996,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.688140753258764,
+        11.049297308534605
+      ],
+      "heading_rad": -0.7985466687371497,
+      "phase": "core",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 230,
+      "elapsed_s": 11.108099999999963,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.70203553884392,
+        11.035490493192787
+      ],
+      "heading_rad": -0.7658984043626563,
+      "phase": "core",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 231,
+      "elapsed_s": 11.154299999999964,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.721564995194726,
+        11.017522446633773
+      ],
+      "heading_rad": -0.721665271984313,
+      "phase": "core",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 232,
+      "elapsed_s": 11.186799999999963,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.735770176296576,
+        11.005408520484922
+      ],
+      "heading_rad": -0.6905488909822332,
+      "phase": "core",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 233,
+      "elapsed_s": 11.220399999999959,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.75084498287496,
+        10.99335551760456
+      ],
+      "heading_rad": -0.6583793401616237,
+      "phase": "core",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 234,
+      "elapsed_s": 11.267099999999958,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.77242463303719,
+        10.977421512805277
+      ],
+      "heading_rad": -0.6136674942294034,
+      "phase": "core",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 235,
+      "elapsed_s": 11.293099999999958,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.78474110869818,
+        10.968973263996983
+      ],
+      "heading_rad": -0.5887743894277385,
+      "phase": "core",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 236,
+      "elapsed_s": 11.34029999999996,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.80762248683924,
+        10.954430065342939
+      ],
+      "heading_rad": -0.5435838299416376,
+      "phase": "core",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 237,
+      "elapsed_s": 11.37409999999996,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.82439998519265,
+        10.944658276918553
+      ],
+      "heading_rad": -0.5112227936994738,
+      "phase": "core",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 238,
+      "elapsed_s": 11.408799999999959,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.84194382915839,
+        10.9351964223232
+      ],
+      "heading_rad": -0.47800007306032993,
+      "phase": "core",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 239,
+      "elapsed_s": 11.443199999999957,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.859636723773846,
+        10.92639670749016
+      ],
+      "heading_rad": -0.4450645805535136,
+      "phase": "core",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 240,
+      "elapsed_s": 11.483899999999958,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.88092987781303,
+        10.916744004689187
+      ],
+      "heading_rad": -0.4063074808975833,
+      "phase": "exit",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 241,
+      "elapsed_s": 11.51629999999996,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.89813457231082,
+        10.909645151788794
+      ],
+      "heading_rad": -0.37654274131707877,
+      "phase": "exit",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 242,
+      "elapsed_s": 11.556499999999955,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.91975664584621,
+        10.901538143620616
+      ],
+      "heading_rad": -0.34118612804672166,
+      "phase": "exit",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 243,
+      "elapsed_s": 11.591399999999958,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.938745754814626,
+        10.895109432946732
+      ],
+      "heading_rad": -0.311904237736059,
+      "phase": "exit",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 244,
+      "elapsed_s": 11.623899999999956,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.95658801341723,
+        10.88961429505107
+      ],
+      "heading_rad": -0.28581715373419425,
+      "phase": "exit",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 245,
+      "elapsed_s": 11.666299999999959,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.980064784683904,
+        10.883129669892336
+      ],
+      "heading_rad": -0.25349596221344806,
+      "phase": "exit",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 246,
+      "elapsed_s": 11.694499999999955,
+      "vehicle": "forklift",
+      "xy_m": [
+        49.99578740955676,
+        10.87922849759068
+      ],
+      "heading_rad": -0.23307285597726213,
+      "phase": "exit",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 247,
+      "elapsed_s": 11.728099999999959,
+      "vehicle": "forklift",
+      "xy_m": [
+        50.01461773212858,
+        10.874990689140063
+      ],
+      "heading_rad": -0.209858612752164,
+      "phase": "exit",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 248,
+      "elapsed_s": 11.762699999999956,
+      "vehicle": "forklift",
+      "xy_m": [
+        50.034103459907286,
+        10.871072481849627
+      ],
+      "heading_rad": -0.1872258674703002,
+      "phase": "exit",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 249,
+      "elapsed_s": 11.796999999999954,
+      "vehicle": "forklift",
+      "xy_m": [
+        50.05350069901871,
+        10.867612088074697
+      ],
+      "heading_rad": -0.16606367211919215,
+      "phase": "exit",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 250,
+      "elapsed_s": 11.838699999999957,
+      "vehicle": "forklift",
+      "xy_m": [
+        50.07717183569922,
+        10.863940113329608
+      ],
+      "heading_rad": -0.14204475429308694,
+      "phase": "exit",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 251,
+      "elapsed_s": 11.880499999999955,
+      "vehicle": "forklift",
+      "xy_m": [
+        50.100978532702214,
+        10.860808547174434
+      ],
+      "heading_rad": -0.119850261653464,
+      "phase": "exit",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 252,
+      "elapsed_s": 11.921599999999957,
+      "vehicle": "forklift",
+      "xy_m": [
+        50.124446359007315,
+        10.858223615527038
+      ],
+      "heading_rad": -0.09986465741436179,
+      "phase": "exit",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 253,
+      "elapsed_s": 11.963899999999954,
+      "vehicle": "forklift",
+      "xy_m": [
+        50.14864635035841,
+        10.856030679138245
+      ],
+      "heading_rad": -0.0811977877659622,
+      "phase": "exit",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 254,
+      "elapsed_s": 11.997299999999957,
+      "vehicle": "forklift",
+      "xy_m": [
+        50.16777995479015,
+        10.854604322959933
+      ],
+      "heading_rad": -0.06782180495221923,
+      "phase": "exit",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 255,
+      "elapsed_s": 12.039099999999957,
+      "vehicle": "forklift",
+      "xy_m": [
+        50.1917485863393,
+        10.853161054858932
+      ],
+      "heading_rad": -0.05277675152828155,
+      "phase": "exit",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 256,
+      "elapsed_s": 12.072699999999955,
+      "vehicle": "forklift",
+      "xy_m": [
+        50.2110286260967,
+        10.852248205822747
+      ],
+      "heading_rad": -0.04204919065612734,
+      "phase": "exit",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 257,
+      "elapsed_s": 12.101099999999956,
+      "vehicle": "forklift",
+      "xy_m": [
+        50.227331412463734,
+        10.85162974426199
+      ],
+      "heading_rad": -0.033931298518388386,
+      "phase": "exit",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 258,
+      "elapsed_s": 12.148599999999956,
+      "vehicle": "forklift",
+      "xy_m": [
+        50.254607302704315,
+        10.850868227192663
+      ],
+      "heading_rad": -0.022297845429689156,
+      "phase": "exit",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 259,
+      "elapsed_s": 12.175899999999954,
+      "vehicle": "forklift",
+      "xy_m": [
+        50.27028697560128,
+        10.850563402148184
+      ],
+      "heading_rad": -0.01671277133871074,
+      "phase": "exit",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 260,
+      "elapsed_s": 12.216599999999953,
+      "vehicle": "forklift",
+      "xy_m": [
+        50.293665279530614,
+        10.850256033678157
+      ],
+      "heading_rad": -0.009878638902709458,
+      "phase": "exit",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 261,
+      "elapsed_s": 12.255299999999952,
+      "vehicle": "forklift",
+      "xy_m": [
+        50.31589611907311,
+        10.850093226844571
+      ],
+      "heading_rad": -0.005037227246913689,
+      "phase": "exit",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 262,
+      "elapsed_s": 12.294799999999952,
+      "vehicle": "forklift",
+      "xy_m": [
+        50.338587010830615,
+        10.85001927573929
+      ],
+      "heading_rad": -0.0017613180633491154,
+      "phase": "exit",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 263,
+      "elapsed_s": 12.327199999999952,
+      "vehicle": "forklift",
+      "xy_m": [
+        50.35719938377539,
+        10.850001565929064
+      ],
+      "heading_rad": -0.0003303784828467826,
+      "phase": "exit",
+      "waypoint": "lo_d",
+      "radius_m": 0.6,
+      "source_seq": 99
+    },
+    {
+      "frame": 264,
+      "elapsed_s": 12.373099999999953,
+      "vehicle": "forklift",
+      "xy_m": [
+        50.383696615147834,
+        10.85
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 265,
+      "elapsed_s": 12.39349999999995,
+      "vehicle": "forklift",
+      "xy_m": [
+        50.39578642282458,
+        10.85
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 266,
+      "elapsed_s": 12.442799999999954,
+      "vehicle": "forklift",
+      "xy_m": [
+        50.425999958943386,
+        10.85
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 267,
+      "elapsed_s": 12.488699999999952,
+      "vehicle": "forklift",
+      "xy_m": [
+        50.455397010116066,
+        10.85
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 268,
+      "elapsed_s": 12.521799999999955,
+      "vehicle": "forklift",
+      "xy_m": [
+        50.477354511809224,
+        10.85
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 269,
+      "elapsed_s": 12.556499999999952,
+      "vehicle": "forklift",
+      "xy_m": [
+        50.50105567471232,
+        10.85
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 270,
+      "elapsed_s": 12.591099999999955,
+      "vehicle": "forklift",
+      "xy_m": [
+        50.525383890752295,
+        10.85
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 271,
+      "elapsed_s": 12.629899999999953,
+      "vehicle": "forklift",
+      "xy_m": [
+        50.55349113964336,
+        10.85
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 272,
+      "elapsed_s": 12.663999999999952,
+      "vehicle": "forklift",
+      "xy_m": [
+        50.57891455256773,
+        10.85
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 273,
+      "elapsed_s": 12.691099999999953,
+      "vehicle": "forklift",
+      "xy_m": [
+        50.59960005387361,
+        10.85
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 274,
+      "elapsed_s": 12.726799999999953,
+      "vehicle": "forklift",
+      "xy_m": [
+        50.62750012620792,
+        10.85
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 275,
+      "elapsed_s": 12.76239999999995,
+      "vehicle": "forklift",
+      "xy_m": [
+        50.6560581482791,
+        10.85
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 276,
+      "elapsed_s": 12.80129999999995,
+      "vehicle": "forklift",
+      "xy_m": [
+        50.68810383723329,
+        10.85
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 277,
+      "elapsed_s": 12.843099999999948,
+      "vehicle": "forklift",
+      "xy_m": [
+        50.723516781818006,
+        10.85
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 278,
+      "elapsed_s": 12.874699999999947,
+      "vehicle": "forklift",
+      "xy_m": [
+        50.75096092776434,
+        10.85
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 279,
+      "elapsed_s": 12.91029999999995,
+      "vehicle": "forklift",
+      "xy_m": [
+        50.78257278903553,
+        10.85
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 280,
+      "elapsed_s": 12.952199999999946,
+      "vehicle": "forklift",
+      "xy_m": [
+        50.82072058668336,
+        10.85
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 281,
+      "elapsed_s": 12.986599999999948,
+      "vehicle": "forklift",
+      "xy_m": [
+        50.85266537508148,
+        10.85
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 282,
+      "elapsed_s": 13.022299999999948,
+      "vehicle": "forklift",
+      "xy_m": [
+        50.88586637508148,
+        10.85
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 283,
+      "elapsed_s": 13.056999999999944,
+      "vehicle": "forklift",
+      "xy_m": [
+        50.91813737508147,
+        10.85
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 284,
+      "elapsed_s": 13.090699999999943,
+      "vehicle": "forklift",
+      "xy_m": [
+        50.94947837508147,
+        10.85
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 285,
+      "elapsed_s": 13.130299999999945,
+      "vehicle": "forklift",
+      "xy_m": [
+        50.986306375081476,
+        10.85
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 286,
+      "elapsed_s": 13.170299999999946,
+      "vehicle": "forklift",
+      "xy_m": [
+        51.023506375081475,
+        10.85
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 287,
+      "elapsed_s": 13.211399999999944,
+      "vehicle": "forklift",
+      "xy_m": [
+        51.06172937508147,
+        10.85
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 99
+    },
+    {
+      "frame": 288,
+      "elapsed_s": 13.238499999999943,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        40.36592918324084,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 289,
+      "elapsed_s": 13.385799999999946,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        40.50291818324084,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 290,
+      "elapsed_s": 13.431699999999944,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        40.54560518324084,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 291,
+      "elapsed_s": 13.473199999999945,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        40.58420018324084,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 292,
+      "elapsed_s": 13.506699999999947,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        40.61535518324084,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 293,
+      "elapsed_s": 13.541399999999948,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        40.64762618324084,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 294,
+      "elapsed_s": 13.58259999999995,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        40.68594218324084,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 295,
+      "elapsed_s": 13.635699999999948,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        40.73532518324084,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 296,
+      "elapsed_s": 13.669499999999953,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        40.76675918324084,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 297,
+      "elapsed_s": 13.714799999999952,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        40.808888183240846,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 298,
+      "elapsed_s": 13.75669999999995,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        40.84785518324084,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 299,
+      "elapsed_s": 13.791999999999954,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        40.880684183240845,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 300,
+      "elapsed_s": 13.827999999999955,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        40.91416418324084,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 301,
+      "elapsed_s": 13.862699999999952,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        40.946435183240844,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 302,
+      "elapsed_s": 13.904299999999953,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        40.985123183240844,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 303,
+      "elapsed_s": 13.93139999999995,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        41.01032618324084,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 304,
+      "elapsed_s": 13.966799999999953,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        41.04324818324084,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 305,
+      "elapsed_s": 14.01319999999995,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        41.08640018324084,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 306,
+      "elapsed_s": 14.04779999999995,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        41.11857818324084,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 307,
+      "elapsed_s": 14.08889999999995,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        41.15680118324084,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 308,
+      "elapsed_s": 14.129799999999952,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        41.19483818324084,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 309,
+      "elapsed_s": 14.17199999999995,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        41.23408418324084,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 310,
+      "elapsed_s": 14.21409999999995,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        41.273237183240845,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 311,
+      "elapsed_s": 14.247899999999948,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        41.30467118324084,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 312,
+      "elapsed_s": 14.29329999999995,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        41.346893183240844,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 313,
+      "elapsed_s": 14.327399999999948,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        41.37860618324084,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 314,
+      "elapsed_s": 14.367399999999948,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        41.41580618324084,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 315,
+      "elapsed_s": 14.421599999999948,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        41.46621218324084,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 316,
+      "elapsed_s": 14.449799999999948,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        41.492438183240836,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 317,
+      "elapsed_s": 14.48499999999995,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        41.52517418324084,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 318,
+      "elapsed_s": 14.518499999999948,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        41.55632918324084,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 319,
+      "elapsed_s": 14.560199999999945,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        41.595110183240834,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 320,
+      "elapsed_s": 14.602099999999947,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        41.63407718324084,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 321,
+      "elapsed_s": 14.636699999999944,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        41.666255183240835,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 322,
+      "elapsed_s": 14.669899999999943,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        41.697131183240835,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 323,
+      "elapsed_s": 14.709599999999943,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        41.734052183240834,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 324,
+      "elapsed_s": 14.750499999999944,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        41.77208918324084,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 325,
+      "elapsed_s": 14.784099999999942,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        41.803337183240835,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 326,
+      "elapsed_s": 14.817799999999941,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        41.83467818324083,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 327,
+      "elapsed_s": 14.853499999999942,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        41.86787918324083,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 328,
+      "elapsed_s": 14.888999999999943,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        41.90089418324084,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 329,
+      "elapsed_s": 14.929899999999941,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        41.93893118324083,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 330,
+      "elapsed_s": 14.964999999999943,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        41.97157418324083,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 331,
+      "elapsed_s": 14.999599999999942,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        42.003752183240834,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 332,
+      "elapsed_s": 15.03469999999994,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        42.036395183240835,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 333,
+      "elapsed_s": 15.06719999999994,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        42.06662018324083,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 334,
+      "elapsed_s": 15.10879999999994,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        42.10530818324083,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 335,
+      "elapsed_s": 15.150399999999939,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        42.14399618324083,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 336,
+      "elapsed_s": 15.177799999999941,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        42.169478183240834,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 337,
+      "elapsed_s": 15.21859999999994,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        42.20742218324083,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 338,
+      "elapsed_s": 15.25779999999994,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        42.24387818324083,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 339,
+      "elapsed_s": 15.285199999999938,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        42.26936018324083,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 340,
+      "elapsed_s": 15.341099999999939,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        42.32134718324083,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 341,
+      "elapsed_s": 15.38129999999994,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        42.35873318324083,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 342,
+      "elapsed_s": 15.421699999999937,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        42.39630518324083,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 343,
+      "elapsed_s": 15.456199999999937,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        42.42839018324083,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 344,
+      "elapsed_s": 15.496599999999937,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        42.465962183240826,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 345,
+      "elapsed_s": 15.53799999999994,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        42.504464183240835,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 346,
+      "elapsed_s": 15.571499999999938,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        42.53561918324083,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 347,
+      "elapsed_s": 15.604099999999937,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        42.56593718324083,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 348,
+      "elapsed_s": 15.637699999999937,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        42.59718518324083,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 349,
+      "elapsed_s": 15.678499999999941,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        42.635129183240835,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 350,
+      "elapsed_s": 15.719999999999942,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        42.673724183240836,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 351,
+      "elapsed_s": 15.753799999999941,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        42.70515818324083,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 352,
+      "elapsed_s": 15.79569999999994,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        42.74412518324083,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 353,
+      "elapsed_s": 15.83109999999994,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        42.77704718324083,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 354,
+      "elapsed_s": 15.864699999999939,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        42.80829518324083,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 355,
+      "elapsed_s": 15.90639999999994,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        42.84707618324083,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 356,
+      "elapsed_s": 15.946799999999941,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        42.884648183240834,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 357,
+      "elapsed_s": 15.98179999999994,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        42.917198183240835,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 358,
+      "elapsed_s": 16.023199999999935,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        42.95570018324083,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 359,
+      "elapsed_s": 16.06289999999994,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        42.99262118324083,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 360,
+      "elapsed_s": 16.10389999999994,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        43.03075118324083,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 361,
+      "elapsed_s": 16.13859999999994,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        43.06302218324083,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 362,
+      "elapsed_s": 16.16699999999994,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        43.08943418324083,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 363,
+      "elapsed_s": 16.20879999999994,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        43.12830818324083,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 364,
+      "elapsed_s": 16.25299999999994,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        43.16941418324083,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 365,
+      "elapsed_s": 16.298799999999943,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        43.21200818324083,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 366,
+      "elapsed_s": 16.345099999999945,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        43.25506718324084,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 367,
+      "elapsed_s": 16.373599999999943,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        43.28157218324083,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 368,
+      "elapsed_s": 16.413699999999942,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        43.31886518324083,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 369,
+      "elapsed_s": 16.44139999999994,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        43.344626183240834,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 370,
+      "elapsed_s": 16.475599999999943,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        43.37643218324084,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 371,
+      "elapsed_s": 16.510299999999944,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        43.40870318324084,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 372,
+      "elapsed_s": 16.54479999999994,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        43.440788183240834,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 373,
+      "elapsed_s": 16.59059999999994,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        43.483382183240835,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 374,
+      "elapsed_s": 16.62219999999994,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        43.51277018324083,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 375,
+      "elapsed_s": 16.656299999999945,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        43.544483183240835,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 376,
+      "elapsed_s": 16.690099999999944,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        43.57591718324083,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 377,
+      "elapsed_s": 16.730799999999945,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        43.613768183240836,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 378,
+      "elapsed_s": 16.773499999999945,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        43.65347918324084,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 379,
+      "elapsed_s": 16.807099999999945,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        43.68472718324084,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 380,
+      "elapsed_s": 16.840999999999948,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        43.71625418324084,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 381,
+      "elapsed_s": 16.874899999999947,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        43.74778118324084,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 382,
+      "elapsed_s": 16.909699999999948,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        43.78014518324084,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 383,
+      "elapsed_s": 16.95139999999995,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        43.81892618324084,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 384,
+      "elapsed_s": 16.98659999999995,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        43.85166218324084,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 385,
+      "elapsed_s": 17.03259999999995,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        43.89444218324084,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 386,
+      "elapsed_s": 17.07319999999995,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        43.932200183240845,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 387,
+      "elapsed_s": 17.108899999999952,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        43.96540118324084,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 388,
+      "elapsed_s": 17.144599999999954,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        43.99860218324085,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 389,
+      "elapsed_s": 17.178099999999958,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        44.02975718324085,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 390,
+      "elapsed_s": 17.213699999999957,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        44.062865183240845,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 391,
+      "elapsed_s": 17.26079999999996,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        44.10666818324085,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 392,
+      "elapsed_s": 17.29449999999996,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        44.138009183240854,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 393,
+      "elapsed_s": 17.33429999999996,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        44.17502318324085,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 394,
+      "elapsed_s": 17.37329999999996,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        44.211293183240855,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 395,
+      "elapsed_s": 17.412999999999965,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        44.248214183240854,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 396,
+      "elapsed_s": 17.450099999999964,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        44.282717183240855,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 397,
+      "elapsed_s": 17.48439999999996,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        44.31461618324085,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 398,
+      "elapsed_s": 17.51949999999996,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        44.34725918324085,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 399,
+      "elapsed_s": 17.56129999999996,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        44.38613318324085,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 400,
+      "elapsed_s": 17.60099999999996,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        44.42305418324085,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 401,
+      "elapsed_s": 17.63659999999996,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        44.45616218324085,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 402,
+      "elapsed_s": 17.66299999999996,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        44.48071418324085,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 403,
+      "elapsed_s": 17.70929999999996,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        44.52377318324085,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    },
+    {
+      "frame": 404,
+      "elapsed_s": 17.751999999999963,
+      "vehicle": "forklift-2",
+      "xy_m": [
+        44.56348418324085,
+        13.8
+      ],
+      "heading_rad": 0,
+      "phase": "straight",
+      "waypoint": null,
+      "radius_m": null,
+      "source_seq": 65
+    }
+  ],
+  "drive_application_sha256": "cb9829277b978368011c5970bc420c1a94d2b029e155be74b11c58d24392aa94",
+  "poster_vehicle": "forklift-2",
+  "poster_seek_s": 6.009814023971558
+}

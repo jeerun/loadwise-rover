@@ -1,0 +1,212 @@
+{
+  "schema": "loadwise-curved-travel-optical-stills/1",
+  "scope": "Desktop Chrome browser kinematics and rendered camera views. Route decisions are recorded native QNX exchanges.",
+  "browser": "Chrome/158.0.8127.108",
+  "manifest_sha256": "581888bbe2084046bde2aa9d5526b9eba49cde14f28ee18063457a0e3d46c1f8",
+  "source_sha256": {
+    "submission/Run-Forklifts.html": "ae18e8ac109eea3aca0b1370b47a2a03fe80eef61cae33d1ebfc539f2c12f4ac",
+    "submission/paired-optics.min.js": "722f03e69293a6235bfa803a7753ba6feea435800c5541b63d6b4c1f01596c65",
+    "submission/paired-camera-layout.json": "974892ded6afe03edbbb7c53c13e624aced0ec1b526f2fd28b5b4374d649a477",
+    "submission/paired-dispatch.js": "440b3cba6d465121b83bb07cea4f8c898193fca98e158bb2d9463c47b6eeee08",
+    "submission/Fleet-Orders.html": "7c3878c9dbd39855b95fed67131949d83d4371e4fd0c65d3bb32f440981dde60",
+    "submission/open-fleet.js": "61abb5f2bc3f49a46165d67dad7aa3d696611e668c038d8c200656a2eaf78bb7",
+    "submission/forklift-drive-edition.json": "df702785df8530297b21905d645f4821116f8a699c870c429a3fbfec7eeec4d8",
+    "results/endurance-v2/square-dispatch/wire.json.gz": "3231d8a24ec4d365f04b7ed45673026bbadcfe11ec484b495a56b4e1b98b97bc",
+    "operator_ui/static/fleet_bay_light.js": "0bdc2fa880b64502b69e5cd1f99db2722d511087bf1338737cb390b394cd2ef5"
+  },
+  "sim_time_s": 10.777599999999973,
+  "rate": 1,
+  "paused": true,
+  "vehicles": [
+    {
+      "id": "forklift",
+      "xyz_m": [
+        49.58022165349664,
+        11.201765906581555,
+        0
+      ],
+      "quaternion_xyzw": [
+        0,
+        0,
+        -0.5274304697524509,
+        0.8495981989015213
+      ],
+      "heading_rad": -1.1111466194195798,
+      "speed_m_s": 0.5744562646538028,
+      "steering_rad": [
+        0.7298996581517316,
+        0.39305801918193256,
+        -0.7298996581517316,
+        -0.39305801918193256
+      ],
+      "wheel_roll_rad": [
+        60.84373001645371,
+        63.17194353534153,
+        60.84373001645371,
+        63.17194353534153
+      ],
+      "radius_m": 0.6,
+      "phase": "core"
+    },
+    {
+      "id": "forklift-2",
+      "xyz_m": [
+        38.060738183240865,
+        13.8,
+        0
+      ],
+      "quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "heading_rad": 0,
+      "speed_m_s": 0.93,
+      "steering_rad": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "wheel_roll_rad": [
+        44.91865351627605,
+        51.25414216481623,
+        44.91865351627605,
+        51.25414216481623
+      ],
+      "radius_m": null,
+      "phase": "straight"
+    }
+  ],
+  "orders": [
+    {
+      "vehicle": "forklift",
+      "sequence": 99,
+      "decision": "ADMIT",
+      "mode": "RECORDED_QNX"
+    },
+    {
+      "vehicle": "forklift-2",
+      "sequence": 65,
+      "decision": "ADMIT",
+      "mode": "RECORDED_QNX"
+    }
+  ],
+  "edition": "forklift-corner/1",
+  "reflections": {
+    "enabled": true,
+    "mode": "local-planar",
+    "renderers": 2,
+    "captures": 112,
+    "surfaces": 10,
+    "contributors": 288,
+    "practicals": 89
+  },
+  "stills": [
+    {
+      "file": "tracked-corner.jpg",
+      "sha256": "4505e1e140795a4ee550ce983c9298102e9a1bae4b41a134d541cb5d62a9829a",
+      "bytes": 372259,
+      "dimensions": [
+        1600,
+        900
+      ],
+      "mode": "tracking",
+      "cameras": [
+        {
+          "vehicle": "forklift",
+          "frame": 230,
+          "elapsed_s": 10.777599999999973,
+          "xy_m": [
+            49.58022165349664,
+            11.201765906581555
+          ],
+          "heading_rad": -1.1111466194195798,
+          "eye_m": [
+            49.039999999943724,
+            14.381280946979421,
+            1.1999999999920081
+          ],
+          "forward": [
+            0.1715140327857161,
+            -0.9638313732052488,
+            -0.20399024629345608
+          ],
+          "target_m": [
+            49.62014873142045,
+            11.12110719069501,
+            0.51
+          ],
+          "fov_degrees": 37.348871132003914
+        }
+      ]
+    },
+    {
+      "file": "onboard-pair.jpg",
+      "sha256": "196ec9b9336cb674ae255eb44ba87f634d4012876256603000126cf952900ccf",
+      "bytes": 404417,
+      "dimensions": [
+        1600,
+        900
+      ],
+      "mode": "front cameras with factory map",
+      "cameras": [
+        {
+          "vehicle": "forklift",
+          "kind": "forklift",
+          "xy_m": [
+            49.58022165349664,
+            11.201765906581555
+          ],
+          "heading_rad": -1.1111466194195798,
+          "eye_m": [
+            49.7044392292596,
+            10.950827679378975,
+            0.916
+          ],
+          "forward": [
+            0.4339397275053791,
+            -0.8766236602521391,
+            -0.20791169081775931
+          ],
+          "local_mount_m": [
+            0.28,
+            0,
+            0.916
+          ],
+          "pitch_rad": -0.20943951023931953,
+          "elapsed_s": 10.777599999999973,
+          "frame": 5
+        },
+        {
+          "vehicle": "forklift-2",
+          "kind": "forklift",
+          "xy_m": [
+            38.060738183240865,
+            13.8
+          ],
+          "heading_rad": 0,
+          "eye_m": [
+            38.340738183240866,
+            13.8,
+            0.916
+          ],
+          "forward": [
+            0.9781476007338057,
+            0,
+            -0.20791169081775931
+          ],
+          "local_mount_m": [
+            0.28,
+            0,
+            0.916
+          ],
+          "pitch_rad": -0.20943951023931953,
+          "elapsed_s": 10.777599999999973,
+          "frame": 5
+        }
+      ]
+    }
+  ]
+}

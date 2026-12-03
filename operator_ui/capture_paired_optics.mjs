@@ -4,13 +4,15 @@ import {mkdir,writeFile,stat,readFile,copyFile} from 'node:fs/promises';
 import {spawnSync} from 'node:child_process';
 import {resolve,join,dirname} from 'node:path';
 import {until,withBrowser} from './chromium.mjs';
-const [python,chrome,ffmpeg,origin]=process.argv.slice(2);
+const [python,chrome,ffmpeg,origin,edition]=process.argv.slice(2);
+assert.ok(!edition||edition==="--turns");
+const curved=edition==="--turns";
 assert.ok(python && chrome && ffmpeg && origin,'Usage: PYTHON CHROME FFMPEG VERIFIED_LOOPBACK_ORIGIN');
 assert.ok(['127.0.0.1','localhost','[::1]'].includes(new URL(origin).hostname));
-const base=resolve('build/cinematic-ops-v2'), dest=join(base,'LoadWise-factory-run.mp4');
-const proof=resolve('results/endurance-review/twin-mobile-pick/paired-optics');
-const final=resolve('build/cinematic-ops-final');
-const receipt=JSON.parse(await readFile(join(proof,'candidate.json')));
+const base=resolve(curved?'build/curved-forklift-capture':'build/cinematic-ops-v2'), dest=join(base,'LoadWise-factory-run.mp4');
+const proof=resolve('results/endurance-review/twin-mobile-pick',curved?'curved-travel':'paired-optics');
+const final=curved?base:resolve('build/cinematic-ops-final');
+const receipt=JSON.parse(await readFile(join(proof,curved?'turns.json':'candidate.json')));
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const manifest=Buffer.from(await(await fetch(new URL('manifest.json',origin))).arrayBuffer());
 assert.equal(createHash('sha256').update(manifest).digest('hex'),receipt.manifest_sha256,'The film must use the verified optical release');
@@ -40,15 +42,21 @@ await withBrowser(python,chrome,async({cdp,evaluate,info,onEvent,exceptions})=>{
     }
   }
   await until(async()=>{const wire=await inside(()=>document.querySelectorAll('#fleetWireConsole code').length);return wire===4;},'original archival exchanges');
-  // Wait for both forklifts to leave the pickup stations. Start on the first truck's
-  // turn into the common aisle, with the 33 kg pallet still attached in the store.
-  await waitSim(10.6);
+  if(!curved)await waitSim(10.6);
   // Choose the operator's ordinary 1x clock. The clip keeps compositor timestamps.
   await inside(()=>{const speed=document.getElementById('fleetRate');speed.value='1';speed.dispatchEvent(new Event('change',{bubbles:true}));});
+  const firstTurn=curved?receipt.measured.vehicles.forklift.corners[0]:null;
+  if(curved)await waitSim(firstTurn.entry_sample_s-1.65);
   await click('#trackExpand');
   await until(()=>evaluate("trackingRoom.hasAttribute('data-large') && trackingCanvas.height>800 && trackingCanvas.dataset.cameraStatus==='ready'"),'enlarged live tracking');
   const opening=await state();
   assert.ok(opening.trucks.every(v=>v.state==='Moving'),'Both forklifts moving at first film frame');
+  if(curved)await evaluate(`window.turnCameraLog=[];window.turnFilmObserver=new MutationObserver(()=>{
+    const s=JSON.parse(trackingCanvas.dataset.cameraSample);if(!trackingRoom.hidden&&s&&turnCameraLog.at(-1)?.frame!==s.frame){
+      const a=pairFloor.contentWindow.fleetVehicleCameraScene().actors.get(s.vehicle);
+      turnCameraLog.push({frame:s.frame,elapsed_s:s.elapsed_s,vehicle:s.vehicle,xy_m:s.xy_m,heading_rad:s.heading_rad,
+        phase:a.turnState.phase,waypoint:a.turnState.waypoint,radius_m:a.turnState.radius,source_seq:a.job.route.seq});
+    }});turnFilmObserver.observe(trackingCanvas,{attributes:true,attributeFilter:['data-camera-sample']})`);
   const off=onEvent('Page.screencastFrame',f=>{
     cdp('Page.screencastFrameAck',{sessionId:f.sessionId}).catch(()=>{});
     if(f.metadata.timestamp>0 && (!frames.length||f.metadata.timestamp>frames.at(-1).t))frames.push({t:f.metadata.timestamp,jpg:Buffer.from(f.data,'base64')});
@@ -57,27 +65,30 @@ await withBrowser(python,chrome,async({cdp,evaluate,info,onEvent,exceptions})=>{
   await until(()=>frames.length>=1,'first real compositor frame');
   const untilScreen=t=>until(()=>frames.length>1 && frames.at(-1).t-frames[0].t>=t,'compositor '+t+' s');
   await mark('Forklift 01 • exterior tracking');
-  await untilScreen(4.5);
+  if(curved)await waitSim(firstTurn.exit_sample_s+1);
+  await untilScreen(curved?5:4.5);
   // Right-hand option through a real focused select; do not replace the active actor.
   await evaluate('trackingVehicle.focus()');
   for(const [key,code] of [['End',35],['Enter',13]])for(const type of ['rawKeyDown','keyUp'])await cdp('Input.dispatchKeyEvent',{type,key,code:key,windowsVirtualKeyCode:code});
   await until(()=>evaluate("JSON.parse(trackingCanvas.dataset.cameraSample||'null')?.vehicle==='forklift-2'"),'second tracking camera');
   await mark('Forklift 02 • exterior tracking');
   assert.ok((await state()).trucks.every(v=>v.state==='Moving'),'Second tracking selection while both are moving');
-  await untilScreen(8.4);
+  await untilScreen(curved?9.4:8.4);
   for(const type of ['rawKeyDown','keyUp'])await cdp('Input.dispatchKeyEvent',{type,key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
   await until(()=>evaluate("!trackingRoom.hasAttribute('data-large') && !trackingRoom.hidden"),'original split restored');
   await click('#pairCameras');
   await until(()=>evaluate("!pairLenses.hidden && [...pairLenses.querySelectorAll('canvas')].every(c=>c.dataset.cameraStatus==='ready')"),'dual rendered fronts');
   await mark('Independent front cameras above the map');
-  await untilScreen(12.8);
+  await untilScreen(curved?13.3:12.8);
   for(const type of ['rawKeyDown','keyUp'])await cdp('Input.dispatchKeyEvent',{type,key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
   await until(()=>evaluate("pairLenses.hidden && trackingRoom.hidden"),'dispatch map restored');
   await mark('Factory map • routes and handling status');
   await untilScreen(16.25);
+  const turnTrack=curved?await evaluate('turnFilmObserver.disconnect();turnCameraLog'):null;
   const last=await state();
   assert.equal(last.rate,1);assert.deepEqual(last.rows.map(h=>h.seq),[99,65]);assert.deepEqual(exceptions,[]);
   await cdp('Page.stopScreencast');off();
+  if(curved)await cdp('Page.navigate',{url:'about:blank'});
   const duration=frames.at(-1).t-frames[0].t;
   assert.ok(duration<=18 && duration>=12,'Actual compositor duration '+duration);
   const list=['ffconcat version 1.0'];
@@ -103,7 +114,11 @@ await withBrowser(python,chrome,async({cdp,evaluate,info,onEvent,exceptions})=>{
   assert.equal(Number(video.nb_frames),valid.length);
   assert.ok(Math.abs(Number(encoded.format.duration)-duration)<.15);
   const shots=[];
-  for(const [label,at] of [['poster',2],['truck-02',6],['fronts',10.7],['map',14.3]]){
+  const shotsAt=curved?[
+    ['turn',(firstTurn.entry_sample_s+firstTurn.exit_sample_s)/2-marks[0].s.t+marks[0].video_s],
+    ['poster',marks[1].video_s+.75],['fronts',marks[2].video_s+.75],['map',marks[3].video_s+1]
+  ]:[['poster',2],['truck-02',6],['fronts',10.7],['map',14.3]];
+  for(const [label,at] of shotsAt){
     const sample=spawnSync(ffmpeg,['-y','-v','error','-ss',String(at),'-i',dest,'-frames:v','1','-q:v','2',join(base,'factory-run-'+label+'.jpg')],{windowsHide:true,encoding:'utf8'});
     if(sample.error || sample.status!==0)throw Error(sample.error??sample.stderr);
     const chosen=valid.find(f=>f.ms>=at*1000);
@@ -116,17 +131,20 @@ await withBrowser(python,chrome,async({cdp,evaluate,info,onEvent,exceptions})=>{
     '[0:v][1:v]hstack[a];[2:v][3:v]hstack[b];[a][b]vstack,scale=1400:-2','-frames:v','1','-q:v','2',join(final,sheet)],{windowsHide:true,encoding:'utf8'});
   if(grid.error || grid.status!==0)throw Error(grid.error??grid.stderr);
   assert.ok(artifact.length<25*1024*1024,'Portable clip must fit the evidence budget');
-  await copyFile(join(base,poster),join(final,poster));
+  if(final!==base)await copyFile(join(base,poster),join(final,poster));
   await copyFile(join(base,poster),join(proof,poster));
   await copyFile(dest,join(proof,'LoadWise-factory-run.mp4'));
   const journal='results/endurance-v2/square-dispatch/wire.json.gz';
-  const record={schema:'loadwise-factory-browser-film/1',file:'LoadWise-factory-run.mp4',manifest_sha256:receipt.manifest_sha256,
-    source_document:'submission/Run-Forklifts.html',sha256:sha(artifact),bytes:artifact.length,poster,poster_sha256:shots[0].decoded_jpeg_sha256,
+  const record={schema:curved?'loadwise-forklift-turn-film/1':'loadwise-factory-browser-film/1',file:'LoadWise-factory-run.mp4',manifest_sha256:receipt.manifest_sha256,
+    source_document:'submission/Run-Forklifts.html',sha256:sha(artifact),bytes:artifact.length,poster,
+    poster_sha256:shots.find(s=>s.view==='poster').decoded_jpeg_sha256,
     native_run:receipt.native_run,route_evidence:{path:journal,sha256:sha(await readFile(journal)),sequences:[99,65]},browser:info.product,
     codec:video.codec_name,dimensions:[width,height],duration_s:Number(encoded.format.duration),actual_frames:valid.length,
     frame_rate:'Variable rate; retains Chrome compositor timestamps rounded to milliseconds',mean_compositor_fps:(valid.length-1)/duration,
     interval_p50_ms:gaps[Math.floor(gaps.length/2)],interval_p95_ms:gaps[Math.floor(gaps.length*.95)],
-    time_basis:'Browser fleet at 1x throughout the film; native QNX route decisions were recorded separately',samples:shots,marks};
+    time_basis:'Browser fleet at 1x throughout the film; native QNX route decisions were recorded separately',samples:shots,marks,
+    ...(curved?{turn_track:turnTrack,drive_application_sha256:receipt.drive_application_sha256,
+      poster_vehicle:'forklift-2',poster_seek_s:shots.find(s=>s.view==='poster').seek_s}:{})};
   const summary=JSON.stringify(record,null,2)+'\n';
   await writeFile(join(base,'factory-run-capture.json'),summary);
   await writeFile(join(proof,'factory-run-capture.json'),summary);

@@ -659,6 +659,15 @@ def expanded_assets(archive,prefix=""):
                         "candidate-tracking-opening.jpg","candidate-expanded-forklift-16s.jpg",
                         "candidate-chase-forklift-16s.jpg","candidate-chase-forklift-2-16s.jpg",
                         "LoadWise-factory-run.mp4","factory-run-capture.json","factory-run-poster.jpg"))
+                    if b"forklift_drive_edition" in archive.read(prefix+"scripts/stage_judge_site.py"):
+                        studio_code+=("operator_ui/forklift_drive_edition.py","operator_ui/forklift_turn_attachments.py",
+                                      "operator_ui/static/fleet_corner_motion.js","operator_ui/static/fleet_bay_light.js",
+                                      "operator_ui/static/forklift-drive.min.js","operator_ui/static/forklift-drive-build.json",
+                                      "operator_ui/check_forklift_turn_model.mjs","operator_ui/check_forklift_turns.mjs")
+                        curves="results/endurance-review/twin-mobile-pick/curved-travel/"
+                        studio_code+=tuple(curves+name for name in ("turns.json","travel.json.gz",
+                            "LoadWise-factory-run.mp4","factory-run-capture.json","factory-run-poster.jpg",
+                            "tracked-corner.jpg","onboard-pair.jpg","optics-capture.json"))
         if b"fleet_shift_log.js" in archive.read(prefix+"operator_ui/export_fleet_orders.py"):
             studio_code+=("operator_ui/static/fleet_shift_log.js",)
         if b"First-Delivery.html" in archive.read(prefix+"operator_ui/static/fleet_orders_intro.html"):

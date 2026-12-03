@@ -1,5 +1,5 @@
 {
-  "schema": "loadwise-map-first-visit/5",
+  "schema": "loadwise-map-first-visit/6",
   "scope": "Scripted visits to the factory dispatch map and its recorded ground-freight introduction. Chrome uses desktop input or touch emulation on a workstation. Shutters and QNX replies are checked against the archived camera and native journal. Timings use the browser clock.",
   "source": "loopback staged release",
   "map_application_sha256": "9c05b1c744a25503022dee9ff244c2a3d975e270ab3fe7b74ee8bd1ee7a4ea55",
@@ -14,7 +14,7 @@
       "entrance": {
         "path": "/loadwise-rover/",
         "reduced_motion": false,
-        "photo_ms": 2503,
+        "photo_ms": 2504,
         "running_animations": 1,
         "shutter": {
           "mode": "entrance",
@@ -37,7 +37,7 @@
           "height": 117,
           "overflow": false,
           "presented_media_s": 2.24,
-          "video_time_s": 2.2713,
+          "video_time_s": 2.264,
           "video_paused": false,
           "video_source": "/loadwise-rover/results/endurance-review/factory-square/entry-motion/opening.mp4",
           "poster_ready": true,
@@ -65,9 +65,9 @@
           "hit": true
         },
         "skipped": false,
-        "left_ms": 3927
+        "left_ms": 3940
       },
-      "home_to_entry_ms": 8357,
+      "home_to_entry_ms": 9803,
       "map": {
         "width": 1048.609375,
         "height": 627,
@@ -76,6 +76,12 @@
       },
       "operator_path": "/loadwise-rover/submission/Fleet-Orders.html",
       "before_orders": 0,
+      "drive": {
+        "requested": "curves",
+        "model": "forklift-corner/1",
+        "document_sha256": "cb9829277b978368011c5970bc420c1a94d2b029e155be74b11c58d24392aa94",
+        "driver_integrity": "sha256-NkYE0neMMdKejROusjXXWqe/KOd8NQEeyX/uL4RqiMs="
+      },
       "reduced_motion": false,
       "home_fits": true,
       "saw_first_visit_logo": false,
@@ -126,7 +132,7 @@
           "source_href": "Forklift-Replay.html",
           "completion_event": "station_arrival"
         },
-        "requested_at": 4.819599999999998
+        "requested_at": 4.712999999999995
       },
       "optional_media_requests_after_dispatch": [],
       "entry_keyboard": [
@@ -229,7 +235,7 @@
       "entrance": {
         "path": "/loadwise-rover/",
         "reduced_motion": true,
-        "photo_ms": 2516,
+        "photo_ms": 2513,
         "running_animations": 1,
         "shutter": {
           "mode": "entrance",
@@ -278,9 +284,9 @@
           "hit": true
         },
         "skipped": false,
-        "left_ms": 3929
+        "left_ms": 3922
       },
-      "home_to_entry_ms": 6503,
+      "home_to_entry_ms": 7069,
       "map": {
         "width": 376,
         "height": 405.109375,
@@ -289,6 +295,12 @@
       },
       "operator_path": "/loadwise-rover/submission/Fleet-Orders.html",
       "before_orders": 0,
+      "drive": {
+        "requested": "curves",
+        "model": "forklift-corner/1",
+        "document_sha256": "cb9829277b978368011c5970bc420c1a94d2b029e155be74b11c58d24392aa94",
+        "driver_integrity": "sha256-NkYE0neMMdKejROusjXXWqe/KOd8NQEeyX/uL4RqiMs="
+      },
       "reduced_motion": true,
       "home_fits": true,
       "saw_first_visit_logo": false,
@@ -339,7 +351,7 @@
           "source_href": "Forklift-Replay.html",
           "completion_event": "station_arrival"
         },
-        "requested_at": 4.338400000000003
+        "requested_at": 4.331399999999994
       },
       "optional_media_requests_after_dispatch": [],
       "entry": {
@@ -353,7 +365,7 @@
         "visible": true,
         "hit": true
       },
-      "activation_to_answer_ms": 275,
+      "activation_to_answer_ms": 237,
       "offset": {
         "run": "twin-mobile-62a9b5eb41209fd4",
         "seq": 720,
@@ -431,30 +443,30 @@
       "entrance": {
         "path": "/loadwise-rover/",
         "reduced_motion": false,
-        "photo_ms": 2500,
+        "photo_ms": 2511,
         "running_animations": 1,
         "shutter": {
           "mode": "entrance",
           "presented": "clip",
-          "frame": 439,
+          "frame": 440,
           "first": 380,
           "last": 477,
-          "clock": "17.56 s",
+          "clock": "17.60 s",
           "command": "0.00 m/s",
-          "speed": "0.27 m/s",
-          "sequence": "#879",
+          "speed": "0.24 m/s",
+          "sequence": "#881",
           "reason": "CROSSING_OCCUPIED",
-          "wire": "LWFRT1 C ground-freight-ce2f0dd17c897d11-occupied 879 CROSSING_OCCUPIED 0 0 0 126",
+          "wire": "LWFRT1 C ground-freight-ce2f0dd17c897d11-occupied 881 CROSSING_OCCUPIED 0 0 0 117",
           "request": "",
           "cursor": [
-            439,
-            439
+            440,
+            440
           ],
           "width": 262.8125,
           "height": 70,
           "overflow": false,
-          "presented_media_s": 2.36,
-          "video_time_s": 2.4275,
+          "presented_media_s": 2.4,
+          "video_time_s": 2.4399,
           "video_paused": false,
           "video_source": "/loadwise-rover/results/endurance-review/factory-square/entry-motion/opening.mp4",
           "poster_ready": true,
@@ -482,11 +494,11 @@
           "hit": true
         },
         "skipped": true,
-        "skip_input_ms": 2584,
-        "skip_click_ms": 2592,
-        "left_ms": 2601
+        "skip_input_ms": 2596,
+        "skip_click_ms": 2603,
+        "left_ms": 2611
       },
-      "home_to_entry_ms": 5264,
+      "home_to_entry_ms": 5774,
       "map": {
         "width": 306,
         "height": 336,
@@ -495,6 +507,12 @@
       },
       "operator_path": "/loadwise-rover/submission/Fleet-Orders.html",
       "before_orders": 0,
+      "drive": {
+        "requested": "curves",
+        "model": "forklift-corner/1",
+        "document_sha256": "cb9829277b978368011c5970bc420c1a94d2b029e155be74b11c58d24392aa94",
+        "driver_integrity": "sha256-NkYE0neMMdKejROusjXXWqe/KOd8NQEeyX/uL4RqiMs="
+      },
       "reduced_motion": false,
       "home_fits": true,
       "saw_first_visit_logo": false,
@@ -545,7 +563,7 @@
           "source_href": "Forklift-Replay.html",
           "completion_event": "station_arrival"
         },
-        "requested_at": 4.355099999999993
+        "requested_at": 4.307199999999997
       },
       "optional_media_requests_after_dispatch": [],
       "entry": {
@@ -559,7 +577,7 @@
         "visible": true,
         "hit": true
       },
-      "activation_to_answer_ms": 262,
+      "activation_to_answer_ms": 264,
       "offset": {
         "run": "twin-mobile-62a9b5eb41209fd4",
         "seq": 720,
@@ -631,26 +649,28 @@
   },
   "screenshots": {
     "desktop-logo.jpg": "8420252cb74230a0f01f704b8f35709fed52c260036cf175ec9d47ebaf136948",
-    "desktop-home.jpg": "4554bd6d328f0fe8f8bf9f209d55546d3c1178a038c8d9264c1191202a27757f",
-    "desktop-dispatched.jpg": "da7ef7c682e78e0015524f438eb4fc0dcd215727db8b68d78bebc0ba2932f5fc",
+    "desktop-home.jpg": "0ee0e2faab045c899e61ac1906be1d0cd3f3b1e50ce409dc627d3734da97fc4f",
+    "desktop-dispatched.jpg": "e79508d796b391e9dc08123cf9bc7af728caab621242f496dacf9facd36556be",
     "desktop-offset.jpg": "1f714eb4102ac8bf5d17ce299c6c886af530a5cd367fc1a8bbda3df2d2105924",
     "desktop-aligned.jpg": "8b50bdf4c89cf1cd5125da4cb130044a84afa88f825bcaf471e65f8bc29eb6b1",
     "phone-logo.jpg": "2b3c6f9de59e379d8db5f1eaa8b9e9cec29878810b9af5b3ca74112b83f5599d",
-    "phone-home.jpg": "c9fad7b3d7ff513fe2424f98b4bf8a003c2dbbf8ebf6b7615571cf6f0f8e92f5",
-    "phone-dispatched.jpg": "dfcf2279d43b540b5fb3549ffc4e699572703a28f63328865bf32bbb23de3b3e",
+    "phone-home.jpg": "5b50be991f6bb18efbe7fd6787fdf2d5892c15a7e13bbf67a601067dc1742b43",
+    "phone-dispatched.jpg": "4a4ccefe34b9f8fea98b1a7d738fa43ec96668b02ccc060c389a8fde14665b7c",
     "phone-offset.jpg": "55605ddbd14d67f70ce21100d15544f7aa2e70e916fb6faf2d9ed05a1a9fe1b5",
     "phone-aligned.jpg": "283cb1e53e4446eb80333e5dcacd3a755cf516e882708f17c2d372ba19564d41",
-    "narrow-logo.jpg": "f5ade7790a3645d1f7b09d8b859fe0f2b63f4015a23728431eaa0d0eaf75606c",
+    "narrow-logo.jpg": "b1f8f64b6c1b7060aa3fd92be844365416ede18c9e91a5fcba3e18d5c2ca373e",
     "narrow-home.jpg": "17f49f0d947e270dcae319a5814442db989d44e7313aa0716184e9ff37ca6081",
     "narrow-dispatched.jpg": "b2e6dd369ddc1891d76cd4e750d691c9c8fe14d03b68f00465e36fa8ad1db5c8",
     "narrow-offset.jpg": "0d15a18fb2afbc0b7d364cc9529c88c76bdc83f6f8ef02e7eef2c0810e632d59",
     "narrow-aligned.jpg": "6f56fb657405060fdb9c7a59bf2f13c7aabde1299fcd81d4d0718f9bee38e9d0",
     "desktop-motion.jpg": "0be17fec093cb03317b97ff33db9c095ed2977099c7c24aca69cfbc2c6a3bec1",
-    "phone-motion.jpg": "1817001622856f7fdd9249aba82c5097a58da4497d6c6779ac78360e36c10e15"
+    "phone-motion.jpg": "9c140e938986299cd47b28f58dd527b38519879bc1ed3daf72416aed8c753d8f"
   },
   "browser": "Chrome/158.0.8127.108",
-  "manifest_landing_sha256": "e0781b208575c900c43a553a0e77515dd5952fac04f25fb1e2a817816a2daf75",
-  "landing_application_sha256": "e0781b208575c900c43a553a0e77515dd5952fac04f25fb1e2a817816a2daf75",
+  "driving_application_sha256": "cb9829277b978368011c5970bc420c1a94d2b029e155be74b11c58d24392aa94",
+  "drive_bundle_sha256": "364604d2778c31d29e8d13aeb235d75aa7bf28e77c35011ec97fee2f846a88cb",
+  "manifest_landing_sha256": "9f7440488ea5c0564c3bffa5cdeff9ac78d1315b92bf22648f3b52edb3e99eb7",
+  "landing_application_sha256": "9f7440488ea5c0564c3bffa5cdeff9ac78d1315b92bf22648f3b52edb3e99eb7",
   "public_pair_identity": {
     "served_page_sha256": "5d1066630a8abd8da57c03982f507f0f2cde544870e95bdd565c266908dc4126",
     "application_html_sha256": "5d1066630a8abd8da57c03982f507f0f2cde544870e95bdd565c266908dc4126",
@@ -662,14 +682,14 @@
     "request": "?tour=1",
     "entrance": {
       "skipped_by": "Escape",
-      "left_ms": 53
+      "left_ms": 55
     }
   },
   "showroom_url": "/loadwise-rover/showroom.html#shipping",
   "film": {
     "file": "submission/Paired-Pickup.mp4",
     "duration_s": 20,
-    "played_s": 0.1551,
+    "played_s": 0.1777,
     "paused": true,
     "controls": true,
     "plays_inline": true,
@@ -714,7 +734,7 @@
             "presented_media_s": 16.72,
             "video_time_s": 16.724799,
             "video_paused": true,
-            "video_source": "http://127.0.0.1:55082/e73c45d7-e3c1-4a1d-b437-90dc5d170c50",
+            "video_source": "http://127.0.0.1:60699/c40ed0a9-2e7f-4993-85d5-e4097de2bea9",
             "poster_ready": true,
             "chart_sha256": [
               "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
@@ -748,7 +768,7 @@
             "presented_media_s": 17.92,
             "video_time_s": 17.9248,
             "video_paused": true,
-            "video_source": "http://127.0.0.1:55082/e73c45d7-e3c1-4a1d-b437-90dc5d170c50",
+            "video_source": "http://127.0.0.1:60699/c40ed0a9-2e7f-4993-85d5-e4097de2bea9",
             "poster_ready": true,
             "chart_sha256": [
               "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
@@ -782,7 +802,7 @@
             "presented_media_s": 19.72,
             "video_time_s": 19.7248,
             "video_paused": true,
-            "video_source": "http://127.0.0.1:55082/e73c45d7-e3c1-4a1d-b437-90dc5d170c50",
+            "video_source": "http://127.0.0.1:60699/c40ed0a9-2e7f-4993-85d5-e4097de2bea9",
             "poster_ready": true,
             "chart_sha256": [
               "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
@@ -816,7 +836,7 @@
             "presented_media_s": 33.36,
             "video_time_s": 33.3648,
             "video_paused": true,
-            "video_source": "http://127.0.0.1:55082/e73c45d7-e3c1-4a1d-b437-90dc5d170c50",
+            "video_source": "http://127.0.0.1:60699/c40ed0a9-2e7f-4993-85d5-e4097de2bea9",
             "poster_ready": true,
             "chart_sha256": [
               "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
@@ -884,9 +904,9 @@
           "height": 117,
           "overflow": false,
           "presented_media_s": 19.84,
-          "video_time_s": 19.8632,
+          "video_time_s": 19.8707,
           "video_paused": false,
-          "video_source": "http://127.0.0.1:55082/e73c45d7-e3c1-4a1d-b437-90dc5d170c50",
+          "video_source": "http://127.0.0.1:60699/c40ed0a9-2e7f-4993-85d5-e4097de2bea9",
           "poster_ready": true,
           "chart_sha256": [
             "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
@@ -918,9 +938,9 @@
           "height": 117,
           "overflow": false,
           "presented_media_s": 19.84,
-          "video_time_s": 19.8681,
+          "video_time_s": 19.8767,
           "video_paused": true,
-          "video_source": "http://127.0.0.1:55082/e73c45d7-e3c1-4a1d-b437-90dc5d170c50",
+          "video_source": "http://127.0.0.1:60699/c40ed0a9-2e7f-4993-85d5-e4097de2bea9",
           "poster_ready": true,
           "chart_sha256": [
             "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
@@ -1507,7 +1527,7 @@
           "presented_media_s": 33.32,
           "video_time_s": 33.3248,
           "video_paused": true,
-          "video_source": "http://127.0.0.1:55082/e73c45d7-e3c1-4a1d-b437-90dc5d170c50",
+          "video_source": "http://127.0.0.1:60699/c40ed0a9-2e7f-4993-85d5-e4097de2bea9",
           "poster_ready": true,
           "chart_sha256": [
             "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
@@ -1563,7 +1583,7 @@
             "presented_media_s": 16.72,
             "video_time_s": 16.724799,
             "video_paused": true,
-            "video_source": "http://127.0.0.1:55082/77dcf230-9145-4636-b465-2a4731e8cac3",
+            "video_source": "http://127.0.0.1:60699/c6346623-c63c-41d1-9cb5-20ca8e36aba5",
             "poster_ready": true,
             "chart_sha256": [
               "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
@@ -1597,7 +1617,7 @@
             "presented_media_s": 17.92,
             "video_time_s": 17.9248,
             "video_paused": true,
-            "video_source": "http://127.0.0.1:55082/77dcf230-9145-4636-b465-2a4731e8cac3",
+            "video_source": "http://127.0.0.1:60699/c6346623-c63c-41d1-9cb5-20ca8e36aba5",
             "poster_ready": true,
             "chart_sha256": [
               "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
@@ -1631,7 +1651,7 @@
             "presented_media_s": 19.72,
             "video_time_s": 19.7248,
             "video_paused": true,
-            "video_source": "http://127.0.0.1:55082/77dcf230-9145-4636-b465-2a4731e8cac3",
+            "video_source": "http://127.0.0.1:60699/c6346623-c63c-41d1-9cb5-20ca8e36aba5",
             "poster_ready": true,
             "chart_sha256": [
               "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
@@ -1665,7 +1685,7 @@
             "presented_media_s": 33.36,
             "video_time_s": 33.3648,
             "video_paused": true,
-            "video_source": "http://127.0.0.1:55082/77dcf230-9145-4636-b465-2a4731e8cac3",
+            "video_source": "http://127.0.0.1:60699/c6346623-c63c-41d1-9cb5-20ca8e36aba5",
             "poster_ready": true,
             "chart_sha256": [
               "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
@@ -1733,9 +1753,9 @@
           "height": 84.390625,
           "overflow": false,
           "presented_media_s": 19.84,
-          "video_time_s": 19.8629,
+          "video_time_s": 19.8608,
           "video_paused": false,
-          "video_source": "http://127.0.0.1:55082/77dcf230-9145-4636-b465-2a4731e8cac3",
+          "video_source": "http://127.0.0.1:60699/c6346623-c63c-41d1-9cb5-20ca8e36aba5",
           "poster_ready": true,
           "chart_sha256": [
             "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
@@ -1767,9 +1787,9 @@
           "height": 84.390625,
           "overflow": false,
           "presented_media_s": 19.84,
-          "video_time_s": 19.873,
+          "video_time_s": 19.8692,
           "video_paused": true,
-          "video_source": "http://127.0.0.1:55082/77dcf230-9145-4636-b465-2a4731e8cac3",
+          "video_source": "http://127.0.0.1:60699/c6346623-c63c-41d1-9cb5-20ca8e36aba5",
           "poster_ready": true,
           "chart_sha256": [
             "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
@@ -2356,7 +2376,7 @@
           "presented_media_s": 16.88,
           "video_time_s": 16.8848,
           "video_paused": true,
-          "video_source": "http://127.0.0.1:55082/77dcf230-9145-4636-b465-2a4731e8cac3",
+          "video_source": "http://127.0.0.1:60699/c6346623-c63c-41d1-9cb5-20ca8e36aba5",
           "poster_ready": true,
           "chart_sha256": [
             "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
@@ -2383,11 +2403,11 @@
         "returned": true
       }
     },
-    "manifest_sha256": "238232a69ec8ecddf2a66ecf5c2170037fa277a336894fe4e1321707b5893188",
+    "manifest_sha256": "581888bbe2084046bde2aa9d5526b9eba49cde14f28ee18063457a0e3d46c1f8",
     "served": {
       "index.html": {
-        "bytes": 8967,
-        "sha256": "e0781b208575c900c43a553a0e77515dd5952fac04f25fb1e2a817816a2daf75"
+        "bytes": 9016,
+        "sha256": "9f7440488ea5c0564c3bffa5cdeff9ac78d1315b92bf22648f3b52edb3e99eb7"
       },
       "entry-motion.js": {
         "bytes": 9631,

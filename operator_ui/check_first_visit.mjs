@@ -26,9 +26,13 @@ const pairHash = sha(await readFile(pairFile));
 // the map at once, and the map does not play the logo again. /2 receipts observed the earlier entrance, which marked
 // the logo as seen and redirected at once, so none of their visits showed it; stored online /2 receipts keep that
 // expectation against the release they observed. /5 keeps the original visits and adds frame-accurate crossing
-// playback and its independent media/graph checks. A receipt of this checkout's entrance must be /5. (/3, recorded
+// playback and its independent media/graph checks. /6 identifies the actual curved driving desk opened on all
+// three visits by hashing the HTML consumed by the map document. (/3, recorded
 // only at 134832c on December 2, left the logo to the map once per tab; no /3 receipt is kept.)
-const schema = "loadwise-map-first-visit/5";
+const schema = "loadwise-map-first-visit/6";
+const shutterSchema = "loadwise-map-first-visit/5";
+const drivingModel = "forklift-corner/1";
+const driveBundle = "submission/forklift-drive.min.js";
 const logoSchema = "loadwise-map-first-visit/4";
 const earlierSchema = "loadwise-map-first-visit/2";
 // After the map is ready, how long a visit watches for the map's own logo, which must not play.
@@ -97,15 +101,23 @@ function observe(observed) {
     film:release.application(filmFile)};
 }
 async function verify(r) {
-  assert.ok(r.schema === schema || (published && [earlierSchema,logoSchema].includes(r.schema)), "Unexpected first-visit schema " + r.schema);
+  assert.ok(r.schema === schema || (published && [earlierSchema,logoSchema,shutterSchema].includes(r.schema)), "Unexpected first-visit schema " + r.schema);
   const entrance = r.schema !== earlierSchema;
-  const cinematic = r.schema === schema;
+  const driving = r.schema === schema;
+  const cinematic = driving || r.schema === shutterSchema;
   assert.equal(r.scope.includes("touch emulation"),true);
   assert.equal(r.source.startsWith("https://"), online);
   if (release) assert.ok(release.contains(r.source), "Online receipt from another site than release " + release.id);
   assert.equal(r.landing_application_sha256, expected.entry);
   assert.equal(r.paired_application_sha256, expected.pair);
   assert.equal(r.map_application_sha256, expected.map);
+  if(driving){
+    assert.match(r.driving_application_sha256,/^[0-9a-f]{64}$/);
+    assert.notEqual(r.driving_application_sha256,r.map_application_sha256);
+    if(release)assert.equal(r.driving_application_sha256,release.manifest_observed.forklift_driving_application_sha256);
+    const bundleHash=release?release.manifestFile(driveBundle):sha(await readFile("operator_ui/static/forklift-drive.min.js"));
+    assert.equal(r.drive_bundle_sha256,bundleHash);
+  }
   assert.equal(r.manifest_landing_sha256, expected.landing);
   assert.equal(r.public_pair_identity.application_html_sha256,expected.pair);
   assert.equal(r.tour_bookmark.request,"?tour=1");
@@ -139,6 +151,10 @@ async function verify(r) {
     assert.equal(v.saw_opening_hero,false);
     assert.ok(v.home_fits && v.send.visible && v.send.hit && v.send.enabled);
     assert.equal(v.before_orders,0);
+    if(driving){
+      assert.deepEqual(v.drive,{requested:"curves",model:drivingModel,document_sha256:r.driving_application_sha256,
+        driver_integrity:"sha256-"+Buffer.from(r.drive_bundle_sha256,"hex").toString("base64")});
+    }
     assert.ok(v.map.height>=220 && v.map.visible_height>=55,"Map must occupy part of the first viewport");
     assert.ok(v.map.width>200 && v.map.drawn,"Rendered map should be visible");
     assert.match(v.operator_path,/\/submission\/Fleet-Orders(?:\.html)?\/?$/i);
@@ -247,6 +263,17 @@ await withBrowser(python, chrome, async ({cdp:mainCDP,evaluate:mainEvaluate,info
   // Clear the logo's once-per-tab history only at the original entry, so each view is a first visit. The entrance
   // notes on its own clock when it hands over to the map; the map reads that note from the tab's session storage.
   await cdp("Page.addScriptToEvaluateOnNewDocument",{source:`
+    if(location.pathname.includes('/submission/Fleet-Orders') && new URLSearchParams(location.search).get('drive')==='curves'){
+      // Hash the exact UTF-8 application the staged loader writes. document.write still consumes the same strings.
+      const write=document.write;
+      document.write=function(...args){
+        delete document.write;
+        const bytes=new TextEncoder().encode(args.join(''));
+        window.firstVisitDriveDigest=crypto.subtle.digest('SHA-256',bytes).then(hash=>
+          [...new Uint8Array(hash)].map(byte=>byte.toString(16).padStart(2,'0')).join(''));
+        return Reflect.apply(write,this,args);
+      };
+    }
     if(location.pathname===${JSON.stringify(entryPath)} || location.pathname===${JSON.stringify(entryPath+"index.html")}){
       const watchFrames=new MutationObserver(()=>{
         const video=document.getElementById('motionVideo');
@@ -368,12 +395,15 @@ await withBrowser(python, chrome, async ({cdp:mainCDP,evaluate:mainEvaluate,info
     // The map must not play the logo again: watch for it for a while after the map is ready.
     const quiet=performance.now()+mapLogoQuietMs;
     while(!await evaluate("firstVisitLogoSeen") && performance.now()<quiet)await new Promise(r=>setTimeout(r,100));
-    const initial=await evaluate(`(()=>{
+    const initial=await evaluate(`(async()=>{
       const map=document.getElementById("map"),r=map.getBoundingClientRect();
       const drawn=[...map.querySelectorAll("canvas,img")].some(c=>c.getBoundingClientRect().width>100 && c.width>0 && c.height>0);
       const url=new URL(location.href);
       return {map:{width:r.width,height:r.height,visible_height:Math.max(0,Math.min(innerHeight,r.bottom)-Math.max(0,r.top)),drawn},
         operator_path:url.pathname, before_orders:squareFleetInspection().history.length,
+        drive:{requested:url.searchParams.get("drive"),model:document.documentElement.dataset.driveEdition,
+          document_sha256:await window.firstVisitDriveDigest,
+          driver_integrity:document.querySelector('script[src="forklift-drive.min.js"]')?.integrity},
         reduced_motion:matchMedia("(prefers-reduced-motion:reduce)").matches,home_fits:document.documentElement.scrollWidth<=innerWidth+1,
         saw_first_visit_logo:firstVisitLogoSeen,saw_opening_hero:firstVisitHeroSeen};})()`);
     Object.assign(v,initial);
@@ -392,6 +422,9 @@ await withBrowser(python, chrome, async ({cdp:mainCDP,evaluate:mainEvaluate,info
     if(!touch){
       const m=await evaluate("fetch('../manifest.json',{cache:'reload'}).then(r=>r.json())");
       report.map_application_sha256=m.fleet_orders_application_sha256;
+      report.driving_application_sha256=m.forklift_driving_application_sha256;
+      report.drive_bundle_sha256=m.files["submission/forklift-drive.min.js"].sha256;
+      assert.equal(v.drive.document_sha256,report.driving_application_sha256,"Bytes consumed by the map document");
       report.manifest_landing_sha256=m.files["index.html"].sha256;
       // The entrance is the site's own index (../ from submission/), so a project path such as /loadwise-rover/ works too.
   const identity=await evaluate("(async()=>{const b=await(await fetch('../',{cache:'reload'})).arrayBuffer();return await ("+publicSquareIdentity+")(b)})()");

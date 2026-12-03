@@ -1,0 +1,116 @@
+{
+  "schema": "loadwise-forklift-curved-travel/1",
+  "manifest_sha256": "581888bbe2084046bde2aa9d5526b9eba49cde14f28ee18063457a0e3d46c1f8",
+  "journal_sha256": "3231d8a24ec4d365f04b7ed45673026bbadcfe11ec484b495a56b4e1b98b97bc",
+  "report_sha256": "9dd112c22804819235c79902b4e9786796244881d22688c553b0365767981888",
+  "native_run": "square-dispatch-4f26b7cb870805aa",
+  "drive_application_sha256": "cb9829277b978368011c5970bc420c1a94d2b029e155be74b11c58d24392aa94",
+  "survey_sha256": "e8cc49e1fb16c6fb182fc580a850ba213dd239f356d4b324bd5b1a048f36b07f",
+  "sources": {
+    "submission/Run-Forklifts.html": "ae18e8ac109eea3aca0b1370b47a2a03fe80eef61cae33d1ebfc539f2c12f4ac",
+    "submission/paired-optics.min.js": "722f03e69293a6235bfa803a7753ba6feea435800c5541b63d6b4c1f01596c65",
+    "submission/paired-dispatch.js": "440b3cba6d465121b83bb07cea4f8c898193fca98e158bb2d9463c47b6eeee08",
+    "submission/forklift-drive.min.js": "364604d2778c31d29e8d13aeb235d75aa7bf28e77c35011ec97fee2f846a88cb",
+    "submission/forklift-drive-edition.json": "df702785df8530297b21905d645f4821116f8a699c870c429a3fbfec7eeec4d8"
+  },
+  "editable_sha256": {
+    "operator_ui/static/fleet_corner_motion.js": "696985de9658b68e6771b9b596469fc7ac54a806d9c9d052ebe045045e5e7588",
+    "operator_ui/static/fleet_bay_light.js": "0bdc2fa880b64502b69e5cd1f99db2722d511087bf1338737cb390b394cd2ef5",
+    "operator_ui/static/paired_tracking.js": "2bc326e9cd338c9830527276d1e66e7f95b47a922ff49ec8b349c952a2db9f1a",
+    "operator_ui/static/paired_dispatch.js": "440b3cba6d465121b83bb07cea4f8c898193fca98e158bb2d9463c47b6eeee08",
+    "operator_ui/static/paired_dispatch.html": "ae18e8ac109eea3aca0b1370b47a2a03fe80eef61cae33d1ebfc539f2c12f4ac",
+    "operator_ui/forklift_turn_attachments.py": "308178c49564454180e0b96fa37cdb6a8f0d0dd00b7e3bf2e4e29709cc37c669",
+    "operator_ui/forklift_drive_edition.py": "63a1d0c0c58f18dd89ff3fc9969de7fe693d7d53dc5e373ee6a2ecc3fc0a0995"
+  },
+  "browser": "Chrome/158.0.8127.108",
+  "edition": "forklift-corner/1",
+  "trace_file": "travel.json.gz",
+  "measured": {
+    "min_reservation_margin_m": 0.27422794354173097,
+    "vehicles": {
+      "forklift": {
+        "route_seq": 99,
+        "corners": [
+          {
+            "waypoint": "lo_d",
+            "radius_m": 0.6,
+            "spiral_length_m": 0.51,
+            "length_m": 1.452477796076938,
+            "trim_m": 0.8714187858050406,
+            "entry_sample_s": 9.639999999999883,
+            "exit_sample_s": 12.11999999999983,
+            "samples": 125
+          },
+          {
+            "waypoint": "lo_east",
+            "radius_m": 0.6,
+            "spiral_length_m": 0.51,
+            "length_m": 1.452477796076938,
+            "trim_m": 0.8714187858050406,
+            "entry_sample_s": 18.879999999999686,
+            "exit_sample_s": 21.379999999999633,
+            "samples": 126
+          },
+          {
+            "waypoint": "east_s",
+            "radius_m": 0.6,
+            "spiral_length_m": 0.51,
+            "length_m": 1.452477796076938,
+            "trim_m": 0.8714187858050406,
+            "entry_sample_s": 29.799999999999454,
+            "exit_sample_s": 32.27999999999945,
+            "samples": 125
+          }
+        ],
+        "first_motion_s": 4.020000000000002,
+        "arrival_s": 43.909552747448146,
+        "measured_length_m": 32.54888522042667,
+        "max_sampled_speed_m_s": 0.9300000000003393,
+        "max_sampled_yaw_rate_rad_s": 0.9574271077563516,
+        "max_sampled_steer_rate_rad_s": 0.9054999423670189,
+        "minimum_sampled_survey_gap_m": 0.36999999999999744,
+        "between_samples_allowance_m": 0.022229576340622982,
+        "closest_survey_object": "wall_035"
+      },
+      "forklift-2": {
+        "route_seq": 65,
+        "corners": [
+          {
+            "waypoint": "hi_a",
+            "radius_m": 0.3283727070774715,
+            "spiral_length_m": 0.2791168010158508,
+            "length_m": 0.7949234431128396,
+            "trim_m": 0.47691690948827414,
+            "entry_sample_s": 7.019999999999938,
+            "exit_sample_s": 9.059999999999896,
+            "samples": 103
+          },
+          {
+            "waypoint": "hi_d",
+            "radius_m": 0.3283727070774715,
+            "spiral_length_m": 0.2791168010158508,
+            "length_m": 0.7949234431128396,
+            "trim_m": 0.47691690948827414,
+            "entry_sample_s": 22.43999999999961,
+            "exit_sample_s": 24.479999999999567,
+            "samples": 103
+          }
+        ],
+        "first_motion_s": 4.020000000000002,
+        "arrival_s": 27.36802501308112,
+        "measured_length_m": 17.222160356095507,
+        "max_sampled_speed_m_s": 0.9300000000003393,
+        "max_sampled_yaw_rate_rad_s": 1.1573135651876922,
+        "max_sampled_steer_rate_rad_s": 1.9996154486326727,
+        "minimum_sampled_survey_gap_m": 0.36999999999999744,
+        "between_samples_allowance_m": 0.024720168819220338,
+        "closest_survey_object": "wall_030"
+      }
+    },
+    "front_lens_samples_on_curves": {
+      "forklift": 106,
+      "forklift-2": 58
+    }
+  },
+  "trace_sha256": "03d735711fa56a570c371f53104b02738aafe17d3c455d1d72264c0f4c969196"
+}
