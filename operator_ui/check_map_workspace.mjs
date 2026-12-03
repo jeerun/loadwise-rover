@@ -267,6 +267,28 @@ await withBrowser(python, chrome, async ({cdp, evaluate, exceptions, info}) => {
       ({order,vehicle,from,to,mode,run_id,seq,decision,requested_at,arrived_at,placed_at})=>
         ({order,vehicle,from,to,mode,run_id,seq,decision,requested_at,arrived_at,placed_at}))`);
     const fleetOrderIds = () => evaluate("Array.from(document.querySelectorAll('.commandFeedList > li'), li=>Number(li.dataset.order))");
+    async function checkShiftCounters(expected) {
+      const rows = await until(async () => {
+        const cells = await evaluate(`Array.from(document.querySelectorAll("#deliveryTotals > div"), cell => {
+          const label = cell.querySelector("dt"), count = cell.querySelector("dd");
+          const bounds = count.getBoundingClientRect(), text = document.createRange();
+          text.selectNodeContents(label);
+          return {label:label.textContent, count:count.textContent, top:bounds.top, bottom:bounds.bottom,
+            height:bounds.height, labelTop:label.getBoundingClientRect().top, lines:text.getClientRects().length};
+        })`);
+        return cells.length === expected.length && cells.every((cell, i) => cell.count === String(expected[i])) && cells;
+      }, "visible fleet activity counts " + expected.join("/"), 3000);
+      assert.deepEqual(rows.map(cell => cell.label), ["En route", "Awaiting unload", "Placed"]);
+      for (const cell of rows) {
+        assert.ok(cell.height > 0 && cell.lines > 0 && cell.labelTop >= cell.bottom, "Counter must appear above its label");
+        assert.ok(Math.abs(cell.top - rows[0].top) <= .5 && Math.abs(cell.bottom - rows[0].bottom) <= .5,
+          "Fleet counts do not share a row at " + width + "px: " + JSON.stringify(rows));
+        assert.ok(Math.abs(cell.labelTop - rows[0].labelTop) <= .5, "Fleet labels do not start on a common line");
+      }
+      return rows;
+    }
+    const idleCounters = await checkShiftCounters([0,0,0]);
+    if (!touch) assert.ok(idleCounters[1].lines > idleCounters[0].lines, "Desktop must exercise the wrapped Awaiting unload label");
     const idle = await motion();
     assert.ok(idle.open && idle.vehicle === idle.selected && idle.actualEta === null);
     assert.equal(idle.scope, "selected");
@@ -320,6 +342,7 @@ await withBrowser(python, chrome, async ({cdp, evaluate, exceptions, info}) => {
       return r.eta > 0 && r.points.length >= 2 && r;
     }, "selected forklift ETA samples", 30000);
     checkTrace(travelling);
+    await checkShiftCounters([1,0,0]);
     assert.match(travelling.command, /Recorded/i);
     assert.ok(travelling.command.includes(String(travelling.latest.seq)) && travelling.command.includes(travelling.latest.decision));
     await pressAt("#motionMonitor .fleetCommandFeed summary");
@@ -397,6 +420,7 @@ await withBrowser(python, chrome, async ({cdp, evaluate, exceptions, info}) => {
       assert.equal(arrived.label, "0.0 s");
       assert.ok(arrived.latest.placed_at == null, "Vehicle arrival must precede operator unloading");
       assert.equal(arrived.phase, "awaiting-unload");
+      await checkShiftCounters([0,1,0]);
       assert.match(arrived.phaseLabel, /waiting to unload|awaiting unload/i);
       assert.equal(arrived.readingVisible,false,"Finished ETA must give way to delivery progress");
       await pressAt("#deliveryPlace");
@@ -405,6 +429,7 @@ await withBrowser(python, chrome, async ({cdp, evaluate, exceptions, info}) => {
       const placed = await until(async () => {const r=await motion(); return r.phase==="placed" && r;}, "completed placement");
       assert.ok(placed.latest.placed_at>placed.latest.placement_started_at);
       assert.match(placed.phaseLabel,/placed/i);
+      await checkShiftCounters([0,0,1]);
     }
     await pressAt("#fleetRoster [data-fleet-vehicle='scout']");
     const other = await until(async () => {const r = await motion(); return r.vehicle === "scout" && r;}, "selected stationary Scout");
