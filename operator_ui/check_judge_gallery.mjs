@@ -20,6 +20,7 @@ const lenses=["carrier","shift","court","scout","square"].filter(k=>photo.views[
 const standalone=await readFile(path.join(root,"submission/Factory-Photographs.html"));
 const rackPage="submission/Shipping-Rack-Camera.html",rackOptics=rel+"shipping-stock-optics/";
 const hasRackCamera=standalone.includes('href="Shipping-Rack-Camera.html"');
+const motionLinks={"Run two forklifts":"submission/Run-Forklifts.html","Replay the crossing stop":"index.html?view=motion"};
 const proof={schema:"loadwise-judge-gallery-browser/1",html_sha256:sha(standalone),
   camera_sha256:sha(await readFile(path.join(sourceDir,"camera.json"))),renditions_sha256:sha(await readFile(path.join(variantDir,"renditions.json"))),
   source_dimensions:photo.dimensions,lenses,views:{},registrations:{}};
@@ -51,6 +52,8 @@ async function checkSaved(){
   if(args.includes("--driver-gallery")||out===driverDir)assert.equal(r.fleet_entry,"orders","Expected the current driver gallery receipt");
   for(const k of ["schema","html_sha256","camera_sha256","renditions_sha256","source_dimensions","lenses"])assert.deepEqual(r[k],proof[k]);
   assert.match(r.staged_index_sha256,/^[a-f0-9]{64}$/);assert.match(r.staged_manifest_sha256,/^[a-f0-9]{64}$/);
+  const manifestBytes=r.fleet_entry==="orders"?await readFile(path.join(out,"manifest.json")):null;
+  const manifest=manifestBytes?JSON.parse(manifestBytes):null;
   if(lenses.length===5){
     let entry=standalone.toString("utf8").replaceAll("../results/","results/");
     if(r.fleet_entry==="orders"){
@@ -71,13 +74,20 @@ async function checkSaved(){
         .replace('</figure></section></main>','</figure></section></details></main>');
     }
     entry=entry.replace(/href="([A-Za-z-]+\.html(?:#[A-Za-z-]+)?)"/g,'href="submission/$1"');
+    if(manifest?.files["entry-motion.js"]){
+      const anchor='<a href="submission/First-Delivery.html">Watch a delivery</a>';
+      assert.equal(entry.split(anchor).length,2,"One showroom replay navigation");
+      const links=Object.entries(motionLinks).map(([name,href])=>'<a href="'+href+'">'+name+'</a>');
+      entry=entry.replace(anchor,[anchor,...links].join("\n    "));
+      assert.deepEqual(r.landing_actions.motion_links,motionLinks);
+      for(const href of Object.values(motionLinks))assert.ok(manifest.files[href.split("?")[0]],"Registered showroom destination");
+    }
     assert.equal(r.staged_gallery_sha256 || r.staged_index_sha256,sha(entry),"Staged gallery differs from the registered source");
   }
   for(const k of lenses){const a=r.registrations[k];assert.equal(a.source_sha256,photo.views[k].sha256);assert.deepEqual(a.original,photo.dimensions);
     assert.ok(a.zoom_error_device_px<1);assert.ok(a.fit_error_px<=1);assert.ok(a.no_page_overflow);}
   if(r.fleet_entry==="orders"){
     const catalogue=await json(path.join(root,rel,"driver-gallery/photographs.json"));
-    const manifestBytes=await readFile(path.join(out,"manifest.json")),manifest=JSON.parse(manifestBytes);
     assert.equal(sha(manifestBytes),r.staged_manifest_sha256);
     if(args.includes("--check")&&args.includes("--stage")){
       assert.equal(sha(await readFile(path.join(stage,"manifest.json"))),r.staged_manifest_sha256,"Rebuilt stage differs from the observed release");
@@ -230,6 +240,13 @@ if(!args.includes("--check")){
       const {home,clip}=await evaluate("({home:document.querySelector('.wordmark').getAttribute('href'),clip:document.getElementById('watchOnboard').getAttribute('href')})");
       const movie=await fetch(origin+"/"+clip);assert.equal(movie.status,200);
       proof.landing_actions={home,clip,keyboard,clip_sha256:sha(Buffer.from(await movie.arrayBuffer()))};
+      if(members.has("entry-motion.js")){
+        proof.landing_actions.motion_links=await evaluate(`Object.fromEntries(${JSON.stringify(Object.keys(motionLinks))}.map(name=>{
+          const a=[...document.querySelectorAll('a')].filter(a=>a.textContent.trim()===name);
+          return [name,a.length===1?a[0].getAttribute('href'):null];
+        }))`);
+        assert.deepEqual(proof.landing_actions.motion_links,motionLinks);
+      }
       if(members.has("submission/Twin-Mobile-Pick.html")){
         const {tour,pair,preview}=await evaluate("({tour:factoryTour.getAttribute('href'),pair:pairedOpening.getAttribute('href'),preview:pairedFilm.getAttribute('poster')})");
         assert.equal(tour,"submission/Fleet-Orders.html?tour=1");assert.equal(pair,"submission/Twin-Mobile-Pick.html?case=offset");

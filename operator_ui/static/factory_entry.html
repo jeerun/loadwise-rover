@@ -1,235 +1,148 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#10191b">
-<title>Factory dispatch · LoadWise Rover</title>
-<style>html{color-scheme:dark;background:#10191b;color:#edf1f2;font:1rem system-ui}a{color:#ffba71}</style>
-<script>
-  // Preserve bookmarks from the camera gallery that previously occupied this URL.
-  const gallery = ["#shipping", "#shippingTitle", "#railTitle", "#viewerTitle", "#title",
-    "#floorToolsTitle", "#driverGalleryTitle", "#pairedOpening"];
-  const page = gallery.includes(location.hash) ? "showroom.html" : "submission/Fleet-Orders.html";
-  const target = new URL(page, location.href);
-  target.search = location.search;
-  target.hash = location.hash;
-  if (page === "showroom.html") {
-    document.documentElement.setAttribute("data-redirect", "");
-    location.replace(target.href);
-  }
-</script>
-<style>
-  /* The LoadWise logo of operator_ui/static/loadwise_ident.html, copied without its reduced-motion rule:
-     the public address always plays it (the owner's decision of December 2). Skip, any key, click, tap or
-     wheel opens the map at once. */
-  @property --lw-ident-pitch {
-    syntax: "<angle>";
-    inherits: true;
-    initial-value: 55deg;
-  }
-  [data-loadwise-intro] {
-    --metal: #c1c7b9;
-    --cut: #ffac68;
-    --ease: cubic-bezier(.18,.76,.2,1);
-    position: fixed;
-    inset: 0;
-    z-index: 2147483646;
-    display: grid;
-    place-items: center;
-    overflow: hidden;
-    isolation: isolate;
-    pointer-events: none;
-    user-select: none;
-    color: #f5f2e7;
-    background: radial-gradient(ellipse at 70% 49%, #2a342f 0%, #18201d 37%, #101614 83%);
-    animation: lw-ident-open 3900ms cubic-bezier(.42,0,.38,1) both;
-  }
-  .lw-ident-field {
-    position: relative;
-    display: grid;
-    grid-template-columns: 1.38fr 1fr;
-    align-items: center;
-    gap: clamp(26px, 5vw, 80px);
-    width: min(80vw, 1080px);
-    padding: clamp(26px, 4vw, 62px) 0;
-  }
-  .lw-ident-field::before, .lw-ident-field::after {
-    position: absolute;
-    left: -8vw; right: -8vw; height: 1px;
-    content: "";
-    background: linear-gradient(90deg, transparent, #77857b55 15%, #77857b55 84%, transparent);
-    transform-origin: 29% center;
-    animation: lw-ident-rule 1050ms var(--ease) both;
-  }
-  .lw-ident-field::before { top: 0; }
-  .lw-ident-field::after { bottom: 0; }
-  .lw-ident-lockup {
-    display: flex; align-items: center;
-    gap: .25em; width: max-content; max-width: 100%;
-    font: 600 clamp(38px, 5.1vw, 78px)/.96 "Segoe UI Variable Display","Segoe UI",Arial,sans-serif;
-    letter-spacing: -.05em; white-space: nowrap;
-  }
-  .lw-ident-mark {
-    display: flex; flex: none;
-    justify-content: center; align-items: center; gap: .069em;
-    width: 1.10em; height: .76em; overflow: hidden;
-    border-radius: .018em;
-    clip-path: polygon(7% 0,100% 0,93% 100%,0 100%);
-    background: var(--cut);
-    animation: lw-ident-stamp 570ms 1430ms var(--ease) both;
-  }
-  .lw-ident-mark i {
-    width: .065em; height: .53em; background: #1a201d;
-    animation: lw-ident-notch 480ms var(--ease) 1550ms both;
-  }
-  .lw-ident-mark i:nth-child(2) { animation-delay: 1650ms; }
-  .lw-ident-mark i:nth-child(3) { animation-delay: 1750ms; }
-  .lw-ident-word { padding: .12em .10em .14em 0; animation: lw-ident-type 780ms 1650ms var(--ease) both; }
-  .lw-ident-word b { font-weight: 690; }
-  .lw-ident-word span { font-weight: 350; }
-  .lw-ident-drawing {
-    display: block; width: 100%; height: auto; overflow: visible;
-    color: var(--metal);
-  }
-  .lw-ident-construction { stroke: #a7b9ac; opacity: .35; }
-  .lw-ident-machine { animation: lw-ident-ink 720ms var(--ease) both; }
-  .lw-ident-headlamp { animation: lw-ident-lamp 620ms 640ms ease-out both; }
-  .lw-ident-stage { transform: translateY(0); }
-  .lw-ident-joint { transform: translate(156px,113px); }
-  .lw-ident-near { transform: rotate(-55deg); }
-  .lw-ident-far { transform: rotate(55deg); }
-  /* Each 88-unit arm rotates about the moving centre pin. Its ends slide on
-     the lower and upper guides, keeping the deck on both arms throughout. */
-  @supports (height: calc(1px * sin(30deg))) {
-    .lw-ident-drawing { animation: lw-ident-lift 1420ms 520ms cubic-bezier(.42,.04,.16,1) both; }
-    .lw-ident-stage { transform: translateY(calc(72px - 88px * sin(var(--lw-ident-pitch)))); }
-    .lw-ident-joint { transform: translate(156px,calc(149px - 44px * sin(var(--lw-ident-pitch)))); }
-    .lw-ident-near { transform: rotate(calc(0deg - var(--lw-ident-pitch))); }
-    .lw-ident-far { transform: rotate(var(--lw-ident-pitch)); }
-  }
-  .lw-ident-case { color: var(--cut); }
-  .lw-ident-trace {
-    stroke: var(--cut); stroke-dasharray: 1; stroke-dashoffset: 1;
-    animation: lw-ident-etch 1100ms 770ms var(--ease) both;
-  }
-  @keyframes lw-ident-rule { from {transform:scaleX(.16);opacity:0} to {transform:scaleX(1);opacity:1} }
-  @keyframes lw-ident-stamp {
-    from {transform:translateX(-.25em);clip-path:polygon(7% 0,8% 0,1% 100%,0 100%)}
-    to {transform:translateX(0);clip-path:polygon(7% 0,100% 0,93% 100%,0 100%)}
-  }
-  @keyframes lw-ident-notch { from {transform:translate(.26em,-.62em) skewX(-25deg)} to {transform:translate(0,0) skewX(-25deg)} }
-  @keyframes lw-ident-type { from {clip-path:inset(0 100% 0 0);transform:translateX(-.16em)} to {clip-path:inset(0);transform:translateX(0)} }
-  @keyframes lw-ident-ink { from {clip-path:inset(0 100% 0 0);opacity:.25} to {clip-path:inset(0);opacity:1} }
-  @keyframes lw-ident-etch { to {stroke-dashoffset:0} }
-  @keyframes lw-ident-lamp { from {opacity:0} to {opacity:1} }
-  @keyframes lw-ident-lift { from {--lw-ident-pitch:19deg} to {--lw-ident-pitch:55deg} }
-  @keyframes lw-ident-open {
-    0%,78% {opacity:1;clip-path:polygon(0 0,123% 0,100% 100%,-23% 100%)}
-    100% {opacity:0;clip-path:polygon(123% 0,123% 0,100% 100%,100% 100%)}
-  }
-  @media (max-width:680px) {
-    .lw-ident-field { grid-template-columns: minmax(0,1fr); justify-items:center; gap: 24px; padding: 31px 0; width:min(83vw,410px); }
-    .lw-ident-drawing { grid-row:1; width:min(78%,260px); }
-    .lw-ident-lockup { font-size:clamp(29px,8.6vw,51px); }
-  }
-  @media (max-height:430px) and (min-aspect-ratio: 1/1) {
-    .lw-ident-field { display:flex; justify-content:space-between; width:80vw; gap:24px; padding:12px 0; }
-    .lw-ident-drawing { width:29%; max-height:66vh; }
-    .lw-ident-lockup { font-size:clamp(28px,5.8vw,52px); }
-  }
-  #skipIntro {
-    position: fixed; z-index: 2147483647;
-    right: max(18px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom));
-    padding: 11px 18px; border: 1px solid #77857b; border-radius: 999px;
-    font: 600 15px/1 system-ui, sans-serif; color: #f5f2e7; background: #101614cc; cursor: pointer;
-  }
-  #skipIntro:focus-visible { outline: 2px solid #ffac68; outline-offset: 3px; }
-  :root[data-redirect] [data-loadwise-intro], :root[data-redirect] #skipIntro { display: none; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111817">
+  <link rel="icon" href="data:,">
+  <title>Factory dispatch · LoadWise Rover</title>
+  <style>html{color-scheme:dark;background:#111817;color:#f0f0e9;font:1rem system-ui}a{color:#ffb579}[hidden],html[data-redirect] body{display:none!important}</style>
+  <script>
+    // Keep camera-gallery bookmarks and map deep links at their existing addresses.
+    (() => {
+      const gallery = ["#shipping","#shippingTitle","#railTitle","#viewerTitle","#title","#floorToolsTitle","#driverGalleryTitle","#pairedOpening"];
+      if (gallery.includes(location.hash)) {
+        document.documentElement.dataset.redirect = "";
+        const target = new URL("showroom.html",location.href);
+        target.search = location.search; target.hash = location.hash;
+        location.replace(target.href);
+        return;
+      }
+      const root = document.documentElement;
+      root.dataset.mode = new URLSearchParams(location.search).get("view") === "motion" ? "replay" : "entrance";
+      root.dataset.presented = "poster";
+      const poster = document.createElement("link");
+      poster.rel = "preload";
+      poster.as = "image";
+      poster.href = "results/endurance-review/factory-square/entry-motion/opening.jpg";
+      document.head.append(poster);
+      const target = new URL("submission/Fleet-Orders.html",location.href);
+      target.search = location.search; target.hash = location.hash;
+      target.searchParams.delete("intro");
+      if (root.dataset.mode === "replay") target.searchParams.delete("view");
+      let leaving = false;
+      function openMap() {
+        if (leaving) return;
+        leaving = true;
+        try { sessionStorage.setItem("loadwise.ident.seen","1"); } catch {}
+        location.replace(target.href);
+      }
+      window.addEventListener("DOMContentLoaded",() => {
+        document.getElementById("motionDispatch").addEventListener("click",() => {
+          try { sessionStorage.setItem("loadwise.ident.seen","1"); } catch {}
+        });
+        document.getElementById("motionMap").href = target.href;
+        document.getElementById("motionMap").addEventListener("click",event => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault(); openMap();
+        });
+        if (root.dataset.mode !== "entrance") return;
+        const timer = setTimeout(openMap,3900);
+        const replay = document.getElementById("motionReplay");
+        const replayURL = new URL(location.href);
+        replayURL.searchParams.set("view","motion");
+        replay.href = replayURL.href;
+        document.getElementById("skipIntro").addEventListener("click",openMap);
+        window.addEventListener("wheel",openMap,{passive:true});
+        window.addEventListener("keydown",event => {
+          if (event.key === "Tab") { clearTimeout(timer); return; }
+          if (event.target.closest?.("a,button") && ["Enter"," "].includes(event.key)) return;
+          openMap();
+        });
+        window.addEventListener("click",event => {
+          if (event.target.closest?.("a,button")) return;
+          openMap();
+        });
+      });
+    })();
+  </script>
+  <link rel="stylesheet" href="entry-motion.css">
+  <script src="entry-motion.js" defer></script>
 </head>
 <body>
-<div data-loadwise-intro data-entrance aria-hidden="true">
-  <div class="lw-ident-field">
-    <div class="lw-ident-lockup">
-      <span class="lw-ident-mark"><i></i><i></i><i></i></span>
-      <span class="lw-ident-word"><b>LoadWise</b> <span>Rover</span></span>
-    </div>
-    <!-- An identity illustration of the Endurance carrier in side elevation. -->
-    <svg class="lw-ident-drawing" viewBox="0 0 336 214" fill="none" aria-hidden="true" focusable="false">
-      <defs>
-        <linearGradient id="lwIdentBeam"><stop stop-color="#f4e5b9" stop-opacity=".36"/><stop offset="1" stop-color="#eee7cf" stop-opacity="0"/></linearGradient>
-        <g id="lwIdentWheel" stroke-linejoin="round">
-          <circle r="19" fill="#171e1b" stroke="currentColor" stroke-width="1.6"/>
-          <circle r="16.2" stroke="#79877e" stroke-width="1.4" stroke-dasharray="2 2"/>
-          <circle r="11.2" fill="#344038" stroke="currentColor"/>
-          <circle r="7.6" stroke="currentColor" stroke-width="1.4" stroke-dasharray="1.5 6.45"/>
-          <circle r="4" fill="#19211c" stroke="currentColor"/>
-        </g>
-      </defs>
-      <g class="lw-ident-construction" stroke-width=".7">
-        <path d="M27 180V34m-4 4 8-8m-8 150 8-8M37 34h45m-45 142h33m-52 25h302M52 198v6m228-6v6"/>
-        <path d="M42 125h248M163 11v188" stroke-dasharray="4 6" opacity=".6"/>
-      </g>
-      <g class="lw-ident-machine" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-        <g class="lw-ident-stage">
-          <g class="lw-ident-case">
-          <path d="M119 45q0-4 4-4h72q4 0 4 4v25h-80z" fill="#c88348" fill-opacity=".17"/>
-          <path d="M118 43v-4l4-3h74l4 3v4z" fill="#df9d64" fill-opacity=".28"/>
-          <path d="M124 45h70v20h-70zM130 46v17m58-17v17M151 46h16v4h-16z" opacity=".85"/>
-          <path class="lw-ident-trace" pathLength="1" d="M121 70h78V39l-3-3h-74l-4 3v31z" stroke-width="2"/>
-          </g>
-          <path d="M106 70h108l-2 5H108z" fill="#465249"/>
-        </g>
-        <g class="lw-ident-joint">
-          <g class="lw-ident-far">
-            <rect x="-44" y="-2" width="88" height="4" rx="2" fill="#39483f"/>
-            <path d="M-44 0h0m88 0h0" stroke-width="3"/>
-          </g>
-          <g class="lw-ident-near">
-            <rect x="-44" y="-2" width="88" height="4" rx="2" fill="#526256"/>
-            <path d="M-44 0h0m88 0h0" stroke-width="3"/>
-          </g>
-          <circle r="2.8" fill="#a6b3a5" stroke="#27352c"/>
-        </g>
-        <path d="M106 148h97v4h-97z" fill="#819084"/>
-        <path d="m65 170 10-12 22-5 102 1 27 4 33 2 14 6 3 9-11 5H83l-16-4z" fill="#68766b" stroke-width="1.4"/>
-        <path d="M68 173h204l-7 9-14 4H94l-24-7z" fill="#26372d"/>
-        <path d="m103 156 86 1-4 7h-74zM197 158l27 3m-100 13h67m-61 5h50" stroke="#28372d"/>
-        <path d="M118 168h39m5 0h16" stroke="#eaab70" stroke-width="2"/>
-        <g class="lw-ident-headlamp">
-          <path d="m269 164 60-7v21l-60-11z" fill="url(#lwIdentBeam)" stroke="none"/>
-          <path d="M260 165h9m-4 6h9" stroke="#fff2cd" stroke-width="2"/>
-        </g>
-        <use href="#lwIdentWheel" x="88" y="181"/>
-        <use href="#lwIdentWheel" x="237" y="181"/>
-        <path d="M66 173q2-12 13-15 15-5 27 7m110 7q3-13 15-15 16-2 26 12" stroke="#abb8ab" stroke-width="3"/>
-      </g>
-    </svg>
-  </div>
-</div>
-<button id="skipIntro" type="button" hidden>Skip intro</button>
-<p><a href="submission/Fleet-Orders.html">Open factory dispatch</a></p><p><a href="showroom.html">View the films and recorded experiments</a></p>
-<script>
-  (() => {
-    if (page === "showroom.html") return;
-    // The logo plays here, so the map must not play it again; an explicit replay request is not passed on.
-    target.searchParams.delete("intro");
-    const intro = document.querySelector("[data-loadwise-intro]");
-    const skip = document.getElementById("skipIntro");
-    let leaving = false;
-    function openMap() {
-      if (leaving) return;
-      leaving = true;
-      try { sessionStorage.setItem("loadwise.ident.seen", "1"); } catch { /* Storage may be disabled. */ }
-      location.replace(target.href);
-    }
-    intro.addEventListener("animationend", event => { if (event.target === intro) openMap(); });
-    setTimeout(openMap, 4300);
-    // Finish the touch in the entrance document before replacing it with the dispatch map.
-    for (const name of ["keydown", "click", "wheel"]) window.addEventListener(name, openMap, {capture: true, passive: true});
-    skip.hidden = false;
-  })();
-</script>
+  <main id="motionRoom" data-loadwise-intro data-entrance>
+    <header class="topbar">
+      <div class="wordmark" aria-label="LoadWise Rover"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>LoadWise <b>Rover</b></span></div>
+      <nav aria-label="Camera and dispatch">
+        <a id="motionReplay" class="entry-only replay-link" href="?view=motion">Watch full run <span aria-hidden="true">↗</span></a>
+        <button type="button" id="skipIntro" class="entry-only map-link">Skip intro <span aria-hidden="true">→</span></button>
+        <a id="motionMap" class="full-only map-link" href="submission/Fleet-Orders.html">Factory map <span aria-hidden="true">→</span></a>
+      </nav>
+    </header>
+    <section class="theater" aria-labelledby="motionTitle">
+      <div class="titlebar">
+        <div><p class="eyebrow">TRANSFER COURT <span>/</span> SHIPPING F</p><h1 id="motionTitle">Freight crossing</h1></div>
+        <div class="mission-actions">
+          <p class="load-info"><span class="load-symbol" aria-hidden="true"></span><span><strong id="motionLoad">—</strong> <span>pallet load</span></span></p>
+          <a id="motionDispatch" href="submission/Run-Forklifts.html">Run two forklifts <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="instruments">
+        <figure class="camera">
+          <div class="lens">
+            <img id="motionPoster" alt="Loaded freight carrier approaching the shipping crossing" decoding="async">
+            <video id="motionVideo" preload="none" muted playsinline aria-label="Recorded carrier motion at the shipping crossing"></video>
+            <div class="camera-id"><span class="record-dot" aria-hidden="true"></span> Recorded simulation</div>
+            <div class="camera-time"><span>SIM TIME</span><b id="motionClock">—</b></div>
+          </div>
+          <figcaption><span><i class="frame-corner" aria-hidden="true"></i>Isaac Sim camera</span><strong id="motionAction"></strong><span id="motionFrame"></span></figcaption>
+        </figure>
+        <aside class="telemetry" aria-labelledby="telemetryTitle">
+          <h2 id="telemetryTitle">Motion telemetry</h2>
+          <div class="meters">
+            <div><span><i class="key command" aria-hidden="true"></i>QNX target</span><strong id="motionCommand">—</strong></div>
+            <div><span><i class="key speed" aria-hidden="true"></i>Model speed</span><strong id="motionSpeed">—</strong></div>
+          </div>
+          <div class="plot" aria-label="Speed chart">
+            <div class="axis-y" aria-hidden="true"><span id="motionYMax"></span><span>0</span></div>
+            <div class="chart-area">
+              <svg id="motionGraph" preserveAspectRatio="none" role="img" aria-labelledby="chartTitle chartDesc">
+                <title id="chartTitle">QNX target and model speed in metres per second</title>
+                <desc id="chartDesc">Two recorded speed traces over simulation time. The cursor marks the displayed camera frame.</desc>
+                <g transform="scale(1 -1)">
+                  <rect id="motionHoldBand" fill="#ffe2b5" opacity=".065"/>
+                  <polyline id="speedTrace" fill="none" stroke="#83dfcf" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+                  <polyline id="commandTrace" fill="none" stroke="#ffac6b" stroke-width="2" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>
+                  <line id="motionCursor" stroke="#f4f3e8" stroke-width="1.4" vector-effect="non-scaling-stroke"/>
+                </g>
+              </svg>
+              <div class="axis-x" aria-hidden="true"><span id="motionXMin"></span><span id="motionXMax"></span></div>
+            </div>
+          </div>
+          <div class="command-panel">
+            <div class="command-heading"><span class="terminal-mark" aria-hidden="true">›_</span> Native QNX reply <b id="motionSequence"></b></div>
+            <p id="motionReason"></p>
+            <code id="motionWire"></code>
+          </div>
+        </aside>
+      </div>
+      <div class="full-only transport" role="group" aria-label="Recorded passage playback">
+        <button id="motionPlay" type="button" aria-pressed="false">Play</button>
+        <label for="motionSeek">Simulation time</label>
+        <input type="range" id="motionSeek" step="1" disabled aria-label="Seek to a recorded frame">
+        <span id="motionEnd"></span>
+      </div>
+      <div id="motionEvents" class="full-only events" aria-label="Go to a recorded event">
+        <button type="button" data-event="brake">Brake command</button><button type="button" data-event="stop">Vehicle stopped</button><button type="button" data-event="restart">Restart</button><button type="button" data-event="delivery">Release load</button>
+      </div>
+      <p id="motionNotice" role="status" hidden></p>
+      <details class="full-only evidence"><summary>Inspect the recorded exchange</summary>
+        <dl><div><dt>Run</dt><dd id="motionRun"></dd></div><div><dt>Target</dt><dd id="motionGuest"></dd></div>
+        <div><dt>Host request</dt><dd><code id="motionRequest"></code></dd></div></dl>
+        <p>QNX issued the speed target. The recorded host model supplied the carrier motion replayed by Isaac Sim. <a href="submission/Ground-Freight.html">Open the freight study ↗</a></p>
+      </details>
+    </section>
+  </main>
+  <noscript><p><a href="submission/Fleet-Orders.html">Open factory dispatch</a> · <a href="showroom.html">Factory showroom</a></p></noscript>
 </body>
 </html>

@@ -635,6 +635,18 @@ def expanded_assets(archive,prefix=""):
             studio_code+=("operator_ui/static/shared_pages/Fleet-Orders-edits.bin","operator_ui/static/fleet_orders_online-inline.html")
         if b"factory_entry.html" in archive.read(prefix+"scripts/stage_judge_site.py"):
             studio_code+=("operator_ui/static/factory_entry.html",)
+            if b"entry-motion.js" in archive.read(prefix+"operator_ui/static/factory_entry.html"):
+                studio_code+=("operator_ui/entry_motion.py","operator_ui/check_entry_motion.mjs",
+                              "operator_ui/check_paired_dispatch_entry.mjs","operator_ui/static/entry_motion.js",
+                              "operator_ui/static/entry_motion.css","operator_ui/static/paired_dispatch.js",
+                              "operator_ui/static/paired_dispatch.html")
+                studio_code+=tuple("results/endurance-review/factory-square/entry-motion/"+file
+                                   for file in ("receipt.json","opening.mp4","opening.jpg"))
+                visit="results/endurance-review/twin-mobile-pick/first-visit/offline/"
+                studio_code+=tuple(visit+file for file in ("browser.json","desktop-motion.jpg","phone-motion.jpg"))
+                pair="results/endurance-review/twin-mobile-pick/paired-entry/"
+                studio_code+=tuple(pair+file for file in ("receipt.json","paired-map.jpg","paired-cameras.jpg",
+                                                          "paired-cameras-phone.jpg"))
         if b"fleet_shift_log.js" in archive.read(prefix+"operator_ui/export_fleet_orders.py"):
             studio_code+=("operator_ui/static/fleet_shift_log.js",)
         if b"First-Delivery.html" in archive.read(prefix+"operator_ui/static/fleet_orders_intro.html"):

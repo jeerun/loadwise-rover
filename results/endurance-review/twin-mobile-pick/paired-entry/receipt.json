@@ -1,0 +1,485 @@
+{
+  "schema": "loadwise-paired-shift-entry/2",
+  "browser": "Chrome/158.0.8127.108",
+  "viewport": [
+    1440,
+    900
+  ],
+  "served": {
+    "submission/Run-Forklifts.html": "0313ebf8127ffb1a75a95c06e6d999f06a133055a6a4e7225df4e4e160378d07",
+    "submission/paired-dispatch.js": "e77a307d2369e7ec7c7209a098e9ea91d7027ba986b3f1fda9451b90b6effb85"
+  },
+  "map_application_sha256": "9c05b1c744a25503022dee9ff244c2a3d975e270ab3fe7b74ee8bd1ee7a4ea55",
+  "native_run": "square-dispatch-4f26b7cb870805aa",
+  "native_wire_sha256": "3231d8a24ec4d365f04b7ed45673026bbadcfe11ec484b495a56b4e1b98b97bc",
+  "entry": {
+    "frame": "Fleet-Orders.html",
+    "study": "Twin-Mobile-Pick.html?case=offset",
+    "new_shift": "Fleet-Orders.html",
+    "expanded": true,
+    "scope": "browser kinematics",
+    "rate": 4,
+    "source": "moving"
+  },
+  "samples": [
+    {
+      "time_s": 4.414999999999997,
+      "trucks": [
+        {
+          "id": "forklift",
+          "xy": [
+            49.5,
+            15.748000000000001
+          ],
+          "seq": 99,
+          "cargo": 33,
+          "state": "Moving",
+          "eta_s": 35.53548387096774
+        },
+        {
+          "id": "forklift-2",
+          "xy": [
+            36.6,
+            16.12
+          ],
+          "seq": 65,
+          "cargo": 33,
+          "state": "Moving",
+          "eta_s": 18.86021505376344
+        }
+      ]
+    },
+    {
+      "time_s": 6.714999999999998,
+      "trucks": [
+        {
+          "id": "forklift",
+          "xy": [
+            49.5,
+            13.609
+          ],
+          "seq": 99,
+          "cargo": 33,
+          "state": "Moving",
+          "eta_s": 33.23548387096774
+        },
+        {
+          "id": "forklift-2",
+          "xy": [
+            36.6,
+            13.981
+          ],
+          "seq": 65,
+          "cargo": 33,
+          "state": "Moving",
+          "eta_s": 16.560215053763436
+        }
+      ]
+    }
+  ],
+  "wire": {
+    "forklift": [
+      "LWSQ1 square-dispatch-4f26b7cb870805aa 3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803 99 forklift pack shipping 1 0 00000000000000000000000000000000",
+      "LWSQ1 C square-dispatch-4f26b7cb870805aa 99 ADMIT ADMITTED 33.420000000000002 0.37 6 pack hi_d lo_d lo_east east_s ship 4174"
+    ],
+    "forklift-2": [
+      "LWSQ1 square-dispatch-4f26b7cb870805aa 3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803 65 forklift store packing 1 0 00000000000000000000000000000000",
+      "LWSQ1 C square-dispatch-4f26b7cb870805aa 65 ADMIT ADMITTED 17.539999999999999 0.27000000000000002 6 store hi_a hi_ej hi_b hi_d pack 2663"
+    ]
+  },
+  "monitor": [
+    {
+      "vehicle": "forklift",
+      "order": 1,
+      "seq": 99,
+      "n_points": 4
+    },
+    {
+      "vehicle": "forklift-2",
+      "order": 2,
+      "seq": 65,
+      "n_points": 4
+    }
+  ],
+  "cameras": [
+    {
+      "id": "forklift",
+      "status": "ready",
+      "frame": 4,
+      "xy": [
+        49.5,
+        14.152864
+      ]
+    },
+    {
+      "id": "forklift-2",
+      "status": "ready",
+      "frame": 3,
+      "xy": [
+        36.6,
+        14.524863999999999
+      ]
+    }
+  ],
+  "split": {
+    "input": "mouse",
+    "close": "Escape",
+    "viewport": [
+      1440,
+      900
+    ],
+    "samples": [
+      {
+        "overflow": 0,
+        "lenses": [
+          {
+            "vehicle": "forklift",
+            "status": "ready",
+            "frame": 1,
+            "time_s": 7.3246,
+            "xy": [
+              49.5,
+              13.042071999999997
+            ],
+            "eye": [
+              49.5,
+              12.762071999999998,
+              0.916
+            ],
+            "forward": [
+              2.220446049250313e-16,
+              -0.9781476007338057,
+              -0.20791169081775931
+            ],
+            "width": 719,
+            "height": 342,
+            "colors": 126,
+            "pixels": 4187462267,
+            "visible": true
+          },
+          {
+            "vehicle": "forklift-2",
+            "status": "ready",
+            "frame": 1,
+            "time_s": 7.3246,
+            "xy": [
+              36.985928,
+              13.8
+            ],
+            "eye": [
+              37.265928,
+              13.8,
+              0.916
+            ],
+            "forward": [
+              0.9781476007338057,
+              0,
+              -0.20791169081775931
+            ],
+            "width": 719,
+            "height": 342,
+            "colors": 165,
+            "pixels": 1470728271,
+            "visible": true
+          }
+        ]
+      },
+      {
+        "overflow": 0,
+        "lenses": [
+          {
+            "vehicle": "forklift",
+            "status": "ready",
+            "frame": 4,
+            "time_s": 8.000199999999998,
+            "xy": [
+              49.5,
+              12.413764
+            ],
+            "eye": [
+              49.5,
+              12.133764000000001,
+              0.916
+            ],
+            "forward": [
+              2.220446049250313e-16,
+              -0.9781476007338057,
+              -0.20791169081775931
+            ],
+            "width": 719,
+            "height": 342,
+            "colors": 126,
+            "pixels": 27048410,
+            "visible": true
+          },
+          {
+            "vehicle": "forklift-2",
+            "status": "ready",
+            "frame": 4,
+            "time_s": 8.000199999999998,
+            "xy": [
+              37.614236000000005,
+              13.8
+            ],
+            "eye": [
+              37.89423600000001,
+              13.8,
+              0.916
+            ],
+            "forward": [
+              0.9781476007338057,
+              0,
+              -0.20791169081775931
+            ],
+            "width": 719,
+            "height": 342,
+            "colors": 158,
+            "pixels": 690596360,
+            "visible": true
+          }
+        ]
+      }
+    ],
+    "capture_xy": [
+      [
+        50.087884,
+        10.85
+      ],
+      [
+        39.76588400000001,
+        13.8
+      ]
+    ],
+    "restored": true,
+    "ticks_closed": [
+      [
+        17,
+        17
+      ],
+      [
+        17,
+        17
+      ]
+    ],
+    "clock_closed": [
+      10.967400000000003,
+      11.968200000000007
+    ]
+  },
+  "ready": [
+    1,
+    2
+  ],
+  "after_first": {
+    "inventory": [
+      1
+    ],
+    "still_loaded": [
+      2
+    ],
+    "ready": [
+      2
+    ]
+  },
+  "final": {
+    "orders": [
+      {
+        "order": 1,
+        "vehicle": "forklift",
+        "from": "packing",
+        "to": "shipping",
+        "mode": "RECORDED_QNX",
+        "seq": 99,
+        "run_id": "square-dispatch-4f26b7cb870805aa",
+        "requested_at": 0,
+        "loaded_at": 4,
+        "arrived_at": 39.95048387096774,
+        "placement_started_at": 40.057399999999916,
+        "placed_at": 43.65739999999992,
+        "loaded_kg": 33
+      },
+      {
+        "order": 2,
+        "vehicle": "forklift-2",
+        "from": "storage",
+        "to": "packing",
+        "mode": "RECORDED_QNX",
+        "seq": 65,
+        "run_id": "square-dispatch-4f26b7cb870805aa",
+        "requested_at": 0.1,
+        "loaded_at": 4.1,
+        "arrived_at": 23.275215053763436,
+        "placement_started_at": 44.067799999999885,
+        "placed_at": 47.667799999999886,
+        "loaded_kg": 33
+      }
+    ],
+    "inventory": [
+      {
+        "order": 1,
+        "vehicle": "forklift",
+        "station": "shipping",
+        "mass_kg": 33
+      },
+      {
+        "order": 2,
+        "vehicle": "forklift-2",
+        "station": "packing",
+        "mass_kg": 33
+      }
+    ]
+  },
+  "trusted_places": [
+    1,
+    2
+  ],
+  "narrow_split": {
+    "input": "touch",
+    "close": "button",
+    "viewport": [
+      390,
+      844
+    ],
+    "samples": [
+      {
+        "overflow": 0,
+        "lenses": [
+          {
+            "vehicle": "forklift",
+            "status": "ready",
+            "frame": 1,
+            "time_s": 4.741999999999999,
+            "xy": [
+              49.5,
+              15.4411
+            ],
+            "eye": [
+              49.5,
+              15.161100000000001,
+              0.916
+            ],
+            "forward": [
+              2.220446049250313e-16,
+              -0.9781476007338057,
+              -0.20791169081775931
+            ],
+            "width": 194,
+            "height": 109,
+            "colors": 147,
+            "pixels": 2429026173,
+            "visible": true
+          },
+          {
+            "vehicle": "forklift-2",
+            "status": "ready",
+            "frame": 1,
+            "time_s": 4.741999999999999,
+            "xy": [
+              36.6,
+              15.572788000000003
+            ],
+            "eye": [
+              36.6,
+              15.292788000000003,
+              0.916
+            ],
+            "forward": [
+              2.220446049250313e-16,
+              -0.9781476007338057,
+              -0.20791169081775931
+            ],
+            "width": 194,
+            "height": 109,
+            "colors": 158,
+            "pixels": 1442016630,
+            "visible": true
+          }
+        ]
+      },
+      {
+        "overflow": 0,
+        "lenses": [
+          {
+            "vehicle": "forklift",
+            "status": "ready",
+            "frame": 2,
+            "time_s": 8.359199999999998,
+            "xy": [
+              49.5,
+              12.077104000000002
+            ],
+            "eye": [
+              49.5,
+              11.797104000000003,
+              0.916
+            ],
+            "forward": [
+              2.220446049250313e-16,
+              -0.9781476007338057,
+              -0.20791169081775931
+            ],
+            "width": 194,
+            "height": 109,
+            "colors": 146,
+            "pixels": 425412445,
+            "visible": true
+          },
+          {
+            "vehicle": "forklift-2",
+            "status": "ready",
+            "frame": 2,
+            "time_s": 8.359199999999998,
+            "xy": [
+              38.191207999999996,
+              13.8
+            ],
+            "eye": [
+              38.471208,
+              13.8,
+              0.916
+            ],
+            "forward": [
+              0.9781476007338057,
+              0,
+              -0.20791169081775931
+            ],
+            "width": 194,
+            "height": 109,
+            "colors": 156,
+            "pixels": 668760608,
+            "visible": true
+          }
+        ]
+      }
+    ],
+    "capture_xy": [
+      [
+        50.194276,
+        10.85
+      ],
+      [
+        40.112588,
+        13.8
+      ]
+    ],
+    "restored": true,
+    "ticks_closed": [
+      [
+        15,
+        15
+      ],
+      [
+        15,
+        15
+      ]
+    ],
+    "clock_closed": [
+      11.356799999999994,
+      12.722399999999993
+    ]
+  },
+  "exceptions": [],
+  "screenshot_sha256": "a8be419b537137d4f7696f8fa7acdd1775357b73875a7cede6d4b8b271ea5a31",
+  "camera_screenshot_sha256": "1f399d645db4dcd05471ff49688b4ff57950801dfd6cc76ae42d9d8e0f156e22",
+  "phone_screenshot_sha256": "f6bd31a0ba4bb148031a3276df5f676e113c21ede31957aaac1a799ca856a00b"
+}

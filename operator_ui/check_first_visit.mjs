@@ -6,6 +6,7 @@ import {join, resolve} from "node:path";
 import {until, withBrowser} from "./chromium.mjs";
 import {publicSquareIdentity} from "./public_square_identity.mjs";
 import {publishedReleases} from "./published_release.mjs";
+import {cinema, inspectShutter, verifyShutter, acquireReplay, verifyReplay} from "./check_entry_motion.mjs";
 
 const [python, chrome, entry, customOut] = process.argv.slice(2);
 const check = python === "--check" || python === "--check-public";
@@ -24,9 +25,11 @@ const pairHash = sha(await readFile(pairFile));
 // reduced motion (the owner's decision of December 2), with a Skip button; Skip or any key, click, tap or wheel opens
 // the map at once, and the map does not play the logo again. /2 receipts observed the earlier entrance, which marked
 // the logo as seen and redirected at once, so none of their visits showed it; stored online /2 receipts keep that
-// expectation against the release they observed. A receipt of this checkout's entrance must be /4. (/3, recorded
+// expectation against the release they observed. /5 keeps the original visits and adds frame-accurate crossing
+// playback and its independent media/graph checks. A receipt of this checkout's entrance must be /5. (/3, recorded
 // only at 134832c on December 2, left the logo to the map once per tab; no /3 receipt is kept.)
-const schema = "loadwise-map-first-visit/4";
+const schema = "loadwise-map-first-visit/5";
+const logoSchema = "loadwise-map-first-visit/4";
 const earlierSchema = "loadwise-map-first-visit/2";
 // After the map is ready, how long a visit watches for the map's own logo, which must not play.
 const mapLogoQuietMs = 4000;
@@ -94,8 +97,9 @@ function observe(observed) {
     film:release.application(filmFile)};
 }
 async function verify(r) {
-  assert.ok(r.schema === schema || (published && r.schema === earlierSchema), "Unexpected first-visit schema " + r.schema);
-  const entrance = r.schema === schema;
+  assert.ok(r.schema === schema || (published && [earlierSchema,logoSchema].includes(r.schema)), "Unexpected first-visit schema " + r.schema);
+  const entrance = r.schema !== earlierSchema;
+  const cinematic = r.schema === schema;
   assert.equal(r.scope.includes("touch emulation"),true);
   assert.equal(r.source.startsWith("https://"), online);
   if (release) assert.ok(release.contains(r.source), "Online receipt from another site than release " + release.id);
@@ -125,6 +129,13 @@ async function verify(r) {
     assert.equal(v.reduced_motion,name==="phone");
     assert.equal(v.saw_first_visit_logo,false,name+": the map must not play the logo"+(entrance?" again":""));
     if(entrance)verifyEntrance(v.entrance,name);
+    if(cinematic){
+      verifyShutter(v.entrance.shutter,false);
+      assert.equal(v.entrance.shutter.mode,"entrance");
+      assert.equal(v.entrance.shutter.presented,name==="phone"?"poster":"clip");
+      assert.ok(v.entrance.screenshot_through_frame>=v.entrance.shutter.frame && v.entrance.screenshot_through_frame<=v.entrance.shutter.last);
+      assert.deepEqual(v.entrance.preview_media,name==="phone"?[]:[cinema.clip]);
+    }
     assert.equal(v.saw_opening_hero,false);
     assert.ok(v.home_fits && v.send.visible && v.send.hit && v.send.enabled);
     assert.equal(v.before_orders,0);
@@ -155,6 +166,7 @@ async function verify(r) {
       assert.equal(sha(await readFile(join(out,file))),r.screenshots[file]);
     }
   }
+  if(cinematic)await verifyReplay(r.motion,r.screenshots,out,release);
 }
 if(check){
   if(!published){
@@ -179,7 +191,7 @@ if(!online)assert.ok(["localhost","127.0.0.1","[::1]"].includes(homepage.hostnam
 else (await publishedReleases()).guardOutput(join(out,"browser.json"));
 // The site's own entry, at the server root or under a project path such as /loadwise-rover/.
 const entryPath=new URL(".",homepage).pathname;
-const report={schema,scope:"Scripted first visits to the factory dispatch map. Chrome uses keyboard or touch emulation on a workstation. The site root first plays the LoadWise logo, also with reduced motion; the narrow visit skips it with its Skip button, the bookmarked tour with a key. Timings measure the logo, map readiness and navigation, not human comprehension.", source:online?homepage.href:"loopback staged release",map_application_sha256:mapHash,paired_application_sha256:pairHash,views:{},screenshots:{}};
+const report={schema,scope:"Scripted visits to the factory dispatch map and its recorded ground-freight introduction. Chrome uses desktop input or touch emulation on a workstation. Shutters and QNX replies are checked against the archived camera and native journal. Timings use the browser clock.", source:online?homepage.href:"loopback staged release",map_application_sha256:mapHash,paired_application_sha256:pairHash,views:{},screenshots:{}};
 await mkdir(out,{recursive:true});
 await withBrowser(python, chrome, async ({cdp:mainCDP,evaluate:mainEvaluate,info,exceptions,onEvent})=>{
   report.browser=info.product;
@@ -236,6 +248,17 @@ await withBrowser(python, chrome, async ({cdp:mainCDP,evaluate:mainEvaluate,info
   // notes on its own clock when it hands over to the map; the map reads that note from the tab's session storage.
   await cdp("Page.addScriptToEvaluateOnNewDocument",{source:`
     if(location.pathname===${JSON.stringify(entryPath)} || location.pathname===${JSON.stringify(entryPath+"index.html")}){
+      const watchFrames=new MutationObserver(()=>{
+        const video=document.getElementById('motionVideo');
+        if(!video?.requestVideoFrameCallback)return;
+        watchFrames.disconnect();
+        function presented(now,metadata){
+          video.dataset.observedMediaTime=String(metadata.mediaTime);
+          video.requestVideoFrameCallback(presented);
+        }
+        video.requestVideoFrameCallback(presented);
+      });
+      watchFrames.observe(document,{subtree:true,childList:true});
       try{sessionStorage.clear()}catch{}
       addEventListener('pointerdown',event=>{
         if(event.isTrusted && event.pointerType==='touch' && event.target.closest?.('#skipIntro')){
@@ -257,17 +280,20 @@ await withBrowser(python, chrome, async ({cdp:mainCDP,evaluate:mainEvaluate,info
     }).observe(document,{subtree:true,childList:true});
   `});
   const entranceNote=()=>evaluate("JSON.parse(sessionStorage.getItem('firstVisitEntrance')||'null')");
-  // The site root plays the logo before it opens the map. Photograph the drawn lockup at 2.5 s on the entrance's
-  // clock (loadwise_ident.html draws the word and mark by 2.43 s and starts to wipe the logo away at 3.04 s);
-  // on the narrow view, then press Skip.
+  // Use the same point in the entrance as historical first visits. At 2.5 s the film has
+  // reached the braking interval and the logo remains visible. On the narrow view, then press Skip.
   async function entranceVisit(name,touch){
     const shown=await until(tolerant(()=>evaluate(`(()=>{const logo=document.querySelector('[data-loadwise-intro][data-entrance]');
       return logo?{path:location.pathname,reduced_motion:matchMedia('(prefers-reduced-motion:reduce)').matches}:null})()`)),"entrance logo",15000);
     await evaluate("new Promise(r=>setTimeout(r,Math.max(0,2500-performance.now())))");
     const state=await evaluate(`(()=>{const logo=document.querySelector('[data-loadwise-intro][data-entrance]');
       return {photo_ms:Math.round(performance.now()),running_animations:logo.getAnimations({subtree:true}).filter(a=>a.playState==='running').length}})()`);
+    const shutter=await inspectShutter(evaluate);
     await screenshot(name+"-logo.jpg");
-    const e={...shown,...state,skip:await box("skipIntro"),skipped:false};
+    // A still captured during normal playback can include the next shutter. Save the
+    // bounds of the photograph; the separately sampled HUD row has its own exact frame.
+    const screenshot_through_frame=await evaluate("Number(motionGraph.dataset.frame)");
+    const e={...shown,...state,shutter,screenshot_through_frame,preview_media:[...previewMedia],skip:await box("skipIntro"),skipped:false};
     if(name==="narrow"){
       assert.ok(touch && e.skip.visible && e.skip.hit && e.skip.enabled,"Reachable Skip button for the narrow touch visit");
       // Navigation can replace the renderer before CDP acknowledges touchEnd. The entrance
@@ -283,10 +309,13 @@ await withBrowser(python, chrome, async ({cdp:mainCDP,evaluate:mainEvaluate,info
     }
     return e;
   }
-  const optional=new Set();
+  const optional=new Set(), previewMedia=new Set();
   onEvent("Network.requestWillBeSent",({request})=>{
     const url=new URL(request.url);
-    if(/^https?:$/.test(url.protocol)&&/Paired-Pickup|Twin-Mobile-Pick|showroom(?:\.html)?$|\.(?:mp4|xz|zip)$/i.test(url.pathname))optional.add(url.pathname);
+    if(!/^https?:$/.test(url.protocol))return;
+    const relative=url.pathname.slice(entryPath.length);
+    if(relative===cinema.clip)previewMedia.add(relative);
+    else if(/Paired-Pickup|Twin-Mobile-Pick|showroom(?:\.html)?$|\.(?:mp4|xz|zip)$/i.test(url.pathname)||relative===cinema.fullData)optional.add(url.pathname);
   });
   const motion=(reduced)=>cdp("Emulation.setEmulatedMedia",{features:[{name:"prefers-reduced-motion",value:reduced?"reduce":"no-preference"}]});
   async function viewport(w,h,touch){
@@ -329,6 +358,7 @@ await withBrowser(python, chrome, async ({cdp:mainCDP,evaluate:mainEvaluate,info
     await viewport(width,height,touch);
     await motion(name==="phone");
     optional.clear();
+    previewMedia.clear();
     const start=performance.now();
     await cdp("Page.navigate",{url:homepage.href});
     v.entrance=await entranceVisit(name,touch);
@@ -415,6 +445,7 @@ await withBrowser(python, chrome, async ({cdp:mainCDP,evaluate:mainEvaluate,info
   await until(() => evaluate("pairedFilm.paused"), "keyboard film pause", 5000);
   report.film = await evaluate("({file:pairedFilm.getAttribute('src'), duration_s:pairedFilm.duration, played_s:pairedFilm.currentTime, paused:pairedFilm.paused, controls:pairedFilm.controls, plays_inline:pairedFilm.playsInline, name:pairedFilm.getAttribute('aria-label'), preload:pairedFilm.preload, autoplay:pairedFilm.autoplay, poster:pairedFilm.getAttribute('poster')})");
   report.film.sha256=await evaluate("(async()=>{const r=await fetch(pairedFilm.currentSrc);if(!r.ok)throw Error('Film unavailable');return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await r.arrayBuffer())),n=>n.toString(16).padStart(2,'0')).join('')})()");
+  report.motion=await acquireReplay({cdp,evaluate,onEvent,homepage,screenshot,viewport,motion,key,box});
   report.exceptions = [...exceptions];
 });
 await verify(report);

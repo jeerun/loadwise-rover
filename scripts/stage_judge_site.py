@@ -174,6 +174,31 @@ def check_links(files):
             need(path in files,"Unpublished link from "+dest+" to "+path)
 
 
+def stage_motion_entrance(files, ground_media, static):
+    """Serve the opening from the registered freight run. Account for both cold entry and full replay."""
+    from operator_ui.entry_motion import motion_data, registered_assets
+
+    prefix = "results/endurance-review/factory-square/entry-motion/"
+    preview = motion_data(preview=True)
+    full = motion_data(preview=False)
+    need(full["full_movie"] in ground_media, "The full replay must use the existing registered freight film")
+    assets = registered_assets()
+    for name, data in (("preview.json", preview), ("telemetry.json", full)):
+        assets[prefix + name] = json.dumps(data, separators=(",", ":"), allow_nan=False).encode("utf-8")
+    for name in ("entry-motion.css", "entry-motion.js"):
+        files[name] = (static / name.replace("-", "_")).read_text(encoding="utf-8").encode("utf-8")
+
+    # The same freight-media budget covers the master, derived preview and telemetry.
+    # Only the short excerpt, its poster and its own command samples are needed to open the map.
+    cold_paths = ["index.html", "entry-motion.css", "entry-motion.js", preview["movie"],
+                  preview["poster"], prefix + "preview.json"]
+    ground_media.update(assets)
+    files.update(assets)
+    cold_bytes = sum(len(files[name]) for name in cold_paths)
+    need(cold_bytes <= 384 * 1024, f"Freight opening exceeds 384 KiB before map load: {cold_bytes:,} bytes")
+    print(f"Freight opening {cold_bytes:,} bytes; full film loads on request")
+
+
 def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
     need(out.resolve().is_relative_to((ROOT/"build").resolve()),"Use a staging folder within build")
     preview=optics is not None
@@ -418,6 +443,19 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
     files[gallery_page]=re.sub(r'href="([A-Za-z-]+\.html(?:#[A-Za-z-]+)?)"',r'href="submission/\1"',landing).encode()
     if gallery_page == "showroom.html":
         files["index.html"] = (static / "factory_entry.html").read_text(encoding="utf-8").encode()
+        if b"entry-motion.js" in files["index.html"]:
+            stage_motion_entrance(files, ground_media, static)
+            for source, public in (("paired_dispatch.html", "Run-Forklifts.html"),
+                                   ("paired_dispatch.js", "paired-dispatch.js")):
+                raw = (static / source).read_text(encoding="utf-8").encode()
+                files["submission/" + public] = raw
+                delivery_viewer_bytes += len(raw)
+            need(delivery_viewer_bytes <= 256 * 1024, "Delivery viewer and interactive companion exceed 256 KiB")
+            anchor = b'<a href="submission/First-Delivery.html">Watch a delivery</a>'
+            need(files[gallery_page].count(anchor) == 1, "Missing showroom playback navigation")
+            files[gallery_page] = files[gallery_page].replace(
+                anchor, anchor + b'\n    <a href="submission/Run-Forklifts.html">Run two forklifts</a>'
+                               + b'\n    <a href="index.html?view=motion">Replay the crossing stop</a>')
     # Modern section links open the measured lift itself. Older editions retain their
     # small station directory at this URL. Neither application preloads the replay.
     mixed_page = "submission/Mixed-Floor-3D.html"

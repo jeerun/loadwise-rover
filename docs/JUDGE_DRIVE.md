@@ -1,5 +1,9 @@
 # Drive the factory
 
+Select **Run two forklifts** to send one loaded truck from Packing D to Shipping F and another from Storage A to Packing D. The expanded map opens with both vehicles in telemetry and the simulation clock at 4×. **Two front cameras** shows both approaches above the map. Select **Full map** or press Escape to close them. When a receiver becomes available, **Place pallet** unloads that truck. **New shift** opens the ordinary desk with empty receiving inventory. [Start both deliveries](https://jeerun.github.io/loadwise-rover/submission/Run-Forklifts.html)
+
+The opening camera shows a separate recorded freight run. Select **Watch full run** to pause or scrub it. The graph follows the displayed shutter and pairs the native target with speed from the host kinematic model. [Inspect the crossing](https://jeerun.github.io/loadwise-rover/?view=motion)
+
 For a quick look at one QNX decision, open **What QNX controls** on the map and choose **When does QNX hold a route?** Select both input ages for the carrier’s Dispatch E to Shipping F trip. The 250 ms reply includes the route. The 251 ms reply holds the carrier at dispatch. Expand the exchange to read the original request and reply. [Open the recorded comparison](https://jeerun.github.io/loadwise-rover/submission/Shift-Review.html?view=route-check)
 
 After sending two orders, download your file using **Save shift log**. In the factory showroom choose **Review a shift** and open that file. The **Awaiting placement** filter picks out vehicle handoffs still pending at export. Check the saved receiver inventory and the QNX route reply for the selected truck. For a current dispatch decision, check the vehicle on the active factory map. [Compare the two completed deliveries](https://jeerun.github.io/loadwise-rover/submission/Shift-Review.html) · [Review pending handoffs](https://jeerun.github.io/loadwise-rover/submission/Shift-Review.html?example=awaiting-placement)

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101b24">
+  <title>Two forklift deliveries · LoadWise Rover</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;background:#101b24;color:#f1f2ed;font:14px/1.3 system-ui,sans-serif}
+    header{display:flex;align-items:center;gap:1rem;min-height:42px;padding:6px clamp(10px,2vw,28px);border-bottom:1px solid #486073}
+    strong{padding-left:.7rem;border-left:3px solid #ffad6b}header a{white-space:nowrap}
+    header button{margin-left:auto;background:#b7ecdf;color:#10251f;padding:.42rem .8rem;border:0;border-radius:4px;font:inherit;font-weight:650;cursor:pointer}
+    button:focus-visible{outline:2px solid white;outline-offset:2px}
+    #pairLenses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:#20303b;border-bottom:2px solid #20303b}
+    #pairLenses[hidden]{display:none}figure{position:relative;height:min(38vh,28vw);margin:0;background:#17212a}
+    canvas{display:block;width:100%;height:100%}figcaption{position:absolute;bottom:8px;left:8px;color:white;background:#101820e8;border-left:3px solid #ffad6b;padding:5px 8px;line-height:1.4}
+    figure+figure figcaption{border-color:#75d9ce}figcaption output{display:block;font:11px/1.3 ui-monospace,monospace;color:#cddbdc}
+    a{color:#b4e8df;text-underline-offset:.2em}a:focus-visible{outline:2px solid #ffad6b;outline-offset:2px}
+    #pairStatus{margin:0;color:#d1d9df}iframe{display:block;border:0;width:100%;flex:1;min-height:0}
+    @media(max-width:660px){header{flex-wrap:wrap;column-gap:.5rem;row-gap:.2rem}#pairStatus{order:3;width:100%;font-size:12px}}
+  </style>
+</head>
+<body>
+  <header><strong>Two forklift deliveries</strong><p id="pairStatus" role="status">Opening the factory map…</p><button type="button" id="pairCameras" aria-expanded="false" aria-controls="pairLenses" disabled>Two front cameras</button><a href="Fleet-Orders.html">New shift ↗</a></header>
+  <section id="pairLenses" aria-label="Onboard cameras in browser simulation" hidden>
+    <figure><canvas data-vehicle="forklift" aria-label="Forklift 01 front camera"></canvas><figcaption>Forklift 01 · Shipping F<output>Opening camera…</output></figcaption></figure>
+    <figure><canvas data-vehicle="forklift-2" aria-label="Forklift 02 front camera"></canvas><figcaption>Forklift 02 · Packing D<output>Opening camera…</output></figcaption></figure>
+  </section>
+  <noscript>Enable JavaScript to run this browser simulation.</noscript>
+  <iframe id="pairFloor" title="Interactive factory floor and vehicle cameras" allowfullscreen></iframe>
+  <script src="paired-dispatch.js"></script>
+</body>
+</html>
