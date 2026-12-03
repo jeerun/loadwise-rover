@@ -1,0 +1,505 @@
+{
+  "schema": "loadwise-shift-review-browser/1",
+  "page_sha256": "2d116267628786a425f9e28dc72896fc274388d3a3928e169046f1e8ffbcc844",
+  "source_sha256": {
+    "results/endurance-review/factory-square/usability/shift-log.json": "7c172ecfa2e31b3bd34fd73b2d2fd15e9e501de6bea966dfaa56e360cd265882",
+    "results/endurance-review/factory-square/first-delivery/shift-log.json": "de8e5dea1a68210ec76b326fda1b20b81db5eb3316591eb892d89c4b9f92f9d3",
+    "results/endurance-review/factory-square/usability/online/shift-log.json": "4075c4681aff5092d84a6f682a5006e5ebdc1810a2ced70af7f0fe9b00d6bda4",
+    "results/endurance-review/factory-square/rack-slot-orders/offline/phone-shift.json": "e23bab0327913ca45b401afe4260fcfd5b292243e84a1705b150a90ed3b164e5"
+  },
+  "scope": "Chrome on the workstation. The phone profile emulates a 390 px touch viewport. Import tests read local files.",
+  "views": {
+    "desktop": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "protocol": "file:",
+      "first": {
+        "selected": "1",
+        "file_sha256": "7c172ecfa2e31b3bd34fd73b2d2fd15e9e501de6bea966dfaa56e360cd265882",
+        "source_note": "Recorded example · route decisions checked against the QNX journal.",
+        "vehicle": "Forklift 01",
+        "route": "Packing D → Shipping F",
+        "phase": "Placed",
+        "cargo": "Loaded pallet · 33 kg",
+        "decision": "ADMIT",
+        "mode": "Recorded QNX",
+        "sequence": "#99",
+        "run": "square-dispatch-4f26b7cb870805aa",
+        "evidence": "ReasonADMITTEDRoute length33.42 mMinimum clearance0.37 mRequired margin0.16 mGuest decision4174 nsHost round trip954800 ns",
+        "inventory": "Loaded pallet at Shipping F33 kg · 0 m above floor",
+        "wait": "0.438 s",
+        "timeline": {
+          "requested_s": {
+            "seconds": 0.7404000000000003,
+            "text": "0.740 s"
+          },
+          "loaded_s": {
+            "seconds": 4.7404,
+            "text": "4.740 s"
+          },
+          "arrived_s": {
+            "seconds": 40.68818387096772,
+            "text": "40.688 s"
+          },
+          "placement_started_s": {
+            "seconds": 41.12640000000068,
+            "text": "41.126 s"
+          },
+          "placed_s": {
+            "seconds": 44.72640000000068,
+            "text": "44.726 s"
+          }
+        },
+        "overflow": 0
+      },
+      "second": {
+        "selected": "2",
+        "file_sha256": "7c172ecfa2e31b3bd34fd73b2d2fd15e9e501de6bea966dfaa56e360cd265882",
+        "source_note": "Recorded example · route decisions checked against the QNX journal.",
+        "vehicle": "Forklift 02",
+        "route": "Storage A → Packing D",
+        "phase": "Placed",
+        "cargo": "Loaded pallet · 33 kg",
+        "decision": "ADMIT",
+        "mode": "Recorded QNX",
+        "sequence": "#65",
+        "run": "square-dispatch-4f26b7cb870805aa",
+        "evidence": "ReasonADMITTEDRoute length17.54 mMinimum clearance0.27 mRequired margin0.16 mGuest decision2663 nsHost round trip923800 ns",
+        "inventory": "Loaded pallet at Packing D33 kg · 0 m above floor",
+        "wait": "18.385 s",
+        "timeline": {
+          "requested_s": {
+            "seconds": 3.525399999999988,
+            "text": "3.525 s"
+          },
+          "loaded_s": {
+            "seconds": 7.525399999999988,
+            "text": "7.525 s"
+          },
+          "arrived_s": {
+            "seconds": 26.406415053763414,
+            "text": "26.406 s"
+          },
+          "placement_started_s": {
+            "seconds": 44.791300000001,
+            "text": "44.791 s"
+          },
+          "placed_s": {
+            "seconds": 48.391300000001,
+            "text": "48.391 s"
+          }
+        },
+        "overflow": 0
+      },
+      "trusted_order_choices": [
+        "1",
+        "2"
+      ],
+      "comparison": {
+        "visible": true,
+        "scale": "Shift clock 0–48.708 s",
+        "rows": [
+          {
+            "order": 1,
+            "width": 278.28125,
+            "centres": [
+              232.453125,
+              255.53126525878906
+            ],
+            "labels": [
+              "Arrival 40.688 s",
+              "Placement 44.726 s"
+            ]
+          },
+          {
+            "order": 2,
+            "width": 278.28125,
+            "centres": [
+              150.859375,
+              276.46875
+            ],
+            "labels": [
+              "Arrival 26.406 s",
+              "Placement 48.391 s"
+            ]
+          }
+        ]
+      },
+      "screenshot_sha256": "2c9cd5f60852d6a303d97498b63b8a1d17de598970a8512ea15cf4810c14d8cb",
+      "film": {
+        "selected": "1",
+        "file_sha256": "de8e5dea1a68210ec76b326fda1b20b81db5eb3316591eb892d89c4b9f92f9d3",
+        "source_note": "Recorded example · route decisions checked against the QNX journal.",
+        "vehicle": "Forklift 01",
+        "route": "Packing D → Shipping F",
+        "phase": "Placed",
+        "cargo": "Loaded pallet · 33 kg",
+        "decision": "ADMIT",
+        "mode": "Recorded QNX",
+        "sequence": "#99",
+        "run": "square-dispatch-4f26b7cb870805aa",
+        "evidence": "ReasonADMITTEDRoute length33.42 mMinimum clearance0.37 mRequired margin0.16 mGuest decision4174 nsHost round trip954800 ns",
+        "inventory": "Loaded pallet at Shipping F33 kg · 0 m above floor",
+        "wait": "3.101 s",
+        "timeline": {
+          "requested_s": {
+            "seconds": 2.546399999999997,
+            "text": "2.546 s"
+          },
+          "loaded_s": {
+            "seconds": 6.546399999999997,
+            "text": "6.546 s"
+          },
+          "arrived_s": {
+            "seconds": 42.48208387096772,
+            "text": "42.482 s"
+          },
+          "placement_started_s": {
+            "seconds": 45.583000000000794,
+            "text": "45.583 s"
+          },
+          "placed_s": {
+            "seconds": 49.183000000000796,
+            "text": "49.183 s"
+          }
+        },
+        "overflow": 0
+      },
+      "film_order_ids": [
+        "1"
+      ],
+      "film_has_comparison": false,
+      "exceptions": [],
+      "additional_http_requests": []
+    },
+    "phone": {
+      "viewport": [
+        390,
+        844
+      ],
+      "protocol": "http:",
+      "first": {
+        "selected": "1",
+        "file_sha256": "7c172ecfa2e31b3bd34fd73b2d2fd15e9e501de6bea966dfaa56e360cd265882",
+        "source_note": "Recorded example · route decisions checked against the QNX journal.",
+        "vehicle": "Forklift 01",
+        "route": "Packing D → Shipping F",
+        "phase": "Placed",
+        "cargo": "Loaded pallet · 33 kg",
+        "decision": "ADMIT",
+        "mode": "Recorded QNX",
+        "sequence": "#99",
+        "run": "square-dispatch-4f26b7cb870805aa",
+        "evidence": "ReasonADMITTEDRoute length33.42 mMinimum clearance0.37 mRequired margin0.16 mGuest decision4174 nsHost round trip954800 ns",
+        "inventory": "Loaded pallet at Shipping F33 kg · 0 m above floor",
+        "wait": "0.438 s",
+        "timeline": {
+          "requested_s": {
+            "seconds": 0.7404000000000003,
+            "text": "0.740 s"
+          },
+          "loaded_s": {
+            "seconds": 4.7404,
+            "text": "4.740 s"
+          },
+          "arrived_s": {
+            "seconds": 40.68818387096772,
+            "text": "40.688 s"
+          },
+          "placement_started_s": {
+            "seconds": 41.12640000000068,
+            "text": "41.126 s"
+          },
+          "placed_s": {
+            "seconds": 44.72640000000068,
+            "text": "44.726 s"
+          }
+        },
+        "overflow": 0
+      },
+      "second": {
+        "selected": "2",
+        "file_sha256": "7c172ecfa2e31b3bd34fd73b2d2fd15e9e501de6bea966dfaa56e360cd265882",
+        "source_note": "Recorded example · route decisions checked against the QNX journal.",
+        "vehicle": "Forklift 02",
+        "route": "Storage A → Packing D",
+        "phase": "Placed",
+        "cargo": "Loaded pallet · 33 kg",
+        "decision": "ADMIT",
+        "mode": "Recorded QNX",
+        "sequence": "#65",
+        "run": "square-dispatch-4f26b7cb870805aa",
+        "evidence": "ReasonADMITTEDRoute length17.54 mMinimum clearance0.27 mRequired margin0.16 mGuest decision2663 nsHost round trip923800 ns",
+        "inventory": "Loaded pallet at Packing D33 kg · 0 m above floor",
+        "wait": "18.385 s",
+        "timeline": {
+          "requested_s": {
+            "seconds": 3.525399999999988,
+            "text": "3.525 s"
+          },
+          "loaded_s": {
+            "seconds": 7.525399999999988,
+            "text": "7.525 s"
+          },
+          "arrived_s": {
+            "seconds": 26.406415053763414,
+            "text": "26.406 s"
+          },
+          "placement_started_s": {
+            "seconds": 44.791300000001,
+            "text": "44.791 s"
+          },
+          "placed_s": {
+            "seconds": 48.391300000001,
+            "text": "48.391 s"
+          }
+        },
+        "overflow": 0
+      },
+      "trusted_order_choices": [
+        "1",
+        "2"
+      ],
+      "comparison": {
+        "visible": true,
+        "scale": "Shift clock 0–48.708 s",
+        "rows": [
+          {
+            "order": 1,
+            "width": 321.875,
+            "centres": [
+              268.875,
+              295.5625
+            ],
+            "labels": [
+              "Arrival 40.688 s",
+              "Placement 44.726 s"
+            ]
+          },
+          {
+            "order": 2,
+            "width": 321.875,
+            "centres": [
+              174.5,
+              319.78125
+            ],
+            "labels": [
+              "Arrival 26.406 s",
+              "Placement 48.391 s"
+            ]
+          }
+        ]
+      },
+      "screenshot_sha256": "67e7729a0d09e5c0c45ec4d34da677a94a8f7cab5316a0e460a919a2a845cc9f",
+      "film": {
+        "selected": "1",
+        "file_sha256": "de8e5dea1a68210ec76b326fda1b20b81db5eb3316591eb892d89c4b9f92f9d3",
+        "source_note": "Recorded example · route decisions checked against the QNX journal.",
+        "vehicle": "Forklift 01",
+        "route": "Packing D → Shipping F",
+        "phase": "Placed",
+        "cargo": "Loaded pallet · 33 kg",
+        "decision": "ADMIT",
+        "mode": "Recorded QNX",
+        "sequence": "#99",
+        "run": "square-dispatch-4f26b7cb870805aa",
+        "evidence": "ReasonADMITTEDRoute length33.42 mMinimum clearance0.37 mRequired margin0.16 mGuest decision4174 nsHost round trip954800 ns",
+        "inventory": "Loaded pallet at Shipping F33 kg · 0 m above floor",
+        "wait": "3.101 s",
+        "timeline": {
+          "requested_s": {
+            "seconds": 2.546399999999997,
+            "text": "2.546 s"
+          },
+          "loaded_s": {
+            "seconds": 6.546399999999997,
+            "text": "6.546 s"
+          },
+          "arrived_s": {
+            "seconds": 42.48208387096772,
+            "text": "42.482 s"
+          },
+          "placement_started_s": {
+            "seconds": 45.583000000000794,
+            "text": "45.583 s"
+          },
+          "placed_s": {
+            "seconds": 49.183000000000796,
+            "text": "49.183 s"
+          }
+        },
+        "overflow": 0
+      },
+      "film_order_ids": [
+        "1"
+      ],
+      "film_has_comparison": false,
+      "exceptions": [],
+      "additional_http_requests": []
+    }
+  },
+  "browser": "Chrome/158.0.8127.91",
+  "imports": {
+    "older": {
+      "selected": "2",
+      "file_sha256": "4075c4681aff5092d84a6f682a5006e5ebdc1810a2ced70af7f0fe9b00d6bda4",
+      "source_note": "From your file · values reported by this shift log.",
+      "vehicle": "Forklift 02",
+      "route": "Storage A → Packing D",
+      "phase": "Placed",
+      "cargo": "Loaded pallet · 33 kg",
+      "decision": "ADMIT",
+      "mode": "Recorded QNX",
+      "sequence": "#65",
+      "run": "square-dispatch-4f26b7cb870805aa",
+      "evidence": "No additional decision evidence in this log.",
+      "inventory": "Loaded pallet at Packing D33 kg · 0 m above floor",
+      "wait": "18.634 s",
+      "timeline": {
+        "requested_s": {
+          "seconds": 3.3585999999999925,
+          "text": "3.359 s"
+        },
+        "loaded_s": {
+          "seconds": 7.358599999999992,
+          "text": "7.359 s"
+        },
+        "arrived_s": {
+          "seconds": 26.22791505376348,
+          "text": "26.228 s"
+        },
+        "placement_started_s": {
+          "seconds": 44.86240000000086,
+          "text": "44.862 s"
+        },
+        "placed_s": {
+          "seconds": 48.46240000000086,
+          "text": "48.462 s"
+        }
+      },
+      "overflow": 0
+    },
+    "waiting": {
+      "selected": "1",
+      "file_sha256": "e23bab0327913ca45b401afe4260fcfd5b292243e84a1705b150a90ed3b164e5",
+      "source_note": "From your file · values reported by this shift log.",
+      "vehicle": "Forklift 01",
+      "route": "Packing D → Shipping F",
+      "phase": "Awaiting placement",
+      "cargo": "Loaded pallet · 33 kg",
+      "decision": "ADMIT",
+      "mode": "Recorded QNX",
+      "sequence": "#99",
+      "run": "square-dispatch-4f26b7cb870805aa",
+      "evidence": "ReasonADMITTEDRoute length33.42 mMinimum clearance0.37 mRequired margin0.16 mGuest decision4174 nsHost round trip954800 ns",
+      "inventory": "No receiving stock for this order at export.",
+      "wait": "372.631 s",
+      "timeline": {
+        "requested_s": {
+          "seconds": 3.356599999999998,
+          "text": "3.357 s"
+        },
+        "loaded_s": {
+          "seconds": 7.3565999999999985,
+          "text": "7.357 s"
+        },
+        "arrived_s": {
+          "seconds": 43.347283870967736,
+          "text": "43.347 s"
+        },
+        "placement_started_s": {
+          "seconds": null,
+          "text": "—"
+        },
+        "placed_s": {
+          "seconds": null,
+          "text": "—"
+        }
+      },
+      "overflow": 0
+    },
+    "error": "This file contains invalid JSON. Open a file created with Save shift log.",
+    "after_error": {
+      "selected": "1",
+      "file_sha256": "e23bab0327913ca45b401afe4260fcfd5b292243e84a1705b150a90ed3b164e5",
+      "source_note": "From your file · values reported by this shift log.",
+      "vehicle": "Forklift 01",
+      "route": "Packing D → Shipping F",
+      "phase": "Awaiting placement",
+      "cargo": "Loaded pallet · 33 kg",
+      "decision": "ADMIT",
+      "mode": "Recorded QNX",
+      "sequence": "#99",
+      "run": "square-dispatch-4f26b7cb870805aa",
+      "evidence": "ReasonADMITTEDRoute length33.42 mMinimum clearance0.37 mRequired margin0.16 mGuest decision4174 nsHost round trip954800 ns",
+      "inventory": "No receiving stock for this order at export.",
+      "wait": "372.631 s",
+      "timeline": {
+        "requested_s": {
+          "seconds": 3.356599999999998,
+          "text": "3.357 s"
+        },
+        "loaded_s": {
+          "seconds": 7.3565999999999985,
+          "text": "7.357 s"
+        },
+        "arrived_s": {
+          "seconds": 43.347283870967736,
+          "text": "43.347 s"
+        },
+        "placement_started_s": {
+          "seconds": null,
+          "text": "—"
+        },
+        "placed_s": {
+          "seconds": null,
+          "text": "—"
+        }
+      },
+      "overflow": 0
+    },
+    "literal": {
+      "selected": "1",
+      "file_sha256": "39d01faacf88531aa69d001697536674156ffd5b9d1d21a2d0ce4703f7ec4cb1",
+      "source_note": "From your file · values reported by this shift log.",
+      "vehicle": "Forklift 01",
+      "route": "Packing D → Shipping F",
+      "phase": "Placed",
+      "cargo": "Spare <b>bolts</b> & spacers · 33 kg",
+      "decision": "ADMIT",
+      "mode": "Recorded QNX",
+      "sequence": "#99",
+      "run": "square-dispatch-4f26b7cb870805aa",
+      "evidence": "ReasonADMITTEDRoute length33.42 mMinimum clearance0.37 mRequired margin0.16 mGuest decision4174 nsHost round trip954800 ns",
+      "inventory": "Spare <b>bolts</b> & spacers at Shipping F33 kg · 0 m above floor",
+      "wait": "3.101 s",
+      "timeline": {
+        "requested_s": {
+          "seconds": 2.546399999999997,
+          "text": "2.546 s"
+        },
+        "loaded_s": {
+          "seconds": 6.546399999999997,
+          "text": "6.546 s"
+        },
+        "arrived_s": {
+          "seconds": 42.48208387096772,
+          "text": "42.482 s"
+        },
+        "placement_started_s": {
+          "seconds": 45.583000000000794,
+          "text": "45.583 s"
+        },
+        "placed_s": {
+          "seconds": 49.183000000000796,
+          "text": "49.183 s"
+        }
+      },
+      "overflow": 0
+    },
+    "literal_markup": false,
+    "cleared_error": true
+  }
+}

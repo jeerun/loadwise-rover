@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11191c">
+<link rel="icon" href="data:,">
+<title>Shift review · LoadWise Rover</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--base:#11191c;--panel:#182327;--edge:#36474a;--txt:#eff3eb;--sub:#b1c2bc;--mint:#8ad8c5;--amber:#ffc28a;--mono:ui-monospace,"Cascadia Code",Consolas,monospace}
+body{margin:0;background:var(--base);color:var(--txt);font:1rem/1.45 "Segoe UI",system-ui,sans-serif}
+[hidden]{display:none!important}
+header,main{width:min(calc(100% - 3rem),76rem);margin:auto}
+header{min-height:4.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--edge)}
+a{color:var(--mint);text-underline-offset:.2em}
+header a{text-decoration:none}
+.brand{font-weight:700;color:var(--txt);letter-spacing:-.03em}
+.brand b{display:inline-block;padding:0 .3rem;margin-right:.55rem;background:var(--amber);color:#172023;transform:skew(-11deg);letter-spacing:0}
+header a:last-child{text-decoration:underline}
+button,input,select,summary{font:inherit}
+button,summary,select,input[type=file]::file-selector-button{cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+main{padding:clamp(1.2rem,3.5vw,3rem) 0 3rem}
+h1,h2,h3,p,dl,dd{margin:0}
+h1{font-size:clamp(2.25rem,4vw,3.4rem);letter-spacing:-.055em;font-weight:650;line-height:1.06}
+h2{font-size:clamp(1.3rem,3vw,2rem);letter-spacing:-.035em;line-height:1.18}
+h3{font-size:1rem;letter-spacing:-.015em}
+.lead{color:var(--sub);margin:.45rem 0 1.4rem}
+.controls{display:flex;gap:.8rem 1.2rem;align-items:flex-end;flex-wrap:wrap;padding-bottom:1.25rem;border-bottom:1px solid var(--edge)}
+.control{display:grid;gap:.3rem;font-size:.87rem;color:var(--sub);min-width:0;max-width:100%}
+select,input[type=search]{padding:.55rem .65rem;border:1px solid #596b6b;background:var(--panel);border-radius:.25rem;color:var(--txt);min-height:2.65rem}
+input[type=file]{width:min(24rem,100%);font-size:.9rem;color:var(--sub)}
+input[type=file]::file-selector-button{margin:0 .55rem 0 0;min-height:2.65rem;padding:.5rem .85rem;color:#18201e;background:var(--amber);border:0;border-radius:.25rem;font-weight:650}
+.hint,#shiftError{color:var(--sub);font-size:.87rem}
+#shiftError{color:#ffc4aa;margin-top:.6rem}
+.workspace{display:grid;grid-template-columns:minmax(13rem,20rem) minmax(0,1fr);gap:clamp(1rem,3vw,2.5rem);margin-top:1.35rem;align-items:start}
+.order-head,.section-title,.timeline-foot{display:flex;align-items:baseline;justify-content:space-between;gap:.65rem;flex-wrap:wrap}
+.order-head{margin-bottom:.6rem}
+.order-head h2{font-size:1.2rem}
+.mono,time,code{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.count,.caption,.label{font-size:.82rem;color:var(--sub)}
+.caption{line-height:1.5}
+.ledger{list-style:none;margin:.5rem 0;padding:0;display:grid;gap:.5rem;max-height:34rem;overflow:auto;scroll-padding:.4rem}
+.ledger li{min-width:0}
+.ledger button{width:100%;display:grid;gap:.2rem;background:transparent;color:var(--txt);padding:.65rem .9rem;text-align:left;border:1px solid var(--edge);border-left:3px solid var(--edge);border-radius:.25rem}
+.ledger button:hover{background:#1a282a;border-color:#617575}
+.ledger button:focus-visible{outline-offset:-3px}
+.ledger button[aria-pressed=true]{background:#243633;border-color:#4d736b;border-left-color:var(--mint)}
+.order-meta{display:flex;gap:.7rem;justify-content:space-between;color:var(--sub);font-size:.77rem}
+.ledger strong{font-weight:600}
+.ledger .route{color:var(--sub);font-size:.87rem}
+.compare-key{display:flex;flex-wrap:wrap;gap:.2rem .75rem;color:var(--sub);font-size:.76rem}
+.compare-key b,.clock-values b{font-weight:600}
+.arrival-ink{color:var(--mint)}.placed-ink{color:var(--amber)}
+.clock-strip{display:block;position:relative;height:.8rem;margin:.25rem .28rem 0;background:linear-gradient(var(--edge),var(--edge)) center/100% 1px no-repeat}
+.clock-strip i{position:absolute;left:var(--at);display:block;width:.47rem;height:.47rem;transform:translateX(-50%)}
+.clock-strip .arrival-mark{border-radius:50%;border:2px solid var(--mint);background:var(--panel);top:0}
+.clock-strip .placed-mark{background:var(--amber);transform:translateX(-50%) rotate(45deg);bottom:0}
+.clock-values{display:flex;gap:.35rem 1rem;flex-wrap:wrap;color:var(--sub);font:.75rem/1.35 var(--mono)}
+#shiftDetail{min-width:0;overflow-wrap:anywhere}
+.route-card{padding:clamp(.9rem,2.6vw,1.65rem);border:1px solid var(--edge);border-radius:.3rem;background:var(--panel)}
+.route-card .section-title{font-family:var(--mono);font-size:.82rem;letter-spacing:.02em}
+#orderNumber{color:var(--sub)}
+#orderPhase{color:var(--amber);font-weight:600}
+#orderPhase[data-state=placed]{color:var(--mint)}
+#routeTitle{margin:.65rem 0 1rem}
+.cargo-grid,.evidence-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem 1.2rem}
+dt,.metric p{font-size:.83rem;color:var(--sub)}
+dd{font-weight:550}
+.timing{padding:1.2rem 0;border-bottom:1px solid var(--edge)}
+.metrics{display:flex;gap:1rem 3rem;flex-wrap:wrap;margin:1rem 0}
+.metric strong{display:block;font:600 clamp(1.25rem,2.5vw,1.8rem)/1.25 var(--mono);color:var(--mint)}
+.metric:last-child strong{color:var(--amber)}
+.bar{display:flex;width:100%;height:.45rem;overflow:hidden;background:var(--edge);border-radius:1rem}
+.bar>i{display:block;flex-basis:0;min-width:0}
+.timeline-foot{margin-top:.25rem;color:var(--sub);font-size:.72rem;font-family:var(--mono)}
+#timeline{margin:.65rem 0 0;padding:0;list-style:none}
+#timeline li{display:grid;grid-template-columns:.5rem 1fr auto;align-items:center;gap:.55rem;padding:.4rem .1rem;border-top:1px solid #2c3b40;color:var(--sub);font-size:.9rem}
+.dot{display:inline-block;width:.42rem;height:.42rem;border-radius:50%}
+#timeline li time{color:var(--txt)}
+.lower{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1.3rem;padding:1.2rem 0}
+.lower section{min-width:0}
+.lower h3{margin-bottom:.65rem}
+.decision{font:600 1.08rem var(--mono);color:var(--mint)}
+#qnxMode,.stock-meta{color:var(--sub);font-size:.85rem;margin:.3rem 0}
+details{border-top:1px solid var(--edge);padding:.7rem 0;color:var(--sub)}
+summary{color:var(--txt);font-size:.88rem}
+details dl{margin-top:.65rem}
+details dd,.evidence-grid dd{font-family:var(--mono);font-size:.84rem;color:var(--txt);font-weight:400}
+.source-record{margin-top:.9rem;overflow-wrap:anywhere}
+#inventory p+p{margin-top:.35rem}
+.mobile-back{display:none}
+@media(max-width:760px){
+  header,main{width:calc(100% - 1.65rem)}
+  header{min-height:3.5rem}
+  .workspace{grid-template-columns:minmax(0,1fr);margin-top:1rem}
+  .ledger{max-height:19rem}
+  .mobile-back{display:inline-block;margin-top:.8rem;font-size:.9rem}
+}
+@media(max-width:520px){
+  .controls{align-items:stretch}.control{width:100%}
+  .lower{grid-template-columns:minmax(0,1fr)}.cargo-grid{gap:.65rem}
+}
+</style>
+</head>
+<body>
+<header><a class="brand" href="Fleet-Orders.html"><b aria-hidden="true">///</b>LoadWise Rover</a><a href="Fleet-Orders.html">Factory map ↗</a></header>
+<main>
+<h1>Shift review</h1>
+<p class="lead">Follow each order from dispatch to receiving. Choose a recorded shift or open a log from the factory map.</p>
+<div class="controls">
+  <label class="control">Shift<select id="shiftSource"><option value="two-truck">Two forklift deliveries</option><option value="first-delivery">First delivery film</option></select></label>
+  <label class="control">Open a saved shift log<input id="shiftFile" type="file" accept=".json,application/json" aria-describedby="fileHelp"></label>
+  <p class="hint" id="fileHelp">Use <strong>Save shift log</strong> on the map. Your file stays in this browser.</p>
+</div>
+<p id="shiftError" role="alert"></p>
+<div class="workspace">
+  <aside aria-labelledby="ordersHeading">
+    <div class="order-head"><h2 id="ordersHeading" tabindex="-1">Orders</h2><span class="count mono" id="orderCount"></span></div>
+    <div id="compareKey" class="compare-key" hidden><span><b class="arrival-ink" aria-hidden="true">○</b> Arrival</span><span><b class="placed-ink" aria-hidden="true">◆</b> Placement</span><span id="sharedScale"></span></div>
+    <label class="control" id="searchWrap" hidden>Find an order<input type="search" id="orderSearch" placeholder="Order, vehicle, station or load"></label>
+    <ul id="shiftOrders" class="ledger"></ul>
+    <p class="caption" id="emptyOrders" hidden></p>
+    <p id="sourceNote" class="caption"></p>
+    <details class="source-record"><summary>Shift source</summary><dl><dt>Source map SHA-256</dt><dd id="sourceMap"></dd><dt>Log SHA-256</dt><dd id="sourceHash"></dd></dl></details>
+  </aside>
+  <article id="shiftDetail" aria-labelledby="routeTitle">
+    <div class="route-card">
+      <div class="section-title"><span id="orderNumber"></span><span id="orderPhase"></span></div>
+      <h2 id="routeTitle" tabindex="-1"></h2>
+      <dl class="cargo-grid">
+        <div><dt>Vehicle</dt><dd id="vehicleName"></dd></div><div><dt>Load</dt><dd id="orderCargo"></dd></div>
+        <div id="targetWrap"><dt>Receiving point</dt><dd id="orderTarget"></dd></div><div id="referenceWrap"><dt>Load reference</dt><dd id="orderReference"></dd></div>
+      </dl>
+    </div>
+    <section class="timing" aria-labelledby="timelineHeading">
+      <div class="section-title"><h3 id="timelineHeading">Order timeline</h3><span class="label">Browser simulation clock</span></div>
+      <div class="metrics"><div class="metric"><p id="elapsedLabel">Time to placement</p><strong id="elapsedTime"></strong></div><div class="metric" id="waitMetric"><p>Awaiting set-down</p><strong id="waitTime"></strong></div></div>
+      <div id="plot" aria-hidden="true"><div class="bar" id="timeBar"></div><div class="timeline-foot"><span id="plotStart"></span><span id="plotEnd"></span></div></div>
+      <ol id="timeline"></ol>
+    </section>
+    <div class="lower">
+      <section aria-labelledby="qnxHeading"><h3 id="qnxHeading">QNX route decision</h3>
+        <p class="decision"><span id="qnxDecision"></span> <span id="qnxSequence"></span></p><p id="qnxMode"></p>
+        <details><summary>Decision evidence</summary><dl class="evidence-grid"><div><dt>Run ID</dt><dd id="qnxRun"></dd></div></dl><div id="qnxEvidence"></div></details>
+      </section>
+      <section aria-labelledby="inventoryHeading"><h3 id="inventoryHeading">Receiving inventory</h3><div id="inventory"></div><p id="capturedTime" class="stock-meta"></p></section>
+    </div>
+    <a href="#ordersHeading" class="mobile-back">↑ Back to orders</a>
+  </article>
+</div>
+</main>
+<script id="shiftExamples" type="application/json">{"two-truck":{"log":{"schema":"loadwise-shift-log/1","clock":"browser_simulation_seconds","source_map_sha256":"8a48f5feae3eabb6baeee75c2d9f847d16e4fad77c4b3b75058b85af930b66c7","captured_sim_s":48.70760000000133,"orders":[{"order":1,"vehicle":"forklift","from":"packing","to":"shipping","phase":"placed","qnx":{"mode":"RECORDED_QNX","sequence":99,"decision":"ADMIT","run_id":"square-dispatch-4f26b7cb870805aa","evidence":{"reason":"ADMITTED","required_margin_m":0.16,"guest_decision_ns":4174,"host_roundtrip_ns":954800,"distance_m":33.42,"min_clearance_m":0.37}},"manifest":{"ok":true,"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","vehicle_id":"forklift","vehicle_kind":"forklift","station_id":"shipping","shelf_level":null,"height_m":null,"target_label":"Shipping gate exit","target_kind":"approach","source_run_id":"mixed-d6a58c1a61c2bafb","source_sha256":"e8c1d275a72bd1aafafcbb75e6d8bf328df2142857f054042b568a8fbc7b0a97","source_href":"Forklift-Replay.html","completion_event":"station_arrival"},"timeline":{"requested_s":0.7404000000000003,"loaded_s":4.7404,"arrived_s":40.68818387096772,"placement_started_s":41.12640000000068,"placed_s":44.72640000000068,"cancelled_s":null},"placed_height_m":0},{"order":2,"vehicle":"forklift-2","from":"storage","to":"packing","phase":"placed","qnx":{"mode":"RECORDED_QNX","sequence":65,"decision":"ADMIT","run_id":"square-dispatch-4f26b7cb870805aa","evidence":{"reason":"ADMITTED","required_margin_m":0.16,"guest_decision_ns":2663,"host_roundtrip_ns":923800,"distance_m":17.54,"min_clearance_m":0.27}},"manifest":{"ok":true,"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","vehicle_id":"forklift-2","vehicle_kind":"forklift","station_id":"packing","shelf_level":null,"height_m":null,"target_label":"Packing handoff","target_kind":"approach","source_run_id":"mixed-d6a58c1a61c2bafb","source_sha256":"e8c1d275a72bd1aafafcbb75e6d8bf328df2142857f054042b568a8fbc7b0a97","source_href":"Forklift-Replay.html","completion_event":"station_arrival"},"timeline":{"requested_s":3.525399999999988,"loaded_s":7.525399999999988,"arrived_s":26.406415053763414,"placement_started_s":44.791300000001,"placed_s":48.391300000001,"cancelled_s":null},"placed_height_m":0}],"station_inventory":[{"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","station":"shipping","height_m":0,"order":1,"vehicle":"forklift","xy":[46.3,1.5],"heading_rad":3.141592653589793},{"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","station":"packing","height_m":0,"order":2,"vehicle":"forklift-2","xy":[49.5,16.12],"heading_rad":1.5707963267948966}]},"sha256":"7c172ecfa2e31b3bd34fd73b2d2fd15e9e501de6bea966dfaa56e360cd265882"},"first-delivery":{"log":{"schema":"loadwise-shift-log/1","clock":"browser_simulation_seconds","source_map_sha256":"8a48f5feae3eabb6baeee75c2d9f847d16e4fad77c4b3b75058b85af930b66c7","captured_sim_s":53.3399000000011,"orders":[{"order":1,"vehicle":"forklift","from":"packing","to":"shipping","phase":"placed","qnx":{"mode":"RECORDED_QNX","sequence":99,"decision":"ADMIT","run_id":"square-dispatch-4f26b7cb870805aa","evidence":{"reason":"ADMITTED","required_margin_m":0.16,"guest_decision_ns":4174,"host_roundtrip_ns":954800,"distance_m":33.42,"min_clearance_m":0.37}},"manifest":{"ok":true,"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","vehicle_id":"forklift","vehicle_kind":"forklift","station_id":"shipping","shelf_level":null,"height_m":null,"target_label":"Shipping gate exit","target_kind":"approach","source_run_id":"mixed-d6a58c1a61c2bafb","source_sha256":"e8c1d275a72bd1aafafcbb75e6d8bf328df2142857f054042b568a8fbc7b0a97","source_href":"Forklift-Replay.html","completion_event":"station_arrival"},"timeline":{"requested_s":2.546399999999997,"loaded_s":6.546399999999997,"arrived_s":42.48208387096772,"placement_started_s":45.583000000000794,"placed_s":49.183000000000796,"cancelled_s":null},"placed_height_m":0}],"station_inventory":[{"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","station":"shipping","height_m":0,"order":1,"vehicle":"forklift","xy":[46.3,1.5],"heading_rad":3.141592653589793}]},"sha256":"de8e5dea1a68210ec76b326fda1b20b81db5eb3316591eb892d89c4b9f92f9d3"}}</script>
+<script>
+/* Read the order portion of a downloaded dispatch snapshot. Workcell payloads and
+   imported links never enter the review model. No file contents leave the browser. */
+const SHIFT_REVIEW_MAX_BYTES = 8 * 1024 * 1024;
+
+function validateShiftLog(raw) {
+  const fail = message => { throw new Error(message); };
+  function object(value, name) {
+    if (!value || typeof value !== "object" || Array.isArray(value)) fail("Expected " + name + ".");
+    return value;
+  }
+  function text(value, name, required = false) {
+    if (value == null && !required) return null;
+    if (typeof value !== "string" || value.length > 512 || (required && !value.trim())) {
+      fail("Invalid " + name + ".");
+    }
+    return value;
+  }
+  function number(value, name, required = false) {
+    if (value == null && !required) return null;
+    if (!Number.isFinite(value) || value < 0) fail("Invalid " + name + ".");
+    return value;
+  }
+  function orderNumber(value) {
+    if (!Number.isSafeInteger(value) || value < 1) fail("Invalid order number.");
+    return value;
+  }
+  function collection(value, name) {
+    if (!Array.isArray(value)) fail("Missing " + name + ".");
+    return value;
+  }
+  function cargo(source) {
+    return {
+      cargo_id: text(source.cargo_id, "cargo identifier"), cargo_label: text(source.cargo_label, "cargo label"),
+      mass_kg: number(source.mass_kg, "cargo mass"), reference: text(source.reference, "cargo reference")
+    };
+  }
+  function route(source) {
+    object(source, "an order's QNX route record");
+    if (!["RECORDED_QNX", "LIVE_QNX"].includes(source.mode) || !["ADMIT", "HOLD"].includes(source.decision)) {
+      fail("Unrecognized QNX route record.");
+    }
+    if (!Number.isSafeInteger(source.sequence) || source.sequence < 0) fail("Invalid QNX sequence.");
+    const reply = {
+      mode: source.mode, sequence: source.sequence, run_id: text(source.run_id, "QNX run"), decision: source.decision
+    };
+    if (source.evidence != null) {
+      const evidence = object(source.evidence, "route details");
+      reply.evidence = {reason: text(evidence.reason, "route reason")};
+      for (const field of ["required_margin_m", "guest_decision_ns", "host_roundtrip_ns", "distance_m", "min_clearance_m"]) {
+        reply.evidence[field] = number(evidence[field], field);
+      }
+    }
+    return reply;
+  }
+  object(raw, "a saved shift");
+  if (raw.schema !== "loadwise-shift-log/1" || raw.clock !== "browser_simulation_seconds") {
+    fail("Choose a JSON file created by Save shift log on the factory map.");
+  }
+  if (typeof raw.source_map_sha256 !== "string" || !/^[a-f0-9]{64}$/i.test(raw.source_map_sha256)) {
+    fail("Missing source map identity.");
+  }
+  const captured = number(raw.captured_sim_s, "capture time", true);
+  const orderIds = new Set();
+  const orders = collection(raw.orders, "orders").map(input => {
+    const row = object(input, "an order");
+    const id = orderNumber(row.order);
+    if (orderIds.has(id)) fail("Duplicate order number.");
+    orderIds.add(id);
+    const times = object(row.timeline, "an order timeline");
+    const timeline = {};
+    let previous = 0;
+    for (const field of ["requested_s", "loaded_s", "arrived_s", "placement_started_s", "placed_s", "cancelled_s"]) {
+      const value = number(times[field], field, field === "requested_s");
+      if (value != null) {
+        if (value < previous || value > captured + 1e-6) fail("An order time is outside its shift timeline.");
+        previous = value;
+      }
+      timeline[field] = value;
+    }
+    const qnx = route(row.qnx);
+    let phase = "in_progress";
+    if (timeline.cancelled_s != null) phase = "cancelled";
+    else if (qnx.decision === "HOLD") phase = "held";
+    else if (timeline.placed_s != null) phase = "placed";
+    else if (timeline.placement_started_s != null) phase = "placing";
+    else if (timeline.arrived_s != null) phase = "arrived";
+    if (phase !== row.phase) fail("An order's state disagrees with its saved events.");
+    let manifest = null;
+    if (row.manifest != null) {
+      const source = object(row.manifest, "a cargo manifest");
+      manifest = {...cargo(source), height_m: number(source.height_m, "requested height")};
+      for (const field of ["target_label", "target_kind", "shelf_level", "completion_event", "vehicle_kind"]) {
+        manifest[field] = text(source[field], field);
+      }
+    }
+    return {order: id, vehicle: text(row.vehicle, "vehicle", true), from: text(row.from, "pickup station", true),
+      to: text(row.to, "destination station", true), phase, qnx, timeline, manifest,
+      placed_height_m: number(row.placed_height_m, "placement height")};
+  });
+  const station_inventory = collection(raw.station_inventory, "receiving inventory").map(input => {
+    const item = object(input, "an inventory item");
+    return {...cargo(item), order: orderNumber(item.order), station: text(item.station, "inventory station", true),
+      vehicle: text(item.vehicle, "inventory vehicle", true), height_m: number(item.height_m, "inventory height")};
+  });
+  return {schema: raw.schema, clock: raw.clock, source_map_sha256: raw.source_map_sha256,
+    captured_sim_s: captured, orders, station_inventory};
+}
+
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const examples = JSON.parse($("shiftExamples").textContent);
+  const stations = new Map(Object.entries({storage:"Storage A",conveyor:"Production B",service:"Service C",packing:"Packing D",dispatch:"Outbound E",shipping:"Shipping F"}));
+  const vehicles = new Map(Object.entries({forklift:"Forklift 01","forklift-2":"Forklift 02",carrier:"Endurance 01","carrier-2":"Endurance 02",scout:"Service Scout"}));
+  const events = [
+    ["requested_s","Order requested","#85a9af"],["loaded_s","Load aboard","#81cbb9"],
+    ["arrived_s","Vehicle arrived","#e5a864"],["placement_started_s","Set-down started","#f7ce8e"],
+    ["placed_s","Placement complete","#a4dcc0"],["cancelled_s","Order cancelled","#e59d8b"]
+  ];
+  const time = value => Number.isFinite(value) ? value.toFixed(3) + " s" : "—";
+  const station = id => stations.get(id) || id || "Unspecified station";
+  const vehicle = id => vehicles.get(id) || id || "Unspecified vehicle";
+  const route = row => station(row.from) + " → " + station(row.to);
+  const visit = row => row.manifest?.cargo_id === "travel";
+  function canPlace(row) {
+    const m = row.manifest;
+    return m?.cargo_id === "loaded-pallet" || (m?.cargo_id === "parts-case" && ["shelf","conveyor"].includes(m.target_kind));
+  }
+  function phase(row) {
+    switch (row.phase) {
+      case "placed": return "Placed";
+      case "placing": return "Placing";
+      case "arrived": return visit(row) ? "Visit complete" : canPlace(row) ? "Awaiting placement" : "Arrived";
+      case "held": return "QNX hold";
+      case "cancelled": return "Cancelled";
+      default: return "In progress";
+    }
+  }
+  function element(tag, value, className) {
+    const node = document.createElement(tag);
+    if (value != null) node.textContent = value;
+    if (className) node.className = className;
+    return node;
+  }
+  function datum(list, label, value) {
+    const group = element("div");
+    group.append(element("dt",label),element("dd",value));
+    list.append(group);
+  }
+  let activeLog, imported, selected, generation = 0;
+  function clockRange(row) {
+    const t = row.timeline;
+    if (row.phase === "cancelled") return [t.cancelled_s, "Time to cancellation"];
+    if (row.phase === "placed") return [t.placed_s, "Time to placement"];
+    if (row.phase === "held") return [t.requested_s, "Request time"];
+    if (!canPlace(row) && t.arrived_s != null) return [t.arrived_s, "Time to arrival"];
+    return [activeLog.captured_sim_s, "Elapsed at export"];
+  }
+  function renderTimeline(row) {
+    const t = row.timeline, [end,label] = clockRange(row);
+    $("elapsedLabel").textContent = label;
+    $("elapsedTime").textContent = time(row.phase === "held" ? t.requested_s : end-t.requested_s);
+    const waitEnd = t.placement_started_s ?? (row.phase === "arrived" ? activeLog.captured_sim_s : null);
+    $("waitMetric").hidden = !canPlace(row) || t.arrived_s == null || waitEnd == null;
+    $("waitTime").textContent = time($("waitMetric").hidden ? null : waitEnd - t.arrived_s);
+    const relevant = events.filter(([key]) => key === "cancelled_s" ? t[key] != null :
+      !visit(row) || key === "requested_s" || key === "arrived_s");
+    $("timeline").replaceChildren(...relevant.map(([key,label,color]) => {
+      const li = element("li"), mark = element("i",null,"dot");
+      const value = t[key], val = element(value == null ? "span" : "time",time(value),"timeValue");
+      li.dataset.event = key;
+      if (value == null) val.setAttribute("aria-label","No recorded time");
+      else { val.dateTime = "PT"+value+"S"; val.dataset.seconds = value; li.dataset.seconds = value; }
+      mark.style.backgroundColor = value == null ? "var(--edge)" : color;
+      li.append(mark,element("span",label),val);
+      return li;
+    }));
+    const instants = relevant.filter(([key]) => t[key] != null);
+    $("plot").hidden = !(end > t.requested_s && instants.length);
+    $("timeBar").replaceChildren();
+    for (let i=0; i<instants.length; i++) {
+      const [key,,color] = instants[i], next = i+1 < instants.length ? t[instants[i+1][0]] : end;
+      if (next <= t[key]) continue;
+      const segment = element("i");
+      segment.style.flexGrow = next - t[key]; segment.style.backgroundColor=color;
+      $("timeBar").append(segment);
+    }
+    $("plotStart").textContent = time(t.requested_s); $("plotEnd").textContent = time(end);
+  }
+  function renderDecision(row) {
+    const q = row.qnx;
+    $("qnxDecision").textContent = q?.decision || "Decision unavailable";
+    $("qnxSequence").textContent = q?.sequence == null ? "" : "#"+q.sequence;
+    const mode = {RECORDED_QNX:"Recorded QNX",LIVE_QNX:"Live QNX at dispatch"};
+    $("qnxMode").textContent = q?.mode && Object.hasOwn(mode,q.mode) ? mode[q.mode] : "Source mode unavailable";
+    $("qnxRun").textContent = q?.run_id || "Not recorded";
+    const values = [
+      ["reason","Reason",""],["distance_m","Route length"," m"],["min_clearance_m","Minimum clearance"," m"],
+      ["required_margin_m","Required margin"," m"],["guest_decision_ns","Guest decision"," ns"],["host_roundtrip_ns","Host round trip"," ns"]
+    ];
+    const list = element("dl",null,"evidence-grid");
+    for (const [key,label,unit] of values) {
+      const value = q?.evidence?.[key];
+      if (value != null) datum(list,label,value+unit);
+    }
+    $("qnxEvidence").replaceChildren(list.children.length ? list : element("p","No additional decision evidence in this log.","stock-meta"));
+  }
+  function renderStock(row) {
+    const matching = activeLog.station_inventory.filter(item => item.order === row.order && item.vehicle === row.vehicle && item.station === row.to);
+    const box = $("inventory"); box.replaceChildren();
+    if (matching.length) {
+      for (const record of matching) {
+        box.append(element("p",(record.cargo_label || "Cargo")+" at "+station(record.station)));
+        const details = [record.mass_kg == null ? "" : record.mass_kg+" kg", record.height_m == null ? "" : record.height_m+" m above floor",record.reference];
+        box.append(element("p",details.filter(Boolean).join(" · "),"stock-meta"));
+      }
+    } else {
+      box.append(element("p",visit(row) ? "Station visit without a load." : "No receiving stock for this order at export."));
+    }
+    $("capturedTime").textContent = "Snapshot at "+time(activeLog.captured_sim_s);
+  }
+  function showOrder(row) {
+    selected = row.order;
+    for (const button of $("shiftOrders").querySelectorAll("button")) button.setAttribute("aria-pressed",String(Number(button.dataset.order)===selected));
+    $("shiftDetail").hidden = false;
+    $("orderNumber").textContent = "Order #"+row.order;
+    $("orderPhase").dataset.state = row.phase;
+    $("orderPhase").textContent = phase(row);
+    $("routeTitle").textContent = route(row);
+    $("vehicleName").textContent = vehicle(row.vehicle);
+    const m = row.manifest;
+    $("orderCargo").textContent = visit(row) ? "Station visit" : (m?.cargo_label || "Load unspecified")+(m?.mass_kg==null?"":" · "+m.mass_kg+" kg");
+    $("targetWrap").hidden = !m?.target_label; $("orderTarget").textContent = m?.target_label || "";
+    $("referenceWrap").hidden = !m?.reference; $("orderReference").textContent = m?.reference || "";
+    renderTimeline(row); renderDecision(row); renderStock(row);
+  }
+  function compareRow(button,row) {
+    const strip = element("span",null,"clock-strip"), values = element("span",null,"clock-values");
+    strip.setAttribute("aria-hidden","true");
+    const series = [
+      ["arrival","Arrival","○",row.timeline.arrived_s],
+      ["placed","Placement","◆",row.timeline.placed_s]
+    ];
+    for (const [key,name,symbol,value] of series) {
+      if (value != null) {
+        const mark = element("i",null,key+"-mark");
+        const percent = activeLog.captured_sim_s > 0 ? Math.min(100,100*value/activeLog.captured_sim_s) : 0;
+        mark.style.setProperty("--at",percent+"%");
+        strip.append(mark);
+      }
+      const label = element("span"), glyph = element("b",symbol+" ",key+"-ink");
+      label.setAttribute("aria-label",name+" "+(value == null ? "not recorded" : time(value)));
+      label.append(glyph,document.createTextNode(time(value)));
+      values.append(label);
+    }
+    button.append(strip,values);
+  }
+  function renderOrders() {
+    const query = $("orderSearch").value.trim().toLowerCase();
+    const rows = activeLog.orders.filter(row => !query || ["#"+row.order,vehicle(row.vehicle),route(row),row.manifest?.cargo_label,row.manifest?.reference,phase(row)].join(" ").toLowerCase().includes(query));
+    const compare = activeLog.orders.length > 1;
+    $("compareKey").hidden = !compare;
+    $("sharedScale").textContent = "Shift clock 0–"+time(activeLog.captured_sim_s);
+    $("orderCount").textContent = query ? rows.length+" of "+activeLog.orders.length : String(rows.length);
+    $("shiftOrders").replaceChildren(...rows.map(row => {
+      const li = element("li"), button = element("button"), top = element("span",null,"order-meta mono");
+      top.append(element("span","#"+row.order),element("span",phase(row)));
+      button.type="button"; button.dataset.order=row.order;
+      button.append(top,element("strong",vehicle(row.vehicle)),element("span",route(row),"route"));
+      if (compare) compareRow(button,row);
+      button.addEventListener("click",() => {
+        showOrder(row);
+        if (matchMedia("(max-width:760px)").matches) $("routeTitle").focus();
+      });
+      li.append(button);
+      return li;
+    }));
+    $("emptyOrders").hidden = Boolean(rows.length);
+    $("emptyOrders").textContent = query ? "No orders match this search." : "This shift contains no orders.";
+    if (rows.length) showOrder(rows.find(row => row.order === selected) || rows[0]);
+    else $("shiftDetail").hidden = true;
+  }
+  function openShift(key) {
+    const entry = key === "imported" ? imported : examples[key];
+    const log = validateShiftLog(entry.log);
+    activeLog = log; selected = null;
+    $("shiftSource").value = key; $("shiftError").textContent = "";
+    $("orderSearch").value = ""; $("searchWrap").hidden = log.orders.length < 8;
+    $("sourceMap").textContent = log.source_map_sha256 || "Not recorded";
+    $("sourceNote").textContent = key === "imported" ? "From your file · values reported by this shift log." : "Recorded example · route decisions checked against the QNX journal.";
+    $("sourceHash").textContent = entry.sha256 || "Unavailable";
+    renderOrders();
+  }
+  $("shiftSource").addEventListener("change",event => { generation++; openShift(event.target.value); });
+  $("orderSearch").addEventListener("input",renderOrders);
+  $("shiftFile").addEventListener("change",async event => {
+    const file = event.target.files[0];
+    if (!file) return;
+    const token = ++generation;
+    try {
+      if (file.size > SHIFT_REVIEW_MAX_BYTES) throw Error("This file is too large to review.");
+      const bytes = await file.arrayBuffer();
+      if (token !== generation) return;
+      let raw;
+      try { raw = JSON.parse(new TextDecoder().decode(bytes)); }
+      catch { throw Error("This file contains invalid JSON. Open a file created with Save shift log."); }
+      const log = validateShiftLog(raw);
+      let hash = null;
+      if (globalThis.crypto?.subtle) {
+        const digest = await crypto.subtle.digest("SHA-256",bytes);
+        hash = Array.from(new Uint8Array(digest),v=>v.toString(16).padStart(2,"0")).join("");
+      }
+      if (token !== generation) return;
+      imported = {log,sha256:hash};
+      let option = $("shiftSource").querySelector('option[value="imported"]');
+      if (!option) { option=element("option"); option.value="imported"; $("shiftSource").append(option); }
+      option.textContent = file.name;
+      openShift("imported");
+    } catch (error) {
+      if (token===generation) $("shiftError").textContent = error.message || "Unable to open this shift log.";
+    } finally { if (token===generation) $("shiftFile").value=""; }
+  });
+  openShift(new URLSearchParams(location.search).get("example")==="first-delivery"?"first-delivery":"two-truck");
+})();
+</script>
+</body>
+</html>
