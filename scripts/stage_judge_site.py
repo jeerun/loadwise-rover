@@ -217,6 +217,8 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
     delivery_viewer_bytes = 0
     forklift_drive_bytes = 0
     forklift_drive_hash = None
+    environment_bytes = 0
+    environment_hash = None
     if b'href="First-Delivery.html"' in files["submission/Factory-Photographs.html"]:
         from operator_ui.export_first_delivery import DIRECTORY, MOVIE, PAGE, registered_files, render
         movie, assets = registered_files()
@@ -465,6 +467,8 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
             forklift_drive_hash, forklift_drive_bytes = register_forklift_drive(files, orders_app, orders_page)
             # Every fleet visit fetches the shared loader. Only the drive bundle and edits are optional.
             forklift_drive_bytes -= len(files["submission/open-fleet.js"])
+            from scripts.judge_factory_environment import register as register_environment
+            environment_bytes, environment_hash = register_environment(files, orders_page)
             need(delivery_viewer_bytes <= 256 * 1024, "Delivery viewer and interactive companion exceed 256 KiB")
             anchor = b'<a href="submission/First-Delivery.html">Watch a delivery</a>'
             need(files[gallery_page].count(anchor) == 1, "Missing showroom playback navigation")
@@ -660,9 +664,11 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
     core_bytes -= delivery_viewer_bytes
     need(forklift_drive_bytes <= 32*1024, "Unexpected optional forklift driving edition size")
     core_bytes -= forklift_drive_bytes
+    need(environment_bytes <= 24*1024, "Factory scenery exceeds the separate 24 KiB budget")
+    core_bytes -= environment_bytes
     if first_delivery_movie:
         print(f"Factory core {core_bytes:,} bytes; delivery viewer and companions {delivery_viewer_bytes:,} bytes; "
-              f"optional forklift drive {forklift_drive_bytes:,} bytes")
+              f"optional forklift drive {forklift_drive_bytes:,} bytes; factory scenery {environment_bytes:,} bytes")
     oversized = [k for k,v in files.items() if len(v) > CAP and k != first_delivery_movie]
     need(not oversized, f"Public file exceeds {CAP:,} bytes: {oversized}")
     need(core_bytes <= 40*1024*1024, f"Factory core exceeds 40 MiB: {core_bytes:,} bytes")
@@ -707,6 +713,8 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
         manifest["fleet_orders_application_sha256"]=digest(orders_app)
         if forklift_drive_hash:
             manifest["forklift_driving_application_sha256"]=forklift_drive_hash
+        if environment_hash:
+            manifest["factory_environment_sha256"]=environment_hash
         manifest["fleet_dispatch_application_sha256"]=dispatch_application_hash
         manifest["onboard_optics_sha256"]=digest(optics_assets["results/endurance-review/factory-square/onboard-optics/optics.json"])
     files["manifest.json"]=(json.dumps(manifest,indent=2)+"\n").encode()
@@ -719,7 +727,8 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
         # camera receipt and limited to 25 MiB. Its player, poster and captions
         # and the entire original site remain within the existing site budget.
         total = sum(len(v) for k,v in files.items() if k != first_delivery_movie)
-        need(total < 261*1024*1024 - 1024*1024, f"Public build exceeds the hosting budget: {total:,} bytes")
+        # The separately capped optical geometry is lazy-loaded by the driving edition.
+        need(total - environment_bytes < 261*1024*1024 - 1024*1024, f"Public build exceeds the hosting budget: {total:,} bytes")
     out.mkdir(parents=True,exist_ok=True)
     present={f.relative_to(out).as_posix() for f in out.rglob("*") if f.is_file()}
     need(present<=files.keys(),"Output contains off-register files; select a clean staging directory")

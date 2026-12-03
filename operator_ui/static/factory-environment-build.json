@@ -1,0 +1,22 @@
+{
+  "schema": "loadwise-factory-environment-build/1",
+  "compiler": "esbuild 0.25.12",
+  "flags": [
+    "--minify",
+    "--target=es2020",
+    "--charset=utf8",
+    "--legal-comments=none"
+  ],
+  "sources": {
+    "operator_ui/static/fleet_factory_architecture.js": "d09ee3fd47da68cf3831eb40cc755452ac785c57dda746afba9bb6aa04214265",
+    "operator_ui/static/fleet_floor_atlas.js": "1af7e6c29908f037268c45b4c1c3d38daac46d5114b596ee79e80a43897f97d1",
+    "operator_ui/static/fleet_environment.js": "688ebf1f93cf87ee32003e809b145986d83418424dabe7683445368360712fc3",
+    "sim/factory_square.json": "3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803"
+  },
+  "output": {
+    "path": "operator_ui/static/factory-environment.min.js",
+    "public_path": "submission/factory-environment.min.js",
+    "bytes": 22338,
+    "sha256": "db887b09cbee220b5c0dcea1093959ff04cadd3edfc2d993164e212ac7441b7c"
+  }
+}

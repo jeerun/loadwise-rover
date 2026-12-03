@@ -14,6 +14,16 @@ DRIVE_SOURCES = ("operator_ui/static/fleet_corner_motion.js", "operator_ui/stati
 DRIVE_OUTPUT = "operator_ui/static/forklift-drive.min.js"
 DRIVE_PUBLIC = "submission/forklift-drive.min.js"
 DRIVE_RECEIPT = ROOT / "operator_ui/static/forklift-drive-build.json"
+ENV_PUBLIC = "submission/factory-environment.min.js"
+ENV_SOURCES = tuple("operator_ui/static/" + file for file in (
+    "fleet_factory_architecture.js", "fleet_floor_atlas.js", "fleet_environment.js"))
+SITE = "sim/factory_square.json"
+BUNDLES = {
+    "paired": (SOURCES, OUTPUT, PUBLIC, RECEIPT, "loadwise-paired-optics-build/1"),
+    "drive": (DRIVE_SOURCES, DRIVE_OUTPUT, DRIVE_PUBLIC, DRIVE_RECEIPT, "loadwise-forklift-drive-build/1"),
+    "environment": (ENV_SOURCES + (SITE,), "operator_ui/static/factory-environment.min.js", ENV_PUBLIC,
+                    ROOT / "operator_ui/static/factory-environment-build.json", "loadwise-factory-environment-build/1"),
+}
 VERSION = "0.25.12"
 FLAGS = ["--minify", "--target=es2020", "--charset=utf8", "--legal-comments=none"]
 
@@ -22,47 +32,64 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def sources(drive=False):
-    names = DRIVE_SOURCES if drive else SOURCES
+def sources(bundle):
+    names = BUNDLES[bundle][0]
     return {name: (ROOT / name).read_text(encoding="utf-8").encode() for name in names}
 
 
-def registration(raw, inputs, drive=False):
-    return dict(schema="loadwise-forklift-drive-build/1" if drive else "loadwise-paired-optics-build/1",
+def registration(raw, inputs, bundle):
+    _, output, public, _, schema = BUNDLES[bundle]
+    return dict(schema=schema,
                 compiler="esbuild " + VERSION, flags=FLAGS,
                 sources={name: digest(source) for name, source in inputs.items()},
-                output=dict(path=DRIVE_OUTPUT if drive else OUTPUT, public_path=DRIVE_PUBLIC if drive else PUBLIC,
+                output=dict(path=output, public_path=public,
                             bytes=len(raw), sha256=digest(raw)))
 
 
-def checked_bundle(drive=False):
-    raw = (ROOT / (DRIVE_OUTPUT if drive else OUTPUT)).read_bytes()
-    receipt = DRIVE_RECEIPT if drive else RECEIPT
-    if json.loads(receipt.read_text(encoding="utf-8")) != registration(raw, sources(drive), drive):
-        option = " --drive" if drive else ""
+def checked_bundle(drive=False, *, bundle="paired"):
+    if drive:
+        bundle = "drive"
+    _, output, _, receipt, _ = BUNDLES[bundle]
+    raw = (ROOT / output).read_bytes()
+    if json.loads(receipt.read_text(encoding="utf-8")) != registration(raw, sources(bundle), bundle):
+        option = " --" + bundle if bundle != "paired" else ""
         raise ValueError(f"Camera or driving sources changed. Rebuild using python -m operator_ui.paired_optics_build{option} --build PATH_TO_ESBUILD")
     return raw
 
 
-def build(executable, drive=False):
+def build(executable, bundle):
     command = str(executable.resolve())
     version = subprocess.check_output([command, "--version"], text=True).strip()
     if version != VERSION:
         raise ValueError(f"Expected esbuild {VERSION}, found {version}")
-    inputs = sources(drive)
-    raw = subprocess.run([command, *FLAGS], check=True, input=b"\n".join(inputs.values()), stdout=subprocess.PIPE).stdout
-    (ROOT / (DRIVE_OUTPUT if drive else OUTPUT)).write_bytes(raw)
-    receipt = DRIVE_RECEIPT if drive else RECEIPT
-    receipt.write_bytes((json.dumps(registration(raw, inputs, drive), indent=2) + "\n").encode())
+    inputs = sources(bundle)
+    script = b"\n".join(value for name, value in inputs.items() if name != SITE)
+    if bundle == "environment":
+        site = json.loads(inputs[SITE])
+        fields = ("bounds_xy_m", "court_bounds_xy_m", "departments", "banks", "stations", "portals", "nodes", "fixtures", "vehicles")
+        layout = {key: site[key] for key in fields}
+        # Mark the actual six receiving points. The full route graph is already in the map.
+        stops = {station["node"] for station in site["stations"]}
+        layout["nodes"] = [node for node in site["nodes"] if node["id"] in stops]
+        layout["departments"] = [{key: d[key] for key in ("id", "name", "anchor_xy_m")}
+                                 for d in site["departments"]]
+        script += b"\nstartFactoryEnvironment(" + json.dumps(layout, separators=(",", ":")).encode() + b");"
+    raw = subprocess.run([command, *FLAGS], check=True, input=script, stdout=subprocess.PIPE).stdout
+    _, output, _, receipt, _ = BUNDLES[bundle]
+    (ROOT / output).write_bytes(raw)
+    receipt.write_bytes((json.dumps(registration(raw, inputs, bundle), indent=2) + "\n").encode())
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--drive", action="store_true", help="Build or verify the forklift motion and reflection bundle")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--drive", dest="bundle", action="store_const", const="drive")
+    group.add_argument("--environment", dest="bundle", action="store_const", const="environment")
+    parser.set_defaults(bundle="paired")
     action = parser.add_mutually_exclusive_group(required=True)
     action.add_argument("--build", type=Path, metavar="ESBUILD")
     action.add_argument("--check", action="store_true")
     options = parser.parse_args()
     if options.build:
-        build(options.build, options.drive)
-    print(f"PASS {len(checked_bundle(options.drive)):,} registered bundle bytes")
+        build(options.build, options.bundle)
+    print(f"PASS {len(checked_bundle(bundle=options.bundle)):,} registered bundle bytes")
