@@ -4,6 +4,8 @@ LoadWise is a factory controller for QNX 8.0. One page, the factory control room
 
 ## Five-minute path
 
+For a 30-second look at native route authority, open the QNX proof page and choose **When does QNX hold a route?** Compare the two recorded input ages for Dispatch E to Shipping F. Look for how many waypoints the guest sends back in each reply. [Open the comparison](../submission/Shift-Review.html?view=route-check)
+
 Use Chrome or Edge on a desktop or a phone. Open `submission/Fleet-Orders.html` from a clone or the submission kit, or open [the public control room](https://jeerun.github.io/loadwise-rover/). Every control named below exists on that page, on the QNX proof page or on the replay of the registered factory shift. `node operator_ui/check_judge_path.mjs` presses each of them on both screen sizes and fails if one is missing. [Last walk](../results/web-sweep/judge-path.json)
 
 1. *About 30 seconds: what this is.* The strip at the top reads **LoadWise · factory control on QNX 8.0**. Open **What runs where** to distinguish recorded QNX 8.0 decisions, live browser motion and recorded Gazebo or host measurements. Every route on the map is a recorded reply from the native route-admission process, run `square-dispatch-4f26b7cb870805aa`: 186 requests, 114 admitted and 72 held. Close it again.

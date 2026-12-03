@@ -1,5 +1,7 @@
 # Drive the factory
 
+For a quick look at one QNX decision, open **What QNX controls** on the map and choose **When does QNX hold a route?** Select both input ages for the carrier’s Dispatch E to Shipping F trip. The 250 ms reply includes the route. The 251 ms reply holds the carrier at dispatch. Expand the exchange to read the original request and reply. [Open the recorded comparison](https://jeerun.github.io/loadwise-rover/submission/Shift-Review.html?view=route-check)
+
 After sending two orders, download your file using **Save shift log**. In the factory showroom choose **Review a shift** and open that file. The **Awaiting placement** filter picks out vehicle handoffs still pending at export. Check the saved receiver inventory and the QNX route reply for the selected truck. For a current dispatch decision, check the vehicle on the active factory map. [Compare the two completed deliveries](https://jeerun.github.io/loadwise-rover/submission/Shift-Review.html) · [Review pending handoffs](https://jeerun.github.io/loadwise-rover/submission/Shift-Review.html?example=awaiting-placement)
 
 For a first visit, watch Forklift 01 carry a 33 kg pallet from Packing D to Shipping F. Follow the same order from its recorded QNX route approval through arrival, then watch the operator release the pallet into receiving inventory. The player includes English captions. [Watch a delivery](https://jeerun.github.io/loadwise-rover/submission/First-Delivery.html) · [Offline player](../submission/First-Delivery.html)

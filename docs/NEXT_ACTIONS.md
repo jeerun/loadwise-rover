@@ -1,5 +1,7 @@
 # Next executable work
 
+During a first-time judge walkthrough, ask the operator to find which input made the QNX guest withhold the route. Observe whether they distinguish the age of the dispatch input from the guest’s processing time and from vehicle motion. [Route comparison](../submission/Shift-Review.html?view=route-check)
+
 In the next first-time operator session, ask which truck still had a load aboard and what occupied its receiver. Then ask the operator to save and inspect a shift of their own. Record whether they can identify the correct vehicle and receiving point from the saved orders. [Pending handoffs](../submission/Shift-Review.html?example=awaiting-placement)
 
 For the next first-time usability session, let the operator watch the captioned delivery, return to the map and send a second pallet to a different receiver. Observe whether they can tell when a pallet is aboard a parked truck and when it has entered receiving inventory. [Walkthrough and controls](../submission/First-Delivery.html)

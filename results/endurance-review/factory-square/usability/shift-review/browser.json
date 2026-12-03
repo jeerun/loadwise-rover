@@ -1,13 +1,17 @@
 {
-  "schema": "loadwise-shift-review-browser/2",
-  "page_sha256": "c3abb93277acada843f49fae08f235d6278be16daf9b2425a8467259f7e1e771",
+  "schema": "loadwise-shift-review-browser/3",
+  "page_sha256": "0b9ef7241e82a4a81586d0fc508c4bfb8d518ab795c6b4943b68925d39e57175",
   "source_sha256": {
     "results/endurance-review/factory-square/usability/shift-log.json": "7c172ecfa2e31b3bd34fd73b2d2fd15e9e501de6bea966dfaa56e360cd265882",
     "results/endurance-review/factory-square/first-delivery/shift-log.json": "de8e5dea1a68210ec76b326fda1b20b81db5eb3316591eb892d89c4b9f92f9d3",
     "results/endurance-review/factory-square/usability/online/shift-log.json": "4075c4681aff5092d84a6f682a5006e5ebdc1810a2ced70af7f0fe9b00d6bda4",
     "results/endurance-review/factory-square/rack-slot-orders/offline/phone-shift.json": "e23bab0327913ca45b401afe4260fcfd5b292243e84a1705b150a90ed3b164e5",
     "results/endurance-review/factory-square/usability/pending-handoffs/shift-log.json": "063b4691db155be535ee09556eb05d55f2f8e33f8dcdf8f704e65f2807c8c58d",
-    "results/endurance-review/factory-square/usability/pending-handoffs/receipt.json": "80c28e54ce68bdf82e28927cc3beee60e21c60a405ddd3e2eeb428145e777918"
+    "results/endurance-review/factory-square/usability/pending-handoffs/receipt.json": "80c28e54ce68bdf82e28927cc3beee60e21c60a405ddd3e2eeb428145e777918",
+    "results/endurance-v2/square-dispatch/wire.json.gz": "3231d8a24ec4d365f04b7ed45673026bbadcfe11ec484b495a56b4e1b98b97bc",
+    "results/endurance-v2/square-dispatch/site.json": "3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803",
+    "results/endurance-v2/square-dispatch/native.json": "3511eeaa6de26b7566afaae4f19cf49e600cf3258a99d287b09b84cb14333afc",
+    "results/endurance-v2/square-dispatch/report.json": "9dd112c22804819235c79902b4e9786796244881d22688c553b0365767981888"
   },
   "scope": "Chrome on the workstation. The phone profile emulates a 390 px touch viewport. Import tests read local files.",
   "views": {
@@ -306,7 +310,124 @@
           "message": "Order #1 held this receiving point at Shipping F. Its load must leave before Forklift 02 can use “Place pallet” in that shift."
         }
       },
-      "screenshot_sha256": "5668983762088f5f162606d0f4a8c95da546e68e98290ee632358fab02903159",
+      "screenshot_sha256": "cc523da08c07fe6e0f6ecdd166d9a3c0bbc916236b0ecb4422e2031990b970cf",
+      "route_check": {
+        "admitted": {
+          "decision": "ADMIT",
+          "reason": "The input was at the 250 ms limit. QNX returned a route through the gate.",
+          "reason_code": "ADMITTED",
+          "sequence": "#184",
+          "active_age": 250,
+          "route_visible": true,
+          "orders_visible": false,
+          "evidence_visible": true,
+          "run": "square-dispatch-4f26b7cb870805aa",
+          "age_limit": "250 ms",
+          "request": "LWSQ1 square-dispatch-4f26b7cb870805aa 3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803 184 carrier outbound shipping 1 250 00000000000000000000000000000000",
+          "reply": "LWSQ1 C square-dispatch-4f26b7cb870805aa 184 ADMIT ADMITTED 6.6999999999999957 0.69999999999999996 3 outbound e_turn ship 716",
+          "guest_ns": "716 ns",
+          "host_ns": "832400 ns",
+          "target": "QNX 8.0.0 x86_64",
+          "survey_hash": "3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803",
+          "wire_hash": "3231d8a24ec4d365f04b7ed45673026bbadcfe11ec484b495a56b4e1b98b97bc",
+          "binary_hash": "b55b7b157fa6011401c792a882d095d4c5191b10b62b4b16d4cf3c46a2b5cc62",
+          "nodes": "outbound → e_turn → ship",
+          "distance": "6.70 m",
+          "clearance": "0.70 m",
+          "points": [
+            [
+              39.6,
+              1.5
+            ],
+            [
+              41.1,
+              1.5
+            ],
+            [
+              46.3,
+              1.5
+            ]
+          ],
+          "path_visible": true,
+          "plan_role": "img",
+          "plan_label": "Dispatch E to Shipping F ADMIT at 250 ms. Admitted path · 3 returned waypoints · 6.70 m This plan describes the route reply.",
+          "plan_width": 696,
+          "plan_height": 256.453125,
+          "origin": [
+            39.6,
+            1.5
+          ],
+          "destination": [
+            46.3,
+            1.5
+          ],
+          "overflow": 0
+        },
+        "held": {
+          "decision": "HOLD",
+          "reason": "The input was 1 ms past the limit. QNX held the request and returned no route.",
+          "reason_code": "STALE_INPUT",
+          "sequence": "#183",
+          "active_age": 251,
+          "route_visible": true,
+          "orders_visible": false,
+          "evidence_visible": true,
+          "run": "square-dispatch-4f26b7cb870805aa",
+          "age_limit": "250 ms",
+          "request": "LWSQ1 square-dispatch-4f26b7cb870805aa 3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803 183 carrier outbound shipping 1 251 00000000000000000000000000000000",
+          "reply": "LWSQ1 C square-dispatch-4f26b7cb870805aa 183 HOLD STALE_INPUT 0 0 0 214",
+          "guest_ns": "214 ns",
+          "host_ns": "932200 ns",
+          "target": "QNX 8.0.0 x86_64",
+          "survey_hash": "3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803",
+          "wire_hash": "3231d8a24ec4d365f04b7ed45673026bbadcfe11ec484b495a56b4e1b98b97bc",
+          "binary_hash": "b55b7b157fa6011401c792a882d095d4c5191b10b62b4b16d4cf3c46a2b5cc62",
+          "nodes": "No waypoints returned",
+          "distance": "No route",
+          "clearance": "No route",
+          "points": [],
+          "path_visible": false,
+          "plan_role": "img",
+          "plan_label": "Dispatch E to Shipping F HOLD at 251 ms. No path returned · markers show the requested origin and destination. This plan describes the route reply.",
+          "plan_width": 696,
+          "plan_height": 256.453125,
+          "origin": [
+            39.6,
+            1.5
+          ],
+          "destination": [
+            46.3,
+            1.5
+          ],
+          "overflow": 0
+        },
+        "reopened_path": [
+          [
+            39.6,
+            1.5
+          ],
+          [
+            41.1,
+            1.5
+          ],
+          [
+            46.3,
+            1.5
+          ]
+        ],
+        "screenshot_age_ms": 250,
+        "screenshot_sha256": "c9eeb44f023df70a873826e4d2c2ad5a225b4d80431a146ca659e675dd0ff50a",
+        "returned_order": "5",
+        "trusted_actions": [
+          "openRouteCheck",
+          "authorityEvidence",
+          "agePastLimit",
+          "ageAtLimit",
+          "backToOrders"
+        ],
+        "direct_visible": true,
+        "direct_default": 250
+      },
       "film": {
         "selected": "1",
         "file_sha256": "de8e5dea1a68210ec76b326fda1b20b81db5eb3316591eb892d89c4b9f92f9d3",
@@ -648,7 +769,124 @@
           "message": "Order #1 held this receiving point at Shipping F. Its load must leave before Forklift 02 can use “Place pallet” in that shift."
         }
       },
-      "screenshot_sha256": "da41c0cc0992464ba2f8ba89e2e4dd674e1cbd22244d3409ca53ee53c28f31e4",
+      "screenshot_sha256": "d1cb5da492d548737e6a8862688749c84c83f9470fa138b1284be8e2da846484",
+      "route_check": {
+        "admitted": {
+          "decision": "ADMIT",
+          "reason": "The input was at the 250 ms limit. QNX returned a route through the gate.",
+          "reason_code": "ADMITTED",
+          "sequence": "#184",
+          "active_age": 250,
+          "route_visible": true,
+          "orders_visible": false,
+          "evidence_visible": true,
+          "run": "square-dispatch-4f26b7cb870805aa",
+          "age_limit": "250 ms",
+          "request": "LWSQ1 square-dispatch-4f26b7cb870805aa 3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803 184 carrier outbound shipping 1 250 00000000000000000000000000000000",
+          "reply": "LWSQ1 C square-dispatch-4f26b7cb870805aa 184 ADMIT ADMITTED 6.6999999999999957 0.69999999999999996 3 outbound e_turn ship 716",
+          "guest_ns": "716 ns",
+          "host_ns": "832400 ns",
+          "target": "QNX 8.0.0 x86_64",
+          "survey_hash": "3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803",
+          "wire_hash": "3231d8a24ec4d365f04b7ed45673026bbadcfe11ec484b495a56b4e1b98b97bc",
+          "binary_hash": "b55b7b157fa6011401c792a882d095d4c5191b10b62b4b16d4cf3c46a2b5cc62",
+          "nodes": "outbound → e_turn → ship",
+          "distance": "6.70 m",
+          "clearance": "0.70 m",
+          "points": [
+            [
+              39.6,
+              1.5
+            ],
+            [
+              41.1,
+              1.5
+            ],
+            [
+              46.3,
+              1.5
+            ]
+          ],
+          "path_visible": true,
+          "plan_role": "img",
+          "plan_label": "Dispatch E to Shipping F ADMIT at 250 ms. Admitted path · 3 returned waypoints · 6.70 m This plan describes the route reply.",
+          "plan_width": 338,
+          "plan_height": 125.1875,
+          "origin": [
+            39.6,
+            1.5
+          ],
+          "destination": [
+            46.3,
+            1.5
+          ],
+          "overflow": 0
+        },
+        "held": {
+          "decision": "HOLD",
+          "reason": "The input was 1 ms past the limit. QNX held the request and returned no route.",
+          "reason_code": "STALE_INPUT",
+          "sequence": "#183",
+          "active_age": 251,
+          "route_visible": true,
+          "orders_visible": false,
+          "evidence_visible": true,
+          "run": "square-dispatch-4f26b7cb870805aa",
+          "age_limit": "250 ms",
+          "request": "LWSQ1 square-dispatch-4f26b7cb870805aa 3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803 183 carrier outbound shipping 1 251 00000000000000000000000000000000",
+          "reply": "LWSQ1 C square-dispatch-4f26b7cb870805aa 183 HOLD STALE_INPUT 0 0 0 214",
+          "guest_ns": "214 ns",
+          "host_ns": "932200 ns",
+          "target": "QNX 8.0.0 x86_64",
+          "survey_hash": "3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803",
+          "wire_hash": "3231d8a24ec4d365f04b7ed45673026bbadcfe11ec484b495a56b4e1b98b97bc",
+          "binary_hash": "b55b7b157fa6011401c792a882d095d4c5191b10b62b4b16d4cf3c46a2b5cc62",
+          "nodes": "No waypoints returned",
+          "distance": "No route",
+          "clearance": "No route",
+          "points": [],
+          "path_visible": false,
+          "plan_role": "img",
+          "plan_label": "Dispatch E to Shipping F HOLD at 251 ms. No path returned · markers show the requested origin and destination. This plan describes the route reply.",
+          "plan_width": 338,
+          "plan_height": 125.1875,
+          "origin": [
+            39.6,
+            1.5
+          ],
+          "destination": [
+            46.3,
+            1.5
+          ],
+          "overflow": 0
+        },
+        "screenshot_age_ms": 251,
+        "screenshot_sha256": "f37270735485e6d3a793da9a577fd347475df2d5d886f0f02aaa5bfc1bba4673",
+        "reopened_path": [
+          [
+            39.6,
+            1.5
+          ],
+          [
+            41.1,
+            1.5
+          ],
+          [
+            46.3,
+            1.5
+          ]
+        ],
+        "returned_order": "5",
+        "trusted_actions": [
+          "openRouteCheck",
+          "authorityEvidence",
+          "agePastLimit",
+          "ageAtLimit",
+          "backToOrders"
+        ],
+        "direct_visible": true,
+        "direct_default": 250
+      },
       "film": {
         "selected": "1",
         "file_sha256": "de8e5dea1a68210ec76b326fda1b20b81db5eb3316591eb892d89c4b9f92f9d3",
@@ -760,6 +998,9 @@
       "title": "Set-down pending at export",
       "message": "The saved inventory shows no stock at this receiving point. In the running shift, check the receiver at Storage A, then choose “Place pallet” for Forklift 01."
     },
+    "returned_file_sha256": "063b4691db155be535ee09556eb05d55f2f8e33f8dcdf8f704e65f2807c8c58d",
+    "returned_file_order": "6",
+    "returned_file_source": "imported",
     "waiting": {
       "selected": "1",
       "file_sha256": "e23bab0327913ca45b401afe4260fcfd5b292243e84a1705b150a90ed3b164e5",

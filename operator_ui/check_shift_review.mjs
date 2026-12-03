@@ -8,6 +8,7 @@ import {createServer} from "node:http";
 import {tmpdir} from "node:os";
 import path from "node:path";
 import {fileURLToPath, pathToFileURL} from "node:url";
+import {gunzipSync} from "node:zlib";
 import {until, withBrowser} from "./chromium.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -33,6 +34,36 @@ const controlSource = base + "/usability/pending-handoffs/receipt.json";
 const controlBytes = await readFile(path.join(root,controlSource));
 const controls = JSON.parse(controlBytes);
 hashes[controlSource] = sha(controlBytes);
+const dispatch = "results/endurance-v2/square-dispatch";
+async function registeredSource(name) {
+  const file = dispatch + "/" + name;
+  const bytes = await readFile(path.join(root, file));
+  hashes[file] = sha(bytes);
+  return JSON.parse(name.endsWith(".gz") ? gunzipSync(bytes) : bytes);
+}
+const [report, site, wire, native] = await Promise.all([
+  "report.json", "site.json", "wire.json.gz", "native.json"
+].map(registeredSource));
+assert.equal(report.site_sha256, hashes[dispatch+"/site.json"]);
+assert.equal(native.files["wire.json.gz"], hashes[dispatch+"/wire.json.gz"]);
+const nodes = new Map(site.nodes.map(row => [row.id, row.xy_m]));
+const routeCases = {};
+for (const key of ["carrier-age-limit", "carrier-expired-survey"]) {
+  const row = report.cases.find(item => item.case === key);
+  const packet = wire.find(item => item.case === key);
+  assert.ok(row && packet, "Missing matched native route case "+key);
+  const request = packet.request.split(" ");
+  const reply = packet.command.split(" ");
+  assert.deepEqual(request.slice(0, 8), ["LWSQ1", native.run_id, report.site_sha256, String(row.seq),
+    row.vehicle, row.origin, row.destination, "1"]);
+  assert.equal(Number(request[8]), row.input_age_ms);
+  assert.deepEqual(reply.slice(0, 6), ["LWSQ1", "C", native.run_id, String(row.seq), row.decision, row.reason]);
+  assert.equal(Number(reply[8]), row.xy_m.length);
+  assert.deepEqual(reply.slice(9,-1).map(id => nodes.get(id)), row.xy_m);
+  assert.equal(Number(reply.at(-1)), row.guest_decision_ns);
+  assert.equal(packet.host_recv_ns - packet.host_send_ns, row.host_roundtrip_ns);
+  routeCases[row.input_age_ms] = {row,packet};
+}
 const receiptPath = path.join(out, "browser.json");
 const profiles = {desktop:[1440,900],phone:[390,844]};
 const literal = "Spare <b>bolts</b> & spacers";
@@ -71,8 +102,48 @@ function checkOrder(view, order, cargoLabel = order.manifest.cargo_label) {
   }
 }
 
+function checkRouteCase(view, age) {
+  const {row,packet} = routeCases[age];
+  assert.equal(view.overflow, 0);
+  assert.equal(view.active_age, age);
+  assert.equal(view.route_visible, true);
+  assert.equal(view.orders_visible, false);
+  assert.equal(view.evidence_visible, true);
+  assert.match(view.decision, new RegExp("\\b"+row.decision+"\\b", "i"));
+  assert.equal(view.reason_code, row.reason);
+  assert.match(view.reason, /limit/i);
+  assert.equal(view.sequence.match(/\d+/)?.[0], String(row.seq));
+  assert.equal(view.run, native.run_id);
+  assert.equal(view.request, packet.request);
+  assert.equal(view.reply, packet.command);
+  assert.equal(parseFloat(view.guest_ns), Number(packet.command.split(" ").at(-1)));
+  assert.equal(parseFloat(view.host_ns), packet.host_recv_ns - packet.host_send_ns);
+  assert.equal(parseFloat(view.age_limit), native.policy_max_age_ms);
+  assert.equal(view.plan_role, "img");
+  assert.ok(view.plan_label.includes(row.decision) && view.plan_label.includes(age+" ms"),
+    "The survey alternative should describe the active reply and age");
+  assert.ok(view.plan_width >= 160 && view.plan_height >= 60);
+  assert.deepEqual(view.origin, nodes.get(row.origin));
+  const station = site.stations.find(s => s.id === row.destination);
+  assert.deepEqual(view.destination, nodes.get(station.node));
+  assert.deepEqual(view.points, row.xy_m);
+  if (row.decision === "ADMIT") {
+    assert.equal(view.path_visible, true);
+    assert.ok(Math.abs(parseFloat(view.distance)-row.distance_m) < .0051);
+    assert.ok(Math.abs(parseFloat(view.clearance)-row.min_clearance_m) < .0051);
+    assert.deepEqual(view.nodes.match(/\b(?:outbound|e_turn|ship)\b/g), row.waypoints);
+  } else {
+    assert.equal(view.path_visible, false);
+    assert.match(view.nodes, /no waypoints returned/i);
+  }
+  assert.equal(view.survey_hash, report.site_sha256);
+  assert.equal(view.wire_hash, native.files["wire.json.gz"]);
+  assert.equal(view.binary_hash, native.guest_elf_sha256);
+  assert.ok(view.target.includes(native.guest_identity.release) && view.target.includes(native.guest_identity.processor));
+}
+
 async function verify(record) {
-  assert.equal(record.schema, "loadwise-shift-review-browser/2");
+  assert.equal(record.schema, "loadwise-shift-review-browser/3");
   assert.equal(record.page_sha256, sha(pageBytes));
   assert.deepEqual(record.source_sha256, hashes);
   assert.match(record.browser, /^Chrome\//);
@@ -145,6 +216,18 @@ async function verify(record) {
     assert.equal(queue.order.file_sha256, hashes[sources.occupied]);
     assert.match(queue.order.source_note, /recorded example/i);
     assert.ok(Math.abs(parseFloat(queue.order.wait) - (logs.occupied.captured_sim_s - waitingOrder.timeline.arrived_s)) < .000501);
+    const route = view.route_check;
+    checkRouteCase(route.admitted, 250);
+    checkRouteCase(route.held, 251);
+    assert.deepEqual(route.reopened_path, route.admitted.points);
+    assert.deepEqual(route.trusted_actions, ["openRouteCheck","authorityEvidence","agePastLimit","ageAtLimit","backToOrders"]);
+    assert.equal(route.returned_order, queue.order.selected);
+    assert.equal(route.direct_visible, true);
+    assert.equal(route.direct_default, 250);
+    assert.equal(route.screenshot_age_ms, name === "phone" ? 251 : 250);
+    const routeImage = await readFile(path.join(out,name+"-route.jpg"));
+    assert.equal(sha(routeImage), route.screenshot_sha256);
+    assert.ok(routeImage.length > 1000 && routeImage.readUInt16BE() === 0xffd8);
     assert.deepEqual(view.exceptions, []);
     assert.deepEqual(view.additional_http_requests, []);
     const image = await readFile(path.join(out, name+".jpg"));
@@ -166,6 +249,9 @@ async function verify(record) {
   assert.equal(uploads.pending_copy.title, "Set-down pending at export");
   assert.doesNotMatch(uploads.pending_copy.row_notes["6"], /ready to place/i);
   assert.match(uploads.pending_copy.row_notes["5"], /occupied.*#1/i);
+  assert.equal(uploads.returned_file_sha256,hashes[sources.occupied]);
+  assert.equal(uploads.returned_file_order,"6");
+  assert.equal(uploads.returned_file_source,"imported");
   assert.ok(uploads.error.trim());
   assert.deepEqual(uploads.after_error, uploads.waiting);
   checkOrder(uploads.literal, logs.film.orders[0], literal);
@@ -236,7 +322,7 @@ if (python === "--check") {
     await writeFile(custom, JSON.stringify(edited));
     await writeFile(bad, "{");
     await mkdir(out, {recursive:true});
-    const record = {schema:"loadwise-shift-review-browser/2",page_sha256:sha(pageBytes),source_sha256:hashes,
+    const record = {schema:"loadwise-shift-review-browser/3",page_sha256:sha(pageBytes),source_sha256:hashes,
       scope:"Chrome on the workstation. The phone profile emulates a 390 px touch viewport. Import tests read local files.",views:{}};
     await withBrowser(python,chrome,async ({cdp,evaluate,onEvent,exceptions,info}) => {
       record.browser = info.product;
@@ -244,7 +330,8 @@ if (python === "--check") {
       const requests = [];
       onEvent("Network.requestWillBeSent", ({request,type}) => {
         if (!/^https?:/.test(request.url)) return;
-        const pageRequest = type==="Document" && [httpUrl,httpUrl+"?example=first-delivery",httpUrl+"?example=awaiting-placement"].includes(request.url);
+        const pageRequest = type==="Document" && [httpUrl,httpUrl+"?example=first-delivery",httpUrl+"?example=awaiting-placement",
+          httpUrl+"?view=route-check"].includes(request.url);
         const favicon = request.url === new URL("/favicon.ico",httpUrl).href;
         if (request.method !== "GET" || (!pageRequest && !favicon)) requests.push(request.url);
       });
@@ -272,6 +359,30 @@ if (python === "--check") {
           advice_visible:shown('handoffAdvice'),title:shown('handoffAdvice')?el('handoffTitle').innerText:'',
           message:shown('handoffAdvice')?el('handoffMessage').innerText:''};
       })()`);
+      const routeState = () => evaluate(`(() => {
+        const el = id => document.getElementById(id);
+        const shown = id => Boolean(el(id)?.getClientRects().length);
+        const text = id => el(id).innerText.trim();
+        const point = id => ["cx","cy"].map(attr=>Number(el(id).getAttribute(attr)));
+        const plan = el("authorityPlan"), rect = plan.getBoundingClientRect();
+        const line = el("admittedPath");
+        const label = plan.getAttribute("aria-label") ||
+          (plan.getAttribute("aria-labelledby") || "").split(/\\s+/).map(id=>el(id)?.textContent || "").join(" ").trim() ||
+          plan.querySelector("title")?.textContent || "";
+        return {decision:text("authorityResult"),reason:text("authorityReason"),reason_code:text("authorityReasonCode"),sequence:text("authoritySequence"),
+          active_age:el("ageAtLimit").getAttribute("aria-pressed")==="true" ? 250 :
+            el("agePastLimit").getAttribute("aria-pressed")==="true" ? 251 : null,
+          route_visible:shown("routeCheck"),orders_visible:shown("orderReview"),evidence_visible:shown("wireReply"),
+          run:text("authorityRun"),age_limit:text("authorityAgeLimit"),request:text("wireRequest"),reply:text("wireReply"),
+          guest_ns:text("guestDecisionTime"),host_ns:text("hostRoundTrip"),target:text("authorityGuest"),
+          survey_hash:text("authoritySurveyHash"),wire_hash:text("authorityWireHash"),binary_hash:text("authorityElfHash"),
+          nodes:text("authorityNodes"),distance:text("authorityDistance"),clearance:text("authorityClearance"),
+          points:line ? Array.from(line.points,p=>[p.x,p.y]).map(p=>p.map(n=>Math.round(n*1e4)/1e4)) : [],
+          path_visible:Boolean(line && line.getClientRects().length && getComputedStyle(line).visibility!=="hidden" && line.points.length),
+          plan_role:plan.getAttribute("role"),plan_label:label,plan_width:rect.width,plan_height:rect.height,
+          origin:point("planOrigin"),destination:point("planDestination"),
+          overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth)};
+      })()`);
       async function activate(selector, touch) {
         const pt = await evaluate(`(() => {const b=document.querySelector(${JSON.stringify(selector)});
           b.focus({preventScroll:true}); b.scrollIntoView({block:'center',behavior:'instant'});
@@ -293,10 +404,10 @@ if (python === "--check") {
           "selection of order "+number,5000);
         return snapshot();
       }
-      async function open(url) {
+      async function open(url, ready = "!!document.querySelector('#shiftOrders button')") {
         await cdp("Page.navigate",{url});
-        await until(() => evaluate(`location.href===${JSON.stringify(url)} && document.readyState==='complete'
-          && !!document.querySelector('#shiftOrders button')`), "ready review at "+url,6000);
+        await until(() => evaluate(`location.href===${JSON.stringify(url)} && document.readyState==='complete' && (${ready})`),
+          "ready review at "+url,6000);
       }
       async function upload(file, expected) {
         const {root:doc} = await cdp("DOM.getDocument");
@@ -360,6 +471,42 @@ if (python === "--check") {
         view.screenshot_sha256 = sha(image);
         queue.occupied_cleared = await chooseFilter("allOrdersFilter",touch);
         queue.actions.push(...await evaluate("window.filterActions"));
+        const routeView = view.route_check = {};
+        await evaluate(`window.routeActions=[]; document.addEventListener('click', event => {
+          const clicked = event.target.closest('#openRouteCheck,#ageAtLimit,#agePastLimit,#backToOrders,#authorityEvidence > summary');
+          if (clicked && event.isTrusted) window.routeActions.push(clicked.id || clicked.parentElement.id);
+        }, true)`);
+        await activate("#openRouteCheck",touch);
+        await until(()=>evaluate("!!document.getElementById('routeCheck').getClientRects().length"), "route check opened");
+        async function captureRoute() {
+          await evaluate(touch ? "document.querySelector('.authority-console').scrollIntoView({block:'start',behavior:'instant'})" : "scrollTo(0,0)");
+          // Let Chrome finish painting the transient touch feedback before saving the selected reply.
+          if (touch) await evaluate("new Promise(done=>setTimeout(done,350))");
+          await evaluate("new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)))");
+          const image = Buffer.from((await cdp("Page.captureScreenshot",{format:"jpeg",quality:91,fromSurface:true})).data,"base64");
+          await writeFile(path.join(out,name+"-route.jpg"),image);
+          routeView.screenshot_age_ms = (await routeState()).active_age;
+          routeView.screenshot_sha256 = sha(image);
+        }
+        await activate("#authorityEvidence > summary",touch);
+        await until(()=>evaluate("document.getElementById('authorityEvidence').open"),"open archived wire evidence",5000);
+        routeView.admitted = await routeState();
+        await activate("#agePastLimit",touch);
+        await until(()=>evaluate("document.getElementById('agePastLimit').getAttribute('aria-pressed')==='true'"),"select 251 ms",5000);
+        routeView.held = await routeState();
+        if (touch) await captureRoute();
+        await activate("#ageAtLimit",touch);
+        await until(()=>evaluate("document.getElementById('ageAtLimit').getAttribute('aria-pressed')==='true'"),"return to 250 ms",5000);
+        routeView.reopened_path = (await routeState()).points;
+        if (!touch) await captureRoute();
+        await activate("#backToOrders",touch);
+        await until(()=>evaluate("!!document.getElementById('orderReview').getClientRects().length"),"return to shift",5000);
+        routeView.returned_order = (await snapshot()).selected;
+        routeView.trusted_actions = await evaluate("window.routeActions");
+        await open(url+"?view=route-check","!!document.getElementById('routeCheck')?.getClientRects().length");
+        const direct = await routeState();
+        routeView.direct_visible = direct.route_visible && !direct.orders_visible;
+        routeView.direct_default = direct.active_age;
         await open(url+"?example=first-delivery");
         view.film = await snapshot();
         view.film_order_ids = await evaluate("[...document.querySelectorAll('#shiftOrders button')].map(x=>x.dataset.order)");
@@ -372,6 +519,14 @@ if (python === "--check") {
           await upload(path.join(root,sources.occupied),"document.querySelectorAll('#shiftOrders button').length===6 && document.getElementById('shiftSource').value==='imported'");
           await chooseOrder(6,true);
           imports.pending_copy = await queueState();
+          await activate("#openRouteCheck",true);
+          await until(()=>evaluate("!!document.getElementById('routeCheck').getClientRects().length"),"route check from imported log",5000);
+          await activate("#backToOrders",true);
+          await until(()=>evaluate("!!document.getElementById('orderReview').getClientRects().length"),"restore imported shift",5000);
+          const restored = await snapshot();
+          imports.returned_file_sha256 = restored.file_sha256;
+          imports.returned_file_order = restored.selected;
+          imports.returned_file_source = await evaluate("document.getElementById('shiftSource').value");
           await upload(path.join(root,sources.waiting),`document.getElementById('sourceHash').textContent===${JSON.stringify(hashes[sources.waiting])} && document.getElementById('orderPhase').textContent.trim()==='Awaiting placement'`);
           imports.waiting = await snapshot();
           imports.waiting_queue = await queueState();
@@ -407,4 +562,4 @@ if (python === "--check") {
     await rmdir(temp);
   }
 }
-console.log("PASS shift review: pending handoffs, occupied receiver, route replies, comparison, local imports and recovery");
+console.log("PASS shift review: native 250/251 ms route check, pending handoffs, occupied receiver, local imports and recovery");

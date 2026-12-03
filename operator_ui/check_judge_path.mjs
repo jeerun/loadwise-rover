@@ -73,6 +73,7 @@ async function verify(receipt) {
     assert.ok(view.evidence.reachable);
     assert.ok(view.proof.items > 10 && view.proof.records > 10 && view.proof.evidence_open);
     assert.equal(view.proof.routes_study, "Fleet-Orders.html");
+    assert.equal(view.proof.route_check, "Shift-Review.html?view=route-check");
     assert.deepEqual([view.proof.home_text, view.proof.home_href], ["Factory control room", "Fleet-Orders.html"]);
     assert.ok(view.returned, "The QNX proof leads back to the control room");
     assert.deepEqual(view.exceptions, []);
@@ -198,9 +199,16 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions}) => {
       records: document.querySelectorAll("code[data-source]").length,
       evidence_open: document.querySelector("#item-factory-routes details.evidence").open,
       routes_study: document.querySelector("#item-factory-routes a.replay").getAttribute("href"),
+      route_check: document.getElementById("freshness-check").getAttribute("href"),
       home_text: document.getElementById("fleet-link").innerText.trim(), home_href: document.getElementById("fleet-link").getAttribute("href")})`);
     await collect();
     view.overflow = await evaluate("document.documentElement.scrollWidth > innerWidth + 1");
+    await press("#freshness-check");
+    await until(() => evaluate("document.getElementById('routeCheck')?.dataset.decision === 'ADMIT'").catch(() => false), name + " matched route replies");
+    await press("#agePastLimit");
+    await until(() => evaluate("document.getElementById('routeCheck').dataset.decision === 'HOLD'"), name + " held stale request");
+    await cdp("Runtime.evaluate", {expression:"history.back()"});
+    await until(() => evaluate("!!document.getElementById('freshness-check')").catch(() => false), name + " return to QNX proof");
     await press("#fleet-link");
     await ready();
     view.returned = (await evaluate("location.pathname")).endsWith("/submission/Fleet-Orders.html");
