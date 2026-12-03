@@ -25,35 +25,38 @@ DISPATCH_MAP_LINK = "Pallet-Fleet edition (the map this loader opens)"
 # builds of different systems encode the same bytes differently, so the stage never compresses: it
 # reuses this committed encoding, as scripts/judge_shared_pages.py does for the secondary pages.
 REGISTERED = ROOT / "operator_ui/static/shared_pages/Fleet-Orders-extension.bin"
+REGISTERED_EDITS = ROOT / "operator_ui/static/shared_pages/Fleet-Orders-edits.bin"
 REFRESH = "python -m scripts.stage_judge_site --register-shared-pages"
 
 
-def registered_extension(extension):
-    """Return the committed gzip member, only if it inflates to exactly these extension bytes."""
-    if not REGISTERED.is_file():
-        raise ValueError("Register the delivery extension encoding with " + REFRESH)
-    stored = REGISTERED.read_bytes()
+def registered_extension(extension, *, path=None):
+    """Return the committed gzip member only if it inflates to the expected bytes."""
+    path = REGISTERED if path is None else path
+    if not path.is_file():
+        raise ValueError(f"Register {path.name} with {REFRESH}")
+    stored = path.read_bytes()
     # One canonical member: no name, comment or extra field, zero time and an unknown-system byte.
     decoder = zlib.decompressobj(16 + zlib.MAX_WBITS)
     observed = decoder.decompress(stored, len(extension) + 1)
     if (stored[:4] != b"\x1f\x8b\x08\x00" or stored[4:8] != bytes(4) or stored[9:10] != b"\xff"
             or not decoder.eof or decoder.unconsumed_tail or decoder.unused_data or observed != extension):
-        raise ValueError("The delivery extension changed; refresh its registered encoding with " + REFRESH)
+        raise ValueError(f"The content of {path.name} changed; refresh its registered encoding with {REFRESH}")
     return stored
 
 
-def register_extension(extension):
-    """Commit an encoding once after the extension changes; an encoding of the same bytes is kept."""
+def register_extension(extension, *, path=None):
+    """Preserve an existing encoding when its decoded content is unchanged."""
+    path = REGISTERED if path is None else path
     try:
-        return registered_extension(extension)
+        return registered_extension(extension, path=path)
     except ValueError:
         pass
     zipped = gzip.compress(extension, compresslevel=9, mtime=0)
     zipped = zipped[:9] + b"\xff" + zipped[10:]
-    REGISTERED.parent.mkdir(parents=True, exist_ok=True)
-    REGISTERED.write_bytes(zipped)
-    print(f"{REGISTERED.name} {len(zipped)} B {hashlib.sha256(zipped).hexdigest()}")
-    return registered_extension(extension)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(zipped)
+    print(f"{path.name} {len(zipped)} B {hashlib.sha256(zipped).hexdigest()}")
+    return registered_extension(extension, path=path)
 
 
 def compact_page(base, application, edits=None, *, register=False):
@@ -89,15 +92,20 @@ def compact_page(base, application, edits=None, *, register=False):
             raise ValueError("Dispatch application is incompatible with its signed pallet map")
         instruction = b"-"
         map_link = DISPATCH_MAP_LINK
+    # A JSON string containing registered gzip/base64 is safe inside the HTML
+    # data block even when replacement code itself contains a closing script tag.
+    packed_edits = b"[]"
+    if edits:
+        edits_json = json.dumps(list(edits.items()), separators=(",", ":")).encode()
+        edits_member = (register_extension if register else registered_extension)(edits_json, path=REGISTERED_EDITS)
+        packed_edits = b'"gz.' + base64.b64encode(edits_member) + b'"'
     values = {
         b"@BASE_SHA@": signed_hash,
         b"@BASE_BYTES@": signed_bytes,
         b"@MAP_LINK@": map_link.encode("utf-8"),
         b"@APP_SHA@": hashlib.sha256(application).hexdigest().encode("ascii"),
         b"@EXTENSION@": instruction,
-        # Substitute this last so replacement code can contain template markers. A script
-        # data block is raw text in HTML: escape every '<', including in closing tags.
-        b"@MAP_EDITS@": json.dumps(list((edits or {}).items()), separators=(",", ":")).replace("<", "\\u003c").encode(),
+        b"@MAP_EDITS@": packed_edits,
     }
     wrapper = TEMPLATE.read_text(encoding="utf-8").encode("utf-8")
     for key, value in values.items():

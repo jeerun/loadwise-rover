@@ -631,10 +631,19 @@ def expanded_assets(archive,prefix=""):
         if b"Fleet-Orders-extension.bin" in archive.read(prefix+"scripts/judge_fleet_orders.py"):
             # The committed gzip encoding the stage reuses on every Python and zlib build.
             studio_code+=("operator_ui/static/shared_pages/Fleet-Orders-extension.bin",)
+        if b"Fleet-Orders-edits.bin" in archive.read(prefix+"scripts/judge_fleet_orders.py"):
+            studio_code+=("operator_ui/static/shared_pages/Fleet-Orders-edits.bin","operator_ui/static/fleet_orders_online-inline.html")
         if b"factory_entry.html" in archive.read(prefix+"scripts/stage_judge_site.py"):
             studio_code+=("operator_ui/static/factory_entry.html",)
         if b"fleet_shift_log.js" in archive.read(prefix+"operator_ui/export_fleet_orders.py"):
             studio_code+=("operator_ui/static/fleet_shift_log.js",)
+        if b"fleet_motion_monitor.js" in archive.read(prefix+"operator_ui/export_fleet_orders.py"):
+            studio_code+=("operator_ui/static/fleet_motion_monitor.js", "operator_ui/static/fleet_command_feed.js",
+                          "operator_ui/static/fleet_map_navigation.js", "operator_ui/static/fleet_control_room.js",
+                          "operator_ui/static/fleet_control_room.css", "operator_ui/check_map_navigation.mjs",
+                          "operator_ui/check_map_workspace.mjs")
+            studio_code+=tuple("results/endurance-review/factory-square/usability/telemetry/"+name
+                               for name in ("browser.json", "desktop.jpg", "phone.jpg"))
         if b"factory_controls.js" in archive.read(prefix+"operator_ui/export_fleet_orders.py"):
             studio_code+=("operator_ui/factory_shelf_catalog.py", "operator_ui/factory_conveyor_control.py",
                           "operator_ui/workcell_photos.py", "operator_ui/static/workcell_surfaces.jpg",

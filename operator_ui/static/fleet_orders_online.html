@@ -62,7 +62,14 @@
     }
     let base = withoutEdgeDetector(decoder.decode(await new Blob(parts).arrayBuffer()));
     if (await digest(encoder.encode(base)) !== hashes.baseSha256) throw Error("Base map mismatch");
-    const edits = JSON.parse(document.getElementById("fleetMapEdits").textContent);
+    const packed = JSON.parse(document.getElementById("fleetMapEdits").textContent);
+    let edits = packed;
+    if (typeof packed === "string" && packed.startsWith("gz.")) {
+      const member = Uint8Array.from(atob(packed.slice(3)), ch => ch.charCodeAt(0));
+      const data = new Blob([member]).stream().pipeThrough(new DecompressionStream("gzip"));
+      edits = JSON.parse(decoder.decode(await new Response(data).arrayBuffer()));
+    }
+    if (!Array.isArray(edits)) throw Error("Unknown map edit format");
     for (const [before,after] of edits) {
       const start = base.indexOf(before);
       if (start < 0 || start !== base.lastIndexOf(before)) throw Error("Unknown rack map attachment");

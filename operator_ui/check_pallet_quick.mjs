@@ -95,6 +95,13 @@ function mapEditsText(transport) {
     assert.ok(!Object.hasOwn(transport, "map_edits_base64"), "Conflicting map edit encodings");
     assert.equal(typeof transport.map_edits_json, "string");
     assert.ok(!transport.map_edits_json.includes("<"), "Unescaped map edit data");
+    const packed = JSON.parse(transport.map_edits_json);
+    if (typeof packed === "string") {
+      assert.ok(packed.startsWith("gz."), "Unrecognized map edit encoding");
+      const member = Buffer.from(packed.slice(3), "base64");
+      assert.equal(member.toString("base64"), packed.slice(3), "Noncanonical map edit member");
+      return new TextDecoder("utf-8", {fatal:true}).decode(gunzipSync(member));
+    }
     return transport.map_edits_json;
   }
   const encoded = transport.map_edits_base64;
@@ -352,7 +359,9 @@ async function verify(record) {
         release ? "The recorded base, hooks and controls must reproduce the published map"
           : "The recorded base, hooks and controls must reproduce the entire current map");
       // The November archive served an earlier loader. Rebuild its recorded bytes using that template.
-      const templateFile = release?.id === "archive-20261127" ? "operator_ui/static/fleet_orders_online-20261127.html" : "operator_ui/static/fleet_orders_online.html";
+      let templateFile = "operator_ui/static/fleet_orders_online.html";
+      if (release?.id === "archive-20261127") templateFile = "operator_ui/static/fleet_orders_online-20261127.html";
+      else if (transport.map_edits_json?.startsWith("[")) templateFile = "operator_ui/static/fleet_orders_online-inline.html";
       const template = (await readFile(source(templateFile), "utf8")).replaceAll("\r\n","\n");
       if (transport.gzip_base64) assert.deepEqual(gunzipSync(Buffer.from(transport.gzip_base64,"base64")),extension);
       const encoded = transport.gzip_base64 ? "gz." + transport.gzip_base64 : extension.toString("base64");

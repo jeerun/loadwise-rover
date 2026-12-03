@@ -1,4 +1,5 @@
 """The public delivery loader carries one committed gzip encoding, never a build-time compression."""
+import base64
 import gzip
 import json
 from pathlib import Path
@@ -26,6 +27,10 @@ class RegisteredExtension(unittest.TestCase):
         patch = mock.patch.object(judge_fleet_orders, "REGISTERED", self.stored)
         patch.start()
         self.addCleanup(patch.stop)
+        self.edits = Path(folder.name) / "Fleet-Orders-edits.bin"
+        edits_patch = mock.patch.object(judge_fleet_orders, "REGISTERED_EDITS", self.edits)
+        edits_patch.start()
+        self.addCleanup(edits_patch.stop)
 
     def test_stage_reuses_the_committed_bytes_of_any_encoder(self):
         # Two different encodings of the same bytes stand in for zlib and zlib-ng.
@@ -64,18 +69,27 @@ class RegisteredExtension(unittest.TestCase):
         self.assertEqual(fresh[9], 0xFF)
         self.assertEqual(gzip.decompress(fresh), self.extension)
 
-    def test_inline_map_edits_round_trip_without_ending_the_data_block(self):
+    def test_registered_edits_round_trip_without_ending_the_data_block(self):
         base = b'<body>sample rack</body>'
         replacement = 'rack </ScRiPt><b>$&</b>\n@EXTENSION@ \u2014 \U0001f69a'
         edits = {"sample rack": replacement}
         page = b'<body>' + replacement.encode() + self.extension + b'</body>'
         self.stored.write_bytes(canonical(self.extension, 9))
-        wrapper = judge_fleet_orders.compact_page(base, page, edits)
+        with self.assertRaisesRegex(ValueError, "Fleet-Orders-edits.bin"):
+            judge_fleet_orders.compact_page(base, page, edits)
+        with mock.patch("builtins.print"):
+            wrapper = judge_fleet_orders.compact_page(base, page, edits, register=True)
+        self.assertEqual(wrapper, judge_fleet_orders.compact_page(base, page, edits))
         block = re.search(rb'<script id="fleetMapEdits" type="application/json">([^<]*)</script>', wrapper)
         self.assertIsNotNone(block)
-        self.assertEqual(json.loads(block[1]), [["sample rack", replacement]])
-        self.assertIn(b'\\u003c/ScRiPt', block[1])
+        packed = json.loads(block[1])
+        self.assertTrue(packed.startswith("gz."))
+        self.assertEqual(base64.b64decode(packed[3:], validate=True), self.edits.read_bytes())
+        self.assertEqual(json.loads(gzip.decompress(self.edits.read_bytes())), [["sample rack", replacement]])
         self.assertNotIn(replacement.encode(), wrapper)
+        self.edits.write_bytes(canonical(b"wrong edits", 9))
+        with self.assertRaisesRegex(ValueError, "changed"):
+            judge_fleet_orders.compact_page(base, page, edits)
 
     def test_dispatch_loader_reads_an_empty_edits_array(self):
         dispatch = b'<body>dispatch</body>'
