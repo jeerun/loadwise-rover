@@ -12580,6 +12580,7 @@ window.installFleetCameraDock = function installFleetCameraDock() {
     const status = $("deliveryHandoffStatus");
     const deskPosition = document.createComment("Load handoffs in the delivery desk");
     status.before(deskPosition);
+    const drawing = $("drawing");
     const monitor = $("motionMonitor"), monitorTitle = monitor.querySelector(":scope > summary");
     const monitorLabel = monitorTitle.getAttribute("aria-label");
     const badge = document.createElement("span");
@@ -12606,8 +12607,10 @@ window.installFleetCameraDock = function installFleetCameraDock() {
       const focused = section.contains(document.activeElement) ? document.activeElement : null;
       if (showInMonitor && section.parentElement !== queue) queue.append(section);
       if (!showInMonitor && section.parentElement === queue) deskPosition.after(section);
-      if ((immersive || showInMonitor) && status.parentElement !== monitor) queue.before(status);
-      if (!immersive && !showInMonitor && status.parentElement === monitor) deskPosition.after(status);
+      // Both disclosures can close while a vehicle arrives. Keep its live region
+      // outside the disclosures and outside the camera's inert map layers.
+      if ((immersive || showInMonitor) && status.parentElement !== drawing) drawing.append(status);
+      if (!immersive && !showInMonitor && status.parentElement === drawing) deskPosition.after(status);
       if (focused && document.activeElement !== focused && !focused.closest("[inert]")) focused.focus({preventScroll:true});
     }
     queue.addEventListener("toggle", positionHandoffs);
@@ -12700,12 +12703,13 @@ window.installFleetCameraDock = function installFleetCameraDock() {
       queue.hidden = badge.hidden = !active.size;
       if (!active.size && !immersive && queue.open) queue.open = false;
       if (active.size) {
-        if (badge.textContent !== countText) badge.textContent = countText;
+        const badgeText = statuses.length === 1 ? statuses[0] : counts.ready + "/" + active.size + " ready";
+        if (badge.textContent !== badgeText) badge.textContent = badgeText;
         if (queueTitle.textContent !== countText) queueTitle.textContent = countText;
         const stateText = statuses.join(" · ");
         if (queueState.textContent !== stateText) queueState.textContent = stateText;
       }
-      const label = active.size ? monitorLabel + ", " + countText : monitorLabel;
+      const label = active.size ? [monitorLabel, countText, ...statuses].join(", ") : monitorLabel;
       if (monitorTitle.getAttribute("aria-label") !== label) monitorTitle.setAttribute("aria-label", label);
       if (transitions.length) status.textContent = transitions.join(" ");
       else if (!state.history.length && status.textContent) status.textContent = "";
