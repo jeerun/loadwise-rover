@@ -32,4 +32,15 @@ for (const route of report.cases) {
   assert.equal(match({...order, route_evidence:{...route, guest_decision_ns:route.guest_decision_ns + 1}},
     wire.request, wire.command), false, "Guest timing differs");
 }
-console.log("PASS " + journal.length + " recorded QNX exchanges and cross-order, wrong-run, missing-packet and timing rejection");
+const presenter = JSON.parse(await readFile(within("../square-dispatch-live/receipt.json"), "utf8"));
+for (const trial of presenter.cases) {
+  const reply = trial.result;
+  assert.equal(trial.http, 200);
+  assert.equal(reply.mode, "LIVE_QNX");
+  const order = {run_id:reply.run_id, seq:reply.seq, decision:reply.decision, from:reply.origin_station,
+    to:reply.destination, route_evidence:reply};
+  assert.equal(matches(order, reply.request, reply.reply, reply.vehicle, stations, report.site_sha256), true);
+  assert.equal(matches(order, reply.request, journal[reply.seq - 1].command, reply.vehicle, stations, report.site_sha256), false);
+}
+console.log("PASS " + journal.length + " recorded QNX exchanges, " + presenter.cases.length +
+  " archived presenter replies and cross-order, wrong-run, missing-packet and timing rejection");

@@ -5,15 +5,38 @@ import {createHash} from "node:crypto";
 import {mkdir, readFile, writeFile} from "node:fs/promises";
 import {join, resolve} from "node:path";
 import {fileURLToPath, pathToFileURL} from "node:url";
+import {gunzipSync} from "node:zlib";
 import {until, withBrowser} from "./chromium.mjs";
 
 const [python, chrome, entry = "submission/Fleet-Orders.html", photoDirectory] = process.argv.slice(2);
 const sha = bytes => createHash("sha256").update(bytes).digest("hex");
 const telemetryDir = "results/endurance-review/factory-square/usability/telemetry";
 const routeFile = "results/endurance-v2/square-dispatch/report.json";
+const corpus = JSON.parse(await readFile(routeFile, "utf8"));
+const wire = JSON.parse(gunzipSync(await readFile("results/endurance-v2/square-dispatch/wire.json.gz")));
+const timingKeys = ["guest_decision_ns", "host_roundtrip_ns"];
+const routeKeys = ["required_margin_m", "min_clearance_m", "distance_m"];
+
+function verifyReply(observed, order, kind) {
+  const row = corpus.cases.find(r => r.seq === order.seq);
+  assert.ok(row && corpus.mode === "QNX", "Missing native route record");
+  const packet = wire.find(exchange => exchange.case === row.case);
+  assert.ok(packet, "Missing native wire exchange");
+  assert.deepEqual([observed.vehicle, observed.order, observed.authority, observed.seq, observed.run,
+    observed.decision, observed.reason], [order.vehicle, order.order, "RECORDED_QNX", row.seq,
+    corpus.run_id, row.decision, row.reason]);
+  assert.deepEqual([kind, order.from, order.to, order.mode, order.run_id, order.decision],
+    [row.vehicle, row.origin_station, row.destination, "RECORDED_QNX", corpus.run_id, row.decision]);
+  assert.deepEqual([observed.request, observed.reply], [packet.request, packet.command]);
+  const keys = row.decision === "HOLD" ? ["required_margin_m", ...timingKeys] : [...routeKeys, ...timingKeys];
+  for (const key of keys) assert.equal(observed.fields[key], row[key], "Wrong native " + key);
+  if (row.decision === "HOLD") {
+    assert.ok(!("distance_m" in observed.fields) && !("min_clearance_m" in observed.fields),
+      "A denied route has no traversed geometry");
+  }
+}
 async function verifyPhotos(directory, application) {
   const saved = JSON.parse(await readFile(join(directory, "browser.json"), "utf8"));
-  const corpus = JSON.parse(await readFile(routeFile, "utf8"));
   assert.equal(saved.schema, "loadwise-map-telemetry/1");
   assert.equal(saved.application_sha256, sha(await readFile(application)));
   assert.equal(corpus.mode, "QNX");
@@ -34,11 +57,26 @@ async function verifyPhotos(directory, application) {
     assert.ok(Number.isInteger(v.trace_points) && v.trace_points >= 5 && v.eta_s > 0);
     assert.ok(Math.abs(v.scheduled_arrival_s - v.sample_time_s - v.eta_s) < 1e-6);
     assert.equal(v.eta_readout, v.eta_s.toFixed(1) + " s");
+    const task = v.concurrent;
+    assert.equal(task.file, view + "-orders.jpg");
+    assert.equal(task.sha256, sha(await readFile(join(directory, task.file))));
+    assert.equal(task.scope, "fleet");
+    assert.deepEqual(task.orders.map(o => [o.order,o.vehicle,o.to,o.placed_at == null]),
+      [[1,"forklift","shipping",true],[2,"forklift-2","packing",true]]);
+    assert.deepEqual(task.fleet_orders,[2,1]);
+    task.replies.forEach((reply,i) => verifyReply(reply,task.orders[i],"forklift"));
+    assert.deepEqual(task.replies.map(r=>r.order), [1,2]);
+    assert.ok(task.orders[0].requested_at <= task.orders[1].requested_at &&
+      task.orders.every(o => o.arrived_at == null), "The two orders did not overlap before arrival");
+    if (view === "desktop") {
+      verifyReply(v.refusal.reply,v.refusal.order,"forklift");
+      assert.deepEqual([v.refusal.reply.decision,v.refusal.reply.reason],["HOLD","INCOMPATIBLE"]);
+    }
   }
 }
 if (python === "--check") {
   await verifyPhotos(chrome || telemetryDir, "submission/Fleet-Orders.html");
-  console.log("PASS saved desktop and phone map telemetry, browser ETA arithmetic and native QNX command identities");
+  console.log("PASS saved desktop and phone telemetry, concurrent selected orders, exact native route measures and request/reply packets");
   process.exit(0);
 }
 assert.ok(python && chrome, "PYTHON CHROME [MAP_FILE_OR_LOOPBACK_URL] [OFFLINE_SCREENSHOT_DIR]");
@@ -72,7 +110,12 @@ function motionState() {
   return {open:panel.open, vehicle:d.vehicle, order:number(d.order), time:number(d.time), eta:number(d.eta),
     window:number(d.windowS), start:number(d.windowStart), scale:number(d.scaleS), selected:fleet.selected,
     now:fleet.time_s, paused:fleet.paused, end:actor.end_s, actualEta:actor.eta_remaining_s,
-    label:panel.querySelector(".motionReadout").textContent.trim(), latest:fleet.history.at(-1),
+    label:panel.querySelector(".motionReadout").textContent.trim(),
+    readingVisible:panel.querySelector(".motionReadout").checkVisibility({visibilityProperty:true}),
+    phase:d.phase, phaseLabel:panel.querySelector(".motionPhase")?.textContent,
+    routeLabel:panel.querySelector(".motionRoute")?.textContent, scope:feed.dataset.scope,
+    connection:feed.querySelector(".commandFeedConnection").textContent,
+    latest:fleet.history.at(-1),
     command:feed.querySelector("summary").innerText, run:feed.querySelector("details[open] .commandFeedRun")?.innerText,
     marker:[number(marker.getAttribute("cx")), number(marker.getAttribute("cy"))],
     area:fill && [fill.x, fill.x + fill.width],
@@ -145,7 +188,7 @@ await withBrowser(python, chrome, async ({cdp, evaluate, exceptions, info}) => {
     const el = id.startsWith("#") ? document.querySelector(id) : document.getElementById(id);
     if (scroll) el.scrollIntoView({block:"center", behavior:"instant"});
     const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
-    return {x, y, usable:!el.disabled && r.width > 0 && r.height > 0 && x >= 0 && y >= 0 &&
+    return {x, y, hit:document.elementFromPoint(x,y)?.outerHTML.slice(0,90), usable:!el.disabled && r.width > 0 && r.height > 0 && x >= 0 && y >= 0 &&
       x < innerWidth && y < innerHeight && el.contains(document.elementFromPoint(x, y))};
   }
   for (const [width, height] of [[1440, 900], [390, 844], [320, 700]]) {
@@ -171,13 +214,62 @@ await withBrowser(python, chrome, async ({cdp, evaluate, exceptions, info}) => {
     async function activate(id, scroll = true) {
       if (!touch) await focusWithTab(id);
       const p = await point(id, touch && scroll);
-      assert.ok(p.usable, width + "px: obstructed " + id);
+      assert.ok(p.usable, width + "px: obstructed " + id + " " + JSON.stringify(p));
       if (!touch) return key("Enter", 13);
       await cdp("Input.dispatchTouchEvent", {type:"touchStart", touchPoints:[{x:p.x, y:p.y}]});
       await cdp("Input.dispatchTouchEvent", {type:"touchEnd", touchPoints:[]});
     }
+    async function choose(id, value) {
+      const values = await evaluate(`Array.from(document.getElementById(${JSON.stringify(id)}).options)
+        .filter(o=>!o.disabled).map(o=>o.value)`);
+      assert.ok(values.includes(value), "Missing select option " + value);
+      if (await evaluate(`document.getElementById(${JSON.stringify(id)}).value`) === value) return;
+      await evaluate(`document.getElementById(${JSON.stringify(id)}).focus()`);
+      await key("Home",36);
+      for (let i=0;i<values.indexOf(value);i++) await key("ArrowDown",40);
+      assert.equal(await evaluate(`document.getElementById(${JSON.stringify(id)}).value`), value);
+    }
+    async function openReplies() {
+      if (!await evaluate("document.querySelector('.commandFeedHistory').open")) {
+        await pressAt("#motionMonitor .commandFeedToggle");
+      }
+    }
+    async function scope(value) {
+      await openReplies();
+      const selector = `#motionMonitor [data-command-scope="${value}"]`;
+      await pressAt(selector);
+      await until(async () => (await motion()).scope === value, "QNX " + value + " view");
+      assert.equal(await evaluate(`document.querySelector(${JSON.stringify(selector)}).getAttribute('aria-pressed')`), "true");
+    }
+    async function selectedReply(order) {
+      await openReplies();
+      const row = `#motionMonitor li.commandFeedEntry[data-order="${order.order}"]`;
+      await until(() => evaluate(`document.querySelector('.commandFeedList').children.length===1 &&
+        !!document.querySelector(${JSON.stringify(row)})`), "one reply for selected order");
+      const native = row + " .nativeExchange";
+      if (!await evaluate(`document.querySelector(${JSON.stringify(native)}).open`)) await pressAt(native + " > summary");
+      const observed = await until(() => evaluate(`(() => {
+        const li=document.querySelector(${JSON.stringify(row)}), data=li.dataset;
+        const request=li.querySelector('pre[data-wire=request]')?.textContent;
+        const reply=li.querySelector('pre[data-wire=reply]')?.textContent;
+        if (!request || !reply) return null;
+        return {vehicle:data.vehicle,order:Number(data.order),authority:data.authority,seq:Number(data.seq),
+          run:li.querySelector('.commandFeedRun').textContent,decision:data.decision,
+          reason:li.querySelector('.commandFeedCode').textContent,
+          fields:Object.fromEntries(Array.from(li.querySelectorAll('dd[data-route-field]'),
+            f=>[f.dataset.routeField,Number(f.dataset.value)])),request,reply};
+      })()`), "raw native request and reply");
+      verifyReply(observed,order,"forklift");
+      assert.equal((await motion()).scope, "selected");
+      return observed;
+    }
+    const orderRows = () => evaluate(`squareFleetInspection().history.map(
+      ({order,vehicle,from,to,mode,run_id,seq,decision,requested_at,arrived_at,placed_at})=>
+        ({order,vehicle,from,to,mode,run_id,seq,decision,requested_at,arrived_at,placed_at}))`);
+    const fleetOrderIds = () => evaluate("Array.from(document.querySelectorAll('.commandFeedList > li'), li=>Number(li.dataset.order))");
     const idle = await motion();
     assert.ok(idle.open && idle.vehicle === idle.selected && idle.actualEta === null);
+    assert.equal(idle.scope, "selected");
     checkEmptyChart(idle);
     assert.match(idle.label, /—/);
     await activate("deliverySend");
@@ -304,6 +396,15 @@ await withBrowser(python, chrome, async ({cdp, evaluate, exceptions, info}) => {
       assert.equal(arrived.time, arrived.latest.arrived_at, "Zero ETA must be stamped at the actual browser arrival");
       assert.equal(arrived.label, "0.0 s");
       assert.ok(arrived.latest.placed_at == null, "Vehicle arrival must precede operator unloading");
+      assert.equal(arrived.phase, "awaiting-unload");
+      assert.match(arrived.phaseLabel, /waiting to unload|awaiting unload/i);
+      assert.equal(arrived.readingVisible,false,"Finished ETA must give way to delivery progress");
+      await pressAt("#deliveryPlace");
+      const placing = await until(async () => {const r=await motion(); return r.phase==="placing" && r;}, "started placement");
+      assert.ok(placing.latest.placement_started_at>=placing.latest.arrived_at && placing.latest.placed_at==null);
+      const placed = await until(async () => {const r=await motion(); return r.phase==="placed" && r;}, "completed placement");
+      assert.ok(placed.latest.placed_at>placed.latest.placement_started_at);
+      assert.match(placed.phaseLabel,/placed/i);
     }
     await pressAt("#fleetRoster [data-fleet-vehicle='scout']");
     const other = await until(async () => {const r = await motion(); return r.vehicle === "scout" && r;}, "selected stationary Scout");
@@ -311,13 +412,73 @@ await withBrowser(python, chrome, async ({cdp, evaluate, exceptions, info}) => {
     assert.equal(other.order, null);
     assert.equal(other.points.length, 0, "New selection retained a moving forklift trace");
     assert.match(other.label, /—/);
-    assert.ok(other.command.includes(String(travelling.latest.seq)), "Fleet-wide QNX feed lost the most recent order");
+    assert.equal(other.scope, "selected");
+    assert.ok(!other.command.includes("#"+travelling.latest.seq), "Unassigned Scout inherited a forklift decision");
+    await scope("fleet");
+    assert.ok((await motion()).command.includes("#"+travelling.latest.seq), "Whole factory lost its latest order");
     await pressAt("#fleetReset");
     const cleared = await until(async () => {const r = await motion(); return !r.latest && !r.paused && r.vehicle === r.selected && r;}, "cleared shift");
     assert.equal(cleared.order, null);
     checkEmptyChart(cleared);
     assert.equal(cleared.points.length, 0);
-    assert.match(cleared.command, /no decisions yet/i, "Old shift commands survived a reset");
+    assert.equal(cleared.scope, "selected");
+    assert.ok(!cleared.command.includes("#") && !(await fleetOrderIds()).length, "Old shift commands survived a reset");
+
+    await activate("deliverySend");
+    await until(() => evaluate("squareFleetInspection().history.length===1"),"first concurrent order");
+    await choose("deliveryTo","packing");
+    await activate("deliverySend");
+    await until(() => evaluate("squareFleetInspection().history.length===2"),"second concurrent order");
+    await pressAt("#fleetPause");
+    const orders = await orderRows();
+    assert.deepEqual(orders.map(o=>[o.vehicle,o.from,o.to,o.arrived_at==null]),
+      [["forklift","packing","shipping",true],["forklift-2","storage","packing",true]]);
+    const replies = [];
+    for (const order of orders) {
+      await pressAt(`#fleetRoster [data-fleet-vehicle="${order.vehicle}"]`);
+      const active = await until(async () => {const r=await motion();return r.order===order.order && r.vehicle===order.vehicle && r;},
+        "selected " + order.vehicle);
+      assert.ok(active.routeLabel.includes("Order "+order.order));
+      assert.match(active.routeLabel,new RegExp(order.from + ".*" + order.to, "i"));
+      replies.push(await selectedReply(order));
+    }
+    await scope("fleet");
+    assert.deepEqual(await fleetOrderIds(),[2,1],"Full fleet view must retain both replies in descending order");
+    if (proof && width!==320) {
+      const view = touch ? "phone" : "desktop", file = view + "-orders.jpg";
+      await evaluate(`(() => {const panel=document.getElementById("motionMonitor");
+        panel.querySelector(".commandFeedList").scrollTop=0;panel.scrollIntoView({block:"center",behavior:"instant"});})()`);
+      const frame = Buffer.from((await cdp("Page.captureScreenshot",{format:"jpeg",quality:92})).data,"base64");
+      photos.set(file,frame);
+      proof.views[view].concurrent = {file,sha256:sha(frame),scope:(await motion()).scope,
+        orders,replies,fleet_orders:await fleetOrderIds()};
+    }
+    await scope("selected");
+    await pressAt("#fleetReset");
+    if (!touch) {
+      await pressAt("#deliveryAdvanced > summary");
+      await choose("fleetVehicle","forklift");
+      await choose("fleetCargo","travel");
+      await choose("fleetDestination","service");
+      await pressAt("#fleetAssign");
+      const denied = await until(async () => {const r=await motion(); return r.phase==="held" && r.latest?.decision==="HOLD" && r;},
+        "actual recorded forklift refusal");
+      checkEmptyChart(denied);
+      const refusal = await selectedReply(denied.latest);
+      assert.deepEqual([refusal.seq,refusal.reason],[95,"INCOMPATIBLE"]);
+      // Simulate a disconnected presenter: there is no native reply to record or display.
+      await evaluate("window.squarePresenterRoute = () => new Promise(resolve => {window.testDisconnect = () => resolve(null);})");
+      await choose("fleetDestination","shipping");
+      await pressAt("#fleetAssign");
+      const pending = await until(async () => {const r = await motion(); return r.phase==="requesting" && r;}, "request pending");
+      assert.ok(pending.order==null && !(await fleetOrderIds()).length);
+      await evaluate("testDisconnect()");
+      const missing = await until(async () => {const r = await motion(); return r.phase==="unavailable" && r;}, "unavailable presenter");
+      assert.ok(missing.order==null && !(await fleetOrderIds()).length);
+      assert.equal((await orderRows()).length,1,"A disconnected presenter cannot create a QNX decision");
+      await evaluate("delete window.testDisconnect; delete window.squarePresenterRoute");
+      if(proof) proof.views.desktop.refusal={order:denied.latest,reply:refusal};
+    }
     console.log("PASS", width + "x" + height, touch ? "touch emulation" : "keyboard", JSON.stringify({
       assignment:before.assignments[0], map:[before.width, before.height], expanded:[large.width, large.height],
       restore_scroll_delta:restored.top - topAtExpand, tour_target:target, trace_points:travelling.points.length,
