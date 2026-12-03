@@ -75,7 +75,14 @@ def operator_map_edits():
       evidence.reply = c.reply;
     }
 """
-    return {hook: binding + hook, order_row: receipt + order_row + "route_evidence:Object.freeze(evidence),"}
+    fleet_ready = "  window.squareFleetInspection=info;"
+    camera_scene = """  window.fleetVehicleCameraScene = () => ({
+    T, world, reg, stage, rigs, trails, actors: model.actors,
+    active: () => active, paused: () => paused, selected: () => selected, clock: () => model.time
+  });
+"""
+    return {hook: binding + hook, order_row: receipt + order_row + "route_evidence:Object.freeze(evidence),",
+            fleet_ready: camera_scene + fleet_ready}
 
 
 def render():
@@ -103,7 +110,8 @@ def render():
     digest = hashlib.sha256(original).hexdigest()
     style = (STATIC / "pallet_orders.css").read_text(encoding="utf-8")
     style += "\n" + (STATIC / "rack_slot_desk.css").read_text(encoding="utf-8")
-    for name in ("factory_controls.css", "factory_shelf_directory.css", "factory_conveyor_control.css", "fleet_control_room.css"):
+    for name in ("factory_controls.css", "factory_shelf_directory.css", "factory_conveyor_control.css",
+                 "fleet_control_room.css", "fleet_camera_dock.css"):
         style += "\n" + (STATIC / name).read_text(encoding="utf-8")
     strip = base64.b64encode(read_strip()).decode("ascii")
     style += "\n.workcellSurfaces{--workcell-strip:url(data:image/jpeg;base64," + strip + ")}"
@@ -114,6 +122,7 @@ def render():
                                     "factory_berth_release.js", "factory_conveyor_control.js", "factory_rail_control.js",
                                     "factory_controls.js", "fleet_map_navigation.js", "fleet_route_exchange.js",
                                     "fleet_command_feed.js", "fleet_motion_monitor.js",
+                                    "fleet_vehicle_cameras.js", "fleet_camera_dock.js",
                                     "pallet_orders.js", "fleet_control_room.js"))
     facts = json.dumps(control_room_facts(data), separators=(",", ":"), allow_nan=False).replace("<", "\\u003c")
     block = (f'<style id="deliveryStyle">{style}\n{brand}</style>\n'

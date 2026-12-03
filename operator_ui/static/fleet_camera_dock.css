@@ -1,0 +1,85 @@
+/* The floor, its route controls and its ETA instrument stay accessible around the preview dock. */
+#fleetCameras, #fleetCameras [hidden] { display: none; }
+@media (min-width: 1080px) and (any-hover: hover) {
+  .deliveryEdition[data-fleet=true]:not([data-photo=true]) #fleetCameras {
+    display: block; position: absolute; z-index: 5; inset: 58px 9px auto auto;
+    max-width: calc(100% - 22px); color: #eff5f5; font: 500 12px/1.3 system-ui,sans-serif;
+    pointer-events: none;
+  }
+  #fleetCameras .cameraDockStrip:not([hidden]) {
+    display: flex; align-items: flex-end; flex-direction: column; gap: 5px;
+  }
+  #fleetCameras button {
+    cursor: pointer; color: inherit; font: inherit; touch-action: manipulation;
+  }
+  #fleetCameras button:focus-visible { outline: 2px solid #ffd28d; outline-offset: 2px; }
+  #fleetCameraBrowse, #fleetCameraPreviews > button {
+    pointer-events: auto; background: #101c27f5; border: 1px solid #799097; border-radius: 5px;
+    box-shadow: 0 2px 6px #07121a69;
+  }
+  #fleetCameras #fleetCameraBrowse {
+    min-height: 33px; display: flex; align-items: center; gap: 8px; padding: 5px 9px; font-weight: 650;
+  }
+  #fleetCameraBrowse i {
+    display: inline-grid; place-items: center; width: 15px; height: 11px; border: 1.5px solid #9de6d8; border-radius: 3px;
+  }
+  #fleetCameraBrowse i::after { content: ""; width: 5px; height: 5px; border: 1px solid #9de6d8; border-radius: 50%; }
+  #fleetCameras #fleetCameraBrowse:hover, #fleetCameraPreviews > button:hover { background: #1b3440; border-color: #a2ddcf; }
+  #fleetCameraPreviews { display: flex; gap: 4px; justify-content: flex-end; max-width: 100%; }
+  #fleetCameraPreviews:empty { display: none; }
+  #fleetCameras #fleetCameraPreviews > button {
+    width: clamp(90px, 8vw, 128px); min-width: 0; padding: 0; overflow: hidden; text-align: left;
+  }
+  #fleetCameraPreviews .cameraPicture { aspect-ratio: 16/9; }
+  #fleetCameras .cameraPicture { position: relative; min-width: 0; min-height: 0; background: #101b24; }
+  .deliveryEdition #map #fleetCameras canvas {
+    position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; cursor: inherit;
+  }
+  #fleetCameras canvas:not([data-camera-status=ready]) { visibility: hidden; }
+  #fleetCameras .cameraFallback {
+    position: absolute; inset: 0; display: grid; place-items: center; padding: 4px;
+    color: #cbd9df; font: 500 12px/1.4 system-ui,sans-serif; text-align: center; pointer-events: none;
+  }
+  #fleetCameraPreviews .cameraFallback { font-size: 10px; }
+  #fleetCameras .cameraTileState:not([hidden]) {
+    position: absolute; top: 3px; right: 3px; padding: 1px 4px; color: #ffe2b2;
+    background: #18212deb; font: 600 10px/1.4 system-ui,sans-serif; border-radius: 2px;
+  }
+  #fleetCameras .cameraTileName {
+    display: block; padding: 4px 6px; font-size: 11px; font-weight: 630; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .deliveryEdition[data-fleet=true]:not([data-photo=true]) #fleetCameras[data-view=camera] {
+    inset: 0; z-index: 9; max-width: none; background: #101b24; pointer-events: auto;
+  }
+  #fleetCameraView:not([hidden]) { display: grid; height: 100%; grid-template-rows: auto minmax(0,1fr) auto; }
+  #fleetCameras .cameraViewHead {
+    position: static; display: flex; align-items: center; justify-content: space-between; gap: 12px; height: auto;
+    margin: 0; padding: 9px 12px; background: #152330; color: #edf5f6; border: 0; border-bottom: 1px solid #394e5e;
+  }
+  #fleetCameras .cameraViewHead > div { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 10px; }
+  #fleetCameraName { font-size: clamp(16px,1.3vw,21px); letter-spacing: -.025em; }
+  #fleetCameras .cameraViewHead div span { color: #b4c7d1; }
+  #fleetCameras #fleetCameraBack {
+    flex-shrink: 0; padding: 7px 11px; min-height: 36px; color: #e9f5f2; border-radius: 4px;
+    background: #233b46; border: 1px solid #668b91; font-weight: 650;
+  }
+  #fleetCameras .cameraViewBar {
+    display: flex; align-items: stretch; gap: 7px; background: #152330; padding: 7px;
+    border-top: 1px solid #394e5e;
+  }
+  #fleetCameraVehicles {
+    flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 4px;
+  }
+  #fleetCameraVehicles button {
+    display: grid; align-content: center; justify-items: start; gap: 2px; min-width: 0; min-height: 44px;
+    padding: 3px 8px; border-radius: 4px; border: 1px solid transparent; background: #1e303f; text-align: start;
+  }
+  #fleetCameraVehicles button[aria-pressed=true] { background: #203f48; border-color: #77c6bb; }
+  #fleetCameraVehicles button:hover { border-color: #689096; }
+  #fleetCameraVehicles small { color: #becbd2; font-size: 11px; }
+  #fleetCameraVehicles [data-moving=true] small { color: #a4e4ce; }
+  @media (min-width:1080px) and (max-width:1200px) {
+    #fleetCameras #fleetCameraPreviews > button { width: 90px; }
+  }
+}
+

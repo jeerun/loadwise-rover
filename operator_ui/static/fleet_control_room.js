@@ -70,6 +70,7 @@
     if (!document.body.classList.contains("deliveryEdition") || !command || !$("deliveryDesk")) return false;
     if ($("controlRoom")) return true;
     installMapSizeControl();
+    window.installFleetCameraDock();
     const facts = JSON.parse($("controlRoomFacts").textContent);
     document.title = "Factory control room · LoadWise on QNX 8.0";
     // The inherited wordmark opens the Mixed-Floor desk (its href stays in the archived map); here it is home.
