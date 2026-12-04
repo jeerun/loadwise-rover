@@ -1,0 +1,184 @@
+{
+  "run_id": "twin-mobile-5bf543319a7f46cd",
+  "decode_size": [
+    960,
+    540
+  ],
+  "crop_xyxy": [
+    385,
+    278,
+    572,
+    342
+  ],
+  "approach_indices": [
+    36,
+    62
+  ],
+  "lift_indices": [
+    98,
+    111
+  ],
+  "mean_luma_scale": [
+    0,
+    255
+  ],
+  "measurements": {
+    "a": {
+      "baseline": {
+        "approach": {
+          "mean_luma": 188.287,
+          "spatial_neighbor_luma_delta": 6.081,
+          "consecutive_shutter_luma_delta": 3.326,
+          "mean_abs_speed_mps": 0.219988
+        },
+        "lift": {
+          "mean_luma": 184.01,
+          "spatial_neighbor_luma_delta": 7.252,
+          "consecutive_shutter_luma_delta": 0.212,
+          "mean_abs_speed_mps": 0.003366
+        }
+      },
+      "candidate": {
+        "approach": {
+          "mean_luma": 191.218,
+          "spatial_neighbor_luma_delta": 1.019,
+          "consecutive_shutter_luma_delta": 0.567,
+          "mean_abs_speed_mps": 0.219988
+        },
+        "lift": {
+          "mean_luma": 187.135,
+          "spatial_neighbor_luma_delta": 1.221,
+          "consecutive_shutter_luma_delta": 0.075,
+          "mean_abs_speed_mps": 0.003366
+        }
+      }
+    },
+    "b": {
+      "baseline": {
+        "approach": {
+          "mean_luma": 150.38,
+          "spatial_neighbor_luma_delta": 7.637,
+          "consecutive_shutter_luma_delta": 4.301,
+          "mean_abs_speed_mps": 0.219988
+        },
+        "lift": {
+          "mean_luma": 149.495,
+          "spatial_neighbor_luma_delta": 8.463,
+          "consecutive_shutter_luma_delta": 0.24,
+          "mean_abs_speed_mps": 0.003366
+        }
+      },
+      "candidate": {
+        "approach": {
+          "mean_luma": 152.859,
+          "spatial_neighbor_luma_delta": 1.05,
+          "consecutive_shutter_luma_delta": 0.669,
+          "mean_abs_speed_mps": 0.219988
+        },
+        "lift": {
+          "mean_luma": 152.264,
+          "spatial_neighbor_luma_delta": 1.096,
+          "consecutive_shutter_luma_delta": 0.071,
+          "mean_abs_speed_mps": 0.003366
+        }
+      }
+    }
+  },
+  "schema": "loadwise-twin-optics-comparison/1",
+  "frames_per_lens": 367,
+  "decode_timebase_hz": 25,
+  "baseline": {
+    "camera_receipt_sha256": "a3cf43dad8dc76b6baa6bdd6beae0cb2e74859cb9be691cc1442d55d145b3634",
+    "videos_sha256": {
+      "a": "eee1a90897478ea7f12219add45836d0890b500496aaedb05904eafc60081b93",
+      "b": "dca348af3154ff15bbb64dff726e3d525c96bf71686181f0ca81663855c10a1c"
+    },
+    "optical_sources_sha256_lf": {
+      "isaac_bridge/capture_twin_forklift.py": "6adacca7f56063a10fa6b81bf8389a06f5f9d692dd1415bf9b5b8447f5380468",
+      "isaac_bridge/forklift_casting.py": "197d287d6ffcc1bacacfbe3f62e5f29bd4beede18dcc9bc70a595607d3e1c57e",
+      "isaac_bridge/mixed_floor_studio.py": "3bf0b8455c4efcb0713dab9d478585ad0faf210ba1eb3bccb00de91271cd7db5",
+      "isaac_bridge/industrial_gallery.py": "1024a96c2786e35bdfce2aef3314e375967cd4122cf657e4763fc570122d3d95",
+      "isaac_bridge/industrial_racks.py": "7555e0f1e8553927d474daa72b2641224ce885195ab07b9d22b77f8da05ab4bd",
+      "isaac_bridge/finish.py": "d5e7d7df42840535528678b5f3159bac313970f37f65937e1ac8a1bd7c7a1833",
+      "isaac_bridge/studio_atlas.py": "7cba39067c2fe0b60a11b1a98d20efbfc8047483fec9f35dca04ec03c55a28f1",
+      "isaac_bridge/product_motion.py": "98cafa252e0f7bd89a8c9cb99efe82fca4c2cc72bedfe3c2aec23c0e6f86b07d",
+      "isaac_bridge/carrier_bodywork.py": "af546fdfa8fb416aaae80c4aba51ba243e5e5a2c4a73e220e36db98a7e304d6d",
+      "isaac_bridge/endurance_vehicle.py": "3b5c6a4be36d892391598867f3bcbc88ee6d75f00cb631576d13a2e7e3b6b649",
+      "isaac_bridge/industrial_vehicle.py": "0add6aa924c8ba9052a91964526352ae799a84db83a17fdc6dd379d109f59840",
+      "isaac_bridge/capture_twin_mobile_pick.py": "49eb811e21b1d88c199948f7db8d5c98d45c747b0addd14a861548148cadf80d",
+      "isaac_bridge/capture_twin_front.py": "372f91987b526a47c9973265094f8239147bf9ce619137684d3d3d80e1d775a2"
+    },
+    "input_assets_sha256": {
+      "results/lift-height-review/fork-skin-07.json.gz": "bafe1e7827d8f3de679bfe8be577992c64c79c07d76630f00445f22c489c96c9",
+      "results/vehicle-atlas/atlas.json": "447a5d540bbf491a7dc57ad32c6e88563f6c2d7419488bbb9908f22cfe450deb",
+      "results/forklift/qnx-low/poses.json.gz": "2ba594e8dd5099b3f583bf1c078ef93c4f702db3015d5ebab0cf59ad68294c46",
+      "operator_ui/static/studio-assets.json.gz": "a937ed1d979dc9bb4b2a3358b1100909a2ee037375491ad96728909230e06c4f",
+      "assets/factory-optics/concrete_floor_02_diff_1k.jpg": "6db84a6d87dc50508b9d134d6fbd2b7e876b8081a5f43a118a249ca18de73af5",
+      "assets/factory-optics/concrete_floor_02_nor_gl_1k.jpg": "fcda391b57a816d646ae15544688be53790478da5cd48dbe514b3c6901415e61"
+    }
+  },
+  "candidate": {
+    "camera_receipt_sha256": "3209d97a6175d27cbfc4ec71d457b3341703dd9a585fd88309cc316369e49396",
+    "videos_sha256": {
+      "a": "8683ffc2194ce53abc3acdfd10dfac9e64fa75b59ce412850ad31c81cab4652d",
+      "b": "79f1d9c112ef398cf56fe549c173a9793e0f0edd846b55fea47b983f7826b1fb"
+    },
+    "optical_sources_sha256_lf": {
+      "isaac_bridge/capture_twin_forklift.py": "6adacca7f56063a10fa6b81bf8389a06f5f9d692dd1415bf9b5b8447f5380468",
+      "isaac_bridge/forklift_casting.py": "197d287d6ffcc1bacacfbe3f62e5f29bd4beede18dcc9bc70a595607d3e1c57e",
+      "isaac_bridge/mixed_floor_studio.py": "3bf0b8455c4efcb0713dab9d478585ad0faf210ba1eb3bccb00de91271cd7db5",
+      "isaac_bridge/industrial_gallery.py": "1024a96c2786e35bdfce2aef3314e375967cd4122cf657e4763fc570122d3d95",
+      "isaac_bridge/industrial_racks.py": "7555e0f1e8553927d474daa72b2641224ce885195ab07b9d22b77f8da05ab4bd",
+      "isaac_bridge/finish.py": "d5e7d7df42840535528678b5f3159bac313970f37f65937e1ac8a1bd7c7a1833",
+      "isaac_bridge/studio_atlas.py": "7cba39067c2fe0b60a11b1a98d20efbfc8047483fec9f35dca04ec03c55a28f1",
+      "isaac_bridge/product_motion.py": "98cafa252e0f7bd89a8c9cb99efe82fca4c2cc72bedfe3c2aec23c0e6f86b07d",
+      "isaac_bridge/carrier_bodywork.py": "af546fdfa8fb416aaae80c4aba51ba243e5e5a2c4a73e220e36db98a7e304d6d",
+      "isaac_bridge/endurance_vehicle.py": "3b5c6a4be36d892391598867f3bcbc88ee6d75f00cb631576d13a2e7e3b6b649",
+      "isaac_bridge/industrial_vehicle.py": "0add6aa924c8ba9052a91964526352ae799a84db83a17fdc6dd379d109f59840",
+      "isaac_bridge/capture_twin_mobile_pick.py": "49eb811e21b1d88c199948f7db8d5c98d45c747b0addd14a861548148cadf80d",
+      "isaac_bridge/capture_twin_front.py": "c23a7b5729fcbb779a0f5e8fd9bacfe769c755bb6c22a8e393f251bcd08f8cba",
+      "isaac_bridge/twin_front_finish.py": "b9b5d5f90964cca822b46abc439077ca3f9f71e2617b115e6a6fb941701cedc5",
+      "isaac_bridge/twin_rack_print.py": "83dc9ba0c4f25f9686678c867a7b7b39d8a2f9d382d4279bd12f69fc4ab5f703"
+    },
+    "input_assets_sha256": {
+      "results/lift-height-review/fork-skin-07.json.gz": "bafe1e7827d8f3de679bfe8be577992c64c79c07d76630f00445f22c489c96c9",
+      "results/vehicle-atlas/atlas.json": "447a5d540bbf491a7dc57ad32c6e88563f6c2d7419488bbb9908f22cfe450deb",
+      "results/forklift/qnx-low/poses.json.gz": "2ba594e8dd5099b3f583bf1c078ef93c4f702db3015d5ebab0cf59ad68294c46",
+      "operator_ui/static/studio-assets.json.gz": "a937ed1d979dc9bb4b2a3358b1100909a2ee037375491ad96728909230e06c4f",
+      "assets/factory-optics/concrete_floor_02_diff_1k.jpg": "6db84a6d87dc50508b9d134d6fbd2b7e876b8081a5f43a118a249ca18de73af5",
+      "assets/factory-optics/concrete_floor_02_nor_gl_1k.jpg": "fcda391b57a816d646ae15544688be53790478da5cd48dbe514b3c6901415e61",
+      "operator_ui/vendor/barlow-condensed/BarlowCondensed-SemiBold.ttf": "7b619d14bc2327509a9ef32b0890f709626f7ecc9ff61191c2a4314c5499d2d9",
+      "assets/factory-optics/plywood_diff_1k.jpg": "800905650fc6cab2fe7c77c41851f8ea89669f1287ad5ce67c48f435654c0af8"
+    }
+  },
+  "native_inputs_sha256": {
+    "world.sdf": "16bcba381bc1274e38d76d2d31fa92758ce5d585daa0fdb43f28d5dca426e064",
+    "poses.json.gz": "614decf6b851e9d2998aadd2fc50cc0ecee2f1a6ff1ce271a20823ea72623309",
+    "trace.csv": "08bff7fba0bceb5a337632db58bcddb8fe344edbf9a682e9f98f1208b49cce34",
+    "wire.json.gz": "113c790d7de6962529e4b6fc9b7ad336d31f01cf415a5425c434b5447b39aebe",
+    "native.json": "488269e959b9e7a160445de58e9aa1d9d06a85cea383c9c016e44320fff61389",
+    "trial.json": "d118527eb073fe8729dd3dbde8ad10b2bafee06fc57e7f68ee782809a0236fec",
+    "../report.json": "c7a8134db0e5e36d2140535c9b289f1a67675735c8f7b3f43b9b78781ff1c9a9"
+  },
+  "metrics_scope": "Mean spatial and temporal neighbour luminance differences over a fixed patch of bare slab in decoded H.264, not a frame rate, stability measure or sensor measurement.",
+  "renderer": "Isaac Sim 6.2 RTX",
+  "gpu": "NVIDIA GeForce RTX 5080, 596.49",
+  "encoder": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "analysis_sha256_lf": "cc8e1862c880878be0286ce9498e4699ccc80bdbbe2fa46c354cd91bfac00150",
+  "earlier_capture_sha256_lf": "372f91987b526a47c9973265094f8239147bf9ce619137684d3d3d80e1d775a2",
+  "reproduce": [
+    "Use two clean copies of the repository containing the matching optical_sources_sha256_lf and input_assets_sha256 files listed for each pass.",
+    "In the earlier copy only, install earlier_capture.py as isaac_bridge/capture_twin_front.py. Check its LF-normalized digest against baseline.optical_sources_sha256_lf.",
+    "In each copy run Isaac Sim 6.2 python -m isaac_bridge.capture_twin_front --out <unused capture directory> --ffmpeg <ffmpeg executable>. The native trial is used offline.",
+    "With NumPy and Pillow installed, run python compare.py --baseline <original capture directory> --candidate <revised capture directory> --out <comparison directory> --ffmpeg <ffmpeg executable>.",
+    "Hashes identify these specific recordings. GPU and encoder revisions can change recaptured pixels."
+  ],
+  "comparison_still": {
+    "file": "matched-receiving-aisle.jpg",
+    "sha256": "ee54752f2e1e0d5fa281353242ff9df3f6ffe3d18849a3bc787110e35ad6687b",
+    "decode_indices": {
+      "a": 0,
+      "b": 345
+    }
+  }
+}
