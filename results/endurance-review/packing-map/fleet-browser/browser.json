@@ -1,7 +1,7 @@
 {
   "schema": "loadwise-packing-fleet-browser/1",
   "run_id": "portal-899cbd159394aa17",
-  "page_sha256": "879e420509b99b462cf3290bbd4cc5b5babd442bae2ccdd68da7ec6f09fd795b",
+  "page_sha256": "63fec59b984d8ffad0792652e17980f0fd6ae84a97f21476f74480df5c8ffa7f",
   "photo_sha256": "de04d77db6c68ffbce15db713acba4664b1ca09ce0cad8a81e7c3892fc8c8936",
   "movie_sha256": "6bc024588828d50f6a246c93d991b22fb4db5eeebe1fafe4fd0d4354926a1389",
   "offline": true,
@@ -14,6 +14,18 @@
         "cable": 161,
         "ramp": 226,
         "end": 438
+      },
+      "deep_links": {
+        "cable": {
+          "sample": 160,
+          "time_s": 3.2,
+          "camera_time_s": 3.2
+        },
+        "ramp": {
+          "sample": 225,
+          "time_s": 4.5,
+          "camera_time_s": 4.48
+        }
       },
       "photo": true,
       "movie": true,
@@ -28,15 +40,29 @@
         "ramp": 226,
         "end": 438
       },
+      "deep_links": {
+        "cable": {
+          "sample": 160,
+          "time_s": 3.2,
+          "camera_time_s": 3.2
+        },
+        "ramp": {
+          "sample": 225,
+          "time_s": 4.5,
+          "camera_time_s": 4.48
+        }
+      },
       "photo": true,
       "movie": true,
       "overflow_px": 0
     }
   },
   "images": {
-    "desktop-photograph.jpg": "5bc525e3c0cea26042efadd9e0d4decb0b871e0efa499852a97fa468264a6e1f",
-    "desktop-floor-plan.jpg": "702eb05f6019bfbb849e8ea8d0a07ddeaebdeb8bed04a97be70e0ec60dcf5894",
-    "phone-floor-plan.jpg": "3659ab854b0281b4a74699ab1db0efeacb3be647240725237e618075c9b199f0"
+    "desktop-photograph.jpg": "ec351a2558cdbad593522532b86427cc2adc9e888b9d548b9db2bc2cbf92555a",
+    "desktop-floor-plan.jpg": "4a6ec36ae27342dbbd7eeee32355f21150b5b07a425cb56f728210b1f5f49902",
+    "desktop-ramp-camera.jpg": "4f5592dde0ae742736a8883355e6f67dd2caad071b2a36aa34001e0be6256adb",
+    "phone-floor-plan.jpg": "e25755d72be0b96e56e671e511c3be6d96f6823eff8e477ed5e426ae7e523beb",
+    "phone-ramp-camera.jpg": "0aca30ec7e16c1869d81b5f6311648121a61f4aa0372dbf71a929561ebb8a8ed"
   },
-  "browser": "Chrome/157.0.8103.80"
+  "browser": "Chrome/158.0.8127.108"
 }

@@ -6,14 +6,15 @@
     900
   ],
   "served": {
-    "submission/Run-Forklifts.html": "ae18e8ac109eea3aca0b1370b47a2a03fe80eef61cae33d1ebfc539f2c12f4ac",
+    "submission/Run-Forklifts.html": "98036f5b0ee1679aa73474494bd6731307c0cb978dc6e1cc1903becc89447076",
+    "submission/fleet-operator.css": "02d5292997370ee634d588374459728a4cc1057b69c45890d0abf4e0888e83b1",
     "submission/paired-dispatch.js": "440b3cba6d465121b83bb07cea4f8c898193fca98e158bb2d9463c47b6eeee08",
     "submission/paired-optics.min.js": "722f03e69293a6235bfa803a7753ba6feea435800c5541b63d6b4c1f01596c65",
     "submission/forklift-drive.min.js": "364604d2778c31d29e8d13aeb235d75aa7bf28e77c35011ec97fee2f846a88cb",
-    "submission/factory-environment.min.js": "3dc8e8da29beaacef6708f526b0fcf07593ef32a44e3581e8fc7fe8e17b3262c"
+    "submission/factory-environment.min.js": "c0581e7841996cfa6031ec868378de61407327620101cb2e9a0d06b4e23b62a2"
   },
-  "driving_application_sha256": "cb9829277b978368011c5970bc420c1a94d2b029e155be74b11c58d24392aa94",
-  "environment_sha256": "3dc8e8da29beaacef6708f526b0fcf07593ef32a44e3581e8fc7fe8e17b3262c",
+  "driving_application_sha256": "e3041d0f15fc36a84dfcd27ea2873e5911ecb9901998f841d9e1f2c9f8b3b6f0",
+  "environment_sha256": "c0581e7841996cfa6031ec868378de61407327620101cb2e9a0d06b4e23b62a2",
   "map_application_sha256": "9c05b1c744a25503022dee9ff244c2a3d975e270ab3fe7b74ee8bd1ee7a4ea55",
   "native_run": "square-dispatch-4f26b7cb870805aa",
   "native_wire_sha256": "3231d8a24ec4d365f04b7ed45673026bbadcfe11ec484b495a56b4e1b98b97bc",
@@ -25,24 +26,24 @@
     "scope": "browser kinematics",
     "model": "forklift-corner/1",
     "environment": "industrial-floor/1",
-    "environment_integrity": "sha256-Pcjo2im+qs72cI9Saw/PB1k+8ypE41gej8f+jhezJiw=",
+    "environment_integrity": "sha256-wFgeeEGZbPpgMeyGg3jeYUBzJ2IBAcsumg0GtOI7YqI=",
     "rate": 1,
     "source": "moving"
   },
   "samples": [
     {
-      "time_s": 4.345199999999999,
+      "time_s": 4.352699999999989,
       "trucks": [
         {
           "id": "forklift",
           "xy": [
             49.5,
-            16.1143484336
+            16.1141442011
           ],
           "seq": 99,
           "cargo": 33,
           "state": "Moving",
-          "eta_s": 39.769952747448144
+          "eta_s": 39.76745274744814
         },
         {
           "id": "forklift-2",
@@ -58,29 +59,29 @@
       ]
     },
     {
-      "time_s": 6.435099999999994,
+      "time_s": 6.354199999999991,
       "trucks": [
         {
           "id": "forklift",
           "xy": [
             49.5,
-            14.792168448275868
+            14.872055448275862
           ],
           "seq": 99,
           "cargo": 33,
           "state": "Moving",
-          "eta_s": 37.68005274744815
+          "eta_s": 37.76595274744814
         },
         {
           "id": "forklift-2",
           "xy": [
             36.6,
-            14.921996448275868
+            15.004208448275861
           ],
           "seq": 65,
           "cargo": 33,
           "state": "Moving",
-          "eta_s": 21.27812501308112
+          "eta_s": 21.366525013081112
         }
       ]
     }
@@ -186,13 +187,13 @@
       "vehicle": "forklift",
       "order": 1,
       "seq": 99,
-      "n_points": 14
+      "n_points": 13
     },
     {
       "vehicle": "forklift-2",
       "order": 2,
       "seq": 65,
-      "n_points": 13
+      "n_points": 12
     }
   ],
   "cameras": [
@@ -202,7 +203,7 @@
       "frame": 12,
       "xy": [
         49.5,
-        14.867591448275869
+        14.852618448275862
       ]
     },
     {
@@ -211,7 +212,7 @@
       "frame": 11,
       "xy": [
         36.6,
-        14.997419448275869
+        14.984771448275861
       ]
     }
   ],
@@ -230,14 +231,14 @@
             "vehicle": "forklift",
             "status": "ready",
             "frame": 1,
-            "time_s": 6.636599999999993,
+            "time_s": 6.54929999999999,
             "xy": [
               49.5,
-              14.604773448275868
+              14.690612448275862
             ],
             "eye": [
               49.5,
-              14.324773448275868,
+              14.410612448275863,
               0.916
             ],
             "forward": [
@@ -247,22 +248,22 @@
             ],
             "width": 719,
             "height": 342,
-            "colors": 180,
-            "pixels": 1194391906,
+            "colors": 185,
+            "pixels": 1241903282,
             "visible": true
           },
           {
             "vehicle": "forklift-2",
             "status": "ready",
             "frame": 1,
-            "time_s": 6.636599999999993,
+            "time_s": 6.54929999999999,
             "xy": [
               36.6,
-              14.734609250698691
+              14.822765448275863
             ],
             "eye": [
               36.6,
-              14.454609250698692,
+              14.542765448275864,
               0.916
             ],
             "forward": [
@@ -272,8 +273,8 @@
             ],
             "width": 719,
             "height": 342,
-            "colors": 150,
-            "pixels": 3932412160,
+            "colors": 149,
+            "pixels": 2683770136,
             "visible": true
           }
         ]
@@ -284,15 +285,15 @@
           {
             "vehicle": "forklift",
             "status": "ready",
-            "frame": 3,
-            "time_s": 7.74599999999999,
+            "frame": 2,
+            "time_s": 7.702399999999985,
             "xy": [
               49.5,
-              13.573031448275872
+              13.618229448275867
             ],
             "eye": [
               49.5,
-              13.293031448275872,
+              13.338229448275868,
               0.916
             ],
             "forward": [
@@ -302,33 +303,33 @@
             ],
             "width": 719,
             "height": 342,
-            "colors": 184,
-            "pixels": 759286629,
+            "colors": 182,
+            "pixels": 4188011589,
             "visible": true
           },
           {
             "vehicle": "forklift-2",
             "status": "ready",
-            "frame": 3,
-            "time_s": 7.74599999999999,
+            "frame": 2,
+            "time_s": 7.702399999999985,
             "xy": [
-              36.60680913279011,
-              14.121835964169835
+              36.60456384525824,
+              14.141124494100877
             ],
             "eye": [
-              36.64356631427956,
-              13.844259110651837,
+              36.632739429246776,
+              13.862545714458735,
               0.916
             ],
             "forward": [
-              0.12840696029871124,
-              -0.9696826188852443,
+              0.09842814242020181,
+              -0.9731827318654032,
               -0.20791169081775931
             ],
             "width": 719,
             "height": 342,
-            "colors": 155,
-            "pixels": 339836467,
+            "colors": 154,
+            "pixels": 2619104838,
             "visible": true
           }
         ]
@@ -336,28 +337,28 @@
     ],
     "capture_xy": [
       [
-        50.04427364987842,
-        10.869205370306668
+        50.056957721333156,
+        10.867039128015628
       ],
       [
-        39.003851183240855,
+        39.02235818324088,
         13.8
       ]
     ],
     "restored": true,
     "ticks_closed": [
       [
-        68,
-        68
+        84,
+        84
       ],
       [
-        68,
-        68
+        84,
+        84
       ]
     ],
     "clock_closed": [
-      11.967699999999969,
-      13.01769999999997
+      12.05889999999998,
+      13.125799999999954
     ]
   },
   "ready": [
@@ -387,9 +388,9 @@
         "run_id": "square-dispatch-4f26b7cb870805aa",
         "requested_at": 0.2,
         "loaded_at": 4.2,
-        "arrived_at": 44.11515274744814,
-        "placement_started_at": 44.2196000000007,
-        "placed_at": 47.819600000000705,
+        "arrived_at": 44.12015274744813,
+        "placement_started_at": 44.17410000000063,
+        "placed_at": 47.77410000000063,
         "loaded_kg": 33
       },
       {
@@ -400,11 +401,11 @@
         "mode": "RECORDED_QNX",
         "seq": 65,
         "run_id": "square-dispatch-4f26b7cb870805aa",
-        "requested_at": 0.3213999999999997,
-        "loaded_at": 4.3214,
-        "arrived_at": 27.713225013081114,
-        "placement_started_at": 47.943500000000824,
-        "placed_at": 51.543500000000826,
+        "requested_at": 0.33519999999999983,
+        "loaded_at": 4.3351999999999995,
+        "arrived_at": 27.720725013081104,
+        "placement_started_at": 47.88770000000086,
+        "placed_at": 51.487700000000864,
         "loaded_kg": 33
       }
     ],
@@ -442,14 +443,14 @@
             "vehicle": "forklift",
             "status": "ready",
             "frame": 1,
-            "time_s": 4.455600000000002,
+            "time_s": 4.521599999999997,
             "xy": [
               49.5,
-              16.0990932475
+              16.091243017100002
             ],
             "eye": [
               49.5,
-              15.819093247500001,
+              15.811243017100002,
               0.916
             ],
             "forward": [
@@ -459,22 +460,22 @@
             ],
             "width": 194,
             "height": 109,
-            "colors": 173,
-            "pixels": 1079322206,
+            "colors": 177,
+            "pixels": 2041302734,
             "visible": true
           },
           {
             "vehicle": "forklift-2",
             "status": "ready",
             "frame": 1,
-            "time_s": 4.455600000000002,
+            "time_s": 4.521599999999997,
             "xy": [
               36.6,
-              16.1154904739
+              16.1110781036
             ],
             "eye": [
               36.6,
-              15.8354904739,
+              15.831078103600001,
               0.916
             ],
             "forward": [
@@ -484,8 +485,8 @@
             ],
             "width": 194,
             "height": 109,
-            "colors": 172,
-            "pixels": 3237529178,
+            "colors": 181,
+            "pixels": 70384000,
             "visible": true
           }
         ]
@@ -497,14 +498,14 @@
             "vehicle": "forklift",
             "status": "ready",
             "frame": 2,
-            "time_s": 5.615499999999993,
+            "time_s": 5.685699999999992,
             "xy": [
               49.5,
-              15.52830529760001
+              15.48564211000001
             ],
             "eye": [
               49.5,
-              15.24830529760001,
+              15.20564211000001,
               0.916
             ],
             "forward": [
@@ -514,22 +515,22 @@
             ],
             "width": 194,
             "height": 109,
-            "colors": 172,
-            "pixels": 4055059142,
+            "colors": 183,
+            "pixels": 570947876,
             "visible": true
           },
           {
             "vehicle": "forklift-2",
             "status": "ready",
             "frame": 2,
-            "time_s": 5.615499999999993,
+            "time_s": 5.685699999999992,
             "xy": [
               36.6,
-              15.64144282360001
+              15.599664527500007
             ],
             "eye": [
               36.6,
-              15.36144282360001,
+              15.319664527500008,
               0.916
             ],
             "forward": [
@@ -539,8 +540,8 @@
             ],
             "width": 194,
             "height": 109,
-            "colors": 176,
-            "pixels": 791250494,
+            "colors": 180,
+            "pixels": 2766680904,
             "visible": true
           }
         ]
@@ -548,32 +549,32 @@
     ],
     "capture_xy": [
       [
-        50.07080560930144,
-        10.86487082594397
+        50.0265465078639,
+        10.87253771547531
       ],
       [
-        39.043469183240866,
+        38.97474218324086,
         13.8
       ]
     ],
     "restored": true,
     "ticks_closed": [
       [
-        129,
-        129
+        128,
+        128
       ],
       [
-        129,
-        129
+        128,
+        128
       ]
     ],
     "clock_closed": [
-      12.028799999999984,
-      13.114099999999969
+      11.956699999999977,
+      13.079599999999974
     ]
   },
   "exceptions": [],
-  "screenshot_sha256": "88246acd252b819cd934d3f8171e96f46e7bb8c9e8d9d7f16f05699c51b34889",
-  "camera_screenshot_sha256": "6d78f1c0e4e71fb1f3d1b39542cf1d58191e819581ce1a99ee80fee644ac8be6",
-  "phone_screenshot_sha256": "9a6f37a9830ec84c68f2b867225b9ecaf228e57405f2eecd01d6dbfc272ecd9f"
+  "screenshot_sha256": "94fb71167a71b9f0ad90325ffc1a3ab4e9939c80814e2aeb253ea0a405f8c919",
+  "camera_screenshot_sha256": "51a52e70b6669de9861efb5cd11ff0250722de0f9dd0b9d0c24073a0a261d66d",
+  "phone_screenshot_sha256": "ab1d1ed5af86ac5e39948534739928946a012061337a4f00fd181c74e6d494b4"
 }
