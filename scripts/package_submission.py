@@ -665,6 +665,12 @@ def expanded_assets(archive,prefix=""):
                                       "operator_ui/static/forklift-drive.min.js","operator_ui/static/forklift-drive-build.json",
                                       "operator_ui/check_forklift_turn_model.mjs","operator_ui/check_forklift_turns.mjs")
                         curves="results/endurance-review/twin-mobile-pick/curved-travel/"
+                        if b"fleet_focus_lens.js" in archive.read(prefix+"operator_ui/forklift_drive_edition.py"):
+                            studio_code+=("operator_ui/static/fleet_focus_lens.js","operator_ui/static/fleet_dispatch_finish.js",
+                                          "operator_ui/check_focus_lens.mjs")
+                            focus="results/endurance-review/twin-mobile-pick/focus-lens/"
+                            studio_code+=tuple(focus+version+suffix for version in ("baseline","candidate")
+                                               for suffix in (".json","-forklift.jpg","-forklift-2.jpg"))
                         if b"installPackingFloorPin" in archive.read(prefix+"operator_ui/forklift_drive_edition.py"):
                             studio_code+=tuple("operator_ui/static/packing_floor_"+part+"."+ext
                                                for part in ("pin","camera") for ext in ("js","css"))

@@ -1,5 +1,15 @@
 # Join the LoadWise Rover team
 
+To compare the expanded front cameras, serve two local stages of the public desk, one built from `5da74b9453ab4050f5263a296c622f327c56b2e0` and one built from your candidate. In each checkout, run `python -m scripts.stage_judge_site --out build/focus-lens/dist` and serve that directory under `/loadwise-rover/`. From the candidate checkout, run the following commands on the same workstation and browser. Let each capture finish before starting another graphics workload.
+
+```text
+node operator_ui/check_focus_lens.mjs PYTHON CHROME BASELINE_ROOT_URL baseline
+node operator_ui/check_focus_lens.mjs PYTHON CHROME CANDIDATE_ROOT_URL candidate
+node operator_ui/check_focus_lens.mjs --check
+```
+
+The public drive edition attaches the camera change to the fleet desk during staging. The factory loader fits the two trucks, pallet labels and room finishes before installing the final lighting. The signed offline application is the comparison source. [Editable camera optics](../operator_ui/static/fleet_focus_lens.js) · [Factory finish attachment](../operator_ui/static/fleet_dispatch_finish.js) · [Matched browser captures](../results/endurance-review/twin-mobile-pick/focus-lens/)
+
 The north Packing D floor camera opens from the **Cable & ramp** pin in the public dispatch map. The pin and plan footprints use the annex survey translated by the packing bank in `sim/factory_square.json`. The viewer loads the existing Packing-Fleet recording on first use and resolves each camera frame to its physical sample. Edit `operator_ui/static/packing_floor_pin.js` for the map and `packing_floor_camera.js` for playback. Stage the site, serve it under the project path, then run `node operator_ui/check_packing_floor_pins.mjs PYTHON CHROME STAGED_ROOT_URL`. Use `--check` to verify the stored receipt and screenshots. [Packing camera check](../results/endurance-review/packing-map/map-camera/)
 
 The public entrance, dispatch tools and two-camera console use a common graphite palette. Edit `operator_ui/static/entry_motion.css` for the opening and `operator_ui/static/fleet_operator_finish.css` for the map and camera desk. The Packing D road study includes its own CSS for file playback. Its reflections come from the registered Shipping F environment probe and its road surface uses the existing concrete scan. Regenerate the reduced textures with `python -m operator_ui.court_materials --bake` only when their optical inputs change. [Texture sources](../assets/factory-optics/README.md)

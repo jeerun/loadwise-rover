@@ -221,6 +221,7 @@ jobs:
           python -m operator_ui.entry_motion --check
           node operator_ui/check_paired_dispatch_entry.mjs --check
           node operator_ui/check_paired_optics.mjs --check
+          node operator_ui/check_focus_lens.mjs --check
           node operator_ui/check_forklift_turn_model.mjs python
           python -m operator_ui.export_mixed_traffic --check
           node operator_ui/check_mixed_traffic_model.mjs
