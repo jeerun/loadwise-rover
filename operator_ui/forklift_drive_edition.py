@@ -11,6 +11,21 @@ from operator_ui.paired_optics_build import DRIVE_PUBLIC, checked_bundle
 MODEL = "forklift-corner/1"
 EDITS = "submission/forklift-drive-edition.json"
 STYLE = "submission/fleet-operator.css"
+FLOOR_SCRIPT = "submission/packing-floor.js"
+FLOOR_STYLE = "submission/packing-floor.css"
+
+
+def floor_camera_assets(files):
+    static = Path(__file__).with_name("static")
+    integrity = {}
+    for path, extension in ((FLOOR_SCRIPT, "js"), (FLOOR_STYLE, "css")):
+        parts = [static / f"packing_floor_{part}.{extension}" for part in ("pin", "camera")]
+        data = "\n".join(source.read_text(encoding="utf-8") for source in parts).encode()
+        files[path] = data
+        integrity[path] = base64.b64encode(sha256(data).digest()).decode()
+    script = f'<script src="packing-floor.js" integrity="sha256-{integrity[FLOOR_SCRIPT]}" crossorigin="anonymous"></script>'
+    sheet = f'<link rel="stylesheet" href="packing-floor.css" integrity="sha256-{integrity[FLOOR_STYLE]}" crossorigin="anonymous">'
+    return script, sheet
 
 
 def register(files, application, loader_name):
@@ -22,6 +37,7 @@ def register(files, application, loader_name):
     files[STYLE] = style
     style_sri = base64.b64encode(sha256(style).digest()).decode()
     sheet = '<link rel="stylesheet" href="fleet-operator.css" integrity="sha256-' + style_sri + '" crossorigin="anonymous">'
+    floor_script, floor_sheet = floor_camera_assets(files)
     edits = dict(scheduler_edits())
     # Packing faces the road at court_d. The section action opens a separate
     # browser simulation and keeps the operator's running shift in its tab.
@@ -35,6 +51,15 @@ def register(files, application, loader_name):
                       'hidden>Cable cover &amp; ramp ↗</a>' + section)
     visibility = 'sectionStudy.hidden=!study;'
     edits[visibility] = visibility + '$("fleetFloorReplay").hidden=d?.id!=="D";'
+    layer = 'layer.id="fleetLayer";layer.hidden=true;map.append(layer);'
+    edits[layer] = layer + ('\n  const floorCamera=window.installPackingFloorPin?.({'
+                            'layer,map,project,site,features:shipping.packing.floor_features});')
+    position = 'rackStock?.positionTag();'
+    edits[position] = position + '\n    floorCamera?.position(viewedSection()?.id);'
+    draw = 'rackStock?.drawPlan(ctx,projection,scale);'
+    edits[draw] = draw + '\n    floorCamera?.drawPlan(ctx,projection,scale);'
+    gesture = 'canvas,.fleetCarPin,.fleetStationPin,#pins .pin'
+    edits[gesture] = gesture + ',#packingFloorPin'
     menu = '["mapPickupReplay",'
     edits[menu] = ('["mapRoadCrossing", "Mixed-Traffic.html", "Road crossing · delivery van"],\n      '
                    '["mapFloorReplay", "Packing-Fleet.html#cable", "Cable cover & ramp · north Packing D"],\n      ' + menu)
@@ -43,9 +68,9 @@ def register(files, application, loader_name):
     edits[opened] = opened + "if(window.top===window)queueMicrotask(()=>window.installFleetBayLight(window));"
     log = "const log = fleetShiftLog(snapshot(), sourceMapHash);"
     edits[log] = log + f'\n    log.browser_motion_model = "{MODEL}";'
-    edits["</head>"] = tag + "</head>"
+    edits["</head>"] = tag + floor_script + "</head>"
     # The legacy desk installs its own styles in the body after the signed map.
-    edits["</body>"] = sheet + "</body>"
+    edits["</body>"] = sheet + floor_sheet + "</body>"
     # Mark the document itself so a captured shift can identify its motion model.
     html_start = application.decode().split("<html", 1)[1].split(">", 1)[0]
     html_tag = "<html" + html_start + ">"

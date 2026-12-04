@@ -464,7 +464,7 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
             raw=json.dumps(layout,separators=(",",":")).encode()
             files["submission/paired-camera-layout.json"]=raw
             delivery_viewer_bytes+=len(raw)
-            from operator_ui.forklift_drive_edition import register as register_forklift_drive
+            from operator_ui.forklift_drive_edition import FLOOR_SCRIPT, FLOOR_STYLE, register as register_forklift_drive
             forklift_drive_hash, forklift_drive_bytes = register_forklift_drive(files, orders_app, orders_page)
             # Every fleet visit fetches the shared loader. Only the drive bundle and edits are optional.
             forklift_drive_bytes -= len(files["submission/open-fleet.js"])
@@ -472,7 +472,7 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
             environment_bytes, environment_hash = register_environment(files, orders_page)
             finish_bytes = len(files["submission/fleet-operator.css"])
             need(finish_bytes <= 16*1024, "Operator and camera styling exceeds 16 KiB")
-            environment_bytes += finish_bytes
+            environment_bytes += finish_bytes + len(files[FLOOR_SCRIPT]) + len(files[FLOOR_STYLE])
             from operator_ui.export_mixed_traffic import render as render_crossing
             crossing_page = "submission/Mixed-Traffic.html"
             crossing = (ROOT / crossing_page).read_bytes()
@@ -751,7 +751,7 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
             manifest["factory_environment_sha256"]=environment_hash
         manifest["fleet_dispatch_application_sha256"]=dispatch_application_hash
         manifest["onboard_optics_sha256"]=digest(optics_assets["results/endurance-review/factory-square/onboard-optics/optics.json"])
-    files["manifest.json"]=(json.dumps(manifest,indent=2)+"\n").encode()
+    files["manifest.json"]=(json.dumps(manifest,separators=(",",":"))+"\n").encode()
     if turn_evidence:
         # Raised on 2026-12-01 from 256 MiB - 1 MiB (267,386,880 bytes), the previous hosting budget,
         # to 261 MiB - 1 MiB (272,629,760 bytes): the site now also carries Factory-Control.html, the replay of the

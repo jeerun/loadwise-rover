@@ -665,6 +665,13 @@ def expanded_assets(archive,prefix=""):
                                       "operator_ui/static/forklift-drive.min.js","operator_ui/static/forklift-drive-build.json",
                                       "operator_ui/check_forklift_turn_model.mjs","operator_ui/check_forklift_turns.mjs")
                         curves="results/endurance-review/twin-mobile-pick/curved-travel/"
+                        if b"installPackingFloorPin" in archive.read(prefix+"operator_ui/forklift_drive_edition.py"):
+                            studio_code+=tuple("operator_ui/static/packing_floor_"+part+"."+ext
+                                               for part in ("pin","camera") for ext in ("js","css"))
+                            studio_code+=("operator_ui/check_packing_floor_pins.mjs",)
+                            studio_code+=tuple("results/endurance-review/packing-map/map-camera/"+name for name in
+                                               ("browser.json","desktop-map.jpg","desktop-packing-plan.jpg","desktop-ramp.jpg","desktop-on-deck.jpg",
+                                                "phone-map.jpg","phone-ramp.jpg"))
                         studio_code+=tuple(curves+name for name in ("turns.json","travel.json.gz",
                             "LoadWise-factory-run.mp4","factory-run-capture.json","factory-run-poster.jpg",
                             "tracked-corner.jpg","onboard-pair.jpg","optics-capture.json"))

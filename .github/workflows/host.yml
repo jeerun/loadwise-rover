@@ -225,6 +225,7 @@ jobs:
           python -m operator_ui.export_mixed_traffic --check
           node operator_ui/check_mixed_traffic_model.mjs
           node operator_ui/check_mixed_traffic_browser.mjs --check
+          node operator_ui/check_packing_floor_pins.mjs --check
           node operator_ui/check_forklift_turns.mjs --check
           python -m operator_ui.paired_optics_build --environment --check
           node operator_ui/check_factory_environment.mjs --check

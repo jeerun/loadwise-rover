@@ -2,7 +2,7 @@
 
 **A delivery van is approaching Packing D.** Watch from the road or the carrier's front camera as it yields to the van. Try the same approach with an empty road or a missing crossing signal. [Open the interactive crossing](https://jeerun.github.io/loadwise-rover/submission/Mixed-Traffic.html)
 
-In the north Packing D aisle, a 30 kg load rides over a cable cover and up the ramp to the packing deck. Open **Cable cover & ramp** on the map, then **Play camera** to follow the selected event with its recorded QNX command. [Start at the cable](https://jeerun.github.io/loadwise-rover/submission/Packing-Fleet.html#cable) · [Start at the ramp](https://jeerun.github.io/loadwise-rover/submission/Packing-Fleet.html#ramp)
+Select **Cable & ramp** in the north aisle of Packing D on the factory map. The floor camera opens over the map. Choose **Cable cover** or **Service ramp**, then **Play** to see a carrier cross with a 30 kg load. The speed approved by QNX and the measured speed follow the displayed frame. [Open the factory map](https://jeerun.github.io/loadwise-rover/submission/Fleet-Orders.html?drive=curves) · [Full terrain replay](https://jeerun.github.io/loadwise-rover/submission/Packing-Fleet.html#cable)
 
 **Dispatch from one factory map.** Pick a receiving berth, zoom to its workcell or follow a moving forklift through Packing and Shipping. The department markings, machine service areas and loading docks are visible from the map and the vehicle cameras. [Open the factory](https://jeerun.github.io/loadwise-rover/submission/Fleet-Orders.html?drive=curves) · [Watch the factory run](results/endurance-review/twin-mobile-pick/factory-environment/LoadWise-factory-floor.mp4)
 

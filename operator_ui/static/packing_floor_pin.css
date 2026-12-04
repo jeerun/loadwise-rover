@@ -1,0 +1,80 @@
+#fleetLayer .packingFloorMarker {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  --floor-leader: -42deg;
+  --floor-mark: #ffd08b;
+}
+#fleetLayer .packingFloorMarker[hidden],
+#map:has(#fleetCameras[data-view=camera]) .packingFloorMarker {
+  display: none;
+}
+.packingFloorMarker::before, .packingFloorMarker::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.packingFloorMarker::before {
+  box-sizing: border-box;
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--floor-mark);
+  border-radius: 50%;
+  background: #263238;
+  box-shadow: 0 0 0 1px #282c2e;
+  transform: translate(-50%,-50%);
+}
+.packingFloorMarker::after {
+  left: 0;
+  top: -1px;
+  width: 14px;
+  height: 2px;
+  background: var(--floor-mark);
+  box-shadow: 0 1px 0 #263238;
+  transform-origin: left center;
+  transform: rotate(var(--floor-leader));
+}
+#fleetLayer #packingFloorPin {
+  position: absolute;
+  left: 10px;
+  bottom: 9px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  min-height: 26px;
+  padding: 3px 8px;
+  border: 1px solid var(--floor-mark);
+  border-radius: 4px;
+  background: #1d2a30;
+  color: #ffe8be;
+  font: 650 11px/1.2 system-ui, sans-serif;
+  white-space: nowrap;
+  box-shadow: 0 1px 4px #07121a91;
+  cursor: pointer;
+  touch-action: none;
+}
+#packingFloorPin::before {
+  content: "";
+  width: 0;
+  height: 0;
+  border-block: 4px solid transparent;
+  border-left: 6px solid var(--floor-mark);
+}
+#fleetLayer #packingFloorPin:is(:hover, :focus-visible) {
+  background: #334347;
+  color: white;
+}
+#fleetLayer #packingFloorPin:focus-visible {
+  outline: 3px solid #c4ffff;
+  outline-offset: 2px;
+}
+.packingFloorMarker[data-side=left] { --floor-leader: -138deg; }
+.packingFloorMarker[data-vertical=below] { --floor-leader: 42deg; }
+.packingFloorMarker[data-side=left][data-vertical=below] { --floor-leader: 138deg; }
+#fleetLayer .packingFloorMarker[data-side=left] #packingFloorPin { left: auto; right: 10px; }
+#fleetLayer .packingFloorMarker[data-vertical=below] #packingFloorPin { bottom: auto; top: 9px; }
+@media (pointer: coarse) {
+  #fleetLayer #packingFloorPin { min-height: 44px; padding-inline: 9px; }
+}
