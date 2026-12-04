@@ -218,6 +218,7 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
     forklift_drive_bytes = 0
     operator_stop_bytes = 0
     dock_surface_bytes = 0
+    equipment_bytes = 0
     forklift_drive_hash = None
     environment_bytes = 0
     environment_hash = None
@@ -490,6 +491,8 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
             forklift_drive_bytes -= len(files["submission/open-fleet.js"])
             from scripts.judge_factory_environment import register as register_environment
             environment_bytes, environment_hash = register_environment(files, orders_page)
+            equipment_bytes = len(files["submission/factory-equipment.js"])
+            need(0 < equipment_bytes <= 16*1024, "Factory equipment exceeds its 16 KiB optical asset budget")
             from scripts.judge_twin_front import register as register_twin_front
             twin_front_bytes = register_twin_front(files)
             finish_bytes = len(files["submission/fleet-operator.css"])
@@ -725,6 +728,7 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
     core_bytes -= terrain_bytes
     core_bytes -= twin_front_bytes
     core_bytes -= dock_surface_bytes
+    core_bytes -= equipment_bytes
     if first_delivery_movie:
         print(f"Factory core {core_bytes:,} bytes; delivery viewer and companions {delivery_viewer_bytes:,} bytes; "
               f"optional forklift drive {forklift_drive_bytes:,} bytes; factory scenery {environment_bytes:,} bytes")
@@ -789,7 +793,7 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
         # The separately capped optical geometry is lazy-loaded by the driving edition.
         # The cable/ramp film, UHD plate and source trace are fetched only on
         # opening the study; the original Packing card counts against the core.
-        need(total - environment_bytes - crossing_bytes - terrain_bytes - twin_front_bytes - operator_stop_bytes - dock_surface_bytes
+        need(total - environment_bytes - crossing_bytes - terrain_bytes - twin_front_bytes - operator_stop_bytes - dock_surface_bytes - equipment_bytes
              < 261*1024*1024 - 1024*1024,
              f"Public build exceeds the hosting budget: {total:,} bytes")
     out.mkdir(parents=True,exist_ok=True)

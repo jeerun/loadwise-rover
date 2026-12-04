@@ -87,6 +87,23 @@ body:has(> #pairFloor) > header {
 .deliveryEdition #fleetCameras .cameraTileName {
   color: #e5eff0; background: #1b2a34; border-bottom: 2px solid #54767e;
 }
+@media (min-width: 1080px) and (any-hover: hover) {
+  .deliveryEdition #fleetCameras #fleetCameraPreviews > button {
+    width: clamp(104px, 8vw, 128px);
+  }
+  .deliveryEdition #fleetCameras #fleetCameraPreviews:not(:has(> :nth-child(3))) > button {
+    width: clamp(144px, 10vw, 176px);
+  }
+  .deliveryEdition #fleetCameras #fleetCameraPreviews > button:only-child {
+    width: clamp(168px, 12vw, 208px);
+  }
+  .deliveryEdition #fleetCameras #fleetCameraPreviews {
+    max-width: min(100%, 60vw);
+  }
+  .deliveryEdition #fleetCameras #fleetCameraPreviews > button:is(:hover,:focus-visible) .cameraTileName {
+    color: #fff; border-bottom-color: var(--lw-map-accent);
+  }
+}
 .deliveryEdition #fleetCameras .cameraViewHead, .deliveryEdition #fleetCameras .cameraViewBar { background: #1b2730; border-color: var(--lw-rule); }
 .deliveryEdition #fleetCameraVehicles button[aria-pressed=true] {
   background: #264047; border-color: #7fa5a6; box-shadow: inset 0 -2px 0 var(--lw-map-accent);
@@ -115,6 +132,21 @@ body:has(> #pairFloor) #turnReadout { color: #ffcca2; font-family: var(--operato
 .deliveryEdition .truckMotionControl button{border:1px solid #e5ab69;border-radius:3px;background:#433225;color:#ffe8cb;min-height:38px;padding:.28rem .7rem;white-space:nowrap}
 .deliveryEdition .truckMotionControl button[data-command=resume]{background:#143d37;color:#b1f6e6;border-color:#7cb8ab}
 .deliveryEdition .truckMotionControl small{font:500 11px/1.3 system-ui,sans-serif;padding:0 .3rem}
-.deliveryEdition #fleetCameras .cameraViewHead a{color:#9ee5db;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+@media (max-width:1079px), (any-hover:none) {
+  .deliveryEdition[data-fleet=true]:not([data-photo=true]) #fleetCameras {display:none}
+  .deliveryEdition[data-fleet=true]:not([data-photo=true]) .mapExpanded #fleetCameras {display:block}
+  .mapExpanded #fleetCameras[data-view=map] {top:8px;right:8px;max-width:min(42%,220px)}
+  .mapExpanded #fleetCameraView {grid-template-columns:minmax(0,1fr);min-width:0}
+  .mapExpanded #fleetCameras .cameraViewHead {min-width:0;flex-wrap:wrap}
+  .mapExpanded #fleetCameras .cameraViewHead .truckMotionControl small {display:none}
+  .mapExpanded #fleetCameras #fleetCameraBrowse {min-height:44px}
+  .mapExpanded #fleetCameraPreviews {overflow-x:auto;max-width:100%;justify-content:flex-start;pointer-events:auto;overscroll-behavior-x:contain}
+  .mapExpanded #fleetCameras #fleetCameraPreviews > button {width:95px;flex:0 0 95px;min-height:44px}
+  .mapExpanded #fleetCameras .cameraViewBody:has(#motionMonitor[open]) {grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(0,27%)}
+  .mapExpanded #fleetCameras #fleetCameraVehicles {display:flex;overflow-x:auto;scroll-snap-type:x proximity}
+  .mapExpanded #fleetCameraVehicles button {flex:0 0 89px;scroll-snap-align:start}
+  .mapExpanded #fleetCameras #fleetCameraRestore {display:none}
+  .mapExpanded #fleetCameraBack {flex-basis:75px}
+}
 @media(pointer:coarse){.deliveryEdition .truckMotionControl button{min-height:44px;min-width:44px}}
 @media(max-width:650px){.deliveryEdition #fleetCameras .cameraViewHead{flex-wrap:wrap;gap:4px 8px}.deliveryEdition #fleetCameras .truckMotionControl{margin-left:auto}.deliveryEdition #fleetCameras .truckMotionControl small{max-width:9em}}

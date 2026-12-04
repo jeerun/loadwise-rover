@@ -6,6 +6,7 @@ from pathlib import Path
 
 from operator_ui.forklift_turn_attachments import scheduler_edits
 from operator_ui.forklift_stop_attachments import stop_edits
+from operator_ui.fleet_preview_attachments import preview_edits
 from operator_ui.paired_optics_build import DRIVE_PUBLIC, checked_bundle
 
 
@@ -41,6 +42,17 @@ def register(files, application, loader_name):
     floor_script, floor_sheet = floor_camera_assets(files)
     edits = dict(scheduler_edits())
     edits.update(stop_edits())
+    edits.update(preview_edits())
+    # Compact screens get the same mounted lenses when the operator expands
+    # the map. Keep the embedded phone map clear for picking a destination.
+    desktop = 'const desktop = matchMedia("(min-width: 1080px) and (any-hover: hover)");'
+    edits[desktop] = desktop + '\n  const dockAvailable = () => desktop.matches || Boolean(map.closest(".mapExpanded"));'
+    edits['!names.has(id) || !desktop.matches'] = '!names.has(id) || !dockAvailable()'
+    edits['const active = desktop.matches && document.body.matches'] = 'const active = dockAvailable() && document.body.matches'
+    edits['desktop.addEventListener("change", refresh);'] = ('desktop.addEventListener("change", refresh);\n  '
+                                                           'document.addEventListener("loadwise:map-expanded", refresh);')
+    dock_media = '@media (min-width: 1080px) and (any-hover: hover) {\n  .deliveryEdition[data-fleet=true]:not([data-photo=true]) #fleetCameras {'
+    edits[dock_media] = dock_media.replace('@media (min-width: 1080px) and (any-hover: hover)', '@media screen')
     # The archived fleet cameras have their own signed HTML and optics bundle.
     # Attach the current lens at their private renderer only for the driving edition.
     shadow_cache = "const localShadows = new Map();"
@@ -83,13 +95,6 @@ def register(files, application, loader_name):
     # Standalone dispatch has no parent camera desk to initialize the optical pass.
     opened = "stage.visible=true;panel.hidden=false;"
     edits[opened] = opened + "if(window.top===window)queueMicrotask(()=>window.installFleetBayLight(window));"
-    restore = '<button id="fleetCameraRestore"'
-    edits[restore] = ('<a id="fleetRecordedFront" href="Twin-Front-Replay.html" target="_blank" rel="noopener">'
-                      'Recorded pickup ↗</a>' + restore)
-    switched = 'picture.dataset.cameraVehicle = id;'
-    edits[switched] = switched + """
-    const recorded=dock.querySelector("#fleetRecordedFront");
-    recorded.href="Twin-Front-Replay.html"+(id==="forklift"?"#forklift-1":id==="forklift-2"?"#forklift-2":"");"""
     log = "const log = fleetShiftLog(snapshot(), sourceMapHash);"
     edits[log] = log + f'\n    log.browser_motion_model = "{MODEL}";'
     edits["</head>"] = tag + floor_script + "</head>"

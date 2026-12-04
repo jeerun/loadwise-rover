@@ -2,7 +2,7 @@
 
 [Open the factory control room](https://jeerun.github.io/loadwise-rover/). The home link opens the dispatch map. To watch the 120 kg freight crossing, select **Evidence → Freight crossing · recorded replay**.
 
-**Ride with either forklift.** Look down the aisle as each truck approaches its pallet and reverses out of the bay. Switch between the two recorded Isaac cameras at the same instant. Pause to inspect both positions on the plan and the native QNX reply for that frame. [Open the twin pickup cameras](https://jeerun.github.io/loadwise-rover/submission/Twin-Front-Replay.html)
+**See what the dispatched vehicle sees.** Send a delivery and select its camera tile in the upper-right corner of the map. The lens follows the vehicle as it turns. Switch between the five vehicles along the bottom, or select the map thumbnail to return to the same shift. On a phone, select **Expand map** to show the cameras. [Open the interactive map](https://jeerun.github.io/loadwise-rover/submission/Fleet-Orders.html?drive=curves)
 
 On the dispatch map, select a moving forklift and press **Stop** in its map or front-camera controls. Both views follow the truck as it brakes. Press **Resume** when you want it to continue. The operator controls act on browser motion for the dispatched order.
 

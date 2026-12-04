@@ -1,6 +1,8 @@
 # Join the LoadWise Rover team
 
-To review the two recorded cab cameras, build the judge site with `python -m scripts.stage_judge_site --out build/judge-online/dist`, serve the result and open `submission/Twin-Front-Replay.html`. Play, pause or seek in either lens. The map and command readout use its displayed shutter. The selected film loads on demand.
+For the live lenses, build the judge site with `python -m scripts.stage_judge_site --out build/judge-online/dist`, serve the directory over HTTP, and open `submission/Fleet-Orders.html?drive=curves`. Send a delivery to see its mounted camera. On a phone expand the map first. Open the picture, switch vehicles, and use the map thumbnail to return. The vehicle position, camera and local forklift brake use the same browser shift clock. The route authorizations come from the recorded QNX trials.
+
+The optional **Evidence → Recorded front cameras · twin pickup** entry opens the two Isaac films from the registered pickup trial. Its playback clock controls that recording.
 
 Run `python -m isaac_bridge.capture_twin_front --check` to verify both media hashes, camera transforms and recorded command joins without a GPU. Add `--ffmpeg PATH_TO_FFMPEG` for a full decode with FFprobe beside FFmpeg. To regenerate, use the Isaac Sim Python launcher with `-m isaac_bridge.capture_twin_front --ffmpeg PATH_TO_FFMPEG --out build/new-front-capture` and a fresh output directory. The source is the archived aligned pickup trial. [Camera generator](../isaac_bridge/capture_twin_front.py) · [Shutter receipt](../results/endurance-review/twin-mobile-pick/rtx-front/camera.json)
 
