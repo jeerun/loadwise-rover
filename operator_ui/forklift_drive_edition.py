@@ -62,6 +62,7 @@ def register(files, application, loader_name):
     edits[gesture] = gesture + ',#packingFloorPin'
     menu = '["mapPickupReplay",'
     edits[menu] = ('["mapRoadCrossing", "Mixed-Traffic.html", "Road crossing · delivery van"],\n      '
+                   '["mapFreightReplay", "../index.html?view=motion", "Freight crossing · recorded replay"],\n      '
                    '["mapFloorReplay", "Packing-Fleet.html#cable", "Cable cover & ramp · north Packing D"],\n      ' + menu)
     # Standalone dispatch has no parent camera desk to initialize the optical pass.
     opened = "stage.visible=true;panel.hidden=false;"

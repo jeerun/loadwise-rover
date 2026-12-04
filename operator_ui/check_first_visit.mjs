@@ -6,7 +6,7 @@ import {join, resolve} from "node:path";
 import {until, withBrowser} from "./chromium.mjs";
 import {publicSquareIdentity} from "./public_square_identity.mjs";
 import {publishedReleases} from "./published_release.mjs";
-import {cinema, inspectShutter, verifyShutter, acquireReplay, verifyReplay} from "./check_entry_motion.mjs";
+import {verifyShutter, acquireReplay, verifyReplay, cinema} from "./check_entry_motion.mjs";
 
 const [python, chrome, entry, customOut] = process.argv.slice(2);
 const check = python === "--check" || python === "--check-public";
@@ -30,7 +30,9 @@ const pairHash = sha(await readFile(pairFile));
 // three visits by hashing the HTML consumed by the map document. /7 also records the independently loaded
 // environment script and the scene version actually installed after the verified document write. (/3, recorded
 // only at 134832c on December 2, left the logo to the map once per tab; no /3 receipt is kept.)
-const schema = "loadwise-map-first-visit/7";
+// /8 opens the dispatch map directly. Only an explicit replay visit loads freight media.
+const schema = "loadwise-map-first-visit/8";
+const environmentSchema = "loadwise-map-first-visit/7";
 const drivingSchema = "loadwise-map-first-visit/6";
 const shutterSchema = "loadwise-map-first-visit/5";
 const drivingModel = "forklift-corner/1";
@@ -40,6 +42,7 @@ const logoSchema = "loadwise-map-first-visit/4";
 const earlierSchema = "loadwise-map-first-visit/2";
 // After the map is ready, how long a visit watches for the map's own logo, which must not play.
 const mapLogoQuietMs = 4000;
+const optionalResource = /(?:\/entry-motion(?:[./-]|$)|\/ground-optics\/|Paired-Pickup|Twin-Mobile-Pick|showroom(?:\.html)?$|\.(?:mp4|webm|xz|zip)$)/i;
 // A page that replaces itself makes an evaluation fail while the next document loads; such a poll tries again.
 const tolerant = fn => async () => {
   try { return await fn(); }
@@ -104,9 +107,10 @@ function observe(observed) {
     film:release.application(filmFile)};
 }
 async function verify(r) {
-  assert.ok(r.schema === schema || (published && [earlierSchema,logoSchema,shutterSchema,drivingSchema].includes(r.schema)), "Unexpected first-visit schema " + r.schema);
-  const entrance = r.schema !== earlierSchema;
-  const environment = r.schema === schema;
+  assert.ok(r.schema === schema || (published && [earlierSchema,logoSchema,shutterSchema,drivingSchema,environmentSchema].includes(r.schema)), "Unexpected first-visit schema " + r.schema);
+  const directMap = r.schema === schema;
+  const entrance = !directMap && r.schema !== earlierSchema;
+  const environment = directMap || r.schema === environmentSchema;
   const driving = environment || r.schema === drivingSchema;
   const cinematic = driving || r.schema === shutterSchema;
   assert.equal(r.scope.includes("touch emulation"),true);
@@ -127,6 +131,13 @@ async function verify(r) {
   assert.equal(r.public_pair_identity.application_html_sha256,expected.pair);
   assert.equal(r.tour_bookmark.request,"?tour=1");
   assert.ok(r.tour_bookmark.visible);
+  if(directMap){
+    const initial=new URLSearchParams(r.tour_bookmark.requested_map_query);
+    assert.equal(initial.get("tour"),"1");
+    assert.equal(initial.get("drive"),"curves");
+    assert.equal(r.tour_bookmark.displayed_map_query,"?drive=curves");
+    assert.deepEqual(r.tour_bookmark.optional_requests,[]);
+  }
   if(entrance)assert.ok(r.tour_bookmark.entrance?.skipped_by==="Escape" && r.tour_bookmark.entrance.left_ms<3800,
     "A key must skip the entrance logo");
   assert.match(r.tour_bookmark.destination,/\/submission\/Fleet-Orders(?:\.html)?\/?$/i);
@@ -146,12 +157,26 @@ async function verify(r) {
     assert.equal(v.reduced_motion,name==="phone");
     assert.equal(v.saw_first_visit_logo,false,name+": the map must not play the logo"+(entrance?" again":""));
     if(entrance)verifyEntrance(v.entrance,name);
-    if(cinematic){
+    if(cinematic && entrance){
       verifyShutter(v.entrance.shutter,false);
       assert.equal(v.entrance.shutter.mode,"entrance");
       assert.equal(v.entrance.shutter.presented,name==="phone"?"poster":"clip");
       assert.ok(v.entrance.screenshot_through_frame>=v.entrance.shutter.frame && v.entrance.screenshot_through_frame<=v.entrance.shutter.last);
       assert.deepEqual(v.entrance.preview_media,name==="phone"?[]:[cinema.clip]);
+    }
+    if(directMap){
+      const a=v.arrival;
+      assert.ok(a.root_path.endsWith("/") && !/[?#]/.test(a.root_path));
+      assert.equal(a.root_path,r.source.startsWith("https://")?new URL(r.source).pathname:r.root_path);
+      assert.deepEqual(a.storage_keys_before_app,{local:0,session:0});
+      assert.ok(a.map_requested_ms>=0 && a.map_requested_ms<1000,name+": root must request the map without an intro delay");
+      assert.equal(a.root_intro_seen,false,name+": cold root showed an intro");
+      assert.ok(a.requests.includes(a.root_path) && a.requests.includes(v.operator_path),name+": observed both navigation requests");
+      assert.deepEqual(a.requests.filter(url=>optionalResource.test(url)),[]);
+      assert.ok(a.back_to_previous_page,name+": one browser Back must leave the factory");
+      assert.equal(a.map_query,"?drive=curves");
+      assert.deepEqual(v.freight_link,{href:"../index.html?view=motion",separate_tab:true,poster_ready:true,paused:true,source_attached:false});
+      assert.ok(v.inputs.some(event=>event.id==="mapFreightReplay" && event.type==="click" && event.trusted));
     }
     assert.equal(v.saw_opening_hero,false);
     assert.ok(v.home_fits && v.send.visible && v.send.hit && v.send.enabled);
@@ -189,7 +214,7 @@ async function verify(r) {
       assert.equal(sha(await readFile(join(out,file))),r.screenshots[file]);
     }
   }
-  if(cinematic)await verifyReplay(r.motion,r.screenshots,out,release);
+  if(cinematic)await verifyReplay(r.motion,r.screenshots,out,release,directMap);
 }
 if(check){
   if(!published){
@@ -210,11 +235,12 @@ if(check){
 }
 assert.ok(python && chrome && /^https?:\/\//.test(entry),"PYTHON CHROME STAGED_LOOPBACK_OR_PUBLIC_ORIGIN [OUT], or --check[-public] [OUT]");
 const homepage=new URL(entry);
+assert.ok(homepage.pathname.endsWith("/") && !homepage.search && !homepage.hash,"Acquire the plain project root including its trailing slash");
 if(!online)assert.ok(["localhost","127.0.0.1","[::1]"].includes(homepage.hostname),"Local stage must be served on loopback");
 else (await publishedReleases()).guardOutput(join(out,"browser.json"));
 // The site's own entry, at the server root or under a project path such as /loadwise-rover/.
 const entryPath=new URL(".",homepage).pathname;
-const report={schema,scope:"Scripted visits to the factory dispatch map and its recorded ground-freight introduction. Chrome uses desktop input or touch emulation on a workstation. Shutters and QNX replies are checked against the archived camera and native journal. Timings use the browser clock.", source:online?homepage.href:"loopback staged release",map_application_sha256:mapHash,paired_application_sha256:pairHash,views:{},screenshots:{}};
+const report={schema,scope:"Cold visits to the dispatch map and a separate visit to the recorded freight crossing. Chrome uses desktop input or touch emulation on a workstation. Shutters and QNX replies are checked against the archived camera and native journal. Timings use the browser clock.", source:online?homepage.href:"loopback staged release",root_path:entryPath,map_application_sha256:mapHash,paired_application_sha256:pairHash,views:{},screenshots:{}};
 await mkdir(out,{recursive:true});
 await withBrowser(python, chrome, async ({cdp:mainCDP,evaluate:mainEvaluate,info,exceptions,onEvent})=>{
   report.browser=info.product;
@@ -267,8 +293,7 @@ await withBrowser(python, chrome, async ({cdp:mainCDP,evaluate:mainEvaluate,info
   }
   await cdp("Network.enable");
   await cdp("Network.setCacheDisabled", {cacheDisabled:true});
-  // Clear the logo's once-per-tab history only at the original entry, so each view is a first visit. The entrance
-  // notes on its own clock when it hands over to the map; the map reads that note from the tab's session storage.
+  await cdp("Network.setBypassServiceWorker", {bypass:true});
   await cdp("Page.addScriptToEvaluateOnNewDocument",{source:`
     if(location.pathname.includes('/submission/Fleet-Orders') && new URLSearchParams(location.search).get('drive')==='curves'){
       // Hash the exact UTF-8 application the staged loader writes. document.write still consumes the same strings.
@@ -293,18 +318,21 @@ await withBrowser(python, chrome, async ({cdp:mainCDP,evaluate:mainEvaluate,info
         video.requestVideoFrameCallback(presented);
       });
       watchFrames.observe(document,{subtree:true,childList:true});
-      try{sessionStorage.clear()}catch{}
-      addEventListener('pointerdown',event=>{
-        if(event.isTrusted && event.pointerType==='touch' && event.target.closest?.('#skipIntro')){
-          try{sessionStorage.setItem('firstVisitSkipTouch',String(Math.round(performance.now())))}catch{}
-        }
-      },{capture:true,passive:true});
-      addEventListener('click',event=>{
-        if(event.isTrusted && event.target.closest?.('#skipIntro')){
-          try{sessionStorage.setItem('firstVisitSkipClick',String(Math.round(performance.now())))}catch{}
-        }
-      },{capture:true,passive:true});
-      addEventListener('pagehide',()=>{try{sessionStorage.setItem('firstVisitEntrance',JSON.stringify({left_ms:Math.round(performance.now())}))}catch{}},{capture:true});
+      if (!location.search && !location.hash) {
+        // This top-level browsing context is reused for the next viewport. Chrome's
+        // origin storage API clears persistent storage; session storage is per tab.
+        sessionStorage.clear();
+        const arrival={root_path:location.pathname,storage_keys_before_app:{
+          session:sessionStorage.length,local:localStorage.length}};
+        const visibleIntro=()=>[...document.querySelectorAll('[data-loadwise-intro], #motionVideo')].some(el=>
+          el.checkVisibility({opacityProperty:true,visibilityProperty:true}) && el.getBoundingClientRect().height>0);
+        let seen=false;
+        new MutationObserver(()=>{if(visibleIntro())seen=true;}).observe(document,{subtree:true,childList:true,attributes:true});
+        addEventListener('pagehide',()=>{
+          arrival.root_intro_seen=seen || visibleIntro();
+          sessionStorage.setItem('firstVisitRoot',JSON.stringify(arrival));
+        },{once:true});
+      }
     }
     window.firstVisitLogoSeen=false;
     window.firstVisitHeroSeen=false;
@@ -313,43 +341,19 @@ await withBrowser(python, chrome, async ({cdp:mainCDP,evaluate:mainEvaluate,info
       if(document.getElementById('pairedOpening'))window.firstVisitHeroSeen=true;
     }).observe(document,{subtree:true,childList:true});
   `});
-  const entranceNote=()=>evaluate("JSON.parse(sessionStorage.getItem('firstVisitEntrance')||'null')");
-  // Use the same point in the entrance as historical first visits. At 2.5 s the film has
-  // reached the braking interval and the logo remains visible. On the narrow view, then press Skip.
-  async function entranceVisit(name,touch){
-    const shown=await until(tolerant(()=>evaluate(`(()=>{const logo=document.querySelector('[data-loadwise-intro][data-entrance]');
-      return logo?{path:location.pathname,reduced_motion:matchMedia('(prefers-reduced-motion:reduce)').matches}:null})()`)),"entrance logo",15000);
-    await evaluate("new Promise(r=>setTimeout(r,Math.max(0,2500-performance.now())))");
-    const state=await evaluate(`(()=>{const logo=document.querySelector('[data-loadwise-intro][data-entrance]');
-      return {photo_ms:Math.round(performance.now()),running_animations:logo.getAnimations({subtree:true}).filter(a=>a.playState==='running').length}})()`);
-    const shutter=await inspectShutter(evaluate);
-    await screenshot(name+"-logo.jpg");
-    // A still captured during normal playback can include the next shutter. Save the
-    // bounds of the photograph; the separately sampled HUD row has its own exact frame.
-    const screenshot_through_frame=await evaluate("Number(motionGraph.dataset.frame)");
-    const e={...shown,...state,shutter,screenshot_through_frame,preview_media:[...previewMedia],skip:await box("skipIntro"),skipped:false};
-    if(name==="narrow"){
-      assert.ok(touch && e.skip.visible && e.skip.hit && e.skip.enabled,"Reachable Skip button for the narrow touch visit");
-      // Navigation can replace the renderer before CDP acknowledges touchEnd. The entrance
-      // records the browser's trusted click on release, which the destination can then verify.
-      const completed=until(tolerant(()=>evaluate(`(()=>{
-        if(!location.pathname.includes('/submission/Fleet-Orders'))return null;
-        const press=sessionStorage.getItem('firstVisitSkipTouch'),click=sessionStorage.getItem('firstVisitSkipClick');
-        return press && click ? [Number(press),Number(click)] : null;
-      })()`)),"completed touch on Skip and navigation to the dispatch map",15000);
-      await Promise.race([activate("skipIntro",true),completed]);
-      [e.skip_input_ms,e.skip_click_ms]=await completed;
-      e.skipped=true;
-    }
-    return e;
-  }
-  const optional=new Set(), previewMedia=new Set();
-  onEvent("Network.requestWillBeSent",({request})=>{
+  const requests=new Set(), optional=new Set();
+  let rootResponseTime, mapRequestTime, requestedMapQuery;
+  onEvent("Network.responseReceived",({response,type,timestamp})=>{
+    if(type==="Document" && response.url===homepage.href)rootResponseTime=timestamp;
+  });
+  onEvent("Network.requestWillBeSent",({request,type,timestamp})=>{
     const url=new URL(request.url);
     if(!/^https?:$/.test(url.protocol))return;
-    const relative=url.pathname.slice(entryPath.length);
-    if(relative===cinema.clip)previewMedia.add(relative);
-    else if(/Paired-Pickup|Twin-Mobile-Pick|showroom(?:\.html)?$|\.(?:mp4|xz|zip)$/i.test(url.pathname)||relative===cinema.fullData)optional.add(url.pathname);
+    requests.add(url.pathname);
+    if(optionalResource.test(url.pathname))optional.add(url.pathname);
+    if(type==="Document" && url.pathname.startsWith(entryPath+"submission/Fleet-Orders") && mapRequestTime===null){
+      mapRequestTime=timestamp; requestedMapQuery=url.search;
+    }
   });
   const motion=(reduced)=>cdp("Emulation.setEmulatedMedia",{features:[{name:"prefers-reduced-motion",value:reduced?"reduce":"no-preference"}]});
   async function viewport(w,h,touch){
@@ -388,18 +392,24 @@ await withBrowser(python, chrome, async ({cdp:mainCDP,evaluate:mainEvaluate,info
   for(const [name,width,height] of sizes){
     const touch=name!=="desktop", v={viewport:[width,height],input:touch?"emulated touch":"keyboard"};
     report.views[name]=v;
-    await cdp("Page.navigate",{url:"about:blank"});
+    const sentinel="Previous page - "+name;
+    await cdp("Page.navigate",{url:"data:text/html,"+encodeURIComponent("<title>"+sentinel+"</title>")});
+    await until(tolerant(()=>evaluate("document.title==="+JSON.stringify(sentinel))),"known previous page",10000);
+    await cdp("Storage.clearDataForOrigin",{origin:homepage.origin,storageTypes:"all"});
     await viewport(width,height,touch);
     await motion(name==="phone");
-    optional.clear();
-    previewMedia.clear();
+    optional.clear();requests.clear();
+    rootResponseTime=null;mapRequestTime=null;
     const start=performance.now();
     await cdp("Page.navigate",{url:homepage.href});
-    v.entrance=await entranceVisit(name,touch);
     await until(tolerant(()=>evaluate("!!window.squareFleetInspection && !!document.getElementById('mapPickupReplay') && !document.getElementById('deliverySend').disabled")),"ready factory map",30000);
     v.home_to_entry_ms=Math.round(performance.now()-start);
-    Object.assign(v.entrance,await entranceNote());
-    // The map must not play the logo again: watch for it for a while after the map is ready.
+    assert.ok(Number.isFinite(rootResponseTime) && Number.isFinite(mapRequestTime),"Observed root response and map navigation");
+    v.arrival=await evaluate("JSON.parse(sessionStorage.getItem('firstVisitRoot'))");
+    assert.ok(v.arrival,name+": direct handoff from the actual root document");
+    v.arrival.map_requested_ms=Math.round((mapRequestTime-rootResponseTime)*1000);
+    v.arrival.map_query=await evaluate("location.search");
+    // Capture late requests or a delayed splash before the first operator input.
     const quiet=performance.now()+mapLogoQuietMs;
     while(!await evaluate("firstVisitLogoSeen") && performance.now()<quiet)await new Promise(r=>setTimeout(r,100));
     const initial=await evaluate(`(async()=>{
@@ -419,9 +429,10 @@ await withBrowser(python, chrome, async ({cdp:mainCDP,evaluate:mainEvaluate,info
     v.send=await box("deliverySend");
     assert.ok(v.send.visible && v.send.hit && v.send.enabled,"Visible enabled dispatch on "+name);
     await screenshot(name+"-home.jpg");
+    v.arrival.requests=[...requests].sort();
     v.optional_media_requests_before_action=[...optional];
     await evaluate(`window.visitInputs=[];for(const type of ["click","keydown","touchstart"])document.addEventListener(type,e=>{
-      const id=e.target.closest("a,button")?.id;if(id==="mapPickupReplay"||id==="deliverySend")window.visitInputs.push({id,type,trusted:e.isTrusted})},{capture:true,passive:true});`);
+      const id=e.target.closest("a,button")?.id;if(["mapPickupReplay","mapFreightReplay","deliverySend"].includes(id))window.visitInputs.push({id,type,trusted:e.isTrusted})},{capture:true,passive:true});`);
     if(!touch)await tabTo("deliverySend");
     await activate("deliverySend",touch);
     v.order=await until(()=>evaluate("squareFleetInspection().history[0]"),"first assigned order",20000);
@@ -464,18 +475,30 @@ await withBrowser(python, chrome, async ({cdp:mainCDP,evaluate:mainEvaluate,info
       v.aligned=await snapshot();verifySample(v.aligned,"aligned");
       await screenshot(name+"-aligned.jpg");
     });
+    if(!touch)await tabTo("mapFreightReplay");
+    else await evaluate("document.getElementById('mapFreightReplay').scrollIntoView({block:'center',behavior:'instant'})");
+    const freight=await box("mapFreightReplay");
+    assert.ok(freight.visible && freight.hit,name+": replay is reachable from Evidence");
+    const freightURL=await evaluate("document.getElementById('mapFreightReplay').href");
+    await activate("mapFreightReplay",touch);
+    await evidenceTab(freightURL,async()=>{
+      await until(()=>evaluate("document.documentElement.dataset.mode==='replay' && document.getElementById('motionPoster')?.naturalWidth>0 && !!document.getElementById('motionGraph')?.dataset.frame"),"selected freight replay");
+      v.freight_link={href:freight.href,separate_tab:freight.target==="_blank",...await evaluate("({poster_ready:motionPoster.naturalWidth>0,paused:motionVideo.paused,source_attached:!!motionVideo.currentSrc})")};
+    });
     v.inputs=await evaluate("visitInputs");
     v.order_preserved=await evaluate("squareFleetInspection().history[0]?.order === 1 && document.getElementById('deliveryEvidence').open");
+    // A replaced router leaves the previous tab history entry directly behind the map.
+    await evaluate("setTimeout(()=>history.back(),0);true");
+    v.arrival.back_to_previous_page=await until(tolerant(()=>evaluate("document.title==="+JSON.stringify(sentinel))),"single Back to previous page");
   }
   await viewport(1440,900,false);
+  optional.clear();mapRequestTime=null;requestedMapQuery=null;
   await cdp("Page.navigate",{url:new URL("?tour=1",homepage).href});
-  // Any key skips the entrance logo: press Escape as soon as it shows.
-  await until(tolerant(()=>evaluate("!!document.querySelector('[data-loadwise-intro][data-entrance]')")),"entrance logo before the tour",15000);
-  await key("Escape",27);
   await until(tolerant(()=>evaluate("!!window.squareFleetInspection && document.getElementById('deliveryTour') && !document.getElementById('deliveryTour').hidden")),"bookmarked tour opens",30000);
-  report.tour_bookmark=await evaluate("({destination:location.pathname,visible:document.getElementById('deliveryTour').getBoundingClientRect().height>0})");
+  report.tour_bookmark=await evaluate("({destination:location.pathname,displayed_map_query:location.search,visible:document.getElementById('deliveryTour').getBoundingClientRect().height>0})");
   report.tour_bookmark.request="?tour=1";
-  report.tour_bookmark.entrance={skipped_by:"Escape",...await entranceNote()};
+  report.tour_bookmark.requested_map_query=requestedMapQuery;
+  report.tour_bookmark.optional_requests=[...optional];
   await cdp("Page.navigate",{url:new URL("#shipping",homepage).href});
   await until(tolerant(()=>evaluate("!!document.getElementById('pairedFilm') && !!document.getElementById('shipping')")),"legacy gallery bookmark",30000);
   report.showroom_url=await evaluate("location.pathname+location.hash");

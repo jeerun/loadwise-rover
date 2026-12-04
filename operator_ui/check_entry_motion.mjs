@@ -97,13 +97,13 @@ export function verifyShutter(v,full,requestedFrame=null){
   }
 }
 
-const coldFiles=["index.html","entry-motion.js","entry-motion.css",opening+"opening.jpg",cinema.clip,opening+"preview.json"];
+const previewFiles=["index.html","entry-motion.js","entry-motion.css",opening+"opening.jpg",cinema.clip,opening+"preview.json"];
 
-export async function verifyReplay(r,screenshots,out,release){
+export async function verifyReplay(r,screenshots,out,release,mapFirst=false){
   assert.equal(r.run,camera.run_id);assert.equal(r.wire_sha256,camera.wire_sha256);
   assert.equal(r.movie_sha256,camera.movie.sha256);
   assert.equal(r.served[optics+camera.movie.file].sha256,camera.movie.sha256);
-  assert.ok(coldFiles.reduce((n,file)=>n+r.served[file].bytes,0)<=384*1024,"Bounded entrance transfer");
+  assert.ok(previewFiles.reduce((n,file)=>n+r.served[file].bytes,0)<=384*1024,"Bounded motion preview transfer");
   assert.match(r.manifest_sha256,/^[0-9a-f]{64}$/);
   if(release){
     assert.equal(r.manifest_sha256,release.manifest_sha256,"Measured publication must match the verified release");
@@ -118,6 +118,10 @@ export async function verifyReplay(r,screenshots,out,release){
   }
   for(const [name,v] of Object.entries(r.views)){
     assert.deepEqual(v.viewport,name==="desktop"?[1440,900]:[390,844]);
+    if(mapFirst){
+      assert.equal(v.preview_opt_in,name==="desktop"?"replay":null);
+      assert.equal(v.full_opt_in,"motion");
+    }
     verifyShutter(v.opening,true);
     assert.equal(v.opening.presented,"poster");assert.equal(v.opening.frame,380);
     assert.deepEqual(v.initial_movies,[],"Movie download before operator playback");
@@ -154,6 +158,7 @@ export async function verifyReplay(r,screenshots,out,release){
   }
   for(const key of ["save_data","blocked_play"]){
     const v=r[key];
+    if(mapFirst)assert.equal(v.preview_opt_in,"replay");
     verifyShutter(v.shutter,false);
     assert.equal(v.shutter.presented,"poster");assert.equal(v.shutter.frame,380);
     assert.equal(v.returned,true);
@@ -209,24 +214,26 @@ export async function acquireReplay({cdp,evaluate,onEvent,homepage,screenshot,vi
     r.manifest_sha256=digest(manifestBytes);
     const manifest=JSON.parse(manifestBytes.toString("utf8"));
     r.served={};
-    for(const file of [...coldFiles,cinema.fullData,optics+camera.movie.file]){
+    for(const file of [...previewFiles,cinema.fullData,optics+camera.movie.file]){
       assert.ok(manifest.files[file]?.bytes>0&&/^[a-f0-9]{64}$/.test(manifest.files[file]?.sha256),"release file "+file);
       r.served[file]=manifest.files[file];
     }
     for(const [name,w,h,touch] of [["desktop",1440,900,false],["phone",390,844,true]]){
-      const v={viewport:[w,h],input:touch?"touch emulation":"mouse and keyboard",events:{}};
+      const v={viewport:[w,h],input:touch?"touch emulation":"mouse and keyboard",preview_opt_in:null,events:{}};
       r.views[name]=v;
       await viewport(w,h,touch);await motion(touch);movies.clear();
       if(touch)await navigate(new URL("?view=motion",homepage));
       else{
-        // Follow the actual intro's replay control. The ordinary replay click must not trigger Skip.
-        await navigate(homepage);
-        await until(()=>evaluate("!!document.getElementById('motionReplay')").catch(()=>false),"intro replay control");
+        // Follow the preview's visible replay control after explicitly requesting the preview.
+        await navigate(new URL("?intro=replay",homepage));
+        await until(()=>evaluate("document.documentElement.dataset.mode==='entrance' && !!document.getElementById('motionReplay')").catch(()=>false),"opt-in preview replay control");
+        v.preview_opt_in=await evaluate("new URLSearchParams(location.search).get('intro')");
         await press("#motionReplay",false);
         // Preview was allowed on the entrance, but the full film must not start on replay until requested.
         movies.delete(cinema.clip);
       }
       await until(()=>evaluate("document.documentElement.dataset.mode==='replay' && document.getElementById('motionPoster')?.naturalWidth>0").catch(()=>false),"opt-in player opened");
+      v.full_opt_in=await evaluate("new URLSearchParams(location.search).get('view')");
       await untilFrame(380);
       v.opening=await inspectShutter(evaluate);v.initial_movies=[...movies].filter(path=>touch||path!==cinema.clip);
       // Each event selection is a real interaction which seeks and pauses the presentation.
@@ -277,12 +284,13 @@ export async function acquireReplay({cdp,evaluate,onEvent,homepage,screenshot,vi
     ]){
       const init=await cdp("Page.addScriptToEvaluateOnNewDocument",{source});
       try{
-        movies.clear();await navigate(homepage);
-        await until(()=>evaluate("document.documentElement.dataset.presented==='poster'&&document.getElementById('motionPoster').naturalWidth>0").catch(()=>false),"first frame for "+name);
+        movies.clear();await navigate(new URL("?intro=replay",homepage));
+        await until(()=>evaluate("document.documentElement.dataset.mode==='entrance' && document.documentElement.dataset.presented==='poster' && document.getElementById('motionPoster').naturalWidth>0").catch(()=>false),"opt-in preview first frame for "+name);
         if(name==="blocked_play")await until(()=>evaluate("window.rejectedMotionPlay===true"),"autoplay rejected");
         // Inspect a poster after rendering has had time to advance a normally playing film.
         await evaluate("new Promise(done=>setTimeout(done,250))");
-        const v=r[name]={shutter:await inspectShutter(evaluate),movies:[...movies],attempted:await evaluate("!!window.rejectedMotionPlay")};
+        const v=r[name]={shutter:await inspectShutter(evaluate),movies:[...movies],attempted:await evaluate("!!window.rejectedMotionPlay"),
+          preview_opt_in:await evaluate("new URLSearchParams(location.search).get('intro')")};
         await ready();v.returned=true;
       }finally{await cdp("Page.removeScriptToEvaluateOnNewDocument",init);}
     }

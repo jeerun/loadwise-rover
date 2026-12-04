@@ -6,42 +6,43 @@
   <meta name="theme-color" content="#111817">
   <link rel="icon" href="data:,">
   <title>Factory dispatch · LoadWise Rover</title>
-  <style>html{color-scheme:dark;background:#111817;color:#f0f0e9;font:1rem system-ui}a{color:#ffb579}[hidden],html[data-redirect] body{display:none!important}</style>
+  <style>html{color-scheme:dark;background:#111817;color:#f0f0e9;font:1rem system-ui}a{color:#ffb579}[hidden],html:not([data-mode]) #motionRoom{display:none!important}</style>
   <script>
-    // Keep camera-gallery bookmarks and map deep links at their existing addresses.
     (() => {
       const gallery = ["#shipping","#shippingTitle","#railTitle","#viewerTitle","#title","#floorToolsTitle","#driverGalleryTitle","#pairedOpening"];
+      const url = new URL(location.href);
       if (gallery.includes(location.hash)) {
-        document.documentElement.dataset.redirect = "";
-        const target = new URL("showroom.html",location.href);
-        target.search = location.search; target.hash = location.hash;
-        location.replace(target.href);
+        location.replace("showroom.html" + url.search + url.hash);
         return;
       }
       const root = document.documentElement;
-      root.dataset.mode = new URLSearchParams(location.search).get("view") === "motion" ? "replay" : "entrance";
-      root.dataset.presented = "poster";
-      const poster = document.createElement("link");
-      poster.rel = "preload";
-      poster.as = "image";
-      poster.href = "results/endurance-review/factory-square/entry-motion/opening.jpg";
-      document.head.append(poster);
-      const target = new URL("submission/Fleet-Orders.html",location.href);
-      target.search = location.search; target.hash = location.hash;
+      const replay = url.searchParams.get("view") === "motion";
+      const preview = url.searchParams.get("intro") === "replay";
+      const target = new URL("submission/Fleet-Orders.html" + url.search + url.hash, url);
       target.searchParams.set("drive","curves");
       target.searchParams.delete("intro");
-      if (root.dataset.mode === "replay") target.searchParams.delete("view");
-      let leaving = false;
-      function openMap() {
-        if (leaving) return;
-        leaving = true;
+      if (replay) target.searchParams.delete("view");
+      function markVisit() {
         try { sessionStorage.setItem("loadwise.ident.seen","1"); } catch {}
+      }
+      function openMap() {
+        markVisit();
         location.replace(target.href);
       }
+      if (!replay && !preview) {
+        openMap();
+        return;
+      }
+      root.dataset.mode = replay ? "replay" : "entrance";
+      root.dataset.presented = "poster";
+      const sheet = document.createElement("link");
+      sheet.rel = "stylesheet"; sheet.href = "entry-motion.css";
+      document.head.append(sheet);
       window.addEventListener("DOMContentLoaded",() => {
-        document.getElementById("motionDispatch").addEventListener("click",() => {
-          try { sessionStorage.setItem("loadwise.ident.seen","1"); } catch {}
-        });
+        const script = document.createElement("script");
+        script.src = "entry-motion.js";
+        document.head.append(script);
+        document.getElementById("motionDispatch").addEventListener("click",markVisit);
         document.getElementById("motionMap").href = target.href;
         document.getElementById("motionMap").addEventListener("click",event => {
           if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -67,8 +68,6 @@
       });
     })();
   </script>
-  <link rel="stylesheet" href="entry-motion.css">
-  <script src="entry-motion.js" defer></script>
 </head>
 <body>
   <main id="motionRoom" data-loadwise-intro data-entrance>
@@ -144,6 +143,6 @@
       </details>
     </section>
   </main>
-  <noscript><p><a href="submission/Fleet-Orders.html">Open factory dispatch</a> · <a href="showroom.html">Factory showroom</a></p></noscript>
+  <noscript><p><a href="submission/Fleet-Orders.html?drive=curves">Open factory dispatch</a> · <a href="showroom.html">Factory showroom</a></p></noscript>
 </body>
 </html>

@@ -2013,6 +2013,38 @@ def onboard_drive_evidence(archive, files, directory, manifest, atlas, app):
               "The moving camera lost its registered aisle or floor")
 
 
+def first_visit_evidence(archive, files, manifest):
+    from scripts.stage_judge_site import PublicHTML
+
+    folder = "results/endurance-review/twin-mobile-pick/first-visit/offline/"
+    first = json.loads(archive.read(folder + "browser.json"))
+    entry = archive.read("operator_ui/static/factory_entry.html").replace(b"\r\n", b"\n")
+    document = PublicHTML()
+    document.feed(entry.decode("utf-8"))
+    eager_player = any(posixpath.normpath(link) == "entry-motion.js" for link in document.links)
+    if first["schema"] != "loadwise-map-first-visit/8":
+        # A historical cinematic visit is evidence for its original eager-loading page.
+        check(eager_player and first["schema"] in {
+            "loadwise-map-first-visit/5", "loadwise-map-first-visit/6", "loadwise-map-first-visit/7"},
+            "Cinematic first-visit receipt belongs to a different staged release")
+        return
+    check(not eager_player and first["source"] == "loopback staged release"
+          and first["landing_application_sha256"] == first["manifest_landing_sha256"]
+          == manifest["files"]["index.html"]["sha256"] == sha(entry)
+          and first["map_application_sha256"] == manifest["fleet_orders_application_sha256"]
+          and first["driving_application_sha256"] == manifest["forklift_driving_application_sha256"],
+          "Direct-map first visit belongs to a different staged release")
+    check(set(first["views"]) == {"desktop", "phone", "narrow"}
+          and all(view["arrival"]["root_intro_seen"] is False and view["optional_media_requests_before_action"] == []
+                  for view in first["views"].values()), "The first-visit evidence did not open directly on the map")
+    screens = {size + "-" + state + ".jpg" for size in first["views"]
+               for state in ("home", "dispatched", "offset", "aligned")}
+    screens.update(("desktop-motion.jpg", "phone-motion.jpg"))
+    check(set(first["screenshots"]) == screens
+          and all(files.get(folder + name, {}).get("sha256") == first["screenshots"][name] for name in screens),
+          "Direct-map first-visit screenshot set or contents differ from the browser receipt")
+
+
 def driver_gallery_evidence(archive, files, folder, photo):
     """Join the photographed vehicle and the playable cameras to their respective sources."""
     directory = folder + "driver-gallery/"
@@ -2042,6 +2074,8 @@ def driver_gallery_evidence(archive, files, folder, photo):
     if "showroom.html" in manifest["files"]:
         check(manifest["files"]["showroom.html"]["sha256"] == visit["staged_gallery_sha256"],
               "Staged showroom differs from the recorded browser gallery")
+    if "entry-motion.js" in manifest["files"]:
+        first_visit_evidence(archive, files, manifest)
     views = visit["views"]
     check(set(views) == {"desktop.jpg", "detail.jpg", "phone.jpg", "driver-gallery.jpg"}, "Driver screenshot set changed")
     for name, view in views.items():

@@ -175,7 +175,7 @@ def check_links(files):
 
 
 def stage_motion_entrance(files, ground_media, static):
-    """Serve the opening from the registered freight run. Account for both cold entry and full replay."""
+    """Stage the optional preview and full replay of the registered freight run."""
     from operator_ui.entry_motion import motion_data, registered_assets
 
     prefix = "results/endurance-review/factory-square/entry-motion/"
@@ -189,14 +189,14 @@ def stage_motion_entrance(files, ground_media, static):
         files[name] = (static / name.replace("-", "_")).read_text(encoding="utf-8").encode("utf-8")
 
     # The same freight-media budget covers the master, derived preview and telemetry.
-    # Only the short excerpt, its poster and its own command samples are needed to open the map.
+    # This set is fetched only for the optional freight preview.
     cold_paths = ["index.html", "entry-motion.css", "entry-motion.js", preview["movie"],
                   preview["poster"], prefix + "preview.json"]
     ground_media.update(assets)
     files.update(assets)
     cold_bytes = sum(len(files[name]) for name in cold_paths)
-    need(cold_bytes <= 384 * 1024, f"Freight opening exceeds 384 KiB before map load: {cold_bytes:,} bytes")
-    print(f"Freight opening {cold_bytes:,} bytes; full film loads on request")
+    need(cold_bytes <= 384 * 1024, f"Freight preview exceeds 384 KiB: {cold_bytes:,} bytes")
+    print(f"Optional freight preview {cold_bytes:,} bytes; full film loads on request")
 
 
 def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
