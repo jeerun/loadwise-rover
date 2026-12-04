@@ -470,6 +470,9 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
             forklift_drive_bytes -= len(files["submission/open-fleet.js"])
             from scripts.judge_factory_environment import register as register_environment
             environment_bytes, environment_hash = register_environment(files, orders_page)
+            finish_bytes = len(files["submission/fleet-operator.css"])
+            need(finish_bytes <= 16*1024, "Operator and camera styling exceeds 16 KiB")
+            environment_bytes += finish_bytes
             from operator_ui.export_mixed_traffic import render as render_crossing
             crossing_page = "submission/Mixed-Traffic.html"
             crossing = (ROOT / crossing_page).read_bytes()
@@ -484,13 +487,32 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
             files[gallery_page] = files[gallery_page].replace(
                 anchor, anchor + b'\n    <a href="submission/Run-Forklifts.html">Run two forklifts</a>'
                                + b'\n    <a href="index.html?view=motion">Replay the crossing stop</a>'
-                               + b'\n    <a href="submission/Mixed-Traffic.html">Driven truck at Packing D</a>')
+                               + b'\n    <a href="submission/Mixed-Traffic.html">Delivery van at Packing D</a>')
     # Modern section links open the measured lift itself. Older editions retain their
     # small station directory at this URL. Neither application preloads the replay.
     mixed_page = "submission/Mixed-Floor-3D.html"
     section_replay = b'id="fleetSection"' in files.get(fleet_page, b"")
     for name,raw in card_files(ROOT, section_replay=section_replay).items():
         files["submission/"+name]=raw
+    # The small Packing summary is enough for historical releases. The new
+    # section action opens the actual camera, measured poses and native trace.
+    terrain_bytes = 0
+    if crossing_bytes:
+        from operator_ui.export_packing_fleet import build as packing_replay
+        page = "submission/Packing-Fleet.html"
+        summary_bytes = len(files[page])
+        replay = (ROOT / page).read_bytes()
+        need(replay == packing_replay(require_media=True), "Regenerate the packing cable and ramp replay")
+        files[page] = replay
+        terrain_bytes = len(replay) - summary_bytes
+        for filename in ("report.json", "native.json", "wire.json.gz"):
+            path = "results/endurance-v2/portal-fleet/" + filename
+            raw = (ROOT / path).read_bytes()
+            scan_text(gzip.decompress(raw) if filename.endswith(".gz") else raw)
+            if path not in files:
+                terrain_bytes += len(raw)
+            files[path] = raw
+        need(0 < terrain_bytes <= 5200*1024, "Packing terrain replay and recordings exceed their on-demand budget")
     if section_replay:
         raw = (ROOT/mixed_page).read_bytes()
         browser = load("results/endurance-review/mixed-floor/orbit/browser.json")
@@ -674,9 +696,10 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
     core_bytes -= delivery_viewer_bytes
     need(forklift_drive_bytes <= 32*1024, "Unexpected optional forklift driving edition size")
     core_bytes -= forklift_drive_bytes
-    need(environment_bytes <= 24*1024, "Factory scenery exceeds the separate 24 KiB budget")
+    need(environment_bytes <= 56*1024, "Factory scenery and camera interface exceed 56 KiB")
     core_bytes -= environment_bytes
     core_bytes -= crossing_bytes
+    core_bytes -= terrain_bytes
     if first_delivery_movie:
         print(f"Factory core {core_bytes:,} bytes; delivery viewer and companions {delivery_viewer_bytes:,} bytes; "
               f"optional forklift drive {forklift_drive_bytes:,} bytes; factory scenery {environment_bytes:,} bytes")
@@ -739,7 +762,9 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
         # and the entire original site remain within the existing site budget.
         total = sum(len(v) for k,v in files.items() if k != first_delivery_movie)
         # The separately capped optical geometry is lazy-loaded by the driving edition.
-        need(total - environment_bytes - crossing_bytes < 261*1024*1024 - 1024*1024,
+        # The cable/ramp film, UHD plate and source trace are fetched only on
+        # opening the study; the original Packing card counts against the core.
+        need(total - environment_bytes - crossing_bytes - terrain_bytes < 261*1024*1024 - 1024*1024,
              f"Public build exceeds the hosting budget: {total:,} bytes")
     out.mkdir(parents=True,exist_ok=True)
     present={f.relative_to(out).as_posix() for f in out.rglob("*") if f.is_file()}

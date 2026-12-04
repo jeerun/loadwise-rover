@@ -92,8 +92,18 @@ if (python === "--check") {
     await cdp("Emulation.setDeviceMetricsOverride",{width:1440,height:900,deviceScaleFactor:1,mobile:false});
     await cdp("Page.navigate",{url:map.href});
     await until(()=>evaluate("Boolean(document.querySelector('#mapRoadCrossing'))"),"road crossing in the map menu");
+    const terrainHref="Packing-Fleet.html#cable";
+    assert.equal(await evaluate("document.querySelector('#mapFloorReplay')?.getAttribute('href')"),terrainHref);
+    assert.equal(await evaluate("document.querySelector('#fleetFloorReplay')?.hidden"),true,"terrain action belongs to Packing D");
     await evaluate("const section=document.querySelector('#fleetSection');section.value='D';section.dispatchEvent(new Event('change',{bubbles:true}))");
     r.map_link = await until(()=>evaluate("document.querySelector('#fleetSectionStudy')?.getAttribute('href')==='Mixed-Traffic.html' && document.querySelector('#fleetSectionStudy').getAttribute('href')"),"Packing D road action");
+    assert.equal(await evaluate("document.querySelector('#fleetFloorReplay')?.getAttribute('href')"),terrainHref);
+    assert.ok(await evaluate("document.querySelector('#fleetFloorReplay').getBoundingClientRect().height>=32"),"visible section terrain replay");
+    await cdp("Page.navigate",{url:new URL(terrainHref,map).href});
+    await until(()=>evaluate("document.body?.dataset.ready==='true' && document.body.dataset.mode==='plan'"),"physical carrier replay, not workcell directory");
+    const terrain=await (await fetch(new URL("results/endurance-v2/portal-fleet/report.json",root))).json();
+    assert.equal(await evaluate("document.getElementById('time').textContent"),terrain.wheel_first_surface_sample_s.fl["cable-protector"].toFixed(2)+" s");
+    assert.ok((await evaluate("document.getElementById('source').textContent")).includes(terrain.run_id));
     await open(new URL(r.map_link,map).href);
     r.renderer = (await state()).renderMode;
     await click("#trafficPlay");

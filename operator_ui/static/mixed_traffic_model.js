@@ -89,10 +89,10 @@ globalThis.LoadWiseMixedTraffic = (() => {
   function reason(phase, signal) {
     if ((phase === "braking" || phase === "holding") && signal === "unknown")
       return "Crossing observation unavailable. Hold behind the stop bar.";
-    if (signal === "confirming") return "Truck tail clear. Confirming the empty crossing.";
+    if (signal === "confirming") return "Van tail clear. Confirming the empty crossing.";
     switch (phase) {
-      case "braking": return "Truck on approach. Brake to the stop bar.";
-      case "holding": return "Hold while the truck clears the carrier path.";
+      case "braking": return "Van on approach. Brake to the stop bar.";
+      case "holding": return "Hold while the van clears the carrier path.";
       case "crossing": return "Crossing clear. Proceed to Packing.";
       case "docking": return "Brake for the Packing handoff.";
       case "arrived": return "Carrier stopped at Packing.";

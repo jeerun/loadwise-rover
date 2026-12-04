@@ -38,6 +38,7 @@ await withBrowser(python,chrome,async({cdp,evaluate,click,exceptions,info})=>{
       return {tick:+document.body.dataset.tick,sample:+document.body.dataset.sample,mode:document.body.dataset.mode,time:q("time").textContent,
         packet:q("packet").textContent,requested:q("requested").textContent,approved:q("approved").textContent,speed:q("measured").textContent,
         positions:cells("vehicles"),torques:cells("efforts"),overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),
+        shown:["plate","plan","film"].filter(id=>q(id).getBoundingClientRect().height>0),
         features:Array.from(q("plan").querySelectorAll("[data-feature]"),e=>e.dataset.feature),
         profilePoints:q("profile").querySelector("polyline")?.points.numberOfItems,
         natural:q("plate").naturalWidth,run:q("source").textContent,rise:q("rise").textContent};
@@ -45,6 +46,7 @@ await withBrowser(python,chrome,async({cdp,evaluate,click,exceptions,info})=>{
     function verify(view,index,mode){
       const frame=motion.frames[index],row=rows[index],reply=replies.get(row.command_seq);
       assert.equal(view.sample,index);assert.equal(view.tick,frame.tick);assert.equal(view.mode,mode);
+      assert.deepEqual(view.shown,[mode==="photo"?"plate":mode],"one visible inspection surface");
       assert.equal(view.time,frame.time_s.toFixed(2)+" s");assert.ok(view.run.includes(motion.run_id));
       assert.equal(view.approved,reply?Number(reply.split(" ")[8]).toFixed(3)+" m/s":"—");
       assert.equal(view.requested,Number(row.nominal_mps).toFixed(3)+" m/s");
@@ -118,7 +120,27 @@ await withBrowser(python,chrome,async({cdp,evaluate,click,exceptions,info})=>{
       await until(()=>evaluate("document.getElementById('time').textContent==='2.00 s'"),"film seek with sample join");
       const v=await read(),stamp=movie.frames[2*movie.fps];verify(v,frameAt(stamp.time_s),"film");assert.equal(v.tick,stamp.tick);
     }
-    assert.deepEqual(exceptions,[]);report.viewports[name]={width,height,events:selected,photo:!!photo,movie:!!movie,overflow_px:0};
+    const shared={};
+    await cdp("Page.navigate",{url:"about:blank"});await until(()=>evaluate("location.href==='about:blank'"),"fresh shared replay");
+    for(const [event,surface] of [["cable","cable-protector"],["ramp","receiving-deck"]]){
+      const time=audit.wheel_first_surface_sample_s.fl[surface],index=frameAt(time);
+      await cdp("Page.navigate",{url:file+"#"+event});
+      await until(()=>evaluate(`document.body?.dataset.ready==='true' && document.body.dataset.sample==='${index}'`),"registered "+event+" link");
+      verify(await read(),index,"plan");shared[event]={sample:index,time_s:time};
+      if(movie){
+        const shutter=await evaluate(`new Promise(resolve=>{
+          const video=document.getElementById('film');
+          video.requestVideoFrameCallback((_,m)=>{video.pause();resolve(m.mediaTime)});
+          document.getElementById('filmMode').click();
+        })`);
+        const expected=Math.floor(time*movie.fps+1e-7);
+        assert.equal(Math.round(shutter*movie.fps),expected,event+" first presented camera frame");
+        const stamp=movie.frames[expected];verify(await read(),frameAt(stamp.time_s),"film");
+        shared[event].camera_time_s=stamp.time_s;
+        if(event==="ramp")await snap("ramp-camera");
+      }
+    }
+    assert.deepEqual(exceptions,[]);report.viewports[name]={width,height,events:selected,deep_links:shared,photo:!!photo,movie:!!movie,overflow_px:0};
   }
 });
 await writeFile(path.join(out,"browser.json"),JSON.stringify(report,null,2)+"\n");

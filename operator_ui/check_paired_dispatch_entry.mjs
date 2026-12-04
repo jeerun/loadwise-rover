@@ -20,6 +20,7 @@ const driveMap = "Fleet-Orders.html?drive=curves";
 const site = await json("sim/factory_square.json");
 const sourceHashes = {};
 for (const [publicPath, local] of [[scenario,"operator_ui/static/paired_dispatch.html"],
+  ["submission/fleet-operator.css","operator_ui/static/fleet_operator_finish.css"],
   [publicScript,"operator_ui/static/paired_dispatch.js"],
   ["submission/paired-optics.min.js","operator_ui/static/paired-optics.min.js"],
   ["submission/forklift-drive.min.js","operator_ui/static/forklift-drive.min.js"],

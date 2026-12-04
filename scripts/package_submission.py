@@ -668,6 +668,9 @@ def expanded_assets(archive,prefix=""):
                         studio_code+=tuple(curves+name for name in ("turns.json","travel.json.gz",
                             "LoadWise-factory-run.mp4","factory-run-capture.json","factory-run-poster.jpg",
                             "tracked-corner.jpg","onboard-pair.jpg","optics-capture.json"))
+                        if b"source-f41c5c19" in archive.read(prefix+"operator_ui/check_forklift_turns.mjs"):
+                            studio_code += tuple(curves + "source-f41c5c19/" + name for name in
+                                                 ("paired_dispatch.html", "forklift_drive_edition.py"))
                         if b"judge_factory_environment" in archive.read(prefix+"scripts/stage_judge_site.py"):
                             studio_code+=("scripts/judge_factory_environment.py","operator_ui/static/fleet_factory_architecture.js",
                                           "operator_ui/static/fleet_floor_atlas.js","operator_ui/static/fleet_environment.js",
@@ -684,7 +687,10 @@ def expanded_assets(archive,prefix=""):
                           "operator_ui/static/mixed_traffic.html","operator_ui/static/mixed_traffic.css",
                           "operator_ui/static/mixed_traffic.js","operator_ui/static/mixed_traffic_model.js",
                           "operator_ui/static/mixed_traffic_scene.js","operator_ui/check_mixed_traffic_model.mjs",
+                          "operator_ui/static/fleet_operator_finish.css","operator_ui/court_materials.py",
                           "operator_ui/check_mixed_traffic_browser.mjs")
+            studio_code+=tuple("assets/factory-optics/packing-crossing/"+name
+                               for name in ("materials.json","concrete.jpg","concrete-normal.jpg","factory.rgbe"))
             studio_code+=tuple("results/endurance-review/factory-square/mixed-traffic/"+name
                                for name in ("browser.json","road.jpg","onboard.jpg","phone.jpg"))
         if b"fleet_shift_log.js" in archive.read(prefix+"operator_ui/export_fleet_orders.py"):

@@ -7,9 +7,9 @@
   const phaseNames = {approach:"Approaching", braking:"Braking", holding:"Holding", crossing:"Crossing", docking:"Docking", arrived:"Arrived"};
   const signalNames = {clear:"Clear", occupied:"Occupied", confirming:"Confirming", unknown:"Unknown"};
   const cases = [
-    ["crossing", "Truck crossing", "A driver brings a delivery truck in from the west. Watch the robot yield and rejoin its route."],
+    ["crossing", "Delivery van", "A delivery van approaches from the west. Watch the robot yield and continue to Packing D."],
     ["clear", "Clear crossing", "The same route is open. Watch when the robot enters the crossing."],
-    ["blind", "Sensor unavailable", "You can see the truck from the map. The robot has no crossing signal to authorize entry."]
+    ["blind", "Sensor unavailable", "The van is visible on the map. The robot holds until it can confirm the crossing is clear."]
   ];
   let mode = "crossing", view = "map", time = 0;
   let playing = false, frame = 0, lastTick = 0;
@@ -29,7 +29,8 @@
       button.setAttribute("aria-pressed", String(button.dataset.view === view));
     }
     set($("sceneLabel"), plan ? "2D plan · Browser simulation" : "Browser simulation");
-    $("trafficScene").setAttribute("aria-label", view === "onboard" ? "View of the crossing from the robot" : "Map of the robot and crossing traffic");
+    const viewpoint = view === "onboard" ? "Robot camera facing Packing D." : "Map of the Packing D crossing.";
+    $("trafficScene").setAttribute("aria-label", viewpoint + (state.truck ? " A delivery van shares the crossing." : " The road is clear."));
     set($("trafficState"), phaseNames[state.phase]);
     set($("trafficReason"), state.reason);
     set($("stageStatus"), phaseNames[state.phase] + " · Signal " + state.signal);
@@ -67,7 +68,7 @@
     const events = $("trafficEvents");
     events.replaceChildren();
     const row = model.summary(mode);
-    for (const [key, label] of [["brakeAtS","Braking begins"],["stopAtS","Robot stops"],["tailClearAtS","Truck tail clears"],["releaseAtS","Crossing released"],["arrivalS","Robot arrives"]]) {
+    for (const [key, label] of [["brakeAtS","Braking begins"],["stopAtS","Robot stops"],["tailClearAtS","Van tail clears"],["releaseAtS","Crossing released"],["arrivalS","Robot arrives"]]) {
       const at = row[key];
       if (!Number.isFinite(at)) continue;
       const button = document.createElement("button");

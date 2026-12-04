@@ -1,0 +1,111 @@
+/* Instrument surfaces for the interactive dispatch floor and its paired camera desk. */
+body.fleetEdition.deliveryEdition,
+body:has(> #pairFloor) {
+  --lw-canvas: #10171d;
+  --lw-panel: #19242d;
+  --lw-control: #25323c;
+  --lw-rule: #475b66;
+  --lw-type: #f4f2e9;
+  --lw-muted: #bdcad0;
+  --lw-accent: #ffb575;
+  --lw-map-accent: #86dedc;
+  --lw-focus: #bdf5ef;
+  --operator-mono: "Cascadia Mono", Consolas, ui-monospace, monospace;
+  background: var(--lw-canvas);
+  color: var(--lw-type);
+}
+body.deliveryEdition > header,
+body:has(> #pairFloor) > header {
+  background: #172129;
+  border-bottom: 1px solid #53646e;
+  box-shadow: inset 0 1px 0 #34434c;
+}
+.deliveryEdition > header .sectionName { color: var(--lw-muted); border-color: #596a73; }
+.deliveryEdition #controlRoom {
+  color: var(--lw-muted);
+  background: #172129;
+  border-color: #374853;
+  border-inline-start-color: var(--lw-accent);
+  border-radius: 3px;
+}
+.deliveryEdition #controlRoom .crProduct b:last-child { color: var(--lw-accent); }
+.deliveryEdition .fleetMast h1 { font-weight: 650; color: var(--lw-type); }
+.deliveryEdition .fleetMast .fleetDirections { color: var(--lw-muted); }
+.deliveryEdition #deliveryForm label { color: #ccd6d9; }
+.deliveryEdition #deliveryForm select { background: #1b2831; color: #f2f5f3; border-color: #586c76; }
+.deliveryEdition #deliverySend:not(:disabled) {
+  color: #25180f; border-color: var(--lw-accent); background: var(--lw-accent);
+  box-shadow: inset 0 -2px 0 #bb7841;
+}
+.deliveryEdition #deliverySend:not(:disabled):hover { background: #ffca9c; }
+.deliveryEdition #deliveryDesk, .deliveryEdition #fleetPanel, .deliveryEdition > main .workspace {
+  background: var(--lw-panel); border-color: var(--lw-rule);
+}
+.deliveryEdition[data-fleet=true] #drawing { background: #19242d; }
+.deliveryEdition .fleetTools, .deliveryEdition[data-fleet=true] #drawing > .fleetSectionBar {
+  background: #1b2730; color: var(--lw-type); border-color: var(--lw-rule);
+}
+.deliveryEdition .fleetTools .modes { background: #111a21; border-color: #536570; }
+.deliveryEdition .fleetTools .modes [aria-pressed=true] {
+  background: #284048; color: #d7ffff; box-shadow: inset 0 -2px 0 var(--lw-map-accent);
+}
+.deliveryEdition #deliveryTotals dd, .deliveryEdition #motionMonitor :is(.motionReadout,.motionEventTime,.motionFleetEta) {
+  font-variant-numeric: tabular-nums;
+}
+.deliveryEdition #deliveryTotals dt { color: #c0cbd0; }
+.deliveryEdition #fleetRoster button[aria-pressed=true] {
+  background: #263c44; border-color: #739da3; box-shadow: inset 3px 0 var(--lw-map-accent);
+}
+.deliveryEdition #fleetPanel .fleetHeading h2 { letter-spacing: -.035em; color: var(--lw-type); }
+.deliveryEdition[data-fleet=true]:not([data-photo=true]) #motionMonitor {
+  color: var(--lw-type); background: #152029; border-color: #617984;
+}
+.deliveryEdition #motionMonitor > summary, .deliveryEdition .mapExpanded #motionMonitor > summary,
+.deliveryEdition #fleetCameraMonitor #motionMonitor > summary {
+  color: var(--lw-type); background: #25333d; box-shadow: inset 3px 0 0 var(--lw-map-accent);
+}
+.deliveryEdition #motionMonitor > summary:hover { color: #b5f3ee; background: #30424c; }
+.deliveryEdition #motionMonitor .motionChart, .deliveryEdition #motionMonitor .motionFleetPlot { background-color: #101a21; }
+.deliveryEdition #motionMonitor .motionPlot polyline, .deliveryEdition #motionMonitor .motionFleetPlot polyline {
+  stroke: var(--lw-map-accent);
+}
+.deliveryEdition #motionMonitor .motionGrid { stroke: #485b67; }
+.deliveryEdition #motionMonitor .motionAxis { stroke: #71838f; }
+.deliveryEdition #motionMonitor .motionReadout, .deliveryEdition #motionMonitor .motionFleetEta { color: #a3ece5; }
+.deliveryEdition #motionMonitor .motionFleetRow {
+  background: #1d2c35; border-color: #435863; border-inline-start-color: #729c9d;
+}
+.deliveryEdition #motionMonitor .motionFleetRow:hover { background: #283c45; border-color: var(--lw-map-accent); }
+.deliveryEdition #fleetWireConsole .wireEntry { background: #0f1920; border-color: #3e5261; }
+.deliveryEdition #fleetWireConsole .wireDirection { color: var(--lw-map-accent); }
+.deliveryEdition #fleetWireConsole .wireLine:has([data-wire=reply]) .wireDirection { color: var(--lw-accent); }
+.deliveryEdition #fleetMapHandoffs { background: #302a25; border-color: #786048; }
+.deliveryEdition #fleetMapHandoffs > summary { color: #ffcea2; }
+.deliveryEdition #fleetCameras #fleetCameraBrowse, .deliveryEdition #fleetCameraPreviews > button {
+  border-color: #73909c; background: #17242deF;
+}
+.deliveryEdition #fleetCameras .cameraTileName {
+  color: #e5eff0; background: #1b2a34; border-bottom: 2px solid #54767e;
+}
+.deliveryEdition #fleetCameras .cameraViewHead, .deliveryEdition #fleetCameras .cameraViewBar { background: #1b2730; border-color: var(--lw-rule); }
+.deliveryEdition #fleetCameraVehicles button[aria-pressed=true] {
+  background: #264047; border-color: #7fa5a6; box-shadow: inset 0 -2px 0 var(--lw-map-accent);
+}
+body:has(> #pairFloor) header strong { border-color: var(--lw-accent); letter-spacing: -.02em; }
+body:has(> #pairFloor) header button {
+  color: var(--lw-type); background: #22313b; border-color: #586c77;
+}
+body:has(> #pairFloor) header button[aria-expanded=true] {
+  color: #0e2628; background: var(--lw-map-accent); border-color: var(--lw-map-accent);
+}
+body:has(> #pairFloor) header a { color: #ffcca2; }
+body:has(> #pairFloor) #pairStatus { color: var(--lw-muted); }
+body:has(> #pairFloor) :is(#pairLenses figcaption,.trackingInfo) {
+  background: #101c24ed; border-left-color: var(--lw-accent); color: var(--lw-type);
+}
+body:has(> #pairFloor) #pairLenses figure + figure figcaption { border-color: var(--lw-map-accent); }
+body:has(> #pairFloor) #turnReadout { color: #ffcca2; font-family: var(--operator-mono); }
+@media (pointer: coarse) {
+  .deliveryEdition .fleetTools .modes [data-mode], .deliveryEdition #mapNavigation button,
+  body:has(> #pairFloor) header button, body:has(> #pairFloor) #trackExpand { min-height: 44px; }
+}

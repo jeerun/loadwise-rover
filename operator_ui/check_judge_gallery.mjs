@@ -20,7 +20,12 @@ const lenses=["carrier","shift","court","scout","square"].filter(k=>photo.views[
 const standalone=await readFile(path.join(root,"submission/Factory-Photographs.html"));
 const rackPage="submission/Shipping-Rack-Camera.html",rackOptics=rel+"shipping-stock-optics/";
 const hasRackCamera=standalone.includes('href="Shipping-Rack-Camera.html"');
-const motionLinks={"Run two forklifts":"submission/Run-Forklifts.html","Replay the crossing stop":"index.html?view=motion"};
+const mixedTrafficPage="submission/Mixed-Traffic.html";
+function registeredMotionLinks(manifest){
+  const links={"Run two forklifts":"submission/Run-Forklifts.html","Replay the crossing stop":"index.html?view=motion"};
+  if(manifest.files[mixedTrafficPage])links["Delivery van at Packing D"]=mixedTrafficPage;
+  return links;
+}
 const proof={schema:"loadwise-judge-gallery-browser/1",html_sha256:sha(standalone),
   camera_sha256:sha(await readFile(path.join(sourceDir,"camera.json"))),renditions_sha256:sha(await readFile(path.join(variantDir,"renditions.json"))),
   source_dimensions:photo.dimensions,lenses,views:{},registrations:{}};
@@ -75,6 +80,7 @@ async function checkSaved(){
     }
     entry=entry.replace(/href="([A-Za-z-]+\.html(?:#[A-Za-z-]+)?)"/g,'href="submission/$1"');
     if(manifest?.files["entry-motion.js"]){
+      const motionLinks=registeredMotionLinks(manifest);
       const anchor='<a href="submission/First-Delivery.html">Watch a delivery</a>';
       assert.equal(entry.split(anchor).length,2,"One showroom replay navigation");
       const links=Object.entries(motionLinks).map(([name,href])=>'<a href="'+href+'">'+name+'</a>');
@@ -241,11 +247,17 @@ if(!args.includes("--check")){
       const movie=await fetch(origin+"/"+clip);assert.equal(movie.status,200);
       proof.landing_actions={home,clip,keyboard,clip_sha256:sha(Buffer.from(await movie.arrayBuffer()))};
       if(members.has("entry-motion.js")){
+        const motionLinks=registeredMotionLinks(manifest);
         proof.landing_actions.motion_links=await evaluate(`Object.fromEntries(${JSON.stringify(Object.keys(motionLinks))}.map(name=>{
           const a=[...document.querySelectorAll('a')].filter(a=>a.textContent.trim()===name);
           return [name,a.length===1?a[0].getAttribute('href'):null];
         }))`);
         assert.deepEqual(proof.landing_actions.motion_links,motionLinks);
+        if(members.has(mixedTrafficPage)){
+          const response=await fetch(new URL(proof.landing_actions.motion_links["Delivery van at Packing D"],origin));
+          assert.equal(response.status,200,"Showroom navigation serves the mixed-traffic scenario");
+          assert.equal(sha(Buffer.from(await response.arrayBuffer())),manifest.files[mixedTrafficPage].sha256);
+        }
       }
       if(members.has("submission/Twin-Mobile-Pick.html")){
         const {tour,pair,preview}=await evaluate("({tour:factoryTour.getAttribute('href'),pair:pairedOpening.getAttribute('href'),preview:pairedFilm.getAttribute('poster')})");

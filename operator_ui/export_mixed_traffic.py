@@ -2,6 +2,7 @@
 import argparse
 import json
 from pathlib import Path
+from operator_ui.court_materials import read_textures
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -14,7 +15,7 @@ def render():
     site = json.loads((ROOT / "sim" / "factory_square.json").read_bytes())
     sources = {
         "CSS": (STATIC / "mixed_traffic.css").read_text(encoding="utf-8"),
-        "LAYOUT": json.dumps({"site": site}, separators=(",", ":"), allow_nan=False).replace("<", "\\u003c"),
+        "LAYOUT": json.dumps({"site": site, "materials": read_textures()}, separators=(",", ":"), allow_nan=False).replace("<", "\\u003c"),
         "ENGINE": ("/*\n" + (VENDOR / "LICENSE").read_text(encoding="utf-8") + "\n*/\n"
                    + (VENDOR / "three.min.js").read_text(encoding="utf-8")),
         "MODEL": (STATIC / "mixed_traffic_model.js").read_text(encoding="utf-8"),

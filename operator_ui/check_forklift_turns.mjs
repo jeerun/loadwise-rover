@@ -4,12 +4,13 @@
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {mkdir,readFile,writeFile} from "node:fs/promises";
-import {join} from "node:path";
+import {join,resolve} from "node:path";
 import {gzipSync,gunzipSync} from "node:zlib";
 import {until,withBrowser} from "./chromium.mjs";
 
 const [python,chrome,origin,output]=process.argv.slice(2);
-const folder=(python==="--check"?chrome:output)||"results/endurance-review/twin-mobile-pick/curved-travel";
+const recordedFolder="results/endurance-review/twin-mobile-pick/curved-travel";
+const folder=(python==="--check"?chrome:output)||recordedFolder;
 const json=async file=>JSON.parse(await readFile(file,"utf8"));
 const sha=bytes=>createHash("sha256").update(bytes).digest("hex");
 const raw="results/endurance-v2/square-dispatch";
@@ -287,8 +288,21 @@ const files={
 const editables=["operator_ui/static/fleet_corner_motion.js","operator_ui/static/fleet_bay_light.js",
   "operator_ui/static/paired_tracking.js","operator_ui/static/paired_dispatch.js","operator_ui/static/paired_dispatch.html",
   "operator_ui/forklift_turn_attachments.py","operator_ui/forklift_drive_edition.py"];
-async function sourceDigests(){
-  return Object.fromEntries(await Promise.all(editables.map(async file=>[file,sha((await readFile(file,"utf8")).replaceAll("\r\n","\n"))])));
+// The captured entry and assembler from f41c5c195c0128dd7707a8d13db76831f68c5a10
+// predate the Packing crossing. Keep their original bytes usable in the history-free kit.
+const historicalReceipt="8d5bb65d346df32ecabe5508ddb966456c40bbc2ec23e8269a8b69d18dd3187f";
+const historicalFiles=new Map([
+  ["operator_ui/static/paired_dispatch.html","paired_dispatch.html"],
+  ["operator_ui/forklift_drive_edition.py","forklift_drive_edition.py"]
+]);
+async function sourceDigests(historical=false){
+  return Object.fromEntries(await Promise.all(editables.map(async file=>{
+    if(historical&&historicalFiles.has(file)){
+      const bytes=await readFile(join(recordedFolder,"source-f41c5c19",historicalFiles.get(file)));
+      return [file,sha(bytes)];
+    }
+    return [file,sha((await readFile(file,"utf8")).replaceAll("\r\n","\n"))];
+  })));
 }
 const journal=join(raw,"wire.json.gz");
 const wireBytes=await readFile(journal);
@@ -351,7 +365,9 @@ async function verifiedMovie(r){
 if(python==="--inspect-trace"){
   console.log(inspect(JSON.parse(gunzipSync(await readFile(chrome)))));
 }else if(python==="--check"){
-  const r=await json(join(folder,"turns.json"));
+  const receipt=await readFile(join(folder,"turns.json")),r=JSON.parse(receipt);
+  const historical=sha(receipt)===historicalReceipt;
+  if(resolve(folder)===resolve(recordedFolder))assert.ok(historical,"The original curved-travel receipt changed");
   assert.equal(r.schema,"loadwise-forklift-curved-travel/1");
   const traceBody=await readFile(join(folder,r.trace_file));
   assert.equal(r.trace_sha256,sha(traceBody));
@@ -359,7 +375,7 @@ if(python==="--inspect-trace"){
   assert.equal(r.report_sha256,sha(await readFile(join(raw,"report.json"))));
   assert.equal(r.survey_sha256,sha(survey.replaceAll("\r\n","\n")));
   assert.equal(r.edition,"forklift-corner/1");assert.match(r.drive_application_sha256,/^[0-9a-f]{64}$/);
-  assert.deepEqual(r.editable_sha256,await sourceDigests());
+  assert.deepEqual(r.editable_sha256,await sourceDigests(historical));
   for(const file of ["paired-optics-build.json","forklift-drive-build.json"]){
     const built=await json("operator_ui/static/"+file);
     assert.equal(r.sources[built.output.public_path],built.output.sha256);

@@ -10,11 +10,13 @@
     const {world,T} = scene;
     if (installations.has(world)) return installations.get(world);
     const root = new T.Group();
-    root.name = "Factory facade fittings · Shipping / Packing";
+    root.name = "Factory envelope · northlights, service bridges and dock fittings";
     const cube = new T.BoxGeometry(1,1,1), round = new T.CylinderGeometry(.5,.5,1,12);
     const coat = new T.MeshStandardMaterial({name:"Dock enamel and powder coat",color:0xffffff,roughness:.66,metalness:.27});
     const metal = new T.MeshStandardMaterial({name:"Facade folded zinc and steel",color:0xffffff,roughness:.43,metalness:.59});
     const opal = new T.MeshStandardMaterial({name:"Canopy opal diffuser",color:0xffe6ba,emissive:0xffe0ad,emissiveIntensity:1.4});
+    const glazing=new T.MeshStandardMaterial({name:"Northlight opal glass",color:0xffffff,
+      metalness:.19,roughness:.25,emissive:0x7c9d9c,emissiveIntensity:.22});
     const iron=0x354747, green=0x405c59, zinc=0xb5b6a8, warm=0xe4ddcc, rubber=0x313b38, ochre=0xc98e4f;
     const batches = new Map(), mover = new T.Object3D(), upY = new T.Vector3(0,1,0);
     const point = (x,y,z) => new T.Vector3(origin[0]+tx*x+nx*y,origin[1]+ty*x+ny*y,z);
@@ -29,8 +31,8 @@
       mover.updateMatrix();
       batches.get(key).parts.push([mover.matrix.clone(),tint]);
     }
-    function box(tint,x,y,z,width,depth,height,mat=coat) {
-      mover.position.copy(point(x,y,z)); mover.rotation.set(0,0,azimuth); mover.scale.set(width,depth,height);
+    function box(tint,x,y,z,width,depth,height,mat=coat,pitch=0) {
+      mover.position.copy(point(x,y,z)); mover.rotation.set(pitch,0,azimuth,"ZYX"); mover.scale.set(width,depth,height);
       part(cube,mat,tint);
     }
     function rod(tint,a,b,diameter) {
@@ -113,6 +115,15 @@
       }
     }
     canopy(-.26,8.38,3.00);
+    // A recessed rub strip protects the transfer wall. The enamel beam has
+    // replaceable polymer blocks and captive bolt heads at both ends.
+    for(let i=0;i<6;i++){
+      const x=-4.2+i*1.62;
+      box(0x345354,x,.086,.565,1.58,.056,.19);
+      box(i===0||i===5?0xc79246:0x5a7069,x,.122,.48,1.54,.031,.035);
+      box(0x323b3a,x,.130,.565,1.42,.06,.090);
+      for(const side of [-.62,.62])rod(zinc,[x+side,.16,.566],[x+side,.169,.566],.030);
+    }
     // A sealed switchboard with overhead cable trunking serves the adjacent Outbound bank.
     // Anchor it to the solid wall, west of the separate court gate and its painted department sign.
     const [west,east,,north]=outbound.bounds_xy_m;
@@ -164,6 +175,67 @@
       box(green,u,.12,2.25,1.23,.16,.052);
     }
     entry("north_e",1,0,1);
+    // Retain a short strip of the roof above the far wall of each cutaway. Each
+    // northlight is assembled from a glazed vertical face, sloped standing-seam
+    // cap, gutter and an open-web bracket. The working interior remains visible.
+    for(const bank of site.banks){
+      const [left,right,south,north]=bank.bounds_xy_m;
+      const length=right-left-.32,units=Math.max(3,Math.round(length/3.15)),bay=length/units;
+      const interior=bank.id==="outbound" || bank.id==="shipping"?1:-1;
+      face([(left+right)/2,interior>0?south+.1:north-.1],0,interior);
+      const isHigh=bank.id==="receiving",base=isHigh?3.48:3.29,depth=isHigh?1.62:1.28;
+      const rise=.46,tilt=Math.atan2(rise,depth);
+      box(iron,0,.04,base,length,.19,.14);
+      box(0x475957,0,depth,base+.08,length+.10,.13,.16,metal);
+      box(zinc,0,.035,base+rise+.22,length+.14,.20,.087,metal);
+      for(let i=0;i<units;i++){
+        const u=-length/2+(i+.5)*bay,edge=u-bay/2;
+        box(0xc0d4ce,u,.055,base+.28,bay-.065,.045,.47,glazing);
+        for(const k of [-.25,.25])box(iron,u+bay*k,.094,base+.27,.033,.049,.48);
+        box(green,edge,.045,base+.24,.070,.105,.59);
+        box(i%3===0?0x71827c:0x82928b,u,depth/2,base+.17+rise/2,bay-.021,Math.hypot(depth,rise),.061,metal,tilt);
+        for(let s=0;s<4;s++){
+          const a=edge+(s+.33)*bay/4;
+          box(0x94a198,a,depth/2,base+.22+rise/2,.030,Math.hypot(depth,rise),.044,metal,tilt);
+        }
+        rod(zinc,[edge,.09,base-.31],[edge,depth-.05,base+.067],.046);
+        if(i%2===0||i===units-1){
+          box(iron,edge,.075,base/2,.10,.11,base);
+          box(0x647273,edge,.075,.030,.24,.23,.055,metal);
+          box(0xbc8e4d,edge,.075,.35,.121,.131,.59);
+        }
+        if(i%2===0){
+          box(iron,u,depth-.19,base-.055,1.08,.16,.08);
+          box(0xe2dfc9,u,depth-.19,base-.098,.99,.105,.014,opal);
+        }
+      }
+    }
+    // Wall-mounted utility bridges span the transfer court. End plates and the
+    // lowest flanges remain above the clear height of every surveyed doorway.
+    const [,,courtSouth,courtNorth]=site.court_bounds_xy_m;
+    const bridgeSpan=courtNorth-courtSouth;
+    for(const x of [outbound.bounds_xy_m[0]+5.54,dockX+2.07]){
+      face([x,(courtSouth+courtNorth)/2],1,0);
+      const h=3.68,half=bridgeSpan*.5;
+      for(const side of [-.24,.24]){
+        box(iron,0,side,h,bridgeSpan+.10,.062,.12);
+        box(green,0,side,h+.40,bridgeSpan+.10,.06,.097);
+        for(let i=0;i<8;i++){
+          const a=-half+i*bridgeSpan/8,b=a+bridgeSpan/8;
+          rod(zinc,[a,side,h+(i%2?.38:.04)],[b,side,h+(i%2?.04:.38)],.039);
+        }
+      }
+      for(const u of [-half,half]){
+        box(iron,u,0,h-.19,.15,.61,.44);
+        box(ochre,u,0,h-.18,.17,.49,.10);
+      }
+      for(const v of [-.105,.105]){
+        rod(v<0?0x995e43:zinc,[-half,v,h+.22],[half,v,h+.22],.11);
+        for(let i=-2;i<=2;i++)box(iron,i*1.16,v,h+.22,.048,.145,.15,metal);
+      }
+      box(iron,0,0,h-.10,1.75,.25,.10);
+      box(0xffe9c4,0,0,h-.159,1.61,.17,.026,opal);
+    }
     const surface=new T.BufferGeometry();
     surface.setAttribute("position",new T.Float32BufferAttribute(vertex,3));
     surface.setAttribute("uv",new T.Float32BufferAttribute(uv,2));surface.setIndex(triangles);surface.computeVertexNormals();
@@ -177,9 +249,10 @@
       root.add(mesh);instances+=parts.length;
     }
     world.add(root);
-    const result={enabled:true,instances,drawCalls:root.children.length,locations:["shipping_court","outbound_court","north_d","south_e","north_e"],dispose(){
+    const result={enabled:true,instances,drawCalls:root.children.length,northlightBanks:site.banks.length,serviceBridges:2,
+      locations:["shipping_court","outbound_court","north_d","south_e","north_e"],dispose(){
       world.remove(root);for(const o of root.children)o.dispose?.();
-      for(const obj of [cube,round,coat,metal,opal,surface,print,texture])obj.dispose();
+      for(const obj of [cube,round,coat,metal,opal,glazing,surface,print,texture])obj.dispose();
       installations.delete(world);
     }};
     installations.set(world,result);return result;

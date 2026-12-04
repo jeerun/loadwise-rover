@@ -12,6 +12,8 @@ The offline factory uses a workshop light probe for metal reflections, a two-met
 The Three.js r160 RGBE decoder is stored unmodified in `operator_ui/vendor/three-r160/RGBELoader.js`. It uses the [Three.js MIT license](https://github.com/mrdoob/three.js/blob/r160/LICENSE). The offline exporter adapts its module import to the embedded copy of Three.js at build time.
 ## Passing-bay stockroom
 
+The standalone Packing D crossing uses a 192 × 96 linear-light reduction of the square factory's registered Shipping F reflection probe. Its 384-pixel concrete albedo and tangent-space normal tiles derive from Rob Tuytel's CC0 Concrete Floor 02 above. The lighting is an appearance reference from the same facility. Rebuild the on-demand textures with `python -m operator_ui.court_materials --bake` (Pillow and NumPy). The export checks original and derived file hashes. [Material register](packing-crossing/materials.json)
+
 The optical set uses original rack address cards, shipping labels and line plates. The floor albedo is a neutral coated finish derived from the CC0 concrete scan above. Its roughness texture follows the luminance of the same surface. The document labels and geometry use the project license. The concrete scan retains its CC0 provenance. Run the generator with Pillow in the project graphics environment. [Printable material source](../../operator_ui/bake_workcell_print.py) · [Released textures](workcell-print/) · [Editable warehouse](../../isaac_bridge/working_hall.py)
 
 ## Scout finish maps

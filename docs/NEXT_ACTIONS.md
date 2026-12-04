@@ -1,6 +1,6 @@
 # Next executable work
 
-The driven-truck crossing at Packing D uses a prescribed driver path and modeled observation. To extend the result to native control, register a separate mixed-traffic trial with delayed and missing observations, run it on the authorized QNX target, and measure braking and clearance in the simulated plant. [Browser comparison](../submission/Mixed-Traffic.html)
+The delivery van crossing at Packing D uses a prescribed vehicle path and modeled observation. To extend the result to native control, register a separate mixed-traffic trial with delayed and missing observations, run it on the authorized QNX target, and measure braking and clearance in the simulated plant. [Browser comparison](../submission/Mixed-Traffic.html)
 
 Have a first-time operator open the factory on a physical phone, find Packing from the whole map and zoom into the handoff berth. In the two-forklift shift, ask them to identify the first arrival using the cameras and unload that truck while the other delivery continues. Record the device, browser and any missed control. [Start the paired shift](https://jeerun.github.io/loadwise-rover/submission/Run-Forklifts.html)
 

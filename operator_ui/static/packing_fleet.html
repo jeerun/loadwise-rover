@@ -50,8 +50,8 @@ dialog{color:#f0f4ec;background:#17221f;border:1px solid #5b6c61;width:96vw;max-
 @media(max-width:740px){.intro{display:block;margin:20px 0 12px}.intro .lede{margin-top:9px;max-width:60ch}.evidence{grid-template-columns:minmax(0,1fr);gap:20px}.events{width:100%;margin:0}.views{padding:8px 9px}.stamp{font-size:10px}.frame:has(#plan:not([hidden])){aspect-ratio:1.24}.signal{max-width:32em}.views button,button{font-size:12px;padding:6px 8px}.duty{font-size:.78rem}td,th{padding:5px 4px}.dialogControls{gap:9px}.dialogControls h2{font-size:22px}}
 </style>
 </head>
-<body><header><div><span class="identity"><i>///</i> LoadWise Rover</span><a href="index.html#packing">← Factory floor</a></div></header>
-<main><section class="intro"><div><p class="eyebrow">Recorded trial · East packing annex</p><h1>Through the packing doorway</h1></div>
+<body><header><div><span class="identity"><i>///</i> LoadWise Rover</span><a href="Fleet-Orders.html?drive=curves">← Factory map</a></div></header>
+<main><section class="intro"><div><p class="eyebrow">Recorded carrier trial · North packing aisle</p><h1>Through the packing doorway</h1></div>
 <p class="lede">One loaded carrier drives into packing while three others stand by. All four positions come from the same Gazebo world.</p></section>
 <figure><div class="frame"><img id="plate" alt="Four industrial carriers at the doorway between production and packing" hidden><video id="film" muted playsinline preload="none" hidden aria-label="Recorded carrier crossing in real time"></video><svg id="plan" role="img" aria-label="Measured carrier positions at the packing doorway"></svg></div>
 <figcaption class="views"><div role="group" aria-label="Inspection view"><button id="photoMode" type="button" hidden>Photograph</button><button id="filmMode" type="button" hidden>Play camera</button><button id="planMode" type="button">Floor plan</button><button id="inspect" type="button" hidden>Open 4K image ↗</button></div><span class="stamp" id="frameStamp"></span></figcaption></figure>
@@ -175,7 +175,7 @@ function draw(index){
 function view(newMode){
   mode=newMode==="photo"&&d.photo?"photo":newMode==="film"&&d.movie?"film":"plan";
   if(mode!=="film")$("film").pause();
-  $("plate").hidden=mode!=="photo";$("plan").hidden=mode!=="plan";$("film").hidden=mode!=="film";
+  $("plate").hidden=mode!=="photo";$("plan").toggleAttribute("hidden",mode!=="plan");$("film").hidden=mode!=="film";
   $("filmMode").setAttribute("aria-pressed",String(mode==="film"));
   $("photoMode").setAttribute("aria-pressed",String(mode==="photo"));$("planMode").setAttribute("aria-pressed",String(mode==="plan"));
 }
@@ -201,7 +201,10 @@ if(d.movie){
       const bytes=Uint8Array.from(atob($("filmData").textContent.trim()),c=>c.charCodeAt(0));
       v.src=URL.createObjectURL(new Blob([bytes],{type:"video/mp4"}));
     }
-    if(mode!=="film"||v.ended)v.currentTime=0;
+    if(mode==="plan"&&chosen<rows.length-1){
+      const frame=Math.min(d.movie.samples.length-1,Math.floor(rows[chosen][0]*d.movie.fps+1e-7));
+      v.currentTime=frame/d.movie.fps;
+    }else if(mode!=="film"||v.ended)v.currentTime=0;
     view("film");
     v.play().catch(()=>{if(mode==="film"){$("frameStamp").textContent="Video playback unavailable in this browser."}});
   };
@@ -250,6 +253,14 @@ $("source").textContent=d.run_id+" · "+d.guest.system+" "+d.guest.release+" / "
 for(const [id,file] of [["auditLink","report.json"],["nativeLink","native.json"],["wireLink","wire.json.gz"]]){
   $(id).href="../"+d.source+"/"+file;$(id).title="SHA-256 "+d.hashes[file];
 }
-view(d.photo?"photo":"plan");draw(d.photo?d.photo.index:d.cross_index);document.body.dataset.ready="true";
+function openFloorEvent(){
+  const index={"#cable":d.cable_index,"#ramp":d.ramp_index}[location.hash];
+  if(index===undefined)return false;
+  seek(index);
+  return true;
+}
+if(!openFloorEvent()){view(d.photo?"photo":"plan");draw(d.photo?d.photo.index:d.cross_index)}
+window.addEventListener("hashchange",openFloorEvent);
+document.body.dataset.ready="true";
 })();
 </script></body></html>

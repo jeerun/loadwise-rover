@@ -2,6 +2,7 @@
 import base64
 from hashlib import sha256
 import json
+from pathlib import Path
 
 from operator_ui.forklift_turn_attachments import scheduler_edits
 from operator_ui.paired_optics_build import DRIVE_PUBLIC, checked_bundle
@@ -9,6 +10,7 @@ from operator_ui.paired_optics_build import DRIVE_PUBLIC, checked_bundle
 
 MODEL = "forklift-corner/1"
 EDITS = "submission/forklift-drive-edition.json"
+STYLE = "submission/fleet-operator.css"
 
 
 def register(files, application, loader_name):
@@ -16,19 +18,34 @@ def register(files, application, loader_name):
     script = checked_bundle(drive=True)
     sri = base64.b64encode(sha256(script).digest()).decode()
     tag = '<script src="forklift-drive.min.js" integrity="sha256-' + sri + '" crossorigin="anonymous"></script>'
+    style = Path(__file__).with_name("static").joinpath("fleet_operator_finish.css").read_text(encoding="utf-8").encode()
+    files[STYLE] = style
+    style_sri = base64.b64encode(sha256(style).digest()).decode()
+    sheet = '<link rel="stylesheet" href="fleet-operator.css" integrity="sha256-' + style_sri + '" crossorigin="anonymous">'
     edits = dict(scheduler_edits())
     # Packing faces the road at court_d. The section action opens a separate
     # browser simulation and keeps the operator's running shift in its tab.
     studies = "const studyLinks={"
-    edits[studies] = studies + '\n      D:["Road crossing ↗","Mixed-Traffic.html","Open the driven-truck crossing at Packing D in a new tab"],'
+    edits[studies] = studies + '\n      D:["Road crossing ↗","Mixed-Traffic.html","Open the delivery van crossing at Packing D in a new tab"],'
+    # This independent carrier recording crosses the northern packing aisle.
+    # Keep it distinct from the van at the central court junction.
+    section = '<a id="fleetSectionStudy"'
+    edits[section] = ('<a id="fleetFloorReplay" href="Packing-Fleet.html#cable" target="_blank" rel="noopener" '
+                      'aria-label="Cable cover and ramp in the north Packing D aisle, recorded carrier (opens in a new tab)" '
+                      'hidden>Cable cover &amp; ramp ↗</a>' + section)
+    visibility = 'sectionStudy.hidden=!study;'
+    edits[visibility] = visibility + '$("fleetFloorReplay").hidden=d?.id!=="D";'
     menu = '["mapPickupReplay",'
-    edits[menu] = ('["mapRoadCrossing", "Mixed-Traffic.html", "Road crossing · driven truck"],\n      ' + menu)
+    edits[menu] = ('["mapRoadCrossing", "Mixed-Traffic.html", "Road crossing · delivery van"],\n      '
+                   '["mapFloorReplay", "Packing-Fleet.html#cable", "Cable cover & ramp · north Packing D"],\n      ' + menu)
     # Standalone dispatch has no parent camera desk to initialize the optical pass.
     opened = "stage.visible=true;panel.hidden=false;"
     edits[opened] = opened + "if(window.top===window)queueMicrotask(()=>window.installFleetBayLight(window));"
     log = "const log = fleetShiftLog(snapshot(), sourceMapHash);"
     edits[log] = log + f'\n    log.browser_motion_model = "{MODEL}";'
     edits["</head>"] = tag + "</head>"
+    # The legacy desk installs its own styles in the body after the signed map.
+    edits["</body>"] = sheet + "</body>"
     # Mark the document itself so a captured shift can identify its motion model.
     html_start = application.decode().split("<html", 1)[1].split(">", 1)[0]
     html_tag = "<html" + html_start + ">"

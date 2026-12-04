@@ -76,6 +76,83 @@
       g.save();g.translate(x,y);g.rotate(angle);g.scale(1,-1);g.font="700 "+size+"px Arial";
       g.textAlign="center";g.textBaseline="middle";g.fillStyle=color;g.fillText(s,0,0);g.restore();result.markings++;
     }
+    // Bake a broad contact term for fixed stock and machine feet into this same
+    // floor sheet. The bounds come from actual scene instances, including each
+    // rack's lower shelf. The mobile rigs keep their own moving wheel shadows.
+    const local=new T.Matrix4(),worldMatrix=new T.Matrix4(),foot=new T.Box3();
+    const occluders=new Map(),mobile=new Set(scene.rigs.values());
+    // Project the actual rigid box corners onto the floor in the direction of
+    // the workshop sun. One blended sheet retains the broad silhouettes in
+    // the overview where the live shadow map spends its precision on the rigs.
+    const shade=canvas(resolution,resolution),sun=scene.world.children.find(o=>o.isDirectionalLight&&o.castShadow);
+    const ray=sun?.position.clone().sub(sun.target.position);
+    const cast=!!ray&&ray.z>0,corner=new T.Vector3(),facet=[];
+    shade.setTransform(xScale,0,0,-yScale,-left*xScale,top*yScale);
+    shade.fillStyle="#253637";shade.beginPath();result.shadowCasters=0;
+    function silhouette(g,m){
+      facet.length=0;
+      for(const x of [g.min.x,g.max.x])for(const y of [g.min.y,g.max.y])for(const z of [g.min.z,g.max.z]){
+        corner.set(x,y,z).applyMatrix4(m);
+        facet.push([corner.x-corner.z*ray.x/ray.z,corner.y-corner.z*ray.y/ray.z]);
+      }
+      facet.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+      const hull=[];
+      for(const step of [1,-1]){
+        const start=hull.length;
+        for(let j=0;j<facet.length;j++){
+          const p=facet[step>0?j:facet.length-1-j];
+          while(hull.length>=start+2){
+            const a=hull.at(-2),b=hull.at(-1);
+            if((b[0]-a[0])*(p[1]-a[1])>(b[1]-a[1])*(p[0]-a[0]))break;
+            hull.pop();
+          }
+          hull.push(p);
+        }
+        hull.pop();
+      }
+      if(hull.length<3)return;
+      shade.moveTo(...hull[0]);for(let i=1;i<hull.length;i++)shade.lineTo(...hull[i]);
+      shade.closePath();result.shadowCasters++;
+    }
+    scene.world.updateMatrixWorld(true);
+    const envelope=scene.world.getObjectByName("Factory envelope · northlights, service bridges and dock fittings");
+    for(const bank of [reg.north,reg.south,reg.court,envelope].filter(Boolean)){
+      bank.traverse(o=>{
+        if(!o.isMesh||!o.castShadow||!o.visible)return;
+        for(let p=o;p;p=p.parent)if(!p.visible||mobile.has(p)||/door|gate|lift platform/i.test(p.name))return;
+        const geom=o.geometry;
+        if(!geom.boundingBox)geom.computeBoundingBox();
+        for(let i=0,n=o.isInstancedMesh?o.count:1;i<n;i++){
+          if(o.isInstancedMesh)o.getMatrixAt(i,local);else local.identity();
+          foot.copy(geom.boundingBox).applyMatrix4(worldMatrix.multiplyMatrices(o.matrixWorld,local));
+          const {min,max}=foot,dx=max.x-min.x,dy=max.y-min.y;
+          if(cast&&geom.type==="BoxGeometry"&&min.z>-.04&&max.z>.38&&
+            dx<21&&dy<17&&Math.max(dx,dy)>.38&&dx*dy*(max.z-min.z)>.012)
+            silhouette(geom.boundingBox,worldMatrix);
+          if(min.z<-.03 || min.z>.62 || max.z<.10 || dx<.10 || dy<.08 || dx>5.2 || dy>4.6
+            || min.x<west || max.x>east || min.y<south || max.y>north)continue;
+          const x=(min.x+max.x)/2,y=(min.y+max.y)/2;
+          const id=Math.round(x*7)+"/"+Math.round(y*7);
+          if((occluders.get(id)?.area||0)>=dx*dy)continue;
+          occluders.set(id,{x,y,dx,dy,area:dx*dy,lift:Math.max(0,min.z)});
+        }
+      });
+    }
+    shade.fill();
+    g.save();g.setTransform(1,0,0,1,0,0);g.globalAlpha=.36;
+    g.drawImage(shade.canvas,0,0);g.restore();
+    // Patterned coats with no dark rim or transparent full-scene render target.
+    // A single gradient is sampled for every blurred footprint, at map-appropriate scale.
+    const contact=canvas(96,96),fade=contact.createRadialGradient(48,48,5,48,48,48);
+    for(const [stop,a] of [[0,.40],[.49,.29],[.78,.12],[1,0]])
+      fade.addColorStop(stop,"rgba(27,33,32,"+a+")");
+    contact.fillStyle=fade;contact.fillRect(0,0,96,96);
+    for(const {x,y,dx,dy,lift} of occluders.values()){
+      const hx=dx*.72+.19+lift*.34,hy=dy*.72+.19+lift*.34;
+      g.globalAlpha=.78-lift*.32;
+      g.drawImage(contact.canvas,x-hx,y-hy,hx*2,hy*2);
+    }
+    result.fixedFootprints=occluders.size;g.globalAlpha=1;
     // Perimeter edge delineation, drainage joints and bollard foot markings end at
     // each physical service entrance. The live road lanes keep their original arrows.
     gsBorder();
@@ -114,7 +191,7 @@
       const [l,r,b,t]=bank.bounds_xy_m,[sw,sh]=spans[code];
       const x0=Math.max(l+.36,x-sw/2),x1=Math.min(r-.36,x+sw/2);
       const y0=Math.max(b+.36,y-sh/2),y1=Math.min(t-.36,y+sh/2);
-      g.globalAlpha=.28;rect(x0,y0,x1-x0,y1-y0,enamel[code]);g.globalAlpha=.80;
+      g.globalAlpha=.42;rect(x0,y0,x1-x0,y1-y0,enamel[code]);g.globalAlpha=.80;
       for(const sx of [-1,1])for(const sy of [-1,1]){
         const u=sx<0?x0:x1,v=sy<0?y0:y1;
         line([[u-sx*.67,v],[u,v],[u,v-sy*.45]],palette[code],.071);
