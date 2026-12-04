@@ -225,6 +225,8 @@ jobs:
           node operator_ui/check_focus_lens.mjs --check results/endurance-review/twin-mobile-pick/rtx-dock --dock
           node operator_ui/check_forklift_operator_stop.mjs python
           node operator_ui/check_operator_stop.mjs --check
+          node operator_ui/check_corner_map_cameras.mjs --check
+          node operator_ui/check_touch_lenses.mjs --check
           python -m isaac_bridge.capture_twin_front --check
           node operator_ui/check_twin_front_replay.mjs --check
           node operator_ui/check_forklift_turn_model.mjs python

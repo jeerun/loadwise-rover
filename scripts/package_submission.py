@@ -672,6 +672,13 @@ def expanded_assets(archive,prefix=""):
                             studio_code+=tuple(focus+version+suffix for version in ("baseline","candidate")
                                                for suffix in (".json","-forklift.jpg","-forklift-2.jpg"))
                         if b"forklift_stop_attachments" in archive.read(prefix+"operator_ui/forklift_drive_edition.py"):
+                            if b"fleet_preview_attachments" in archive.read(prefix+"operator_ui/forklift_drive_edition.py"):
+                                studio_code+=("operator_ui/fleet_preview_attachments.py","operator_ui/static/fleet_factory_finish.js",
+                                              "operator_ui/check_corner_map_cameras.mjs","operator_ui/check_touch_lenses.mjs")
+                                corners="results/endurance-review/factory-square/corner-front-cameras/"
+                                studio_code+=tuple(corners+edition+"/"+file for edition in ("baseline","candidate")
+                                                   for file in ("map.png","forklift.png","forklift-2.png","browser.json"))
+                                studio_code+=tuple(corners+"touch/"+file for file in ("phone-map.jpg","phone-lens.jpg","receipt.json"))
                             studio_code+=("operator_ui/forklift_stop_attachments.py","operator_ui/static/fleet_operator_stop.js",
                                           "operator_ui/static/fleet_operator_stop_ui.js","operator_ui/check_forklift_operator_stop.mjs",
                                           "operator_ui/check_operator_stop.mjs")
