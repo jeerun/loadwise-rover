@@ -20,4 +20,8 @@ def preview_edits():
         canvas.dataset.frozen = "false";
       }
     }
-    """ + draw}
+    const previewStarted = performance.now();
+    """ + draw + """
+    const tileDelayMs = views.length <= 2 && performance.now() - previewStarted < 40 ? 70 : 170;""",
+            "paused || !views.length ? 350 : 170":
+                "paused || !views.length ? 350 : tileDelayMs"}
