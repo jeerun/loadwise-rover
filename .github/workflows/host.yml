@@ -222,6 +222,11 @@ jobs:
           node operator_ui/check_paired_dispatch_entry.mjs --check
           node operator_ui/check_paired_optics.mjs --check
           node operator_ui/check_focus_lens.mjs --check
+          node operator_ui/check_focus_lens.mjs --check results/endurance-review/twin-mobile-pick/rtx-dock --dock
+          node operator_ui/check_forklift_operator_stop.mjs python
+          node operator_ui/check_operator_stop.mjs --check
+          python -m isaac_bridge.capture_twin_front --check
+          node operator_ui/check_twin_front_replay.mjs --check
           node operator_ui/check_forklift_turn_model.mjs python
           python -m operator_ui.export_mixed_traffic --check
           node operator_ui/check_mixed_traffic_model.mjs

@@ -1,5 +1,11 @@
 # Join the LoadWise Rover team
 
+To review the two recorded cab cameras, build the judge site with `python -m scripts.stage_judge_site --out build/judge-online/dist`, serve the result and open `submission/Twin-Front-Replay.html`. Play, pause or seek in either lens. The map and command readout use its displayed shutter. The selected film loads on demand.
+
+Run `python -m isaac_bridge.capture_twin_front --check` to verify both media hashes, camera transforms and recorded command joins without a GPU. Add `--ffmpeg PATH_TO_FFMPEG` for a full decode with FFprobe beside FFmpeg. To regenerate, use the Isaac Sim Python launcher with `-m isaac_bridge.capture_twin_front --ffmpeg PATH_TO_FFMPEG --out build/new-front-capture` and a fresh output directory. The source is the archived aligned pickup trial. [Camera generator](../isaac_bridge/capture_twin_front.py) · [Shutter receipt](../results/endurance-review/twin-mobile-pick/rtx-front/camera.json)
+
+For interactive forklift stops, run `node operator_ui/check_forklift_operator_stop.mjs PYTHON`. With the judge site served, repeat the browser test using `node operator_ui/check_operator_stop.mjs PYTHON CHROME SITE_ROOT`. The model test exercises intersecting routes. The browser test commands each truck from a different view and compares the map pose, wheel rotation and onboard lens while the other truck moves.
+
 To compare the expanded front cameras, serve two local stages of the public desk, one built from `5da74b9453ab4050f5263a296c622f327c56b2e0` and one built from your candidate. In each checkout, run `python -m scripts.stage_judge_site --out build/focus-lens/dist` and serve that directory under `/loadwise-rover/`. From the candidate checkout, run the following commands on the same workstation and browser. Let each capture finish before starting another graphics workload.
 
 ```text

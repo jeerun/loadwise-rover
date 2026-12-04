@@ -671,6 +671,31 @@ def expanded_assets(archive,prefix=""):
                             focus="results/endurance-review/twin-mobile-pick/focus-lens/"
                             studio_code+=tuple(focus+version+suffix for version in ("baseline","candidate")
                                                for suffix in (".json","-forklift.jpg","-forklift-2.jpg"))
+                        if b"forklift_stop_attachments" in archive.read(prefix+"operator_ui/forklift_drive_edition.py"):
+                            studio_code+=("operator_ui/forklift_stop_attachments.py","operator_ui/static/fleet_operator_stop.js",
+                                          "operator_ui/static/fleet_operator_stop_ui.js","operator_ui/check_forklift_operator_stop.mjs",
+                                          "operator_ui/check_operator_stop.mjs")
+                            stop="results/endurance-review/twin-mobile-pick/operator-stop/"
+                            studio_code+=tuple(stop+file for file in ("browser.json","front-held.jpg","map-held.jpg"))
+                        if b"fleet_dock_surfaces.js" in archive.read(prefix+"operator_ui/forklift_drive_edition.py"):
+                            studio_code+=("operator_ui/static/fleet_dock_surfaces.js",)
+                            dock="results/endurance-review/twin-mobile-pick/rtx-dock/"
+                            studio_code+=tuple(dock+edition+suffix for edition in ("baseline","candidate")
+                                               for suffix in (".json","-forklift.jpg","-forklift-2.jpg"))
+                        if b"judge_twin_front" in archive.read(prefix+"scripts/stage_judge_site.py"):
+                            studio_code+=("scripts/judge_twin_front.py","isaac_bridge/capture_twin_front.py",
+                                          "operator_ui/static/twin_front_replay.html","operator_ui/static/twin_front_replay.css",
+                                          "operator_ui/static/twin_front_replay.js","operator_ui/check_twin_front_replay.mjs")
+                            desk="results/endurance-review/twin-mobile-pick/rtx-front-desk/"
+                            studio_code+=tuple(desk+file for file in ("browser.json","desktop-a.jpg","mobile-b.jpg"))
+                            onboard="results/endurance-review/twin-mobile-pick/rtx-front/"
+                            studio_code+=tuple(onboard+file for file in ("camera.json","front-a.mp4","front-b.mp4",
+                                                                        "front-a.jpg","front-b.jpg"))
+                            front_record=json.loads(archive.read(prefix+onboard+"camera.json"))
+                            studio_code+=tuple(front_record["source_code_sha256_lf"])+tuple(front_record["assets"])
+                            comparison="results/endurance-review/twin-mobile-pick/rtx-front-comparison/"
+                            studio_code+=tuple(comparison+file for file in ("compare.py","earlier_capture.py",
+                                                                         "matched-receiving-aisle.jpg","optical-comparison.json"))
                         if b"installPackingFloorPin" in archive.read(prefix+"operator_ui/forklift_drive_edition.py"):
                             studio_code+=tuple("operator_ui/static/packing_floor_"+part+"."+ext
                                                for part in ("pin","camera") for ext in ("js","css"))

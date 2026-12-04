@@ -1,5 +1,7 @@
 # Next executable work
 
+On a physical phone, open the twin front-camera replay over mobile data, switch forklifts during the pickup, pause, and check that the two map markers stay with the displayed frame. In the dispatch map, stop a moving forklift and restart it by touch. Record the phone, browser, video startup delay and any missed taps. The desktop Chrome and emulated-touch checks are reproducible from the team instructions. [Camera and stop checks](TEAM_ONBOARDING.md)
+
 Repeat the expanded forklift camera comparison on a laptop with integrated graphics. Use the same viewport and dispatch the two registered routes. Compare the 95th-percentile interval between displayed frames with the workstation captures and record any visible pause when switching vehicles. [Camera reproduction instructions](TEAM_ONBOARDING.md)
 
 The delivery van crossing at Packing D uses a prescribed vehicle path and modeled observation. To extend the result to native control, register a separate mixed-traffic trial with delayed and missing observations, run it on the authorized QNX target, and measure braking and clearance in the simulated plant. [Browser comparison](../submission/Mixed-Traffic.html)
