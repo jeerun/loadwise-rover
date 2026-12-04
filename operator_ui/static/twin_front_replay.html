@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forklift front cameras · LoadWise Rover</title>
+  <link rel="stylesheet" href="twin-front.css">
+  <script src="twin-front.js" defer></script>
+</head>
+<body>
+  <header class="mast"><strong>LoadWise <span>Rover</span></strong><a id="back" href="Fleet-Orders.html?drive=curves">← Factory map</a></header>
+  <main>
+    <div class="heading"><div><p class="eyebrow">Recorded simulation · Isaac RTX</p><h1>Forklift front cameras</h1><p>Two forklifts pick up 33 kg each. Switch vehicles to see the same instant from the other lane.</p></div>
+      <div class="switcher" role="group" aria-label="Front camera">
+        <button type="button" id="cab-a" aria-pressed="true" disabled>Forklift A</button><button type="button" id="cab-b" aria-pressed="false" disabled>Forklift B</button>
+      </div>
+    </div>
+    <div class="layout">
+      <section class="picture" aria-label="Recorded cab view">
+        <div class="screen"><video id="picture" controls playsinline muted preload="metadata" aria-label="Recorded forklift front camera"></video><div class="load" id="load" role="status">Opening the recorded camera…</div></div>
+        <div class="caption"><span id="cameraName">Front camera</span><span>Trial time <strong id="clock">—</strong></span></div>
+      </section>
+      <aside>
+        <section class="panel"><h2>Pickup lanes</h2><svg id="plan" viewBox="0 0 310 264" role="img" aria-label="Top view of both forklifts in the recorded pickup lanes"></svg>
+          <div class="legend"><i></i> Selected camera <span>•</span> Other forklift</div></section>
+        <section class="panel metrics"><p class="eyebrow">Recorded QNX command</p><div class="phase"><h2 id="phase">—</h2><span id="seq">—</span></div>
+          <dl><div><dt>Drive force</dt><dd id="drive">—</dd></div><div><dt>Mast force</dt><dd id="mast">—</dd></div><div><dt>Measured speed</dt><dd id="speed">—</dd></div><div><dt>Pallet bottom</dt><dd id="height">—</dd></div></dl>
+          <details><summary>Native reply and trial</summary><p id="run"></p><pre id="packet"></pre><a href="Twin-Mobile-Pick.html" target="_blank" rel="noopener">Original pickup experiment ↗</a></details>
+        </section>
+      </aside>
+    </div>
+    <p class="foot">Recorded Gazebo motion and QNX replies share a sample clock. The RTX cameras replay the aligned pickup trial. Your dispatch session stays in its original tab.</p>
+    <noscript>This replay needs JavaScript to synchronize the map and QNX readings to the film.</noscript>
+  </main>
+</body>
+</html>

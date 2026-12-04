@@ -216,10 +216,13 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
     first_delivery_movie = None
     delivery_viewer_bytes = 0
     forklift_drive_bytes = 0
+    operator_stop_bytes = 0
+    dock_surface_bytes = 0
     forklift_drive_hash = None
     environment_bytes = 0
     environment_hash = None
     crossing_bytes = 0
+    twin_front_bytes = 0
     if b'href="First-Delivery.html"' in files["submission/Factory-Photographs.html"]:
         from operator_ui.export_first_delivery import DIRECTORY, MOVIE, PAGE, registered_files, render
         movie, assets = registered_files()
@@ -464,12 +467,31 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
             raw=json.dumps(layout,separators=(",",":")).encode()
             files["submission/paired-camera-layout.json"]=raw
             delivery_viewer_bytes+=len(raw)
-            from operator_ui.forklift_drive_edition import FLOOR_SCRIPT, FLOOR_STYLE, register as register_forklift_drive
+            from operator_ui.forklift_drive_edition import EDITS, FLOOR_SCRIPT, FLOOR_STYLE, register as register_forklift_drive
+            from operator_ui.forklift_stop_attachments import stop_edits
             forklift_drive_hash, forklift_drive_bytes = register_forklift_drive(files, orders_app, orders_page)
+            # Count precisely the optional stop/resume edits present in the signed patch.
+            # Each serialized pair adds one comma to the nonempty list of driving edits.
+            registered = dict(json.loads(files[EDITS])["edits"])
+            surface_path = "submission/fleet-dock-surfaces.js"
+            if surface_path in files:
+                surface = files[surface_path]
+                surface_sri = b"sha256-" + base64.b64encode(hashlib.sha256(surface).digest())
+                need(surface_path.split("/")[-1].encode() in files[EDITS] and surface_sri in files[EDITS],
+                     "Missing integrity registration for the optional dock surface pass")
+                dock_surface_bytes = len(surface)
+                need(0 < dock_surface_bytes <= 8*1024, "Optional dock surface pass exceeds 8 KiB")
+            stop = stop_edits()
+            if any(key in registered for key in stop):
+                need(all(registered.get(k) == v for k, v in stop.items()), "Incomplete operator stop registration")
+                operator_stop_bytes = sum(1 + len(json.dumps([k,v], ensure_ascii=False,
+                    separators=(",", ":")).encode()) for k,v in stop.items())
             # Every fleet visit fetches the shared loader. Only the drive bundle and edits are optional.
             forklift_drive_bytes -= len(files["submission/open-fleet.js"])
             from scripts.judge_factory_environment import register as register_environment
             environment_bytes, environment_hash = register_environment(files, orders_page)
+            from scripts.judge_twin_front import register as register_twin_front
+            twin_front_bytes = register_twin_front(files)
             finish_bytes = len(files["submission/fleet-operator.css"])
             need(finish_bytes <= 16*1024, "Operator and camera styling exceeds 16 KiB")
             environment_bytes += finish_bytes + len(files[FLOOR_SCRIPT]) + len(files[FLOOR_STYLE])
@@ -694,12 +716,15 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
         desk_limit=(5*1024*1024)+(128*1024 if ground_guide else 0)
         need(desk_bytes<=desk_limit,"Unexpected offline freight-viewer size")
     core_bytes -= delivery_viewer_bytes
-    need(forklift_drive_bytes <= 32*1024, "Unexpected optional forklift driving edition size")
+    need(operator_stop_bytes <= 15*1024, "Registered operator stop controls exceed 15 KiB")
+    need(forklift_drive_bytes - operator_stop_bytes <= 32*1024, "Unexpected optional forklift driving edition size")
     core_bytes -= forklift_drive_bytes
     need(environment_bytes <= 56*1024, "Factory scenery and camera interface exceed 56 KiB")
     core_bytes -= environment_bytes
     core_bytes -= crossing_bytes
     core_bytes -= terrain_bytes
+    core_bytes -= twin_front_bytes
+    core_bytes -= dock_surface_bytes
     if first_delivery_movie:
         print(f"Factory core {core_bytes:,} bytes; delivery viewer and companions {delivery_viewer_bytes:,} bytes; "
               f"optional forklift drive {forklift_drive_bytes:,} bytes; factory scenery {environment_bytes:,} bytes")
@@ -764,7 +789,8 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
         # The separately capped optical geometry is lazy-loaded by the driving edition.
         # The cable/ramp film, UHD plate and source trace are fetched only on
         # opening the study; the original Packing card counts against the core.
-        need(total - environment_bytes - crossing_bytes - terrain_bytes < 261*1024*1024 - 1024*1024,
+        need(total - environment_bytes - crossing_bytes - terrain_bytes - twin_front_bytes - operator_stop_bytes - dock_surface_bytes
+             < 261*1024*1024 - 1024*1024,
              f"Public build exceeds the hosting budget: {total:,} bytes")
     out.mkdir(parents=True,exist_ok=True)
     present={f.relative_to(out).as_posix() for f in out.rglob("*") if f.is_file()}
