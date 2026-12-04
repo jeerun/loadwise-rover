@@ -109,3 +109,12 @@ body:has(> #pairFloor) #turnReadout { color: #ffcca2; font-family: var(--operato
   .deliveryEdition .fleetTools .modes [data-mode], .deliveryEdition #mapNavigation button,
   body:has(> #pairFloor) header button, body:has(> #pairFloor) #trackExpand { min-height: 44px; }
 }
+.deliveryEdition .truckMotionControl{display:flex;align-items:center;gap:.45rem;background:#16232d;color:#e7eeee;border:1px solid #526770;border-radius:5px;padding:.25rem}
+.deliveryEdition .truckMotionControl[hidden],.deliveryEdition #map:has(#fleetCameras[data-view=camera])>.truckMotionControl{display:none}
+.deliveryEdition #map>.truckMotionControl{position:absolute;bottom:9px;right:9px;z-index:4;max-width:calc(100% - 18px)}
+.deliveryEdition .truckMotionControl button{border:1px solid #e5ab69;border-radius:3px;background:#433225;color:#ffe8cb;min-height:38px;padding:.28rem .7rem;white-space:nowrap}
+.deliveryEdition .truckMotionControl button[data-command=resume]{background:#143d37;color:#b1f6e6;border-color:#7cb8ab}
+.deliveryEdition .truckMotionControl small{font:500 11px/1.3 system-ui,sans-serif;padding:0 .3rem}
+.deliveryEdition #fleetCameras .cameraViewHead a{color:#9ee5db;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+@media(pointer:coarse){.deliveryEdition .truckMotionControl button{min-height:44px;min-width:44px}}
+@media(max-width:650px){.deliveryEdition #fleetCameras .cameraViewHead{flex-wrap:wrap;gap:4px 8px}.deliveryEdition #fleetCameras .truckMotionControl{margin-left:auto}.deliveryEdition #fleetCameras .truckMotionControl small{max-width:9em}}

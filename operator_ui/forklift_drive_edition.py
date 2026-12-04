@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from operator_ui.forklift_turn_attachments import scheduler_edits
+from operator_ui.forklift_stop_attachments import stop_edits
 from operator_ui.paired_optics_build import DRIVE_PUBLIC, checked_bundle
 
 
@@ -39,12 +40,18 @@ def register(files, application, loader_name):
     sheet = '<link rel="stylesheet" href="fleet-operator.css" integrity="sha256-' + style_sri + '" crossorigin="anonymous">'
     floor_script, floor_sheet = floor_camera_assets(files)
     edits = dict(scheduler_edits())
+    edits.update(stop_edits())
     # The archived fleet cameras have their own signed HTML and optics bundle.
     # Attach the current lens at their private renderer only for the driving edition.
     shadow_cache = "const localShadows = new Map();"
     static = Path(__file__).with_name("static")
-    optics = [static / name for name in ("fleet_focus_lens.js", "fleet_dispatch_finish.js")]
-    edits[shadow_cache] = shadow_cache + "\n" + "\n".join(source.read_text(encoding="utf-8") for source in optics)
+    dock = (static / "fleet_dock_surfaces.js").read_text(encoding="utf-8").encode()
+    files["submission/fleet-dock-surfaces.js"] = dock
+    dock_sri = base64.b64encode(sha256(dock).digest()).decode()
+    finish = (static / "fleet_dispatch_finish.js").read_text(encoding="utf-8")
+    finish = finish.replace("@DOCK_INTEGRITY@", "sha256-" + dock_sri)
+    lens = (static / "fleet_focus_lens.js").read_text(encoding="utf-8")
+    edits[shadow_cache] = shadow_cache + "\n" + lens + "\n" + finish
     lens_draw = "renderer.render(scene.world, lens);"
     edits[lens_draw] = "frameFleetLensShadow(scene, renderer, lens, canvas, vehicle);\n    " + lens_draw
     # Packing faces the road at court_d. The section action opens a separate
@@ -69,12 +76,20 @@ def register(files, application, loader_name):
     gesture = 'canvas,.fleetCarPin,.fleetStationPin,#pins .pin'
     edits[gesture] = gesture + ',#packingFloorPin'
     menu = '["mapPickupReplay",'
-    edits[menu] = ('["mapRoadCrossing", "Mixed-Traffic.html", "Road crossing · delivery van"],\n      '
+    edits[menu] = ('["mapTwinFrontReplay", "Twin-Front-Replay.html", "Recorded front cameras · twin pickup"],\n      '
+                   '["mapRoadCrossing", "Mixed-Traffic.html", "Road crossing · delivery van"],\n      '
                    '["mapFreightReplay", "../index.html?view=motion", "Freight crossing · recorded replay"],\n      '
                    '["mapFloorReplay", "Packing-Fleet.html#cable", "Cable cover & ramp · north Packing D"],\n      ' + menu)
     # Standalone dispatch has no parent camera desk to initialize the optical pass.
     opened = "stage.visible=true;panel.hidden=false;"
     edits[opened] = opened + "if(window.top===window)queueMicrotask(()=>window.installFleetBayLight(window));"
+    restore = '<button id="fleetCameraRestore"'
+    edits[restore] = ('<a id="fleetRecordedFront" href="Twin-Front-Replay.html" target="_blank" rel="noopener">'
+                      'Recorded pickup ↗</a>' + restore)
+    switched = 'picture.dataset.cameraVehicle = id;'
+    edits[switched] = switched + """
+    const recorded=dock.querySelector("#fleetRecordedFront");
+    recorded.href="Twin-Front-Replay.html"+(id==="forklift"?"#forklift-1":id==="forklift-2"?"#forklift-2":"");"""
     log = "const log = fleetShiftLog(snapshot(), sourceMapHash);"
     edits[log] = log + f'\n    log.browser_motion_model = "{MODEL}";'
     edits["</head>"] = tag + floor_script + "</head>"

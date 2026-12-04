@@ -1,0 +1,1219 @@
+{
+  "schema": "loadwise-operator-stop/1",
+  "edition_sha256": "81b287f89b5231e889c6bf806713f4d2683a9a6d3876528e7c250b360c7f1dd1",
+  "source": "Two independent dispatch orders in the browser. Stop and Resume act locally on the selected vehicle. Route grants were recorded on QNX.",
+  "photos": {
+    "front-held.jpg": "f46b3e0bfe0e26f0c574a496e0d5b025e428b2be3e2f86a2479526a4b5c2528b",
+    "map-held.jpg": "7dc0b5b5c1e6260cf1ff51c74f46929e1c7a8fbdfb423349ad94e450c2c31253"
+  },
+  "browser": "Chrome/158.0.8127.108",
+  "front_stop": {
+    "before": {
+      "time": 11.999999999999973,
+      "subject": "forklift",
+      "rig": {
+        "xy": [
+          50.28700197271932,
+          10.850327663274676
+        ],
+        "yaw": -0.011644432957309103
+      },
+      "monitor_phase": "En route",
+      "camera": {
+        "vehicle": "forklift",
+        "kind": "forklift",
+        "xy_m": [
+          50.28700197271932,
+          10.850327663274676
+        ],
+        "heading_rad": -0.011644432957309103,
+        "eye_m": [
+          50.56698298993917,
+          10.8470672957282,
+          0.916
+        ],
+        "forward": [
+          0.9780812865878804,
+          -0.011389716761058724,
+          -0.20791169081775931
+        ],
+        "local_mount_m": [
+          0.28,
+          0,
+          0.916
+        ],
+        "pitch_rad": -0.20943951023931953,
+        "elapsed_s": 11.999999999999973,
+        "frame": 2
+      },
+      "trucks": [
+        {
+          "id": "forklift",
+          "xy": [
+            50.28700197271932,
+            10.850327663274676
+          ],
+          "yaw": -0.011644432957309103,
+          "speed": 0.5744562646538028,
+          "roll": [
+            69.83286793141951,
+            77.5020176750378,
+            69.83286793141951,
+            77.5020176750378
+          ],
+          "stop": null
+        },
+        {
+          "id": "forklift-2",
+          "xy": [
+            39.52827818324086,
+            13.8
+          ],
+          "yaw": 0,
+          "speed": 0.93,
+          "roll": [
+            63.26290351627601,
+            69.59839216481619,
+            63.26290351627601,
+            69.59839216481619
+          ],
+          "stop": null
+        }
+      ],
+      "orders": [
+        [
+          1,
+          "forklift",
+          99,
+          "ADMIT",
+          "RECORDED_QNX"
+        ],
+        [
+          2,
+          "forklift-2",
+          65,
+          "ADMIT",
+          "RECORDED_QNX"
+        ]
+      ]
+    },
+    "command": {
+      "time": 11.999999999999973,
+      "subject": "forklift",
+      "rig": {
+        "xy": [
+          50.28700197271932,
+          10.850327663274676
+        ],
+        "yaw": -0.011644432957309103
+      },
+      "monitor_phase": "En route",
+      "camera": {
+        "vehicle": "forklift",
+        "kind": "forklift",
+        "xy_m": [
+          50.28700197271932,
+          10.850327663274676
+        ],
+        "heading_rad": -0.011644432957309103,
+        "eye_m": [
+          50.56698298993917,
+          10.8470672957282,
+          0.916
+        ],
+        "forward": [
+          0.9780812865878804,
+          -0.011389716761058724,
+          -0.20791169081775931
+        ],
+        "local_mount_m": [
+          0.28,
+          0,
+          0.916
+        ],
+        "pitch_rad": -0.20943951023931953,
+        "elapsed_s": 11.999999999999973,
+        "frame": 3
+      },
+      "trucks": [
+        {
+          "id": "forklift",
+          "xy": [
+            50.28700197271932,
+            10.850327663274676
+          ],
+          "yaw": -0.011644432957309103,
+          "speed": 0.5744562646538028,
+          "roll": [
+            69.83286793141951,
+            77.5020176750378,
+            69.83286793141951,
+            77.5020176750378
+          ],
+          "stop": {
+            "manual": true,
+            "blocker": null,
+            "phase": "braking",
+            "issued_s": 11.999999999999973,
+            "source": "browser operator"
+          }
+        },
+        {
+          "id": "forklift-2",
+          "xy": [
+            39.52827818324086,
+            13.8
+          ],
+          "yaw": 0,
+          "speed": 0.93,
+          "roll": [
+            63.26290351627601,
+            69.59839216481619,
+            63.26290351627601,
+            69.59839216481619
+          ],
+          "stop": {
+            "manual": false,
+            "blocker": "forklift",
+            "phase": "braking",
+            "issued_s": 11.999999999999973,
+            "source": "browser traffic"
+          }
+        }
+      ],
+      "orders": [
+        [
+          1,
+          "forklift",
+          99,
+          "ADMIT",
+          "RECORDED_QNX"
+        ],
+        [
+          2,
+          "forklift-2",
+          65,
+          "ADMIT",
+          "RECORDED_QNX"
+        ]
+      ]
+    },
+    "braking": {
+      "time": 12.119999999999973,
+      "subject": "forklift",
+      "rig": {
+        "xy": [
+          50.350319580954384,
+          10.850005115948308
+        ],
+        "yaw": -0.0007274131342900336
+      },
+      "monitor_phase": "Braking",
+      "camera": {
+        "vehicle": "forklift",
+        "kind": "forklift",
+        "xy_m": [
+          50.350319580954384,
+          10.850005115948308
+        ],
+        "heading_rad": -0.0007274131342900336,
+        "eye_m": [
+          50.630319506876205,
+          10.849801440288669,
+          0.916
+        ],
+        "forward": [
+          0.9781473419502617,
+          -0.0007115173493005366,
+          -0.20791169081775931
+        ],
+        "local_mount_m": [
+          0.28,
+          0,
+          0.916
+        ],
+        "pitch_rad": -0.20943951023931953,
+        "elapsed_s": 12.119999999999973,
+        "frame": 10
+      },
+      "trucks": [
+        {
+          "id": "forklift",
+          "xy": [
+            50.350319580954384,
+            10.850005115948308
+          ],
+          "yaw": -0.0007274131342900336,
+          "speed": 0.48085626465380343,
+          "roll": [
+            70.595925063084,
+            78.32497837067199,
+            70.595925063084,
+            78.32497837067199
+          ],
+          "stop": {
+            "manual": true,
+            "blocker": null,
+            "phase": "braking",
+            "issued_s": 11.999999999999973,
+            "source": "browser operator"
+          }
+        },
+        {
+          "id": "forklift-2",
+          "xy": [
+            39.63426218324086,
+            13.8
+          ],
+          "yaw": 0,
+          "speed": 0.8364000000000007,
+          "roll": [
+            64.58770351627601,
+            70.92319216481619,
+            64.58770351627601,
+            70.92319216481619
+          ],
+          "stop": {
+            "manual": false,
+            "blocker": "forklift",
+            "phase": "braking",
+            "issued_s": 11.999999999999973,
+            "source": "browser traffic"
+          }
+        }
+      ],
+      "orders": [
+        [
+          1,
+          "forklift",
+          99,
+          "ADMIT",
+          "RECORDED_QNX"
+        ],
+        [
+          2,
+          "forklift-2",
+          65,
+          "ADMIT",
+          "RECORDED_QNX"
+        ]
+      ]
+    },
+    "settled": {
+      "time": 14.019999999999966,
+      "subject": "forklift",
+      "rig": {
+        "xy": [
+          50.498539289617966,
+          10.85
+        ],
+        "yaw": 0
+      },
+      "monitor_phase": "Operator stop",
+      "camera": {
+        "vehicle": "forklift",
+        "kind": "forklift",
+        "xy_m": [
+          50.498539289617966,
+          10.85
+        ],
+        "heading_rad": 0,
+        "eye_m": [
+          50.77853928961797,
+          10.85,
+          0.916
+        ],
+        "forward": [
+          0.9781476007338057,
+          0,
+          -0.20791169081775931
+        ],
+        "local_mount_m": [
+          0.28,
+          0,
+          0.916
+        ],
+        "pitch_rad": -0.20943951023931953,
+        "elapsed_s": 14.019999999999966,
+        "frame": 23
+      },
+      "trucks": [
+        {
+          "id": "forklift",
+          "xy": [
+            50.498539289617966,
+            10.85
+          ],
+          "yaw": 0,
+          "speed": 0,
+          "roll": [
+            72.4466954875809,
+            80.17974901407105,
+            72.4466954875809,
+            80.17974901407105
+          ],
+          "stop": {
+            "manual": true,
+            "blocker": null,
+            "phase": "held",
+            "issued_s": 11.999999999999973,
+            "source": "browser operator"
+          }
+        },
+        {
+          "id": "forklift-2",
+          "xy": [
+            40.26830126016394,
+            13.8
+          ],
+          "yaw": 0,
+          "speed": 0.4639999999999983,
+          "roll": [
+            72.51319197781446,
+            78.84868062635464,
+            72.51319197781446,
+            78.84868062635464
+          ],
+          "stop": null
+        }
+      ],
+      "orders": [
+        [
+          1,
+          "forklift",
+          99,
+          "ADMIT",
+          "RECORDED_QNX"
+        ],
+        [
+          2,
+          "forklift-2",
+          65,
+          "ADMIT",
+          "RECORDED_QNX"
+        ]
+      ]
+    },
+    "later": {
+      "time": 15.219999999999962,
+      "subject": "forklift",
+      "rig": {
+        "xy": [
+          50.498539289617966,
+          10.85
+        ],
+        "yaw": 0
+      },
+      "monitor_phase": "Operator stop",
+      "camera": {
+        "vehicle": "forklift",
+        "kind": "forklift",
+        "xy_m": [
+          50.498539289617966,
+          10.85
+        ],
+        "heading_rad": 0,
+        "eye_m": [
+          50.77853928961797,
+          10.85,
+          0.916
+        ],
+        "forward": [
+          0.9781476007338057,
+          0,
+          -0.20791169081775931
+        ],
+        "local_mount_m": [
+          0.28,
+          0,
+          0.916
+        ],
+        "pitch_rad": -0.20943951023931953,
+        "elapsed_s": 15.219999999999962,
+        "frame": 34
+      },
+      "trucks": [
+        {
+          "id": "forklift",
+          "xy": [
+            50.498539289617966,
+            10.85
+          ],
+          "yaw": 0,
+          "speed": 0,
+          "roll": [
+            72.4466954875809,
+            80.17974901407105,
+            72.4466954875809,
+            80.17974901407105
+          ],
+          "stop": {
+            "manual": true,
+            "blocker": null,
+            "phase": "held",
+            "issued_s": 11.999999999999973,
+            "source": "browser operator"
+          }
+        },
+        {
+          "id": "forklift-2",
+          "xy": [
+            41.19709781188807,
+            13.8
+          ],
+          "yaw": 0,
+          "speed": 0.93,
+          "roll": [
+            84.1231488743661,
+            90.45863752290627,
+            84.1231488743661,
+            90.45863752290627
+          ],
+          "stop": null
+        }
+      ],
+      "orders": [
+        [
+          1,
+          "forklift",
+          99,
+          "ADMIT",
+          "RECORDED_QNX"
+        ],
+        [
+          2,
+          "forklift-2",
+          65,
+          "ADMIT",
+          "RECORDED_QNX"
+        ]
+      ]
+    },
+    "resume": {
+      "time": 15.219999999999962,
+      "subject": "forklift",
+      "rig": {
+        "xy": [
+          50.498539289617966,
+          10.85
+        ],
+        "yaw": 0
+      },
+      "monitor_phase": "En route",
+      "camera": null,
+      "trucks": [
+        {
+          "id": "forklift",
+          "xy": [
+            50.498539289617966,
+            10.85
+          ],
+          "yaw": 0,
+          "speed": 0,
+          "roll": [
+            72.4466954875809,
+            80.17974901407105,
+            72.4466954875809,
+            80.17974901407105
+          ],
+          "stop": null
+        },
+        {
+          "id": "forklift-2",
+          "xy": [
+            41.19709781188807,
+            13.8
+          ],
+          "yaw": 0,
+          "speed": 0.93,
+          "roll": [
+            84.1231488743661,
+            90.45863752290627,
+            84.1231488743661,
+            90.45863752290627
+          ],
+          "stop": null
+        }
+      ],
+      "orders": [
+        [
+          1,
+          "forklift",
+          99,
+          "ADMIT",
+          "RECORDED_QNX"
+        ],
+        [
+          2,
+          "forklift-2",
+          65,
+          "ADMIT",
+          "RECORDED_QNX"
+        ]
+      ]
+    },
+    "moving": {
+      "time": 15.81999999999996,
+      "subject": "forklift",
+      "rig": {
+        "xy": [
+          50.602939289617964,
+          10.85
+        ],
+        "yaw": 0
+      },
+      "monitor_phase": "En route",
+      "camera": null,
+      "trucks": [
+        {
+          "id": "forklift",
+          "xy": [
+            50.602939289617964,
+            10.85
+          ],
+          "yaw": 0,
+          "speed": 0.34799999999999875,
+          "roll": [
+            73.75169548758089,
+            81.48474901407104,
+            73.75169548758089,
+            81.48474901407104
+          ],
+          "stop": null
+        },
+        {
+          "id": "forklift-2",
+          "xy": [
+            41.755097811888064,
+            13.8
+          ],
+          "yaw": 0,
+          "speed": 0.93,
+          "roll": [
+            91.09814887436607,
+            97.43363752290625,
+            91.09814887436607,
+            97.43363752290625
+          ],
+          "stop": null
+        }
+      ],
+      "orders": [
+        [
+          1,
+          "forklift",
+          99,
+          "ADMIT",
+          "RECORDED_QNX"
+        ],
+        [
+          2,
+          "forklift-2",
+          65,
+          "ADMIT",
+          "RECORDED_QNX"
+        ]
+      ]
+    }
+  },
+  "map_stop": {
+    "before": {
+      "time": 15.81999999999996,
+      "subject": "forklift-2",
+      "rig": {
+        "xy": [
+          41.755097811888064,
+          13.8
+        ],
+        "yaw": 0
+      },
+      "monitor_phase": "En route",
+      "camera": null,
+      "trucks": [
+        {
+          "id": "forklift",
+          "xy": [
+            50.602939289617964,
+            10.85
+          ],
+          "yaw": 0,
+          "speed": 0.34799999999999875,
+          "roll": [
+            73.75169548758089,
+            81.48474901407104,
+            73.75169548758089,
+            81.48474901407104
+          ],
+          "stop": null
+        },
+        {
+          "id": "forklift-2",
+          "xy": [
+            41.755097811888064,
+            13.8
+          ],
+          "yaw": 0,
+          "speed": 0.93,
+          "roll": [
+            91.09814887436607,
+            97.43363752290625,
+            91.09814887436607,
+            97.43363752290625
+          ],
+          "stop": null
+        }
+      ],
+      "orders": [
+        [
+          1,
+          "forklift",
+          99,
+          "ADMIT",
+          "RECORDED_QNX"
+        ],
+        [
+          2,
+          "forklift-2",
+          65,
+          "ADMIT",
+          "RECORDED_QNX"
+        ]
+      ]
+    },
+    "command": {
+      "time": 15.81999999999996,
+      "subject": "forklift-2",
+      "rig": {
+        "xy": [
+          41.755097811888064,
+          13.8
+        ],
+        "yaw": 0
+      },
+      "monitor_phase": "En route",
+      "camera": null,
+      "trucks": [
+        {
+          "id": "forklift",
+          "xy": [
+            50.602939289617964,
+            10.85
+          ],
+          "yaw": 0,
+          "speed": 0.34799999999999875,
+          "roll": [
+            73.75169548758089,
+            81.48474901407104,
+            73.75169548758089,
+            81.48474901407104
+          ],
+          "stop": null
+        },
+        {
+          "id": "forklift-2",
+          "xy": [
+            41.755097811888064,
+            13.8
+          ],
+          "yaw": 0,
+          "speed": 0.93,
+          "roll": [
+            91.09814887436607,
+            97.43363752290625,
+            91.09814887436607,
+            97.43363752290625
+          ],
+          "stop": {
+            "manual": true,
+            "blocker": null,
+            "phase": "braking",
+            "issued_s": 15.81999999999996,
+            "source": "browser operator"
+          }
+        }
+      ],
+      "orders": [
+        [
+          1,
+          "forklift",
+          99,
+          "ADMIT",
+          "RECORDED_QNX"
+        ],
+        [
+          2,
+          "forklift-2",
+          65,
+          "ADMIT",
+          "RECORDED_QNX"
+        ]
+      ]
+    },
+    "braking": {
+      "time": 15.939999999999959,
+      "subject": "forklift-2",
+      "rig": {
+        "xy": [
+          41.86108181188806,
+          13.8
+        ],
+        "yaw": 0
+      },
+      "monitor_phase": "Braking",
+      "camera": null,
+      "trucks": [
+        {
+          "id": "forklift",
+          "xy": [
+            50.64887528961796,
+            10.85
+          ],
+          "yaw": 0,
+          "speed": 0.4175999999999983,
+          "roll": [
+            74.32589548758088,
+            82.05894901407103,
+            74.32589548758088,
+            82.05894901407103
+          ],
+          "stop": null
+        },
+        {
+          "id": "forklift-2",
+          "xy": [
+            41.86108181188806,
+            13.8
+          ],
+          "yaw": 0,
+          "speed": 0.8364000000000007,
+          "roll": [
+            92.42294887436607,
+            98.75843752290625,
+            92.42294887436607,
+            98.75843752290625
+          ],
+          "stop": {
+            "manual": true,
+            "blocker": null,
+            "phase": "braking",
+            "issued_s": 15.81999999999996,
+            "source": "browser operator"
+          }
+        }
+      ],
+      "orders": [
+        [
+          1,
+          "forklift",
+          99,
+          "ADMIT",
+          "RECORDED_QNX"
+        ],
+        [
+          2,
+          "forklift-2",
+          65,
+          "ADMIT",
+          "RECORDED_QNX"
+        ]
+      ]
+    },
+    "settled": {
+      "time": 17.839999999999986,
+      "subject": "forklift-2",
+      "rig": {
+        "xy": [
+          42.30952088881114,
+          13.8
+        ],
+        "yaw": 0
+      },
+      "monitor_phase": "Operator stop",
+      "camera": null,
+      "trucks": [
+        {
+          "id": "forklift",
+          "xy": [
+            52.18953584134213,
+            10.85
+          ],
+          "yaw": 0,
+          "speed": 0.93,
+          "roll": [
+            93.58415238413289,
+            101.31720591062304,
+            93.58415238413289,
+            101.31720591062304
+          ],
+          "stop": null
+        },
+        {
+          "id": "forklift-2",
+          "xy": [
+            42.30952088881114,
+            13.8
+          ],
+          "yaw": 0,
+          "speed": 0,
+          "roll": [
+            98.02843733590454,
+            104.36392598444472,
+            98.02843733590454,
+            104.36392598444472
+          ],
+          "stop": {
+            "manual": true,
+            "blocker": null,
+            "phase": "held",
+            "issued_s": 15.81999999999996,
+            "source": "browser operator"
+          }
+        }
+      ],
+      "orders": [
+        [
+          1,
+          "forklift",
+          99,
+          "ADMIT",
+          "RECORDED_QNX"
+        ],
+        [
+          2,
+          "forklift-2",
+          65,
+          "ADMIT",
+          "RECORDED_QNX"
+        ]
+      ]
+    },
+    "later": {
+      "time": 19.040000000000003,
+      "subject": "forklift-2",
+      "rig": {
+        "xy": [
+          42.30952088881114,
+          13.8
+        ],
+        "yaw": 0
+      },
+      "monitor_phase": "Operator stop",
+      "camera": {
+        "vehicle": "forklift-2",
+        "kind": "forklift",
+        "xy_m": [
+          42.30952088881114,
+          13.8
+        ],
+        "heading_rad": 0,
+        "eye_m": [
+          42.589520888811144,
+          13.8,
+          0.916
+        ],
+        "forward": [
+          0.9781476007338057,
+          0,
+          -0.20791169081775931
+        ],
+        "local_mount_m": [
+          0.28,
+          0,
+          0.916
+        ],
+        "pitch_rad": -0.20943951023931953,
+        "elapsed_s": 19.040000000000003,
+        "frame": 44
+      },
+      "trucks": [
+        {
+          "id": "forklift",
+          "xy": [
+            53.30553584134214,
+            10.85
+          ],
+          "yaw": 0,
+          "speed": 0.93,
+          "roll": [
+            107.5341523841331,
+            115.26720591062325,
+            107.5341523841331,
+            115.26720591062325
+          ],
+          "stop": null
+        },
+        {
+          "id": "forklift-2",
+          "xy": [
+            42.30952088881114,
+            13.8
+          ],
+          "yaw": 0,
+          "speed": 0,
+          "roll": [
+            98.02843733590454,
+            104.36392598444472,
+            98.02843733590454,
+            104.36392598444472
+          ],
+          "stop": {
+            "manual": true,
+            "blocker": null,
+            "phase": "held",
+            "issued_s": 15.81999999999996,
+            "source": "browser operator"
+          }
+        }
+      ],
+      "orders": [
+        [
+          1,
+          "forklift",
+          99,
+          "ADMIT",
+          "RECORDED_QNX"
+        ],
+        [
+          2,
+          "forklift-2",
+          65,
+          "ADMIT",
+          "RECORDED_QNX"
+        ]
+      ]
+    },
+    "resume": {
+      "time": 19.040000000000003,
+      "subject": "forklift-2",
+      "rig": {
+        "xy": [
+          42.30952088881114,
+          13.8
+        ],
+        "yaw": 0
+      },
+      "monitor_phase": "Operator stop",
+      "camera": {
+        "vehicle": "forklift-2",
+        "kind": "forklift",
+        "xy_m": [
+          42.30952088881114,
+          13.8
+        ],
+        "heading_rad": 0,
+        "eye_m": [
+          42.589520888811144,
+          13.8,
+          0.916
+        ],
+        "forward": [
+          0.9781476007338057,
+          0,
+          -0.20791169081775931
+        ],
+        "local_mount_m": [
+          0.28,
+          0,
+          0.916
+        ],
+        "pitch_rad": -0.20943951023931953,
+        "elapsed_s": 19.040000000000003,
+        "frame": 44
+      },
+      "trucks": [
+        {
+          "id": "forklift",
+          "xy": [
+            53.30553584134214,
+            10.85
+          ],
+          "yaw": 0,
+          "speed": 0.93,
+          "roll": [
+            107.5341523841331,
+            115.26720591062325,
+            107.5341523841331,
+            115.26720591062325
+          ],
+          "stop": null
+        },
+        {
+          "id": "forklift-2",
+          "xy": [
+            42.30952088881114,
+            13.8
+          ],
+          "yaw": 0,
+          "speed": 0,
+          "roll": [
+            98.02843733590454,
+            104.36392598444472,
+            98.02843733590454,
+            104.36392598444472
+          ],
+          "stop": {
+            "manual": false,
+            "blocker": null,
+            "phase": "traffic-wait",
+            "issued_s": 15.81999999999996,
+            "source": "browser traffic"
+          }
+        }
+      ],
+      "orders": [
+        [
+          1,
+          "forklift",
+          99,
+          "ADMIT",
+          "RECORDED_QNX"
+        ],
+        [
+          2,
+          "forklift-2",
+          65,
+          "ADMIT",
+          "RECORDED_QNX"
+        ]
+      ]
+    },
+    "moving": {
+      "time": 19.64000000000001,
+      "subject": "forklift-2",
+      "rig": {
+        "xy": [
+          42.38202088881115,
+          13.8
+        ],
+        "yaw": 0
+      },
+      "monitor_phase": "En route",
+      "camera": {
+        "vehicle": "forklift-2",
+        "kind": "forklift",
+        "xy_m": [
+          42.38202088881115,
+          13.8
+        ],
+        "heading_rad": 0,
+        "eye_m": [
+          42.66202088881115,
+          13.8,
+          0.916
+        ],
+        "forward": [
+          0.9781476007338057,
+          0,
+          -0.20791169081775931
+        ],
+        "local_mount_m": [
+          0.28,
+          0,
+          0.916
+        ],
+        "pitch_rad": -0.20943951023931953,
+        "elapsed_s": 19.64000000000001,
+        "frame": 52
+      },
+      "trucks": [
+        {
+          "id": "forklift",
+          "xy": [
+            53.86353584134215,
+            10.85
+          ],
+          "yaw": 0,
+          "speed": 0.93,
+          "roll": [
+            114.50915238413319,
+            122.24220591062334,
+            114.50915238413319,
+            122.24220591062334
+          ],
+          "stop": null
+        },
+        {
+          "id": "forklift-2",
+          "xy": [
+            42.38202088881115,
+            13.8
+          ],
+          "yaw": 0,
+          "speed": 0.2900000000000041,
+          "roll": [
+            98.93468733590456,
+            105.27017598444473,
+            98.93468733590456,
+            105.27017598444473
+          ],
+          "stop": null
+        }
+      ],
+      "orders": [
+        [
+          1,
+          "forklift",
+          99,
+          "ADMIT",
+          "RECORDED_QNX"
+        ],
+        [
+          2,
+          "forklift-2",
+          65,
+          "ADMIT",
+          "RECORDED_QNX"
+        ]
+      ]
+    }
+  },
+  "touch_map": {
+    "viewport": [
+      390,
+      844
+    ],
+    "before": {
+      "xy": [
+        50.28700197271932,
+        10.850327663274676
+      ],
+      "speed": 0.5744562646538028,
+      "phase": null
+    },
+    "stop": {
+      "x": 181.6953125,
+      "y": 505.453125,
+      "height": 44
+    },
+    "held": {
+      "xy": [
+        50.498539289617966,
+        10.85
+      ],
+      "speed": 0,
+      "phase": "held"
+    },
+    "later": {
+      "xy": [
+        50.498539289617966,
+        10.85
+      ],
+      "speed": 0,
+      "phase": "held"
+    },
+    "resume": {
+      "x": 194.578125,
+      "y": 505.453125,
+      "height": 44
+    },
+    "after": {
+      "xy": [
+        50.602939289617964,
+        10.85
+      ],
+      "speed": 0.34799999999999875,
+      "phase": null
+    }
+  },
+  "exceptions": []
+}

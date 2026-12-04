@@ -1,5 +1,6 @@
 // node operator_ui/check_focus_lens.mjs PYTHON CHROME STAGED_ROOT baseline|candidate [OUT]
 // node operator_ui/check_focus_lens.mjs --check [OUT]
+// Append --dock to either invocation for the matched dock-material A/B.
 // For a published candidate use the exact public root and an untracked OUT under
 // build/ containing the verified baseline.json and its two JPEGs for comparison.
 import assert from "node:assert/strict";
@@ -10,7 +11,8 @@ import {deflateSync, inflateSync} from "node:zlib";
 import {until, withBrowser} from "./chromium.mjs";
 import {testClock} from "./fleet_review_clock.mjs";
 
-const [python, chrome, url, edition, output] = process.argv.slice(2);
+const dock=process.argv.includes("--dock");
+const [python, chrome, url, edition, output] = process.argv.slice(2).filter(arg=>arg!=="--dock");
 const dir = (python === "--check" ? chrome : output) || "results/endurance-review/twin-mobile-pick/focus-lens";
 const publicRoot = "https://jeerun.github.io/loadwise-rover/";
 const hash = bytes => createHash("sha256").update(bytes).digest("hex");
@@ -19,6 +21,7 @@ const ids = ["forklift", "forklift-2"];
 const sequences = [99, 65];
 const matchedTime = 12;
 const sampleWidth = 240, sampleHeight = 135;
+const firstFocus = dock ? JSON.parse(await readFile("results/endurance-review/twin-mobile-pick/focus-lens/candidate.json")) : null;
 
 async function verify(report) {
   assert.equal(report.schema, "loadwise-focus-lens/1");
@@ -28,7 +31,7 @@ async function verify(report) {
   assert.equal(report.map_return, true);
   assert.deepEqual(report.map_light_before, report.map_light_after, "Map keeps its own directional light and shadow projection");
   assert.deepEqual(report.exceptions, []);
-  if (report.edition === "candidate") {
+  if (report.edition === "candidate" || dock) {
     assert.match(report.drive_edition_sha256, /^[0-9a-f]{64}$/);
     const {floors, walls, loads} = report.workshop.finishes;
     assert.ok(floors > 0 && walls > 0, "Factory floor and wall materials are installed");
@@ -40,6 +43,22 @@ async function verify(report) {
       assert.equal(label.material, "Pallet gross-mass print");
       assert.deepEqual(label.texture_size, [384,256]);
       assert.equal(label.cargo_mass_kg, 33);
+    }
+  }
+  if (dock) {
+    assert.equal(report.comparison, "dock-surfaces/1");
+    assert.deepEqual(report.shader_errors, []);
+    if (report.edition === "baseline") {
+      assert.equal(report.manifest_sha256, firstFocus.manifest_sha256);
+      assert.equal(report.drive_edition_sha256, firstFocus.drive_edition_sha256);
+      assert.equal(report.workshop.dock,null);
+    } else {
+      const detail=report.workshop.dock;
+      for (const m of ["Court / curb","Court / steel","Court / galv","Dock enamel and powder coat"])
+        assert.ok(detail.materials.includes(m),m);
+      assert.ok(detail.footprints>0 && detail.anchors>0);
+      assert.equal(detail.footprints,detail.shade_quads);
+      assert.equal(detail.anchors,detail.drawn_caps);
     }
   }
   for (const [index, id] of ids.entries()) {
@@ -56,10 +75,11 @@ async function verify(report) {
     const pixels = inflateSync(Buffer.from(s.rgb_zlib,"base64"));
     assert.equal(pixels.length, sampleWidth*sampleHeight*3);
     assert.ok(pixels.some(value => value !== pixels[0]));
-    if (report.edition === "candidate") {
+    if (report.edition === "candidate" || dock) {
       assert.equal(s.shadow_view, "vehicle");
       assert.equal(report.preview[id].shadow_view, "factory");
     }
+    if(dock)assert.deepEqual([s.width,s.height],[1280,720]);
   }
   const c=report.cadence;
   assert.ok(c.frame_stamps_ms.length>1 && c.end_sim_s>c.start_sim_s && c.xy_distance_m>0);
@@ -111,18 +131,35 @@ async function acquire() {
     scope:"Local Chrome desktop. The normal delivery form admits two recorded QNX routes. Only the fleet animation clock is stepped for matched photos, then released for a wall-clock sample. The interval is measured between observed new canvas frames, including rendering and browser scheduling.",preview:{},lenses:{}};
   if (published) report.public_url = root.href;
   assert.equal(hash(Buffer.from(await (await fetch(new URL(page,root))).arrayBuffer())),report.served_page_sha256);
-  if (edition==="candidate") {
+  if(dock) {
+    report.comparison="dock-surfaces/1";
+    report.scope+=" For the dock comparison, both mounted cameras use the same 1280 × 720 pixel surface so toolbar dimensions cannot change the framing.";
+  }
+  if (edition==="candidate" || dock) {
     const path="submission/forklift-drive-edition.json";
     report.drive_edition_sha256=hash(Buffer.from(await (await fetch(new URL(path,root))).arrayBuffer()));
     assert.equal(report.drive_edition_sha256,manifest.files[path].sha256);
   }
   await mkdir(dir,{recursive:true});
-  await withBrowser(python,chrome,async({cdp,evaluate,info,exceptions})=>{
+  await withBrowser(python,chrome,async({cdp,evaluate,info,exceptions,logs,onEvent})=>{
     report.browser=info.product;
+    const compileErrors=[];
+    if(dock) {
+      await cdp("Log.enable");
+      onEvent("Runtime.consoleAPICalled",msg=>{
+        const text=msg.args?.map(a=>a.value||a.description||"").join(" ")||"";
+        if(msg.type==="error" && /shader|webgl|glsl/i.test(text))compileErrors.push(text);
+      });
+    }
     await cdp("Emulation.setDeviceMetricsOverride",{width:1920,height:1080,deviceScaleFactor:1,mobile:false});
     await cdp("Page.addScriptToEvaluateOnNewDocument",{source:"("+testClock.toString()+")()"});
     await cdp("Page.navigate",{url:new URL(page+"?drive=curves",root).href});
     await until(()=>evaluate("!!window.squareFleetInspection && !deliverySend.disabled && fleetCameras.dataset.ready==='true' && !document.querySelector('[data-loadwise-intro]')").catch(()=>false),"dispatch ready");
+    if(dock) {
+      await until(()=>evaluate("!!window.fleetEnvironmentInspection?.()?.atlas?.enabled"),"finished dock architecture");
+      if(edition==="candidate")await until(()=>evaluate("fleetVehicleCameraScene().world.userData.dockSurfaces?.materials.includes('Dock enamel and powder coat')"),"verified dock surface script");
+      await evaluate("(()=>{const s=document.createElement('style');s.textContent='#fleetCameraPicture{width:1280px!important;height:720px!important;max-width:none!important;max-height:none!important;flex:none!important}';document.head.append(s)})()");
+    }
     assert.ok(await evaluate("opticsClock.matched>0 && squareFleetInspection().time_s===0"));
     async function press(selector) {
       const pos=await until(()=>evaluate(`(()=>{const e=document.querySelector(${JSON.stringify(selector)});if(!e||e.disabled)return false;
@@ -158,7 +195,7 @@ async function acquire() {
       report.preview[id]=await evaluate(`(()=>{const c=document.querySelector(${JSON.stringify(selector)});return {width:c.width,height:c.height,shadow_view:c.dataset.shadowView||null};})()`);
     }
     report.map_light_before=await inspectMapLight();
-    if (edition==="candidate") {
+    if (edition==="candidate" || dock) {
       report.workshop=await evaluate(`(()=>{
         const {world,rigs}=fleetVehicleCameraScene(), state=squareFleetInspection(), lids={};
         for(const id of ${JSON.stringify(ids)}) {
@@ -171,7 +208,13 @@ async function acquire() {
             material:sticker?.material.name,texture_size:image?[image.width,image.height]:[],
             cargo_mass_kg:state.vehicles.find(v=>v.id===id).cargo_aboard?.mass_kg};
         }
-        return {finishes:world.userData.pairedFinishes||{},lids};
+        const report={finishes:world.userData.pairedFinishes||{},lids};
+        if(${dock}) {
+          const dock=world.userData.dockSurfaces;
+          report.dock=dock?{...dock,shade_quads:world.getObjectByName('Dock foot contact')?.geometry.index.count/6,
+            drawn_caps:world.getObjectByName('Bolted receiver feet')?.count}:null;
+        }
+        return report;
       })()`);
     }
     for(const [index,id] of ids.entries()){
@@ -213,6 +256,7 @@ async function acquire() {
     report.map_return=await until(()=>evaluate("fleetCameras.dataset.view==='map' && fleetCameraView.hidden && squareFleetInspection().history.length===2"),"two orders survive returning to map");
     report.map_light_after=await inspectMapLight();
     report.exceptions=[...exceptions];
+    if(dock)report.shader_errors=[...compileErrors,...logs.filter(x=>x.level==="error"&&/shader|webgl|glsl/i.test(x.text)).map(x=>x.text)];
   });
   await verify(report);
   if(edition==="candidate")report.matched=compare(await readReport("baseline"),report);

@@ -13,6 +13,13 @@
     window.installFleetBayLight?.(window)?.dispose?.();
     window.installPairedScene(window);
     window.installPairedMaterials(window);
+    const detail=document.createElement("script");
+    detail.src="fleet-dock-surfaces.js";detail.integrity="@DOCK_INTEGRITY@";detail.crossOrigin="anonymous";
+    detail.onload=()=>{
+      const {T, reg, world}=window.fleetVehicleCameraScene();
+      window.finishDockSurfaces(T, reg, world);
+    };
+    document.head.append(detail);
   }
   document.addEventListener("load", fitTrucks, true);
 })();
