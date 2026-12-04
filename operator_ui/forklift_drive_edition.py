@@ -39,6 +39,14 @@ def register(files, application, loader_name):
     sheet = '<link rel="stylesheet" href="fleet-operator.css" integrity="sha256-' + style_sri + '" crossorigin="anonymous">'
     floor_script, floor_sheet = floor_camera_assets(files)
     edits = dict(scheduler_edits())
+    # The archived fleet cameras have their own signed HTML and optics bundle.
+    # Attach the current lens at their private renderer only for the driving edition.
+    shadow_cache = "const localShadows = new Map();"
+    static = Path(__file__).with_name("static")
+    optics = [static / name for name in ("fleet_focus_lens.js", "fleet_dispatch_finish.js")]
+    edits[shadow_cache] = shadow_cache + "\n" + "\n".join(source.read_text(encoding="utf-8") for source in optics)
+    lens_draw = "renderer.render(scene.world, lens);"
+    edits[lens_draw] = "frameFleetLensShadow(scene, renderer, lens, canvas, vehicle);\n    " + lens_draw
     # Packing faces the road at court_d. The section action opens a separate
     # browser simulation and keeps the operator's running shift in its tab.
     studies = "const studyLinks={"
