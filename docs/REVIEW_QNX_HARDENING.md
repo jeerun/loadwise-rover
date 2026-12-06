@@ -1,0 +1,27 @@
+# Review notes: branch `feat/judge-ready-qnx-hardening`
+
+Nothing on this branch has run on a QNX guest yet. Every change below says what was checked on the host and what still needs the guest. `main` is untouched.
+
+## Changes
+
+| # | Change | Files | Checked on the host |
+| --- | --- | --- | --- |
+| 1 | Judge-first README; the old README is now `EVIDENCE.md` (same folder, so its links still work) | `README.md`, `EVIDENCE.md` | Every figure in the new README is taken from `results/lwfc/README.md` batch 2 |
+| 2 | `bench/rt_latency`: QNX timer wake-up and `MsgSend` round-trip benchmark, with in-guest load and an idle/busy host matrix | `bench/rt_latency/*` | Timer part built and run on Linux; the QNX IPC part was compiled only against stub headers |
+| 3 | `lwfc_gw` measures its own handling time per answered request (VOBS → VCMD, COBS → CCMD; p50/p95/p99/max) and prints it on a new `LATENCY` line after every STATS/STOP. The STATS line is unchanged, because it is close to `say()`'s 512-byte limit | `runtime/lwfc/lwfc_gw.cpp`, `include/lwfc/qnx/period.hpp`, `tests/lwfc/test_lwfc_qnx.cpp` | `test_lwfc_qnx`: 206/206 pass, including a new `LatencyStats` check. `lwfc_gw.cpp` passes a `-Wall -Wextra` syntax check against QNX stub headers |
+| 4 | Non-root run: the code already supported `-U`; added `check_nonroot.py` to prove a run kept every service off root | `runtime/lwfc/check_nonroot.py` | `--negative` rejects the registered root run, and a synthetic non-root log passes |
+| 5 | Per-process security types: with `LWFC_TYPED_SPAWN=1`, `lwfc_super` spawns each child into its own role type via `secpol_posix_spawnattr_settypeid()` and fails closed if that call fails. New `lwfc-roles.secpol` = the reviewed `lwfc.secpol` plus io-sock's `network/jailroot` granted to `lwfc_gw_t` only (the dev guest showed the gateway needs it). It is an environment variable, not an option, so the command-line contract (`contract.py`, hash-bound by the recorded runs) is unchanged | `runtime/lwfc/lwfc_super.cpp`, `runtime/lwfc/build_lwfc.py` (`-lsecpol`), `runtime/lwfc/policy/lwfc-roles.secpol`, `tests/test_lwfc_roles_policy.py`, `tests/test_lwfc_policy.py` (inventory entry) | `lwfc_super.cpp` passes the stub syntax check. `test_lwfc_roles_policy` passes 6/6. `test_lwfc_contract` and `test_lwfc_policy_shifts` pass |
+| 6 | Cell timer overruns: a report script and an analysis. All three cells lose ticks together while their work stays under 3 ms, and the same fault case is clean on repeat, which points to a guest-wide stall, not LWFC code. Not yet confirmed | `runtime/lwfc/timer_overrun_report.py`, `docs/CELL_TIMER_INVESTIGATION.md` | Report reproduces the 3 bad runs from `results/lwfc` |
+
+## Expected test result on this branch
+
+`tests/test_lwfc_policy.py` fails exactly two checks, `test_the_sources_are_those_of_the_registered_build` and `test_changes_leave_the_registered_build`. That gate is deliberate: `period.hpp`, `lwfc_gw.cpp` and `lwfc_super.cpp` no longer match the registered build receipt. Every rule and inventory check passes, and the one new sensitive call (`secpol_posix_spawnattr_settypeid`) is reviewed in its inventory. The gate clears once there is a new QNX build receipt for these sources. Without these changes all 31 of its tests pass.
+
+## To do on the QNX guest (QNX runtime owner)
+
+1. Cross-build: `python runtime/lwfc/build_lwfc.py --qnx-target gcc_ntox86_64` (now links `-lsecpol` for `lwfc_super`). Also build `bench/rt_latency` (see its README).
+2. Run one shift-a pilot and check that `lwfc_gw` prints `LATENCY` lines; note the p99 figure.
+3. Non-root: `run_shift.py --pilot ... --super-args "--run-id {run} --bin-dir {dir} --run-dir {dir} --port {port} -U 100:100"`, then `python runtime/lwfc/check_nonroot.py <run> --user 100:100`.
+4. Typed spawn: on the policy dev guest, compile `default-permissive.secpol` and then `lwfc-roles.secpol`, push them with `secpolpush`, and start with `LWFC_TYPED_SPAWN=1 on -T lwfc_super_t lwfc_super ...`. Check each pid's type, and that a cell can't open a socket while the gateway can.
+5. Timer stalls: follow `docs/CELL_TIMER_INVESTIGATION.md` (rt_latency idle/busy, then a tracelogger capture during a shift).
+6. Record a new build receipt and rebind `test_lwfc_policy.py` to the reviewed sources.
