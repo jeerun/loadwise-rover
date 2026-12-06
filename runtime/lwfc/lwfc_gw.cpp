@@ -13,7 +13,10 @@
 // while the paired plant is heard from, and a plant that comes back on a new socket pairs again after 2 s of silence.
 // Only the paired plant's address is kept.
 //
-// stdout: LWFC1 GW <guest_ms> <READY|OWNER_LOST|OWNER_BACK|STATS|ERROR|STOP> lwfc_gw <pid> <detail>
+// Each STATS and STOP line is followed by a LATENCY line: the guest-side handling time of answered requests, from
+// recvfrom() to the last sendto() of the reply (VOBS -> VCMD and COBS -> CCMD), on ClockCycles().
+//
+// stdout: LWFC1 GW <guest_ms> <READY|OWNER_LOST|OWNER_BACK|STATS|LATENCY|ERROR|STOP> lwfc_gw <pid> <detail>
 // slog2:  buffer set "lwfc", buffer "gw". Peer addresses are never printed or logged.
 #include "lwfc/qnx/gateway.hpp"
 #include "lwfc/qnx/qnx.hpp"
@@ -129,11 +132,18 @@ int main(int argc, char** argv) {
     std::string plant_key;                     // the paired plant's address key and address (one plant per run)
     sockaddr_in plant_addr{};
     std::uint64_t rx = 0, tx = 0, tx_failed = 0, suppressed = 0;
+    // Guest-side handling time of an answered request, from recvfrom() returning to the last sendto() of its reply,
+    // on ClockCycles(). Only requests that got a reply are counted; a timed-out owner sends nothing (the lease runs out).
+    ipc::LatencyStats vobs_to_vcmd, cobs_to_ccmd;
 
-    auto send_to = [&](const std::string& frame, const sockaddr_in& to) {
-        if (frame.empty()) return;
-        if (sendto(fd, frame.data(), frame.size(), 0, reinterpret_cast<const sockaddr*>(&to), sizeof to) == ssize_t(frame.size())) ++tx;
-        else ++tx_failed;
+    auto send_to = [&](const std::string& frame, const sockaddr_in& to) -> bool {
+        if (frame.empty()) return false;
+        if (sendto(fd, frame.data(), frame.size(), 0, reinterpret_cast<const sockaddr*>(&to), sizeof to) == ssize_t(frame.size())) {
+            ++tx;
+            return true;
+        }
+        ++tx_failed;
+        return false;
     };
     // MsgSend to an owner; on failure the frame is dropped and counted, and nothing is answered.
     auto ask = [&](Owner& o, const void* m, std::size_t n, void* r, std::size_t rn) -> bool {
@@ -169,6 +179,7 @@ int main(int argc, char** argv) {
     };
     auto stats_line = [&](const char* event) {
         ipc::IpcSummary t = to_traffic.summary(), c = to_cells.summary();
+        ipc::LatencySummary v = vobs_to_vcmd.summary(), k = cobs_to_ccmd.summary();
         std::string reasons;
         for (const auto& kv : gw.drops()) reasons += (reasons.empty() ? "" : ",") + ("drop_" + kv.first) + "=" + std::to_string(kv.second);
         qnx::say("GW", event, kName, self,
@@ -180,6 +191,13 @@ int main(int argc, char** argv) {
                  t.max_us, (unsigned long long)c.sent, (unsigned long long)c.timeouts, c.p50_us, c.p95_us, c.max_us,
                  (unsigned long long)gw.pairing().takeovers(), (unsigned long long)qnx::g_say_dropped.load(),
                  reasons.empty() ? "" : ",", reasons.c_str());
+        // A separate line: STATS is close to say()'s 512-byte detail limit. Cumulative since READY.
+        qnx::say("GW", "LATENCY", kName, self,
+                 "vobs_to_vcmd_n=%llu,vobs_to_vcmd_p50_us=%u,vobs_to_vcmd_p95_us=%u,vobs_to_vcmd_p99_us=%u,"
+                 "vobs_to_vcmd_max_us=%u,cobs_to_ccmd_n=%llu,cobs_to_ccmd_p50_us=%u,cobs_to_ccmd_p95_us=%u,"
+                 "cobs_to_ccmd_p99_us=%u,cobs_to_ccmd_max_us=%u",
+                 (unsigned long long)v.count, v.p50_us, v.p95_us, v.p99_us, v.max_us,
+                 (unsigned long long)k.count, k.p50_us, k.p95_us, k.p99_us, k.max_us);
     };
 
     Ms next_status = qnx::mono_ms() + kStatusEveryMs, next_stats = qnx::mono_ms() + kStatsEveryMs;
@@ -223,6 +241,8 @@ int main(int argc, char** argv) {
             socklen_t len = sizeof from;
             ssize_t n = recvfrom(fd, data, sizeof data, 0, reinterpret_cast<sockaddr*>(&from), &len);
             if (n <= 0) break;  // EAGAIN: drained
+            const std::uint64_t received = qnx::Cycles::now();
+            auto handled = [&](ipc::LatencyStats& s) { s.add(cycles.ns(qnx::Cycles::now() - received)); };
             ++rx;
             std::string key = std::to_string(ntohl(from.sin_addr.s_addr)) + ":" + std::to_string(ntohs(from.sin_port));
             ipc::Gateway::Work w = gw.accept(qnx::mono_ms(), std::string_view(data, std::size_t(n)), key);
@@ -237,13 +257,17 @@ int main(int argc, char** argv) {
                 break;
             case ipc::Gateway::Action::VEHICLE: {
                 ipc::VehObsReply r{};
-                if (ask(traffic, &w.vobs, sizeof w.vobs, &r, sizeof r))
-                    for (const auto& frame : gw.vehicle_reply(qnx::mono_ms(), w, r)) send_to(frame, from);
+                if (ask(traffic, &w.vobs, sizeof w.vobs, &r, sizeof r)) {
+                    bool sent = false;
+                    for (const auto& frame : gw.vehicle_reply(qnx::mono_ms(), w, r)) sent = send_to(frame, from) || sent;
+                    if (sent) handled(vobs_to_vcmd);
+                }
                 break;
             }
             case ipc::Gateway::Action::CELL: {
                 ipc::CellObsReply r{};
-                if (ask(*cells[w.cell], &w.cobs, sizeof w.cobs, &r, sizeof r)) send_to(gw.cell_reply(w, r), from);
+                if (ask(*cells[w.cell], &w.cobs, sizeof w.cobs, &r, sizeof r) && send_to(gw.cell_reply(w, r), from))
+                    handled(cobs_to_ccmd);
                 break;
             }
             case ipc::Gateway::Action::OP: {

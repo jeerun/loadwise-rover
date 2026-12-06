@@ -127,5 +127,30 @@ private:
     std::uint64_t sent_ = 0, replied_ = 0, timeouts_ = 0, refused_ = 0, failed_ = 0;
 };
 
+// Time a process spends on one request from receipt to its last reply, for example lwfc_gw from recvfrom() of a VOBS
+// to sendto() of its VCMD. 2 us bins up to 50 ms, like IpcStats; longer samples land in the overflow bin.
+struct LatencySummary {
+    std::uint64_t count;
+    std::uint32_t p50_us, p95_us, p99_us, max_us;
+};
+
+class LatencyStats {
+public:
+    LatencyStats() : h_(2000, 25000) {}
+    void add(std::uint64_t ns) { h_.add(ns); }
+    LatencySummary summary() const {
+        LatencySummary s{};
+        s.count = h_.count();
+        s.p50_us = us(h_.quantile_ns(0.50));
+        s.p95_us = us(h_.quantile_ns(0.95));
+        s.p99_us = us(h_.quantile_ns(0.99));
+        s.max_us = us(h_.max_ns());
+        return s;
+    }
+
+private:
+    Histogram h_;
+};
+
 } // namespace ipc
 } // namespace lwfc

@@ -230,6 +230,14 @@ static void test_period() {
     // 2 us bins: the 50th sample (50 us) lies in [50, 52) us and is reported as the bin's upper edge.
     CHECK(i.sent == 101 && i.replied == 100 && i.timeouts == 1 && i.max_us == 100 && i.p50_us == 52 && i.p95_us == 96,
           "ipc p50 " << i.p50_us << " p95 " << i.p95_us << " max " << i.max_us);
+    ipc::LatencyStats lat;
+    CHECK(lat.summary().count == 0 && lat.summary().max_us == 0, "empty latency summary");
+    for (int k = 1; k <= 1000; ++k) lat.add(std::uint64_t(k) * 1000);  // 1 us .. 1000 us
+    lat.add(60000000);                                                 // 60 ms: overflow bin, exact maximum kept
+    ipc::LatencySummary l = lat.summary();
+    CHECK(l.count == 1001 && l.max_us == 60000, "latency count " << l.count << " max " << l.max_us);
+    CHECK(l.p50_us == 502 && l.p95_us == 952 && l.p99_us == 992,
+          "latency p50 " << l.p50_us << " p95 " << l.p95_us << " p99 " << l.p99_us);
 }
 
 static void test_restart_policy() {
