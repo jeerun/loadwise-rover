@@ -67,7 +67,7 @@ Across batch 2, 201,073 journal lines replayed with 0 mismatches. On the guest, 
 ## Honest limits
 
 - **No hardware.** Everything runs in simulation, and QNX runs in a VirtualBox virtual machine.
-- **Timing is not hard real time.** The VM shares the host CPU with the simulator. Cell timer overruns are recorded and attributed to this, not hidden. [`bench/rt_latency`](bench/rt_latency/README.md) separates QNX's own timer and IPC behaviour from host noise.
+- **Timing is not hard real time.** The VM shares the host CPU with the simulator. In 3 of the 18 registered runs, all three cells lost timer ticks together while their own work stayed under 3 ms, which points to the whole guest pausing rather than LWFC code ([analysis and how to confirm it](docs/CELL_TIMER_INVESTIGATION.md)). [`bench/rt_latency`](bench/rt_latency/README.md) separates QNX's own timer and IPC behaviour from host noise.
 - **The web demos are replays**, not live control.
 
 ## Try it
