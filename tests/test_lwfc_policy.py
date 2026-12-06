@@ -216,6 +216,10 @@ CALLS = {
         "posix_spawn": 1, "posix_spawnattr_init": 1, "posix_spawnattr_setflags": 1, "posix_spawnattr_setschedpolicy": 1,
         "posix_spawnattr_setschedparam": 1, "posix_spawnattr_setsigmask": 1, "posix_spawnattr_setsigdefault": 1,
         "posix_spawnattr_setpgroup": 1, "posix_spawnattr_destroy": 1,
+        # typed spawn only (LWFC_TYPED_SPAWN=1): each child into its role type by derive name (lwfc_super_t's settypeid range and the
+        # derive_type rules of lwfc.secpol and lwfc-roles.secpol; its derive_name() matches this test's derive_name()).
+        # Under lwfc-single.secpol the option is not used. Reviewed 2026-12-06 on branch feat/judge-ready-qnx-hardening.
+        "secpol_posix_spawnattr_settypeid": 1,
         # main's lambda spawn(Child&), which makes the posix_spawn() above; called as spawn(c) twice (PINNED), not the
         # QNX spawn()
         "spawn": 2,

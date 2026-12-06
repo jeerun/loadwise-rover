@@ -40,7 +40,7 @@ HOST_SOURCES = ["runtime/lwfc/lwfc_host.cpp"]
 TOOLS = ["runtime/lwfc/gen_model.py", "runtime/lwfc/build_lwfc.py", "runtime/lwfc/contract.py"]
 # The QNX process set: binary -> (source, libraries). lwfc_cell is one binary for the three cells (law by argv).
 QNX_PROCESSES = {
-    "lwfc_super": ("runtime/lwfc/lwfc_super.cpp", ["-lslog2"]),
+    "lwfc_super": ("runtime/lwfc/lwfc_super.cpp", ["-lsecpol", "-lslog2"]),  # libsecpol: typed spawn (LWFC_TYPED_SPAWN=1)
     "lwfc_traffic": ("runtime/lwfc/lwfc_traffic.cpp", ["-lslog2"]),
     "lwfc_cell": ("runtime/lwfc/lwfc_cell.cpp", ["-lslog2"]),
     "lwfc_gw": ("runtime/lwfc/lwfc_gw.cpp", ["-lsocket", "-lslog2"]),

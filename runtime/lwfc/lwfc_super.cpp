@@ -3,6 +3,17 @@
 //   lwfc_super --run-id <id> [--bin-dir <dir>] [--run-dir <dir>] [--bind <ipv4>] [--port 47210] [-U uid[:gid]]
 //              [--no-record-inputs] [--sync w|none] [--duration-s <s>] [--no-lockdown]
 //
+// * LWFC_TYPED_SPAWN=1 in the environment (typed spawn): each child is spawned into its own security policy type with
+//   secpol_posix_spawnattr_settypeid(NULL, attr, <derive name>, 0), the derive name being the role name without
+//   "lwfc_" and with "." replaced by "_" (traffic, cell_door_f, cell_lift_w, cell_conveyor_b, gw, statusd), which the
+//   derive_type rules of runtime/lwfc/policy/lwfc-roles.secpol map to lwfc_<derive name>_t. Start lwfc_super with
+//   on -T lwfc_super_t. If the call fails the child is not spawned (fail closed: a service never runs with its parent's
+//   wider type) and the failure counts toward the respawn back-off and latch. With no policy in force the call changes
+//   nothing and the child inherits lwfc_super's type. Without LWFC_TYPED_SPAWN=1 every child inherits lwfc_super's
+//   type (the registered runs, and lwfc-single.secpol). An environment variable rather than an option, so the
+//   command-line contract (runtime/lwfc/contract.py, bound by the recorded runs) is unchanged:
+//     LWFC_TYPED_SPAWN=1 on -T lwfc_super_t lwfc_super --run-id ...
+//
 // * posix_spawn of every entry of the static table (include/lwfc/qnx/supervision.hpp) with an explicit SCHED_RR
 //   priority (POSIX_SPAWN_SETSCHEDULER | POSIX_SPAWN_SETSCHEDPARAM), an empty signal mask, default dispositions and
 //   its own process group (a terminal interrupt reaches only lwfc_super, which then stops the set in order);
@@ -39,6 +50,7 @@
 #include <string>
 #include <vector>
 
+#include <secpol/secpol.h>
 #include <spawn.h>
 #include <sys/wait.h>
 
@@ -58,7 +70,7 @@ void on_reset(int) { g_reset = 1; }
 
 struct Args {
     std::string run, bin_dir, run_dir, bind = "0.0.0.0", port = "47210", user_text;
-    bool record_inputs = true, sync = true, lockdown = true;
+    bool record_inputs = true, sync = true, lockdown = true, typed_spawn = false;
     double duration_s = 0;
     qnx::User user;
 };
@@ -94,6 +106,15 @@ struct Child {
     const char* name() const { return ipc::role_names[entry->role]; }
 };
 
+// The derive_type name of a role for typed spawn (LWFC_TYPED_SPAWN=1): lwfc_cell.door_f -> cell_door_f, lwfc_gw -> gw.
+std::string derive_name(const char* role_name) {
+    std::string n = role_name;
+    if (n.rfind("lwfc_", 0) == 0) n.erase(0, 5);
+    for (char& ch : n)
+        if (ch == '.') ch = '_';
+    return n;
+}
+
 std::string status_text(int status) {
     if (WIFEXITED(status)) return "exit:" + std::to_string(WEXITSTATUS(status));
     if (WIFSIGNALED(status)) return "signal:" + std::to_string(WTERMSIG(status));
@@ -109,6 +130,8 @@ int main(int argc, char** argv) {
                              "[-U uid[:gid]] [--no-record-inputs] [--sync w|none] [--duration-s <s>] [--no-lockdown]\n");
         return 2;
     }
+    const char* typed = std::getenv("LWFC_TYPED_SPAWN");
+    args.typed_spawn = typed != nullptr && std::string(typed) == "1";
     const pid_t self = getpid();
     if (args.bin_dir.empty()) {
         char real[PATH_MAX];
@@ -174,10 +197,10 @@ int main(int argc, char** argv) {
         return 3;
     }
     qnx::say("SUPER", "START", kName, self, "run=%s,sched=%s,priority_set=%d,death_notify=%d,death_errno=%d,sweep_ms=100,"
-             "record_inputs=%d,sync=%s,user=%s,sigchld_default=%d,stdout_nonblocking=%d,port=%s",
+             "record_inputs=%d,sync=%s,user=%s,sigchld_default=%d,stdout_nonblocking=%d,port=%s%s",
              args.run.c_str(), qnx::sched_text().c_str(), prio_ok ? 1 : 0, death_notify ? 1 : 0, death_errno,
              args.record_inputs ? 1 : 0, args.sync ? "w" : "none", args.user_text.empty() ? "root" : args.user_text.c_str(),
-             sigchld_ok ? 1 : 0, stdout_nonblocking ? 1 : 0, args.port.c_str());
+             sigchld_ok ? 1 : 0, stdout_nonblocking ? 1 : 0, args.port.c_str(), args.typed_spawn ? ",typed_spawn=1" : "");
     LWFC_NOTE(SLOG2_INFO, "lwfc_super %d supervises run %s (%s)", int(self), args.run.c_str(), qnx::sched_text().c_str());
 
     const int mlock_rc = qnx::lock_memory();  // a documented no-op in QNX 8.0
@@ -271,8 +294,15 @@ int main(int argc, char** argv) {
         for (int s : {SIGTERM, SIGINT, SIGHUP, SIGUSR1, SIGCHLD, SIGPIPE}) sigaddset(&defaults, s);
         posix_spawnattr_setsigdefault(&attr, &defaults);
         posix_spawnattr_setpgroup(&attr, 0);
+        const std::string type = args.typed_spawn ? derive_name(c.name()) : std::string();
         pid_t pid = 0;
-        int rc = posix_spawn(&pid, path.c_str(), nullptr, &attr, cargv.data(), environ);
+        int rc = 0;
+        if (args.typed_spawn && secpol_posix_spawnattr_settypeid(nullptr, &attr, type.c_str(), 0) != 0) {
+            rc = errno ? errno : EPERM;  // fail closed: never start the child with lwfc_super's type
+            qnx::say("SUPER", "TYPE_FAILED", c.name(), 0, "derive=%s,errno=%d", type.c_str(), rc);
+        } else {
+            rc = posix_spawn(&pid, path.c_str(), nullptr, &attr, cargv.data(), environ);
+        }
         posix_spawnattr_destroy(&attr);
         Ms now = qnx::mono_ms();
         ++c.spawns;
@@ -292,8 +322,8 @@ int main(int argc, char** argv) {
         c.pid = pid;
         c.started = now;
         c.respawn_at = -1;
-        qnx::say("SUPER", "SPAWN", c.name(), pid, "binary=%s,policy=RR,priority=%d,attempt=%d,pgroup=own", e.binary, e.priority,
-                 c.spawns);
+        qnx::say("SUPER", "SPAWN", c.name(), pid, "binary=%s,policy=RR,priority=%d,attempt=%d,pgroup=own%s%s", e.binary,
+                 e.priority, c.spawns, type.empty() ? "" : ",derive=", type.c_str());
         LWFC_NOTE(SLOG2_INFO, "spawned %s as pid %d at SCHED_RR %d (attempt %d)", c.name(), int(pid), e.priority, c.spawns);
         if (e.role == ipc::kRoleTraffic) traffic.expect(pid);
         mark_roster();
