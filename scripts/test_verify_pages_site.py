@@ -70,6 +70,7 @@ class VerifyPagesSiteTests(unittest.TestCase):
         self.assertEqual(code, 0, out)
         record = json.loads(receipt.read_text(encoding="utf-8"))
         self.assertEqual((record["status"], record["files"], record["mismatches"]), ("PASS", 4, []))
+        self.assertNotIn(b"\r", receipt.read_bytes(), "The record has LF line endings on every platform")
 
     def test_deployed_difference_is_reported(self):
         server, base = pages.serve(self.dist)

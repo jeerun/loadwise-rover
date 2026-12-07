@@ -239,7 +239,8 @@ def main(argv=None):
         record["url"] = "loopback" + PROJECT_PATH
     if args.receipt:
         args.receipt.parent.mkdir(parents=True, exist_ok=True)
-        args.receipt.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+        # LF on every platform, so the same record has the same bytes wherever it is written.
+        args.receipt.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8", newline="\n")
     for problem in record["mismatches"]:
         print(f"{problem['path'] or '<base URL>'}: {problem['problem']}")
     staged_files = load_manifest(dist)[1]["files"]
