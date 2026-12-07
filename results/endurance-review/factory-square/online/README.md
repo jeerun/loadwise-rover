@@ -118,6 +118,33 @@ store what they read, and `--add-release` stores the manifest's entry for each f
   (`scripts/lwfc_public_sources.py`). The recorder stores its digest (`911fdb71…`) under `hosted_pages`;
   the checkout's own file is covered by the offline receipt.
 
+## Files of this checkout that the registered receipts depend on
+
+No check contacts the site, so each check rebuilds what a release served from files of this checkout, or
+compares a recorded digest with them. A changed page of a release only gives a `NOTE` (above). A change to one
+of the files below makes the check fail for the release named:
+
+| Check | File | Release whose receipt then fails |
+| --- | --- | --- |
+| `check_pallet_quick.mjs` | `operator_ui/static/fleet_orders_online.html`, the loader template | `pages-2026-12-07` |
+| `check_pallet_quick.mjs` | `operator_ui/static/fleet_orders_online-20261127.html`, the earlier loader template | `archive-20261127` |
+| `check_pallet_quick.mjs` | `submission/Pallet-Fleet.html` and the driver sources `square_pilot.js`, `square_drive_follow.js` and `square_onboard_optics.js` in `operator_ui/static/` | both |
+| `check_rack_slot_desk.mjs` | `sim/shipping_f_cartons.json` | both |
+| `check_qnx_coverage.mjs` | `submission/Pallet-Rack.html`, `submission/Shipping-Pick.html`, `submission/Shipping-Forklift.html` | both |
+| `check_qnx_coverage.mjs` | `submission/West-Transfer.html`, `submission/Roller-Commands.html` | `pages-2026-12-07` |
+
+This was tested on December 7. One file at a time got a comment or a blank line appended, and the check ran
+against each release's receipt alone (`--check-public <receipt folder>`). The same test changed
+`operator_ui/static/factory_entry.html`, `submission/Fleet-Orders.html`, `submission/Twin-Mobile-Pick.html`,
+`submission/QNX-Coverage.html` and, for the coverage check, `submission/Pallet-Fleet.html`: every check still
+passed, with a `NOTE`. The eight files in the rows marked "both" have not changed since the November archive's
+revision. The recorded results under `results/` that the checks also read were not part of the test, and
+neither were the offline receipts, which bind the current pages on purpose.
+
+Before changing one of these files, keep the earlier release verifiable. Store the earlier bytes under a dated
+name and let the check choose them by release, as `fleet_orders_online-20261127.html` does for the November
+archive. The coverage check has no such choice for the pages it links yet.
+
 ## Reading the November archive
 
 `archive-20261127` identifies the earlier deployment. Its browser records use
