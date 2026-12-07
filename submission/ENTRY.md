@@ -93,6 +93,8 @@ The registered build's core passed 18,322 of 18,322 core checks and 203 of 203 p
 
 *Note added on December 1, not part of the earlier text: the hosted site was last observed on November 27 and is stale ([release record](../results/endurance-review/factory-square/online/release.json)).*
 
+*Note added on December 7: since December 2 GitHub Pages serves the site from main, and the release record now lists that site's first release, `pages-2026-12-07`: the deployment of commit `564dc7c`, compared file by file with its stage and visited by the five online browser checks. A later change to a registered page makes that release stale until a new one is recorded ([online receipts](../results/endurance-review/factory-square/online/README.md)).*
+
 [Drive the factory online](https://jeerun.github.io/loadwise-rover/)
 
 Judges can assign loads to five simulated factory vehicles, choose receiving stations and inspect what each robot does at the handoff. For heavy freight, follow a 120 kg pallet between two side bays on the factory floor. Select the occupied doorway and inspect the QNX decision, the braking response and the resumed delivery. Each workcell identifies its own recording and physical scope. [Interactive judge entry](Factory-Photographs.html) · [Follow the pallet](Ground-Freight.html)

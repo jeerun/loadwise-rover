@@ -32,6 +32,12 @@ The online modes of the browser checks verify every registered receipt against t
 | `factory-square/practice-visibility/online/check.json` | `node operator_ui/check_practice_visibility.mjs --check` (online editions) |
 | `factory-square/online/qnx-coverage/pallet-rack/browser.json` | `node operator_ui/check_qnx_coverage.mjs --check-public` |
 
+The Pages release `pages-2026-12-07` has the same five receipts, in
+`factory-square/online/releases/pages-2026-12-07/`: `first-visit/browser.json`, `usability/browser.json`,
+`rack-slot-orders/browser.json`, `practice-visibility/check.json` and `qnx-coverage/browser.json`, beside
+the release's Pages verification, `pages-verification.json`. The same five commands verify them against
+that release.
+
 Each check prints a `NOTE` when the checkout no longer holds a page of a release. That is expected for
 earlier releases: the current pages are covered by the offline and loopback-staged receipts (`--check`,
 `--check-offline`), which bind the checkout's own page digests. No check contacts the site, and no online
@@ -42,7 +48,8 @@ and Pages verification records, and that every registered receipt exists, is reg
 its release's site. In GitHub Actions it raises a warning while the newest release is behind the checkout.
 `python -m scripts.check_public_release --history` also rebuilds every application digest, and every source
 that a published QNX-Coverage page cites, from each release's revision. It needs a clone that contains those
-revisions; a shallow CI checkout does not.
+revisions; a shallow CI checkout does not. The `evidence` job therefore fetches the revision of every
+release in the record before it runs this check.
 
 ## Before submission: fail while the site is stale
 
@@ -50,7 +57,8 @@ revisions; a shallow CI checkout does not.
 checkout: every registered page must carry the checkout's digest, and the release's served manifest must be
 the stage that the gallery browser receipts observed (which `check_judge_gallery.mjs --stage` binds to this
 checkout in CI). `python scripts/package_submission.py KIT.zip --require-current` applies the same rule to a
-kit. Both fail today; see the current state below.
+kit. Both failed until the first Pages release was recorded on December 7; see the current state below.
+*Earlier text:* "Both fail today; see the current state below."
 
 ## After a GitHub Pages deployment: record the new release
 
@@ -78,6 +86,38 @@ the deployed commit checked out, `SITE=https://<owner>.github.io/loadwise-rover/
    `python -m scripts.check_public_release --require-current`, which passes once the newest release serves
    this checkout.
 
+## Current state: the Pages release of December 7
+
+`pages-2026-12-07` is the newest release in `release.json`.
+
+- **Deployment.** `python -m scripts.verify_pages_site` compared the site with the stage of commit
+  `564dc7c9d8e3` file by file on December 7, 23:05 UTC: 382 files, no difference, served manifest
+  `25d5612b…`. That manifest is also the one the gallery browser receipts observed.
+- **Visits.** The five recorders opened the site with Chrome 158.0.8127.108 on the same day, between 23:06
+  and 23:17 UTC. Their receipts bind Fleet-Orders.html `9c05b1c7…`, the application the map's loader
+  assembles.
+- **Check.** At the commit that records this release, the five commands above pass for both releases and
+  `python -m scripts.check_public_release --require-current` passes. It fails again as soon as a later
+  commit changes a registered page or the stage. Then deploy that commit and record a new release with
+  the steps above. The earlier releases stay.
+
+This edition of the site serves three files in another form than the checkout holds them. The recorders
+store what they read, and `--add-release` stores the manifest's entry for each file
+(`manifest_observed` in `release.json`), so a check can compare the two without the site:
+
+- **The loader's start script.** The Fleet-Orders loader no longer carries its start script inline. It
+  names `open-fleet.js` with an integrity value. `check_pallet_quick.mjs` stores the digest of the script
+  Chrome received (`25dc7579…`) and the two pieces of text that the stage adds to the template's script.
+  The check rebuilds the script and the loader from `operator_ui/static/fleet_orders_online.html` and
+  compares both digests.
+- **A page served as a transport.** `Shipping-Forklift.html` is served as a small document (`dd20d9a6…`)
+  that assembles the page from a payload and byte ranges of the fleet map, checks its SHA-256 and writes it
+  into itself. `check_qnx_coverage.mjs` stores the digest of the served document and the digest of the
+  text it wrote (`021b92d4…`, the checkout's `submission/Shipping-Forklift.html`) under `hosted_pages`.
+- **A public reading copy.** The stage publishes a public reading copy of `Factory-Control.html`
+  (`scripts/lwfc_public_sources.py`). The recorder stores its digest (`911fdb71…`) under `hosted_pages`;
+  the checkout's own file is covered by the offline receipt.
+
 ## Reading the November archive
 
 `archive-20261127` identifies the earlier deployment. Its browser records use
@@ -94,3 +134,4 @@ To read an original directly, run `git show 771cd639:<repository-relative path>`
 These November observations bind Fleet-Orders.html `a5a9f346…` at revision `9211cd06cae1`.
 The current public location is [GitHub Pages](https://jeerun.github.io/loadwise-rover/).
 The registry can verify the current Pages release once its own online recordings have been added.
+*Since December 7:* they have been added, as release `pages-2026-12-07` (above).

@@ -1,0 +1,1851 @@
+{
+  "schema": "loadwise-shift-log/1",
+  "source_map_sha256": "8a48f5feae3eabb6baeee75c2d9f847d16e4fad77c4b3b75058b85af930b66c7",
+  "clock": "browser_simulation_seconds",
+  "captured_sim_s": 408.1831999999978,
+  "orders": [
+    {
+      "order": 1,
+      "vehicle": "forklift",
+      "from": "packing",
+      "to": "shipping",
+      "phase": "arrived",
+      "qnx": {
+        "mode": "RECORDED_QNX",
+        "sequence": 99,
+        "decision": "ADMIT",
+        "run_id": "square-dispatch-4f26b7cb870805aa",
+        "evidence": {
+          "reason": "ADMITTED",
+          "required_margin_m": 0.16,
+          "guest_decision_ns": 4174,
+          "host_roundtrip_ns": 954800,
+          "distance_m": 33.42,
+          "min_clearance_m": 0.37
+        }
+      },
+      "manifest": {
+        "ok": true,
+        "cargo_id": "loaded-pallet",
+        "cargo_label": "Loaded pallet",
+        "mass_kg": 33,
+        "reference": "",
+        "vehicle_id": "forklift",
+        "vehicle_kind": "forklift",
+        "station_id": "shipping",
+        "shelf_level": null,
+        "height_m": null,
+        "target_label": "Shipping gate exit",
+        "target_kind": "approach",
+        "source_run_id": "mixed-d6a58c1a61c2bafb",
+        "source_sha256": "e8c1d275a72bd1aafafcbb75e6d8bf328df2142857f054042b568a8fbc7b0a97",
+        "source_href": "Forklift-Replay.html",
+        "completion_event": "station_arrival"
+      },
+      "timeline": {
+        "requested_s": 2.412399999999998,
+        "loaded_s": 6.412399999999998,
+        "arrived_s": 42.396283870967736,
+        "placement_started_s": null,
+        "placed_s": null,
+        "cancelled_s": null
+      },
+      "placed_height_m": null
+    }
+  ],
+  "station_inventory": [],
+  "rack_workcell": {
+    "scope": "browser workcell",
+    "time_s": 408.1831999999978,
+    "revision": 20,
+    "vehicle_id": "F-RT",
+    "catalog_id": "shipping-f-parts-shift-v1",
+    "reference_load": {
+      "net_mass_kg": 12,
+      "pallet_mass_kg": 4,
+      "gross_mass_kg": 16
+    },
+    "handling_policy": {
+      "loaded_raise_power_w": 25,
+      "elevated_speed_fraction": 0.25,
+      "basis": "Browser handling assumptions. Loaded ascent uses a mechanical power budget for ideal gravitational work on the forks, carton and pallet, capped by the registered mast slew. When the mast is above travel height the truck may only creep straight into or out of the bay. Cross-bay travel starts after lowering."
+    },
+    "held_load": null,
+    "vehicle_xy_m": [
+      44.43,
+      6.455
+    ],
+    "mast_m": 0.33,
+    "vehicle_heading_rad": 1.5707963267948966,
+    "slots": [
+      {
+        "id": "F-N1-L1-B1",
+        "kind": "slot",
+        "rack": "N1",
+        "rack_id": "f_rack_n1",
+        "level": 1,
+        "bay": 1,
+        "surface_xyz_m": [
+          44.43,
+          7.340000000000001,
+          0.336
+        ],
+        "size_m": [
+          0.68,
+          0.79,
+          0.49
+        ],
+        "survey_center_xyz_m": [
+          44.43,
+          7.340000000000001,
+          0.586
+        ],
+        "height_m": 0.336,
+        "support_top_m": 0.336,
+        "initial_cargo_id": "F-N1-L1-B1",
+        "cargo_id": "F-N2-L3-B5",
+        "reserved_by": null,
+        "contents": "Gear blanks",
+        "net_mass_kg": 12,
+        "pallet_mass_kg": 4,
+        "gross_mass_kg": 16,
+        "bottom_m": 0.446,
+        "center_xyz_m": [
+          44.43,
+          7.340000000000001,
+          0.6910000000000001
+        ],
+        "cargo_center_xyz_m": [
+          44.43,
+          7.340000000000001,
+          0.6910000000000001
+        ],
+        "cargo_size_m": [
+          0.68,
+          0.79,
+          0.49
+        ]
+      },
+      {
+        "id": "F-N1-L1-B2",
+        "kind": "slot",
+        "rack": "N1",
+        "rack_id": "f_rack_n1",
+        "level": 1,
+        "bay": 2,
+        "surface_xyz_m": [
+          45.239999999999995,
+          7.340000000000001,
+          0.336
+        ],
+        "size_m": [
+          0.68,
+          0.79,
+          0.59
+        ],
+        "survey_center_xyz_m": [
+          45.239999999999995,
+          7.340000000000001,
+          0.6359999999999999
+        ],
+        "height_m": 0.336,
+        "support_top_m": 0.336,
+        "initial_cargo_id": "F-N1-L1-B2",
+        "cargo_id": "F-N1-L1-B2",
+        "reserved_by": null,
+        "contents": "Linear guides",
+        "net_mass_kg": 7.8,
+        "pallet_mass_kg": 4,
+        "gross_mass_kg": 11.8,
+        "bottom_m": 0.446,
+        "center_xyz_m": [
+          45.239999999999995,
+          7.340000000000001,
+          0.741
+        ],
+        "cargo_center_xyz_m": [
+          45.239999999999995,
+          7.340000000000001,
+          0.741
+        ],
+        "cargo_size_m": [
+          0.68,
+          0.79,
+          0.59
+        ]
+      },
+      {
+        "id": "F-N1-L1-B3",
+        "kind": "slot",
+        "rack": "N1",
+        "rack_id": "f_rack_n1",
+        "level": 1,
+        "bay": 3,
+        "surface_xyz_m": [
+          46.05,
+          7.340000000000001,
+          0.336
+        ],
+        "size_m": [
+          0.68,
+          0.79,
+          0.49
+        ],
+        "survey_center_xyz_m": [
+          46.05,
+          7.340000000000001,
+          0.586
+        ],
+        "height_m": 0.336,
+        "support_top_m": 0.336,
+        "initial_cargo_id": "F-N1-L1-B3",
+        "cargo_id": "F-N1-L1-B3",
+        "reserved_by": null,
+        "contents": "Air fittings",
+        "net_mass_kg": 5.1,
+        "pallet_mass_kg": 4,
+        "gross_mass_kg": 9.1,
+        "bottom_m": 0.446,
+        "center_xyz_m": [
+          46.05,
+          7.340000000000001,
+          0.6910000000000001
+        ],
+        "cargo_center_xyz_m": [
+          46.05,
+          7.340000000000001,
+          0.6910000000000001
+        ],
+        "cargo_size_m": [
+          0.68,
+          0.79,
+          0.49
+        ]
+      },
+      {
+        "id": "F-N1-L1-B4",
+        "kind": "slot",
+        "rack": "N1",
+        "rack_id": "f_rack_n1",
+        "level": 1,
+        "bay": 4,
+        "surface_xyz_m": [
+          46.86,
+          7.340000000000001,
+          0.336
+        ],
+        "size_m": [
+          0.68,
+          0.79,
+          0.59
+        ],
+        "survey_center_xyz_m": [
+          46.86,
+          7.340000000000001,
+          0.6359999999999999
+        ],
+        "height_m": 0.336,
+        "support_top_m": 0.336,
+        "initial_cargo_id": "F-N1-L1-B4",
+        "cargo_id": "F-N1-L1-B4",
+        "reserved_by": null,
+        "contents": "Conveyor sprockets",
+        "net_mass_kg": 9.4,
+        "pallet_mass_kg": 4,
+        "gross_mass_kg": 13.4,
+        "bottom_m": 0.446,
+        "center_xyz_m": [
+          46.86,
+          7.340000000000001,
+          0.741
+        ],
+        "cargo_center_xyz_m": [
+          46.86,
+          7.340000000000001,
+          0.741
+        ],
+        "cargo_size_m": [
+          0.68,
+          0.79,
+          0.59
+        ]
+      },
+      {
+        "id": "F-N1-L1-B5",
+        "kind": "slot",
+        "rack": "N1",
+        "rack_id": "f_rack_n1",
+        "level": 1,
+        "bay": 5,
+        "surface_xyz_m": [
+          47.669999999999995,
+          7.340000000000001,
+          0.336
+        ],
+        "size_m": [
+          0.68,
+          0.79,
+          0.49
+        ],
+        "survey_center_xyz_m": [
+          47.669999999999995,
+          7.340000000000001,
+          0.586
+        ],
+        "height_m": 0.336,
+        "support_top_m": 0.336,
+        "initial_cargo_id": "F-N1-L1-B5",
+        "cargo_id": "F-N1-L1-B5",
+        "reserved_by": null,
+        "contents": "Cable glands",
+        "net_mass_kg": 4.3,
+        "pallet_mass_kg": 4,
+        "gross_mass_kg": 8.3,
+        "bottom_m": 0.446,
+        "center_xyz_m": [
+          47.669999999999995,
+          7.340000000000001,
+          0.6910000000000001
+        ],
+        "cargo_center_xyz_m": [
+          47.669999999999995,
+          7.340000000000001,
+          0.6910000000000001
+        ],
+        "cargo_size_m": [
+          0.68,
+          0.79,
+          0.49
+        ]
+      },
+      {
+        "id": "F-N1-L2-B1",
+        "kind": "slot",
+        "rack": "N1",
+        "rack_id": "f_rack_n1",
+        "level": 2,
+        "bay": 1,
+        "surface_xyz_m": [
+          44.43,
+          7.340000000000001,
+          1.506
+        ],
+        "size_m": [
+          0.68,
+          0.79,
+          0.49
+        ],
+        "survey_center_xyz_m": [
+          44.43,
+          7.340000000000001,
+          1.7559999999999998
+        ],
+        "height_m": 1.506,
+        "support_top_m": 1.506,
+        "initial_cargo_id": "F-N1-L2-B1",
+        "cargo_id": "F-N1-L2-B1",
+        "reserved_by": null,
+        "contents": "Aluminium brackets",
+        "net_mass_kg": 6.7,
+        "pallet_mass_kg": 4,
+        "gross_mass_kg": 10.7,
+        "bottom_m": 1.616,
+        "center_xyz_m": [
+          44.43,
+          7.340000000000001,
+          1.8610000000000002
+        ],
+        "cargo_center_xyz_m": [
+          44.43,
+          7.340000000000001,
+          1.8610000000000002
+        ],
+        "cargo_size_m": [
+          0.68,
+          0.79,
+          0.49
+        ]
+      },
+      {
+        "id": "F-N1-L2-B2",
+        "kind": "slot",
+        "rack": "N1",
+        "rack_id": "f_rack_n1",
+        "level": 2,
+        "bay": 2,
+        "surface_xyz_m": [
+          45.239999999999995,
+          7.340000000000001,
+          1.506
+        ],
+        "size_m": [
+          0.68,
+          0.79,
+          0.59
+        ],
+        "survey_center_xyz_m": [
+          45.239999999999995,
+          7.340000000000001,
+          1.8059999999999998
+        ],
+        "height_m": 1.506,
+        "support_top_m": 1.506,
+        "initial_cargo_id": "F-N1-L2-B2",
+        "cargo_id": "F-N1-L2-B2",
+        "reserved_by": null,
+        "contents": "Steel couplings",
+        "net_mass_kg": 10.2,
+        "pallet_mass_kg": 4,
+        "gross_mass_kg": 14.2,
+        "bottom_m": 1.616,
+        "center_xyz_m": [
+          45.239999999999995,
+          7.340000000000001,
+          1.911
+        ],
+        "cargo_center_xyz_m": [
+          45.239999999999995,
+          7.340000000000001,
+          1.911
+        ],
+        "cargo_size_m": [
+          0.68,
+          0.79,
+          0.59
+        ]
+      },
+      {
+        "id": "F-N1-L2-B3",
+        "kind": "slot",
+        "rack": "N1",
+        "rack_id": "f_rack_n1",
+        "level": 2,
+        "bay": 3,
+        "surface_xyz_m": [
+          46.05,
+          7.340000000000001,
+          1.506
+        ],
+        "size_m": [
+          0.68,
+          0.79,
+          0.49
+        ],
+        "survey_center_xyz_m": [
+          46.05,
+          7.340000000000001,
+          1.7559999999999998
+        ],
+        "height_m": 1.506,
+        "support_top_m": 1.506,
+        "initial_cargo_id": "F-N1-L2-B3",
+        "cargo_id": "F-N1-L2-B3",
+        "reserved_by": null,
+        "contents": "Photoelectric switches",
+        "net_mass_kg": 3.6,
+        "pallet_mass_kg": 4,
+        "gross_mass_kg": 7.6,
+        "bottom_m": 1.616,
+        "center_xyz_m": [
+          46.05,
+          7.340000000000001,
+          1.8610000000000002
+        ],
+        "cargo_center_xyz_m": [
+          46.05,
+          7.340000000000001,
+          1.8610000000000002
+        ],
+        "cargo_size_m": [
+          0.68,
+          0.79,
+          0.49
+        ]
+      },
+      {
+        "id": "F-N1-L2-B4",
+        "kind": "slot",
+        "rack": "N1",
+        "rack_id": "f_rack_n1",
+        "level": 2,
+        "bay": 4,
+        "surface_xyz_m": [
+          46.86,
+          7.340000000000001,
+          1.506
+        ],
+        "size_m": [
+          0.68,
+          0.79,
+          0.59
+        ],
+        "survey_center_xyz_m": [
+          46.86,
+          7.340000000000001,
+          1.8059999999999998
+        ],
+        "height_m": 1.506,
+        "support_top_m": 1.506,
+        "initial_cargo_id": "F-N1-L2-B4",
+        "cargo_id": "F-N1-L2-B4",
+        "reserved_by": null,
+        "contents": "Guide rollers",
+        "net_mass_kg": 8.1,
+        "pallet_mass_kg": 4,
+        "gross_mass_kg": 12.1,
+        "bottom_m": 1.616,
+        "center_xyz_m": [
+          46.86,
+          7.340000000000001,
+          1.911
+        ],
+        "cargo_center_xyz_m": [
+          46.86,
+          7.340000000000001,
+          1.911
+        ],
+        "cargo_size_m": [
+          0.68,
+          0.79,
+          0.59
+        ]
+      },
+      {
+        "id": "F-N1-L2-B5",
+        "kind": "slot",
+        "rack": "N1",
+        "rack_id": "f_rack_n1",
+        "level": 2,
+        "bay": 5,
+        "surface_xyz_m": [
+          47.669999999999995,
+          7.340000000000001,
+          1.506
+        ],
+        "size_m": [
+          0.68,
+          0.79,
+          0.49
+        ],
+        "survey_center_xyz_m": [
+          47.669999999999995,
+          7.340000000000001,
+          1.7559999999999998
+        ],
+        "height_m": 1.506,
+        "support_top_m": 1.506,
+        "initial_cargo_id": "F-N1-L2-B5",
+        "cargo_id": "F-N1-L2-B5",
+        "reserved_by": null,
+        "contents": "Drive belts",
+        "net_mass_kg": 5.8,
+        "pallet_mass_kg": 4,
+        "gross_mass_kg": 9.8,
+        "bottom_m": 1.616,
+        "center_xyz_m": [
+          47.669999999999995,
+          7.340000000000001,
+          1.8610000000000002
+        ],
+        "cargo_center_xyz_m": [
+          47.669999999999995,
+          7.340000000000001,
+          1.8610000000000002
+        ],
+        "cargo_size_m": [
+          0.68,
+          0.79,
+          0.49
+        ]
+      },
+      {
+        "id": "F-N1-L3-B1",
+        "kind": "slot",
+        "rack": "N1",
+        "rack_id": "f_rack_n1",
+        "level": 3,
+        "bay": 1,
+        "surface_xyz_m": [
+          44.43,
+          7.340000000000001,
+          2.706
+        ],
+        "size_m": [
+          0.68,
+          0.79,
+          0.49
+        ],
+        "survey_center_xyz_m": [
+          44.43,
+          7.340000000000001,
+          2.956
+        ],
+        "height_m": 2.706,
+        "support_top_m": 2.706,
+        "initial_cargo_id": "F-N1-L3-B1",
+        "cargo_id": "F-N1-L3-B1",
+        "reserved_by": null,
+        "contents": "Valve manifolds",
+        "net_mass_kg": 7.1,
+        "pallet_mass_kg": 4,
+        "gross_mass_kg": 11.1,
+        "bottom_m": 2.816,
+        "center_xyz_m": [
+          44.43,
+          7.340000000000001,
+          3.061
+        ],
+        "cargo_center_xyz_m": [
+          44.43,
+          7.340000000000001,
+          3.061
+        ],
+        "cargo_size_m": [
+          0.68,
+          0.79,
+          0.49
+        ]
+      },
+      {
+        "id": "F-N1-L3-B2",
+        "kind": "slot",
+        "rack": "N1",
+        "rack_id": "f_rack_n1",
+        "level": 3,
+        "bay": 2,
+        "surface_xyz_m": [
+          45.239999999999995,
+          7.340000000000001,
+          2.706
+        ],
+        "size_m": [
+          0.68,
+          0.79,
+          0.59
+        ],
+        "survey_center_xyz_m": [
+          45.239999999999995,
+          7.340000000000001,
+          3.006
+        ],
+        "height_m": 2.706,
+        "support_top_m": 2.706,
+        "initial_cargo_id": "F-N1-L3-B2",
+        "cargo_id": "F-N1-L3-B2",
+        "reserved_by": null,
+        "contents": "Motor shafts",
+        "net_mass_kg": 11.4,
+        "pallet_mass_kg": 4,
+        "gross_mass_kg": 15.4,
+        "bottom_m": 2.816,
+        "center_xyz_m": [
+          45.239999999999995,
+          7.340000000000001,
+          3.1109999999999998
+        ],
+        "cargo_center_xyz_m": [
+          45.239999999999995,
+          7.340000000000001,
+          3.1109999999999998
+        ],
+        "cargo_size_m": [
+          0.68,
+          0.79,
+          0.59
+        ]
+      },
+      {
+        "id": "F-N1-L3-B3",
+        "kind": "slot",
+        "rack": "N1",
+        "rack_id": "f_rack_n1",
+        "level": 3,
+        "bay": 3,
+        "surface_xyz_m": [
+          46.05,
+          7.340000000000001,
+          2.706
+        ],
+        "size_m": [
+          0.68,
+          0.79,
+          0.49
+        ],
+        "survey_center_xyz_m": [
+          46.05,
+          7.340000000000001,
+          2.956
+        ],
+        "height_m": 2.706,
+        "support_top_m": 2.706,
+        "initial_cargo_id": "F-N1-L3-B3",
+        "cargo_id": "F-N1-L3-B3",
+        "reserved_by": null,
+        "contents": "Encoder assemblies",
+        "net_mass_kg": 4.8,
+        "pallet_mass_kg": 4,
+        "gross_mass_kg": 8.8,
+        "bottom_m": 2.816,
+        "center_xyz_m": [
+          46.05,
+          7.340000000000001,
+          3.061
+        ],
+        "cargo_center_xyz_m": [
+          46.05,
+          7.340000000000001,
+          3.061
+        ],
+        "cargo_size_m": [
+          0.68,
+          0.79,
+          0.49
+        ]
+      },
+      {
+        "id": "F-N1-L3-B4",
+        "kind": "slot",
+        "rack": "N1",
+        "rack_id": "f_rack_n1",
+        "level": 3,
+        "bay": 4,
+        "surface_xyz_m": [
+          46.86,
+          7.340000000000001,
+          2.706
+        ],
+        "size_m": [
+          0.68,
+          0.79,
+          0.59
+        ],
+        "survey_center_xyz_m": [
+          46.86,
+          7.340000000000001,
+          3.006
+        ],
+        "height_m": 2.706,
+        "support_top_m": 2.706,
+        "initial_cargo_id": "F-N1-L3-B4",
+        "cargo_id": "F-N1-L3-B4",
+        "reserved_by": null,
+        "contents": "Taper bearings",
+        "net_mass_kg": 8.7,
+        "pallet_mass_kg": 4,
+        "gross_mass_kg": 12.7,
+        "bottom_m": 2.816,
+        "center_xyz_m": [
+          46.86,
+          7.340000000000001,
+          3.1109999999999998
+        ],
+        "cargo_center_xyz_m": [
+          46.86,
+          7.340000000000001,
+          3.1109999999999998
+        ],
+        "cargo_size_m": [
+          0.68,
+          0.79,
+          0.59
+        ]
+      },
+      {
+        "id": "F-N1-L3-B5",
+        "kind": "slot",
+        "rack": "N1",
+        "rack_id": "f_rack_n1",
+        "level": 3,
+        "bay": 5,
+        "surface_xyz_m": [
+          47.669999999999995,
+          7.340000000000001,
+          2.706
+        ],
+        "size_m": [
+          0.68,
+          0.79,
+          0.49
+        ],
+        "survey_center_xyz_m": [
+          47.669999999999995,
+          7.340000000000001,
+          2.956
+        ],
+        "height_m": 2.706,
+        "support_top_m": 2.706,
+        "initial_cargo_id": "F-N1-L3-B5",
+        "cargo_id": "F-N1-L3-B5",
+        "reserved_by": null,
+        "contents": "Cable carriers",
+        "net_mass_kg": 6.2,
+        "pallet_mass_kg": 4,
+        "gross_mass_kg": 10.2,
+        "bottom_m": 2.816,
+        "center_xyz_m": [
+          47.669999999999995,
+          7.340000000000001,
+          3.061
+        ],
+        "cargo_center_xyz_m": [
+          47.669999999999995,
+          7.340000000000001,
+          3.061
+        ],
+        "cargo_size_m": [
+          0.68,
+          0.79,
+          0.49
+        ]
+      },
+      {
+        "id": "F-N2-L1-B1",
+        "kind": "slot",
+        "rack": "N2",
+        "rack_id": "f_rack_n2",
+        "level": 1,
+        "bay": 1,
+        "surface_xyz_m": [
+          49.85,
+          7.340000000000001,
+          0.336
+        ],
+        "size_m": [
+          0.68,
+          0.79,
+          0.49
+        ],
+        "survey_center_xyz_m": [
+          49.85,
+          7.340000000000001,
+          0.586
+        ],
+        "height_m": 0.336,
+        "support_top_m": 0.336,
+        "initial_cargo_id": "F-N2-L1-B1",
+        "cargo_id": "F-N2-L1-B1",
+        "reserved_by": null,
+        "contents": "Terminal blocks",
+        "net_mass_kg": 5.4,
+        "pallet_mass_kg": 4,
+        "gross_mass_kg": 9.4,
+        "bottom_m": 0.446,
+        "center_xyz_m": [
+          49.85,
+          7.340000000000001,
+          0.6910000000000001
+        ],
+        "cargo_center_xyz_m": [
+          49.85,
+          7.340000000000001,
+          0.6910000000000001
+        ],
+        "cargo_size_m": [
+          0.68,
+          0.79,
+          0.49
+        ]
+      },
+      {
+        "id": "F-N2-L1-B2",
+        "kind": "slot",
+        "rack": "N2",
+        "rack_id": "f_rack_n2",
+        "level": 1,
+        "bay": 2,
+        "surface_xyz_m": [
+          50.66,
+          7.340000000000001,
+          0.336
+        ],
+        "size_m": [
+          0.68,
+          0.79,
+          0.59
+        ],
+        "survey_center_xyz_m": [
+          50.66,
+          7.340000000000001,
+          0.6359999999999999
+        ],
+        "height_m": 0.336,
+        "support_top_m": 0.336,
+        "initial_cargo_id": "F-N2-L1-B2",
+        "cargo_id": "F-N2-L1-B2",
+        "reserved_by": null,
+        "contents": "Brake discs",
+        "net_mass_kg": 9.1,
+        "pallet_mass_kg": 4,
+        "gross_mass_kg": 13.1,
+        "bottom_m": 0.446,
+        "center_xyz_m": [
+          50.66,
+          7.340000000000001,
+          0.741
+        ],
+        "cargo_center_xyz_m": [
+          50.66,
+          7.340000000000001,
+          0.741
+        ],
+        "cargo_size_m": [
+          0.68,
+          0.79,
+          0.59
+        ]
+      },
+      {
+        "id": "F-N2-L1-B3",
+        "kind": "slot",
+        "rack": "N2",
+        "rack_id": "f_rack_n2",
+        "level": 1,
+        "bay": 3,
+        "surface_xyz_m": [
+          51.47,
+          7.340000000000001,
+          0.336
+        ],
+        "size_m": [
+          0.68,
+          0.79,
+          0.49
+        ],
+        "survey_center_xyz_m": [
+          51.47,
+          7.340000000000001,
+          0.586
+        ],
+        "height_m": 0.336,
+        "support_top_m": 0.336,
+        "initial_cargo_id": "F-N2-L1-B3",
+        "cargo_id": "F-N2-L1-B3",
+        "reserved_by": null,
+        "contents": "Limit switches",
+        "net_mass_kg": 3.9,
+        "pallet_mass_kg": 4,
+        "gross_mass_kg": 7.9,
+        "bottom_m": 0.446,
+        "center_xyz_m": [
+          51.47,
+          7.340000000000001,
+          0.6910000000000001
+        ],
+        "cargo_center_xyz_m": [
+          51.47,
+          7.340000000000001,
+          0.6910000000000001
+        ],
+        "cargo_size_m": [
+          0.68,
+          0.79,
+          0.49
+        ]
+      },
+      {
+        "id": "F-N2-L1-B4",
+        "kind": "slot",
+        "rack": "N2",
+        "rack_id": "f_rack_n2",
+        "level": 1,
+        "bay": 4,
+        "surface_xyz_m": [
+          52.28,
+          7.340000000000001,
+          0.336
+        ],
+        "size_m": [
+          0.68,
+          0.79,
+          0.59
+        ],
+        "survey_center_xyz_m": [
+          52.28,
+          7.340000000000001,
+          0.6359999999999999
+        ],
+        "height_m": 0.336,
+        "support_top_m": 0.336,
+        "initial_cargo_id": "F-N2-L1-B4",
+        "cargo_id": "F-N2-L1-B4",
+        "reserved_by": null,
+        "contents": "Idler pulleys",
+        "net_mass_kg": 7.5,
+        "pallet_mass_kg": 4,
+        "gross_mass_kg": 11.5,
+        "bottom_m": 0.446,
+        "center_xyz_m": [
+          52.28,
+          7.340000000000001,
+          0.741
+        ],
+        "cargo_center_xyz_m": [
+          52.28,
+          7.340000000000001,
+          0.741
+        ],
+        "cargo_size_m": [
+          0.68,
+          0.79,
+          0.59
+        ]
+      },
+      {
+        "id": "F-N2-L1-B5",
+        "kind": "slot",
+        "rack": "N2",
+        "rack_id": "f_rack_n2",
+        "level": 1,
+        "bay": 5,
+        "surface_xyz_m": [
+          53.089999999999996,
+          7.340000000000001,
+          0.336
+        ],
+        "size_m": [
+          0.68,
+          0.79,
+          0.49
+        ],
+        "survey_center_xyz_m": [
+          53.089999999999996,
+          7.340000000000001,
+          0.586
+        ],
+        "height_m": 0.336,
+        "support_top_m": 0.336,
+        "initial_cargo_id": "F-N2-L1-B5",
+        "cargo_id": "F-N2-L1-B5",
+        "reserved_by": null,
+        "contents": "Chain assemblies",
+        "net_mass_kg": 10.6,
+        "pallet_mass_kg": 4,
+        "gross_mass_kg": 14.6,
+        "bottom_m": 0.446,
+        "center_xyz_m": [
+          53.089999999999996,
+          7.340000000000001,
+          0.6910000000000001
+        ],
+        "cargo_center_xyz_m": [
+          53.089999999999996,
+          7.340000000000001,
+          0.6910000000000001
+        ],
+        "cargo_size_m": [
+          0.68,
+          0.79,
+          0.49
+        ]
+      },
+      {
+        "id": "F-N2-L2-B1",
+        "kind": "slot",
+        "rack": "N2",
+        "rack_id": "f_rack_n2",
+        "level": 2,
+        "bay": 1,
+        "surface_xyz_m": [
+          49.85,
+          7.340000000000001,
+          1.506
+        ],
+        "size_m": [
+          0.68,
+          0.79,
+          0.49
+        ],
+        "survey_center_xyz_m": [
+          49.85,
+          7.340000000000001,
+          1.7559999999999998
+        ],
+        "height_m": 1.506,
+        "support_top_m": 1.506,
+        "initial_cargo_id": "F-N2-L2-B1",
+        "cargo_id": "F-N2-L2-B1",
+        "reserved_by": null,
+        "contents": "Power connectors",
+        "net_mass_kg": 4.5,
+        "pallet_mass_kg": 4,
+        "gross_mass_kg": 8.5,
+        "bottom_m": 1.616,
+        "center_xyz_m": [
+          49.85,
+          7.340000000000001,
+          1.8610000000000002
+        ],
+        "cargo_center_xyz_m": [
+          49.85,
+          7.340000000000001,
+          1.8610000000000002
+        ],
+        "cargo_size_m": [
+          0.68,
+          0.79,
+          0.49
+        ]
+      },
+      {
+        "id": "F-N2-L2-B2",
+        "kind": "slot",
+        "rack": "N2",
+        "rack_id": "f_rack_n2",
+        "level": 2,
+        "bay": 2,
+        "surface_xyz_m": [
+          50.66,
+          7.340000000000001,
+          1.506
+        ],
+        "size_m": [
+          0.68,
+          0.79,
+          0.59
+        ],
+        "survey_center_xyz_m": [
+          50.66,
+          7.340000000000001,
+          1.8059999999999998
+        ],
+        "height_m": 1.506,
+        "support_top_m": 1.506,
+        "initial_cargo_id": "F-N2-L2-B2",
+        "cargo_id": "F-N2-L2-B2",
+        "reserved_by": null,
+        "contents": "Pneumatic cylinders",
+        "net_mass_kg": 8.4,
+        "pallet_mass_kg": 4,
+        "gross_mass_kg": 12.4,
+        "bottom_m": 1.616,
+        "center_xyz_m": [
+          50.66,
+          7.340000000000001,
+          1.911
+        ],
+        "cargo_center_xyz_m": [
+          50.66,
+          7.340000000000001,
+          1.911
+        ],
+        "cargo_size_m": [
+          0.68,
+          0.79,
+          0.59
+        ]
+      },
+      {
+        "id": "F-N2-L2-B3",
+        "kind": "slot",
+        "rack": "N2",
+        "rack_id": "f_rack_n2",
+        "level": 2,
+        "bay": 3,
+        "surface_xyz_m": [
+          51.47,
+          7.340000000000001,
+          1.506
+        ],
+        "size_m": [
+          0.68,
+          0.79,
+          0.49
+        ],
+        "survey_center_xyz_m": [
+          51.47,
+          7.340000000000001,
+          1.7559999999999998
+        ],
+        "height_m": 1.506,
+        "support_top_m": 1.506,
+        "initial_cargo_id": "F-N2-L2-B3",
+        "cargo_id": "F-N2-L2-B3",
+        "reserved_by": null,
+        "contents": "Control relays",
+        "net_mass_kg": 6,
+        "pallet_mass_kg": 4,
+        "gross_mass_kg": 10,
+        "bottom_m": 1.616,
+        "center_xyz_m": [
+          51.47,
+          7.340000000000001,
+          1.8610000000000002
+        ],
+        "cargo_center_xyz_m": [
+          51.47,
+          7.340000000000001,
+          1.8610000000000002
+        ],
+        "cargo_size_m": [
+          0.68,
+          0.79,
+          0.49
+        ]
+      },
+      {
+        "id": "F-N2-L2-B4",
+        "kind": "slot",
+        "rack": "N2",
+        "rack_id": "f_rack_n2",
+        "level": 2,
+        "bay": 4,
+        "surface_xyz_m": [
+          52.28,
+          7.340000000000001,
+          1.506
+        ],
+        "size_m": [
+          0.68,
+          0.79,
+          0.59
+        ],
+        "survey_center_xyz_m": [
+          52.28,
+          7.340000000000001,
+          1.8059999999999998
+        ],
+        "height_m": 1.506,
+        "support_top_m": 1.506,
+        "initial_cargo_id": "F-N2-L2-B4",
+        "cargo_id": "F-N2-L2-B4",
+        "reserved_by": null,
+        "contents": "Mounting plates",
+        "net_mass_kg": 11,
+        "pallet_mass_kg": 4,
+        "gross_mass_kg": 15,
+        "bottom_m": 1.616,
+        "center_xyz_m": [
+          52.28,
+          7.340000000000001,
+          1.911
+        ],
+        "cargo_center_xyz_m": [
+          52.28,
+          7.340000000000001,
+          1.911
+        ],
+        "cargo_size_m": [
+          0.68,
+          0.79,
+          0.59
+        ]
+      },
+      {
+        "id": "F-N2-L2-B5",
+        "kind": "slot",
+        "rack": "N2",
+        "rack_id": "f_rack_n2",
+        "level": 2,
+        "bay": 5,
+        "surface_xyz_m": [
+          53.089999999999996,
+          7.340000000000001,
+          1.506
+        ],
+        "size_m": [
+          0.68,
+          0.79,
+          0.49
+        ],
+        "survey_center_xyz_m": [
+          53.089999999999996,
+          7.340000000000001,
+          1.7559999999999998
+        ],
+        "height_m": 1.506,
+        "support_top_m": 1.506,
+        "initial_cargo_id": "F-N2-L2-B5",
+        "cargo_id": "F-N2-L2-B5",
+        "reserved_by": null,
+        "contents": "Air regulators",
+        "net_mass_kg": 5.6,
+        "pallet_mass_kg": 4,
+        "gross_mass_kg": 9.6,
+        "bottom_m": 1.616,
+        "center_xyz_m": [
+          53.089999999999996,
+          7.340000000000001,
+          1.8610000000000002
+        ],
+        "cargo_center_xyz_m": [
+          53.089999999999996,
+          7.340000000000001,
+          1.8610000000000002
+        ],
+        "cargo_size_m": [
+          0.68,
+          0.79,
+          0.49
+        ]
+      },
+      {
+        "id": "F-N2-L3-B1",
+        "kind": "slot",
+        "rack": "N2",
+        "rack_id": "f_rack_n2",
+        "level": 3,
+        "bay": 1,
+        "surface_xyz_m": [
+          49.85,
+          7.340000000000001,
+          2.706
+        ],
+        "size_m": [
+          0.68,
+          0.79,
+          0.49
+        ],
+        "survey_center_xyz_m": [
+          49.85,
+          7.340000000000001,
+          2.956
+        ],
+        "height_m": 2.706,
+        "support_top_m": 2.706,
+        "initial_cargo_id": "F-N2-L3-B1",
+        "cargo_id": "F-N2-L3-B1",
+        "reserved_by": null,
+        "contents": "Gear hubs",
+        "net_mass_kg": 9.8,
+        "pallet_mass_kg": 4,
+        "gross_mass_kg": 13.8,
+        "bottom_m": 2.816,
+        "center_xyz_m": [
+          49.85,
+          7.340000000000001,
+          3.061
+        ],
+        "cargo_center_xyz_m": [
+          49.85,
+          7.340000000000001,
+          3.061
+        ],
+        "cargo_size_m": [
+          0.68,
+          0.79,
+          0.49
+        ]
+      },
+      {
+        "id": "F-N2-L3-B2",
+        "kind": "slot",
+        "rack": "N2",
+        "rack_id": "f_rack_n2",
+        "level": 3,
+        "bay": 2,
+        "surface_xyz_m": [
+          50.66,
+          7.340000000000001,
+          2.706
+        ],
+        "size_m": [
+          0.68,
+          0.79,
+          0.59
+        ],
+        "survey_center_xyz_m": [
+          50.66,
+          7.340000000000001,
+          3.006
+        ],
+        "height_m": 2.706,
+        "support_top_m": 2.706,
+        "initial_cargo_id": "F-N2-L3-B2",
+        "cargo_id": "F-N2-L3-B2",
+        "reserved_by": null,
+        "contents": "Bearing housings",
+        "net_mass_kg": 6.5,
+        "pallet_mass_kg": 4,
+        "gross_mass_kg": 10.5,
+        "bottom_m": 2.816,
+        "center_xyz_m": [
+          50.66,
+          7.340000000000001,
+          3.1109999999999998
+        ],
+        "cargo_center_xyz_m": [
+          50.66,
+          7.340000000000001,
+          3.1109999999999998
+        ],
+        "cargo_size_m": [
+          0.68,
+          0.79,
+          0.59
+        ]
+      },
+      {
+        "id": "F-N2-L3-B3",
+        "kind": "slot",
+        "rack": "N2",
+        "rack_id": "f_rack_n2",
+        "level": 3,
+        "bay": 3,
+        "surface_xyz_m": [
+          51.47,
+          7.340000000000001,
+          2.706
+        ],
+        "size_m": [
+          0.68,
+          0.79,
+          0.49
+        ],
+        "survey_center_xyz_m": [
+          51.47,
+          7.340000000000001,
+          2.956
+        ],
+        "height_m": 2.706,
+        "support_top_m": 2.706,
+        "initial_cargo_id": "F-N2-L3-B3",
+        "cargo_id": "F-N2-L3-B3",
+        "reserved_by": null,
+        "contents": "Roller shafts",
+        "net_mass_kg": 11.7,
+        "pallet_mass_kg": 4,
+        "gross_mass_kg": 15.7,
+        "bottom_m": 2.816,
+        "center_xyz_m": [
+          51.47,
+          7.340000000000001,
+          3.061
+        ],
+        "cargo_center_xyz_m": [
+          51.47,
+          7.340000000000001,
+          3.061
+        ],
+        "cargo_size_m": [
+          0.68,
+          0.79,
+          0.49
+        ]
+      },
+      {
+        "id": "F-N2-L3-B4",
+        "kind": "slot",
+        "rack": "N2",
+        "rack_id": "f_rack_n2",
+        "level": 3,
+        "bay": 4,
+        "surface_xyz_m": [
+          52.28,
+          7.340000000000001,
+          2.706
+        ],
+        "size_m": [
+          0.68,
+          0.79,
+          0.59
+        ],
+        "survey_center_xyz_m": [
+          52.28,
+          7.340000000000001,
+          3.006
+        ],
+        "height_m": 2.706,
+        "support_top_m": 2.706,
+        "initial_cargo_id": "F-N2-L3-B4",
+        "cargo_id": "F-N2-L3-B4",
+        "reserved_by": null,
+        "contents": "Proximity sensors",
+        "net_mass_kg": 3.3,
+        "pallet_mass_kg": 4,
+        "gross_mass_kg": 7.3,
+        "bottom_m": 2.816,
+        "center_xyz_m": [
+          52.28,
+          7.340000000000001,
+          3.1109999999999998
+        ],
+        "cargo_center_xyz_m": [
+          52.28,
+          7.340000000000001,
+          3.1109999999999998
+        ],
+        "cargo_size_m": [
+          0.68,
+          0.79,
+          0.59
+        ]
+      },
+      {
+        "id": "F-N2-L3-B5",
+        "kind": "slot",
+        "rack": "N2",
+        "rack_id": "f_rack_n2",
+        "level": 3,
+        "bay": 5,
+        "surface_xyz_m": [
+          53.089999999999996,
+          7.340000000000001,
+          2.706
+        ],
+        "size_m": [
+          0.68,
+          0.79,
+          0.49
+        ],
+        "survey_center_xyz_m": [
+          53.089999999999996,
+          7.340000000000001,
+          2.956
+        ],
+        "height_m": 2.706,
+        "support_top_m": 2.706,
+        "initial_cargo_id": "F-N2-L3-B5",
+        "cargo_id": "F-N1-L1-B1",
+        "reserved_by": null,
+        "contents": "Sensor cables",
+        "net_mass_kg": 3,
+        "pallet_mass_kg": 4,
+        "gross_mass_kg": 7,
+        "bottom_m": 2.816,
+        "center_xyz_m": [
+          53.089999999999996,
+          7.340000000000001,
+          3.061
+        ],
+        "cargo_center_xyz_m": [
+          53.089999999999996,
+          7.340000000000001,
+          3.061
+        ],
+        "cargo_size_m": [
+          0.68,
+          0.79,
+          0.49
+        ]
+      }
+    ],
+    "stands": [
+      {
+        "id": "F-STAND-1",
+        "kind": "stand",
+        "rack": null,
+        "rack_id": null,
+        "level": null,
+        "bay": null,
+        "surface_xyz_m": [
+          46.05,
+          5.45,
+          0.336
+        ],
+        "size_m": [
+          0.6950000000000001,
+          0.81,
+          0.49
+        ],
+        "survey_center_xyz_m": null,
+        "height_m": 0.336,
+        "support_top_m": 0.336,
+        "initial_cargo_id": null,
+        "cargo_id": null,
+        "reserved_by": null,
+        "contents": null,
+        "net_mass_kg": null,
+        "pallet_mass_kg": null,
+        "gross_mass_kg": null,
+        "bottom_m": 0.446,
+        "center_xyz_m": [
+          46.05,
+          5.45,
+          0.6910000000000001
+        ],
+        "cargo_center_xyz_m": null,
+        "cargo_size_m": null
+      },
+      {
+        "id": "F-STAND-2",
+        "kind": "stand",
+        "rack": null,
+        "rack_id": null,
+        "level": null,
+        "bay": null,
+        "surface_xyz_m": [
+          51.47,
+          5.45,
+          0.336
+        ],
+        "size_m": [
+          0.6950000000000001,
+          0.81,
+          0.49
+        ],
+        "survey_center_xyz_m": null,
+        "height_m": 0.336,
+        "support_top_m": 0.336,
+        "initial_cargo_id": null,
+        "cargo_id": null,
+        "reserved_by": null,
+        "contents": null,
+        "net_mass_kg": null,
+        "pallet_mass_kg": null,
+        "gross_mass_kg": null,
+        "bottom_m": 0.446,
+        "center_xyz_m": [
+          51.47,
+          5.45,
+          0.6910000000000001
+        ],
+        "cargo_center_xyz_m": null,
+        "cargo_size_m": null
+      }
+    ],
+    "freight_handoffs": [],
+    "jobs": [
+      {
+        "id": "F-RT-1",
+        "job_id": "F-RT-1",
+        "vehicle_id": "F-RT",
+        "scope": "browser workcell",
+        "catalog_id": "shipping-f-parts-shift-v1",
+        "operation": "pick",
+        "cargo_id": "F-N1-L1-B1",
+        "contents": "Sensor cables",
+        "net_mass_kg": 3,
+        "pallet_mass_kg": 4,
+        "gross_mass_kg": 7,
+        "mass_kg": 7,
+        "loaded_raise_mps": 0.19609927172652467,
+        "from": "F-N1-L1-B1",
+        "to": "F-STAND-1",
+        "status": "completed",
+        "requested_s": 4.035599999999995,
+        "started_s": 4.035599999999995,
+        "picked_s": 35.88150909090908,
+        "completed_s": 53.067890047454526,
+        "cancelled_s": null,
+        "duration_s": 49.03229004745453,
+        "eta_s": 53.067890047454526,
+        "phase": "complete",
+        "progress": 1,
+        "phase_progress": 1,
+        "remaining_s": 0,
+        "cargo_center_xyz_m": [
+          46.05,
+          5.449999999999999,
+          0.6910000000000001
+        ],
+        "vehicle_xy_m": [
+          46.05,
+          4.5649999999999995
+        ],
+        "mast_m": 0.33
+      },
+      {
+        "id": "F-RT-2",
+        "job_id": "F-RT-2",
+        "vehicle_id": "F-RT",
+        "scope": "browser workcell",
+        "catalog_id": "shipping-f-parts-shift-v1",
+        "operation": "pick",
+        "cargo_id": "F-N2-L3-B5",
+        "contents": "Gear blanks",
+        "net_mass_kg": 12,
+        "pallet_mass_kg": 4,
+        "gross_mass_kg": 16,
+        "mass_kg": 16,
+        "loaded_raise_mps": 0.11587684238385548,
+        "from": "F-N2-L3-B5",
+        "to": "F-STAND-2",
+        "status": "completed",
+        "requested_s": 55.046799999999465,
+        "started_s": 55.046799999999465,
+        "picked_s": 128.38816363636312,
+        "completed_s": 171.65147966072675,
+        "cancelled_s": null,
+        "duration_s": 116.60467966072729,
+        "eta_s": 171.65147966072675,
+        "phase": "complete",
+        "progress": 1,
+        "phase_progress": 1,
+        "remaining_s": 0,
+        "cargo_center_xyz_m": [
+          51.47,
+          5.449999999999999,
+          0.6910000000000001
+        ],
+        "vehicle_xy_m": [
+          51.47,
+          4.5649999999999995
+        ],
+        "mast_m": 0.33
+      },
+      {
+        "id": "F-RT-3",
+        "job_id": "F-RT-3",
+        "vehicle_id": "F-RT",
+        "scope": "browser workcell",
+        "catalog_id": "shipping-f-parts-shift-v1",
+        "operation": "putaway",
+        "cargo_id": "F-N1-L1-B1",
+        "contents": "Sensor cables",
+        "net_mass_kg": 3,
+        "pallet_mass_kg": 4,
+        "gross_mass_kg": 7,
+        "mass_kg": 7,
+        "loaded_raise_mps": 0.19609927172652467,
+        "from": "F-STAND-1",
+        "to": "F-N2-L3-B5",
+        "status": "completed",
+        "requested_s": 173.45080000000246,
+        "started_s": 173.45080000000246,
+        "picked_s": 206.43080000000245,
+        "completed_s": 280.5097145983661,
+        "cancelled_s": null,
+        "duration_s": 107.05891459836363,
+        "eta_s": 280.5097145983661,
+        "phase": "complete",
+        "progress": 1,
+        "phase_progress": 1,
+        "remaining_s": 0,
+        "cargo_center_xyz_m": [
+          53.09000000000001,
+          7.340000000000002,
+          3.061
+        ],
+        "vehicle_xy_m": [
+          53.089999999999996,
+          6.455
+        ],
+        "mast_m": 2.7
+      },
+      {
+        "id": "F-RT-4",
+        "job_id": "F-RT-4",
+        "vehicle_id": "F-RT",
+        "scope": "browser workcell",
+        "catalog_id": "shipping-f-parts-shift-v1",
+        "operation": "putaway",
+        "cargo_id": "F-N2-L3-B5",
+        "contents": "Gear blanks",
+        "net_mass_kg": 12,
+        "pallet_mass_kg": 4,
+        "gross_mass_kg": 16,
+        "mass_kg": 16,
+        "loaded_raise_mps": 0.11587684238385548,
+        "from": "F-STAND-2",
+        "to": "F-N1-L1-B1",
+        "status": "completed",
+        "requested_s": 281.74880000000275,
+        "started_s": 281.74880000000275,
+        "picked_s": 355.09016363636636,
+        "completed_s": 403.69666147891184,
+        "cancelled_s": null,
+        "duration_s": 121.94786147890909,
+        "eta_s": 403.69666147891184,
+        "phase": "complete",
+        "progress": 1,
+        "phase_progress": 1,
+        "remaining_s": 0,
+        "cargo_center_xyz_m": [
+          44.429999999999986,
+          7.340000000000002,
+          0.6910000000000001
+        ],
+        "vehicle_xy_m": [
+          44.43,
+          6.455
+        ],
+        "mast_m": 0.33
+      }
+    ],
+    "active": null,
+    "completed": 4
+  },
+  "placement_workcells": {
+    "rail": {
+      "phase": "empty",
+      "active": false,
+      "paused": false,
+      "loaded": false,
+      "at_berth": "west",
+      "origin": "west",
+      "destination": "east",
+      "completed": 0,
+      "progress": 0,
+      "eta_s": null,
+      "x_m": 30.45,
+      "y_m": 12.34,
+      "yaw_rad": 0,
+      "z_m": 2.88,
+      "release_permit": false,
+      "seq": null,
+      "time_s": null,
+      "speed_m_s": null,
+      "command_m_s": null,
+      "reason": null,
+      "run_id": null,
+      "case_id": null,
+      "case": null,
+      "source_sha256": null,
+      "selected": "P1",
+      "consignment": "RT1-01",
+      "stowage": {
+        "errors": [],
+        "full": false,
+        "secured": true,
+        "ready": false,
+        "payload_kg": 0,
+        "gross_kg": 520,
+        "center_xy_m": [
+          0,
+          0
+        ],
+        "bogie_n": [
+          2550.6,
+          2550.6
+        ]
+      },
+      "payload_kg": 0,
+      "slots": [
+        {
+          "id": "P1",
+          "offset_xy_m": [
+            -1.34,
+            0
+          ],
+          "mass_kg": 120,
+          "loaded": false,
+          "secured": false,
+          "origin": null,
+          "unit_id": null,
+          "berth": "west"
+        },
+        {
+          "id": "P2",
+          "offset_xy_m": [
+            0,
+            0
+          ],
+          "mass_kg": 120,
+          "loaded": false,
+          "secured": false,
+          "origin": null,
+          "unit_id": null,
+          "berth": "west"
+        },
+        {
+          "id": "P3",
+          "offset_xy_m": [
+            1.34,
+            0
+          ],
+          "mass_kg": 120,
+          "loaded": false,
+          "secured": false,
+          "origin": null,
+          "unit_id": null,
+          "berth": "west"
+        }
+      ]
+    },
+    "conveyor": null,
+    "freight_orders": null,
+    "received_orders": [],
+    "shelf_requests": [],
+    "shelf_moves": []
+  }
+}
