@@ -114,6 +114,10 @@ jobs:
           "$CXX" --version
           python runtime/lwfc/gen_model.py --check
           python runtime/lwfc/build_lwfc.py --host
+          # The next build: the registered sources with the six files of runtime/lwfc/next/overlay laid over them, built
+          # and tested in build/lwfc-next/tree. The registered sources above are not touched. tests/test_lwfc_next.py
+          # (in the discovery below) pins both versions of every overlaid file.
+          python runtime/lwfc/next/build_next.py --host
           python -m unittest discover -s tests -p "test_lwfc_*.py" -v
           python -m unittest -v scripts.test_recheck_lwfc_pilots
       - name: Check the LWFC security-policy records offline (policy floor and development guest; demonstration, not registered; no guest, no SDP)
@@ -469,15 +473,20 @@ jobs:
           python runtime/lwfc/check_policy_shifts.py --check
           python runtime/lwfc/check_policy_shifts.py --recheck --negative --host-build build/lwfc-host-8a62ad5
           python -m unittest discover -s tests -p test_lwfc_policy_shifts.py -v
-      - name: Check the guest demonstrations of December 7 (rt_latency, the failed -U pilot, typed spawn; not registered; no guest)
+      - name: Check the guest demonstrations of December 7 (rt_latency, the failed -U pilot, typed spawn, the next build; not registered; no guest)
         run: |
-          # results/rt-latency/dev-guest-20261207, results/lwfc-nonroot and results/lwfc-typed-spawn hold measurements and
-          # development pilots of the policy development guest. The check binds every file to its SHA256SUMS, the READMEs'
-          # tables to the records, each pilot to its build receipt, type snapshot and policy id, and rejects 15 tampered
-          # in-memory copies. It does not replay the journals again: each run's check.json is the one written at run time.
+          # results/rt-latency/dev-guest-20261207, results/lwfc-nonroot, results/lwfc-typed-spawn and results/lwfc-next hold
+          # measurements and development pilots of the policy development guest. The check binds every file to its
+          # SHA256SUMS, the READMEs' tables to the records, each pilot to its build receipt, type snapshot and policy id,
+          # the next build's receipts to the overlay of runtime/lwfc/next, and its channel probes to the rules of
+          # lwfc-roles.secpol, and rejects 28 tampered in-memory copies. It does not replay the journals again: each
+          # run's check.json is the one written at run time.
           # check_nonroot.py must reject the registered root run and the kept pilot whose services refused each other.
           python -m scripts.check_qnx_demonstrations --negative
           python runtime/lwfc/check_nonroot.py --negative
+          # With results/lwfc-next present (the core job's sparse checkout leaves it out), this also requires every
+          # pilot there to carry a build receipt of exactly the overlaid tree.
+          python -m unittest discover -s tests -p test_lwfc_next.py -v
           python bench/rt_latency/report.py --check results/rt-latency/dev-guest-20261207 > /dev/null
       - name: Check the LWFC film record that the edit's --check leaves out (host only; no ffmpeg, no guest)
         run: |

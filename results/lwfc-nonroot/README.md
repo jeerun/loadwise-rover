@@ -25,11 +25,13 @@ The run's records do not say whether `open()` or `devctl()` failed in `parent_of
 
 So the comment above `parent_of()`, which relies on a process with the same user ID having access, does not hold on this guest: the entry gives its owner no read access. A fix has to do one of three things: keep for the dropped user the ability that lets it query another process, give `procnto` a umask that leaves the owner's read bit, or let `lwfc_super` tell each child the process IDs to trust instead of having it look up a parent. None of them was tried.
 
+**Later the same day** the first of the three was tried, and it works. The next build keeps `PROCMGR_AID_XPROCESS_QUERY` for the dropped user, and four pilots with `-U 100` pass on this guest ([results/lwfc-next](../lwfc-next/README.md#off-root)). The run above stays as it is: it shows what the registered build does.
+
 ## What it means
 
 - With the registered build, the `-U` path does not work on this guest: the services drop root and then cannot authenticate each other. The fleet stays at rest, which is the safe outcome, but nothing is delivered.
 - The registered runs are not affected. They ran as root with locked abilities (`abilities=root_locked`).
-- A fix changes `include/lwfc/qnx/qnx.hpp`, a source of the registered build. It waits for the same step as the other source changes ([review notes](../../docs/REVIEW_QNX_HARDENING.md)).
+- A fix changes `include/lwfc/qnx/qnx.hpp`, a source of the registered build. It waits for the same step as the other source changes ([review notes](../../docs/REVIEW_QNX_HARDENING.md)). Since later that day the fix is on main as an overlay beside the registered file ([runtime/lwfc/next](../../runtime/lwfc/next/README.md)); the registered file is unchanged.
 
 ## The check that would have missed it
 

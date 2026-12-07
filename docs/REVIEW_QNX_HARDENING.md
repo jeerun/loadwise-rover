@@ -33,6 +33,23 @@ What is still open:
 - **A fix for `-U`** changes `include/lwfc/qnx/qnx.hpp`, a source of the registered build, and waits for the same step. A probe on the guest shows the cause: the `/proc/<pid>/` entries of a process that dropped root have no permission bit set, so another process of the same user gets `EPERM` from `open()` ([probe](../results/lwfc-nonroot/README.md#the-cause-from-a-probe)).
 - **Not done:** a kernel trace during a shift (`tracelogger`), a run with VT-x available to VirtualBox, a run on hardware, and a test that breaks a channel or path rule of the per-role policy on purpose.
 
+## The next build (December 7, later the same day): changes 3 and 5 and a fix for `-U` on main
+
+The first two open points above were closed another way than the first one proposes. A kept copy of the registered sources would have meant binding the Factory Control page, the policy test and the film record to that copy shortly before the freeze. The reverse touches no registered binding: the registered sources stay in the tree, and the changed files live beside them as an overlay.
+
+- **`runtime/lwfc/next/`** holds six overlaid files: changes 3 and 5 byte for byte as built from the branch, and `include/lwfc/qnx/qnx.hpp` with the fix for `-U`. Beside them are `build_next.py`, the runner `roles_shift.py` and `policy/lwfc-roles.secpol` ([README](../runtime/lwfc/next/README.md)). `tests/test_lwfc_next.py` pins the registered and the overlaid version of each file and reads the policy floor against the overlaid sources. All five binding checks pass, because no registered file changed.
+- **The fix for `-U`:** `drop_root()` keeps `PROCMGR_AID_XPROCESS_QUERY` allowed for the user it drops to. It is the first of the three ways the probe's notes name.
+- **Ten pilots of the next build on the development guest** ([records](../results/lwfc-next/README.md)), all passing `check_lwfc.py`:
+
+| What | Runs | Result |
+| --- | --- | --- |
+| Off root | Four with `-U 100`: two smoke shifts, a 600 s shift-a, the traffic-kill case | Every service reports user 100 and no client refuses a server. Shift-a finishes 12 of 12 orders. The respawned `lwfc_traffic` drops root again. `pidin users` lists `lwfc_super` as root and its six children as user 100. `check_nonroot.py --user 100` passes all four |
+| One type per process | Five under policy `0x6640a49b`: three smoke shifts, a 600 s shift-a, the traffic-kill case | Seven processes in seven role types in every snapshot; shift-a finishes 12 of 12 orders |
+| Channel rules, broken on purpose | A probe that opens and closes a connection, once under each of the seven types and once without a type, during a run | It connected to exactly the 9 servers the policy's rules name. The kernel refused the other 19 connections with `EPERM`. Without a type it connected to all four servers |
+| Root, no policy | One smoke shift | Passes: the next build still does what the registered one does |
+
+- **Still open:** off root and typed spawn together (`lwfc-roles.secpol` grants its abilities to root only); a test that breaks an attach rule; a kernel trace; a run with VT-x or on hardware; and registering the next build, which is the integration owner's and the evidence guest owner's step.
+
 ## Changes
 
 | # | Change | Files | Checked on the host |

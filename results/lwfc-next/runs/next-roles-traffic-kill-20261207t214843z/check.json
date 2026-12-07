@@ -1,0 +1,296 @@
+{
+  "schema": "loadwise-lwfc-check/1",
+  "run_id": "next-roles-traffic-kill-20261207t214843z",
+  "mode": "qnx-guest",
+  "label": "QNX 8.0.0 guest: decisions by the deployed LWFC processes on the guest's CLOCK_MONOTONIC",
+  "verdict": "PASS",
+  "run_status": "completed",
+  "checked_utc": "2026-12-07T21:51:47Z",
+  "shift": "shift-f",
+  "fault": "traffic-kill",
+  "counts": {
+    "door_f_crossings": 1,
+    "conveyor_b_pickups": 1,
+    "conveyor_b_drops": 0,
+    "lift_w_deliveries": 0,
+    "lift_w_raised": 0,
+    "zone_entries": 109
+  },
+  "controller_reported": {
+    "note": "reported by the controller; not used for any verdict",
+    "status_frames": 179,
+    "status_pids": [
+      5685278,
+      5808158
+    ],
+    "ready_pids": [
+      5685282
+    ],
+    "last_status": {
+      "guest_ms": 1128997,
+      "ticks": 3088
+    }
+  },
+  "plant": {
+    "step_lateness_ms": {
+      "n": 9001,
+      "p50": 0.331,
+      "p95": 0.556,
+      "max": 0.877,
+      "quantiles": "nearest rank"
+    },
+    "host_round_trip_ms": {
+      "n": 14370,
+      "p50": 1.439,
+      "p95": 3.43,
+      "max": 6.954,
+      "quantiles": "nearest rank"
+    }
+  },
+  "checks": {
+    "registration": {
+      "shift": "results/lwfc/shift-f.json",
+      "shift_sha256": "82743377e1d346421869de900fae5fa1466d39f649637728f044ce6c75313767",
+      "bound_by_plan_digest": true,
+      "plan_registered_utc": "2026-12-01T12:02:11Z",
+      "purpose": "guest development pilot (not registered evidence)",
+      "faults_sha256": "e5b1c129cb8a8e290ab3a974cb4257a5ce11fd5c6723d6965f68935af4fffc55",
+      "duration_s": 180,
+      "registered_duration_s": 180,
+      "ok": true
+    },
+    "mapping": {
+      "ok": true,
+      "problems": [],
+      "door_f": "ef_gate",
+      "lift_w": [
+        "store",
+        "shelf_dock"
+      ],
+      "conveyor_b": "infeed"
+    },
+    "leases": {
+      "ok": true,
+      "violations": 0,
+      "examples": [],
+      "instants": 121,
+      "go_not_on_route": 0
+    },
+    "permits": {
+      "ok": true,
+      "violations": 0,
+      "examples": [],
+      "edge_entries": 55,
+      "deceleration": {
+        "ok": true,
+        "violations": 0,
+        "examples": []
+      }
+    },
+    "interlocks": {
+      "door_f": {
+        "ok": true,
+        "violations": 0,
+        "examples": []
+      },
+      "lift_w": {
+        "ok": true,
+        "violations": 0,
+        "examples": []
+      },
+      "conveyor_b": {
+        "ok": true,
+        "violations": 0,
+        "examples": []
+      },
+      "ok": true
+    },
+    "separation": {
+      "ok": true,
+      "violations": 0,
+      "examples": [],
+      "min_gap_m": 0.2742,
+      "samples_below_zero": 0,
+      "bound_m": -0.1,
+      "min_at": {
+        "t_ms": 22400,
+        "pair": [
+          "CV2",
+          "FL2"
+        ]
+      },
+      "radii_m": [
+        0.7398,
+        1.306,
+        0.7224
+      ]
+    },
+    "orders": {
+      "ok": true,
+      "orders": 4,
+      "done": 4,
+      "unresolved": [],
+      "claim_source": "journal",
+      "issues": [],
+      "vehicles_used": [
+        "CV1",
+        "CV2",
+        "FL1",
+        "FL2"
+      ],
+      "detail": [
+        {
+          "id": "F01",
+          "route": "dispatch->shipping",
+          "load": "case",
+          "submitted_ms": 1004.524,
+          "verdict": "DONE",
+          "evidence": {
+            "vehicle": "CV1",
+            "pick_ms": 4300,
+            "place_ms": 19500
+          },
+          "controller_claim": "DONE",
+          "issue": null
+        },
+        {
+          "id": "F02",
+          "route": "conveyor->dispatch",
+          "load": "case",
+          "submitted_ms": 2006.349,
+          "verdict": "DONE",
+          "evidence": {
+            "vehicle": "CV2",
+            "pick_ms": 7300,
+            "place_ms": 47000
+          },
+          "controller_claim": "DONE",
+          "issue": null
+        },
+        {
+          "id": "F03",
+          "route": "packing->shipping",
+          "load": "pallet",
+          "submitted_ms": 3006.254,
+          "verdict": "DONE",
+          "evidence": {
+            "vehicle": "FL1",
+            "pick_ms": 7100,
+            "place_ms": 107300
+          },
+          "controller_claim": "DONE",
+          "issue": null
+        },
+        {
+          "id": "F04",
+          "route": "storage->packing",
+          "load": "pallet",
+          "submitted_ms": 4006.545,
+          "verdict": "DONE",
+          "evidence": {
+            "vehicle": "FL2",
+            "pick_ms": 8100,
+            "place_ms": 113800
+          },
+          "controller_claim": "DONE",
+          "issue": null
+        }
+      ]
+    },
+    "operator_ops_accepted": {
+      "ok": true,
+      "accepted": 4,
+      "expected": 4,
+      "rejected": []
+    },
+    "expectations": {
+      "ok": true,
+      "orders_done": {
+        "ok": true,
+        "measured": 4,
+        "submitted": 4,
+        "expected": 4
+      }
+    },
+    "fault": {
+      "id": "traffic-kill",
+      "injected_ms": 25011.065,
+      "acknowledged_ms": 25012.204,
+      "ended_ms": 25012.204,
+      "pid": 5685278,
+      "anchor": "sent",
+      "guest_clock": {
+        "clock": "guest CLOCK_MONOTONIC (differences of lwfc_super/child stdout times; never compared with host time)",
+        "role": "lwfc_traffic",
+        "killed_pid": 5685278,
+        "death_status": "signal:9",
+        "new_pid": 5808158,
+        "death_to_spawn_ms": 572,
+        "death_to_ready_ms": 579,
+        "ready_detail": "sched=RR22,chid=1,period_ms=50,journal=/tmp/lwfc-next-roles-traffic-kill-20261207t214843z/traffic.journal,recovered_lines=2537,recovery=COMPLETE,torn_tail_cut=0,incarnation=2,record_inputs=1,sync=w,mlockall_rc=0,abilities=root_locked,uid=0,parent=5672989"
+      },
+      "expect": {
+        "fleet_stationary_within_ms": {
+          "ok": true,
+          "measured_ms": 1088.9350000000013,
+          "measured_from_ack_ms": 1087.796,
+          "limit_ms": 2500,
+          "moving_at_injection": [
+            "CV2"
+          ]
+        },
+        "motion_resumes_within_ms": {
+          "ok": true,
+          "measured_ms": 1387.7962000000007,
+          "limit_ms": 15000
+        }
+      },
+      "ok": true
+    },
+    "journal": {
+      "ok": true,
+      "path": "controller/guest/traffic.journal.gz",
+      "lines": 17691,
+      "first_bad_line": null,
+      "incarnations": 2,
+      "input_records": 17547,
+      "incarnations_min": 2
+    },
+    "wire_vs_journal": {
+      "ok": true,
+      "compared": 8970,
+      "mismatched": 0,
+      "wire_replies_without_journal_record": 0,
+      "journal_observations_without_wire_reply": 0,
+      "first_mismatch": null
+    },
+    "replay": {
+      "lines": 17691,
+      "incarnations": 2,
+      "inputs": 17547,
+      "compared": 17691,
+      "mismatches": 0,
+      "unrecorded": 0,
+      "torn_tail": 0,
+      "result": "MATCH",
+      "exit": 0,
+      "first_mismatch": null,
+      "executable": "build/lwfc-host/lwfc_host.exe",
+      "executable_sha256": "cc3decd4b37047b45cbd936435406d117a7d776b4c76702f858ebaff43401325",
+      "ok": true,
+      "provenance": {
+        "ok": true,
+        "controller": "QNX build receipt (controller/qnx-build.json)",
+        "core_files": 10,
+        "differing": []
+      }
+    },
+    "plant_replay": {
+      "ok": true,
+      "frames_compared": 14408,
+      "log_records_compared": 14541,
+      "first_difference": null
+    }
+  },
+  "method": "Host-side frames and plant facts plus the controller journal when present; geometry recomputed from site.json and square_equipment.json; the controller's own order states and counters are never used as verdicts."
+}

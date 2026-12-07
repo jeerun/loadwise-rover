@@ -1,6 +1,6 @@
 """Check the guest demonstration records of 2026-12-07 against their own files (demonstrations, not registered).
 
-    python -m scripts.check_qnx_demonstrations              # the three folders
+    python -m scripts.check_qnx_demonstrations              # the four folders
     python -m scripts.check_qnx_demonstrations --negative   # also: tampered in-memory copies must each be rejected
 
 The folders, all from the policy development guest loadwise-lwfc-dev:
@@ -8,6 +8,8 @@ The folders, all from the policy development guest loadwise-lwfc-dev:
   results/lwfc-nonroot                    the first guest run with -U, which failed its check and is kept
   results/lwfc-typed-spawn                six pilots of the branch build: the gateway's LATENCY line, and lwfc_super's
                                           typed spawn under the per-role policy
+  results/lwfc-next                       ten pilots of the next build (runtime/lwfc/next): the services off root, one
+                                          type per process, and probes of the policy's channel rules
 
 It checks, from the files alone (no guest, no SDP):
   * every SHA256SUMS, and that no file is unlisted;
@@ -20,7 +22,12 @@ It checks, from the files alone (no guest, no SDP):
   * typed spawn: every run passed its own check with the same ELFs; the copied sources are those of the build receipt
     and the other sources those of the registered build; under the policy each process is of its role type, spawned by
     its derive name, with one policy id before and after that is the pushed policy's; the README's run and latency
-    tables and the socket probes.
+    tables and the socket probes;
+  * next build: every run passed its own check with one build whose sources are the registered ones under the overlay
+    of runtime/lwfc/next/overlay; the runs with -U pass check_nonroot.py's rules and the others do not; the outside
+    listing shows lwfc_super as root and its six children as user 100; under the policy each process is of its role
+    type; the channel probes agree, pair by pair, with the channel rules of runtime/lwfc/next/policy/lwfc-roles.secpol,
+    and the probed pids are those of the run; the README's tables.
 Standard library only.
 """
 import argparse
@@ -36,7 +43,8 @@ ROOT = Path(__file__).resolve().parents[1]
 LATENCY = "results/rt-latency/dev-guest-20261207"
 NONROOT = "results/lwfc-nonroot"
 TYPED = "results/lwfc-typed-spawn"
-FOLDERS = (LATENCY, NONROOT, TYPED)
+NEXT = "results/lwfc-next"
+FOLDERS = (LATENCY, NONROOT, TYPED, NEXT)
 NONROOT_RUN = "nonroot-smoke-20261207t161754z"
 REGISTERED_RUN = "results/lwfc/shift-a-20261201t124203z"
 LABEL = "Demonstration, not registered."
@@ -52,6 +60,26 @@ TYPED_RUNS = {  # run: (under the policy, orders, journal incarnations, processe
     "roles-shift-a-20261207t164005z": (True, 12, 1, 7),
     "roles-shift-f-traffic-kill-20261207t165012z": (True, 4, 2, 7),
 }
+OVERLAY = "runtime/lwfc/next/overlay"
+ROLES_POLICY = "runtime/lwfc/next/policy/lwfc-roles.secpol"
+BRANCH_RUN = TYPED + "/runs/roles-shift-a-20261207t164005z"
+NEXT_RUNS = {  # run: (user of the services, under the policy, orders, journal incarnations)
+    "next-smoke-20261207t213308z": ("root", False, 1, 1),
+    "next-nonroot-smoke-20261207t213342z": ("100", False, 1, 1),
+    "next-nonroot-shift-a-20261207t213426z": ("100", False, 12, 1),
+    "next-nonroot-traffic-kill-20261207t214433z": ("100", False, 4, 2),
+    "next-roles-smoke-20261207t214808z": ("root", True, 1, 1),
+    "next-roles-traffic-kill-20261207t214843z": ("root", True, 4, 2),
+    "next-roles-probe-20261207t215647z": ("root", True, 1, 1),
+    "next-roles-probe-20261207t215801z": ("root", True, 1, 1),
+    "next-roles-shift-a-20261207t215930z": ("root", True, 12, 1),
+    "next-nonroot-users-20261207t221058z": ("100", False, 1, 1),
+}
+PROBE_RUN, STOPPED_RUN, USERS_RUN = "next-roles-probe-20261207t215801z", "next-roles-probe-20261207t215647z", "next-nonroot-users-20261207t221058z"
+PROBE_NAMES = ("lwfc_traffic", "lwfc_cell_door_f", "lwfc_cell_lift_w", "lwfc_cell_conveyor_b")
+PROBE_TYPES = ("lwfc_gw_t", "lwfc_statusd_t", "lwfc_cell_door_f_t", "lwfc_cell_lift_w_t", "lwfc_cell_conveyor_b_t", "lwfc_traffic_t",
+               "lwfc_super_t")
+SHIFTS = {"shift-smoke": "smoke, 30 s", "shift-a": "shift-a, 600 s", "shift-f": "shift-f with traffic-kill, 180 s"}
 PRIVATE = {
     "an address": re.compile(rb"\b(?:\d{1,3}\.){3}\d{1,3}\b"),
     "a link-layer address": re.compile(rb"\b(?:[0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}\b"),
@@ -61,8 +89,24 @@ PRIVATE = {
 }
 
 
+_SHA, _PRIVATE_HITS = {}, {}
+
+
 def sha(data):
-    return hashlib.sha256(data).hexdigest()
+    digest = _SHA.get(data)  # the same bytes object again (an untouched file of a tampered copy) is not hashed twice
+    if digest is None:
+        digest = _SHA[data] = hashlib.sha256(data).hexdigest()
+    return digest
+
+
+def private_hits(path, data):
+    key = (path.endswith(".gz"), data)
+    found = _PRIVATE_HITS.get(key)
+    if found is None:
+        text = gzip.decompress(data) if key[0] else data
+        found = _PRIVATE_HITS[key] = tuple(what for what, pattern in PRIVATE.items()
+                                           if {hit for hit in pattern.findall(text) if hit != b"0.0.0.0"})
+    return found
 
 
 def thousands(value):
@@ -77,7 +121,7 @@ def load_module(name, path):
 
 
 def read_tree():
-    """{repository path: bytes} of the three folders."""
+    """{repository path: bytes} of the four folders."""
     files = {}
     for folder in FOLDERS:
         for path in sorted((ROOT / folder).rglob("*")):
@@ -141,14 +185,11 @@ class Records:
 
     def privacy(self):
         for path, data in self.files.items():
-            if path.endswith(".gz"):
-                data = gzip.decompress(data)
-            for what, pattern in PRIVATE.items():
-                hits = {h for h in pattern.findall(data) if h != b"0.0.0.0"}
-                self.need(not hits, "%s holds %s" % (path, what))
+            for what in private_hits(path, data):
+                self.problems.append("%s holds %s" % (path, what))
 
     def labels(self):
-        for readme in (LATENCY + "/README.md", NONROOT + "/README.md", TYPED + "/README.md"):
+        for readme in (LATENCY + "/README.md", NONROOT + "/README.md", TYPED + "/README.md", NEXT + "/README.md"):
             self.need(LABEL in self.text(readme), readme + " does not carry the label '%s'" % LABEL)
 
     # ---- rt-latency --------------------------------------------------------------------------------------------------
@@ -321,8 +362,179 @@ class Records:
                   and outputs[3] == "lwfc_gw_t exit=0" and all(o.endswith(" exit=1 ifconfig: interface lo0 does not exist") for o in outputs[4:])
                   and all(o in readme for o in outputs[2:]), "typed spawn: the socket probes are not those of the README")
 
+    # ---- the next build ----------------------------------------------------------------------------------------------
+    @staticmethod
+    def fields(line):
+        """The key=value items of an LWFC1 line: LWFC1 <process> <ms> <event> <name> <pid> <items>."""
+        parts = line.split(" ", 6)
+        return dict(item.split("=", 1) for item in (parts[6] if len(parts) > 6 else "").split(",") if "=" in item)
+
+    def probe_blocks(self, path):
+        """(the one record of a probe transcript, {type or 'untyped': {name: answer}})."""
+        rows = self.ndjson(path)
+        self.need(len(rows) == 1, path + " does not hold exactly one record")
+        record, blocks, head = (rows[0] if rows else {}), {}, None
+        for line in record.get("stdout", "").splitlines():
+            if line.startswith("== "):
+                typed = re.match(r"== on -T (\S+) \./nameprobe ", line)
+                head = typed.group(1) if typed else ("untyped" if line.startswith("== ./nameprobe ") else None)
+                if head:
+                    blocks[head] = {}
+            elif head and line.split(":")[0] in PROBE_NAMES and ": " in line:
+                name, answer = line.split(": ", 1)
+                blocks[head][name] = answer
+        return record, blocks
+
+    def next_build(self):
+        readme = self.text(NEXT + "/README.md")
+        registered = json.loads((ROOT / REGISTERED_RUN / "controller/qnx-build.json").read_text(encoding="utf-8"))
+        branch = self.json(BRANCH_RUN + "/controller/qnx-build.json").get("elf_sha256", {})
+        nonroot = load_module("check_nonroot", "runtime/lwfc/check_nonroot.py")
+        overlay = {path.relative_to(ROOT / OVERLAY).as_posix(): sha(path.read_bytes().replace(b"\r\n", b"\n"))
+                   for path in sorted((ROOT / OVERLAY).rglob("*")) if path.is_file()}
+        self.need(len(overlay) == 6, "next build: the overlay does not hold six files")
+        for path in CHANGED_SOURCES:  # the four files of the branch build are in the overlay unchanged
+            self.need(sha(self.raw("%s/sources/%s" % (TYPED, path))) == overlay.get(path),
+                      "next build: the overlay's %s is not the source the branch build ran" % path)
+        present = {path.split("/")[3] for path in self.files if path.startswith(NEXT + "/runs/")}
+        self.need(present == set(NEXT_RUNS), "next build: the run folders are not the ten that the README lists")
+        expected_type = {"lwfc_super": "lwfc_super_t", **{role: role.replace(".", "_") + "_t" for role in ROLES}}
+        elfs, boots, pids = None, {}, {}
+        for run, (user, policy, orders, incarnations) in NEXT_RUNS.items():
+            base = "%s/runs/%s" % (NEXT, run)
+            record, check, receipt = self.json(base + "/run.json"), self.json(base + "/check.json"), self.json(base + "/controller/qnx-build.json")
+            lines = [row["line"] for row in self.ndjson(base + "/controller/super.ndjson")]
+            where = "next build: %s: " % run
+            self.need(record.get("purpose") == "guest development pilot (not registered evidence)" and record.get("status") == "completed"
+                      and check.get("verdict") == "PASS", where + "not a completed pilot that passed its check")
+            detail = check.get("checks", {}).get("orders", {}).get("detail", [])
+            done = [o for o in detail if o.get("verdict") == "DONE"]
+            replay = check.get("checks", {}).get("replay", {})
+            self.need(len(done) == len(detail) == orders and replay.get("result") == "MATCH" and replay.get("mismatches") == 0
+                      and replay.get("incarnations") == incarnations, where + "orders or replay differ from the README's row")
+            # one build: the registered sources under the overlay, and no registered ELF
+            elfs = elfs or receipt.get("elf_sha256", {})
+            self.need(receipt.get("elf_sha256") == elfs and receipt.get("warnings") == 0 and len(elfs) == 5, where + "another build than the other runs")
+            self.need(all(elfs.get(name) != registered["elf_sha256"][name] for name in registered["elf_sha256"]), where + "a registered ELF")
+            self.need(elfs.get("lwfc_super") == branch.get("lwfc_super") and all(elfs.get(n) != branch.get(n) for n in elfs if n != "lwfc_super"),
+                      where + "the ELFs do not relate to the build of the branch as the README says")
+            sources = receipt.get("source_sha256_lf", {})
+            self.need(set(sources) == set(registered["source_sha256_lf"]), where + "the build receipt names other sources than the registered build's")
+            for path, digest in sources.items():
+                if path in overlay:
+                    self.need(digest == overlay[path] and digest != registered["source_sha256_lf"].get(path),
+                              where + "%s is not the overlay's source" % path)
+                else:
+                    self.need(digest == registered["source_sha256_lf"].get(path), where + path + " is not the registered source")
+            self.need(sorted(set(overlay) - set(sources)) == ["tests/lwfc/test_lwfc_qnx.cpp"], where + "the overlay files outside the QNX build are not the one host test")
+            # who ran: lwfc_super's START line, every READY line, and check_nonroot.py's rules
+            start_line = next((text for text in lines if " SUPER " in text and " START " in text), "")
+            start = self.fields(start_line)
+            ready = [(text.split()[4], text.split()[5], self.fields(text)) for text in lines if " READY " in text and text.split()[4] in ROLES]
+            pids[run] = {"lwfc_super": (start_line.split() + [""] * 6)[5], **{role: pid for role, pid, _ in ready}}
+            off_root = nonroot.problems_of(lines, check.get("verdict"), "100")
+            if user == "100":
+                self.need("-U 100" in record.get("controller", {}).get("super_args", "") and start.get("user") == "100" and not off_root,
+                          where + "the services did not all work off root as user 100: %s" % off_root[:2])
+                stop = self.fields(next((text for text in reversed(lines) if " GW " in text and " STOP " in text), ""))
+                lost = [self.fields(text).get("errno") for text in lines if " OWNER_LOST " in text]
+                row = "| %s | %d | %s | %s | %s | %s |" % (run, len(ready), thousands(stop.get("rx", 0)), thousands(stop.get("tx", 0)),
+                                                         thousands(stop.get("dropped", 0)), ", ".join("errno %s" % e for e in lost) or "none")
+                self.need(row in readme, where + "the README's off-root row differs from the records")
+            else:
+                self.need("-U" not in record.get("controller", {}).get("super_args", "") and start.get("user") == "root"
+                          and all(kv.get("abilities") == "root_locked" and kv.get("uid") == "0" for _, _, kv in ready)
+                          and any("START user=root" in problem for problem in off_root), where + "a root run that does not look like one")
+            self.need({role for role, _, _ in ready} == set(ROLES) and len(ready) == 6 + (incarnations - 1),
+                      where + "the READY lines are not one per service and incarnation")
+            # the type of every process
+            spawns = [(text.split()[4], self.fields(text)) for text in lines if " SUPER " in text and " SPAWN " in text]
+            self.need((start.get("typed_spawn") == "1") == policy, where + "lwfc_super's START line and the policy disagree on typed spawn")
+            self.need(all(kv.get("derive") == (self.derive(role) if policy else None) for role, kv in spawns)
+                      and {role for role, _ in spawns} == set(ROLES), where + "a SPAWN line without its role's derive name")
+            if incarnations == 2:
+                self.need(spawns and (spawns[-1][0], spawns[-1][1].get("attempt")) == ("lwfc_traffic", "2"), where + "no second spawn of lwfc_traffic")
+            types = "–"
+            if policy:
+                shift = self.json(base + "/policy.json")
+                snapshot = shift.get("types", {})
+                rows = snapshot.get("processes", [])
+                exact = [p for p in rows if p.get("type") == expected_type.get(p.get("process"))]
+                self.need(shift.get("label") == "demonstration, not registered" and shift.get("type") == "lwfc_super_t"
+                          and shift.get("policy", {}).get("before", {}).get("policy_id") == POLICY_ID
+                          and shift.get("policy", {}).get("after", {}).get("policy_id") == POLICY_ID and not shift.get("problems"),
+                          where + "policy.json does not show policy %s before and after under lwfc_super_t without a problem" % POLICY_ID)
+                self.need("export LWFC_TYPED_SPAWN=1 && exec on -T lwfc_super_t ./lwfc_super" in shift.get("start_command", {}).get("sent", ""),
+                          where + "the start command that was sent does not export LWFC_TYPED_SPAWN=1")
+                self.need(len(rows) == 7 and len(exact) == 7 and len({p.get("type") for p in rows}) == 7 and snapshot.get("of_role_type") == 7,
+                          where + "the type snapshot does not show seven processes in seven role types")
+                types = "%d of %d" % (len(exact), len(rows))
+            else:
+                self.need(base + "/policy.json" not in self.files, where + "a policy record for a run without a policy")
+            # the README's rows
+            row = "| [%s](runs/%s/) | %s | %s | %s | %s | %d of %d | %s, %s, %d incarnation%s | %s |" % (
+                run, run, SHIFTS.get(check.get("shift"), "?"), "root" if user == "root" else "user " + user,
+                "per-role policy, typed spawn" if policy else "none, typed spawn off", check.get("verdict"), len(done), len(detail),
+                thousands(replay.get("compared", 0)), replay.get("result"), incarnations, "" if incarnations == 1 else "s", types)
+            self.need(row in readme, where + "the README's run row differs from the records")
+            latency = [self.fields(text) for text in lines if " GW " in text and " LATENCY " in text]
+            self.need(bool(latency), where + "no LATENCY line")
+            if latency:
+                last = latency[-1]
+                row = "| %s | %s | %s / %s / %s / %s | %s | %s / %s / %s / %s |" % (
+                    run, thousands(last["vobs_to_vcmd_n"]), last["vobs_to_vcmd_p50_us"], last["vobs_to_vcmd_p95_us"],
+                    thousands(last["vobs_to_vcmd_p99_us"]), thousands(last["vobs_to_vcmd_max_us"]), thousands(last["cobs_to_ccmd_n"]),
+                    last["cobs_to_ccmd_p50_us"], last["cobs_to_ccmd_p95_us"], last["cobs_to_ccmd_p99_us"], thousands(last["cobs_to_ccmd_max_us"]))
+                self.need(row in readme, where + "the README's latency row differs from the last LATENCY line")
+            boot = re.search(r"BootTime:(.*)", self.text(base + "/controller/pidin-info.txt"))
+            boots.setdefault(boot.group(1).strip() if boot else None, []).append(run)
+        self.need(len(boots) == 2 and None not in boots and sorted(boots.values(), key=len)[0] == [USERS_RUN]
+                  and all("`BootTime: %s`" % boot in readme for boot in boots),
+                  "next build: the runs are not nine of one boot and the users run of another, as the README says")
+        # the push: the kept policy, with none in force before it
+        push = self.json(NEXT + "/push/push-p1-roles-sshd3-mutable-20261207t214759z.json")
+        binary = self.raw(TYPED + "/policy/p1-roles-sshd3-mutable.bin")
+        before = next((step for step in push.get("steps", []) if step.get("step") == "policy before"), {})
+        self.need(push.get("label") == "demonstration, not registered" and push.get("policy", {}).get("sha256") == sha(binary)
+                  and push.get("result", {}).get("outcome") == "pushed" and push["result"].get("policy_id") == POLICY_ID
+                  and push["result"].get("in_force_before") is False and before.get("output") == "policy id:0",
+                  "next build: the push record is not that of the kept policy with none in force before")
+        self.need("%s bytes, SHA-256 `%s…`, policy id `%s`" % (thousands(len(binary)), sha(binary)[:16], POLICY_ID) in readme,
+                  "next build: the README's policy figures differ from the file")
+        # the channel probes against the policy's own rules
+        allowed = set()
+        for rule in re.finditer(r"^allow\s+(\{[^}]*\}|\S+)\s+(\{[^}]*\}|\S+):channel\s+connect;", (ROOT / ROLES_POLICY).read_text(encoding="utf-8"), re.M):
+            sources, targets = (re.findall(r"\w+", part) for part in rule.groups())
+            allowed |= {(source, target) for source in sources for target in targets}
+        record, live = self.probe_blocks(NEXT + "/probes/channel-probes.jsonl")
+        self.need(len(allowed) == 9 and set(live) == set(PROBE_TYPES) | {"untyped"} and all(set(block) == set(PROBE_NAMES) for block in live.values()),
+                  "next build: the channel probes are not four names under each of seven types and without a type")
+        answers = {True: "connected", False: "refused, errno=1 (Operation not permitted)"}
+        wrong = [(kind, name) for kind in PROBE_TYPES for name in PROBE_NAMES
+                 if live.get(kind, {}).get(name) != answers[(kind, name + "_t") in allowed]]
+        self.need(not wrong and all(answer == "connected" for answer in live.get("untyped", {}).values()),
+                  "next build: the kernel's answers to the channel probes differ from the policy's rules: %s" % wrong[:3])
+        for kind in PROBE_TYPES:
+            row = "| `%s` | %s |" % (kind, " | ".join("connected" if (kind, name + "_t") in allowed else "**refused**, `EPERM`" for name in PROBE_NAMES))
+            self.need(row in readme, "next build: the README's probe table row of %s differs from the policy's rules" % kind)
+        listing = dict((m.group(2), m.group(1)) for m in re.finditer(r"^\s*(\d+) (lwfc_\w+_t)\s", record.get("stdout", ""), re.M))
+        self.need("policy id:" + POLICY_ID[2:] in record.get("stdout", "") and len(listing) == 7
+                  and all(listing.get(kind) == pids.get(PROBE_RUN, {}).get(process) for process, kind in expected_type.items()),
+                  "next build: the probed processes are not those of %s under policy %s" % (PROBE_RUN, POLICY_ID))
+        record, stopped = self.probe_blocks(NEXT + "/probes/channel-probes-after-stop.jsonl")
+        self.need(len(stopped) == 8 and all(len(block) == 4 and set(block.values()) == {"refused, errno=2 (No such file or directory)"}
+                                            for block in stopped.values()) and record.get("stdout", "").splitlines()[-1:] == ["0"],
+                  "next build: the control after the set had stopped is not 32 probes that found no name")
+        # the outside listing of users during an off-root run
+        rows = self.ndjson(NEXT + "/probes/users.jsonl")
+        text = rows[0].get("stdout", "") if len(rows) == 1 else ""
+        listed = {m.group(1): m.groups()[1:] for m in re.finditer(r"^\s*(\d+)\s+\S*lwfc_\w+\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)", text, re.M)}
+        want = {pid: (("0",) if process == "lwfc_super" else ("100",)) * 6 for process, pid in pids.get(USERS_RUN, {}).items()}
+        self.need(text.startswith("policy id:0\n") and len(want) == 7 and listed == want,
+                  "next build: the outside listing does not show lwfc_super as root and the six services of %s as user 100" % USERS_RUN)
+
     def run(self):
-        for step in (self.sums, self.privacy, self.labels, self.latency, self.nonroot, self.typed):
+        for step in (self.sums, self.privacy, self.labels, self.latency, self.nonroot, self.typed, self.next_build):
             try:
                 step()
             except Exception as error:  # a tampered record must count as a problem, never as a crash
@@ -350,6 +562,12 @@ def negatives(files):
 
     kill = TYPED + "/runs/roles-shift-f-traffic-kill-20261207t165012z"
     shift = TYPED + "/runs/roles-shift-a-20261207t164005z"
+    off_a = NEXT + "/runs/next-nonroot-shift-a-20261207t213426z"
+    off_kill = NEXT + "/runs/next-nonroot-traffic-kill-20261207t214433z"
+    typed_a = NEXT + "/runs/next-roles-shift-a-20261207t215930z"
+    registered = json.loads((ROOT / REGISTERED_RUN / "controller/qnx-build.json").read_text(encoding="utf-8"))["source_sha256_lf"]
+    qnx_hpp_registered = registered["include/lwfc/qnx/qnx.hpp"].encode()
+    qnx_hpp_next = sha((ROOT / OVERLAY / "include/lwfc/qnx/qnx.hpp").read_bytes().replace(b"\r\n", b"\n")).encode()
     return [
         ("an unlisted file", lambda tree: tree.__setitem__(TYPED + "/extra.txt", b"x\n"), "does not list exactly", False),
         ("a file changed without its sum", change(NONROOT + "/README.md", b"70 lines", b"71 lines"), "differs from SHA256SUMS", False),
@@ -370,6 +588,26 @@ def negatives(files):
         ("a latency figure in the typed README", change(TYPED + "/README.md", b"30,005 | 118 / 390", b"30,005 | 18 / 390"), "latency row differs", True),
         ("a probe that reached the network", change(TYPED + "/probes/socket-probes.jsonl", b"lwfc_statusd_t exit=1 ifconfig: interface lo0 does not exist",
                                                    b"lwfc_statusd_t exit=0"), "socket probes", True),
+        ("a next run that failed its check", change(off_a + "/check.json", b'"verdict": "PASS"', b'"verdict": "FAIL"'), "passed its check", True),
+        ("a next run with a registered source", change(off_a + "/controller/qnx-build.json", qnx_hpp_next, qnx_hpp_registered), "is not the overlay's source", True),
+        ("a next run with another ELF", change(off_a + "/controller/qnx-build.json", b"c6b329de43cc4456", b"c6b329de43cc4457"), "another build", True),
+        ("an off-root service that stayed root", change(off_a + "/controller/super.ndjson", b"abilities=dropped_to_user,uid=100", b"abilities=root_locked,uid=0"),
+         "did not all work off root", True),
+        ("an off-root client that refused its server", change(off_kill + "/controller/super.ndjson", b"owner=lwfc_traffic,errno=9,", b"owner=lwfc_traffic,errno=13,"),
+         "did not all work off root", True),
+        ("a next child in its parent's type", change(typed_a + "/policy.json", b'"type": "lwfc_gw_t"', b'"type": "lwfc_super_t"'), "seven role types", True),
+        ("a connection the policy has no rule for", change(NEXT + "/probes/channel-probes.jsonl", b"lwfc_cell_door_f: refused, errno=1 (Operation not permitted)",
+                                                         b"lwfc_cell_door_f: connected"), "differ from the policy's rules", True),
+        ("a refusal where the policy has a rule", change(NEXT + "/probes/channel-probes.jsonl", b"lwfc_traffic: connected", b"lwfc_traffic: refused, errno=1 (Operation not permitted)"),
+         "differ from the policy's rules", True),
+        ("a probe table that hides a refusal", change(NEXT + "/README.md", b"| `lwfc_statusd_t` | connected | **refused**, `EPERM`", b"| `lwfc_statusd_t` | connected | connected"),
+         "probe table row of lwfc_statusd_t", True),
+        ("probes of other processes than the run's", change(NEXT + "/probes/channel-probes.jsonl", b" lwfc_gw_t ", b" lwfc_gw_x ", 1), "probed processes", True),
+        ("a control that found a name", change(NEXT + "/probes/channel-probes-after-stop.jsonl", b"lwfc_traffic: refused, errno=2 (No such file or directory)",
+                                               b"lwfc_traffic: connected"), "control after the set had stopped", True),
+        ("a service listed as root from outside", change(NEXT + "/probes/users.jsonl", b"        100        100        100        100        100        100 100",
+                                                       b"          0          0          0          0          0          0 0"), "outside listing", True),
+        ("an off-root figure in the next README", change(NEXT + "/README.md", b"| 48,009 | 51,313 | 0 |", b"| 48,009 | 51,313 | 3 |"), "off-root row differs", True),
     ]
 
 

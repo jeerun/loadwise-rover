@@ -15,7 +15,8 @@ checks:
     13, a cell's or lwfc_statusd's untrusted count), and the run's check.json, written by check_lwfc.py, says PASS.
     The first guest run with -U (results/lwfc-nonroot, 2026-12-07) showed why the last check is needed: every service
     reported abilities=dropped_to_user, and then no client could read its server's parent from /proc/<pid>/ctl, so
-    each refused the other and the plant got no decision.
+    each refused the other and the plant got no decision. The pilots of the next build (results/lwfc-next, the same
+    day) pass every check here.
 lwfc_super itself stays root: it needs SPAWN_SETUID/SETGID and PRIORITY to start and respawn the set.
 
 run_shift.py accepts no ":" in --super-args, so give the user as a UID alone (-U 100; the GID then equals the UID).
@@ -57,11 +58,11 @@ def detail(text):
     return out
 
 
-def check(run_dir, user):
-    """Returns a list of problems; empty means the run kept every service off root as `user`."""
+def problems_of(texts, verdict, user):
+    """The problems of one run from its LWFC1 stdout lines and the verdict of its check.json (None: no check.json)."""
     uid = user.split(":")[0]
     problems, ready_roles, start_seen, refused = [], set(), False, set()
-    for text in lines(run_dir):
+    for text in texts:
         m = LINE.fullmatch(text)
         if not m:
             continue
@@ -86,14 +87,18 @@ def check(run_dir, user):
     for role in sorted(ROLES - ready_roles):
         problems.append("no READY line for %s" % role)
     problems.extend(sorted(refused))
-    verdict = Path(run_dir) / "check.json"
-    if not verdict.exists():
+    if verdict is None:
         problems.append("no check.json: the run was not checked by check_lwfc.py")
-    else:
-        found = json.loads(verdict.read_text(encoding="utf-8")).get("verdict")
-        if found != "PASS":
-            problems.append("check.json says %s: the set did not do its job off root" % found)
+    elif verdict != "PASS":
+        problems.append("check.json says %s: the set did not do its job off root" % verdict)
     return problems
+
+
+def check(run_dir, user):
+    """Returns a list of problems; empty means the run kept every service off root as `user`."""
+    verdict = Path(run_dir) / "check.json"
+    found = json.loads(verdict.read_text(encoding="utf-8")).get("verdict", "missing") if verdict.exists() else None
+    return problems_of(lines(run_dir), found, user)
 
 
 def main():

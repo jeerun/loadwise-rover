@@ -2,7 +2,7 @@
 
 **Demonstration, not registered.** Six development pilots on the policy development guest `loadwise-lwfc-dev` (QNX 8.0.0, the guest of [results/lwfc-dev-guest](../lwfc-dev-guest/README.md)). They do not come from the guest of the registered runs, and the programs they ran are not the registered build.
 
-**The sources are not on main.** The pilots ran a build of branch `feat/judge-ready-qnx-hardening` at `e5e31701aa0a44bb9cf256cbe48b9bc5ae316556`, which changes four sources of the registered build. [`sources/`](sources/) holds those four files as built; the other 21 sources are those of the registered build ([review notes](../../docs/REVIEW_QNX_HARDENING.md)).
+**The sources are not on main.** The pilots ran a build of branch `feat/judge-ready-qnx-hardening` at `e5e31701aa0a44bb9cf256cbe48b9bc5ae316556`, which changes four sources of the registered build. [`sources/`](sources/) holds those four files as built; the other 21 sources are those of the registered build ([review notes](../../docs/REVIEW_QNX_HARDENING.md)). Since later that day the same four files are on main, byte for byte, as part of an overlay beside the registered sources ([runtime/lwfc/next](../../runtime/lwfc/next/README.md)).
 
 ## What the branch adds, and what ran
 
@@ -70,10 +70,10 @@ The registered study lists as a limit that "the per-message guest latency from V
 
 ## What these records do not show
 
-- **No rule was tested by breaking it, except the socket.** The runs show that the set works under the per-role policy, and the probe shows that six types get no interface. No process tried a connection or a path that the policy does not allow.
+- **No rule was tested by breaking it, except the socket.** The runs show that the set works under the per-role policy, and the probe shows that six types get no interface. No process tried a connection or a path that the policy does not allow. Later the same day a probe did that for the channel rules, under the same policy ([results/lwfc-next](../lwfc-next/README.md#the-channel-rules-tested-by-breaking-them)).
 - **`policy.json` describes the start command incompletely.** The runs were started by [`tools/roles_shift.py`](tools/roles_shift.py), a subclass of `runtime/lwfc/policy_shift.py`. `start_command.sent` is what was sent, with `export LWFC_TYPED_SPAWN=1`; the sentence in `start_command.change` is `policy_shift.py`'s own and does not mention the export. `all_of_type` is false in every run, because `policy_shift.py` expects one type for all seven; `all_of_role_type` is the runner's own check.
 - **The first run's snapshot cut the type names.** `pidin -f a_n` prints 16 characters of a type, so `roles-smoke-20261207t163740z` recorded `lwfc_cell_door_f`, `lwfc_cell_lift_w` and `lwfc_cell_convey` and counted 4 of 7. Its `policy.json` keeps that problem. From the second run on the snapshot asks for a 32-character column.
-- **Root only.** The services ran as root with locked abilities. The `-U` path fails on this guest for another reason ([results/lwfc-nonroot](../lwfc-nonroot/README.md)).
+- **Root only.** The services ran as root with locked abilities. The `-U` path fails on this guest for another reason ([results/lwfc-nonroot](../lwfc-nonroot/README.md)). That is the registered build; the next build runs off root, though not together with typed spawn ([results/lwfc-next](../lwfc-next/README.md#off-root)).
 - **One guest, one day, development pilots.** The timing figures are those of a VirtualBox guest whose timers are irregular ([results/rt-latency](../rt-latency/dev-guest-20261207/README.md)). Nothing here changes a registered result.
 
 ## Files

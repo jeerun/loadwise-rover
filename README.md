@@ -20,7 +20,7 @@ Automated vehicles in factories share aisles, doors and lifts with each other an
 | **Message passing** (`MsgSend`/`MsgReceive`, named channels) | The gateway asks traffic and the cells for decisions; `TimerTimeout` bounds every wait so a hung server can't block the gateway. |
 | **Timers and priorities** | Traffic runs a 50 ms timer and the cells 20 ms. All use `SCHED_RR`, ranked by how safety-critical they are: supervisor 30, traffic 22, door and lift 20, conveyor 18, network gateway 15. |
 | **Resource manager** | `/dev/lwfc` exposes fleet status and an operator control file (`ESTOP`, `RESUME`). |
-| **Security policy** (`secpolpush`, `on -T`) | In a separate demonstration, all seven processes ran as one security type, and a process without a connect rule was refused. In a second one, a branch build spawned each process into its own type, and only the gateway's type could reach the network stack. |
+| **Security policy** (`secpolpush`, `on -T`) | In a separate demonstration, all seven processes ran as one security type, and a process without a connect rule was refused. In a second one, each process ran in its own type: only the gateway's type could reach the network stack, and the kernel refused all 19 channel connections that the policy has no rule for. |
 | **Write-ahead journal** | A respawned traffic manager recovers its state; every journal replays bit for bit on the host. |
 
 ## Architecture
@@ -69,15 +69,18 @@ Across batch 2, 201,073 journal lines replayed with 0 mismatches. On the guest, 
 - **No hardware.** Everything runs in simulation, and QNX runs in a VirtualBox virtual machine.
 - **Timing is not hard real time.** The VM shares the host CPU with the simulator. In 3 of the 18 registered runs, all three cells lost timer ticks together while their own work stayed under 3 ms, which points to the whole guest pausing rather than LWFC code ([analysis and how to confirm it](docs/CELL_TIMER_INVESTIGATION.md)). [`bench/rt_latency`](bench/rt_latency/README.md), run on a second guest, found the cause in the virtual machine: its timer wake-ups are tens of milliseconds late even when it is idle and stop while a guest CPU is busy, while `MsgSend` keeps a round trip of 1–2 µs. VirtualBox ran that guest without VT-x ([records](results/rt-latency/dev-guest-20261207/README.md)).
 - **The web demos are replays**, not live control.
-- **Root.** The services ran as root with locked abilities. The first guest run without root failed: the services dropped root and then refused each other ([records](results/lwfc-nonroot/README.md)).
+- **Root.** The services ran as root with locked abilities. The first guest run without root failed: the services dropped root and then refused each other ([records](results/lwfc-nonroot/README.md)). A later build runs them as an ordinary user, on a second guest only (below).
 
 ## After the registered study (demonstrations, not registered)
 
-Development pilots of December 7 on a second QNX guest. They change no registered result.
+Development pilots of December 7 on a second QNX guest. They change no registered result. The changed sources are kept beside the registered ones as [the next build](runtime/lwfc/next/README.md), so the registered sources stay byte for byte what the 18 runs used.
 
-- **One security type per process.** A branch build of `lwfc_super` spawned its six children into their own types under a pushed policy. A smoke shift, a 600 s shift and the traffic-kill case passed the checker, and `ifconfig` found an interface under the gateway's type only. [Records](results/lwfc-typed-spawn/README.md)
-- **Gateway handling time.** The same build measures each request on the guest from receipt to reply: a median of 118–156 µs and a p99 of 0.6–1.0 ms in six runs. [Figures](results/lwfc-typed-spawn/README.md#gateway-handling-time-on-the-guest)
-- **What failed.** The run without root (above), and the first run of the latency benchmark, which left the guest unreachable until it was reset. Both are kept.
+- **Off root.** With one more ability kept after the drop, the six services ran as user 100: a 600 s shift finished 12 of 12 orders, the traffic-kill case passed, and `pidin` listed every service as user 100 and only `lwfc_super` as root. [Records](results/lwfc-next/README.md#off-root)
+- **One security type per process.** `lwfc_super` spawned its six children into their own types under a pushed policy, first as a build of a teammate's branch and then as the next build. A smoke shift, a 600 s shift and the traffic-kill case passed the checker each time, and `ifconfig` found an interface under the gateway's type only. [Records of the branch build](results/lwfc-typed-spawn/README.md) · [of the next build](results/lwfc-next/README.md#one-type-per-process)
+- **The policy's channel rules, tested by breaking them.** A probe started under each of the seven types connected to exactly the 9 servers the policy names; the kernel refused the other 19 connections with `EPERM`. [Records](results/lwfc-next/README.md#the-channel-rules-tested-by-breaking-them)
+- **Gateway handling time.** The gateway measures each request on the guest from receipt to reply: a median of 108–162 µs and a p99 of 0.5–1.0 ms in sixteen runs of the two builds. [Branch build](results/lwfc-typed-spawn/README.md#gateway-handling-time-on-the-guest) · [next build](results/lwfc-next/README.md#gateway-handling-time-on-the-guest)
+- **What failed.** The first run without root (above), and the first run of the latency benchmark, which left the guest unreachable until it was reset. Both are kept.
+- **Not combined yet.** The off-root runs had no policy, and the runs under the policy ran as root.
 
 ## Try it
 
