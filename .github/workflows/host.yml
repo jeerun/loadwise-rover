@@ -469,6 +469,16 @@ jobs:
           python runtime/lwfc/check_policy_shifts.py --check
           python runtime/lwfc/check_policy_shifts.py --recheck --negative --host-build build/lwfc-host-8a62ad5
           python -m unittest discover -s tests -p test_lwfc_policy_shifts.py -v
+      - name: Check the guest demonstrations of December 7 (rt_latency, the failed -U pilot, typed spawn; not registered; no guest)
+        run: |
+          # results/rt-latency/dev-guest-20261207, results/lwfc-nonroot and results/lwfc-typed-spawn hold measurements and
+          # development pilots of the policy development guest. The check binds every file to its SHA256SUMS, the READMEs'
+          # tables to the records, each pilot to its build receipt, type snapshot and policy id, and rejects 15 tampered
+          # in-memory copies. It does not replay the journals again: each run's check.json is the one written at run time.
+          # check_nonroot.py must reject the registered root run and the kept pilot whose services refused each other.
+          python -m scripts.check_qnx_demonstrations --negative
+          python runtime/lwfc/check_nonroot.py --negative
+          python bench/rt_latency/report.py --check results/rt-latency/dev-guest-20261207 > /dev/null
       - name: Check the LWFC film record that the edit's --check leaves out (host only; no ffmpeg, no guest)
         run: |
           # results/lwfc/film: the traffic-kill run's film-source page against source/pages.json and the take receipts,

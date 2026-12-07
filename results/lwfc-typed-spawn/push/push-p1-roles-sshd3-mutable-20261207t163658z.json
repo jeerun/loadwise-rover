@@ -1,0 +1,101 @@
+{
+ "schema": "loadwise-lwfc-policy-push/1",
+ "label": "demonstration, not registered",
+ "purpose": "development guest loadwise-lwfc-dev for a demonstration of a kernel-enforced QNX security policy for the LWFC processes; not registered evidence",
+ "hostname": "loadwise-lwfc-dev",
+ "started_utc": "2026-12-07T16:37:07Z",
+ "finished_utc": "2026-12-07T16:37:08Z",
+ "clock": "started_utc/finished_utc: host UTC wall clock; sent_ns/done_ns: host monotonic ns of this process after the first step (time.monotonic_ns); no guest or plant time is recorded",
+ "policy": {
+  "file": "p1-roles-sshd3-mutable.bin",
+  "bytes": 1920,
+  "sha256": "645adfce3c2a89e5f8c22cd895f4e3fce57f2cbb836d6fefcf56188421f9e6ce",
+  "policy_id": "0x6640a49b",
+  "immutable": false,
+  "declared_mutable": true,
+  "remote": "/tmp/p1-roles-sshd3-mutable.bin",
+  "roundtrip_sha256": "645adfce3c2a89e5f8c22cd895f4e3fce57f2cbb836d6fefcf56188421f9e6ce"
+ },
+ "image": {
+  "prepared_sha256": "a42c235e344f7887c652ee62a95ec70b8bc4accdb548ad2d06a8d463fff7eda0",
+  "build_receipt_sha256": "7a1d5a5a461270a968dd6089b72cdadefcc5d5bef76766deb817fe8f6cc680c0",
+  "autostart": false
+ },
+ "steps": [
+  {
+   "step": "identity",
+   "via": "ssh",
+   "command": "uname -s && uname -r && uname -m && uname -n",
+   "sent_ns": 1439700,
+   "exit": 0,
+   "output": "QNX\n8.0.0\nx86pc\nloadwise-lwfc-dev",
+   "done_ns": 233618200
+  },
+  {
+   "step": "copy",
+   "via": "scp",
+   "command": "p1-roles-sshd3-mutable.bin -> /tmp/p1-roles-sshd3-mutable.bin",
+   "sent_ns": 234301700,
+   "exit": 0,
+   "done_ns": 428400500
+  },
+  {
+   "step": "read back",
+   "via": "scp",
+   "command": "/tmp/p1-roles-sshd3-mutable.bin -> host",
+   "sent_ns": 429146500,
+   "exit": 0,
+   "equal": true,
+   "done_ns": 620672000
+  },
+  {
+   "step": "policy before",
+   "via": "ssh",
+   "command": "secpol -Q",
+   "sent_ns": 621277500,
+   "exit": 0,
+   "output": "policy id:0",
+   "done_ns": 789384900,
+   "policy_id": "0x00000000",
+   "immutable": false
+  },
+  {
+   "step": "link",
+   "via": "ssh",
+   "command": "ln -sPf /tmp/p1-roles-sshd3-mutable.bin /proc/boot/secpol.bin",
+   "sent_ns": 790224800,
+   "exit": 0,
+   "output": "",
+   "done_ns": 912534500
+  },
+  {
+   "step": "push",
+   "via": "ssh",
+   "command": "secpolpush",
+   "sent_ns": 913310100,
+   "exit": 0,
+   "output": "",
+   "done_ns": 1084799300
+  },
+  {
+   "step": "policy after",
+   "via": "ssh",
+   "command": "secpol -Q",
+   "sent_ns": 1085616200,
+   "exit": 0,
+   "output": "policy id:6640a49b",
+   "done_ns": 1208650000,
+   "policy_id": "0x6640a49b",
+   "immutable": false
+  }
+ ],
+ "result": {
+  "outcome": "pushed",
+  "policy_id": "0x6640a49b",
+  "expected_policy_id": "0x6640a49b",
+  "matches_file": true,
+  "immutable": false,
+  "matches_declaration": true,
+  "in_force_before": false
+ }
+}

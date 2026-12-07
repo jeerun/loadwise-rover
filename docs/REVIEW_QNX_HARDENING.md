@@ -15,6 +15,24 @@ The integration session reviewed the branch at `e5e3170` on the owner's workstat
   All five pass on main with changes 1, 2, 4 and 6. Changes 3 and 5 can land once the changed programs have run on a guest and the pages and tests that cite the registered sources link a kept copy of them, so that the tree may move on.
 - **Cross-build of changes 3 and 5:** with the SDP's `q++`, `python runtime/lwfc/build_lwfc.py --qnx-target gcc_ntox86_64` compiles and links all five programs without a warning. `-lsecpol` resolves, and `secpol/secpol.h` declares `secpol_posix_spawnattr_settypeid(secpol_file_t*, posix_spawnattr_t*, const char*, uint32_t)` as the call assumes. `lwfc_traffic`, `lwfc_cell` and `lwfc_statusd` come out byte for byte as the registered ELFs; only `lwfc_super` (`e55ad37b…`) and `lwfc_gw` (`897c27c7…`) differ. `bench/rt_latency/rt_latency.cpp` also builds with `q++` without a warning. These are builds, not runs: nothing of the branch had run on a guest at the time of this review.
 
+## Guest runs of December 7 (demonstrations, not registered)
+
+After the review, the integration session ran the branch's work on the policy development guest `loadwise-lwfc-dev`, as the single owner of that guest session. Everything below is a development pilot or a measurement of that guest, not registered evidence, and none of it touched the guest of the registered runs.
+
+| # | Change | What ran | Result |
+| --- | --- | --- | --- |
+| 2 | `bench/rt_latency` | The matrix with the host idle and with every host processor busy | On the first attempt the guest stopped answering when the load threads started, and had to be powered off. The benchmark now bounds each part by `--seconds` and its load threads stop by themselves. Result: this guest's timer wake-ups are 37–43 ms late at p99 with no load at all, and stop while a guest CPU is busy; `MsgSend` keeps a median of 1.0–1.8 µs. VirtualBox runs the guest without VT-x. [Records](../results/rt-latency/dev-guest-20261207/README.md) |
+| 3 | `LATENCY` line of `lwfc_gw` | A smoke shift and a 600 s shift-a with the branch build, and four more runs under the per-role policy | All six pass `check_lwfc.py`, which ignores the new line. VOBS → VCMD on the guest: median 118–156 µs, p99 640–1,048 µs, maximum 2.1–5.5 ms over 1,505–30,005 answered requests per run. [Records](../results/lwfc-typed-spawn/README.md#gateway-handling-time-on-the-guest) |
+| 4 | Non-root run and `check_nonroot.py` | One smoke shift with the registered ELFs and `-U 100` | **Failed.** Every service dropped root, and then no client could read its server's parent from `/proc/<pid>/ctl`, so each refused the other (errno 13) and the plant got no decision. `check_nonroot.py` passed that run; it now also requires that no client refused a server and that `check.json` says PASS. `-U 100:100` is refused by `run_shift.py` (no `:` in `--super-args`); `-U 100` works. [Records](../results/lwfc-nonroot/README.md) |
+| 5 | Typed spawn and `lwfc-roles.secpol` | The policy compiled with `secpolcompile` (for the first time) and pushed; two smoke shifts, a 600 s shift-a and the traffic-kill case with `LWFC_TYPED_SPAWN=1` under `on -T lwfc_super_t` | All four pass. Each of the seven processes is of its own role type, `lwfc_traffic` was respawned into its type after the kill, and `ifconfig lo0` finds an interface under `lwfc_gw_t` only. `pidin -f a_n` cuts type names at 16 characters, which made the first snapshot count 4 of 7. [Records](../results/lwfc-typed-spawn/README.md) |
+| 6 | Timer analysis | The `rt_latency` runs above | The working hypothesis changes in one point: host load is not the driver; the guest's timer delivery is. [Investigation](CELL_TIMER_INVESTIGATION.md#measured-on-december-7-the-virtual-machines-timers-demonstration-not-registered) |
+
+What is still open:
+
+- **Changes 3 and 5 are still not on main.** They work on a guest, and the five checks that bind the tree to the registered build still fail with them. Landing them needs a kept copy of the registered build's sources that the Factory Control page, the policy test and the film record link in place of the tree.
+- **A fix for `-U`** changes `include/lwfc/qnx/qnx.hpp`, a source of the registered build, and waits for the same step.
+- **Not done:** a kernel trace during a shift (`tracelogger`), a run with VT-x available to VirtualBox, a run on hardware, and a test that breaks a channel or path rule of the per-role policy on purpose.
+
 ## Changes
 
 | # | Change | Files | Checked on the host |

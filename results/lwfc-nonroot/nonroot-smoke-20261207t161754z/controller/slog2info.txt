@@ -1,0 +1,106 @@
+Dec 07 16:17:56.124                   lwfc.2457629                super*     0  lwfc_super 2457629 supervises run nonroot-smoke-20261207t161754z (RR30)
+Dec 07 16:17:56.125                   lwfc.2457629                super      0  spawned lwfc_traffic as pid 2465822 at SCHED_RR 22 (attempt 1)
+Dec 07 16:17:56.127                   lwfc.2457629                super      0  spawned lwfc_cell.door_f as pid 2465823 at SCHED_RR 20 (attempt 1)
+Dec 07 16:17:56.128                   lwfc.2457629                super      0  spawned lwfc_cell.lift_w as pid 2465824 at SCHED_RR 20 (attempt 1)
+Dec 07 16:17:56.132                   lwfc.2465823               door_f*     0  process 2465823 continues as user 100 with its abilities locked
+Dec 07 16:17:56.132                   lwfc.2465823               door_f      0  lwfc_cell.door_f 2465823 ready (RR20), 20 ms period
+Dec 07 16:17:56.132                   lwfc.2465824               lift_w*     0  process 2465824 continues as user 100 with its abilities locked
+Dec 07 16:17:56.132                   lwfc.2465824               lift_w      0  lwfc_cell.lift_w 2465824 ready (RR20), 20 ms period
+Dec 07 16:17:56.137                   lwfc.2465822              traffic*     0  process 2465822 continues as user 100 with its abilities locked
+Dec 07 16:17:56.137                   lwfc.2465822              traffic      0  lwfc_traffic 2465822 ready (RR22): 0 journal lines recovered, incarnation 1
+Dec 07 16:17:56.137                   lwfc.2457629                super      0  spawned lwfc_cell.conveyor_b as pid 2465825 at SCHED_RR 18 (attempt 1)
+Dec 07 16:17:56.139                   lwfc.2457629                super      0  spawned lwfc_gw as pid 2465826 at SCHED_RR 15 (attempt 1)
+Dec 07 16:17:56.140                   lwfc.2465825           conveyor_b*     0  process 2465825 continues as user 100 with its abilities locked
+Dec 07 16:17:56.140                   lwfc.2465825           conveyor_b      0  lwfc_cell.conveyor_b 2465825 ready (RR18), 20 ms period
+Dec 07 16:17:56.141                   lwfc.2457629                super      0  spawned lwfc_statusd as pid 2465827 at SCHED_RR 10 (attempt 1)
+Dec 07 16:17:56.141                   lwfc.2465822              traffic      0  devctl 0x318 from pid 2457629 answered ENOSYS
+Dec 07 16:17:56.141                   lwfc.2465822              traffic      0  refused a system message: type 0x106, 16 bytes from pid 2457629 (1 refused so far)
+Dec 07 16:17:56.141                   lwfc.2465826                   gw*     0  process 2465826 continues as user 100 with its abilities locked
+Dec 07 16:17:56.141                   lwfc.2465826                   gw      0  lwfc_gw 2465826 ready (RR15) on UDP port 47210, uid 100
+Dec 07 16:17:56.144                   lwfc.2465827              statusd*     0  process 2465827 continues as user 100 with its abilities locked
+Dec 07 16:17:56.144                   lwfc.2465827              statusd      0  lwfc_statusd 2465827 serves /dev/lwfc as user 100
+Dec 07 16:17:56.153                   lwfc.2465823               door_f      0  refused the server behind lwfc_traffic: pid 2465822, parent -1 (trusted: pid 0, parent 2457629); 1 so far
+Dec 07 16:17:56.153                   lwfc.2465824               lift_w      0  refused the server behind lwfc_traffic: pid 2465822, parent -1 (trusted: pid 0, parent 2457629); 1 so far
+Dec 07 16:17:56.161                   lwfc.2465825           conveyor_b      0  refused the server behind lwfc_traffic: pid 2465822, parent -1 (trusted: pid 0, parent 2457629); 1 so far
+Dec 07 16:17:56.255                   lwfc.2465824               lift_w      0  refused the server behind lwfc_traffic: pid 2465822, parent -1 (trusted: pid 0, parent 2457629); 2 so far
+Dec 07 16:17:56.255                   lwfc.2465823               door_f      0  refused the server behind lwfc_traffic: pid 2465822, parent -1 (trusted: pid 0, parent 2457629); 2 so far
+Dec 07 16:17:56.261                   lwfc.2465825           conveyor_b      0  refused the server behind lwfc_traffic: pid 2465822, parent -1 (trusted: pid 0, parent 2457629); 2 so far
+Dec 07 16:17:56.358                   lwfc.2465823               door_f      0  refused the server behind lwfc_traffic: pid 2465822, parent -1 (trusted: pid 0, parent 2457629); 3 so far
+Dec 07 16:17:56.358                   lwfc.2465824               lift_w      0  refused the server behind lwfc_traffic: pid 2465822, parent -1 (trusted: pid 0, parent 2457629); 3 so far
+Dec 07 16:17:56.376                   lwfc.2465827              statusd      0  refused the server behind lwfc_traffic: pid 2465822, parent -1 (trusted: pid 0, parent 2457629); 1 so far
+Dec 07 16:17:56.380                   lwfc.2465825           conveyor_b      0  refused the server behind lwfc_traffic: pid 2465822, parent -1 (trusted: pid 0, parent 2457629); 3 so far
+Dec 07 16:17:56.381                   lwfc.2465827              statusd      0  refused the server behind lwfc_traffic: pid 2465822, parent -1 (trusted: pid 0, parent 2457629); 2 so far
+Dec 07 16:17:56.385                   lwfc.2465827              statusd      0  refused the server behind lwfc_traffic: pid 2465822, parent -1 (trusted: pid 0, parent 2457629); 3 so far
+Dec 07 16:17:56.405                   lwfc.2465826                   gw      0  refused the server behind lwfc_traffic: pid 2465822, parent -1 (trusted: pid 0, parent 2457629); 1 so far
+Dec 07 16:17:56.405                   lwfc.2465826                   gw      0  lwfc_traffic did not answer (errno 13): its frames get no reply until it does
+Dec 07 16:17:56.405                   lwfc.2465826                   gw      0  refused the server behind lwfc_traffic: pid 2465822, parent -1 (trusted: pid 0, parent 2457629); 2 so far
+Dec 07 16:17:56.405                   lwfc.2465826                   gw      0  refused the server behind lwfc_traffic: pid 2465822, parent -1 (trusted: pid 0, parent 2457629); 3 so far
+Dec 07 16:17:56.405                   lwfc.2465826                   gw      0  refused the server behind lwfc_traffic: pid 2465822, parent -1 (trusted: pid 0, parent 2457629); 4 so far
+Dec 07 16:17:56.405                   lwfc.2465826                   gw      0  refused the server behind lwfc_traffic: pid 2465822, parent -1 (trusted: pid 0, parent 2457629); 5 so far
+Dec 07 16:17:56.405                   lwfc.2465826                   gw      0  refused the server behind lwfc_cell_door_f: pid 2465823, parent -1 (trusted: pid 0, parent 2457629); 1 so far
+Dec 07 16:17:56.405                   lwfc.2465826                   gw      0  lwfc_cell.door_f did not answer (errno 13): its frames get no reply until it does
+Dec 07 16:17:56.405                   lwfc.2465826                   gw      0  refused the server behind lwfc_cell_lift_w: pid 2465824, parent -1 (trusted: pid 0, parent 2457629); 1 so far
+Dec 07 16:17:56.405                   lwfc.2465826                   gw      0  lwfc_cell.lift_w did not answer (errno 13): its frames get no reply until it does
+Dec 07 16:17:56.405                   lwfc.2465826                   gw      0  refused the server behind lwfc_cell_conveyor_b: pid 2465825, parent -1 (trusted: pid 0, parent 2457629); 1 so far
+Dec 07 16:17:56.405                   lwfc.2465826                   gw      0  lwfc_cell.conveyor_b did not answer (errno 13): its frames get no reply until it does
+Dec 07 16:17:56.506                   lwfc.2465823               door_f      0  refused the server behind lwfc_traffic: pid 2465822, parent -1 (trusted: pid 0, parent 2457629); 4 so far
+Dec 07 16:17:56.506                   lwfc.2465824               lift_w      0  refused the server behind lwfc_traffic: pid 2465822, parent -1 (trusted: pid 0, parent 2457629); 4 so far
+Dec 07 16:17:56.506                   lwfc.2465825           conveyor_b      0  refused the server behind lwfc_traffic: pid 2465822, parent -1 (trusted: pid 0, parent 2457629); 4 so far
+Dec 07 16:17:56.506                   lwfc.2465826                   gw      0  refused the server behind lwfc_cell_door_f: pid 2465823, parent -1 (trusted: pid 0, parent 2457629); 2 so far
+Dec 07 16:17:56.507                   lwfc.2465826                   gw      0  refused the server behind lwfc_cell_lift_w: pid 2465824, parent -1 (trusted: pid 0, parent 2457629); 2 so far
+Dec 07 16:17:56.507                   lwfc.2465826                   gw      0  refused the server behind lwfc_cell_conveyor_b: pid 2465825, parent -1 (trusted: pid 0, parent 2457629); 2 so far
+Dec 07 16:17:56.605                   lwfc.2465826                   gw      0  refused the server behind lwfc_cell_door_f: pid 2465823, parent -1 (trusted: pid 0, parent 2457629); 3 so far
+Dec 07 16:17:56.606                   lwfc.2465826                   gw      0  refused the server behind lwfc_cell_lift_w: pid 2465824, parent -1 (trusted: pid 0, parent 2457629); 3 so far
+Dec 07 16:17:56.606                   lwfc.2465826                   gw      0  refused the server behind lwfc_cell_conveyor_b: pid 2465825, parent -1 (trusted: pid 0, parent 2457629); 3 so far
+Dec 07 16:17:56.608                   lwfc.2465823               door_f      0  refused the server behind lwfc_traffic: pid 2465822, parent -1 (trusted: pid 0, parent 2457629); 5 so far
+Dec 07 16:17:56.608                   lwfc.2465824               lift_w      0  refused the server behind lwfc_traffic: pid 2465822, parent -1 (trusted: pid 0, parent 2457629); 5 so far
+Dec 07 16:17:56.608                   lwfc.2465825           conveyor_b      0  refused the server behind lwfc_traffic: pid 2465822, parent -1 (trusted: pid 0, parent 2457629); 5 so far
+Dec 07 16:17:56.707                   lwfc.2465826                   gw      0  refused the server behind lwfc_cell_door_f: pid 2465823, parent -1 (trusted: pid 0, parent 2457629); 4 so far
+Dec 07 16:17:56.707                   lwfc.2465826                   gw      0  refused the server behind lwfc_cell_lift_w: pid 2465824, parent -1 (trusted: pid 0, parent 2457629); 4 so far
+Dec 07 16:17:56.707                   lwfc.2465826                   gw      0  refused the server behind lwfc_cell_conveyor_b: pid 2465825, parent -1 (trusted: pid 0, parent 2457629); 4 so far
+Dec 07 16:17:56.806                   lwfc.2465826                   gw      0  refused the server behind lwfc_cell_door_f: pid 2465823, parent -1 (trusted: pid 0, parent 2457629); 5 so far
+Dec 07 16:17:56.806                   lwfc.2465826                   gw      0  refused the server behind lwfc_cell_lift_w: pid 2465824, parent -1 (trusted: pid 0, parent 2457629); 5 so far
+Dec 07 16:17:56.806                   lwfc.2465826                   gw      0  refused the server behind lwfc_cell_conveyor_b: pid 2465825, parent -1 (trusted: pid 0, parent 2457629); 5 so far
+Dec 07 16:17:57.407                   lwfc.2465827              statusd      0  refused the server behind lwfc_traffic: pid 2465822, parent -1 (trusted: pid 0, parent 2457629); 4 so far
+Dec 07 16:17:57.407                   lwfc.2465827              statusd      0  /dev/lwfc/control: lwfc_traffic unavailable (errno 13) after 0 applied lines
+Dec 07 16:17:57.908                   lwfc.2465827              statusd      0  refused the server behind lwfc_traffic: pid 2465822, parent -1 (trusted: pid 0, parent 2457629); 5 so far
+Dec 07 16:17:57.908                   lwfc.2465827              statusd      0  /dev/lwfc/control: lwfc_traffic unavailable (errno 13) after 0 applied lines
+Dec 07 16:17:58.308                   lwfc.2465826                   gw      0  refused the server behind lwfc_traffic: pid 2465822, parent -1 (trusted: pid 0, parent 2457629); 101 so far
+Dec 07 16:18:00.309                   lwfc.2465826                   gw      0  refused the server behind lwfc_traffic: pid 2465822, parent -1 (trusted: pid 0, parent 2457629); 201 so far
+Dec 07 16:18:02.211                   lwfc.2465826                   gw      0  refused the server behind lwfc_traffic: pid 2465822, parent -1 (trusted: pid 0, parent 2457629); 301 so far
+Dec 07 16:18:04.213                   lwfc.2465826                   gw      0  refused the server behind lwfc_traffic: pid 2465822, parent -1 (trusted: pid 0, parent 2457629); 401 so far
+Dec 07 16:18:05.416                   lwfc.2465827              statusd      0  /dev/lwfc/control: lwfc_traffic unavailable (errno 13) after 0 applied lines
+Dec 07 16:18:06.197                   lwfc.2465826                   gw      0  refused the server behind lwfc_traffic: pid 2465822, parent -1 (trusted: pid 0, parent 2457629); 501 so far
+Dec 07 16:18:06.415                   lwfc.2465826                   gw      0  refused the server behind lwfc_cell_door_f: pid 2465823, parent -1 (trusted: pid 0, parent 2457629); 101 so far
+Dec 07 16:18:06.415                   lwfc.2465826                   gw      0  refused the server behind lwfc_cell_lift_w: pid 2465824, parent -1 (trusted: pid 0, parent 2457629); 101 so far
+Dec 07 16:18:06.415                   lwfc.2465826                   gw      0  refused the server behind lwfc_cell_conveyor_b: pid 2465825, parent -1 (trusted: pid 0, parent 2457629); 101 so far
+Dec 07 16:18:07.181                   lwfc.2465824               lift_w      0  refused the server behind lwfc_traffic: pid 2465822, parent -1 (trusted: pid 0, parent 2457629); 101 so far
+Dec 07 16:18:07.181                   lwfc.2465825           conveyor_b      0  refused the server behind lwfc_traffic: pid 2465822, parent -1 (trusted: pid 0, parent 2457629); 101 so far
+Dec 07 16:18:07.181                   lwfc.2465823               door_f      0  refused the server behind lwfc_traffic: pid 2465822, parent -1 (trusted: pid 0, parent 2457629); 101 so far
+Dec 07 16:18:07.417                   lwfc.2465827              statusd      0  /dev/lwfc/control: lwfc_traffic unavailable (errno 13) after 0 applied lines
+Dec 07 16:18:08.117                   lwfc.2465826                   gw      0  refused the server behind lwfc_traffic: pid 2465822, parent -1 (trusted: pid 0, parent 2457629); 601 so far
+Dec 07 16:18:10.120                   lwfc.2465826                   gw      0  refused the server behind lwfc_traffic: pid 2465822, parent -1 (trusted: pid 0, parent 2457629); 701 so far
+Dec 07 16:18:12.020                   lwfc.2465826                   gw      0  refused the server behind lwfc_traffic: pid 2465822, parent -1 (trusted: pid 0, parent 2457629); 801 so far
+Dec 07 16:18:14.022                   lwfc.2465826                   gw      0  refused the server behind lwfc_traffic: pid 2465822, parent -1 (trusted: pid 0, parent 2457629); 901 so far
+Dec 07 16:18:16.024                   lwfc.2465826                   gw      0  refused the server behind lwfc_traffic: pid 2465822, parent -1 (trusted: pid 0, parent 2457629); 1001 so far
+Dec 07 16:18:16.426                   lwfc.2465826                   gw      0  refused the server behind lwfc_cell_door_f: pid 2465823, parent -1 (trusted: pid 0, parent 2457629); 201 so far
+Dec 07 16:18:16.426                   lwfc.2465826                   gw      0  refused the server behind lwfc_cell_lift_w: pid 2465824, parent -1 (trusted: pid 0, parent 2457629); 201 so far
+Dec 07 16:18:16.426                   lwfc.2465826                   gw      0  refused the server behind lwfc_cell_conveyor_b: pid 2465825, parent -1 (trusted: pid 0, parent 2457629); 201 so far
+Dec 07 16:18:16.427                   lwfc.2465827              statusd      0  /dev/lwfc/control: lwfc_traffic unavailable (errno 13) after 0 applied lines
+Dec 07 16:18:17.926                   lwfc.2465826                   gw      0  refused the server behind lwfc_traffic: pid 2465822, parent -1 (trusted: pid 0, parent 2457629); 1101 so far
+Dec 07 16:18:18.215                   lwfc.2465823               door_f      0  refused the server behind lwfc_traffic: pid 2465822, parent -1 (trusted: pid 0, parent 2457629); 201 so far
+Dec 07 16:18:18.216                   lwfc.2465824               lift_w      0  refused the server behind lwfc_traffic: pid 2465822, parent -1 (trusted: pid 0, parent 2457629); 201 so far
+Dec 07 16:18:18.216                   lwfc.2465825           conveyor_b      0  refused the server behind lwfc_traffic: pid 2465822, parent -1 (trusted: pid 0, parent 2457629); 201 so far
+Dec 07 16:18:19.927                   lwfc.2465826                   gw      0  refused the server behind lwfc_traffic: pid 2465822, parent -1 (trusted: pid 0, parent 2457629); 1201 so far
+Dec 07 16:18:21.831                   lwfc.2465826                   gw      0  refused the server behind lwfc_traffic: pid 2465822, parent -1 (trusted: pid 0, parent 2457629); 1301 so far
+Dec 07 16:18:23.831                   lwfc.2465826                   gw      0  refused the server behind lwfc_traffic: pid 2465822, parent -1 (trusted: pid 0, parent 2457629); 1401 so far
+Dec 07 16:18:25.833                   lwfc.2465826                   gw      0  refused the server behind lwfc_traffic: pid 2465822, parent -1 (trusted: pid 0, parent 2457629); 1501 so far
+Dec 07 16:18:26.434                   lwfc.2465826                   gw      0  refused the server behind lwfc_cell_door_f: pid 2465823, parent -1 (trusted: pid 0, parent 2457629); 301 so far
+Dec 07 16:18:26.434                   lwfc.2465826                   gw      0  refused the server behind lwfc_cell_lift_w: pid 2465824, parent -1 (trusted: pid 0, parent 2457629); 301 so far
+Dec 07 16:18:26.434                   lwfc.2465826                   gw      0  refused the server behind lwfc_cell_conveyor_b: pid 2465825, parent -1 (trusted: pid 0, parent 2457629); 301 so far
+Dec 07 16:18:26.623                   lwfc.2465826                   gw      0  lwfc_gw 2465826 stopping after 2464 datagrams
+Dec 07 16:18:26.643                   lwfc.2465825           conveyor_b      0  lwfc_cell.conveyor_b 2465825 stopping
+Dec 07 16:18:26.665                   lwfc.2465824               lift_w      0  lwfc_cell.lift_w 2465824 stopping
+Dec 07 16:18:26.686                   lwfc.2465823               door_f      0  lwfc_cell.door_f 2465823 stopping
+Dec 07 16:18:26.759                   lwfc.2465822              traffic      0  lwfc_traffic 2465822 stopping after 612 ticks
+Dec 07 16:18:26.788                   lwfc.2457629                super      0  lwfc_super 2457629 stopped the set

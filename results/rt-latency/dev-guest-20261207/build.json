@@ -1,0 +1,23 @@
+{
+ "schema": "loadwise-rt-latency-build/1",
+ "label": "demonstration, not registered",
+ "compiler": "q++ of the QNX SDP 8.0 on the build host (Toolchain 12.2.0, gcc_ntox86_64)",
+ "command": "q++ -Vgcc_ntox86_64 -std=gnu++17 -O2 -Wall -Wextra -o build/gcc_ntox86_64/rt_latency/rt_latency bench/rt_latency/rt_latency.cpp",
+ "warnings": 0,
+ "binaries": [
+  {
+   "used_for": "first-attempt/idle-partial.ndjson",
+   "source": "bench/rt_latency/rt_latency.cpp as written on branch feat/judge-ready-qnx-hardening (commit 32f35305, on main as d01860b8)",
+   "source_sha256_lf": "b3b85e66f29fc54d0735e271bfbfcb0e50997bee24df4d1cfdb200ff31af1094",
+   "elf_sha256": "e01a02e2f8af32d08ab524857789de64a4ab19de2cae6eb749285e5150c36a2f",
+   "guest_sha256": "e01a02e2f8af32d08ab524857789de64a4ab19de2cae6eb749285e5150c36a2f"
+  },
+  {
+   "used_for": "idle.ndjson and busy.ndjson",
+   "source": "bench/rt_latency/rt_latency.cpp with --seconds bounding the wall time and load threads that stop by themselves (the commit that adds this folder)",
+   "source_sha256_lf": "84655a930ed5c0abeb450e1616648d547e83408de5a997efcbd56d3b19993cd2",
+   "elf_sha256": "e43b926a7b86725bb56dfe23d336bd3d6350703644e773c8e641f96e30d48801"
+  }
+ ],
+ "matrix_script": {"path": "bench/rt_latency/run_matrix.sh", "sha256": "975c9b373b4c0b4e2ab0c07fb62f767092eca5157f14cdc9583e2e56dfc24bd8"}
+}

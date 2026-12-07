@@ -290,6 +290,7 @@ Before this pilot, the guest's first two cold boots of the day hung at "Starting
   - The per-message guest latency from VOBS receipt to VCMD send was not measured.
   - The guest was never run alone on an idle host.
 - **Root with locked abilities.** The services ran as root with their root abilities locked (`abilities=root_locked`); the `-U` path has not been run on the guest.
+- **After registration (development pilots on another guest, 2026-12-07; not registered).** Three of the gaps above were looked at on the policy development guest, not on the guest of these runs. A build of a branch measured the gateway's handling time from VOBS receipt to the last VCMD send: a median of 118–156 µs and a p99 of 640–1,048 µs in six pilots ([records](../lwfc-typed-spawn/README.md)). A benchmark apart from LWFC ran on that guest with the host idle and busy: its timer wake-ups are late by tens of milliseconds even without load and stop while a guest CPU is busy ([records](../rt-latency/dev-guest-20261207/README.md)). The first run with `-U` failed, because the services refuse each other once they have dropped root ([records](../lwfc-nonroot/README.md)). The statements above stay as they are for the registered runs.
 
 ## Corrections pending in runtime/lwfc/README.md
 

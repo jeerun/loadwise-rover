@@ -1,0 +1,272 @@
+{
+  "schema": "loadwise-lwfc-check/1",
+  "run_id": "nonroot-smoke-20261207t161754z",
+  "mode": "qnx-guest",
+  "label": "QNX 8.0.0 guest: decisions by the deployed LWFC processes on the guest's CLOCK_MONOTONIC",
+  "verdict": "FAIL",
+  "run_status": "completed",
+  "checked_utc": "2026-12-07T16:18:27Z",
+  "shift": "shift-smoke",
+  "fault": null,
+  "counts": {
+    "door_f_crossings": 0,
+    "conveyor_b_pickups": 0,
+    "conveyor_b_drops": 0,
+    "lift_w_deliveries": 0,
+    "lift_w_raised": 0,
+    "zone_entries": 0
+  },
+  "controller_reported": {
+    "note": "reported by the controller; not used for any verdict",
+    "status_frames": 0,
+    "status_pids": [],
+    "ready_pids": [
+      2465826,
+      2465826,
+      2465826,
+      2465826,
+      2465826,
+      2465826,
+      2465826,
+      2465826,
+      2465826,
+      2465826,
+      2465826,
+      2465826,
+      2465826,
+      2465826,
+      2465826,
+      2465826,
+      2465826,
+      2465826,
+      2465826,
+      2465826,
+      2465826,
+      2465826,
+      2465826,
+      2465826,
+      2465826,
+      2465826,
+      2465826,
+      2465826,
+      2465826,
+      2465826,
+      2465826,
+      2465826,
+      2465826,
+      2465826,
+      2465826,
+      2465826,
+      2465826,
+      2465826,
+      2465826,
+      2465826,
+      2465826,
+      2465826,
+      2465826,
+      2465826,
+      2465826,
+      2465826,
+      2465826,
+      2465826,
+      2465826
+    ],
+    "last_status": null
+  },
+  "plant": {
+    "step_lateness_ms": {
+      "n": 1501,
+      "p50": 0.334,
+      "p95": 0.563,
+      "max": 0.717,
+      "quantiles": "nearest rank"
+    },
+    "host_round_trip_ms": null
+  },
+  "checks": {
+    "registration": {
+      "shift": "tests/lwfc/shift_smoke.json",
+      "shift_sha256": "690865fcb9d83448d7433b714b0a1fb393104f4db69f8525a8207f3eaf1051aa",
+      "bound_by_plan_digest": false,
+      "plan_registered_utc": "2026-12-01T12:02:11Z",
+      "purpose": "guest development pilot (not registered evidence)",
+      "ok": true,
+      "note": "not a shift bound by results/lwfc/plan.json (test or development fixture)"
+    },
+    "mapping": {
+      "ok": true,
+      "problems": [],
+      "door_f": "ef_gate",
+      "lift_w": [
+        "store",
+        "shelf_dock"
+      ],
+      "conveyor_b": "infeed"
+    },
+    "leases": {
+      "ok": true,
+      "violations": 0,
+      "examples": [],
+      "instants": 0,
+      "go_not_on_route": 0
+    },
+    "permits": {
+      "ok": true,
+      "violations": 0,
+      "examples": [],
+      "edge_entries": 0,
+      "deceleration": {
+        "ok": true,
+        "violations": 0,
+        "examples": []
+      }
+    },
+    "interlocks": {
+      "door_f": {
+        "ok": true,
+        "violations": 0,
+        "examples": []
+      },
+      "lift_w": {
+        "ok": true,
+        "violations": 0,
+        "examples": []
+      },
+      "conveyor_b": {
+        "ok": true,
+        "violations": 0,
+        "examples": []
+      },
+      "ok": true
+    },
+    "separation": {
+      "ok": true,
+      "violations": 0,
+      "examples": [],
+      "min_gap_m": 2.9542,
+      "samples_below_zero": 0,
+      "bound_m": -0.1,
+      "min_at": {
+        "t_ms": 0,
+        "pair": [
+          "CV2",
+          "FL2"
+        ]
+      },
+      "radii_m": [
+        0.7398,
+        1.306,
+        0.7224
+      ]
+    },
+    "orders": {
+      "ok": true,
+      "orders": 0,
+      "done": 0,
+      "unresolved": [],
+      "claim_source": "journal",
+      "issues": [],
+      "vehicles_used": [],
+      "detail": []
+    },
+    "operator_ops_accepted": {
+      "ok": false,
+      "accepted": 0,
+      "expected": 5,
+      "rejected": [
+        "ORDER S01 dispatch shipping case exit=1",
+        "CLOSE outbound_court exit=1",
+        "ESTOP exit=1",
+        "RESUME exit=1",
+        "OPEN outbound_court exit=1"
+      ]
+    },
+    "closure": {
+      "ok": false,
+      "violations": 0,
+      "examples": [],
+      "edge": "outbound_court",
+      "close_ms": null,
+      "open_ms": null,
+      "entries_during_run": 0
+    },
+    "estop": {
+      "ok": false,
+      "violations": 0,
+      "examples": [],
+      "estop_ms": null,
+      "estop_sent_ms": null,
+      "resume_ms": null,
+      "replies_checked": 0,
+      "anchor": "sent",
+      "fleet_at_rest_after_ms": null,
+      "fleet_at_rest_after_ack_ms": null
+    },
+    "forged": {
+      "ok": false,
+      "forged_frames": 7,
+      "replies_to_forged_seq": 0,
+      "second_replies_to_replayed_seq": 0,
+      "datagrams_on_forged_socket": 0,
+      "vcmd_after_forgery": 0
+    },
+    "expectations": {
+      "ok": false,
+      "orders_done": {
+        "ok": false,
+        "measured": 0,
+        "submitted": 0,
+        "expected": 1
+      },
+      "door_f_crossings_min": {
+        "ok": false,
+        "measured": 0,
+        "expected_min": 1
+      }
+    },
+    "journal": {
+      "ok": true,
+      "path": "controller/guest/traffic.journal.gz",
+      "lines": 618,
+      "first_bad_line": null,
+      "incarnations": 1,
+      "input_records": 612
+    },
+    "wire_vs_journal": {
+      "ok": false,
+      "compared": 0,
+      "mismatched": 0,
+      "wire_replies_without_journal_record": 0,
+      "journal_observations_without_wire_reply": 0,
+      "first_mismatch": null
+    },
+    "replay": {
+      "lines": 618,
+      "incarnations": 1,
+      "inputs": 612,
+      "compared": 618,
+      "mismatches": 0,
+      "unrecorded": 0,
+      "torn_tail": 0,
+      "result": "MATCH",
+      "exit": 0,
+      "first_mismatch": null,
+      "executable": "build/lwfc-host/lwfc_host.exe",
+      "executable_sha256": "cc3decd4b37047b45cbd936435406d117a7d776b4c76702f858ebaff43401325",
+      "ok": true,
+      "provenance": {
+        "ok": true,
+        "controller": "QNX build receipt (controller/qnx-build.json)",
+        "core_files": 10,
+        "differing": []
+      }
+    },
+    "plant_replay": {
+      "ok": true,
+      "frames_compared": 2463,
+      "log_records_compared": 2513,
+      "first_difference": null
+    }
+  },
+  "method": "Host-side frames and plant facts plus the controller journal when present; geometry recomputed from site.json and square_equipment.json; the controller's own order states and counters are never used as verdicts."
+}

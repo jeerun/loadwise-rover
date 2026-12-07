@@ -1,0 +1,168 @@
+{
+  "schema": "loadwise-lwfc-qnx-build/1",
+  "target": "gcc_ntox86_64",
+  "platform": "win32",
+  "note": "Cross-compiled with the QNX SDP 8.0 q++ on the build host; nothing was run. These ELFs become QNX evidence only after they are copied to the guest, their SHA-256 compared there and the set started by lwfc_super.",
+  "compiler": "q++",
+  "compiler_version": "Toolchain: gcc Version: 12.2.0",
+  "flags": [
+    "-Vgcc_ntox86_64",
+    "-D_QNX_SOURCE",
+    "-std=c++17",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-ffp-contract=off",
+    "-Iinclude"
+  ],
+  "libraries": {
+    "lwfc_super": [
+      "-lsecpol",
+      "-lslog2"
+    ],
+    "lwfc_traffic": [
+      "-lslog2"
+    ],
+    "lwfc_cell": [
+      "-lslog2"
+    ],
+    "lwfc_gw": [
+      "-lsocket",
+      "-lslog2"
+    ],
+    "lwfc_statusd": [
+      "-lslog2"
+    ]
+  },
+  "commands": {
+    "lwfc_super": [
+      "q++",
+      "-Vgcc_ntox86_64",
+      "-D_QNX_SOURCE",
+      "-std=c++17",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-ffp-contract=off",
+      "-Iinclude",
+      "runtime/lwfc/lwfc_super.cpp",
+      "-o",
+      "build/gcc_ntox86_64/lwfc/lwfc_super",
+      "-lsecpol",
+      "-lslog2"
+    ],
+    "lwfc_traffic": [
+      "q++",
+      "-Vgcc_ntox86_64",
+      "-D_QNX_SOURCE",
+      "-std=c++17",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-ffp-contract=off",
+      "-Iinclude",
+      "runtime/lwfc/lwfc_traffic.cpp",
+      "-o",
+      "build/gcc_ntox86_64/lwfc/lwfc_traffic",
+      "-lslog2"
+    ],
+    "lwfc_cell": [
+      "q++",
+      "-Vgcc_ntox86_64",
+      "-D_QNX_SOURCE",
+      "-std=c++17",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-ffp-contract=off",
+      "-Iinclude",
+      "runtime/lwfc/lwfc_cell.cpp",
+      "-o",
+      "build/gcc_ntox86_64/lwfc/lwfc_cell",
+      "-lslog2"
+    ],
+    "lwfc_gw": [
+      "q++",
+      "-Vgcc_ntox86_64",
+      "-D_QNX_SOURCE",
+      "-std=c++17",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-ffp-contract=off",
+      "-Iinclude",
+      "runtime/lwfc/lwfc_gw.cpp",
+      "-o",
+      "build/gcc_ntox86_64/lwfc/lwfc_gw",
+      "-lsocket",
+      "-lslog2"
+    ],
+    "lwfc_statusd": [
+      "q++",
+      "-Vgcc_ntox86_64",
+      "-D_QNX_SOURCE",
+      "-std=c++17",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-ffp-contract=off",
+      "-Iinclude",
+      "runtime/lwfc/lwfc_statusd.cpp",
+      "-o",
+      "build/gcc_ntox86_64/lwfc/lwfc_statusd",
+      "-lslog2"
+    ]
+  },
+  "warnings": 0,
+  "site_model": {
+    "path": "include/lwfc/site_model.inc",
+    "sha256_lf": "c57e5db9f664021e41de266bf465f0befde1573d39d92f10b936fcf6d0779be7",
+    "site_sha256": "3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803"
+  },
+  "source_sha256_lf": {
+    "include/lwfc/admission.hpp": "afbe97b32fd01542de89f7437ad7ef26b2c214b76931528a334edf45c8db318b",
+    "include/lwfc/cells.hpp": "3b355c39eb5d5b313d518b63ba8835725d66b7397b126a632a571cd443665fd2",
+    "include/lwfc/core.hpp": "aace42491b38b2225704af95b87da1265d21f8e563a746b1f63f2b4aacbb4148",
+    "include/lwfc/journal.hpp": "28005465607acba60347c0ba228fab666806de068f6926c8922203d1bd9a802b",
+    "include/lwfc/protocol.hpp": "95be15db3eeb7107e3449b7843f7003de9253abe3bed6977f98b4c29462ac8d2",
+    "include/lwfc/replay.hpp": "9a3b4dd407075dd3172ca333d8be61cddcc006a497c3da846ac775ed7c21fbcc",
+    "include/lwfc/site.hpp": "8fdb2575db1d285aad58c15aa25e4660b5e22863d28b61f8122c2b03809be775",
+    "include/lwfc/site_model.inc": "c57e5db9f664021e41de266bf465f0befde1573d39d92f10b936fcf6d0779be7",
+    "include/lwfc/traffic.hpp": "aeba046fcd7c0d1f985d16c500522a9eab27f4fa043953c57d23e11d343c0c35",
+    "include/lwfc/types.hpp": "b3e94dcd439d8a008765f135a437f16fd618e9317bed9cf96bc7fa1e1d493d88",
+    "include/lwfc/qnx/gateway.hpp": "88bbf95ead5fa0b1ef0535c7b163db05341d158ad672177dd290543fcea10b0a",
+    "include/lwfc/qnx/journal_file.hpp": "11e8968eda74004ffcbe0d826926d8d8d8e28a101eb9d9c0abe50c47d8864573",
+    "include/lwfc/qnx/msg.hpp": "d2c395f33898dcf71482d9492b2f2176beb999e21e7821a381a46bbb13dadc15",
+    "include/lwfc/qnx/period.hpp": "4cc85dd1ce92d11e367b400d04546025076405d6cb9a3416e2b2b49069d5c441",
+    "include/lwfc/qnx/qnx.hpp": "bbc726918471eab406bc69ad1436e49bab6da8b5526da4f9624153e2a20cdf5f",
+    "include/lwfc/qnx/services.hpp": "620f1f8bee7092bd2bd058038985c2d487fa42039269d5e3b2833b03be86489f",
+    "include/lwfc/qnx/supervision.hpp": "d454cb3ba55f64456dd1a0e4ee54157d2fee6b954a81bc3e094c3a3d43c883bb",
+    "runtime/lwfc/lwfc_super.cpp": "5cc6ce13b78e412c55f3d5550e1766c92cce3b0018b024c539d5f87fd3881026",
+    "runtime/lwfc/lwfc_traffic.cpp": "eb4fb7efd2c7e8ba51416ae54cfdae4618cf8343121d5dc31bb7e87ce686e9c0",
+    "runtime/lwfc/lwfc_cell.cpp": "ffdea446d7c5333b32213b8a1c89fe85161f32cbcfeb10c8bf1e7f4c499ac7de",
+    "runtime/lwfc/lwfc_gw.cpp": "7f4b4d47a762ddaad75c34973e8c509c855ad3cb097f3d48dcdb10ee55bcba7d",
+    "runtime/lwfc/lwfc_statusd.cpp": "a63e5b57e8fb39ca941772eeb2ce89245cb01effddfb9695b028996511c926f6",
+    "runtime/lwfc/gen_model.py": "d350457ce72e536b732d568ef8c7bdaa9ed3cd9a331e39e7aaad3ab3f7c6a9db",
+    "runtime/lwfc/build_lwfc.py": "f6df2304aae80c78cde75c20a3f84b00b223a7c59ce23cda68bf715a632aa2ca",
+    "runtime/lwfc/contract.py": "b069b4829f864d450657acdae891b8d14df6cf03e7bcacbe2ea544cbc0ed2776"
+  },
+  "elf_sha256": {
+    "lwfc_super": "e55ad37bf2a5b6894d35913da03dec54083fd1bf6b1dbedf8faa3f7b9c12ce64",
+    "lwfc_traffic": "57f3b89df83678ae64e67b6a22c487095ea69c428a4166604bfe4976766af97f",
+    "lwfc_cell": "f5438faadb50090a2a5383dc42f44dfb45d75d7a0fd85ac5d36f035ca52788b9",
+    "lwfc_gw": "897c27c7458974dda4fd77d82befef01d7f4f5f94be762db565902fd9269a5d9",
+    "lwfc_statusd": "3f35cff1eaf3370d815fb7e8ebcb83d4199c088d556baa3d6bbd2e2c58befef0"
+  },
+  "elf_bytes": {
+    "lwfc_super": 59136,
+    "lwfc_traffic": 217384,
+    "lwfc_cell": 51824,
+    "lwfc_gw": 112480,
+    "lwfc_statusd": 45712
+  },
+  "guest_layout": {
+    "folder": "/tmp/lwfc-<run>/",
+    "start": "lwfc_super --run-id <run> --bin-dir /tmp/lwfc-<run> --run-dir /tmp/lwfc-<run> --port 47210 --bind <guest address>",
+    "journal": "/tmp/lwfc-<run>/traffic.journal"
+  }
+}

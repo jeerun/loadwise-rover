@@ -1,0 +1,151 @@
+{
+ "schema": "loadwise-lwfc-policy-shift/1",
+ "label": "demonstration, not registered",
+ "purpose": "development pilot under a security policy: one shift of runtime/lwfc/run_shift.py (unchanged, --pilot) on the policy development guest loadwise-lwfc-dev, with lwfc_super started under a security type; not registered evidence",
+ "started_utc": "2026-12-07T16:40:06Z",
+ "finished_utc": "2026-12-07T16:50:12Z",
+ "clocks": "host UTC wall clock of this workstation: started_utc, finished_utc and host_utc of each guest query. lwfc_super's stdout times are the guest's CLOCK_MONOTONIC in ms: the START line in pids.lines carries one as lwfc_super printed it (its third field); the other lines stay in run_shift.py's records (controller/super.ndjson, written when the run completes). No guest time is compared with a host time. No simulated time here.",
+ "guest": {
+  "hostname": "loadwise-lwfc-dev",
+  "owner_config_folder": "lwfc-policy-dev-v1",
+  "owner_config_label": "demonstration, not registered",
+  "address": "from the owner configuration (not recorded)"
+ },
+ "run": {
+  "run_id": "roles-shift-a-20261207t164005z",
+  "folder": "build/lwfc-dev/roles-shift-a-20261207t164005z",
+  "run_shift_exit": 0,
+  "run_shift_error": null,
+  "status": "completed",
+  "purpose": "guest development pilot (not registered evidence)",
+  "label": "QNX 8.0.0 guest: decisions by the deployed LWFC processes on the guest's CLOCK_MONOTONIC",
+  "sha256": "775796b4fa500581720ad8bda401d13c382a341683cf8e4ca1d6d992d0ac16df",
+  "check_verdict": "PASS",
+  "check_sha256": "3fda21434ef68fa8129fb0661c821804750a6612417a4865b46bbcccea1313c6"
+ },
+ "type": "lwfc_super_t",
+ "start_command": {
+  "run_shift": "cd /tmp/lwfc-roles-shift-a-20261207t164005z && echo LWFC_SUPER_PID $$ && exec ./lwfc_super --run-id roles-shift-a-20261207t164005z --bin-dir /tmp/lwfc-roles-shift-a-20261207t164005z --run-dir /tmp/lwfc-roles-shift-a-20261207t164005z --port 47210 --bind <guest address from the owner configuration>",
+  "sent": "cd /tmp/lwfc-roles-shift-a-20261207t164005z && echo LWFC_SUPER_PID $$ && export LWFC_TYPED_SPAWN=1 && exec on -T lwfc_super_t ./lwfc_super --run-id roles-shift-a-20261207t164005z --bin-dir /tmp/lwfc-roles-shift-a-20261207t164005z --run-dir /tmp/lwfc-roles-shift-a-20261207t164005z --port 47210 --bind <guest address from the owner configuration>",
+  "rewrites": 1,
+  "shell_streams_unchanged": 2,
+  "change": "'exec ./lwfc_super' became 'exec on -T lwfc_super_t ./lwfc_super'; nothing else that run_shift.py sent was changed"
+ },
+ "pids": {
+  "marker_pid": 8085533,
+  "start_pid": 8085533,
+  "equal": true,
+  "lines": [
+   "LWFC_SUPER_PID 8085533",
+   "LWFC1 SUPER 1576240 START lwfc_super 8085533 run=roles-shift-a-20261207t164005z,sched=RR30,priority_set=1,death_notify=1,death_errno=0,sweep_ms=100,record_inputs=1,sync=w,user=root,sigchld_default=1,stdout_nonblocking=1,port=47210,typed_spawn=1"
+  ],
+  "source": "lwfc_super's stdout as this tool read it during the run (guest.Stream, addresses redacted): the LWFC_SUPER_PID line that the guest shell printed before exec, and lwfc_super's own START line; both are in lines. run_shift.py writes that stdout to controller/super.ndjson only when the run completes (GuestController.finish()), so after a stop lines is the only copy."
+ },
+ "policy": {
+  "expected_id": "0x6640a49b",
+  "before": {
+   "when": "before the shift",
+   "command": "uname -n && secpol -Q",
+   "host_utc": "2026-12-07T16:40:06Z",
+   "exit": 0,
+   "hostname": "loadwise-lwfc-dev",
+   "hostname_matches": true,
+   "policy_line": "policy id:6640a49b",
+   "policy_id": "0x6640a49b",
+   "immutable": false
+  },
+  "after": {
+   "when": "after the shift",
+   "command": "uname -n && secpol -Q",
+   "host_utc": "2026-12-07T16:50:12Z",
+   "exit": 0,
+   "hostname": "loadwise-lwfc-dev",
+   "hostname_matches": true,
+   "policy_line": "policy id:6640a49b",
+   "policy_id": "0x6640a49b",
+   "immutable": false
+  },
+  "unchanged": true
+ },
+ "types": {
+  "command": "pidin -F \"%a %32_ %n\" | grep lwfc_",
+  "host_utc": "2026-12-07T16:40:09Z",
+  "all_ready": true,
+  "when": "after lwfc_super and its 6 children printed READY, after GuestController.prepare() and before the plant paired",
+  "exit": 0,
+  "lines": [
+   " 8085533 lwfc_super_t                     ./lwfc_super",
+   " 8097822 lwfc_traffic_t                   tmp/lwfc-roles-shift-a-20261207t164005z/lwfc_traffic",
+   " 8097823 lwfc_cell_door_f_t               tmp/lwfc-roles-shift-a-20261207t164005z/lwfc_cell",
+   " 8097824 lwfc_cell_lift_w_t               tmp/lwfc-roles-shift-a-20261207t164005z/lwfc_cell",
+   " 8097825 lwfc_cell_conveyor_b_t           tmp/lwfc-roles-shift-a-20261207t164005z/lwfc_cell",
+   " 8097826 lwfc_gw_t                        tmp/lwfc-roles-shift-a-20261207t164005z/lwfc_gw",
+   " 8097827 lwfc_statusd_t                   tmp/lwfc-roles-shift-a-20261207t164005z/lwfc_statusd"
+  ],
+  "processes": [
+   {
+    "process": "lwfc_super",
+    "pid": 8085533,
+    "type": "lwfc_super_t",
+    "expected_type": "lwfc_super_t"
+   },
+   {
+    "process": "lwfc_traffic",
+    "pid": 8097822,
+    "type": "lwfc_traffic_t",
+    "expected_type": "lwfc_traffic_t"
+   },
+   {
+    "process": "lwfc_cell.door_f",
+    "pid": 8097823,
+    "type": "lwfc_cell_door_f_t",
+    "expected_type": "lwfc_cell_door_f_t"
+   },
+   {
+    "process": "lwfc_cell.lift_w",
+    "pid": 8097824,
+    "type": "lwfc_cell_lift_w_t",
+    "expected_type": "lwfc_cell_lift_w_t"
+   },
+   {
+    "process": "lwfc_cell.conveyor_b",
+    "pid": 8097825,
+    "type": "lwfc_cell_conveyor_b_t",
+    "expected_type": "lwfc_cell_conveyor_b_t"
+   },
+   {
+    "process": "lwfc_gw",
+    "pid": 8097826,
+    "type": "lwfc_gw_t",
+    "expected_type": "lwfc_gw_t"
+   },
+   {
+    "process": "lwfc_statusd",
+    "pid": 8097827,
+    "type": "lwfc_statusd_t",
+    "expected_type": "lwfc_statusd_t"
+   }
+  ],
+  "of_type": 1,
+  "all_of_type": false,
+  "of_role_type": 7,
+  "all_of_role_type": true,
+  "distinct_types": [
+   "lwfc_cell_conveyor_b_t",
+   "lwfc_cell_door_f_t",
+   "lwfc_cell_lift_w_t",
+   "lwfc_gw_t",
+   "lwfc_statusd_t",
+   "lwfc_super_t",
+   "lwfc_traffic_t"
+  ]
+ },
+ "stopped": null,
+ "problems": [],
+ "ok": true,
+ "note": "run.json, actions.ndjson and the other files of the run folder are run_shift.py's own records, and run_shift.py does not know of the type: the super_start action in actions.ndjson shows ./lwfc_super without on -T, and run.json's controller.super_args (written only when the run completes) holds lwfc_super's argument template only. start_command.sent here is what was sent. policy.json is written after run.json and check.json, so run.json's files_sha256 does not list it; run.sha256 binds it to run.json instead.",
+ "tool": {
+  "file": "runtime/lwfc/policy_shift.py",
+  "sha256_lf": "a55498d720921c966cb63f88c891dfec523be5162ec1a2fb6aafc90d4001a066"
+ }
+}

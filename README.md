@@ -20,7 +20,7 @@ Automated vehicles in factories share aisles, doors and lifts with each other an
 | **Message passing** (`MsgSend`/`MsgReceive`, named channels) | The gateway asks traffic and the cells for decisions; `TimerTimeout` bounds every wait so a hung server can't block the gateway. |
 | **Timers and priorities** | Traffic runs a 50 ms timer and the cells 20 ms. All use `SCHED_RR`, ranked by how safety-critical they are: supervisor 30, traffic 22, door and lift 20, conveyor 18, network gateway 15. |
 | **Resource manager** | `/dev/lwfc` exposes fleet status and an operator control file (`ESTOP`, `RESUME`). |
-| **Security policy** (`secpolpush`, `on -T`) | In a separate demonstration, all seven processes ran as one security type, and a process without a connect rule was refused. |
+| **Security policy** (`secpolpush`, `on -T`) | In a separate demonstration, all seven processes ran as one security type, and a process without a connect rule was refused. In a second one, a branch build spawned each process into its own type, and only the gateway's type could reach the network stack. |
 | **Write-ahead journal** | A respawned traffic manager recovers its state; every journal replays bit for bit on the host. |
 
 ## Architecture
@@ -67,8 +67,17 @@ Across batch 2, 201,073 journal lines replayed with 0 mismatches. On the guest, 
 ## Honest limits
 
 - **No hardware.** Everything runs in simulation, and QNX runs in a VirtualBox virtual machine.
-- **Timing is not hard real time.** The VM shares the host CPU with the simulator. In 3 of the 18 registered runs, all three cells lost timer ticks together while their own work stayed under 3 ms, which points to the whole guest pausing rather than LWFC code ([analysis and how to confirm it](docs/CELL_TIMER_INVESTIGATION.md)). [`bench/rt_latency`](bench/rt_latency/README.md) separates QNX's own timer and IPC behaviour from host noise.
+- **Timing is not hard real time.** The VM shares the host CPU with the simulator. In 3 of the 18 registered runs, all three cells lost timer ticks together while their own work stayed under 3 ms, which points to the whole guest pausing rather than LWFC code ([analysis and how to confirm it](docs/CELL_TIMER_INVESTIGATION.md)). [`bench/rt_latency`](bench/rt_latency/README.md), run on a second guest, found the cause in the virtual machine: its timer wake-ups are tens of milliseconds late even when it is idle and stop while a guest CPU is busy, while `MsgSend` keeps a round trip of 1–2 µs. VirtualBox ran that guest without VT-x ([records](results/rt-latency/dev-guest-20261207/README.md)).
 - **The web demos are replays**, not live control.
+- **Root.** The services ran as root with locked abilities. The first guest run without root failed: the services dropped root and then refused each other ([records](results/lwfc-nonroot/README.md)).
+
+## After the registered study (demonstrations, not registered)
+
+Development pilots of December 7 on a second QNX guest. They change no registered result.
+
+- **One security type per process.** A branch build of `lwfc_super` spawned its six children into their own types under a pushed policy. A smoke shift, a 600 s shift and the traffic-kill case passed the checker, and `ifconfig` found an interface under the gateway's type only. [Records](results/lwfc-typed-spawn/README.md)
+- **Gateway handling time.** The same build measures each request on the guest from receipt to reply: a median of 118–156 µs and a p99 of 0.6–1.0 ms in six runs. [Figures](results/lwfc-typed-spawn/README.md#gateway-handling-time-on-the-guest)
+- **What failed.** The run without root (above), and the first run of the latency benchmark, which left the guest unreachable until it was reset. Both are kept.
 
 ## Try it
 

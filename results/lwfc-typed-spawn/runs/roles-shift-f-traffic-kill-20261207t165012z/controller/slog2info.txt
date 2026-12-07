@@ -1,0 +1,31 @@
+Dec 07 16:50:16.795                   lwfc.9224221                super*     0  lwfc_super 9224221 supervises run roles-shift-f-traffic-kill-20261207t165012z (RR30)
+Dec 07 16:50:16.796                   lwfc.9224221                super      0  spawned lwfc_traffic as pid 9236510 at SCHED_RR 22 (attempt 1)
+Dec 07 16:50:16.797                   lwfc.9224221                super      0  spawned lwfc_cell.door_f as pid 9236511 at SCHED_RR 20 (attempt 1)
+Dec 07 16:50:16.798                   lwfc.9224221                super      0  spawned lwfc_cell.lift_w as pid 9236512 at SCHED_RR 20 (attempt 1)
+Dec 07 16:50:16.808                   lwfc.9236510              traffic*     0  process 9236510 stays root with its abilities denied and locked
+Dec 07 16:50:16.808                   lwfc.9236510              traffic      0  lwfc_traffic 9236510 ready (RR22): 0 journal lines recovered, incarnation 1
+Dec 07 16:50:16.809                   lwfc.9224221                super      0  spawned lwfc_cell.conveyor_b as pid 9236513 at SCHED_RR 18 (attempt 1)
+Dec 07 16:50:16.810                   lwfc.9224221                super      0  spawned lwfc_gw as pid 9236514 at SCHED_RR 15 (attempt 1)
+Dec 07 16:50:16.812                   lwfc.9224221                super      0  spawned lwfc_statusd as pid 9236515 at SCHED_RR 10 (attempt 1)
+Dec 07 16:50:16.813                   lwfc.9236510              traffic      0  devctl 0x318 from pid 9224221 answered ENOSYS
+Dec 07 16:50:16.813                   lwfc.9236510              traffic      0  refused a system message: type 0x106, 16 bytes from pid 9224221 (1 refused so far)
+Dec 07 16:50:18.215                   lwfc.9236510              traffic      0  operator line from pid 9236515: 'ORDER F01 dispatch shipping case' -> ACCEPTED QUEUED
+Dec 07 16:50:19.216                   lwfc.9236510              traffic      0  operator line from pid 9236515: 'ORDER F02 conveyor dispatch case' -> ACCEPTED QUEUED
+Dec 07 16:50:20.215                   lwfc.9236510              traffic      0  operator line from pid 9236515: 'ORDER F03 packing shipping pallet' -> ACCEPTED QUEUED
+Dec 07 16:50:21.221                   lwfc.9236510              traffic      0  operator line from pid 9236515: 'ORDER F04 storage packing pallet' -> ACCEPTED QUEUED
+Dec 07 16:50:42.245                   lwfc.9224221                super      0  lwfc_traffic (pid 9236510) ended with signal:9 after 25448 ms
+Dec 07 16:50:42.797                   lwfc.9224221                super      0  spawned lwfc_traffic as pid 9359390 at SCHED_RR 22 (attempt 2)
+Dec 07 16:50:42.806                   lwfc.9359390              traffic*     0  process 9359390 stays root with its abilities denied and locked
+Dec 07 16:50:42.806                   lwfc.9359390              traffic      0  lwfc_traffic 9359390 ready (RR22): 2550 journal lines recovered, incarnation 2
+Dec 07 16:50:42.834                   lwfc.9359390              traffic      0  refused an unregistered sender: type 0x4c02, 72 bytes from pid 9236514 (1 refused so far)
+Dec 07 16:50:42.834                   lwfc.9359390              traffic      0  refused an unregistered sender: type 0x4c02, 72 bytes from pid 9236514 (2 refused so far)
+Dec 07 16:50:42.834                   lwfc.9359390              traffic      0  refused an unregistered sender: type 0x4c02, 72 bytes from pid 9236514 (3 refused so far)
+Dec 07 16:50:42.834                   lwfc.9359390              traffic      0  refused an unregistered sender: type 0x4c02, 72 bytes from pid 9236514 (4 refused so far)
+Dec 07 16:50:42.834                   lwfc.9359390              traffic      0  refused an unregistered sender: type 0x4c02, 72 bytes from pid 9236514 (5 refused so far)
+Dec 07 16:50:42.845                   lwfc.9359390              traffic      0  refused an unregistered sender: type 0x4c04, 200 bytes from pid 9236512 (6 refused so far)
+Dec 07 16:50:42.866                   lwfc.9359390              traffic      0  refused an unregistered sender: type 0x4c07, 160 bytes from pid 9236514 (7 refused so far)
+Dec 07 16:50:42.897                   lwfc.9359390              traffic      0  refused an unregistered sender: type 0x4c04, 200 bytes from pid 9236513 (8 refused so far)
+Dec 07 16:50:42.902                   lwfc.9359390              traffic      0  devctl 0x318 from pid 9224221 answered ENOSYS
+Dec 07 16:50:42.902                   lwfc.9359390              traffic      0  refused a system message: type 0x106, 16 bytes from pid 9224221 (9 refused so far)
+Dec 07 16:53:17.576                   lwfc.9359390              traffic      0  lwfc_traffic 9359390 stopping after 3095 ticks
+Dec 07 16:53:17.597                   lwfc.9224221                super      0  lwfc_super 9224221 stopped the set

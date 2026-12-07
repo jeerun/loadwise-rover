@@ -3,10 +3,12 @@
 // Two measurements, each reported as p50 / p99 / p99.9 / max in microseconds:
 //   timer  A periodic thread at a fixed real-time priority sleeps to absolute deadlines with
 //          clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME). Wake latency = actual wake - deadline.
+//          A wake later than its period skips the missed deadlines; --seconds bounds the wall time.
 //   ipc    (QNX only) MsgSend round trip of a small message to a server thread on its own channel,
 //          the same mechanism lwfc_gw uses to reach lwfc_traffic and the cells.
 // Optional --load N starts N busy threads at normal priority, to show whether lower-priority work
-// disturbs the real-time thread. Results go to stdout as one JSON object.
+// disturbs the real-time thread. Each part runs under its own N busy threads, which also stop by
+// themselves 5 s after --seconds (load_expired counts them). Results go to stdout as one JSON object.
 //
 // Build on QNX SDP 8.0:   q++ -Vgcc_ntox86_64 -std=gnu++17 -O2 -Wall -Wextra -o rt_latency rt_latency.cpp
 // Build on a host:        g++ -std=c++17 -O2 -Wall -Wextra -pthread -o rt_latency rt_latency.cpp   (timer only)
@@ -90,20 +92,43 @@ bool make_realtime(int priority) {
     return pthread_setschedparam(pthread_self(), SCHED_FIFO, &sp) == 0;
 }
 
-std::atomic<bool> g_stop_load{false};
+// Normal-priority CPU burners for one part of the run. They stop when the part ends, and by themselves at stop_at:
+// on a VirtualBox guest (Hyper-V backend, 2 virtual CPUs) with a burner on every virtual CPU the guest's timers stopped
+// firing, so the timer thread that would have ended the part never woke and the guest stayed unreachable until it was
+// reset. CLOCK_MONOTONIC kept advancing there, so the burners can time themselves out. expired counts those that did.
+struct Load {
+    std::vector<std::thread> threads;
+    std::atomic<bool> stop{false};
+    std::atomic<int> expired{0};
 
-void busy_load() {
-    // Normal-priority CPU burner. volatile keeps the loop from being optimized away.
-    volatile std::uint64_t x = 0;
-    while (!g_stop_load.load(std::memory_order_relaxed)) {
-        for (int i = 0; i < 100000; ++i) x = x * 6364136223846793005ULL + 1442695040888963407ULL;
+    void start(int count, std::int64_t stop_at) {
+        for (int i = 0; i < count; ++i)
+            threads.emplace_back([this, stop_at] {
+                volatile std::uint64_t x = 0;  // volatile keeps the loop from being optimized away
+                while (!stop.load(std::memory_order_relaxed)) {
+                    for (int k = 0; k < 100000; ++k) x = x * 6364136223846793005ULL + 1442695040888963407ULL;
+                    if (now_ns() >= stop_at) {
+                        expired.fetch_add(1);
+                        break;
+                    }
+                }
+            });
     }
-}
+    int finish() {
+        stop = true;
+        for (auto& t : threads) t.join();
+        return expired.load();
+    }
+};
+
+// How long the burners of a part may run past --seconds before they stop by themselves.
+const std::int64_t kLoadGraceNs = 5000000000LL;
 
 struct TimerResult {
     Summary latency;
     long overruns = 0;  // wakes later than one full period
     bool realtime = false;
+    double elapsed_s = 0;  // wall time of the timer part; --seconds bounds it
 };
 
 TimerResult run_timer(const Options& o) {
@@ -114,8 +139,12 @@ TimerResult run_timer(const Options& o) {
         const std::int64_t count = (std::int64_t(o.seconds) * 1000000) / o.period_us;
         std::vector<std::int64_t> lat;
         lat.reserve(std::size_t(count));
-        std::int64_t deadline = now_ns() + period;
-        for (std::int64_t i = 0; i < count; ++i) {
+        // --seconds bounds the wall time: late wakes skip deadlines, so a fixed number of wakes could run many
+        // times longer than asked (seen on a VirtualBox guest under load). Fewer samples are recorded instead.
+        const std::int64_t started = now_ns();
+        const std::int64_t end = started + std::int64_t(o.seconds) * 1000000000LL;
+        std::int64_t deadline = started + period;
+        for (std::int64_t i = 0; i < count && deadline < end; ++i) {
             timespec ts = to_timespec(deadline);
             while (clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, &ts, nullptr) == EINTR) {}
             std::int64_t late = now_ns() - deadline;
@@ -127,6 +156,7 @@ TimerResult run_timer(const Options& o) {
             std::int64_t t = now_ns();
             while (deadline <= t) deadline += period;
         }
+        r.elapsed_s = double(now_ns() - started) / 1e9;
         r.latency = summarize(std::move(lat));
     });
     worker.join();
@@ -181,7 +211,8 @@ IpcResult run_ipc(const Options& o) {
         std::vector<std::int64_t> rtt;
         rtt.reserve(std::size_t(o.ipc_iterations));
         Msg out{}, back{};
-        for (long i = 0; i < o.ipc_iterations; ++i) {
+        const std::int64_t end = now_ns() + std::int64_t(o.seconds) * 1000000000LL;  // --seconds bounds this part too
+        for (long i = 0; i < o.ipc_iterations && now_ns() < end; ++i) {
             out.seq = std::uint32_t(i);
             std::int64_t t0 = now_ns();
             if (MsgSend(coid, &out, sizeof out, &back, sizeof back) == -1) {
@@ -241,17 +272,22 @@ int main(int argc, char** argv) {
     Options o;
     if (!parse(argc, argv, o)) return 2;
 
-    std::vector<std::thread> load;
-    for (int i = 0; i < o.load_threads; ++i) load.emplace_back(busy_load);
-
+    // Each part has its own burners, so both are measured under the same load even if one part ends late.
+    const std::int64_t part_ns = std::int64_t(o.seconds) * 1000000000LL + kLoadGraceNs;
+    Load timer_load;
+    timer_load.start(o.load_threads, now_ns() + part_ns);
     TimerResult timer = run_timer(o);
+    const int timer_load_expired = timer_load.finish();
 #if defined(__QNX__)
     IpcResult ipc;
-    if (o.ipc_iterations > 0) ipc = run_ipc(o);
+    int ipc_load_expired = 0;
+    if (o.ipc_iterations > 0) {
+        Load ipc_load;
+        ipc_load.start(o.load_threads, now_ns() + part_ns);
+        ipc = run_ipc(o);
+        ipc_load_expired = ipc_load.finish();
+    }
 #endif
-
-    g_stop_load = true;
-    for (auto& t : load) t.join();
 
     std::printf("{\"label\":\"%s\",\"os\":\"%s\",\"cpus\":%u,", o.label.c_str(),
 #if defined(__QNX__)
@@ -267,14 +303,15 @@ int main(int argc, char** argv) {
 #endif
     std::printf("\"period_us\":%ld,\"seconds\":%ld,\"priority\":%d,\"load_threads\":%d,", o.period_us,
                 o.seconds, o.priority, o.load_threads);
-    std::printf("\"timer\":{\"realtime\":%s,\"overruns\":%ld,", timer.realtime ? "true" : "false",
-                timer.overruns);
+    // load_expired: burners that stopped by themselves because the part had not ended 5 s after --seconds.
+    std::printf("\"timer\":{\"realtime\":%s,\"elapsed_s\":%.3f,\"load_expired\":%d,\"overruns\":%ld,",
+                timer.realtime ? "true" : "false", timer.elapsed_s, timer_load_expired, timer.overruns);
     print_summary("wake_latency", timer.latency);
     std::printf("}");
 #if defined(__QNX__)
     if (o.ipc_iterations > 0) {
-        std::printf(",\"ipc\":{\"ok\":%s,\"realtime\":%s,\"error\":\"%s\",", ipc.ok ? "true" : "false",
-                    ipc.realtime ? "true" : "false", ipc.error.c_str());
+        std::printf(",\"ipc\":{\"ok\":%s,\"realtime\":%s,\"load_expired\":%d,\"error\":\"%s\",", ipc.ok ? "true" : "false",
+                    ipc.realtime ? "true" : "false", ipc_load_expired, ipc.error.c_str());
         print_summary("msgsend_round_trip", ipc.round_trip);
         std::printf("}");
     }

@@ -219,7 +219,7 @@ Start small branches from `main`. A model version or wire field change needs con
 
 For a first UI change, open **Warehouse → Floor monitor** and replay **Turn entry** at each deck height. The native trial folders supply command and pose samples, `operator_ui/lift_records.py` joins these to five camera receipts, and `operator_ui/static/floor_monitor.js` displays the selected run. After exporting the site, use `node operator_ui/check_floor_monitor.mjs <python> <browser> submission/LoadWise-Rover.html results/rover-site` to exercise the camera, floor plan, orbit, follow view and playback. [Source records](../results/platform-lift/README.md) · [Reviewer walkthrough](../submission/REVIEW.md)
 
-The UHD screening room tools and the judge console are on `main`, the canonical repository's default branch. The repository is private. Review in a separate directory. [Project repository](https://github.com/jeerun/loadwise-rover) · [Screening room and capture guide](MASTER_CAPTURE.md)
+The UHD screening room tools and the judge console are on `main`, the canonical repository's default branch. The repository is public since December 2 (*earlier text:* "The repository is private."). Review in a separate directory. [Project repository](https://github.com/jeerun/loadwise-rover) · [Screening room and capture guide](MASTER_CAPTURE.md)
 
 ```sh
 git clone --depth 1 --branch main https://github.com/jeerun/loadwise-rover.git loadwise-review
@@ -266,7 +266,7 @@ To review the compact factory scout, open `submission/Scout-Transfer.html` from 
 
 A fresh Windows checkout of the compact scout candidate rebuilt the host tools and independently checked the recordings and offline browser. The same workstation supplied the installed compiler and browser. The separate human review remains open. [Cold clone receipt](../results/onboarding/compact-scout/receipt.json) · [Checks and scope](../results/onboarding/compact-scout/README.md)
 
-For a first review use the [five-minute second-computer walkthrough](../submission/REVIEW.md). After accepting the private invitation, a teammate can download the current kit and run it offline. Code contributors clone the repository below and work on their own task branch. [Open role issues](https://github.com/jeerun/loadwise-rover/issues)
+For a first review use the [five-minute second-computer walkthrough](../submission/REVIEW.md). A teammate can download the current kit and run it offline. Code contributors clone the repository below and work on their own task branch. [Open role issues](https://github.com/jeerun/loadwise-rover/issues)
 
 To try a delivery decision from a fresh clone, open `submission/Rack-Decision.html`. To inspect loading, open `submission/Forklift-Replay.html`, select high lift and jump to pickup. These English, offline pages read the included recordings. [Pickup geometry, runs and reproduction](FORKLIFT.md)
 
