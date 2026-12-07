@@ -17,7 +17,7 @@ Three observations:
 
 1. **All three cells lose releases together.** Within each bad run the three counts differ by at most 5%. That includes `conveyor_b`, which runs at a lower priority (RR 18) than the door and lift (RR 20).
 2. **The cells' own code is not the stall.** The longest work of any cell release in these runs is 1.5–2.8 ms, against gaps of about 60 ms. No cell refused a request, and observation counts match the clean runs.
-3. **The fault case doesn't predict it.** The same case is clean in the other batch: gw-kill has 1/6/5 overruns in batch 1 and 450/431/428 in batch 2, and door-cell-kill has 414/403/410 in batch 1 and 0/0/2 in batch 2. `lwfc_traffic`'s maximum interval also rises in the bad runs (78–101 ms against about 58–66 ms).
+3. **The fault case doesn't predict it.** The same case is clean in the other batch: gw-kill has 1/6/5 overruns in batch 1 and 450/431/428 in batch 2, and door-cell-kill has 414/403/410 in batch 1 and 0/0/2 in batch 2. `lwfc_traffic`'s maximum interval also rises in the bad runs: 78–101 ms, against 58–66 ms in twelve of the other runs and 85 ms in batch-2 door-cell-kill-gate, whose cells had 39–46 overruns (the two traffic-stop runs hold the injected 2 s stop and are left out).
 
 **Working hypothesis:** the whole guest stopped running for tens of milliseconds at a time, most likely because VirtualBox descheduled the guest's virtual CPUs on the Windows host. The kernel then delivered at most one pending timer pulse per timer, so releases were lost. That fits a guest-wide stall better than any per-process cause in LWFC. It is not confirmed. The registered runs recorded host load but not hypervisor scheduling, and the guest was never run alone on an idle host.
 

@@ -2,6 +2,19 @@
 
 Nothing on this branch has run on a QNX guest yet. Every change below says what was checked on the host and what still needs the guest. `main` is untouched.
 
+## Review of December 7: what is on main
+
+The integration session reviewed the branch at `e5e3170` on the owner's workstation: host checks with CPython 3.14.5 and the pinned llvm-mingw `clang++` 23.1.6 as `g++`, cross-builds with the QNX SDP 8.0 `q++`. The two sentences above describe the branch as it was written; this section describes what landed.
+
+- **On main: changes 1, 2, 4 and 6** (three of the five commits, cherry-picked with their author): the README and `EVIDENCE.md`, `bench/rt_latency`, `check_nonroot.py`, `timer_overrun_report.py` and `docs/CELL_TIMER_INVESTIGATION.md`. `EVIDENCE.md` is the earlier README byte for byte. Every figure of the new README was found in `results/lwfc/README.md` (batch 2), its eleven local links and four public pages resolve, and the report reproduces the investigation's table from the 18 registered runs. One link elsewhere pointed into the earlier README (`docs/DEMO.md`, the launch commands) and now points into `EVIDENCE.md`.
+- **Still on the branch: changes 3 and 5** (two commits). They edit `include/lwfc/qnx/period.hpp`, `runtime/lwfc/lwfc_gw.cpp`, `runtime/lwfc/lwfc_super.cpp` and `runtime/lwfc/build_lwfc.py`, which are sources of the registered build. Five checks bind the tree's copies of those files to that build, not two. Besides the two tests named under *Expected test result* below, these failed in the review's run of the branch:
+  - `python -m operator_ui.export_factory_control --check`: "`runtime/lwfc/lwfc_super.cpp` differs from the build receipt of this registered run: link the registered build's copy, not this tree";
+  - `python -m scripts.check_lwfc_film --check`: known limit 2 of `results/lwfc/film/README.md` cites `lwfc_super.cpp` line 159, which the change moves to line 182;
+  - `python -m scripts.lwfc_public_sources --check --originals`.
+
+  All five pass on main with changes 1, 2, 4 and 6. Changes 3 and 5 can land once the changed programs have run on a guest and the pages and tests that cite the registered sources link a kept copy of them, so that the tree may move on.
+- **Cross-build of changes 3 and 5:** with the SDP's `q++`, `python runtime/lwfc/build_lwfc.py --qnx-target gcc_ntox86_64` compiles and links all five programs without a warning. `-lsecpol` resolves, and `secpol/secpol.h` declares `secpol_posix_spawnattr_settypeid(secpol_file_t*, posix_spawnattr_t*, const char*, uint32_t)` as the call assumes. `lwfc_traffic`, `lwfc_cell` and `lwfc_statusd` come out byte for byte as the registered ELFs; only `lwfc_super` (`e55ad37b…`) and `lwfc_gw` (`897c27c7…`) differ. `bench/rt_latency/rt_latency.cpp` also builds with `q++` without a warning. These are builds, not runs: nothing of the branch had run on a guest at the time of this review.
+
 ## Changes
 
 | # | Change | Files | Checked on the host |
