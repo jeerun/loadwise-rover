@@ -13,7 +13,17 @@ Run [nonroot-smoke-20261207t161754z](nonroot-smoke-20261207t161754z/), from `con
 3. **So the set made no decision.** The gateway received 2,464 frames, sent 49 and dropped 2,445. The cells counted 277–278 untrusted servers each and `lwfc_statusd` 11. The journal holds 618 lines, no order was accepted, and no vehicle moved.
 4. **The checker says FAIL**: `operator_ops_accepted`, `closure`, `estop`, `forged`, `expectations` and `wire_vs_journal` (0 wire replies to compare).
 
-The records do not say whether `open()` or `devctl()` failed in `parent_of()`, or with which error: the function returns -1 for both.
+The run's records do not say whether `open()` or `devctl()` failed in `parent_of()`, or with which error: the function returns -1 for both. A probe run afterwards on the same guest does.
+
+## The cause, from a probe
+
+[`probe/procprobe.cpp`](probe/procprobe.cpp) repeats what the services do, apart from LWFC: one process drops to user 100 and sleeps, and a second one reads the first one's parent as root and again after dropping to the same user ([transcript](probe/transcript.jsonl), no policy in force):
+
+- Every entry of the first process under `/proc/<pid>/` belongs to user 100 and has no permission bit set (`----------`), `ctl` among them.
+- As root, `open()` and `DCMD_PROC_INFO` succeed and give the parent.
+- As user 100, `open("/proc/<pid>/ctl", O_RDONLY)` fails with errno 1 (`EPERM`).
+
+So the comment above `parent_of()`, which relies on a process with the same user ID having access, does not hold on this guest: the entry gives its owner no read access. A fix has to do one of three things: keep for the dropped user the ability that lets it query another process, give `procnto` a umask that leaves the owner's read bit, or let `lwfc_super` tell each child the process IDs to trust instead of having it look up a parent. None of them was tried.
 
 ## What it means
 
@@ -44,4 +54,5 @@ python runtime/lwfc/run_shift.py --owner-config <dev guest operator-local.json> 
 | File | Content |
 | --- | --- |
 | `nonroot-smoke-20261207t161754z/` | The run folder as `run_shift.py` wrote it (`purpose` "guest development pilot (not registered evidence)") |
-| `SHA256SUMS` | SHA-256 of every file of the run folder and of this README |
+| `probe/` | The probe's source, the script that ran it and the transcript of its output; the ELF (`d8f70faa…`, built with the SDP's `q++` without a warning) is not kept |
+| `SHA256SUMS` | SHA-256 of every file here |

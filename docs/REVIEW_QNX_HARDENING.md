@@ -30,7 +30,7 @@ After the review, the integration session ran the branch's work on the policy de
 What is still open:
 
 - **Changes 3 and 5 are still not on main.** They work on a guest, and the five checks that bind the tree to the registered build still fail with them. Landing them needs a kept copy of the registered build's sources that the Factory Control page, the policy test and the film record link in place of the tree.
-- **A fix for `-U`** changes `include/lwfc/qnx/qnx.hpp`, a source of the registered build, and waits for the same step.
+- **A fix for `-U`** changes `include/lwfc/qnx/qnx.hpp`, a source of the registered build, and waits for the same step. A probe on the guest shows the cause: the `/proc/<pid>/` entries of a process that dropped root have no permission bit set, so another process of the same user gets `EPERM` from `open()` ([probe](../results/lwfc-nonroot/README.md#the-cause-from-a-probe)).
 - **Not done:** a kernel trace during a shift (`tracelogger`), a run with VT-x available to VirtualBox, a run on hardware, and a test that breaks a channel or path rule of the per-role policy on purpose.
 
 ## Changes
