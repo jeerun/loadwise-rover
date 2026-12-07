@@ -125,6 +125,64 @@ function applyPublishedMapEdits(transport) {
   return Buffer.from(html);
 }
 
+// The loader as scripts/judge_fleet_orders.py builds it from its versioned template, its start script inline.
+async function loaderFromTemplate(transport, extension) {
+  // The November archive served an earlier loader. Rebuild its recorded bytes using that template.
+  let templateFile = "operator_ui/static/fleet_orders_online.html";
+  const archivedLoader = release?.id === "archive-20261127";
+  const inlineEdits = transport.map_edits_json?.startsWith("[");
+  if (archivedLoader) templateFile = "operator_ui/static/fleet_orders_online-20261127.html";
+  else if (inlineEdits) templateFile = "operator_ui/static/fleet_orders_online-inline.html";
+  const template = (await readFile(source(templateFile), "utf8")).replaceAll("\r\n","\n");
+  if (transport.gzip_base64) assert.deepEqual(gunzipSync(Buffer.from(transport.gzip_base64,"base64")),extension);
+  const encoded = transport.gzip_base64 ? "gz." + transport.gzip_base64 : extension.toString("base64");
+  // The Fleet-Orders loader's link text (scripts/judge_fleet_orders.py ORDERS_MAP_LINK); the November 27 template has none.
+  const loader = template.replace("@BASE_SHA@", publishedBaseHash).replace("@APP_SHA@", appHash)
+    .replace("@EXTENSION@", encoded).replace("@BASE_BYTES@", String(publishedBase.length))
+    .replace("@MAP_LINK@", "Earlier edition of the factory map")
+    .replace("@MAP_EDITS@", () => transport.map_edits_json ?? transport.map_edits_base64);
+  // Current Pages packaging removes leading ASCII spaces after substituting the payload.
+  // The November archive and the earlier inline-array format predate that change.
+  const legacySpacing = archivedLoader || (release && inlineEdits);
+  return legacySpacing ? loader : loader.replace(/(^|\n) +/g, "$1");
+}
+
+// Since December 4 the stage ships the loader's start script as a file of its own, open-fleet.js, which the
+// loader pins with an integrity value (operator_ui/forklift_drive_edition.py). The stage adds text to the
+// script at two places: before document.open() (the optional driving edition) and after document.close()
+// (the optional factory scenery, scripts/judge_factory_environment.py).
+const startScriptFile = "submission/open-fleet.js";
+const startScriptTag = /<script src="open-fleet\.js" integrity="sha256-([A-Za-z0-9+/]{43}=)" crossorigin="anonymous">/;
+function startScript(loader) {
+  const opening = "<script>\n(async function openFleetOrders()";
+  const start = loader.indexOf(opening), body = start + "<script>\n".length, end = loader.indexOf("\n</script>", body);
+  assert.ok(start >= 0 && start === loader.lastIndexOf(opening) && end > body, "Expected one start script in the loader template");
+  const script = loader.slice(body, end), open = "document.open();", close = "document.close();";
+  const opened = script.indexOf(open), closed = script.indexOf(close);
+  assert.ok(opened >= 0 && opened === script.lastIndexOf(open) && closed > opened && closed === script.lastIndexOf(close),
+    "Expected one verified document write in the start script");
+  return {start, end, head: script.slice(0, opened), write: script.slice(opened, closed + close.length),
+    tail: script.slice(closed + close.length)};
+}
+// What the served start script holds beyond the template's script, at those two places.
+function startScriptAdditions(loader, served) {
+  const {head, write, tail} = startScript(loader), at = served.indexOf(write, head.length);
+  assert.ok(served.startsWith(head) && served.endsWith(tail) && at >= head.length && at === served.lastIndexOf(write)
+    && at + write.length <= served.length - tail.length, "The served start script is not the template's script with additions");
+  return {before_open: served.slice(head.length, at), after_close: served.slice(at + write.length, served.length - tail.length)};
+}
+// The served start script and the loader that pins it, rebuilt from the template and the recorded additions.
+function pinnedLoader(loader, additions) {
+  const {start, end, head, write, tail} = startScript(loader);
+  for (const text of [additions.before_open, additions.after_close])
+    assert.ok(typeof text === "string" && !text.includes("document.open();") && !text.includes("document.close();"),
+      "A start script addition must not write the document");
+  const script = Buffer.from(head + additions.before_open + write + additions.after_close + tail);
+  const pin = createHash("sha256").update(script).digest("base64");
+  return {script, loader: loader.slice(0, start) + '<script src="open-fleet.js" integrity="sha256-' + pin
+    + '" crossorigin="anonymous">' + loader.slice(end)};
+}
+
 async function captureIdentity(response, evaluate) {
   assert.ok(documentRoutes(url).includes(await evaluate("location.href")), "Compact loader lost the requested route");
   const mainResponse = await response(requestedDocument.href);
@@ -156,11 +214,22 @@ async function captureIdentity(response, evaluate) {
   const extension = payload[1] ? gunzipSync(wire) : wire;
   const assembled = Buffer.concat([signed.subarray(0,end), extension, signed.subarray(end)]);
   assert.equal(sha(assembled), deskHash, "Fetched extension and verified base do not reconstruct the offline page");
+  const packed = payload[1] ? {gzip_base64:payload[2]} : {};
+  // A loader that pins open-fleet.js: record the script Chrome received and what it adds to the template's script.
+  const pinned = html.match(startScriptTag);
+  let launcher = null;
+  if (pinned) {
+    const script = await response(new URL("open-fleet.js", url).href);
+    assert.equal(createHash("sha256").update(script.bytes).digest("base64"), pinned[1], "The loader pins another start script");
+    assert.equal(manifest.files[startScriptFile].sha256, sha(script.bytes), "Served start script differs from published manifest");
+    const template = await loaderFromTemplate({...edits, ...packed}, extension);
+    launcher = {url: script.url, sha256: sha(script.bytes), manifest_sha256: manifest.files[startScriptFile].sha256,
+      ...startScriptAdditions(template, new TextDecoder("utf-8", {fatal:true}).decode(script.bytes))};
+  }
   return {transport: "verified-extension", application_html_sha256: sha(assembled), loader: wrapper,
     requested_url: url, loader_url: mainResponse.url, baseline_url: fetched.url,
     manifest_wrapper_sha256: expected, onboard_optics_sha256: manifest.onboard_optics_sha256,
-    baseline: base, ...edits, extension_sha256: sha(extension),
-    ...(payload[1] ? {gzip_base64:payload[2]} : {})};
+    baseline: base, ...edits, extension_sha256: sha(extension), ...packed, ...(launcher ? {launcher} : {})};
 }
 
 function jpegSize(bytes) {
@@ -377,24 +446,18 @@ async function verify(record) {
       assert.equal(sha(Buffer.concat([signed.subarray(0,end),extension,signed.subarray(end)])),appHash,
         release ? "The recorded base, hooks and controls must reproduce the published map"
           : "The recorded base, hooks and controls must reproduce the entire current map");
-      // The November archive served an earlier loader. Rebuild its recorded bytes using that template.
-      let templateFile = "operator_ui/static/fleet_orders_online.html";
-      const archivedLoader = release?.id === "archive-20261127";
-      const inlineEdits = transport.map_edits_json?.startsWith("[");
-      if (archivedLoader) templateFile = "operator_ui/static/fleet_orders_online-20261127.html";
-      else if (inlineEdits) templateFile = "operator_ui/static/fleet_orders_online-inline.html";
-      const template = (await readFile(source(templateFile), "utf8")).replaceAll("\r\n","\n");
-      if (transport.gzip_base64) assert.deepEqual(gunzipSync(Buffer.from(transport.gzip_base64,"base64")),extension);
-      const encoded = transport.gzip_base64 ? "gz." + transport.gzip_base64 : extension.toString("base64");
-      // The Fleet-Orders loader's link text (scripts/judge_fleet_orders.py ORDERS_MAP_LINK); the November 27 template has none.
-      const loader = template.replace("@BASE_SHA@", publishedBaseHash).replace("@APP_SHA@", appHash)
-        .replace("@EXTENSION@", encoded).replace("@BASE_BYTES@", String(publishedBase.length))
-        .replace("@MAP_LINK@", "Earlier edition of the factory map")
-        .replace("@MAP_EDITS@", () => transport.map_edits_json ?? transport.map_edits_base64);
-      // Current Pages packaging removes leading ASCII spaces after substituting the payload.
-      // The November archive and the earlier inline-array format predate that change.
-      const legacySpacing = archivedLoader || (release && inlineEdits);
-      const servedTemplate = legacySpacing ? loader : loader.replace(/(^|\n) +/g, "$1");
+      let servedTemplate = await loaderFromTemplate(transport, extension);
+      if (transport.launcher) {
+        // The loader pins open-fleet.js. Rebuild both from the template and the additions the receipt recorded:
+        // the script must be the one Chrome received and the manifest lists, and the loader must pin exactly it.
+        const launcher = transport.launcher, rebuilt = pinnedLoader(servedTemplate, launcher);
+        assert.deepEqual(Object.keys(launcher).sort(), ["after_close","before_open","manifest_sha256","sha256","url"]);
+        assert.equal(launcher.url, new URL("open-fleet.js", transport.requested_url).href);
+        assert.equal(sha(rebuilt.script), launcher.sha256, "Start script must match its template and recorded additions");
+        assert.equal(launcher.sha256, launcher.manifest_sha256);
+        if (release) assert.equal(launcher.manifest_sha256, release.manifestFile(startScriptFile));
+        servedTemplate = rebuilt.loader;
+      }
       assert.equal(transport.loader.application_html_sha256, sha(servedTemplate), "Loader must match its versioned template");
     } else assert.equal(record.served.transport, "standalone");
   }
@@ -584,7 +647,8 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, onEve
     await cdp("Network.enable");
     // Copy each original response before Blink evicts the large base from its inspector cache.
     // Continue with the original status, headers and bytes; the application performs its own verification.
-    const watched = [requestedDocument.href, new URL("Pallet-Fleet.html", url).href].flatMap(documentRoutes);
+    const watched = [...[requestedDocument.href, new URL("Pallet-Fleet.html", url).href].flatMap(documentRoutes),
+      new URL("open-fleet.js", url).href];
     onEvent("Fetch.requestPaused", ({requestId, request, responseStatusCode}) => {
       if (responseStatusCode !== 200) {
         void cdp('Fetch.continueRequest', {requestId});
@@ -598,7 +662,7 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, onEve
     await cdp("Fetch.enable", {patterns: watched.map(urlPattern => ({urlPattern, requestStage: "Response"}))});
   }
   async function received(href) {
-    const routes = documentRoutes(href);
+    const routes = new URL(href).pathname.endsWith(".html") ? documentRoutes(href) : [href];
     const result = await until(() => routes.map(route => responses.get(route)).find(Boolean), "original network response for " + href, 15000);
     assert.ok(result.bytes, href + ": " + result.error);
     return result;

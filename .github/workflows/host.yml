@@ -159,6 +159,12 @@ jobs:
           9211cd06cae1a145fb3c6358729fd6cac4490c95
           771cd639ad1892e14f8543e05796bdc65160f06c
           c115f532db889bbde153cc4aadbb922ddbff3fa2
+      - name: Fetch the revision of every recorded release of the hosted site
+        # python -m scripts.check_public_release --history rebuilds each release's digests from its revision. A
+        # release recorded later (--add-release) names a later commit, so read the revisions from the record.
+        run: |
+          revisions=$(python3 -c "import json; print(*sorted({r['repository_revision'] for r in json.load(open('results/endurance-review/factory-square/online/release.json'))['releases']}))")
+          git fetch --no-tags --depth=1 origin $revisions
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

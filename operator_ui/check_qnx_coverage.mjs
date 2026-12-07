@@ -13,6 +13,11 @@ const [python,chrome,url,output]=process.argv.slice(2);
 const checking=python==="--check"||python==="--check-public";
 const remote=python==="--check-public"||url?.startsWith("https://");
 const page="submission/QNX-Coverage.html";
+// Two linked pages that a hosted site serves in another form than this checkout's file. The stage publishes a
+// public reading copy of the factory-control replay (scripts/lwfc_public_sources.py), and it serves the forklift
+// page as a transport: a small document that assembles the page from a payload and byte ranges of the fleet
+// map, compares its SHA-256 with the declared one and writes it into itself (scripts/judge_shared_pages.py).
+const controlPage="submission/Factory-Control.html",forkliftPage="submission/Shipping-Forklift.html";
 const target=url||pathToFileURL(resolve(page)).href;
 const pageData=await readFile(page);
 const sha=bytes=>createHash("sha256").update(bytes).digest("hex");
@@ -45,6 +50,27 @@ const labels=[["desktop",1440,900],["phone",390,844]];
 
 async function verify(r){
   assert.equal(r.schema,"loadwise-qnx-coverage-browser/1");
+  // hosted_pages: what the visit read at those two addresses and from the site's manifest. The bytes it received
+  // must be the manifest's entry, and what a transport wrote must be the application the manifest names. A
+  // registered receipt is also compared with the manifest entries of its release.
+  const hosted=r.hosted_pages??{};
+  if(r.hosted_pages!==undefined)assert.ok(remote&&Object.keys(hosted).length>0,"Only a hosted site serves a linked page in another form");
+  for(const [file,seen] of Object.entries(hosted)){
+    assert.ok([controlPage,forkliftPage].includes(file),file);
+    const transport=file===forkliftPage;
+    assert.deepEqual(Object.keys(seen).sort(),["manifest_file_sha256","served_sha256",
+      ...(transport?["manifest_application_sha256","written_application_sha256"]:[])].sort());
+    for(const digest of Object.values(seen))assert.match(digest,/^[0-9a-f]{64}$/);
+    assert.equal(seen.served_sha256,seen.manifest_file_sha256,file+": the served bytes differ from the published manifest");
+    if(transport){
+      assert.equal(seen.written_application_sha256,seen.manifest_application_sha256,file+": the written page differs from the published manifest");
+      assert.notEqual(seen.written_application_sha256,seen.served_sha256);
+    }
+    if(release){
+      assert.equal(seen.manifest_file_sha256,release.manifestFile(file));
+      if(transport)assert.equal(seen.manifest_application_sha256,release.sharedPageApplication(file));
+    }
+  }
   assert.equal(r.page_sha256,pageHash);
   assert.equal(r.fleet_sha256,fleetHash);
   if(remote){
@@ -117,6 +143,11 @@ async function verify(r){
                                       Number(pallet.native.measured_horizontal_travel_m.toFixed(3))]]);
     for(const [label] of labels)assert.deepEqual(r.views[label].shipping_forklift,
       {run_ids:selected.map(c=>c.run_id).sort(),page_sha256});
+    // Where the site served a transport, that digest is the one of the page the transport wrote. A release
+    // whose manifest lists the page as a transport cannot have a receipt that read the page whole.
+    if(hosted[forkliftPage])assert.equal(hosted[forkliftPage].written_application_sha256,page_sha256);
+    else if(release)assert.ok(!release.manifest_observed.shared_page_application_sha256?.[forkliftPage],
+      "Release "+release.id+" serves the forklift page as a transport; this receipt records none");
   }
   if(hasMatrix){
     const {cases,completed_addresses}=await sourceJSON("results/endurance-v2/shipping-pallet-matrix/report.json");
@@ -140,8 +171,12 @@ async function verify(r){
     assert.match(lwfc.sources[0],/^results\/lwfc\/shift-[a-z0-9-]+\/check\.json$/);
     measures.push(["lwfc-shift",[check.checks.orders.done,check.checks.orders.orders,check.checks.separation.min_gap_m,
       check.checks.estop.fleet_at_rest_after_ms]]);
+    // A hosted site serves the stage's public reading copy of this page; offline it is the checkout's file.
+    // Where a release's manifest lists the page, its receipt must have read exactly those bytes.
+    const controlHash=hosted[controlPage]?.served_sha256??sha(await readFile(controlPage));
+    if(release&&Object.hasOwn(release.manifest_observed.files,controlPage))assert.equal(controlHash,release.manifestFile(controlPage));
     for(const [label] of labels)assert.deepEqual(r.views[label].factory_control,{href:"Factory-Control.html#incident",run:check.run_id,paused_at_first_incident:true,
-      page_sha256:sha(await readFile("submission/Factory-Control.html"))});
+      page_sha256:controlHash});
   }
   for(const [id,expected] of measures){
     const row=r.items.find(i=>i.id===id);
@@ -189,6 +224,16 @@ if(checking){
     page_sha256:pageHash,fleet_sha256:fleetHash,images:{},views:{}};
   await withBrowser(python,chrome,async({cdp,evaluate,exceptions,info})=>{
     r.browser=info.product;
+    // Chrome keeps a transport as its document's resource, so hash the text of each document.write where it
+    // happens. document.write still receives the same text.
+    if(remote)await cdp("Page.addScriptToEvaluateOnNewDocument",{source:`{
+      const write=document.write;
+      document.write=function(...pieces){
+        (window.coverageWritten??=[]).push(crypto.subtle.digest('SHA-256',new TextEncoder().encode(pieces.join(''))).then(hash=>
+          [...new Uint8Array(hash)].map(byte=>byte.toString(16).padStart(2,'0')).join('')));
+        return Reflect.apply(write,this,pieces);
+      };
+    }`});
     for(const [label,width,height] of labels){
       const mobile=label==="phone";
       await cdp("Page.navigate",{url:"about:blank"});
@@ -205,6 +250,14 @@ if(checking){
           await cdp("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});
         }else for(const type of ["mousePressed","mouseReleased"])
           await cdp("Input.dispatchMouseEvent",{type,button:"left",clickCount:1,...xy});
+      }
+      // Record what the site served at a linked page's address, beside the manifest's entries for that address.
+      async function hostedPage(file,seen){
+        const manifest=await evaluate(`fetch(new URL('../manifest.json',location.href),{cache:'reload',credentials:'omit'}).then(r=>{if(!r.ok)throw Error('Missing public manifest');return r.json()})`);
+        const entry={...seen,manifest_file_sha256:manifest.files[file].sha256};
+        if(seen.written_application_sha256)entry.manifest_application_sha256=manifest.shared_page_application_sha256[file];
+        if(mobile)assert.deepEqual(r.hosted_pages?.[file],entry,file+" differs between the two visits");
+        else (r.hosted_pages??={})[file]=entry;
       }
       await cdp("Page.navigate",{url:new URL(fleet.split("/").at(-1),target).href});
       await until(()=>evaluate("window.squareFleetInspection?.().active"),"factory map");
@@ -275,6 +328,8 @@ if(checking){
         const bytes=opened.startsWith("file:")?await readFile(fileURLToPath(opened))
           :Buffer.from(await evaluate("fetch(location.href.split('#')[0],{cache:'no-store'}).then(r=>r.text())"),"utf8");
         const linked=await publicSquareIdentity(bytes);
+        if(remote&&linked.application_html_sha256!==sha(await readFile(controlPage)))
+          await hostedPage(controlPage,{served_sha256:linked.application_html_sha256});
         r.views[label].factory_control={href,...fc,page_sha256:linked.application_html_sha256};
       }
       if(hasShippingPick){
@@ -301,7 +356,16 @@ if(checking){
             source && JSON.parse(source.textContent).schema==='loadwise-mobile-shipping-player/2';})()`).catch(()=>false),"registered forklift trials");
         const {frameTree:{frame}}=await cdp("Page.getResourceTree");
         const doc=await cdp("Page.getResourceContent",{frameId:frame.id,url:frame.url});
-        const linked=await publicSquareIdentity(Buffer.from(doc.content,doc.base64Encoded?"base64":"utf8"));
+        const served=Buffer.from(doc.content,doc.base64Encoded?"base64":"utf8");
+        const linked=await publicSquareIdentity(served);
+        // A transport declares the page's digest in its first tag; a page served whole has no such tag.
+        const declared=served.subarray(0,512).toString("latin1").match(/^<!doctype html>\n<html lang="en" data-offline-sha256="([0-9a-f]{64})">/);
+        if(remote&&declared){
+          const written=await evaluate("Promise.all(window.coverageWritten||[])");
+          assert.deepEqual(written,[declared[1]],"The transport must write the page it declares, once");
+          await hostedPage(forkliftPage,{served_sha256:linked.application_html_sha256,written_application_sha256:written[0]});
+          linked.application_html_sha256=written[0];
+        }
         const run_ids=await evaluate(`[...new Set([...document.querySelectorAll('script[type="application/json"]')].flatMap(s=>s.textContent.match(/(?:mobile|pallet)-pick-[0-9a-f]{16}/g)||[]))].sort()`);
         r.views[label].shipping_forklift={run_ids,page_sha256:linked.application_html_sha256};
       }

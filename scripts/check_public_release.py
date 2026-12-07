@@ -41,6 +41,15 @@ PAGES = ("index.html", "submission/Fleet-Orders.html", "submission/Paired-Pickup
          "submission/QNX-Coverage.html", "submission/Twin-Mobile-Pick.html")
 APPLICATION_SOURCES = {"index.html": "operator_ui/static/factory_entry.html"}
 MANIFEST_FILES = ("index.html", "submission/Factory-Square.html", "submission/Fleet-Orders.html")
+# Entries that later editions of the site added and the online checks of such an edition read. A release records
+# each one that its manifest lists: the driving and scenery bundles and the driving application
+# (check_first_visit.mjs), the loader's start script (check_pallet_quick.mjs), and two pages that the site serves
+# in another form than the checkout's file (check_qnx_coverage.mjs): the public reading copy of the factory-control
+# replay, and the forklift page as a transport, with the page that this transport writes.
+LATER_MANIFEST_FILES = ("submission/forklift-drive.min.js", "submission/factory-environment.min.js",
+                        "submission/open-fleet.js", "submission/Factory-Control.html", "submission/Shipping-Forklift.html")
+LATER_MANIFEST_DIGESTS = ("forklift_driving_application_sha256",)
+SHARED_PAGES = ("submission/Shipping-Forklift.html",)
 # online/releases/<id>/<folder>/<receipt>, recorded with the command's recorder and checked by the command.
 RECORDERS = {
     "first-visit": ("browser.json", "node operator_ui/check_first_visit.mjs --check-public"),
@@ -105,7 +114,9 @@ def validate(record):
         need(SITE.fullmatch(release["url"]), f"release {rid}: url must be an https site, optionally with a project path")
         need(re.fullmatch(r"[0-9a-f]{40}", release["repository_revision"]), f"release {rid}: revision must be a full commit id")
         observed = release["manifest_observed"]
-        digests = [*release["applications"].values(), *observed["files"].values(), observed["fleet_orders_application_sha256"]]
+        digests = [*release["applications"].values(), *observed["files"].values(), observed["fleet_orders_application_sha256"],
+                   *(observed[key] for key in LATER_MANIFEST_DIGESTS if key in observed),
+                   *observed.get("shared_page_application_sha256", {}).values()]
         if "manifest_sha256" in release:
             digests.append(release["manifest_sha256"])
         need(all(isinstance(d, str) and HEX.fullmatch(d) for d in digests), f"release {rid}: every digest must be a SHA-256")
@@ -243,8 +254,13 @@ def add_release(release_id, url, dist):
         need(sha(application_bytes(page, at_revision(revision, source))) == applications[page],
              f"{source} differs from HEAD; record the release from the deployed commit without local changes")
     manifest = json.loads(staged_raw)
+    listed = MANIFEST_FILES + tuple(name for name in LATER_MANIFEST_FILES if name in manifest["files"])
     observed = {"fleet_orders_application_sha256": manifest["fleet_orders_application_sha256"],
-                "files": {name: manifest["files"][name]["sha256"] for name in MANIFEST_FILES}}
+                **{key: manifest[key] for key in LATER_MANIFEST_DIGESTS if key in manifest},
+                "files": {name: manifest["files"][name]["sha256"] for name in listed}}
+    shared = {page: digest for page, digest in manifest.get("shared_page_application_sha256", {}).items() if page in SHARED_PAGES}
+    if shared:
+        observed["shared_page_application_sha256"] = shared
     observed_by = {}
     for name, (receipt, command) in RECORDERS.items():
         path = folder / name / receipt

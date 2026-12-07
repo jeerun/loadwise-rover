@@ -44,6 +44,13 @@ function describe(entry, publication, current) {
       assert.ok(Object.hasOwn(entry.manifest_observed.files, page), `The manifest record of release ${entry.id} lacks ${page}`);
       return entry.manifest_observed.files[page];
     },
+    // The application digest of a page that this release serves as a transport (scripts/judge_shared_pages.py),
+    // as its manifest lists it.
+    sharedPageApplication(page) {
+      const pages = entry.manifest_observed.shared_page_application_sha256 ?? {};
+      assert.ok(Object.hasOwn(pages, page), `The manifest record of release ${entry.id} lacks the application of ${page}`);
+      return pages[page];
+    },
     // Report, without failing, whether the checkout still holds the published bytes of a page. Only the
     // release the site serves now (the last one) raises a GitHub Actions warning when it is behind.
     async drift(page) {
@@ -79,7 +86,10 @@ export async function publishedReleases() {
     }
     assert.match(entry.repository_revision, /^[0-9a-f]{40}$/);
     for (const digest of [...Object.values(entry.applications), ...Object.values(entry.manifest_observed.files),
-      entry.manifest_observed.fleet_orders_application_sha256]) assert.match(digest, hex);
+      entry.manifest_observed.fleet_orders_application_sha256,
+      ...Object.values(entry.manifest_observed.shared_page_application_sha256 ?? {})]) assert.match(digest, hex);
+    if (entry.manifest_observed.forklift_driving_application_sha256 !== undefined)
+      assert.match(entry.manifest_observed.forklift_driving_application_sha256, hex);
     if (entry.manifest_sha256 !== undefined) assert.match(entry.manifest_sha256, hex);
     assert.equal(entry.manifest_observed.fleet_orders_application_sha256, entry.applications["submission/Fleet-Orders.html"]);
     assert.equal(entry.manifest_observed.files["index.html"], entry.applications["index.html"]);

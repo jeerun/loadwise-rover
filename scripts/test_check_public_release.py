@@ -148,6 +148,54 @@ class ReleaseRecord(unittest.TestCase):
         self.assertEqual(set(added["observed_by"].values()),
                          {cpr.RECORDERS["first-visit"][1], cpr.RECORDERS["practice-visibility"][1]})
         self.assertEqual(cpr.behind(added), [])
+        # This manifest lists none of the later entries, so the release records the three first ones only.
+        self.assertEqual(added["manifest_observed"], {
+            "fleet_orders_application_sha256": self.pages["submission/Fleet-Orders.html"],
+            "files": {"index.html": self.pages["index.html"], "submission/Factory-Square.html": "a" * 64,
+                      "submission/Fleet-Orders.html": "b" * 64}})
+
+    def test_add_release_records_the_later_manifest_entries_that_the_online_checks_read(self):
+        manifest = json.loads(self.manifest)
+        manifest["files"].update({"submission/forklift-drive.min.js": {"sha256": "1" * 64},
+                                  "submission/open-fleet.js": {"sha256": "2" * 64},
+                                  "submission/Shipping-Forklift.html": {"sha256": "3" * 64},
+                                  "submission/unread.js": {"sha256": "4" * 64}})
+        manifest["forklift_driving_application_sha256"] = "5" * 64
+        manifest["shared_page_application_sha256"] = {"submission/Shipping-Forklift.html": "6" * 64,
+                                                      "submission/Shipping-F.html": "7" * 64}
+        self.manifest = json.dumps(manifest).encode()
+        for receipt in cpr.GALLERY_RECEIPTS:
+            self.write(receipt, {"staged_manifest_sha256": sha(self.manifest)})
+        (self.online / "release.json").write_text(json.dumps(self.record(self.old)), encoding="utf-8")
+        folder = self.online / "releases/pages-3"
+        dist = self.root / "build/judge-online/dist"
+        dist.mkdir(parents=True)
+        (dist / "manifest.json").write_bytes(self.manifest)
+        self.write(folder.relative_to(self.root) / cpr.VERIFICATION, {
+            "schema": "loadwise-pages-verification/1", "url": PAGES, "checked_utc": "2026-12-07T00:00:00+00:00",
+            "staged_manifest_sha256": sha(self.manifest), "served_manifest_sha256": sha(self.manifest),
+            "files": 6, "mismatches": [], "status": "PASS"})
+        self.write(folder.relative_to(self.root) / "qnx-coverage/browser.json", {"source": PAGES + "submission/QNX-Coverage.html"})
+        head = subprocess.CompletedProcess([], 0, stdout="3" * 40 + "\n")
+        with mock.patch.object(cpr.subprocess, "run", return_value=head), \
+             mock.patch.object(cpr, "at_revision", lambda revision, path: (self.root / path).read_bytes()), \
+             mock.patch("builtins.print"):
+            cpr.add_release("pages-3", PAGES, dist)
+        record = json.loads((self.online / "release.json").read_bytes())
+        added = cpr.validate(record)[1]
+        self.assertEqual(added["manifest_observed"], {
+            "fleet_orders_application_sha256": self.pages["submission/Fleet-Orders.html"],
+            "forklift_driving_application_sha256": "5" * 64,
+            "files": {"index.html": self.pages["index.html"], "submission/Factory-Square.html": "a" * 64,
+                      "submission/Fleet-Orders.html": "b" * 64, "submission/forklift-drive.min.js": "1" * 64,
+                      "submission/open-fleet.js": "2" * 64, "submission/Shipping-Forklift.html": "3" * 64},
+            "shared_page_application_sha256": {"submission/Shipping-Forklift.html": "6" * 64}})
+        for key, value in (("forklift_driving_application_sha256", "not a digest"),
+                           ("shared_page_application_sha256", {"submission/Shipping-Forklift.html": "6" * 63})):
+            record["releases"][1]["manifest_observed"][key] = value
+            with self.subTest(key), self.assertRaisesRegex(SystemExit, "every digest must be a SHA-256"):
+                cpr.validate(record)
+            record["releases"][1]["manifest_observed"][key] = added["manifest_observed"][key]
 
 
 if __name__ == "__main__":
