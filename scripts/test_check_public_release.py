@@ -41,20 +41,25 @@ class ReleaseRecord(unittest.TestCase):
                                "files": {"index.html": {"sha256": self.pages["index.html"]},
                                          "submission/Factory-Square.html": {"sha256": "a" * 64},
                                          "submission/Fleet-Orders.html": {"sha256": "b" * 64}}}).encode())
-        self.write("results/old/first-visit/browser.json", {"source": OLD + "/"})
-        self.write("results/old/practice/check.json", {"source": OLD + "/submission/Fleet-Orders.html"})
         self.old = {"id": "old-site", "url": OLD, "repository_revision": "1" * 40,
                     "applications": {page: "c" * 64 for page in cpr.PAGES},
                     "manifest_observed": {"fleet_orders_application_sha256": "c" * 64,
                                           "files": {"index.html": "c" * 64, "submission/Fleet-Orders.html": "d" * 64}},
-                    "observed_by": {"results/old/first-visit/browser.json": cpr.RECORDERS["first-visit"][1],
-                                    "results/old/practice/check.json": cpr.RECORDERS["practice-visibility"][1]}}
+                    "observed_by": self.receipts("results/old", OLD + "/")}
 
     def write(self, relative, data):
         path = self.root / relative
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(data), encoding="utf-8")
         return path
+
+    def receipts(self, folder, source):
+        """One receipt of each online check in a folder, named as the recorders name them; what a release registers."""
+        observed_by = {}
+        for name, (file, command) in cpr.RECORDERS.items():
+            self.write(f"{folder}/{name}/{file}", {"source": source})
+            observed_by[f"{folder}/{name}/{file}"] = command
+        return observed_by
 
     def stage(self, manifest):
         """The stage that both gallery receipts observed; each keeps the manifest beside it, as the recorder saves it."""
@@ -67,15 +72,14 @@ class ReleaseRecord(unittest.TestCase):
         return {"schema": cpr.SCHEMA, "releases": list(releases)}
 
     def pages_release(self, **changes):
-        receipt = "results/endurance-review/factory-square/online/releases/pages-1/first-visit/browser.json"
-        self.write(receipt, {"source": PAGES})
+        observed_by = self.receipts("results/endurance-review/factory-square/online/releases/pages-1", PAGES)
         release = {**self.old, "id": "pages-1", "url": PAGES, "applications": dict(self.pages),
                    "manifest_sha256": sha(self.manifest),
                    "manifest_observed": {"fleet_orders_application_sha256": self.pages["submission/Fleet-Orders.html"],
                                          "files": {"index.html": self.pages["index.html"],
                                                    "submission/Factory-Square.html": "a" * 64,
                                                    "submission/Fleet-Orders.html": "b" * 64}},
-                   "observed_by": {receipt: cpr.RECORDERS["first-visit"][1]}}
+                   "observed_by": observed_by}
         release.update(changes)
         return release
 
@@ -96,6 +100,48 @@ class ReleaseRecord(unittest.TestCase):
         self.write(next(iter(elsewhere["observed_by"])), {"source": "https://owner.github.io/loadwise-rover-old/"})
         with self.assertRaisesRegex(SystemExit, "another site"):
             cpr.validate(self.record(self.old, elsewhere))
+
+    def test_a_release_registers_one_receipt_for_each_online_check(self):
+        cpr.validate(self.record(self.old))
+        registered = self.old["observed_by"]
+        first, second = list(registered)[:2]
+        extra = "results/old/extra/browser.json"
+        self.write(extra, {"source": OLD + "/"})
+        for name, observed_by, problem in (
+                ("a receipt left out", {key: value for key, value in registered.items() if key != first},
+                 "it does not for first-visit$"),
+                ("another check named for a receipt", {**registered, first: "node operator_ui/check_nothing.mjs"},
+                 "it does not for first-visit$"),
+                ("two receipts of one check", {**registered, first: registered[second]},
+                 "it does not for first-visit, usability$"),
+                ("a receipt of another check", {**registered, extra: "node operator_ui/check_nothing.mjs"},
+                 "it also registers a receipt of another check$")):
+            with self.subTest(name), self.assertRaisesRegex(SystemExit, "one receipt for each of the five online checks; " + problem):
+                cpr.validate(self.record({**self.old, "observed_by": observed_by}))
+
+    def test_what_a_release_keeps_on_disk_has_its_release_in_the_record(self):
+        release = self.pages_release()
+        cpr.validate(self.record(self.old, release))
+        # A receipt in the release's folder is the one that the release registers for its check.
+        kept = next(iter(release["observed_by"]))
+        moved = "results/elsewhere/first-visit/browser.json"
+        self.write(moved, {"source": PAGES})
+        elsewhere = {moved if receipt == kept else receipt: command for receipt, command in release["observed_by"].items()}
+        second = list(release["observed_by"])[1]
+        swapped = {**release["observed_by"], kept: release["observed_by"][second], second: release["observed_by"][kept]}
+        for name, observed_by in (("registered at another path", elsewhere), ("registered for another check", swapped)):
+            with self.subTest(name), self.assertRaisesRegex(
+                    SystemExit, "its folder keeps first-visit/browser.json; the release must register it for its check$"):
+                cpr.validate(self.record(self.old, {**release, "observed_by": observed_by}))
+        # A folder under releases/ has its release.
+        with self.assertRaisesRegex(SystemExit, "no release for the folder releases/pages-1; record it with --add-release"):
+            cpr.validate(self.record(self.old))
+        # --add-release validates the record before it appends the release whose folder already exists.
+        cpr.validate(self.record(self.old), adding="pages-1")
+        # So has the inventory of the November archive.
+        (self.online / cpr.ARCHIVE_REDACTION).write_text("{}", encoding="utf-8")
+        with self.assertRaisesRegex(SystemExit, cpr.ARCHIVE_REDACTION + " is kept, and no release of the record names it$"):
+            cpr.validate(self.record(self.old, release))
 
     def test_require_current_names_every_difference(self):
         self.assertEqual(len(cpr.behind(self.old)), len(cpr.PAGES) + 1)
@@ -118,12 +164,22 @@ class ReleaseRecord(unittest.TestCase):
                 "origin_sha256": sha(OLD.encode()), "files": {name: hashes}}
         record = self.online / release["origin_redaction"]
         record.write_text(json.dumps(info), encoding="utf-8")
+        # The release record names the alias as the inventory does; neither is an archived copy.
+        (self.online / "release.json").write_text(json.dumps(self.record({"url": alias})), encoding="utf-8")
         with mock.patch.object(cpr, "at_revision", return_value=original):
             cpr.check_redacted_origin(release, compare_originals=True)
             altered = copy.replace(b'"observed": 12', b'"observed": 13')
             receipt.write_bytes(altered)
             with self.assertRaisesRegex(SystemExit, "redacted copy differs"):
                 cpr.check_redacted_origin(release)
+            # Another archived copy in the checkout, which the inventory does not list.
+            receipt.write_bytes(copy)
+            unlisted = self.write("results/endurance-review/factory-square/fleet/online/browser.json", {"source": alias + "/"})
+            with self.assertRaisesRegex(SystemExit, "inventory leaves out results/endurance-review/factory-square/fleet/online/browser.json$"):
+                cpr.check_redacted_origin(release)
+            unlisted.unlink()
+            cpr.check_redacted_origin(release)
+            receipt.write_bytes(altered)
             hashes["copy_sha256"] = sha(altered)
             record.write_text(json.dumps(info), encoding="utf-8")
             with self.assertRaisesRegex(SystemExit, "origin-only redaction"):
@@ -163,26 +219,57 @@ class ReleaseRecord(unittest.TestCase):
                 altered["manifest_sha256"] = digest
             with self.subTest(name), self.assertRaisesRegex(SystemExit, "did not pass for this site and manifest"):
                 cpr.validate(self.record(self.old, altered))
+        # A passing verification lists no mismatch, and it counts the files of the manifest it verified.
+        check = json.loads((self.online / kept).read_bytes())
+        for name, altered, message in (
+                ("no list of mismatches", {key: value for key, value in check.items() if key != "mismatches"},
+                 "did not pass for this site and manifest"),
+                ("a mismatch", {**check, "mismatches": [{"path": "index.html", "problem": "HTTP 404"}]},
+                 "did not pass for this site and manifest"),
+                ("no count of files", {key: value for key, value in check.items() if key != "files"},
+                 "counts another number of files than the 3 that the manifest"),
+                ("another count of files", {**check, "files": 4},
+                 "counts another number of files than the 3 that the manifest")):
+            self.write(self.online.relative_to(self.root) / kept, altered)
+            with self.subTest(name), self.assertRaisesRegex(SystemExit, message):
+                cpr.validate(self.record(self.old, named))
+        self.write(self.online.relative_to(self.root) / kept, check)
+        cpr.validate(self.record(self.old, named))
 
     def coverage_release(self):
-        """A release with a coverage receipt of a small index: three entries in two groups, two of them with a replay."""
+        """A release with a coverage receipt of a small index: three entries in two groups, two of them with a replay.
+        The entries cite three sources, one of them twice; a citation outside an entry is not part of the index."""
+        cited = {"results/shift/check.json": b'{"status": "PASS"}\n', "docs/NOTE.md": b"A note.\n",
+                 "results/lift/report.json": b"{}\n"}
+        for path, content in cited.items():
+            (self.root / path).parent.mkdir(parents=True, exist_ok=True)
+            (self.root / path).write_bytes(content)
+        digests = {path: sha(content) for path, content in cited.items()}
+
+        def cite(*paths):
+            return b"".join(b'<code data-source="%s" data-sha256="%s">%s</code>'
+                            % (path.encode(), digests[path].encode(), path.encode()) for path in paths)
         page = (b'<p id="coverage-count" data-items="3" data-groups="2"></p>'
                 b'<section class="coverage-group" id="control" data-group="control" aria-labelledby="heading-control">'
-                b'<article class="coverage-item" data-item="lwfc-shift" id="item-lwfc-shift"></article></section>'
+                b'<article class="coverage-item" data-item="lwfc-shift" id="item-lwfc-shift">'
+                + cite("results/shift/check.json", "docs/NOTE.md") + b'</article></section>'
                 b'<section class="coverage-group" id="handling" data-group="handling" aria-labelledby="heading-handling">'
-                b'<article class="coverage-item" data-item="twin-lifts" id="item-twin-lifts"></article>'
-                b'<article class="coverage-item" data-item="shipping-forklift" id="item-shipping-forklift"></article></section>')
+                b'<article class="coverage-item" data-item="twin-lifts" id="item-twin-lifts">' + cite("docs/NOTE.md")
+                + b'</article><article class="coverage-item" data-item="shipping-forklift" id="item-shipping-forklift">'
+                + cite("results/lift/report.json") + b'</article></section>'
+                b'<footer><code data-source="docs/OUTSIDE.md" data-sha256="' + b"9" * 64 + b'">no entry</code></footer>')
         (self.root / cpr.COVERAGE_PAGE).write_bytes(page)
         self.pages[cpr.COVERAGE_PAGE] = sha(page)
         receipt = "results/endurance-review/factory-square/online/releases/pages-1/qnx-coverage/browser.json"
         view = {**{fact: True for fact in cpr.COVERAGE_VIEW}, "factory_control": {}, "shipping_forklift": {}}
-        data = {"source": PAGES + cpr.COVERAGE_PAGE, "sources": {}, "groups": ["control", "handling"],
-                "items": [{"id": "lwfc-shift", "group": "control"}, {"id": "twin-lifts", "group": "handling"},
-                          {"id": "shipping-forklift", "group": "handling"}],
+        data = {"source": PAGES + cpr.COVERAGE_PAGE, "sources": digests, "groups": ["control", "handling"],
+                "items": [{"id": "lwfc-shift", "group": "control", "sources": ["results/shift/check.json", "docs/NOTE.md"]},
+                          {"id": "twin-lifts", "group": "handling", "sources": ["docs/NOTE.md"]},
+                          {"id": "shipping-forklift", "group": "handling", "sources": ["results/lift/report.json"]}],
                 "views": {"desktop": dict(view), "phone": dict(view)}}
+        release = self.pages_release(application_sources=dict(cpr.APPLICATION_SOURCES))
+        self.assertEqual(release["observed_by"][receipt], cpr.RECORDERS["qnx-coverage"][1])
         self.write(receipt, data)
-        release = self.pages_release(observed_by={receipt: cpr.RECORDERS["qnx-coverage"][1]},
-                                     application_sources=dict(cpr.APPLICATION_SOURCES))
         return release, receipt, data
 
     def history(self, release):
@@ -195,9 +282,20 @@ class ReleaseRecord(unittest.TestCase):
 
     def test_history_compares_the_manifest_entries_and_the_coverage_receipt_with_the_revision(self):
         release, receipt, data = self.coverage_release()
-        self.assertEqual(self.history(release), ["6 published files", "4 manifest entries", "0 cited sources",
+        self.assertEqual(self.history(release), ["6 published files", "4 manifest entries", "3 cited sources",
                                                  "the coverage index of 3 entries"])
-        no_replay, no_entry, another_group, extra = (copy.deepcopy(data) for count in range(4))
+        # The number of files that the release's Pages verification counted is compared with the manifest as well.
+        verified = {**release, "verification": "releases/pages-1/" + cpr.VERIFICATION}
+        self.write(self.online.relative_to(self.root) / verified["verification"], {"files": 3})
+        self.assertEqual(len(self.history(verified)), 4)
+        self.write(self.online.relative_to(self.root) / verified["verification"], {"files": 4})
+        with self.assertRaisesRegex(SystemExit, "counts another number of files than the 3 that the manifest"):
+            self.history(verified)
+        no_replay, no_entry, another_group, extra, no_citation, no_source = (copy.deepcopy(data) for count in range(6))
+        # A source that another entry still cites, and a source that no entry cites any longer with its digest.
+        no_citation["items"][0]["sources"].remove("docs/NOTE.md")
+        no_source["items"][0]["sources"].remove("results/shift/check.json")
+        del no_source["sources"]["results/shift/check.json"]
         del no_replay["views"]["phone"]["shipping_forklift"]
         no_entry["items"] = [item for item in data["items"] if item["id"] != "lwfc-shift"]
         for view in no_entry["views"].values():
@@ -207,12 +305,21 @@ class ReleaseRecord(unittest.TestCase):
         for name, altered, message in (("a replay left out of one view", no_replay, "do not record exactly the replays"),
                                        ("an entry and its replay left out", no_entry, "groups and entries differ"),
                                        ("an entry in another group", another_group, "groups and entries differ"),
-                                       ("a replay that the index does not link", extra, "do not record exactly the replays")):
+                                       ("a replay that the index does not link", extra, "do not record exactly the replays"),
+                                       ("a citation left out of an entry", no_citation, "do not cite exactly the sources"),
+                                       ("a source left out with its digest", no_source, "do not cite exactly the sources")):
             self.write(receipt, altered)
             with self.subTest(name), self.assertRaisesRegex(SystemExit, message):
                 self.history(release)
         self.write(receipt, data)
         page = (self.root / cpr.COVERAGE_PAGE).read_bytes()
+        # The digest a receipt records for a source is the one its page cites; a page cites a source with one digest.
+        another_digest = copy.deepcopy(data)
+        another_digest["sources"]["docs/NOTE.md"] = "8" * 64
+        with self.assertRaisesRegex(SystemExit, "do not cite exactly the sources"):
+            cpr.coverage_receipt(receipt, another_digest, page, "here")
+        with self.assertRaisesRegex(SystemExit, "cites docs/NOTE.md with two digests"):
+            cpr.coverage_index(page.replace(data["sources"]["docs/NOTE.md"].encode(), b"8" * 64, 1))
         (self.root / cpr.COVERAGE_PAGE).write_bytes(page.replace(b'data-items="3"', b'data-items="4"'))
         with self.assertRaisesRegex(SystemExit, "own count"):
             self.history({**release, "applications": {**release["applications"],
@@ -250,12 +357,16 @@ class ReleaseRecord(unittest.TestCase):
             "staged_manifest_sha256": sha(self.manifest), "served_manifest_sha256": sha(self.manifest),
             "files": 3, "mismatches": [], "status": "PASS"})
         self.write(folder.relative_to(self.root) / "first-visit/browser.json", {"source": PAGES})
-        self.write(folder.relative_to(self.root) / "practice-visibility/check.json",
-                   {"source": PAGES + "submission/Fleet-Orders.html"})
         head = subprocess.CompletedProcess([], 0, stdout="2" * 40 + "\n")
         with mock.patch.object(cpr.subprocess, "run", return_value=head), \
              mock.patch.object(cpr, "at_revision", lambda revision, path: (self.root / path).read_bytes()), \
              mock.patch("builtins.print"):
+            # A release needs a receipt of each of the five checks: with one of them it is not recorded.
+            with self.assertRaisesRegex(SystemExit, "no online receipt of practice-visibility, qnx-coverage, "
+                                                    "rack-slot-orders, usability in "):
+                cpr.add_release("pages-2", PAGES, dist)
+            self.assertEqual(json.loads((self.online / "release.json").read_bytes()), self.record(self.old))
+            self.receipts(folder.relative_to(self.root).as_posix(), PAGES)
             cpr.add_release("pages-2", PAGES, dist)
             with self.assertRaises(SystemExit):
                 cpr.add_release("pages-2", PAGES, dist)
@@ -264,8 +375,9 @@ class ReleaseRecord(unittest.TestCase):
         self.assertEqual(releases[0], self.old)
         added = releases[1]
         self.assertEqual((added["repository_revision"], added["manifest_sha256"]), ("2" * 40, sha(self.manifest)))
-        self.assertEqual(set(added["observed_by"].values()),
-                         {cpr.RECORDERS["first-visit"][1], cpr.RECORDERS["practice-visibility"][1]})
+        self.assertEqual(added["observed_by"], {
+            f"{folder.relative_to(self.root).as_posix()}/{name}/{file}": command
+            for name, (file, command) in cpr.RECORDERS.items()})
         self.assertEqual(cpr.behind(added), [])
         # This manifest lists none of the later entries, so the release records the three first ones only.
         self.assertEqual(added["manifest_observed"], {
@@ -293,8 +405,8 @@ class ReleaseRecord(unittest.TestCase):
         self.write(folder.relative_to(self.root) / cpr.VERIFICATION, {
             "schema": "loadwise-pages-verification/1", "url": PAGES, "checked_utc": "2026-12-07T00:00:00+00:00",
             "staged_manifest_sha256": sha(self.manifest), "served_manifest_sha256": sha(self.manifest),
-            "files": 6, "mismatches": [], "status": "PASS"})
-        self.write(folder.relative_to(self.root) / "qnx-coverage/browser.json", {"source": PAGES + "submission/QNX-Coverage.html"})
+            "files": 9, "mismatches": [], "status": "PASS"})
+        self.receipts(folder.relative_to(self.root).as_posix(), PAGES)
         head = subprocess.CompletedProcess([], 0, stdout="3" * 40 + "\n")
         with mock.patch.object(cpr.subprocess, "run", return_value=head), \
              mock.patch.object(cpr, "at_revision", lambda revision, path: (self.root / path).read_bytes()), \
@@ -330,7 +442,7 @@ class ReleaseRecord(unittest.TestCase):
             "schema": "loadwise-pages-verification/1", "url": PAGES, "checked_utc": "2026-12-08T00:00:00+00:00",
             "staged_manifest_sha256": sha(self.manifest), "served_manifest_sha256": sha(self.manifest),
             "files": 3, "mismatches": [], "status": "PASS"})
-        self.write(folder.relative_to(self.root) / "first-visit/browser.json", {"source": PAGES})
+        self.receipts(folder.relative_to(self.root).as_posix(), PAGES)
         for kept in cpr.MANIFEST_COPIES:
             (self.root / kept).write_bytes(b"{}")
         head = subprocess.CompletedProcess([], 0, stdout="4" * 40 + "\n")

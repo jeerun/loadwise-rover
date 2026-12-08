@@ -98,6 +98,8 @@ async function verify(proof) {
     assert.equal(v.initial[S1],null);assert.equal(v.initial[S2],null);
     assert.equal(new Set(expectedSlots.map(id=>v.initial[id])).size,30);
     assert.ok(expectedSlots.every(id=>v.initial[id]));
+    // The loads are checked location by location, so there is one location record for every slot and station.
+    assert.deepEqual(v.initial_locations.map(loc=>loc.id).sort(),Object.keys(v.initial).sort(),"A location record for every slot");
     for(const loc of v.initial_locations)checkLoad(loc,v.initial[loc.id]);
     for(const [id,readout] of Object.entries(v.initial_labels)){
       assert.equal(visibleKg(readout.text),cartons.get(id).net_mass_kg);

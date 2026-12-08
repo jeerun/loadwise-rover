@@ -75,7 +75,8 @@ export function verifyShutter(v,full,requestedFrame=null){
     assert.equal(v.chart_sha256[i],digest(JSON.stringify(expected)),"Every "+field+" chart point matches the shutter register");
     assert.ok(v.svg_error_m_s[i]<1e-7,"Visible SVG trace precision in m/s");
   }
-  assert.ok(v.width>=180&&v.height>=25&&!v.overflow,"Readable instrument at this width");
+  // Every shutter records whether the page was wider than the viewport; a record without the value does not pass.
+  assert.ok(v.width>=180&&v.height>=25&&v.overflow===false,"Readable instrument at this width");
   if(v.presented==="poster")assert.ok(v.poster_ready,"The numbered poster decoded");
   else if(!v.video_paused){
     const offset=v.presented==="clip"?380:0;
@@ -99,7 +100,8 @@ export function verifyShutter(v,full,requestedFrame=null){
 
 const previewFiles=["index.html","entry-motion.js","entry-motion.css",opening+"opening.jpg",cinema.clip,opening+"preview.json"];
 
-export async function verifyReplay(r,screenshots,out,release,mapFirst=false){
+// slider: the receipt's edition records the frame that the trusted time slider selected.
+export async function verifyReplay(r,screenshots,out,release,mapFirst=false,slider=mapFirst){
   assert.equal(r.run,camera.run_id);assert.equal(r.wire_sha256,camera.wire_sha256);
   assert.equal(r.movie_sha256,camera.movie.sha256);
   assert.equal(r.served[optics+camera.movie.file].sha256,camera.movie.sha256);
@@ -116,6 +118,8 @@ export async function verifyReplay(r,screenshots,out,release,mapFirst=false){
       assert.equal(r.served[file].sha256,digest(await readFile(file)),file+" changed since browser acquisition");
     }
   }
+  // The rules below run for each view the record holds, so the record must hold both.
+  assert.deepEqual(Object.keys(r.views).sort(),["desktop","phone"],"The motion record covers the desktop and the phone view");
   for(const [name,v] of Object.entries(r.views)){
     assert.deepEqual(v.viewport,name==="desktop"?[1440,900]:[390,844]);
     if(mapFirst){
@@ -131,7 +135,9 @@ export async function verifyReplay(r,screenshots,out,release,mapFirst=false){
       assert.equal(s.presented,"movie");assert.equal(s.video_paused,true);
     }
     for(const s of [v.played,v.paused])verifyShutter(s,true);
-    const requested=v.seek_input_frame??(release?v.scrubbed.frame:null);
+    // Only a published receipt of the edition before the slider frame was recorded may lack it; the frame shown
+    // after the seek then stands for the one requested.
+    const requested=v.seek_input_frame??(release&&!slider?v.scrubbed.frame:null);
     assert.ok(Number.isInteger(requested),"Captured trusted slider frame");
     assert.equal(v.scrubbed.video_paused,true);
     verifyShutter(v.scrubbed,true,requested);

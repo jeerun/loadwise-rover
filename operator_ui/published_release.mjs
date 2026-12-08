@@ -109,14 +109,17 @@ export async function publishedReleases() {
       assert.ok(owner.has(relative), "Receipt is not registered as an observation of a published release: " + relative);
       return owner.get(relative);
     },
-    // Every registered receipt that this check (operator_ui/<script>) verifies, oldest release first.
+    // Every registered receipt that this check (operator_ui/<script>) verifies, oldest release first. Each
+    // release registers one. Which receipts a release has is stated by the record alone, so a record that left
+    // one out would leave that receipt unread (python -m scripts.check_public_release requires all five).
     observations(script) {
       const found = [];
-      for (const release of releases)
-        for (const [receipt, command] of Object.entries(release.observed_by))
-          if (command.split(/\s+/).includes("operator_ui/" + script))
-            found.push({receipt: path.join(rootPath, receipt), relative: receipt, release});
-      assert.ok(found.length, "No published release registers a receipt of operator_ui/" + script);
+      for (const release of releases) {
+        const own = Object.keys(release.observed_by)
+          .filter(receipt => release.observed_by[receipt].split(/\s+/).includes("operator_ui/" + script));
+        assert.equal(own.length, 1, `Release ${release.id} registers ${own.length} receipts of operator_ui/${script}; a release registers one`);
+        found.push({receipt: path.join(rootPath, own[0]), relative: own[0], release});
+      }
       return found;
     },
     // A new online recording never replaces the receipt that a release registers.

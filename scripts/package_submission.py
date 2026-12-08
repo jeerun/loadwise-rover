@@ -1365,9 +1365,18 @@ def release_site(release, url):
 
 
 def registered_receipts(releases, script):
-    """(receipt, release) for every online receipt that operator_ui/<script> verifies, oldest release first."""
-    return [(receipt, release) for release in releases for receipt, command in release["observed_by"].items()
-            if "operator_ui/" + script in command.split()]
+    """(receipt, release) for the online receipt of every release that operator_ui/<script> verifies, oldest first.
+
+    Each release registers one. Which receipts a release has is stated by the record alone, so a record that left
+    one out would leave that receipt unread (python -m scripts.check_public_release requires all five).
+    """
+    found = []
+    for release in releases:
+        own = [receipt for receipt, command in release["observed_by"].items() if "operator_ui/" + script in command.split()]
+        check(len(own) == 1, f"Release {release['id']} registers {len(own)} receipts of operator_ui/{script}; "
+                             "a release registers one")
+        found.append((own[0], release))
+    return found
 
 
 def require_current(archive, folder="results/endurance-review/factory-square/"):
@@ -2164,7 +2173,7 @@ def driver_gallery_evidence(archive, files, folder, photo):
               "Changed separate recorded perspective " + name)
     # Each online practice and first-order receipt describes the release that registers it (online/release.json),
     # which this checkout's page may have moved on from; the staged manifest above binds the current application.
-    # A release registers both or neither, and the two visits read the same served map.
+    # Every release registers both, and the two visits read the same served map.
     releases = published_releases(archive, folder)
     practice = {release["id"]: receipt for receipt, release in registered_receipts(releases, "check_practice_visibility.mjs")}
     first_orders = {release["id"]: receipt for receipt, release in registered_receipts(releases, "check_pallet_quick.mjs")}

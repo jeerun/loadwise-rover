@@ -68,7 +68,8 @@ function checkFollow(sample) {
   assert.equal(sample.pose.camera,"follow");assert.equal(sample.follow.mode,"follow");
   assert.equal(sample.visible_links,9);assert.ok(sample.body_pixels>sample.width*sample.height*.004);
   assert.ok(sample.unobstructed_samples>45);
-  for(const p of [sample.follow.subject_uv,sample.follow.road_uv])assert.ok(p.every(n=>n>0&&n<1));
+  for(const p of [sample.follow.subject_uv,sample.follow.road_uv])assert.ok(p.length===2&&p.every(n=>n>0&&n<1),
+    'the followed truck and its road point lie inside the image');
 }
 
 async function verify(record,expected,edition,release=null){

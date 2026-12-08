@@ -34,13 +34,21 @@ const replays={"shipping-pick":"shipping_pick","shipping-forklift":"shipping_for
 const viewFacts=["width","height","fits","opened_groups","evidence_open","arrived_from_fleet","replay_loaded"];
 // The index as a page's markup lists it: each group in order, and each entry with the group that holds it.
 function pageIndex(bytes){
-  const html=bytes.toString("utf8"),groups=[],entries=[];let group=null;
-  for(const [,section,name,entry] of html.matchAll(/<section class="coverage-group" id="([^"]+)" data-group="([^"]+)"|<article class="coverage-item" data-item="([^"]+)"/g)){
-    if(entry)entries.push([entry,group]);else{groups.push(section);group=name;}
+  // The index as the markup lists it: the groups, the entries, and the sources that each entry cites with the
+  // digest the page gives for each.
+  const html=bytes.toString("utf8"),groups=[],entries=[],cited=[],digests={};let group=null,open=false;
+  for(const [,section,name,entry,source,digest,close] of html.matchAll(/<section class="coverage-group" id="([^"]+)" data-group="([^"]+)"|<article class="coverage-item" data-item="([^"]+)"|<code data-source="([^"]+)" data-sha256="([0-9a-f]{64})">|(<[/]article>)/g)){
+    if(section){groups.push(section);group=name;}
+    else if(entry){entries.push([entry,group]);cited.push([]);open=true;}
+    else if(close)open=false;
+    else if(open){
+      cited.at(-1).push(source);
+      assert.equal(digests[source]??=digest,digest,page+" cites "+source+" with two digests");
+    }
   }
   const count=html.match(/id="coverage-count" data-items="(\d+)" data-groups="(\d+)"/);
   assert.deepEqual(count?.slice(1).map(Number),[entries.length,groups.length],"The markup of "+page+" differs from the page's own count");
-  return {groups,entries};
+  return {groups,entries,cited,digests};
 }
 function edition(receipt,observed,publishedRecord){
   release=observed;published=publishedRecord;
@@ -111,6 +119,10 @@ async function verify(r){
     const listed=pageIndex(pageData);
     assert.deepEqual(r.groups,listed.groups,"The receipt's groups differ from the index");
     assert.deepEqual(r.items.map(item=>[item.id,item.group]),listed.entries,"The receipt's entries differ from the index");
+    // Each entry cites exactly the sources that the page cites for it, and the receipt records the page's digest of
+    // each: a receipt cannot leave a citation out and have that source go unread.
+    assert.deepEqual(r.items.map(item=>item.sources),listed.cited,"An entry of the receipt cites other sources than the page");
+    assert.deepEqual(r.sources,listed.digests,"The receipt's source digests differ from the page's citations");
   }
   // Each view records exactly the replays that the listed entries link.
   const linked=Object.entries(replays).filter(([id])=>r.items.some(item=>item.id===id)).map(([,section])=>section).sort();

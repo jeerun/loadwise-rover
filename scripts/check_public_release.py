@@ -14,8 +14,8 @@ The newest entry describes the last recorded visit. This script checks that reco
                                                             checkout's pages and staged manifest (run it
                                                             before submission)
   python -m scripts.check_public_release --add-release ID --url URL
-      after a deployment, record it as a new release from the Pages verification and the online receipts
-      recorded into online/releases/ID/ (online/README.md lists the commands)
+      after a deployment, record it as a new release from the Pages verification and the five online
+      receipts recorded into online/releases/ID/ (online/README.md lists the commands)
 
 --history needs a clone containing each source revision. The evidence job fetches those revisions explicitly.
 Nothing here contacts the hosted site.
@@ -60,16 +60,21 @@ RECORDERS = {
     "qnx-coverage": ("browser.json", "node operator_ui/check_qnx_coverage.mjs --check-public"),
 }
 VERIFICATION = "pages-verification.json"
+# The inventory of the November archive: every archived copy with the digest of its original (check_redacted_origin).
+ARCHIVE_REDACTION = "origin-redaction-20261127.json"
 # Browser receipts of the loopback stage; check_judge_gallery.mjs --stage binds them to this checkout's stage.
 GALLERY_RECEIPTS = ("results/endurance-review/factory-square/gallery/browser/browser.json",
                     "results/endurance-review/factory-square/driver-gallery/workstation/browser.json")
 # The gallery recorder saves the stage manifest it observed beside its receipt (check_judge_gallery.mjs). A release
 # that records the digest of the manifest it served is compared with the copy that has this digest.
 MANIFEST_COPIES = tuple(posixpath.dirname(receipt) + "/manifest.json" for receipt in GALLERY_RECEIPTS)
-# The index that check_qnx_coverage.mjs opens. Its markup lists every group and entry, and its own count of them.
+# The index that check_qnx_coverage.mjs opens. Its markup lists every group and entry, its own count of them, and
+# inside each entry the sources that the entry cites, each with its SHA-256.
 COVERAGE_PAGE = "submission/QNX-Coverage.html"
 COVERAGE_MARKUP = re.compile(rb'<section class="coverage-group" id="([^"]+)" data-group="([^"]+)"'
-                             rb'|<article class="coverage-item" data-item="([^"]+)"')
+                             rb'|<article class="coverage-item" data-item="([^"]+)"'
+                             rb'|<code data-source="([^"]+)" data-sha256="([0-9a-f]{64})">'
+                             rb'|(</article>)')
 COVERAGE_COUNT = re.compile(rb'id="coverage-count" data-items="(\d+)" data-groups="(\d+)"')
 # The entries whose replay the coverage check opens, and the section of each view that records that replay.
 COVERAGE_SECTIONS = {"shipping-pick": "shipping_pick", "shipping-forklift": "shipping_forklift",
@@ -155,26 +160,48 @@ def manifest_entries(release, manifest):
     return sum(len(value) if isinstance(value, dict) else 1 for value in served.values())
 
 
+def verified_files(release, manifest):
+    """Fail unless the release's Pages verification, if it has one, counts the files that this manifest lists."""
+    if release.get("verification"):
+        need(load(ONLINE / release["verification"]).get("files") == len(manifest["files"]),
+             f"release {release['id']}: its Pages verification counts another number of files than the "
+             f"{len(manifest['files'])} that the manifest {release['manifest_sha256'][:12]} lists")
+
+
 def coverage_index(page):
-    """A coverage page's groups in order, and its entries with their groups in order, as its markup lists them."""
-    groups, entries, group = [], [], None
-    for section, name, entry in COVERAGE_MARKUP.findall(page):
-        if entry:
-            entries.append([entry.decode(), group])
-        else:
+    """A coverage page's index as its markup lists it: the groups in order, the entries with their groups in order,
+    the sources that each entry cites, and the digest that the page gives for each source."""
+    groups, entries, cited, digests, group, inside = [], [], [], {}, None, False
+    for section, name, entry, source, digest, close in COVERAGE_MARKUP.findall(page):
+        if section:
             groups.append(section.decode())
             group = name.decode()
+        elif entry:
+            entries.append([entry.decode(), group])
+            cited.append([])
+            inside = True
+        elif close:
+            inside = False
+        elif inside:
+            cited[-1].append(source.decode())
+            need(digests.setdefault(source.decode(), digest.decode()) == digest.decode(),
+                 f"{COVERAGE_PAGE} cites {source.decode()} with two digests")
     count = COVERAGE_COUNT.search(page)
     need(count and [int(number) for number in count.groups()] == [len(entries), len(groups)],
          f"the markup of {COVERAGE_PAGE} differs from the page's own count of entries and groups")
-    return groups, entries
+    return groups, entries, cited, digests
 
 
 def coverage_receipt(receipt, data, page, where):
-    """Fail unless the receipt lists the page's whole index and records exactly the replays that its entries link."""
-    groups, entries = coverage_index(page)
+    """Fail unless the receipt lists the page's whole index, cites for each entry exactly the sources that the page
+    cites, and records exactly the replays that its entries link."""
+    groups, entries, cited, digests = coverage_index(page)
     need(data["groups"] == groups and [[item["id"], item["group"]] for item in data["items"]] == entries,
          f"{receipt}: its groups and entries differ from the index {where}")
+    # history() compares every source of the receipt with the release's revision. Held to the page's citations,
+    # the receipt cannot leave a source out of that comparison.
+    need([item["sources"] for item in data["items"]] == cited and data["sources"] == digests,
+         f"{receipt}: its entries do not cite exactly the sources, each with its digest, that the page cites {where}")
     linked = {COVERAGE_SECTIONS[entry] for entry, group in entries if entry in COVERAGE_SECTIONS}
     need(set(data["views"]) == {"desktop", "phone"}
          and all(set(view) - COVERAGE_VIEW == linked for view in data["views"].values()),
@@ -182,8 +209,10 @@ def coverage_receipt(receipt, data, page, where):
     return len(entries)
 
 
-def validate(record):
-    """Check every release and its receipts; return the releases, oldest first."""
+def validate(record, *, adding=None):
+    """Check every release and its receipts; return the releases, oldest first.
+
+    adding: the id of the release that --add-release is about to append; its folder has no release yet."""
     need(record.get("schema") == SCHEMA, "unknown release schema (expected " + SCHEMA + ")")
     releases = record.get("releases")
     need(isinstance(releases, list) and releases, "the record lists no release")
@@ -220,10 +249,15 @@ def validate(record):
             need(release["url"] == publication["url"], f"release {rid} and its publication record name different sites")
         if release.get("verification"):
             check = load(ONLINE / release["verification"])
+            # A passing verification lists no mismatch; a record without that list does not pass.
             need(check.get("schema") == "loadwise-pages-verification/1" and check.get("status") == "PASS"
-                 and not check.get("mismatches") and site(check["url"]) == site(release["url"])
+                 and check.get("mismatches") == [] and site(check["url"]) == site(release["url"])
                  and check["served_manifest_sha256"] == check["staged_manifest_sha256"] == release.get("manifest_sha256"),
                  f"release {rid}: its Pages verification did not pass for this site and manifest")
+            # It also counts the files it compared, which are the files of that manifest. --history compares the
+            # count at the release's revision.
+            if manifest is not None:
+                verified_files(release, manifest)
         # A verification kept in the release's folder belongs to the release: leaving it out of the record would
         # also leave out the manifest digest, and with it the comparison of the manifest entries.
         kept = ONLINE / "releases" / rid / VERIFICATION
@@ -237,13 +271,33 @@ def validate(record):
             need(command.startswith("node operator_ui/check_"), f"{receipt}: unknown check {command!r}")
             urls = visited(load(ROOT / receipt))
             need(urls and all(contains(release, url) for url in urls), f"{receipt}: recorded on another site than release {rid}")
+        # Which receipts belong to a release is stated by the record alone, so the record does not choose their
+        # number: every release is observed by all five online checks, one receipt each. A record that left a
+        # receipt out, or named another check for it, would leave that receipt unread.
+        registered = list(release["observed_by"].values())
+        uneven = sorted(name for name, (_, command) in RECORDERS.items() if registered.count(command) != 1)
+        need(not uneven and len(registered) == len(RECORDERS),
+             f"release {rid}: a release registers one receipt for each of the five online checks; "
+             + ("it does not for " + ", ".join(uneven) if uneven else "it also registers a receipt of another check"))
+        # A receipt that the release's folder keeps for one of these checks is the one registered for it.
+        for name, (file, command) in RECORDERS.items():
+            kept = ONLINE / "releases" / rid / name / file
+            need(not kept.is_file() or release["observed_by"].get(kept.relative_to(ROOT).as_posix()) == command,
+                 f"release {rid}: its folder keeps {name}/{file}; the release must register it for its check")
         if publication and "qnx_coverage_evidence" in publication:
             need(online_path(publication["qnx_coverage_evidence"]) in release["observed_by"],
                  f"release {rid}: its publication cites an unregistered coverage receipt")
         if release["url"].endswith(".invalid") or release.get("origin_redaction"):
-            need(release.get("origin_redaction") == "origin-redaction-20261127.json",
+            need(release.get("origin_redaction") == ARCHIVE_REDACTION,
                  f"release {rid}: unknown or missing historical origin-redaction record")
             check_redacted_origin(release)
+    # A release left out of the record would take all of its receipts with it. What a release keeps on disk
+    # therefore has its release in the record: a folder under releases/, and the inventory of the November archive.
+    folders = {folder.name for folder in (ONLINE / "releases").glob("*") if folder.is_dir()} - {adding}
+    need(folders <= ids, "the record lists no release for the folder releases/" + ", releases/".join(sorted(folders - ids))
+         + "; record it with --add-release (online/README.md)")
+    need(not (ONLINE / ARCHIVE_REDACTION).is_file() or any(r.get("origin_redaction") == ARCHIVE_REDACTION for r in releases),
+         f"{ARCHIVE_REDACTION} is kept, and no release of the record names it")
     return releases
 
 
@@ -267,6 +321,12 @@ def check_redacted_origin(release, *, compare_originals=False):
     pub = online_path(release["publication_record"])
     need({pub, *release["observed_by"]} <= info["files"].keys(), "incomplete redacted origin inventory")
     alias = info["alias"].encode("ascii")
+    # The inventory lists every archived copy that the checkout keeps. A copy names the alias, and besides the
+    # copies only the release record and this inventory do. A copy left out of the inventory would not be compared.
+    named = {path.relative_to(ROOT).as_posix() for path in (ROOT / "results/endurance-review").rglob("*.json")
+             if alias in path.read_bytes()}
+    unlisted = named - info["files"].keys() - {RECORD.relative_to(ROOT).as_posix(), online_path(release["origin_redaction"])}
+    need(not unlisted, "the redacted origin inventory leaves out " + ", ".join(sorted(unlisted)))
     if compare_originals:
         origin = json.loads(at_revision(revision, pub))["url"].encode("ascii")
         need(sha(origin) == info["origin_sha256"], "original origin differs from its recorded SHA-256")
@@ -299,6 +359,7 @@ def history(release):
         need(manifest is not None, f"release {release['id']}: no gallery receipt at {revision[:12]} keeps the manifest "
                                    f"{release['manifest_sha256'][:12]} that the release served")
         matched.append(f"{manifest_entries(release, manifest)} manifest entries")
+        verified_files(release, manifest)
     cited = entries = 0
     for receipt, command in release["observed_by"].items():
         if "operator_ui/check_qnx_coverage.mjs" in command.split():
@@ -345,7 +406,7 @@ def add_release(release_id, url, dist):
     need(RELEASE_ID.fullmatch(release_id), "a release id uses lower-case letters, digits, dots and hyphens")
     need(SITE.fullmatch(url), "give the deployed site's https URL, for example https://<owner>.github.io/loadwise-rover/")
     record = load(RECORD)
-    releases = validate(record)
+    releases = validate(record, adding=release_id)
     need(all(r["id"] != release_id for r in releases), f"release {release_id} is already recorded")
     folder = ONLINE / "releases" / release_id
     verification = load(folder / VERIFICATION)
@@ -373,7 +434,9 @@ def add_release(release_id, url, dist):
         path = folder / name / receipt
         if path.is_file():
             observed_by[path.relative_to(ROOT).as_posix()] = command
-    need(observed_by, f"no online receipt in {folder.relative_to(ROOT).as_posix()}; record them first (online/README.md)")
+    missing = sorted(set(RECORDERS) - {Path(receipt).parent.name for receipt in observed_by})
+    need(not missing, f"no online receipt of {', '.join(missing)} in {folder.relative_to(ROOT).as_posix()}; "
+                      "a release needs all five, so record them first (online/README.md)")
     record["releases"].append({
         "id": release_id, "url": url,
         "status": (f"Deployed by .github/workflows/pages.yml and verified file by file on {verification['checked_utc']} "

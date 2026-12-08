@@ -223,7 +223,9 @@ async function verify(r) {
       assert.equal(sha(await readFile(join(out,file))),r.screenshots[file]);
     }
   }
-  if(cinematic)await verifyReplay(r.motion,r.screenshots,out,release,directMap);
+  // The driving edition and every later one record the slider frame. For a published receipt the release's
+  // manifest fixes that edition above, so such a receipt cannot leave the frame out.
+  if(cinematic)await verifyReplay(r.motion,r.screenshots,out,release,directMap,driving);
 }
 if(check){
   if(!published){
