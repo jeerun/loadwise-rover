@@ -47,8 +47,10 @@ receipt was regenerated without a browser visit to the site.
 and Pages verification records, and that every registered receipt exists, is registered once and came from
 its release's site. In GitHub Actions it raises a warning while the newest release is behind the checkout.
 `python -m scripts.check_public_release --history` also rebuilds every application digest, and every source
-that a published QNX-Coverage page cites, from each release's revision. It needs a clone that contains those
-revisions; a shallow CI checkout does not. The `evidence` job therefore fetches the revision of every
+that a published QNX-Coverage page cites, from each release's revision. Since December 8 it also compares a
+release's manifest entries with the manifest copy at that revision, and its coverage receipt with the index
+of the page at that revision ("What holds a receipt to its release" below). It needs a clone that contains
+those revisions; a shallow CI checkout does not. The `evidence` job therefore fetches the revision of every
 release in the record before it runs this check.
 
 ## Before submission: fail while the site is stale
@@ -78,10 +80,14 @@ the deployed commit checked out, `SITE=https://<owner>.github.io/loadwise-rover/
    - `node operator_ui/check_rack_slot_desk.mjs PYTHON CHROME ${SITE}submission/Fleet-Orders.html $R/rack-slot-orders`
    - `node operator_ui/check_practice_visibility.mjs PYTHON CHROME ${SITE}submission/Fleet-Orders.html $R/practice-visibility`
    - `node operator_ui/check_qnx_coverage.mjs PYTHON CHROME ${SITE}submission/QNX-Coverage.html $R/qnx-coverage`
+     (this recorder takes an `https` address, or none to open the checkout's file)
 3. append the release: `python -m scripts.check_public_release --add-release <id> --url $SITE`. It takes
    the revision from HEAD, the page digests from the checkout (they must equal HEAD), the served manifest
    from the verification record (it must equal the stage and the gallery receipts' manifest), and registers
-   every receipt found in `$R`. The earlier releases and their receipts stay as they are;
+   every receipt found in `$R`. A gallery receipt of that commit must keep the deployed manifest beside it
+   (`gallery/browser/manifest.json` or `driver-gallery/workstation/manifest.json`, as the gallery recorder
+   saves it), because `--history` compares the release's entries with that copy. The earlier releases and
+   their receipts stay as they are;
 4. verify: the five checks above (each now also verifies the new receipts), then
    `python -m scripts.check_public_release --require-current`, which passes once the newest release serves
    this checkout.
@@ -118,6 +124,42 @@ store what they read, and `--add-release` stores the manifest's entry for each f
   (`scripts/lwfc_public_sources.py`). The recorder stores its digest (`911fdb71…`) under `hosted_pages`;
   the checkout's own file is covered by the offline receipt.
 
+## What holds a receipt to its release
+
+A receipt states what a browser read, and a check applies the rules that fit what the receipt states. A
+receipt that left something out was therefore checked by fewer rules. An independent review on December 7
+showed this with altered copies. A coverage receipt without one of its replays passed. So did a first-order
+receipt rewritten as a visit to a whole page, and a release record with a changed manifest entry that no
+check reads. Since December 8 each of these is compared with something that the receipt does not state
+itself:
+
+| What is compared | With what | Where |
+| --- | --- | --- |
+| A release's `manifest_observed` | Exactly the entries, as the online checks read them, of the manifest whose SHA-256 the release records (`manifest_sha256`). The gallery recorder keeps a copy of the stage manifest beside each gallery receipt. | `python -m scripts.check_public_release` while the checkout keeps the copy with that digest; `--history` at the release's revision |
+| A release's Pages verification | A release names the `pages-verification.json` that its folder keeps, and that record names the same manifest digest. | `python -m scripts.check_public_release` |
+| The groups and entries of a coverage receipt | The index in the markup of the release's `submission/QNX-Coverage.html`: every group in order, and every entry with its group. | `check_qnx_coverage.mjs` while the checkout holds the release's page; `--history` at the release's revision |
+| The replays in the two views of a coverage receipt | Exactly the replays that the listed entries link; six entries link one each. Every recorded source is cited by an entry. | `check_qnx_coverage.mjs`; `--history` |
+| The transport in a first-order receipt (`usability/browser.json`) | The release's manifest. Where it lists a loader in place of `Fleet-Orders.html`, the receipt records that loader, and it records a start script exactly when the manifest lists `open-fleet.js`. | `check_pallet_quick.mjs` |
+| The edition of a first-visit receipt | The release's manifest. The receipt has the rules of the edition with the driving application, and of the one with the scenery bundle, exactly when the manifest lists them. The schema that the receipt names no longer decides this alone. | `check_first_visit.mjs` |
+
+The November archive records no manifest digest, so the first row does not apply to it. Its registered
+receipts are held byte for byte by the redaction record (below).
+
+This was tested on December 8 with altered copies, each restored afterwards. The six alterations that the
+review found accepted are rejected. Thirteen further alterations of the same kind were tried after that
+fix, and two of them still passed: a first-visit receipt that named the earliest schema, and a release
+without its manifest digest and verification. Both are rejected now. The 27 altered copies of December 7
+are still rejected, and the five rewrites without a change still pass. A coverage visit recorded again
+under the stricter rules gave a receipt equal to the registered one on the site, and from the checkout one
+that differs only in the browser's version.
+
+One value is not measured by the visit that records it. A coverage receipt's `fleet_sha256` is the SHA-256
+of `submission/Pallet-Fleet.html` in the checkout that recorded the receipt, which is the digest the
+release registers for that page. The coverage visit starts on the fleet page that the site serves, but it
+does not hash that page. The site serves the page in its published form (`5f81b635…` in the Pages
+release). The first-order receipt of the same release measured that form (`served.baseline`), and the Pages
+verification compared the served file with the manifest.
+
 ## Files of this checkout that the registered receipts depend on
 
 No check contacts the site, so each check rebuilds what a release served from files of this checkout, or
@@ -139,7 +181,8 @@ against each release's receipt alone (`--check-public <receipt folder>`). The sa
 `submission/QNX-Coverage.html` and, for the coverage check, `submission/Pallet-Fleet.html`: every check still
 passed, with a `NOTE`. The eight files in the rows marked "both" have not changed since the November archive's
 revision. The recorded results under `results/` that the checks also read were not part of the test, and
-neither were the offline receipts, which bind the current pages on purpose.
+neither were the offline receipts, which bind the current pages on purpose. The test was repeated on
+December 8 with the stricter checks of the section above, with the same outcome for every file.
 
 Before changing one of these files, keep the earlier release verifiable. Store the earlier bytes under a dated
 name and let the check choose them by release, as `fleet_orders_online-20261127.html` does for the November
