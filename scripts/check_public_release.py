@@ -494,8 +494,9 @@ def add_release(release_id, url, dist):
     validate(record)
     RECORD.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     print(f"recorded release {release_id}: {url} revision {revision[:12]}, {len(observed_by)} receipts")
-    print(f'Now name it in RECORDED of scripts/check_public_release.py, after the others: "{release_id}". The record '
-          "cannot state that it is complete, so the check fails until the checker names this release too.")
+    if release_id not in RECORDED:
+        print(f'Now name it in RECORDED of scripts/check_public_release.py, after the others: "{release_id}". The record '
+              "cannot state that it is complete, so the check fails until the checker names this release too.")
     print("Now verify each receipt against it: " + "; ".join(sorted(set(observed_by.values()))))
 
 

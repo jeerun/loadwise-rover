@@ -540,6 +540,13 @@ class ReleaseRecord(unittest.TestCase):
             self.assertTrue(any("RECORDED" in str(line) and '"pages-2"' in str(line) for line in printed.call_args_list))
             with self.assertRaises(SystemExit):
                 cpr.add_release("pages-2", PAGES, dist)
+            # A release that RECORDED names already is recorded without that reminder.
+            (self.online / "release.json").write_text(json.dumps(self.record(self.old)), encoding="utf-8")
+            printed.reset_mock()
+            with mock.patch.object(cpr, "RECORDED", ("old-site", "pages-2")):
+                cpr.add_release("pages-2", PAGES, dist)
+            self.assertTrue(any("recorded release pages-2" in str(line) for line in printed.call_args_list))
+            self.assertFalse(any("RECORDED" in str(line) for line in printed.call_args_list))
         releases = cpr.validate(json.loads((self.online / "release.json").read_bytes()))
         self.assertEqual([r["id"] for r in releases], ["old-site", "pages-2"])
         self.assertEqual(releases[0], self.old)

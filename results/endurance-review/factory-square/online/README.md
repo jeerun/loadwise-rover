@@ -319,6 +319,16 @@ missing gallery receipt or page still ended the check with a traceback; no test 
 cases for the gallery receipt and the page, the alterations tried in place are 42, in 52 runs of the
 checks, each with the expected result.
 
+The recording steps were then run once more at this change, on a scratch copy with the real
+`--add-release`, in both orders. Recorded first and named after: the check fails until `RECORDED` names
+the release, and then passes plain, with `--history` and with `--require-current`. Named first: the check
+fails until the release is recorded, `--add-release` records it, and the three modes pass with nothing
+else edited. Sixteen attempts that must fail each end with a `FAIL` line and leave the record unchanged,
+among them a missing or unreadable verification, a missing receipt, a receipt at another address, another
+manifest in the stage, the id of a recorded release, and a second unrecorded folder. One thing was
+corrected: `--add-release` printed its reminder to name the release in `RECORDED` also for a release that
+is named there already.
+
 What this leaves open:
 
 - The mechanical test removed keys and last elements. The review removed the other list elements of four
