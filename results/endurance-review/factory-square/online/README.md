@@ -20,7 +20,8 @@ Each release records:
 
 A receipt belongs to exactly one release: the one whose `observed_by` lists it, and every URL the receipt
 recorded as its source lies under that release's `url`. A new recording never overwrites a registered
-receipt; the recorders refuse and ask for the release's own folder.
+receipt; the recorders refuse and ask for the release's own folder. Since December 8 every release
+registers one receipt for each of the five checks below, and no other ("Leaving a part out").
 
 The online modes of the browser checks verify every registered receipt against the release that lists it:
 
@@ -84,7 +85,10 @@ the deployed commit checked out, `SITE=https://<owner>.github.io/loadwise-rover/
 3. append the release: `python -m scripts.check_public_release --add-release <id> --url $SITE`. It takes
    the revision from HEAD, the page digests from the checkout (they must equal HEAD), the served manifest
    from the verification record (it must equal the stage and the gallery receipts' manifest), and registers
-   every receipt found in `$R`. A gallery receipt of that commit must keep the deployed manifest beside it
+   every receipt found in `$R`. Since December 8 it needs all five receipts of step 2 and records nothing
+   while one is missing. Until the release is appended, `python -m scripts.check_public_release` fails and
+   names the folder, because a folder under `releases/` must have its release in the record. A gallery
+   receipt of that commit must keep the deployed manifest beside it
    (`gallery/browser/manifest.json` or `driver-gallery/workstation/manifest.json`, as the gallery recorder
    saves it), because `--history` compares the release's entries with that copy. The earlier releases and
    their receipts stay as they are;
@@ -139,8 +143,13 @@ itself:
 | A release's Pages verification | A release names the `pages-verification.json` that its folder keeps, and that record names the same manifest digest. | `python -m scripts.check_public_release` |
 | The groups and entries of a coverage receipt | The index in the markup of the release's `submission/QNX-Coverage.html`: every group in order, and every entry with its group. | `check_qnx_coverage.mjs` while the checkout holds the release's page; `--history` at the release's revision |
 | The replays in the two views of a coverage receipt | Exactly the replays that the listed entries link; six entries link one each. Every recorded source is cited by an entry. | `check_qnx_coverage.mjs`; `--history` |
+| The sources that each entry of a coverage receipt cites, and the digest recorded for each source | The citations in the markup of the release's `submission/QNX-Coverage.html`, entry by entry, each with the digest the page gives. `--history` compares every recorded source with the release's revision, so a receipt held to the page's citations cannot leave a source out of that comparison. | `check_qnx_coverage.mjs` while the checkout holds the release's page; `--history` at the release's revision |
 | The transport in a first-order receipt (`usability/browser.json`) | The release's manifest. Where it lists a loader in place of `Fleet-Orders.html`, the receipt records that loader, and it records a start script exactly when the manifest lists `open-fleet.js`. | `check_pallet_quick.mjs` |
 | The edition of a first-visit receipt | The release's manifest. The receipt has the rules of the edition with the driving application, and of the one with the scenery bundle, exactly when the manifest lists them. The schema that the receipt names no longer decides this alone. | `check_first_visit.mjs` |
+| The receipts that a release registers | The five online checks: one receipt for each, and no other. A receipt that the release's folder keeps for one of the checks is the one registered for it. | `python -m scripts.check_public_release`; each of the five checks requires its own receipt of every release (`published_release.mjs`) |
+| The releases that the record lists | What a release keeps on disk. Every folder under `releases/` has its release in the record, and so has the redaction record of the November archive. | `python -m scripts.check_public_release` |
+| The copies that the redaction record of the November archive lists | Every JSON file under `results/endurance-review/` that names the archive's alias. Besides the copies, only `release.json` and the redaction record name it. | `python -m scripts.check_public_release` |
+| The number of files that a release's Pages verification compared | The number of files in the manifest that the release served. The verification also lists its mismatches, and the list is empty. | `python -m scripts.check_public_release` while the checkout keeps the copy with that digest; `--history` at the release's revision |
 
 The November archive records no manifest digest, so the first row does not apply to it. Its registered
 receipts are held byte for byte by the redaction record (below).
@@ -159,6 +168,87 @@ release registers for that page. The coverage visit starts on the fleet page tha
 does not hash that page. The site serves the page in its published form (`5f81b635…` in the Pages
 release). The first-order receipt of the same release measured that form (`served.baseline`), and the Pages
 verification compared the served file with the manifest.
+
+### Leaving a part out
+
+The altered copies above were chosen by a reader. A second test on December 8 was mechanical. It took the
+eleven receipts that these five checks read outside the November archive: the five of the Pages release,
+the five offline ones, and the practice-visibility receipt that reproduces the earlier defect. In each
+receipt every part was removed in turn, at every depth, and the receipt's check ran on the result. Of a
+list, the last element was removed. Where a check accepted the removal of a single value, the value was
+also replaced by another of its kind. A check that rejects the other value reads the part, so the removal
+had skipped a rule.
+
+| Receipt | Parts removed | Accepted | Had skipped a rule | Accepted now |
+| --- | --- | --- | --- | --- |
+| First visit, Pages release | 1,021 | 231 | 24 | 209 |
+| First visit, offline | 1,021 | 223 | 22 | 203 |
+| First order, Pages release | 1,150 | 381 | 0 | 381 (this check gained no rule) |
+| First order, offline | 1,114 | 377 | 0 | 377 (this check gained no rule) |
+| Rack slots, Pages release | 610 | 11 | 2 | 9 |
+| Rack slots, offline | 602 | 10 | 2 | 8 |
+| Practice visibility, Pages release | 2,359 | 1,514 | 28 | 1,486 |
+| Practice visibility, offline | 2,340 | 1,509 | 28 | 1,481 |
+| Practice visibility, the reproduction of the defect (`before/`) | 551 | 387 | 0 | 387 |
+| Coverage, Pages release | 328 | 6 | 1 | 5 |
+| Coverage, offline | 316 | 5 | 1 | 4 |
+| All eleven | 11,412 | 4,654 | 108 | 4,550 |
+
+The 108 removals that skipped a rule are of seven kinds. Six are rejected now:
+
+- **The motion record of one view of a first visit.** Its rules ran for each view that the record held.
+  The record must hold the desktop and the phone view.
+- **`overflow` of a shutter in that motion record** (18 values in a receipt). The rule passed unless the
+  value was true. Every shutter must record `false`.
+- **The frame that the time slider selected**, in the first-visit receipt of the Pages release. For a
+  published receipt the frame shown after the seek stood in for a missing one, as a receipt of the edition
+  before the frame was recorded needs. The release's manifest fixes the edition, and from the driving
+  edition on the frame is required.
+- **A location record of a rack-slot receipt.** The loads were checked for each location that the receipt
+  listed. There must be one location record for every slot and both stations.
+- **A coordinate of an image point in a practice-visibility receipt** (28 points in a receipt). The rule
+  held for every coordinate present. A point must have both.
+- **A source that a coverage entry cites.** The sources of an entry must be those that the page cites for
+  it (the table above).
+
+One kind is left as it is: a sample of continuous playback in the motion record. Every sample present is
+compared with the camera's frame table, the samples must advance, and together they must cover braking,
+standstill and restart. Their number depends on the browser's timing and no rule fixes it, so the last
+sample of a view can still be removed. These are the 4 removals that still skip a rule.
+
+The other accepted removals are values that no rule reads: the check accepts another value in their place
+as well. Every receipt has one, the browser's version. The rest is descriptive detail around the measured
+values: the fields of a displayed order that no rule names, the position and text of buttons, the video
+state of a shutter, a served page's own digest where the application's digest is the one compared, and in
+the practice-visibility receipts the camera, pose and renderer readings of each sampled frame, which are
+most of those receipts. A reader can use these values as context. No check relies on them, and a receipt
+that states one of them wrongly still passes.
+
+**The record itself.** The same test then ran on `release.json` and the three records beside it: the Pages
+verification of `pages-2026-12-07`, the redaction record of the November archive, and `publication.json`.
+Every key and every list element was removed in turn, 183 removals. After each one the five online
+checks ran, and then `python -m scripts.check_public_release --history`. 40 removals were accepted.
+32 of them are rejected now (the table above lists the rules):
+
+- **A receipt that a release registers** (9 of the 10; the tenth is the coverage receipt that the
+  publication record cites). Which receipts belong to a release is stated by the record alone, and each
+  check verified the receipts it found registered. A record that left one out, or named another check for
+  it, left that receipt unread. Every release must register one receipt for each of the five online
+  checks and no other, and each check requires its own receipt of every release.
+- **A whole release** (2). Its receipts went unread with it. A folder under `releases/` must have its
+  release in the record, and so must the redaction record of the November archive.
+- **A copy in the redaction record** (19 of the 25; the other six are the publication record and the five
+  registered receipts). The copies that the record listed were compared, and nothing said that the list
+  was complete. It must list every JSON file under `results/endurance-review/` that names the archive's
+  alias.
+- **Two values of the Pages verification.** A verification without its list of mismatches passed, and no
+  rule read the number of files it had compared. The list must be present and empty, and the number must
+  be that of the manifest which the release served (382).
+
+The 8 removals that are still accepted change nothing that a rule reads. Six are text: the record's
+description, the status and the revision basis of each release, and the publication note of the archive.
+One is the time of the Pages verification. One is the `publication_record` of the Pages release, which is
+`null`: a release without a publication record may leave the key out.
 
 ## Files of this checkout that the registered receipts depend on
 
