@@ -22,19 +22,36 @@ const target=url||pathToFileURL(resolve(page)).href;
 const pageData=await readFile(page);
 const sha=bytes=>createHash("sha256").update(bytes).digest("hex");
 const sourceJSON=async path=>JSON.parse(await readFile(path,"utf8"));
-// A stored online receipt describes the published release it observed. Its edition, page and fleet
-// identities come from that release's record, not from the page in this checkout, which the offline
-// receipt covers. --check-public [OUT] checks the receipt in OUT, or every registered online receipt.
+// A stored online receipt describes the published release it observed. Its page and fleet identities come
+// from that release's record and its edition from the entries it lists, not from the page in this checkout,
+// which the offline receipt covers. --check-public [OUT] checks the receipt in OUT, or every registered
+// online receipt.
 const releases=python==="--check-public"?await publishedReleases():null;
 let release=null,published=null,hasShippingPick,hasForklift,hasMatrix,hasRoller,hasWest,fleet,dir,pageHash,fleetHash,receiptPath;
+// The entries whose replay this check opens from the index, and the section of each view that records the replay.
+const replays={"shipping-pick":"shipping_pick","shipping-forklift":"shipping_forklift","shipping-pallet-matrix":"pallet_rack",
+  "rail-roller-zones":"roller_zones","west-freight-transfer":"west_transfer","lwfc-shift":"factory_control"};
+const viewFacts=["width","height","fits","opened_groups","evidence_open","arrived_from_fleet","replay_loaded"];
+// The index as a page's markup lists it: each group in order, and each entry with the group that holds it.
+function pageIndex(bytes){
+  const html=bytes.toString("utf8"),groups=[],entries=[];let group=null;
+  for(const [,section,name,entry] of html.matchAll(/<section class="coverage-group" id="([^"]+)" data-group="([^"]+)"|<article class="coverage-item" data-item="([^"]+)"/g)){
+    if(entry)entries.push([entry,group]);else{groups.push(section);group=name;}
+  }
+  const count=html.match(/id="coverage-count" data-items="(\d+)" data-groups="(\d+)"/);
+  assert.deepEqual(count?.slice(1).map(Number),[entries.length,groups.length],"The markup of "+page+" differs from the page's own count");
+  return {groups,entries};
+}
 function edition(receipt,observed,publishedRecord){
   release=observed;published=publishedRecord;
-  const section=key=>Boolean(published?.views?.desktop?.[key]);
-  hasShippingPick=release?section("shipping_pick"):pageData.includes('id="item-shipping-pick"');
-  hasForklift=release?section("shipping_forklift"):pageData.includes('id="item-shipping-forklift"');
-  hasMatrix=release?section("pallet_rack"):pageData.includes('id="item-shipping-pallet-matrix"');
-  hasRoller=release?section("roller_zones"):pageData.includes('id="item-rail-roller-zones"');
-  hasWest=release?section("west_transfer"):pageData.includes('id="item-west-freight-transfer"');
+  // A stored online receipt names its edition by the entries it lists. verify() then requires every replay that
+  // those entries link, so a receipt cannot leave out a section and have the rules of that section skipped.
+  const entry=id=>release?published.items.some(item=>item.id===id):pageData.includes('id="item-'+id+'"');
+  hasShippingPick=entry("shipping-pick");
+  hasForklift=entry("shipping-forklift");
+  hasMatrix=entry("shipping-pallet-matrix");
+  hasRoller=entry("rail-roller-zones");
+  hasWest=entry("west-freight-transfer");
   fleet=hasMatrix?"submission/Pallet-Fleet.html":"submission/Fleet-Dispatch.html";
   const folder=hasWest?"/west-transfer":hasRoller?"/roller-zones":hasMatrix?"/pallet-rack":hasForklift?"/shipping-forklift":hasShippingPick?"/shipping-pick":"";
   dir=receipt?dirname(receipt):resolve(output||("results/endurance-review/factory-square/"+(remote?"online/":"")+"qnx-coverage"+folder));
@@ -86,6 +103,20 @@ async function verify(r){
     assert.ok(r.groups.includes(item.group)&&item.sources.length>0,item.id);
     for(const file of item.sources)assert.ok(Object.hasOwn(r.sources,file),file);
   }
+  assert.deepEqual(Object.keys(r.sources).sort(),[...new Set(r.items.flatMap(item=>item.sources))].sort(),"Every recorded source is cited by an entry");
+  // The receipt lists the whole index of its page: every group in order and every entry with its group. The page
+  // of a stored online receipt is its release's. This checkout holds those bytes until the page next changes;
+  // python -m scripts.check_public_release --history reads them at the release's revision at any time.
+  if(!release||sha(pageData)===pageHash){
+    const listed=pageIndex(pageData);
+    assert.deepEqual(r.groups,listed.groups,"The receipt's groups differ from the index");
+    assert.deepEqual(r.items.map(item=>[item.id,item.group]),listed.entries,"The receipt's entries differ from the index");
+  }
+  // Each view records exactly the replays that the listed entries link.
+  const linked=Object.entries(replays).filter(([id])=>r.items.some(item=>item.id===id)).map(([,section])=>section).sort();
+  assert.deepEqual(Object.keys(r.views).sort(),["desktop","phone"]);
+  for(const [label] of labels)assert.deepEqual(Object.keys(r.views[label]).filter(key=>!viewFacts.includes(key)).sort(),linked,
+    label+" must record every replay that the listed entries link, and no other");
   const route=await sourceJSON("results/endurance-v2/square-dispatch/report.json");
   const twin=await sourceJSON("results/endurance-v2/twin-forklift/report.json");
   const measures=[["factory-routes",[route.counts.ADMIT,route.counts.HOLD]],
@@ -218,6 +249,8 @@ if(checking){
   }
 }else{
   assert.ok(python&&chrome,"Usage: PYTHON CHROME [URL] [OUT], --check or --check-public [OUT]");
+  // Any other address would be recorded as this checkout's file, into the offline receipt's folder.
+  assert.ok(!url||url.startsWith("https://"),"Give the https address of a hosted site, or no URL to open this checkout's file");
   if(remote)(await publishedReleases()).guardOutput(receiptPath);
   await mkdir(dir,{recursive:true});
   const r={schema:"loadwise-qnx-coverage-browser/1",source:remote?target:page,

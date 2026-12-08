@@ -70,6 +70,8 @@ class VerifyPagesSiteTests(unittest.TestCase):
         self.assertEqual(code, 0, out)
         record = json.loads(receipt.read_text(encoding="utf-8"))
         self.assertEqual((record["status"], record["files"], record["mismatches"]), ("PASS", 4, []))
+        # This guards a Windows run: there a text file gets CRLF unless the writer names the newline. On Linux and
+        # macOS it cannot fail, so the CI jobs, which run on Ubuntu, do not exercise it.
         self.assertNotIn(b"\r", receipt.read_bytes(), "The record has LF line endings on every platform")
 
     def test_deployed_difference_is_reported(self):

@@ -422,6 +422,16 @@ async function verify(record) {
     assert.deepEqual(record.web_entry.optional_downloads, []);
     assert.deepEqual(record.intro.gallery_replay, {label:"Replay logo animation", explicit:true, reduced_motion:true,
       active_animations:0, consumed:true, session_key:"1"});
+    if (release) {
+      // The release's manifest says how the map was served: a loader in place of the application, and a start
+      // script that this loader pins. A receipt of the release records exactly that, so none of the rules below
+      // can be skipped by recording another transport.
+      const loader = release.manifestFile(filename) !== appHash;
+      assert.equal(record.served.transport, loader ? "verified-extension" : "standalone",
+        `Release ${release.id} served the map ${loader ? "through a loader" : "whole"}; its receipt records another transport`);
+      assert.equal(record.served.launcher !== undefined, Object.hasOwn(release.manifest_observed.files, startScriptFile),
+        `The receipt records a start script exactly when the manifest of release ${release.id} lists ${startScriptFile}`);
+    }
     if (record.served.transport === "verified-extension") {
       const transport = record.served;
       assert.equal(transport.onboard_optics_sha256, sha(opticsReceipt));

@@ -8,7 +8,8 @@ The newest entry describes the last recorded visit. This script checks that reco
   python -m scripts.check_public_release                    the releases, their publication and Pages
                                                             verification records, and their receipts
   python -m scripts.check_public_release --history          also rebuild every digest from each release's
-                                                            Git revision
+                                                            Git revision, and compare the release's manifest
+                                                            entries and its coverage receipt with that revision
   python -m scripts.check_public_release --require-current  also fail unless the newest release serves this
                                                             checkout's pages and staged manifest (run it
                                                             before submission)
@@ -62,6 +63,19 @@ VERIFICATION = "pages-verification.json"
 # Browser receipts of the loopback stage; check_judge_gallery.mjs --stage binds them to this checkout's stage.
 GALLERY_RECEIPTS = ("results/endurance-review/factory-square/gallery/browser/browser.json",
                     "results/endurance-review/factory-square/driver-gallery/workstation/browser.json")
+# The gallery recorder saves the stage manifest it observed beside its receipt (check_judge_gallery.mjs). A release
+# that records the digest of the manifest it served is compared with the copy that has this digest.
+MANIFEST_COPIES = tuple(posixpath.dirname(receipt) + "/manifest.json" for receipt in GALLERY_RECEIPTS)
+# The index that check_qnx_coverage.mjs opens. Its markup lists every group and entry, and its own count of them.
+COVERAGE_PAGE = "submission/QNX-Coverage.html"
+COVERAGE_MARKUP = re.compile(rb'<section class="coverage-group" id="([^"]+)" data-group="([^"]+)"'
+                             rb'|<article class="coverage-item" data-item="([^"]+)"')
+COVERAGE_COUNT = re.compile(rb'id="coverage-count" data-items="(\d+)" data-groups="(\d+)"')
+# The entries whose replay the coverage check opens, and the section of each view that records that replay.
+COVERAGE_SECTIONS = {"shipping-pick": "shipping_pick", "shipping-forklift": "shipping_forklift",
+                     "shipping-pallet-matrix": "pallet_rack", "rail-roller-zones": "roller_zones",
+                     "west-freight-transfer": "west_transfer", "lwfc-shift": "factory_control"}
+COVERAGE_VIEW = {"width", "height", "fits", "opened_groups", "evidence_open", "arrived_from_fleet", "replay_loaded"}
 
 
 def need(ok, message):
@@ -101,6 +115,73 @@ def application_bytes(page, raw):
     return raw.replace(b"\r\n", b"\n") if page == "index.html" else raw
 
 
+def checkout_file(path):
+    file = ROOT / path
+    return file.read_bytes() if file.is_file() else None
+
+
+def observed_entries(manifest):
+    """The entries of a served manifest that a release records: the ones the online checks read."""
+    listed = MANIFEST_FILES + tuple(name for name in LATER_MANIFEST_FILES if name in manifest["files"])
+    observed = {"fleet_orders_application_sha256": manifest["fleet_orders_application_sha256"],
+                **{key: manifest[key] for key in LATER_MANIFEST_DIGESTS if key in manifest},
+                "files": {name: manifest["files"][name]["sha256"] for name in listed}}
+    shared = {page: digest for page, digest in manifest.get("shared_page_application_sha256", {}).items() if page in SHARED_PAGES}
+    if shared:
+        observed["shared_page_application_sha256"] = shared
+    return observed
+
+
+def served_manifest(release, read):
+    """The manifest that the release served, from the copy a gallery receipt keeps; None without such a copy.
+
+    read(path) returns the bytes of a repository path, or None where the path does not exist.
+    """
+    for path in MANIFEST_COPIES:
+        raw = read(path)
+        if raw is not None and sha(raw) == release.get("manifest_sha256"):
+            return json.loads(raw)
+    return None
+
+
+def manifest_entries(release, manifest):
+    """Fail unless the release records exactly the entries of this manifest that the online checks read."""
+    recorded, served = release["manifest_observed"], observed_entries(manifest)
+    differing = ({key for key in recorded.keys() | served.keys() if key != "files" and recorded.get(key) != served.get(key)}
+                 | {name for name in recorded["files"].keys() | served["files"].keys()
+                    if recorded["files"].get(name) != served["files"].get(name)})
+    need(not differing, f"release {release['id']}: manifest_observed differs from the manifest "
+                        f"{release['manifest_sha256'][:12]} that the release served: " + ", ".join(sorted(differing)))
+    return sum(len(value) if isinstance(value, dict) else 1 for value in served.values())
+
+
+def coverage_index(page):
+    """A coverage page's groups in order, and its entries with their groups in order, as its markup lists them."""
+    groups, entries, group = [], [], None
+    for section, name, entry in COVERAGE_MARKUP.findall(page):
+        if entry:
+            entries.append([entry.decode(), group])
+        else:
+            groups.append(section.decode())
+            group = name.decode()
+    count = COVERAGE_COUNT.search(page)
+    need(count and [int(number) for number in count.groups()] == [len(entries), len(groups)],
+         f"the markup of {COVERAGE_PAGE} differs from the page's own count of entries and groups")
+    return groups, entries
+
+
+def coverage_receipt(receipt, data, page, where):
+    """Fail unless the receipt lists the page's whole index and records exactly the replays that its entries link."""
+    groups, entries = coverage_index(page)
+    need(data["groups"] == groups and [[item["id"], item["group"]] for item in data["items"]] == entries,
+         f"{receipt}: its groups and entries differ from the index {where}")
+    linked = {COVERAGE_SECTIONS[entry] for entry, group in entries if entry in COVERAGE_SECTIONS}
+    need(set(data["views"]) == {"desktop", "phone"}
+         and all(set(view) - COVERAGE_VIEW == linked for view in data["views"].values()),
+         f"{receipt}: its views do not record exactly the replays that the index {where} links")
+    return len(entries)
+
+
 def validate(record):
     """Check every release and its receipts; return the releases, oldest first."""
     need(record.get("schema") == SCHEMA, "unknown release schema (expected " + SCHEMA + ")")
@@ -114,9 +195,12 @@ def validate(record):
         need(SITE.fullmatch(release["url"]), f"release {rid}: url must be an https site, optionally with a project path")
         need(re.fullmatch(r"[0-9a-f]{40}", release["repository_revision"]), f"release {rid}: revision must be a full commit id")
         observed = release["manifest_observed"]
+        shared = observed.get("shared_page_application_sha256", {})
+        need(isinstance(observed["files"], dict) and isinstance(shared, dict)
+             and (shared or "shared_page_application_sha256" not in observed),
+             f"release {rid}: manifest_observed lists its files, and its shared pages if it has any, as objects of digests")
         digests = [*release["applications"].values(), *observed["files"].values(), observed["fleet_orders_application_sha256"],
-                   *(observed[key] for key in LATER_MANIFEST_DIGESTS if key in observed),
-                   *observed.get("shared_page_application_sha256", {}).values()]
+                   *(observed[key] for key in LATER_MANIFEST_DIGESTS if key in observed), *shared.values()]
         if "manifest_sha256" in release:
             digests.append(release["manifest_sha256"])
         need(all(isinstance(d, str) and HEX.fullmatch(d) for d in digests), f"release {rid}: every digest must be a SHA-256")
@@ -124,6 +208,11 @@ def validate(record):
              f"release {rid}: manifest and application digests of the map differ")
         need(observed["files"]["index.html"] == release["applications"]["index.html"],
              f"release {rid}: manifest and application digests of the entrance differ")
+        # While this checkout keeps the manifest that the release served, the release must record exactly the
+        # entries of it that the online checks read. --history compares them at the release's revision.
+        manifest = served_manifest(release, checkout_file)
+        if manifest is not None:
+            manifest_entries(release, manifest)
         publication = None
         if release.get("publication_record"):
             publication = load(ONLINE / release["publication_record"])
@@ -135,6 +224,11 @@ def validate(record):
                  and not check.get("mismatches") and site(check["url"]) == site(release["url"])
                  and check["served_manifest_sha256"] == check["staged_manifest_sha256"] == release.get("manifest_sha256"),
                  f"release {rid}: its Pages verification did not pass for this site and manifest")
+        # A verification kept in the release's folder belongs to the release: leaving it out of the record would
+        # also leave out the manifest digest, and with it the comparison of the manifest entries.
+        kept = ONLINE / "releases" / rid / VERIFICATION
+        need(not kept.is_file() or release.get("verification") == kept.relative_to(ONLINE).as_posix(),
+             f"release {rid}: its folder keeps {VERIFICATION}; the release must name it as its verification")
         need(release["observed_by"], f"release {rid} registers no receipt")
         for receipt, command in release["observed_by"].items():
             need(receipt not in owner, f"{receipt} is registered by releases {owner.get(receipt)} and {rid}")
@@ -153,8 +247,10 @@ def validate(record):
     return releases
 
 
-def at_revision(revision, path):
+def at_revision(revision, path, *, optional=False):
     result = subprocess.run(["git", "show", f"{revision}:{path}"], cwd=ROOT, capture_output=True)
+    if optional and result.returncode != 0:
+        return None
     need(result.returncode == 0, f"{path} is not readable at {revision[:12]}; use a full clone that contains the release")
     return result.stdout
 
@@ -187,6 +283,7 @@ def check_redacted_origin(release, *, compare_originals=False):
 
 
 def history(release):
+    """Rebuild what the release records from its revision; return what matched, for the report."""
     if release.get("origin_redaction"):
         check_redacted_origin(release, compare_originals=True)
     revision = release["repository_revision"]
@@ -196,14 +293,27 @@ def history(release):
         source = release.get("application_sources", {}).get(page, page)
         need(sha(application_bytes(page, at_revision(revision, source))) == digest,
              f"{page} at {revision[:12]} differs from release {release['id']}")
-    cited = 0
+    matched = [f"{len(release['applications'])} published files"]
+    if "manifest_sha256" in release:
+        manifest = served_manifest(release, lambda path: at_revision(revision, path, optional=True))
+        need(manifest is not None, f"release {release['id']}: no gallery receipt at {revision[:12]} keeps the manifest "
+                                   f"{release['manifest_sha256'][:12]} that the release served")
+        matched.append(f"{manifest_entries(release, manifest)} manifest entries")
+    cited = entries = 0
     for receipt, command in release["observed_by"].items():
         if "operator_ui/check_qnx_coverage.mjs" in command.split():
-            for path, digest in load(ROOT / receipt)["sources"].items():
+            data = load(ROOT / receipt)
+            for path, digest in data["sources"].items():
                 text = at_revision(revision, path).replace(b"\r\n", b"\n")
                 need(sha(text) == digest, f"published citation of {path} differs from {revision[:12]}")
                 cited += 1
-    return len(release["applications"]), cited
+            # The receipt must list the whole index of the page that the release published, and record every replay
+            # that this index links: a receipt cannot leave out an entry or a replay of its release.
+            entries += coverage_receipt(receipt, data, at_revision(revision, COVERAGE_PAGE), f"at {revision[:12]}")
+    matched.append(f"{cited} cited sources")
+    if entries:
+        matched.append(f"the coverage index of {entries} entries")
+    return matched
 
 
 def checkout_application(page):
@@ -253,14 +363,11 @@ def add_release(release_id, url, dist):
         applications[page] = checkout_application(page)
         need(sha(application_bytes(page, at_revision(revision, source))) == applications[page],
              f"{source} differs from HEAD; record the release from the deployed commit without local changes")
-    manifest = json.loads(staged_raw)
-    listed = MANIFEST_FILES + tuple(name for name in LATER_MANIFEST_FILES if name in manifest["files"])
-    observed = {"fleet_orders_application_sha256": manifest["fleet_orders_application_sha256"],
-                **{key: manifest[key] for key in LATER_MANIFEST_DIGESTS if key in manifest},
-                "files": {name: manifest["files"][name]["sha256"] for name in listed}}
-    shared = {page: digest for page, digest in manifest.get("shared_page_application_sha256", {}).items() if page in SHARED_PAGES}
-    if shared:
-        observed["shared_page_application_sha256"] = shared
+    # --history compares the release with the manifest copy that a gallery receipt of this commit keeps.
+    need(any(checkout_file(path) == staged_raw and at_revision(revision, path) == staged_raw for path in MANIFEST_COPIES),
+         "no gallery receipt of this commit keeps the deployed manifest beside it (" + ", ".join(MANIFEST_COPIES)
+         + "); record the gallery receipts from this stage and commit them before recording the release")
+    observed = observed_entries(json.loads(staged_raw))
     observed_by = {}
     for name, (receipt, command) in RECORDERS.items():
         path = folder / name / receipt
@@ -301,16 +408,20 @@ def main():
         need(args.url, "--add-release needs --url")
         add_release(args.add_release, args.url, args.dist)
         return 0
-    releases = validate(load(RECORD))
-    for release in releases:
-        publication = release.get("publication_record")
-        print(f"release {release['id']}: {release['url']} revision {release['repository_revision'][:12]}, "
-              f"{len(release['observed_by'])} receipts" + (f", publication record {publication}" if publication else ""))
-    if args.history:
+    try:
+        releases = validate(load(RECORD))
         for release in releases:
-            pages, cited = history(release)
-            print(f"PASS release {release['id']}: {pages} published files and {cited} cited sources match "
-                  f"revision {release['repository_revision'][:12]}")
+            publication = release.get("publication_record")
+            print(f"release {release['id']}: {release['url']} revision {release['repository_revision'][:12]}, "
+                  f"{len(release['observed_by'])} receipts" + (f", publication record {publication}" if publication else ""))
+        if args.history:
+            for release in releases:
+                matched = history(release)
+                print(f"PASS release {release['id']}: {', '.join(matched[:-1])} and {matched[-1]} match "
+                      f"revision {release['repository_revision'][:12]}")
+    except (AttributeError, KeyError, TypeError) as error:
+        # A record or receipt of another shape than the checks read is a failed check, not a crash.
+        need(False, f"the release record or one of its receipts lacks the recorded structure ({type(error).__name__}: {error})")
     current = releases[-1]
     problems = behind(current)
     for problem in problems:

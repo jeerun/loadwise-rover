@@ -115,7 +115,16 @@ async function verify(r) {
   const cinematic = driving || r.schema === shutterSchema;
   assert.equal(r.scope.includes("touch emulation"),true);
   assert.equal(r.source.startsWith("https://"), online);
-  if (release) assert.ok(release.contains(r.source), "Online receipt from another site than release " + release.id);
+  if (release) {
+    assert.ok(release.contains(r.source), "Online receipt from another site than release " + release.id);
+    // The schema a receipt names selects the rules above. The release's manifest says which edition the site
+    // served: one with the driving application, and one with the scenery bundle. A receipt of the release
+    // therefore cannot name an earlier schema and have the rules of its edition skipped.
+    assert.equal(driving, release.manifest_observed.forklift_driving_application_sha256 !== undefined,
+      `The manifest of release ${release.id} ${driving ? "lists no" : "lists a"} driving application; its receipt names another edition`);
+    assert.equal(environment, Object.hasOwn(release.manifest_observed.files, environmentBundle),
+      `The manifest of release ${release.id} ${environment ? "lists no" : "lists a"} scenery bundle; its receipt names another edition`);
+  }
   assert.equal(r.landing_application_sha256, expected.entry);
   assert.equal(r.paired_application_sha256, expected.pair);
   assert.equal(r.map_application_sha256, expected.map);
