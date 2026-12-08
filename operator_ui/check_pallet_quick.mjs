@@ -129,7 +129,7 @@ function applyPublishedMapEdits(transport) {
 async function loaderFromTemplate(transport, extension) {
   // The November archive served an earlier loader. Rebuild its recorded bytes using that template.
   let templateFile = "operator_ui/static/fleet_orders_online.html";
-  const archivedLoader = release?.id === "archive-20261127";
+  const archivedLoader = Boolean(release?.archive);
   const inlineEdits = transport.map_edits_json?.startsWith("[");
   if (archivedLoader) templateFile = "operator_ui/static/fleet_orders_online-20261127.html";
   else if (inlineEdits) templateFile = "operator_ui/static/fleet_orders_online-inline.html";
