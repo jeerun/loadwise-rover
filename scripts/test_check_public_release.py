@@ -143,6 +143,26 @@ class ReleaseRecord(unittest.TestCase):
         with self.assertRaisesRegex(SystemExit, cpr.ARCHIVE_REDACTION + " is kept, and no release of the record names it$"):
             cpr.validate(self.record(self.old, release))
 
+    def test_the_kit_verifier_reads_one_receipt_of_a_check_from_every_release(self):
+        # scripts/package_submission.py runs as a script and imports its neighbours by their plain names.
+        scripts = str(Path(cpr.__file__).resolve().parent)
+        sys.path.insert(0, scripts)
+        self.addCleanup(sys.path.remove, scripts)
+        import package_submission as kit
+        pages = self.pages_release()
+        found = kit.registered_receipts([self.old, pages], "check_pallet_quick.mjs")
+        self.assertEqual([(receipt, release["id"]) for receipt, release in found], [
+            ("results/old/usability/browser.json", "old-site"),
+            ("results/endurance-review/factory-square/online/releases/pages-1/usability/browser.json", "pages-1")])
+        first_orders = cpr.RECORDERS["usability"][1]
+        none = {receipt: command for receipt, command in self.old["observed_by"].items() if command != first_orders}
+        two = {**self.old["observed_by"], "results/old/extra/browser.json": first_orders}
+        # A release without the receipt is not skipped, and a second receipt is not passed over.
+        for name, observed_by, count in (("none", none, 0), ("two", two, 2)):
+            with self.subTest(name), self.assertRaisesRegex(
+                    ValueError, f"Release old-site registers {count} receipts of operator_ui/check_pallet_quick.mjs"):
+                kit.registered_receipts([{**self.old, "observed_by": observed_by}, pages], "check_pallet_quick.mjs")
+
     def test_require_current_names_every_difference(self):
         self.assertEqual(len(cpr.behind(self.old)), len(cpr.PAGES) + 1)
         self.assertEqual(cpr.behind(self.pages_release()), [])
