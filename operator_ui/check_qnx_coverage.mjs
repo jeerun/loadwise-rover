@@ -100,7 +100,7 @@ async function verify(r){
   assert.equal(r.fleet_sha256,fleetHash);
   if(remote){
     assert.match(r.source,/^https:\/\/.+\/submission\/QNX-Coverage\.html$/);
-    if(release)assert.ok(release.contains(r.source),"Online receipt from another site than release "+release.id);
+    if(release)assert.equal(r.source,release.base+page,"Online receipt of another address than the coverage page of release "+release.id);
     assert.equal(r.application_html_sha256,pageHash);
     assert.match(r.served_page_sha256,/^[a-f0-9]{64}$/);
   }else assert.equal(r.source,page);

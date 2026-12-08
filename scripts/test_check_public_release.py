@@ -3,6 +3,7 @@ import copy
 import hashlib
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -13,6 +14,7 @@ from scripts import check_public_release as cpr
 
 OLD = "https://old.example.site"
 PAGES = "https://owner.github.io/loadwise-rover/"
+RELEASES = "results/endurance-review/factory-square/online/releases/"
 
 
 def sha(data):
@@ -26,7 +28,8 @@ class ReleaseRecord(unittest.TestCase):
         self.root = Path(folder.name)
         self.online = self.root / "results/endurance-review/factory-square/online"
         self.online.mkdir(parents=True)
-        for name, value in (("ROOT", self.root), ("ONLINE", self.online), ("RECORD", self.online / "release.json")):
+        for name, value in (("ROOT", self.root), ("ONLINE", self.online), ("RECORD", self.online / "release.json"),
+                            ("RECORDED", ("old-site",))):
             patch = mock.patch.object(cpr, name, value)
             patch.start()
             self.addCleanup(patch.stop)
@@ -41,11 +44,13 @@ class ReleaseRecord(unittest.TestCase):
                                "files": {"index.html": {"sha256": self.pages["index.html"]},
                                          "submission/Factory-Square.html": {"sha256": "a" * 64},
                                          "submission/Fleet-Orders.html": {"sha256": "b" * 64}}}).encode())
+        # An earlier release on another site. This checkout keeps no copy of the manifest that it served.
         self.old = {"id": "old-site", "url": OLD, "repository_revision": "1" * 40,
+                    "verification": self.verification("old-site", OLD, "f" * 64, 3), "manifest_sha256": "f" * 64,
                     "applications": {page: "c" * 64 for page in cpr.PAGES},
                     "manifest_observed": {"fleet_orders_application_sha256": "c" * 64,
                                           "files": {"index.html": "c" * 64, "submission/Fleet-Orders.html": "d" * 64}},
-                    "observed_by": self.receipts("results/old", OLD + "/")}
+                    "observed_by": self.receipts(RELEASES + "old-site", OLD + "/")}
 
     def write(self, relative, data):
         path = self.root / relative
@@ -53,13 +58,23 @@ class ReleaseRecord(unittest.TestCase):
         path.write_text(json.dumps(data), encoding="utf-8")
         return path
 
-    def receipts(self, folder, source):
-        """One receipt of each online check in a folder, named as the recorders name them; what a release registers."""
+    def receipts(self, folder, site):
+        """One receipt of each online check in a folder, named as the recorders name them, each of the address that
+        its check opens on the site; what a release registers."""
         observed_by = {}
         for name, (file, command) in cpr.RECORDERS.items():
-            self.write(f"{folder}/{name}/{file}", {"source": source})
+            self.write(f"{folder}/{name}/{file}", {"source": site + cpr.OPENED[name]})
             observed_by[f"{folder}/{name}/{file}"] = command
         return observed_by
+
+    def verification(self, release_id, url, manifest_sha256, files):
+        """A passing Pages verification in the release's folder; returns the name by which the release names it."""
+        name = f"releases/{release_id}/{cpr.VERIFICATION}"
+        self.write(self.online.relative_to(self.root) / name, {
+            "schema": "loadwise-pages-verification/1", "url": url, "checked_utc": "2026-12-08T00:00:00+00:00",
+            "staged_manifest_sha256": manifest_sha256, "served_manifest_sha256": manifest_sha256,
+            "files": files, "mismatches": [], "status": "PASS"})
+        return name
 
     def stage(self, manifest):
         """The stage that both gallery receipts observed; each keeps the manifest beside it, as the recorder saves it."""
@@ -72,8 +87,10 @@ class ReleaseRecord(unittest.TestCase):
         return {"schema": cpr.SCHEMA, "releases": list(releases)}
 
     def pages_release(self, **changes):
-        observed_by = self.receipts("results/endurance-review/factory-square/online/releases/pages-1", PAGES)
+        observed_by = self.receipts(RELEASES + "pages-1", PAGES)
         release = {**self.old, "id": "pages-1", "url": PAGES, "applications": dict(self.pages),
+                   "verification": self.verification("pages-1", PAGES, sha(self.manifest),
+                                                     len(json.loads(self.manifest)["files"])),
                    "manifest_sha256": sha(self.manifest),
                    "manifest_observed": {"fleet_orders_application_sha256": self.pages["submission/Fleet-Orders.html"],
                                          "files": {"index.html": self.pages["index.html"],
@@ -101,6 +118,48 @@ class ReleaseRecord(unittest.TestCase):
         with self.assertRaisesRegex(SystemExit, "another site"):
             cpr.validate(self.record(self.old, elsewhere))
 
+    def test_a_receipt_records_the_address_that_its_check_opens(self):
+        release = self.pages_release()
+        coverage = RELEASES + "pages-1/qnx-coverage/browser.json"
+        page = PAGES + cpr.COVERAGE_PAGE
+        for name, receipt in (("another page of the site", {"source": PAGES + "submission/Fleet-Orders.html"}),
+                              ("the site itself", {"source": PAGES}),
+                              ("the page with a query", {"source": page + "?edition=2"}),
+                              ("a second address", {"source": page, "url": PAGES})):
+            self.write(coverage, receipt)
+            with self.subTest(name), self.assertRaisesRegex(
+                    SystemExit, "qnx-coverage/browser.json: recorded at another address than " + re.escape(page)
+                                + ", which its check opens on release pages-1$"):
+                cpr.validate(self.record(self.old, release))
+        self.write(coverage, {"source": page})
+        cpr.validate(self.record(self.old, release))
+
+    def test_the_record_lists_exactly_the_releases_that_the_checker_names(self):
+        old, pages = self.old, self.pages_release()
+        # A release is never removed from the record, and none is put before an earlier one.
+        for name, record in (("the first release left out", self.record(pages)), ("another order", self.record(pages, old))):
+            with self.subTest(name), self.assertRaisesRegex(
+                    SystemExit, "the record begins with the releases old-site, which RECORDED in scripts/check_public_release.py"):
+                cpr.validate(record)
+        with mock.patch.object(cpr, "RECORDED", ("old-site", "pages-1")):
+            cpr.validate(self.record(old, pages))
+            # Its folder removed with it, the release is still missing.
+            for kept in sorted((self.online / "releases/pages-1").rglob("*"), reverse=True):
+                kept.rmdir() if kept.is_dir() else kept.unlink()
+            (self.online / "releases/pages-1").rmdir()
+            with self.assertRaisesRegex(SystemExit, "the record begins with the releases old-site, pages-1, which RECORDED"):
+                cpr.validate(self.record(old))
+        cpr.validate(self.record(old))
+        # --add-release appends a release. The check then fails until the checker names that release too.
+        pages = self.pages_release()
+        (self.online / "release.json").write_text(json.dumps(self.record(old, pages)), encoding="utf-8")
+        with mock.patch.object(sys, "argv", ["check_public_release"]), mock.patch("builtins.print"):
+            with self.assertRaisesRegex(SystemExit, "^FAIL release pages-1 is recorded, and RECORDED in "
+                                                    "scripts/check_public_release.py does not name it yet"):
+                cpr.main()
+            with mock.patch.object(cpr, "RECORDED", ("old-site", "pages-1")):
+                self.assertEqual(cpr.main(), 0)
+
     def test_a_release_registers_one_receipt_for_each_online_check(self):
         cpr.validate(self.record(self.old))
         registered = self.old["observed_by"]
@@ -122,17 +181,29 @@ class ReleaseRecord(unittest.TestCase):
     def test_what_a_release_keeps_on_disk_has_its_release_in_the_record(self):
         release = self.pages_release()
         cpr.validate(self.record(self.old, release))
-        # A receipt in the release's folder is the one that the release registers for its check.
-        kept = next(iter(release["observed_by"]))
-        moved = "results/elsewhere/first-visit/browser.json"
-        self.write(moved, {"source": PAGES})
-        elsewhere = {moved if receipt == kept else receipt: command for receipt, command in release["observed_by"].items()}
-        second = list(release["observed_by"])[1]
-        swapped = {**release["observed_by"], kept: release["observed_by"][second], second: release["observed_by"][kept]}
-        for name, observed_by in (("registered at another path", elsewhere), ("registered for another check", swapped)):
-            with self.subTest(name), self.assertRaisesRegex(
-                    SystemExit, "its folder keeps first-visit/browser.json; the release must register it for its check$"):
-                cpr.validate(self.record(self.old, {**release, "observed_by": observed_by}))
+        # A receipt in the release's folder is the one that the release registers for its check: for each check.
+        registered = release["observed_by"]
+        moved = self.receipts("results/elsewhere", PAGES)
+        for kept, other in zip(registered, [*registered][1:] + [*registered][:1]):
+            folder, file = kept.split("/")[-2:]
+            elsewhere = {f"results/elsewhere/{folder}/{file}" if receipt == kept else receipt: command
+                         for receipt, command in registered.items()}
+            swapped = {**registered, kept: registered[other], other: registered[kept]}
+            # Of two receipts that changed places, the message names the one whose check comes first.
+            first = "/".join(min(kept, other, key=[*registered].index).split("/")[-2:])
+            for name, observed_by, named in (("registered at another path", elsewhere, f"{folder}/{file}"),
+                                             ("registered for another check", swapped, first)):
+                with self.subTest(name, receipt=folder), self.assertRaisesRegex(
+                        SystemExit, f"its folder keeps {named}; the release must register it for its check$"):
+                    cpr.validate(self.record(self.old, {**release, "observed_by": observed_by}))
+        # Receipts that the folder no longer keeps are missing: a release registers the five of its folder.
+        for kept in registered:
+            (self.root / kept).unlink()
+        with self.assertRaisesRegex(SystemExit, "release pages-1: a release names releases/pages-1/" + cpr.VERIFICATION
+                                    + " as its verification and registers the five receipts of its folder " + RELEASES + "pages-1/$"):
+            cpr.validate(self.record(self.old, {**release, "observed_by": moved}))
+        release = self.pages_release()
+        cpr.validate(self.record(self.old, release))
         # A folder under releases/ has its release.
         with self.assertRaisesRegex(SystemExit, "no release for the folder releases/pages-1; record it with --add-release"):
             cpr.validate(self.record(self.old))
@@ -142,26 +213,6 @@ class ReleaseRecord(unittest.TestCase):
         (self.online / cpr.ARCHIVE_REDACTION).write_text("{}", encoding="utf-8")
         with self.assertRaisesRegex(SystemExit, cpr.ARCHIVE_REDACTION + " is kept, and no release of the record names it$"):
             cpr.validate(self.record(self.old, release))
-
-    def test_the_kit_verifier_reads_one_receipt_of_a_check_from_every_release(self):
-        # scripts/package_submission.py runs as a script and imports its neighbours by their plain names.
-        scripts = str(Path(cpr.__file__).resolve().parent)
-        sys.path.insert(0, scripts)
-        self.addCleanup(sys.path.remove, scripts)
-        import package_submission as kit
-        pages = self.pages_release()
-        found = kit.registered_receipts([self.old, pages], "check_pallet_quick.mjs")
-        self.assertEqual([(receipt, release["id"]) for receipt, release in found], [
-            ("results/old/usability/browser.json", "old-site"),
-            ("results/endurance-review/factory-square/online/releases/pages-1/usability/browser.json", "pages-1")])
-        first_orders = cpr.RECORDERS["usability"][1]
-        none = {receipt: command for receipt, command in self.old["observed_by"].items() if command != first_orders}
-        two = {**self.old["observed_by"], "results/old/extra/browser.json": first_orders}
-        # A release without the receipt is not skipped, and a second receipt is not passed over.
-        for name, observed_by, count in (("none", none, 0), ("two", two, 2)):
-            with self.subTest(name), self.assertRaisesRegex(
-                    ValueError, f"Release old-site registers {count} receipts of operator_ui/check_pallet_quick.mjs"):
-                kit.registered_receipts([{**self.old, "observed_by": observed_by}, pages], "check_pallet_quick.mjs")
 
     def test_require_current_names_every_difference(self):
         self.assertEqual(len(cpr.behind(self.old)), len(cpr.PAGES) + 1)
@@ -194,8 +245,10 @@ class ReleaseRecord(unittest.TestCase):
                 cpr.check_redacted_origin(release)
             # Another archived copy in the checkout, which the inventory does not list.
             receipt.write_bytes(copy)
-            unlisted = self.write("results/endurance-review/factory-square/fleet/online/browser.json", {"source": alias + "/"})
-            with self.assertRaisesRegex(SystemExit, "inventory leaves out results/endurance-review/factory-square/fleet/online/browser.json$"):
+            # Most archived copies lie outside the factory square. A folder is not a copy, whatever its name.
+            (self.root / "results/endurance-review/pallet-rack/online/frames.json").mkdir(parents=True)
+            unlisted = self.write("results/endurance-review/pallet-rack/online/browser.json", {"source": alias + "/"})
+            with self.assertRaisesRegex(SystemExit, "inventory leaves out results/endurance-review/pallet-rack/online/browser.json$"):
                 cpr.check_redacted_origin(release)
             unlisted.unlink()
             cpr.check_redacted_origin(release)
@@ -222,15 +275,22 @@ class ReleaseRecord(unittest.TestCase):
         cpr.validate(self.record(self.old, self.pages_release(manifest_observed=changed)))
 
     def test_a_release_names_the_pages_verification_that_its_folder_keeps(self):
-        release = self.pages_release()
+        named = self.pages_release()
         kept = "releases/pages-1/" + cpr.VERIFICATION
-        self.write(self.online.relative_to(self.root) / kept, {
-            "schema": "loadwise-pages-verification/1", "url": PAGES, "checked_utc": "2026-12-08T00:00:00+00:00",
-            "staged_manifest_sha256": sha(self.manifest), "served_manifest_sha256": sha(self.manifest),
-            "files": 3, "mismatches": [], "status": "PASS"})
+        self.assertEqual(named["verification"], kept)
+        cpr.validate(self.record(self.old, named))
+        release = {key: value for key, value in named.items() if key != "verification"}
         with self.assertRaisesRegex(SystemExit, "must name it as its verification"):
             cpr.validate(self.record(self.old, release))
-        named = {**release, "verification": kept}
+        # Removed from the folder together with its name, and with the manifest digest, it is still missing.
+        check = (self.online / kept).read_bytes()
+        (self.online / kept).unlink()
+        for name, bare in (("the verification", release),
+                           ("and the manifest digest", {key: value for key, value in release.items() if key != "manifest_sha256"})):
+            with self.subTest(name), self.assertRaisesRegex(
+                    SystemExit, "release pages-1: a release names " + kept + " as its verification and registers"):
+                cpr.validate(self.record(self.old, bare))
+        (self.online / kept).write_bytes(check)
         cpr.validate(self.record(self.old, named))
         # Named, the verification also holds the release to the manifest digest it verified.
         for name, digest in (("no digest", None), ("another digest", "7" * 64)):
@@ -305,12 +365,13 @@ class ReleaseRecord(unittest.TestCase):
         self.assertEqual(self.history(release), ["6 published files", "4 manifest entries", "3 cited sources",
                                                  "the coverage index of 3 entries"])
         # The number of files that the release's Pages verification counted is compared with the manifest as well.
-        verified = {**release, "verification": "releases/pages-1/" + cpr.VERIFICATION}
-        self.write(self.online.relative_to(self.root) / verified["verification"], {"files": 3})
-        self.assertEqual(len(self.history(verified)), 4)
-        self.write(self.online.relative_to(self.root) / verified["verification"], {"files": 4})
+        kept = self.online.relative_to(self.root) / release["verification"]
+        check = json.loads((self.root / kept).read_bytes())
+        self.write(kept, {**check, "files": 4})
         with self.assertRaisesRegex(SystemExit, "counts another number of files than the 3 that the manifest"):
-            self.history(verified)
+            self.history(release)
+        self.write(kept, check)
+        self.assertEqual(len(self.history(release)), 4)
         no_replay, no_entry, another_group, extra, no_citation, no_source = (copy.deepcopy(data) for count in range(6))
         # A source that another entry still cites, and a source that no entry cites any longer with its digest.
         no_citation["items"][0]["sources"].remove("docs/NOTE.md")
@@ -365,6 +426,73 @@ class ReleaseRecord(unittest.TestCase):
         with mock.patch.object(sys, "argv", ["check_public_release"]), mock.patch("builtins.print"), \
              self.assertRaisesRegex(SystemExit, "^FAIL the release record or one of its receipts lacks the recorded structure"):
             cpr.main()
+        # So does a receipt that is not JSON, and a named record that is missing.
+        release = self.pages_release()
+        (self.online / "release.json").write_text(json.dumps(self.record(self.old, release)), encoding="utf-8")
+        for name, file in (("not JSON", self.root / next(iter(release["observed_by"]))),
+                           ("missing", self.online / release["verification"])):
+            raw = file.read_bytes()
+            file.write_bytes(b"<html>") if name == "not JSON" else file.unlink()
+            with self.subTest(name), mock.patch.object(sys, "argv", ["check_public_release"]), mock.patch("builtins.print"), \
+                 self.assertRaisesRegex(SystemExit, "^FAIL a record or receipt that the check reads is missing or is not JSON"):
+                cpr.main()
+            file.write_bytes(raw)
+
+    def test_the_archive_names_the_inventory_that_the_checker_names_by_its_digest(self):
+        """An archive as the November one is kept: a publication record, five receipts outside releases/, another
+        archived copy, and the inventory of all of them."""
+        alias = "https://archive.example.invalid"
+        observed_by = self.receipts("results/endurance-review/archive", alias + "/")
+        publication = self.write(self.online.relative_to(self.root) / "publication.json",
+                                 {"schema": "loadwise-publication/1", "url": alias})
+        other = self.write("results/endurance-review/pallet-rack/online/browser.json", {"source": alias + "/"})
+        copies = [publication.relative_to(self.root).as_posix(), other.relative_to(self.root).as_posix(), *observed_by]
+        inventory = {"schema": "loadwise-origin-redaction/1", "source_revision": "a" * 40, "alias": alias,
+                     "origin_sha256": "0" * 64,
+                     "files": {name: {"original_sha256": "0" * 64, "copy_sha256": sha((self.root / name).read_bytes())}
+                               for name in copies}}
+        kept = self.write(self.online.relative_to(self.root) / cpr.ARCHIVE_REDACTION, inventory)
+        for name, value in (("ARCHIVE", "archive"), ("RECORDED", ("archive",)),
+                            ("ARCHIVE_REDACTION_SHA256", sha(kept.read_bytes()))):
+            patch = mock.patch.object(cpr, name, value)
+            patch.start()
+            self.addCleanup(patch.stop)
+        archive = {**{key: value for key, value in self.old.items() if key not in ("verification", "manifest_sha256")},
+                   "id": "archive", "url": alias, "publication_record": "publication.json",
+                   "origin_redaction": cpr.ARCHIVE_REDACTION, "observed_by": observed_by}
+        cpr.validate(self.record(archive, self.old))
+        # The archive names its inventory whatever else it states, and no later release is an archive.
+        for name, record in (
+                ("no inventory named", self.record({key: value for key, value in archive.items() if key != "origin_redaction"}, self.old)),
+                ("a later release names it", self.record(archive, {**self.old, "origin_redaction": cpr.ARCHIVE_REDACTION}))):
+            with self.subTest(name), self.assertRaisesRegex(SystemExit, "unknown or missing historical origin-redaction record$"):
+                cpr.validate(record)
+        # An entry cannot leave the inventory. Without its entry a copy would not be compared, and a copy that
+        # writes the alias in another way would not be found either.
+        del inventory["files"][other.relative_to(self.root).as_posix()]
+        self.write(kept.relative_to(self.root), inventory)
+        other.write_bytes(json.dumps({"source": alias + "/", "observed": 13}).replace("/", "\\/").encode())
+        self.assertNotIn(alias.encode(), other.read_bytes())
+        self.assertEqual(json.loads(other.read_bytes())["source"], alias + "/")
+        with self.assertRaisesRegex(SystemExit, cpr.ARCHIVE_REDACTION + " differs from the inventory that "
+                                                "scripts/check_public_release.py names by its SHA-256$"):
+            cpr.validate(self.record(archive, self.old))
+        with mock.patch.object(cpr, "ARCHIVE_REDACTION_SHA256", sha(kept.read_bytes())):
+            cpr.validate(self.record(archive, self.old))
+            # A later release on a non-resolving alias of its own is no archive either.
+            later = "https://later.example.invalid"
+            on_alias = {**self.old, "id": "later", "url": later, "verification": self.verification("later", later, "f" * 64, 3),
+                        "observed_by": self.receipts(RELEASES + "later", later + "/")}
+            with self.assertRaisesRegex(SystemExit, "release later: unknown or missing historical origin-redaction record$"):
+                cpr.validate(self.record(archive, self.old, on_alias))
+            # Nor does the archive stop being one: recorded on another address and without its inventory, it still
+            # has to name that inventory.
+            plain = "https://plain.example.site"
+            self.write(publication.relative_to(self.root), {"schema": "loadwise-publication/1", "url": plain})
+            moved = {**{key: value for key, value in archive.items() if key != "origin_redaction"}, "url": plain,
+                     "observed_by": self.receipts("results/endurance-review/archive", plain + "/")}
+            with self.assertRaisesRegex(SystemExit, "release archive: unknown or missing historical origin-redaction record$"):
+                cpr.validate(self.record(moved, self.old))
 
     def test_add_release_records_the_verified_deployment_and_its_receipts(self):
         (self.online / "release.json").write_text(json.dumps(self.record(self.old)), encoding="utf-8")
@@ -380,7 +508,7 @@ class ReleaseRecord(unittest.TestCase):
         head = subprocess.CompletedProcess([], 0, stdout="2" * 40 + "\n")
         with mock.patch.object(cpr.subprocess, "run", return_value=head), \
              mock.patch.object(cpr, "at_revision", lambda revision, path: (self.root / path).read_bytes()), \
-             mock.patch("builtins.print"):
+             mock.patch("builtins.print") as printed:
             # A release needs a receipt of each of the five checks: with one of them it is not recorded.
             with self.assertRaisesRegex(SystemExit, "no online receipt of practice-visibility, qnx-coverage, "
                                                     "rack-slot-orders, usability in "):
@@ -388,6 +516,8 @@ class ReleaseRecord(unittest.TestCase):
             self.assertEqual(json.loads((self.online / "release.json").read_bytes()), self.record(self.old))
             self.receipts(folder.relative_to(self.root).as_posix(), PAGES)
             cpr.add_release("pages-2", PAGES, dist)
+            # It tells the operator to name the new release in the checker, which the record cannot do itself.
+            self.assertTrue(any("RECORDED" in str(line) and '"pages-2"' in str(line) for line in printed.call_args_list))
             with self.assertRaises(SystemExit):
                 cpr.add_release("pages-2", PAGES, dist)
         releases = cpr.validate(json.loads((self.online / "release.json").read_bytes()))

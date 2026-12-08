@@ -20,6 +20,10 @@ export const ONLINE = "results/endurance-review/factory-square/online/";
 const sha = bytes => createHash("sha256").update(bytes).digest("hex");
 const hex = /^[0-9a-f]{64}$/;
 const siteURL = /^https:\/\/[^/?#\s]+(?:\/[^?#\s]*)?$/;
+// The November archive (scripts/check_public_release.py names it too). Its map predates the route evidence, the
+// itinerary, the map locator, the named pins and the cargo finder, so its receipts hold none of them. A receipt
+// of any later release holds them all, whether or not the checkout still holds the page that release served.
+export const ARCHIVE = "archive-20261127";
 
 // A receipt's path relative to the checkout, with forward slashes, as release.json lists it.
 export function repositoryPath(file) {
@@ -29,7 +33,7 @@ export function repositoryPath(file) {
 function describe(entry, publication, current) {
   const base = entry.url.endsWith("/") ? entry.url : entry.url + "/";
   return {
-    ...entry, publication, base, current, origin: new URL(base).origin,
+    ...entry, publication, base, current, origin: new URL(base).origin, archive: entry.id === ARCHIVE,
     // True for the release's own URL and every URL under it (its project path, if any).
     contains(url) {
       return typeof url === "string" && (url === base || url === base.slice(0, -1) || url.startsWith(base));

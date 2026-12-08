@@ -17,6 +17,9 @@ The newest entry describes the last recorded visit. This script checks that reco
       after a deployment, record it as a new release from the Pages verification and the five online
       receipts recorded into online/releases/ID/ (online/README.md lists the commands)
 
+A release is never removed from the record. RECORDED below names every release, and the check fails for a record
+that lists other releases: after --add-release, name the new release there.
+
 --history needs a clone containing each source revision. The evidence job fetches those revisions explicitly.
 Nothing here contacts the hosted site.
 """
@@ -59,9 +62,21 @@ RECORDERS = {
     "practice-visibility": ("check.json", "node operator_ui/check_practice_visibility.mjs --check"),
     "qnx-coverage": ("browser.json", "node operator_ui/check_qnx_coverage.mjs --check-public"),
 }
+# The page that each of these checks opens, below the site. Its receipt records that address.
+OPENED = {"first-visit": "", "usability": "submission/Fleet-Orders.html", "rack-slot-orders": "submission/Fleet-Orders.html",
+          "practice-visibility": "submission/Fleet-Orders.html", "qnx-coverage": "submission/QNX-Coverage.html"}
 VERIFICATION = "pages-verification.json"
-# The inventory of the November archive: every archived copy with the digest of its original (check_redacted_origin).
+# The releases of the record, oldest first. A release left out of the record would take its receipts with it, and
+# the record cannot state that it is complete. So the record lists exactly the releases named here: after
+# --add-release, name the new one.
+RECORDED = ("archive-20261127", "pages-2026-12-07")
+# The first of them was published in November, before a release kept its Pages verification and its receipts in a
+# folder of its own. It has a publication record instead, and an inventory of its archived copies: every copy with
+# the digest of its original (check_redacted_origin). That archive does not change, so the inventory is named here
+# by its SHA-256, and through it every archived copy.
+ARCHIVE = "archive-20261127"
 ARCHIVE_REDACTION = "origin-redaction-20261127.json"
+ARCHIVE_REDACTION_SHA256 = "989d80f8adad412e75e09fc40a3d33d2b2edfd8b00134903cbeb80156a0c143f"
 # Browser receipts of the loopback stage; check_judge_gallery.mjs --stage binds them to this checkout's stage.
 GALLERY_RECEIPTS = ("results/endurance-review/factory-square/gallery/browser/browser.json",
                     "results/endurance-review/factory-square/driver-gallery/workstation/browser.json")
@@ -216,6 +231,9 @@ def validate(record, *, adding=None):
     need(record.get("schema") == SCHEMA, "unknown release schema (expected " + SCHEMA + ")")
     releases = record.get("releases")
     need(isinstance(releases, list) and releases, "the record lists no release")
+    need([release.get("id") for release in releases[:len(RECORDED)]] == list(RECORDED),
+         "the record begins with the releases " + ", ".join(RECORDED) + ", which RECORDED in scripts/check_public_release.py "
+         "names oldest first; a release is never removed from the record")
     ids, owner = set(), {}
     for release in releases:
         rid = release.get("id", "")
@@ -284,13 +302,33 @@ def validate(record, *, adding=None):
             kept = ONLINE / "releases" / rid / name / file
             need(not kept.is_file() or release["observed_by"].get(kept.relative_to(ROOT).as_posix()) == command,
                  f"release {rid}: its folder keeps {name}/{file}; the release must register it for its check")
+        # Each receipt records the one address that its check opens on this release's site. Another page of the same
+        # site is another observation.
+        opened = {command: site(release["url"]) + OPENED[name] for name, (_, command) in RECORDERS.items()}
+        for receipt, command in release["observed_by"].items():
+            need(visited(load(ROOT / receipt)) == [opened[command]],
+                 f"{receipt}: recorded at another address than {opened[command]}, which its check opens on release {rid}")
         if publication and "qnx_coverage_evidence" in publication:
             need(online_path(publication["qnx_coverage_evidence"]) in release["observed_by"],
                  f"release {rid}: its publication cites an unregistered coverage receipt")
-        if release["url"].endswith(".invalid") or release.get("origin_redaction"):
-            need(release.get("origin_redaction") == ARCHIVE_REDACTION,
+        if rid == ARCHIVE or release["url"].endswith(".invalid") or release.get("origin_redaction"):
+            # The November archive, and no other release: it names the inventory of its archived copies, and the
+            # inventory is the one that this checker names by its SHA-256. An entry cannot leave that inventory.
+            need(rid == ARCHIVE and release.get("origin_redaction") == ARCHIVE_REDACTION,
                  f"release {rid}: unknown or missing historical origin-redaction record")
+            need(sha((ONLINE / ARCHIVE_REDACTION).read_bytes()) == ARCHIVE_REDACTION_SHA256,
+                 f"{ARCHIVE_REDACTION} differs from the inventory that scripts/check_public_release.py names by its SHA-256")
             check_redacted_origin(release)
+        else:
+            # Every later release keeps its Pages verification and its five receipts in a folder of its own, as
+            # --add-release records them. What a release has to name does not depend on what its folder still keeps:
+            # a verification removed together with its name, or receipts registered from elsewhere, are missing.
+            folder = (ONLINE / "releases" / rid).relative_to(ROOT).as_posix()
+            need(release.get("verification") == f"releases/{rid}/{VERIFICATION}"
+                 and release["observed_by"] == {f"{folder}/{name}/{file}": command
+                                                for name, (file, command) in RECORDERS.items()},
+                 f"release {rid}: a release names releases/{rid}/{VERIFICATION} as its verification and registers the "
+                 f"five receipts of its folder {folder}/")
     # A release left out of the record would take all of its receipts with it. What a release keeps on disk
     # therefore has its release in the record: a folder under releases/, and the inventory of the November archive.
     folders = {folder.name for folder in (ONLINE / "releases").glob("*") if folder.is_dir()} - {adding}
@@ -324,7 +362,7 @@ def check_redacted_origin(release, *, compare_originals=False):
     # The inventory lists every archived copy that the checkout keeps. A copy names the alias, and besides the
     # copies only the release record and this inventory do. A copy left out of the inventory would not be compared.
     named = {path.relative_to(ROOT).as_posix() for path in (ROOT / "results/endurance-review").rglob("*.json")
-             if alias in path.read_bytes()}
+             if path.is_file() and alias in path.read_bytes()}
     unlisted = named - info["files"].keys() - {RECORD.relative_to(ROOT).as_posix(), online_path(release["origin_redaction"])}
     need(not unlisted, "the redacted origin inventory leaves out " + ", ".join(sorted(unlisted)))
     if compare_originals:
@@ -454,6 +492,8 @@ def add_release(release_id, url, dist):
     validate(record)
     RECORD.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     print(f"recorded release {release_id}: {url} revision {revision[:12]}, {len(observed_by)} receipts")
+    print(f'Now name it in RECORDED of scripts/check_public_release.py, after the others: "{release_id}". The record '
+          "cannot state that it is complete, so the check fails until the checker names this release too.")
     print("Now verify each receipt against it: " + "; ".join(sorted(set(observed_by.values()))))
 
 
@@ -467,12 +507,15 @@ def main():
     parser.add_argument("--dist", type=Path, default=ROOT / "build/judge-online/dist",
                         help="with --add-release: the stage that was deployed and verified")
     args = parser.parse_args()
-    if args.add_release:
-        need(args.url, "--add-release needs --url")
-        add_release(args.add_release, args.url, args.dist)
-        return 0
     try:
+        if args.add_release:
+            need(args.url, "--add-release needs --url")
+            add_release(args.add_release, args.url, args.dist)
+            return 0
         releases = validate(load(RECORD))
+        need(len(releases) == len(RECORDED),
+             "release " + ", ".join(release["id"] for release in releases[len(RECORDED):]) + " is recorded, and RECORDED in "
+             "scripts/check_public_release.py does not name it yet; name it there, so that the record cannot lose it")
         for release in releases:
             publication = release.get("publication_record")
             print(f"release {release['id']}: {release['url']} revision {release['repository_revision'][:12]}, "
@@ -485,6 +528,9 @@ def main():
     except (AttributeError, KeyError, TypeError) as error:
         # A record or receipt of another shape than the checks read is a failed check, not a crash.
         need(False, f"the release record or one of its receipts lacks the recorded structure ({type(error).__name__}: {error})")
+    except (OSError, ValueError) as error:
+        # So is a record or receipt that is named and missing, or that is not JSON.
+        need(False, f"a record or receipt that the check reads is missing or is not JSON ({type(error).__name__}: {error})")
     current = releases[-1]
     problems = behind(current)
     for problem in problems:

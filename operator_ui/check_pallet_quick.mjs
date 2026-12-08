@@ -361,7 +361,7 @@ function checkLog(log, history, inventory) {
       [o.order,o.vehicle,o.from,o.to,o.manifest,o.placed_height_m??null]);
     const {evidence, ...identity} = row.qnx;
     assert.deepEqual(identity,{mode:o.mode,sequence:o.seq,decision:o.decision,run_id:o.run_id});
-    if (!release || appHash === deskHash || evidence) {
+    if (!release?.archive || evidence) {
       assert.deepEqual(evidence, o.route_evidence);
       assert.ok(evidence, "Current deliveries must retain their verified route evidence");
       if (identity.mode === "RECORDED_QNX") {
@@ -415,8 +415,8 @@ async function verify(record) {
   assert.deepEqual(jpegSize(opening), [1440,900]);
   if (remote) {
     assert.equal(record.served?.application_html_sha256, appHash);
-    if (release && record.served.requested_url)
-      assert.ok(release.contains(record.served.requested_url), "Online receipt from another site than release " + release.id);
+    if (release)
+      assert.equal(record.served.requested_url, release.base + filename, "Online receipt of another address than the map of release " + release.id);
     assert.equal(record.web_entry.control, "deliverySend");
     assert.ok(record.web_entry.requests > 0);
     assert.deepEqual(record.web_entry.optional_downloads, []);
@@ -478,7 +478,7 @@ async function verify(record) {
   assert.equal(record.placement.fork_state, "Placed");
   assert.equal(record.placement.freight_aboard, null);
   assert.match(record.placement.after_feedback, /placed/i);
-  if (!release || appHash === deskHash || record.placement.itinerary) {
+  if (!release?.archive || record.placement.itinerary) {
     const [atReceiver, placed] = record.placement.itinerary;
     assert.equal(atReceiver.phase, "Ready to unload");
     assert.equal(placed.phase, "Placed");
@@ -508,8 +508,8 @@ async function verify(record) {
     const view = record.views[name];
     checkHandoffs(view.handoffs, mobile);
     const tour = view.handoffs.tour;
-    // Older online receipts describe a published map that predates named pins.
-    if (!release || appHash === deskHash || tour.assigned_pins) {
+    // The November archive's receipt describes a published map that predates named pins (release.archive).
+    if (!release?.archive || tour.assigned_pins) {
       assert.deepEqual(tour.assigned_pins, [
         {vehicle:"forklift", painted_name:'"Forklift 01"', visible:true},
         {vehicle:"forklift-2", painted_name:'"Forklift 02"', visible:true}
@@ -564,7 +564,7 @@ async function verify(record) {
     assert.deepEqual(view.orders.map(o => o.manifest.source_sha256), cargoHashes);
     assert.deepEqual(view.orders.map(o => o.manifest.source_run_id), [pallet.run_id, raisedShelf.run_id]);
     assert.notEqual(view.orders[0].vehicle, view.orders[1].vehicle);
-    if (!release || appHash === deskHash || view.itinerary) {
+    if (!release?.archive || view.itinerary) {
       const upper = "Storage A · upper shelf (" + Math.round(view.orders[1].manifest.height_m * 1000) + " mm)";
       for (const [draft, assigned, order, from, to, name] of [
         [view.itinerary.pallet, view.itinerary.first, view.orders[0], "Packing handoff · D", "Shipping F", "Forklift 01"],
@@ -585,7 +585,7 @@ async function verify(record) {
         {dialog:"deliveryCartonDialog", focus_inside:true, dispatch_preview_inside:false},
         "The rack workspace must focus its own controls and exclude the dispatch itinerary");
     }
-    if (!release || appHash === deskHash || view.locate) {
+    if (!release?.archive || view.locate) {
       assert.equal(view.locate.length, 2);
       view.locate.forEach((sample, i) => {
         assert.equal(sample.focused_on_map_after_send, false, "Dispatch unexpectedly moved focus to the map");

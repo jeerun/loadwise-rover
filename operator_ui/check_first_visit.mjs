@@ -116,7 +116,7 @@ async function verify(r) {
   assert.equal(r.scope.includes("touch emulation"),true);
   assert.equal(r.source.startsWith("https://"), online);
   if (release) {
-    assert.ok(release.contains(r.source), "Online receipt from another site than release " + release.id);
+    assert.equal(r.source, release.base, "Online receipt of another address than the entrance of release " + release.id);
     // The schema a receipt names selects the rules above. The release's manifest says which edition the site
     // served: one with the driving application, and one with the scenery bundle. A receipt of the release
     // therefore cannot name an earlier schema and have the rules of its edition skipped.

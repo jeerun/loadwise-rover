@@ -85,7 +85,7 @@ async function verify(proof) {
     assert.equal(proof.served.manifest_fleet,appHash);
     assert.equal(proof.served.wrapper.application_html_sha256,proof.served.manifest_file);
     if(release){
-      assert.ok(release.contains(proof.source),"Online receipt from another site than release "+release.id);
+      assert.equal(proof.source,release.base+"submission/Fleet-Orders.html","Online receipt of another address than the map of release "+release.id);
       assert.equal(proof.served.manifest_file,release.manifestFile("submission/Fleet-Orders.html"));
     }
   }
@@ -153,7 +153,8 @@ async function verify(proof) {
     assert.equal(v.focus_on_close,"deliveryRackMap");
     assert.deepEqual(v.map_entry,{cell:name==="desktop"?"F-N1-L3-B3":"F-N1-L1-B4",method:name==="desktop"?"mesh":"plan"});
     assert.equal(v.address_entry,B);
-    if(!release || appHash===pageHash || v.box_locator){
+    // The cargo finder is later than the November archive (release.archive); every later receipt records it.
+    if(!release?.archive || v.box_locator){
       const found=v.box_locator;
       assert.deepEqual([found.query,found.first_match,found.marked,found.section,found.lens,found.returned],
         [A,B,B,"F","carton",B]);
