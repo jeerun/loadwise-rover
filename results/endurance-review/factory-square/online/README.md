@@ -21,7 +21,11 @@ Each release records:
 A receipt belongs to exactly one release: the one whose `observed_by` lists it, and every URL the receipt
 recorded as its source lies under that release's `url`. A new recording never overwrites a registered
 receipt; the recorders refuse and ask for the release's own folder. Since December 8 every release
-registers one receipt for each of the five checks below, and no other ("Leaving a part out").
+registers one receipt for each of the five checks below, and no other ("Leaving a part out"). Since the
+second review of that day ("Removed together with what held it") the record lists exactly the releases
+that `RECORDED` in `scripts/check_public_release.py` names, each receipt records exactly the address that
+its check opens, and every release after the November archive keeps its Pages verification and its five
+receipts in `releases/<id>/`.
 
 The online modes of the browser checks verify every registered receipt against the release that lists it:
 
@@ -91,7 +95,10 @@ the deployed commit checked out, `SITE=https://<owner>.github.io/loadwise-rover/
    receipt of that commit must keep the deployed manifest beside it
    (`gallery/browser/manifest.json` or `driver-gallery/workstation/manifest.json`, as the gallery recorder
    saves it), because `--history` compares the release's entries with that copy. The earlier releases and
-   their receipts stay as they are;
+   their receipts stay as they are. Then name the new release in `RECORDED` in
+   `scripts/check_public_release.py`, after the others; the command prints this reminder. The record cannot
+   state that it is complete, so `python -m scripts.check_public_release` fails until the checker names the
+   release too;
 4. verify: the five checks above (each now also verifies the new receipts), then
    `python -m scripts.check_public_release --require-current`, which passes once the newest release serves
    this checkout.
@@ -150,6 +157,11 @@ itself:
 | The releases that the record lists | What a release keeps on disk. Every folder under `releases/` has its release in the record, and so has the redaction record of the November archive. | `python -m scripts.check_public_release` |
 | The copies that the redaction record of the November archive lists | Every JSON file under `results/endurance-review/` that names the archive's alias. Besides the copies, only `release.json` and the redaction record name it. | `python -m scripts.check_public_release` |
 | The number of files that a release's Pages verification compared | The number of files in the manifest that the release served. The verification also lists its mismatches, and the list is empty. | `python -m scripts.check_public_release` while the checkout keeps the copy with that digest; `--history` at the release's revision |
+| The releases of the record (second review, below) | The releases that `RECORDED` in `scripts/check_public_release.py` names, oldest first: none left out, and none added without being named there. | `python -m scripts.check_public_release` |
+| What a release after the November archive names | `releases/<id>/pages-verification.json` as its verification, and the five receipts of that folder, whether or not the folder still keeps them. The archive release is known by its id and names the redaction record. | `python -m scripts.check_public_release` |
+| The redaction record of the November archive | Its SHA-256, which `scripts/check_public_release.py` names. The archive does not change, so an entry cannot leave the record, and each entry holds its copy byte for byte. | `python -m scripts.check_public_release` |
+| The address that a receipt records | Exactly the address that its check opens on the release's site: the entrance (first visit), `submission/Fleet-Orders.html` (first order, rack slots, practice visibility) or `submission/QNX-Coverage.html` (coverage). | `python -m scripts.check_public_release`; each of the five checks |
+| The route evidence, itineraries, map locator and named pins of a first-order receipt, and the cargo finder of a rack-slot receipt | Required of every release except the November archive, whose map predates them (`release.archive` in `published_release.mjs`). Whether the checkout still holds the release's page no longer decides this. | `check_pallet_quick.mjs`, `check_rack_slot_desk.mjs` |
 
 The November archive records no manifest digest, so the first row does not apply to it. Its registered
 receipts are held byte for byte by the redaction record (below).
@@ -174,8 +186,11 @@ verification compared the served file with the manifest.
 The altered copies above were chosen by a reader. A second test on December 8 was mechanical. It took the
 eleven receipts that these five checks read outside the November archive: the five of the Pages release,
 the five offline ones, and the practice-visibility receipt that reproduces the earlier defect. In each
+receipt every key was removed in turn, at every depth, and the receipt's check ran on the result. Of a
+list, only the last element was removed; the other elements of a list were not removed one at a time, so
+"every part" below means these keys and last elements. *Earlier text of the last two sentences:* "In each
 receipt every part was removed in turn, at every depth, and the receipt's check ran on the result. Of a
-list, the last element was removed. Where a check accepted the removal of a single value, the value was
+list, the last element was removed." Where a check accepted the removal of a single value, the value was
 also replaced by another of its kind. A check that rejects the other value reads the part, so the removal
 had skipped a rule.
 
@@ -249,6 +264,61 @@ The 8 removals that are still accepted change nothing that a rule reads. Six are
 description, the status and the revision basis of each release, and the publication note of the archive.
 One is the time of the Pages verification. One is the `publication_record` of the Pages release, which is
 `null`: a release without a publication record may leave the key out.
+
+### Removed together with what held it
+
+A second independent review on December 8 read the change above and tried what the mechanical test does
+not try: two changes at once. Several of the new rules held a part by a file kept on disk, so a part
+removed together with that file passed again. The review also found an error in the change itself. What
+it showed, and what holds now (the table above lists the rules):
+
+- **A release removed with its folder, and the archive release removed with its redaction record.** The
+  rule asked for a release wherever a folder or the redaction record was kept. `RECORDED` in
+  `scripts/check_public_release.py` names the releases of the record, oldest first, and the check fails for
+  a record that lists others. A new release is named there after `--add-release`; the command says so.
+- **A Pages verification removed with its name in the record.** The rule asked for the name while the file
+  was kept. Every release after the November archive names `releases/<id>/pages-verification.json` and
+  registers the five receipts of that folder. The archive release is known by its id, and it names the
+  redaction record.
+- **A copy left out of the redaction record, with the alias written with escaped slashes inside the copy.**
+  The search for the alias reads bytes and did not find it. The November archive does not change, so the
+  checker names the redaction record by its SHA-256. An entry cannot leave it.
+- **A receipt re-pointed to another page of its release's site.** The rule asked for an address under the
+  release's `url`. Each receipt records exactly the address that its check opens, and
+  `python -m scripts.check_public_release` and the receipt's own check both compare it.
+- **Parts of a first-order or rack-slot receipt, once the checkout no longer holds the release's page.**
+  The route evidence, the itineraries, the map locator, the named pins and the cargo finder were required
+  while the checkout held the page that the release served, because the receipts of the November archive
+  predate them. After any later edit of `submission/Fleet-Orders.html` the Pages receipts could have left
+  them out. They are required of every release except the archive. At the reviewed commit the checkout
+  still held the page, so the mechanical test could not reach this.
+- **A named record that is missing, and a receipt that is not JSON,** ended the release check with a Python
+  traceback. It ends with a `FAIL` line, also in `--add-release`.
+- **The unit test that came with the change** imported the kit packager, which the `core` job cannot load
+  from its sparse checkout, so `core` failed on that commit (GitHub run 47988886522). The test is in
+  `scripts/test_nested_source.py`, which the `evidence` job runs on the whole checkout.
+
+Each of these was tried on December 8 on the registered files in place, and every file was restored: 39
+alterations, 49 runs of the checks. The 37 alterations that must be rejected are rejected in each of their
+45 runs. Two must pass and do: a folder named like a receipt, and the unaltered receipts of the Pages
+release after an edit of `submission/Fleet-Orders.html` in the checkout. The altered copies of the earlier
+rounds are still rejected (27, 6 and 13 copies, and the 15 runs on the citations of a coverage receipt),
+and the five rewrites without a change still pass. The counts in the two tables of removals above are
+those of the mechanical test; they were not taken again after these rules.
+
+What this leaves open:
+
+- The mechanical test removed keys and last elements. The review removed the other list elements of four
+  receipts of the Pages release, 4,129 removals, all but the first-order receipt, and reported no further
+  skipped rule. That pass is the review's own. It was not repeated here, and the other seven receipts did
+  not have it.
+- The rules of `scripts/check_public_release.py` have unit tests, which `core` runs. The rules of the five
+  browser checks have none: CI runs those checks on the registered receipts, which must pass, and the
+  altered copies were tried on the workstation only. A rule of a browser check that stopped rejecting
+  would not fail CI.
+- `RECORDED` and the SHA-256 of the redaction record are part of the checker. A change that removed a
+  release together with its name there would pass, as any change to a rule would; it shows in the diff of
+  the checker.
 
 ## Files of this checkout that the registered receipts depend on
 
