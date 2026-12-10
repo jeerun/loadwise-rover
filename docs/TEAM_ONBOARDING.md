@@ -1,5 +1,9 @@
 # Join the LoadWise Rover team
 
+In a vehicle camera, select **ETA & QNX → Track → In transit**. Send one loaded pallet to Shipping and a second to Packing. Try stopping Forklift 01 as it leaves. An operator hold and a wait for route clearance have distinct labels. Select a row for its recorded route admission. Resume the manually stopped vehicle to let the browser scheduler continue when the path clears.
+
+Run `node operator_ui/check_dispatch_glance.mjs --check results/endurance-review/factory-square/dispatch-glance/monitor` and `node operator_ui/check_cab_strip.mjs --check results/endurance-review/factory-square/dispatch-glance/camera` to verify the paired browser captures. For a new capture, pass the Python executable, Chrome executable, absolute staged site directory, `candidate`, a fresh output directory, the absolute `operator_ui` directory and the absolute `operator_ui/serve_camera_stage.py` path to each checker. The operator stylesheet, floor stylesheet and opening mark use the existing pinned esbuild. Rebuild a changed source using `python -m operator_ui.paired_optics_build --operator-style --build PATH_TO_ESBUILD` (use `--map-style` or `--header-ident` for the other two). Register the updated presentation with `python -m scripts.stage_judge_site --register-shared-pages` and verify using `--check`.
+
 The public map introduces the LoadWise mark on the first visit in a tab. Dispatch is available during the reveal. The reduced-motion preference shows the finished mark immediately. **Evidence → Replay opening** opens the longer entrance in its own tab.
 
 Moving vehicles leave two short tracks on the overhead map. Select a vehicle camera and press **Track vehicle** to watch the same trip from outside. The switch keeps the order, simulation clock, stop control and telemetry in view. Select it again to return to the cab.

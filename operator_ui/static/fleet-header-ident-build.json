@@ -1,0 +1,19 @@
+{
+  "schema": "loadwise-header-ident/1",
+  "compiler": "esbuild 0.25.12",
+  "flags": [
+    "--minify",
+    "--target=es2020",
+    "--charset=utf8",
+    "--legal-comments=none"
+  ],
+  "sources": {
+    "operator_ui/static/fleet_header_ident.js": "9eb1e1d9e2e633e5ecec136d9e4a4d795f5cc02bf630f2bd15487ea432b42ef4"
+  },
+  "output": {
+    "path": "operator_ui/static/fleet-header-ident.min.js",
+    "public_path": "inline:forklift-drive-edition",
+    "bytes": 1989,
+    "sha256": "5f7bc27660aea39d7941784e299f96b08872a97a3416795ecec4a63ba9be8f21"
+  }
+}

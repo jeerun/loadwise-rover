@@ -1,0 +1,22 @@
+{
+  "schema": "loadwise-map-style/1",
+  "compiler": "esbuild 0.25.12",
+  "flags": [
+    "--minify",
+    "--target=es2020",
+    "--charset=utf8",
+    "--legal-comments=none",
+    "--loader=css"
+  ],
+  "sources": {
+    "operator_ui/static/packing_floor_pin.css": "0ee5768772b68f720476b95d6a9e0b0ac84c30328a640e2e63eeb0a9869194ed",
+    "operator_ui/static/packing_floor_camera.css": "7df0e93e38f6b0ad38fcb3e83adcb8a42c1cfdbbbf4d18e8394827f4313fc6e4",
+    "operator_ui/static/fleet_touch_camera.css": "89f6c5a7acfc214c2d22e6708ec8df776e57779e540d008249b8a2ee95b63495"
+  },
+  "output": {
+    "path": "operator_ui/static/packing-floor.min.css",
+    "public_path": "submission/packing-floor.css",
+    "bytes": 5454,
+    "sha256": "e68f04982e9434a72d51edbd0be8816b7106127f39bb9010cc11d44240ec6b17"
+  }
+}

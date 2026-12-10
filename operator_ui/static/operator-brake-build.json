@@ -1,0 +1,19 @@
+{
+  "schema": "loadwise-operator-brake-build/1",
+  "compiler": "esbuild 0.25.12",
+  "flags": [
+    "--minify",
+    "--target=es2020",
+    "--charset=utf8",
+    "--legal-comments=none"
+  ],
+  "sources": {
+    "operator_ui/static/fleet_operator_stop.js": "afbb837d3eaa9c0e1b602422713f3c57638fe65b0fb66111ee815a3679002192"
+  },
+  "output": {
+    "path": "operator_ui/static/operator-brake.min.js",
+    "public_path": "inline:forklift-drive-edition",
+    "bytes": 4456,
+    "sha256": "16ecd6cbecee75c40b84d6fed2829f36c3df854c3b84fbd2f0775c10886d3a98"
+  }
+}

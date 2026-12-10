@@ -1,12 +1,16 @@
 """Bind operator braking to the browser dispatch model in the public driving edition."""
 from pathlib import Path
 
+from operator_ui.paired_optics_build import checked_bundle
+
 
 def stop_edits():
     static = Path(__file__).with_name("static")
-    source = (static / "fleet_operator_stop.js").read_text(encoding="utf-8")
+    source = checked_bundle(bundle="operator-brake").decode("utf-8")
     ui = (static / "fleet_operator_stop_ui.js").read_text(encoding="utf-8")
     return {
+        'source.addEventListener("change", update);':
+            'source.addEventListener("change", update);\n  document.addEventListener("loadwise:brake-phase", update);',
         "  function cancel(id){": source + """
   const truckStop=createFleetOperatorStop({actors,now:()=>clock,order:a=>history.find(row=>row.order===a.job.ordinal),
     motion:cornerMotion,limits:globalThis.fleetCornerMotion.limits,timeline,intersects});
@@ -24,9 +28,30 @@ def stop_edits():
         "reset();return {actors,dispatch,place,placeOption": "reset();return {actors,dispatch,stop:truckStop.stop,resume:truckStop.resume,place,placeOption",
         "function jobProgress(state, actor, row) {": """function jobProgress(state, actor, row) {
     const stop = actor.operator_stop;
-    if (stop?.phase === "braking") return ["braking", stop.manual ? "Braking" : "Braking for traffic"];
+    if (stop?.phase === "braking") {
+      const who = stop.blocker ? vehicleName(stop.blocker) : "traffic";
+      return ["braking", stop.manual ? "Braking" : "Braking for " + who];
+    }
     if (stop?.phase === "held") return ["operator-stop", "Operator stop"];
-    if (stop?.phase === "traffic-wait") return ["traffic-wait", "Waiting for route clearance"];""",
+    if (stop?.phase === "traffic-wait") return ["traffic-wait", actor.wait_for ? "Waiting for " + vehicleName(actor.wait_for) : "Waiting for route clearance"];
+    if (actor.state === "Waiting" && actor.wait_until_s > state.time_s)
+      return ["scheduled", "Reserved start in " + Math.ceil(actor.wait_until_s - state.time_s) + " s"];""",
+        'value="moving">All moving': 'value="moving">In transit',
+        '"Moving vehicles"': '"In transit"',
+        'Route decisions for moving vehicles': 'Route decisions for vehicles in transit',
+        'No route replies for moving vehicles.': 'No route replies for vehicles in transit.',
+        'No vehicles moving</p>': 'No vehicles in transit</p>',
+        'function paintMoving(records)': 'function paintMoving(records, state)',
+        'paintMoving(moving);': 'paintMoving(moving, state);',
+        'records.filter(({actor}) => actor.state === "Moving")':
+            'records.filter(({actor, row}) => row?.decision === "ADMIT" && (actor.operator_stop || actor.state === "Moving" || actor.state === "Waiting"))',
+        'moving.length ? "en-route" : "idle"': 'moving.length ? "in-transit" : "idle"',
+        'if (entry.trace === trace && entry.last === last) continue;': '''const [phaseKey, phaseLabel] = jobProgress(state, actor, row);
+      button.dataset.phase = phaseKey;
+      setText(entry.scale, last ? phaseLabel + " · 12 sim s · ETA scale 0–" + trace.scale + " s" : phaseLabel);
+      if (entry.trace === trace && entry.last === last) continue;''',
+        'setText(entry.scale, last ? "12 sim s · ETA scale 0–" + trace.scale + " s" : "");': '',
+        'last.eta.toFixed(1) + " s" : "No scheduled ETA"': 'last.eta.toFixed(1) + " s" : "—"',
         '    setText(phase, phaseLabel);': '''    setText(phase, phaseLabel);
     setText(monitor.querySelector(".motionEmpty"), actor.operator_stop
       ? (actor.operator_stop.manual ? "ETA on resume" : "ETA after clearance") : "No ETA yet");''',
@@ -43,12 +68,16 @@ def stop_edits():
         'const a=model.actors.get(selected),opened=$("fleetDoor").value==="open";':
             'truckControls.refresh();\n    const a=model.actors.get(selected),opened=$("fleetDoor").value==="open";',
         "      manifest: row.manifest,\n      timeline:": "      manifest: row.manifest,\n      ...(row.browser_motion_events?{browser_motion_events:row.browser_motion_events}:{}),\n      timeline:",
+        '    if (!viewed && !tiles.size && movingCount?.textContent === "0") return;': '',
+        'if (actor.state === "Ready") return "Idle";': '''if (actor.operatorStop?.phase === "braking") return actor.operatorStop.manual ? "Braking" : "Yielding";
+    if (actor.state === "Ready") return "Idle";''',
         "const moving = actor.state === \"Moving\";": """const moving = actor.state === "Moving";
-      const held = actor.operatorStop?.phase === "held";
-      const showCamera = moving || held;""",
+      const waiting = actor.state === "Waiting" && actor.job?.route.decision === "ADMIT";
+      const showCamera = moving || waiting || actor.operatorStop?.phase === "held";""",
         "if (moving && !viewed) {": "if (showCamera && !viewed) {",
         "} else if (!moving && tile) {": "} else if (!showCamera && tile) {",
         'button.querySelector(".cameraTileState").hidden = !paused;': """const badge=button.querySelector(".cameraTileState");
-        badge.hidden=!paused&&!held;
-        text(badge,held?"Stopped":"Paused");""",
+        const label=status(actor,paused);
+        badge.hidden=label==="Moving";
+        text(badge,label);""",
     }
