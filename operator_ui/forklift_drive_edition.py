@@ -20,10 +20,8 @@ FLOOR_STYLE = "submission/packing-floor.css"
 
 
 def map_camera_assets(files):
-    static = Path(__file__).with_name("static")
     files[FLOOR_SCRIPT] = checked_bundle(bundle="map-cameras")
-    styles = ("packing_floor_pin.css", "packing_floor_camera.css", "fleet_touch_camera.css")
-    files[FLOOR_STYLE] = "\n".join((static / name).read_text(encoding="utf-8") for name in styles).encode()
+    files[FLOOR_STYLE] = checked_bundle(bundle="map-style")
     script_sri = base64.b64encode(sha256(files[FLOOR_SCRIPT]).digest()).decode()
     style_sri = base64.b64encode(sha256(files[FLOOR_STYLE]).digest()).decode()
     script = f'<script src="packing-floor.js" integrity="sha256-{script_sri}" crossorigin="anonymous"></script>'
@@ -39,12 +37,104 @@ def decoded_edits(packet):
     return rows
 
 
+def map_projection_edits():
+    """Use one size for the pins in a draw. Input handlers still measure on demand."""
+    return {
+        "function project(x,y,z=0){": "function project(x,y,z=0,width,height){",
+        "[(p.x+1)*area.clientWidth/2,(1-p.y)*area.clientHeight/2]":
+            "[(p.x+1)*(width??area.clientWidth)/2,(1-p.y)*(height??area.clientHeight)/2]",
+        "function positionPins(){\n    const w=area.clientWidth,h=area.clientHeight;":
+            "function positionPins(w,h,project){",
+        "function positionPins(){\n    if(!active)return;":
+            "function positionPins(w,h,project,perspective){\n    if(!active)return;",
+        "floor[0]>map.clientWidth||floor[1]>map.clientHeight": "floor[0]>w||floor[1]>h",
+        "xy[0]>map.clientWidth-4||xy[1]>map.clientHeight-4": "xy[0]>w-4||xy[1]>h-4",
+        "    positionPins();\n    window.observeFleetMapCanvas":
+            "    const w=area.clientWidth,h=area.clientHeight;\n"
+            "    const projectPin=(x,y,z=0)=>project(x,y,z,w,h);\n"
+            "    positionPins(w,h,projectPin);\n    window.observeFleetMapCanvas",
+        "fleet?.positionPins();":
+            'const perspective=(streetView||rail?.following)&&mode==="orbit";\n'
+            '    fleet?.positionPins(w,h,projectPin,perspective);',
+        '    const perspective=(streetView||rail?.following)&&mode==="orbit";$("scaleBar").hidden=perspective;':
+            '    $("scaleBar").hidden=perspective;',
+        "const a=project(...mid),b=project(mid[0]+1,mid[1]),px=":
+            "const a=projectPin(...mid),b=projectPin(mid[0]+1,mid[1]),px=",
+        'if(perspective)$("scaleLabel").textContent=': "let scaleText;\n    if(perspective)scaleText=",
+        '$("scaleLabel").textContent=length+" m E–W";\n    }':
+            'scaleText=length+" m E–W";\n    }\n'
+            '    const label=$("scaleLabel");if(label.textContent!==scaleText)label.textContent=scaleText;',
+    }
+
+
+def camera_locator_edits(static):
+    locator = (static / "fleet_camera_locator.js").read_text(encoding="utf-8")
+    return {
+        "  let mapSurface;": locator + "\n  let mapSurface, mapLocator;",
+        "window.observeFleetMapCanvas = source => {\n    mapSurface = source;":
+            "window.observeFleetMapCanvas = (source, vehicle, project, w, h) => {\n"
+            "    mapSurface = source;\n    mapLocator = vehicle ? captureCameraLocator(vehicle, project, w, h) : null;",
+        "window.renderFleetMapThumbnail = canvas => {": "window.renderFleetMapThumbnail = (canvas, vehicle, name) => {",
+        "    ctx.drawImage(source, x, y, w, h);":
+            """    ctx.drawImage(source, x, y, w, h);
+    const locator = paintCameraLocator(ctx, mapLocator?.vehicle === vehicle ? mapLocator : null, x, y, w, h);
+    const button = canvas.parentElement;
+    const locate = locator && !locator.inside ? vehicle : "";
+    if (locate !== (button.dataset.locateVehicle || "")) {
+      if (locate) button.dataset.locateVehicle = locate;
+      else delete button.dataset.locateVehicle;
+    }
+    const caption = locate ? " Locate" : " Map";
+    const captionText = button.querySelector(".cameraMapCaption").lastChild;
+    if (captionText.textContent !== caption) captionText.textContent = caption;
+    const label = locate ? "Locate " + name + " on factory map · outside map view" : "Return to factory map · " + name;
+    if (button.getAttribute("aria-label") !== label) { button.setAttribute("aria-label", label); button.title = label; }""",
+        "dest: [x, y, w, h], frame: mapFrame}": "dest: [x, y, w, h], frame: mapFrame, locator}",
+        "window.renderFleetMapThumbnail?.(overhead)": "window.renderFleetMapThumbnail?.(overhead, viewed, names.get(viewed))",
+        "  function selectCamera(id, trigger) {": """  function revealCameraSwitch() {
+    if (!viewed || switcher.scrollWidth <= switcher.clientWidth) return;
+    const box = switcher.getBoundingClientRect();
+    const item = switches.get(viewed).getBoundingClientRect();
+    // Match the strip's snap-start stops without moving the map, page or focus.
+    if (item.left < box.left || item.right > box.right) switcher.scrollLeft += item.left - box.left;
+  }
+  new ResizeObserver(revealCameraSwitch).observe(switcher);
+  function selectCamera(id, trigger) {""",
+        "    viewed = id;\n    dock.dataset.vehicle = id;":
+            '    viewed = id;\n    mapSampleAt = -Infinity; frozenMap = "";\n    dock.dataset.vehicle = id;\n    revealCameraSwitch();',
+        "back.onclick = () => { returnToMap(true); refresh(); };": """back.onclick = () => {
+    const locate = back.dataset.locateVehicle === viewed ? viewed : "";
+    returnToMap(true);
+    if (locate) map.dispatchEvent(new CustomEvent("loadwise:locate-vehicle", {detail:locate}));
+    refresh();
+  };""",
+        "  let lastCoveredMapPaint = -Infinity;":
+            """  let lastCoveredMapPaint = -Infinity, cameraSubject = "";
+  document.addEventListener("loadwise:camera-vehicle", event => {
+    cameraSubject = event.detail.vehicle || "";
+    lastCoveredMapPaint = -Infinity;
+    // Returning can also resize the desk. The next normal map frame sees its final layout.
+    if (cameraSubject && fleet?.active) render();
+  });
+  area.addEventListener("loadwise:locate-vehicle", event => {
+    const scene = window.fleetVehicleCameraScene?.();
+    const actor = scene?.active() && scene.actors.get(event.detail);
+    if (!actor) return;
+    focus = actor.xy.slice();
+    // Clear the previous section highlight while retaining the operator's zoom and view.
+    department(null, null, false);
+  });""",
+        'window.observeFleetMapCanvas?.(mode === "plan" || !gl ? plan : canvas);':
+            'window.observeFleetMapCanvas?.(mode === "plan" || !gl ? plan : canvas, cameraSubject, projectPin, w, h);',
+    }
+
+
 def register(files, application, loader_name, *, register_transport=False):
     """Verify every insertion against the offline application the loader reconstructs."""
     script = checked_bundle(drive=True)
     sri = base64.b64encode(sha256(script).digest()).decode()
     tag = '<script src="forklift-drive.min.js" integrity="sha256-' + sri + '" crossorigin="anonymous"></script>'
-    style = Path(__file__).with_name("static").joinpath("fleet_operator_finish.css").read_text(encoding="utf-8").encode()
+    style = checked_bundle(bundle="operator-style")
     files[STYLE] = style
     style_sri = base64.b64encode(sha256(style).digest()).decode()
     sheet = '<link rel="stylesheet" href="fleet-operator.css" integrity="sha256-' + style_sri + '" crossorigin="anonymous">'
@@ -52,6 +142,17 @@ def register(files, application, loader_name, *, register_transport=False):
     edits = dict(scheduler_edits())
     edits.update(stop_edits())
     edits.update(preview_edits())
+    edits.update(map_projection_edits())
+    # The desk disables Send while the route reply is pending. Keep keyboard
+    # operators in the order form when it completes, unless they have moved on.
+    submit = "      submission = true;\n      feedback = null;"
+    edits[submit] = '      const keyboardSend = $("deliverySend").matches(":focus-visible");\n' + submit
+    finish = "submission = false; loadField.disabled = picker.disabled = false; render();"
+    edits[finish] = finish + """
+        if (keyboardSend && document.hasFocus() && document.activeElement === document.body) {
+          const send = $("deliverySend");
+          (send.disabled ? picker : send).focus({preventScroll:true});
+        }"""
     # Compact screens get the same mounted lenses when the operator expands
     # the map. Keep the embedded phone map clear for picking a destination.
     desktop = 'const desktop = matchMedia("(min-width: 1080px) and (any-hover: hover)");'
@@ -75,13 +176,14 @@ def register(files, application, loader_name, *, register_transport=False):
     # Attach the current lens at their private renderer only for the driving edition.
     shadow_cache = "const localShadows = new Map();"
     static = Path(__file__).with_name("static")
+    edits.update(camera_locator_edits(static))
     dock = (static / "fleet_dock_surfaces.js").read_text(encoding="utf-8").encode()
     files["submission/fleet-dock-surfaces.js"] = dock
     dock_sri = base64.b64encode(sha256(dock).digest()).decode()
     lens = checked_bundle(bundle="fleet-lenses").decode()
     edits[shadow_cache] = shadow_cache + "\n" + lens.replace("@DOCK_INTEGRITY@", "sha256-" + dock_sri)
     ident = '  const key = "loadwise.ident.seen";'
-    edits[ident] = ((static / "fleet_header_ident.js").read_text(encoding="utf-8")
+    edits[ident] = (checked_bundle(bundle="header-ident").decode()
                     + "\n  if (presentFleetHeaderIdent()) return;\n" + ident)
     lens_draw = "renderer.render(scene.world, lens);"
     edits[lens_draw] = "frameFleetLensShadow(scene, renderer, lens, canvas, vehicle);\n    " + lens_draw
@@ -112,9 +214,12 @@ def register(files, application, loader_name, *, register_transport=False):
     edits[layer] = layer + ('\n  const floorCamera=window.installPackingFloorPin?.({'
                             'layer,map,project,site,features:shipping.packing.floor_features});'
                             '\n  const mapMotion=window.installFleetMapMotion?.({layer,project});')
+    tick = "model.update(dt);window.shippingRackMap.step(dt);"
+    edits[tick] = ('model.update(dt);if($("fleetCameras")?.dataset.view==="camera")'
+                   'mapMotion?.sample(model.actors,model.time);window.shippingRackMap.step(dt);')
     position = 'rackStock?.positionTag();'
     edits[position] = position + ('\n    floorCamera?.position(viewedSection()?.id);'
-                                  '\n    mapMotion?.draw(model.actors,model.time,map.clientWidth,map.clientHeight,$("scaleBar").hidden);')
+                                  '\n    mapMotion?.draw(model.actors,model.time,w,h,perspective);')
     draw = 'rackStock?.drawPlan(ctx,projection,scale);'
     edits[draw] = draw + '\n    floorCamera?.drawPlan(ctx,projection,scale);'
     gesture = 'canvas,.fleetCarPin,.fleetStationPin,#pins .pin'

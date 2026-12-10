@@ -2,12 +2,13 @@
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {readFile, mkdir, writeFile} from "node:fs/promises";
-import {join} from "node:path";
+import {join, resolve} from "node:path";
 import {gunzipSync} from "node:zlib";
 import {withBrowser, until} from "./chromium.mjs";
 
 const [python, chrome, url, dest] = process.argv.slice(2);
-const directory = (python === "--check" ? chrome : dest) || "results/endurance-review/twin-mobile-pick/paired-entry";
+const original = "results/endurance-review/twin-mobile-pick/paired-entry";
+const directory = python === "--check" ? chrome || original : dest || "build/paired-entry";
 const sha = b => createHash("sha256").update(b).digest("hex");
 const json = async name => JSON.parse(await readFile(name));
 const native = "results/endurance-v2/square-dispatch/";
@@ -20,7 +21,7 @@ const driveMap = "Fleet-Orders.html?drive=curves";
 const site = await json("sim/factory_square.json");
 const sourceHashes = {};
 for (const [publicPath, local] of [[scenario,"operator_ui/static/paired_dispatch.html"],
-  ["submission/fleet-operator.css","operator_ui/static/fleet_operator_finish.css"],
+  ["submission/fleet-operator.css","operator_ui/static/fleet-operator.min.css"],
   [publicScript,"operator_ui/static/paired_dispatch.js"],
   ["submission/paired-optics.min.js","operator_ui/static/paired-optics.min.js"],
   ["submission/forklift-drive.min.js","operator_ui/static/forklift-drive.min.js"],
@@ -143,12 +144,14 @@ if (python==="--check") {
   if(sha(receipt)==="0b58637401af1e3bea3a7cdd9bdcf2eebeb626e2db9c4376a679f1df4736c60d"){
     const archived="results/endurance-review/twin-mobile-pick/curved-travel/source-f41c5c19/forklift-drive.min.js";
     expectedSources["submission/forklift-drive.min.js"]=sha(await readFile(archived));
+    expectedSources["submission/fleet-operator.css"]=sha(await readFile(join(original,"fleet-operator.css")));
   }
   await verify(JSON.parse(receipt), await readFile(join(directory,image)),
     await readFile(join(directory,cameraImage)),await readFile(join(directory,phoneImage)), expectedSources);
   console.log("PASS paired shift, two native route exchanges, simultaneous motion and independently confirmed placements.");
 } else {
   assert.ok(python && chrome && /^https?:\/\//.test(url),"Usage: PYTHON CHROME STAGED_ROOT [OUT] or --check [OUT]");
+  assert.notEqual(resolve(directory),resolve(original),"Choose a new output folder to preserve the original paired run");
   const rootUrl=new URL(url.endsWith("/") ? url : url+"/");
   const required=async file=>{
     const res=await fetch(new URL(file,rootUrl));

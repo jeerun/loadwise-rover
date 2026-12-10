@@ -15,49 +15,59 @@ window.installFleetMapMotion = function installFleetMapMotion({layer, project}) 
   const records = new Map();
   const horizon = 3.6; // seconds of actual motion retained on the map
   function createRecord(actor) {
-    const group = element("g", overlay, {"data-motion-vehicle":actor.id});
+    const group = element("g", overlay, {"data-motion-vehicle":actor.id, "stroke-linejoin":"round"});
 
     const arrow = element("path", group, {d:"M -8 -6 L 3 0 L -8 6 L -5.2 0 Z",
-      fill:actor.color, stroke:"#182629", "stroke-width":2.3, "stroke-linejoin":"round", "paint-order":"stroke"});
+      fill:actor.color, stroke:"#182629", "stroke-width":2.3, "paint-order":"stroke"});
     const tail = element("path", group, {fill:"none", stroke:actor.color, "stroke-width":1.8,
-      "stroke-linejoin":"round", "stroke-linecap":"round"});
-    return {group, tail, arrow, samples:[]};
+      "stroke-linecap":"round"});
+    const record = {group, tail, arrow, samples:[]};
+    records.set(actor.id,record);
+    return record;
   }
 
-  function updateTrail(record, actor, time) {
-    const history = record.samples;
+  function updateTrail(history, actor, time) {
     const last = history.at(-1);
     const [x,y] = actor.xy;
     // A reset, new dispatch, or jump in the sampled clock starts a new trace.
-    if (last && (time < last.time || time-last.time > horizon || Math.hypot(x-last.x,y-last.y) > 1)) {
+    const distance = last ? Math.hypot(x-last.x,y-last.y) : Infinity;
+    if (last && (time < last.time || time-last.time > horizon || distance > 1)) {
       history.length = 0;
     }
-    const previous = history.at(-1);
-    if (!previous || Math.hypot(x-previous.x,y-previous.y) >= .11) {
+    if (!history.length || distance >= .11) {
       history.push({x,y,angle:actor.angle,time});
     }
     while (history.length && time-history[0].time > horizon) history.shift();
   }
 
+  // Sample the fleet clock even when a vehicle camera limits background map redraws.
+  function sample(actors, time) {
+    for (const actor of actors.values()) {
+      const record = records.get(actor.id);
+      if (actor.state === "Moving" && !(actor.turnState?.speed < .015)) {
+        updateTrail((record || createRecord(actor)).samples, actor, time);
+      } else if (record) {
+        record.group.remove();
+        records.delete(actor.id);
+      }
+    }
+  }
+
+  const pair = (x,y) => x.toFixed(1)+" "+y.toFixed(1);
   function draw(actors, time, width, height, perspective = false) {
+    sample(actors, time);
     overlay.style.display = perspective ? "none" : "";
     if (perspective) return;
     // Plan and orbit have affine ground projections. Read the survey axes once
     // for every moving vehicle, even at high zoom or while orbiting the map.
     let origin, east, north;
-    for (const actor of actors.values()) {
-      let record = records.get(actor.id);
-      if (actor.state !== "Moving" || (actor.turnState && actor.turnState.speed < .015)) {
-        if (record) { record.group.remove(); records.delete(actor.id); }
-        continue;
-      }
+    for (const [id,record] of records) {
+      const actor = actors.get(id);
       if (!origin) {
         origin = project(0,0,.035); east = project(1,0,.035); north = project(0,1,.035);
         if (!origin || !east || !north) { overlay.style.visibility = "hidden"; return; }
         overlay.style.visibility = "visible";
       }
-      if (!record) { record = createRecord(actor); records.set(actor.id,record); }
-      updateTrail(record,actor,time);
       const ex = east[0]-origin[0], ey = east[1]-origin[1], nx = north[0]-origin[0], ny = north[1]-origin[1];
       const [x,y] = actor.xy, px = origin[0]+ex*x+nx*y, py = origin[1]+ey*x+ny*y;
       const visible = px > -40 && px < width+40 && py > -40 && py < height+40;
@@ -70,7 +80,7 @@ window.installFleetMapMotion = function installFleetMapMotion({layer, project}) 
       // Keep the chevron beyond the body in close view and readable on a phone.
       const lead = Math.max(12,actor.radius*scale+8);
       const tipX = px+vx/scale*lead, tipY = py+vy/scale*lead;
-      record.arrow.setAttribute("transform",`translate(${tipX.toFixed(1)} ${tipY.toFixed(1)}) rotate(${Math.atan2(vy,vx)*180/Math.PI})`);
+      record.arrow.setAttribute("transform",`translate(${pair(tipX,tipY)}) rotate(${Math.atan2(vy,vx)*180/Math.PI})`);
 
       // The pair of fine traces stops at the vehicle footprint. The swath
       // narrows towards its oldest point so recent movement reads at a glance.
@@ -83,13 +93,13 @@ window.installFleetMapMotion = function installFleetMapMotion({layer, project}) 
         const lx = ex*sx+nx*sy, ly = ey*sx+ny*sy;
         const cx = origin[0]+ex*sample.x+nx*sample.y, cy = origin[1]+ey*sample.x+ny*sample.y;
         const verb = started ? "L" : "M";
-        left += verb+(cx+lx).toFixed(1)+" "+(cy+ly).toFixed(1);
-        right += verb+(cx-lx).toFixed(1)+" "+(cy-ly).toFixed(1);
+        left += verb+pair(cx+lx,cy+ly);
+        right += verb+pair(cx-lx,cy-ly);
         started = true;
       }
       const trail = left+right;
       if (record.tail.getAttribute("d") !== trail) record.tail.setAttribute("d",trail);
     }
   }
-  return {draw};
+  return {sample, draw};
 };

@@ -232,7 +232,12 @@ export async function acquireReplay({cdp,evaluate,onEvent,homepage,screenshot,vi
       else{
         // Follow the preview's visible replay control after explicitly requesting the preview.
         await navigate(new URL("?intro=replay",homepage));
-        await until(()=>evaluate("document.documentElement.dataset.mode==='entrance' && !!document.getElementById('motionReplay')").catch(()=>false),"opt-in preview replay control");
+        // The link is parsed before the preview stylesheet and first shutter arrive.
+        // Measure its click point after the actual preview has rendered.
+        await until(()=>evaluate("document.documentElement.dataset.mode==='entrance' && " +
+          "document.readyState==='complete' && document.fonts.status==='loaded' && " +
+          "!!document.getElementById('motionGraph')?.dataset.frame && !!document.getElementById('motionReplay')")
+          .catch(()=>false),"opt-in preview shutter and replay control");
         v.preview_opt_in=await evaluate("new URLSearchParams(location.search).get('intro')");
         await press("#motionReplay",false);
         // Preview was allowed on the entrance, but the full film must not start on replay until requested.

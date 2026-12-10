@@ -19,6 +19,19 @@ ENV_SOURCES = tuple("operator_ui/static/" + file for file in (
     "fleet_factory_architecture.js", "fleet_floor_atlas.js", "fleet_environment.js"))
 SITE = "sim/factory_square.json"
 BUNDLES = {
+    "header-ident": (("operator_ui/static/fleet_header_ident.js",),
+                     "operator_ui/static/fleet-header-ident.min.js", "inline:forklift-drive-edition",
+                     ROOT / "operator_ui/static/fleet-header-ident-build.json", "loadwise-header-ident/1"),
+    "operator-style": (("operator_ui/static/fleet_operator_finish.css",),
+                       "operator_ui/static/fleet-operator.min.css", "submission/fleet-operator.css",
+                       ROOT / "operator_ui/static/fleet-operator-style-build.json", "loadwise-operator-style/1"),
+    "map-style": (tuple("operator_ui/static/" + name for name in
+                       ("packing_floor_pin.css", "packing_floor_camera.css", "fleet_touch_camera.css")),
+                  "operator_ui/static/packing-floor.min.css", "submission/packing-floor.css",
+                  ROOT / "operator_ui/static/packing-floor-style-build.json", "loadwise-map-style/1"),
+    "operator-brake": (("operator_ui/static/fleet_operator_stop.js",),
+                       "operator_ui/static/operator-brake.min.js", "inline:forklift-drive-edition",
+                       ROOT / "operator_ui/static/operator-brake-build.json", "loadwise-operator-brake-build/1"),
     # Insert these functions in the signed drive edition at their existing camera closures.
     "fleet-lenses": (("operator_ui/static/fleet_focus_lens.js", "operator_ui/static/fleet_tracking_switch.js",
                      "operator_ui/static/fleet_dispatch_finish.js"),
@@ -50,10 +63,14 @@ def sources(bundle):
 def registration(raw, inputs, bundle):
     _, output, public, _, schema = BUNDLES[bundle]
     return dict(schema=schema,
-                compiler="esbuild " + VERSION, flags=FLAGS,
+                compiler="esbuild " + VERSION, flags=compiler_flags(bundle),
                 sources={name: digest(source) for name, source in inputs.items()},
                 output=dict(path=output, public_path=public,
                             bytes=len(raw), sha256=digest(raw)))
+
+
+def compiler_flags(bundle):
+    return [*FLAGS, "--loader=css"] if BUNDLES[bundle][1].endswith(".css") else FLAGS
 
 
 def checked_bundle(drive=False, *, bundle="paired"):
@@ -84,7 +101,7 @@ def build(executable, bundle):
         layout["departments"] = [{key: d[key] for key in ("id", "name", "anchor_xy_m")}
                                  for d in site["departments"]]
         script += b"\nstartFactoryEnvironment(" + json.dumps(layout, separators=(",", ":")).encode() + b");"
-    raw = subprocess.run([command, *FLAGS], check=True, input=script, stdout=subprocess.PIPE).stdout
+    raw = subprocess.run([command, *compiler_flags(bundle)], check=True, input=script, stdout=subprocess.PIPE).stdout
     _, output, _, receipt, _ = BUNDLES[bundle]
     (ROOT / output).write_bytes(raw)
     receipt.write_bytes((json.dumps(registration(raw, inputs, bundle), indent=2) + "\n").encode())
@@ -93,6 +110,9 @@ def build(executable, bundle):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group()
+    for name in ("header-ident", "map-style", "operator-style"):
+        group.add_argument("--" + name, dest="bundle", action="store_const", const=name)
+    group.add_argument("--operator-brake", dest="bundle", action="store_const", const="operator-brake")
     group.add_argument("--drive", dest="bundle", action="store_const", const="drive")
     group.add_argument("--environment", dest="bundle", action="store_const", const="environment")
     group.add_argument("--map-cameras", dest="bundle", action="store_const", const="map-cameras")

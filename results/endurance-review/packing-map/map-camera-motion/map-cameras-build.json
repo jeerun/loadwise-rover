@@ -1,0 +1,23 @@
+{
+  "schema": "loadwise-map-cameras-build/1",
+  "compiler": "esbuild 0.25.12",
+  "flags": [
+    "--minify",
+    "--target=es2020",
+    "--charset=utf8",
+    "--legal-comments=none"
+  ],
+  "sources": {
+    "operator_ui/static/packing_floor_pin.js": "c81e9e6a0165581facbd4adda5b36f7bb6a207661a47aefd7c63e4828256b7b1",
+    "operator_ui/static/packing_floor_camera.js": "06b3c6404b3b0604189710d1914fcfe4835118efab1712dac858f11fbeba01f9",
+    "operator_ui/static/fleet_touch_camera.js": "c96f175beb8e43fb9846020c491fac2fbcdea3ff0fd6efa8d3ec1987378fb6f5",
+    "operator_ui/static/fleet_camera_tiles.js": "50cd8ea5ab836ee98beb79f88aacd090741ea6ac2916be3abd837d06b8d5b21b",
+    "operator_ui/static/fleet_map_motion.js": "569e967eea2907820190715a718e8672543ab4f66620cdc253852ca7fbcdc227"
+  },
+  "output": {
+    "path": "operator_ui/static/map-cameras.min.js",
+    "public_path": "submission/packing-floor.js",
+    "bytes": 10701,
+    "sha256": "5a425e8398307ccdfec175f6bb4f1720d1a537ec7454145380c13685fd51c0d7"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schema": "loadwise-operator-style/1",
+  "compiler": "esbuild 0.25.12",
+  "flags": [
+    "--minify",
+    "--target=es2020",
+    "--charset=utf8",
+    "--legal-comments=none",
+    "--loader=css"
+  ],
+  "sources": {
+    "operator_ui/static/fleet_operator_finish.css": "5c6ac8168cfbabb99d776945449152a5d17732131309940b991425e80deb38e5"
+  },
+  "output": {
+    "path": "operator_ui/static/fleet-operator.min.css",
+    "public_path": "submission/fleet-operator.css",
+    "bytes": 9677,
+    "sha256": "ec9a643e2f9f68651798f0b6a4530e8509f7200b5e576e14d48921e198bf573a"
+  }
+}

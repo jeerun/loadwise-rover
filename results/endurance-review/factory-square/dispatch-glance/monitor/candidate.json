@@ -1,0 +1,1018 @@
+{
+  "schema": "loadwise-dispatch-glance/1",
+  "manifest": "50cb7066194f3680c656921313d2509d3737d05695ffac7bd6d59cbc3bf39ec1",
+  "cases": {
+    "phone": {
+      "held": {
+        "time": 5.999999999999995,
+        "selected": "forklift-2",
+        "tracked": "moving",
+        "viewed": "forklift",
+        "focus": "fleetCameraTruckStop",
+        "rows": [
+          {
+            "id": "forklift",
+            "phase": "operator-stop",
+            "seq": "99",
+            "label": "Forklift 01",
+            "eta": "—",
+            "points": "",
+            "caption": "Operator stop",
+            "reply": "Recorded #99 · ADMIT",
+            "box": {
+              "top": 621.796875,
+              "bottom": 673.875,
+              "width": 185,
+              "height": 52.078125,
+              "visibleWidth": 185,
+              "visibleHeight": 52.078125,
+              "visible": true
+            },
+            "plot": {
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0,
+              "visibleWidth": 0,
+              "visibleHeight": 0,
+              "visible": false
+            },
+            "reason": {
+              "top": 639.984375,
+              "bottom": 655.984375,
+              "width": 76.390625,
+              "height": 16,
+              "visibleWidth": 76.390625,
+              "visibleHeight": 16,
+              "visible": true
+            },
+            "unit": {
+              "top": 625.796875,
+              "bottom": 640.796875,
+              "width": 53.625,
+              "height": 15,
+              "visibleWidth": 53.625,
+              "visibleHeight": 15,
+              "visible": true
+            }
+          },
+          {
+            "id": "forklift-2",
+            "phase": "traffic-wait",
+            "seq": "65",
+            "label": "Forklift 02",
+            "eta": "—",
+            "points": "",
+            "caption": "Waiting for Forklift 01",
+            "reply": "Recorded #65 · ADMIT",
+            "box": {
+              "top": 621.796875,
+              "bottom": 673.875,
+              "width": 185,
+              "height": 52.078125,
+              "visibleWidth": 185,
+              "visibleHeight": 52.078125,
+              "visible": true
+            },
+            "plot": {
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0,
+              "visibleWidth": 0,
+              "visibleHeight": 0,
+              "visible": false
+            },
+            "reason": {
+              "top": 639.984375,
+              "bottom": 655.984375,
+              "width": 118.265625,
+              "height": 16,
+              "visibleWidth": 118.265625,
+              "visibleHeight": 16,
+              "visible": true
+            },
+            "unit": {
+              "top": 625.796875,
+              "bottom": 640.796875,
+              "width": 53.625,
+              "height": 15,
+              "visibleWidth": 53.625,
+              "visibleHeight": 15,
+              "visible": true
+            }
+          }
+        ],
+        "wire": [
+          [
+            "forklift",
+            "99"
+          ],
+          [
+            "forklift-2",
+            "65"
+          ]
+        ],
+        "view": [
+          390,
+          844
+        ],
+        "docWidth": 390,
+        "scrollTop": [
+          0,
+          0
+        ],
+        "cab": {
+          "top": 150.796875,
+          "bottom": 544.796875,
+          "width": 390,
+          "height": 394,
+          "visibleWidth": 0,
+          "visibleHeight": 0,
+          "visible": false
+        },
+        "orders": [
+          [
+            "forklift",
+            99,
+            "RECORDED_QNX",
+            "square-dispatch-4f26b7cb870805aa"
+          ],
+          [
+            "forklift-2",
+            65,
+            "RECORDED_QNX",
+            "square-dispatch-4f26b7cb870805aa"
+          ]
+        ],
+        "trucks": [
+          [
+            "forklift",
+            "Stopped",
+            0,
+            [
+              49.5,
+              15.993589743589746
+            ],
+            "held"
+          ],
+          [
+            "forklift-2",
+            "Waiting",
+            0,
+            [
+              36.6,
+              15.993589743589746
+            ],
+            "traffic-wait"
+          ]
+        ]
+      },
+      "picture": {
+        "name": "candidate-phone-held.jpg",
+        "sha256": "42bb0cff902600bee84e7c839b2f7487b426b2717f39919e48aa17f4e4a3ef68"
+      },
+      "drilldown": "forklift-2",
+      "moving": {
+        "time": 6.999999999999991,
+        "selected": "forklift-2",
+        "tracked": "moving",
+        "viewed": "forklift",
+        "focus": "fleetCameraTruckStop",
+        "rows": [
+          {
+            "id": "forklift",
+            "phase": "en-route",
+            "seq": "99",
+            "label": "Forklift 01",
+            "eta": "38.8 s",
+            "points": "109.17,1.17 119.00,1.92",
+            "caption": "En route · 12 sim s · ETA scale 0–40 s",
+            "reply": "Recorded #99 · ADMIT",
+            "box": {
+              "top": 621.796875,
+              "bottom": 718.59375,
+              "width": 185,
+              "height": 96.796875,
+              "visibleWidth": 185,
+              "visibleHeight": 75.84085051546391,
+              "visible": false
+            },
+            "plot": {
+              "top": 645.09375,
+              "bottom": 670.09375,
+              "width": 169,
+              "height": 25,
+              "visibleWidth": 169,
+              "visibleHeight": 25,
+              "visible": true
+            },
+            "reason": {
+              "top": 688.59375,
+              "bottom": 712.59375,
+              "width": 137.453125,
+              "height": 24,
+              "visibleWidth": 0,
+              "visibleHeight": 9,
+              "visible": false
+            },
+            "unit": {
+              "top": 627.34375,
+              "bottom": 642.34375,
+              "width": 53.625,
+              "height": 15,
+              "visibleWidth": 53.625,
+              "visibleHeight": 15,
+              "visible": true
+            }
+          },
+          {
+            "id": "forklift-2",
+            "phase": "en-route",
+            "seq": "65",
+            "label": "Forklift 02",
+            "eta": "22.2 s",
+            "points": "109.17,1.96 119.00,3.21",
+            "caption": "En route · 12 sim s · ETA scale 0–24 s",
+            "reply": "Recorded #65 · ADMIT",
+            "box": {
+              "top": 621.796875,
+              "bottom": 718.59375,
+              "width": 185,
+              "height": 96.796875,
+              "visibleWidth": 185,
+              "visibleHeight": 75.84085051546391,
+              "visible": false
+            },
+            "plot": {
+              "top": 645.09375,
+              "bottom": 670.09375,
+              "width": 169,
+              "height": 25,
+              "visibleWidth": 169,
+              "visibleHeight": 25,
+              "visible": true
+            },
+            "reason": {
+              "top": 688.59375,
+              "bottom": 712.59375,
+              "width": 137.453125,
+              "height": 24,
+              "visibleWidth": 0,
+              "visibleHeight": 9,
+              "visible": false
+            },
+            "unit": {
+              "top": 627.34375,
+              "bottom": 642.34375,
+              "width": 53.625,
+              "height": 15,
+              "visibleWidth": 53.625,
+              "visibleHeight": 15,
+              "visible": true
+            }
+          }
+        ],
+        "wire": [
+          [
+            "forklift",
+            "99"
+          ],
+          [
+            "forklift-2",
+            "65"
+          ]
+        ],
+        "view": [
+          390,
+          844
+        ],
+        "docWidth": 390,
+        "scrollTop": [
+          0,
+          0
+        ],
+        "cab": {
+          "top": 150.796875,
+          "bottom": 544.796875,
+          "width": 390,
+          "height": 394,
+          "visibleWidth": 0,
+          "visibleHeight": 0,
+          "visible": false
+        },
+        "orders": [
+          [
+            "forklift",
+            99,
+            "RECORDED_QNX",
+            "square-dispatch-4f26b7cb870805aa"
+          ],
+          [
+            "forklift-2",
+            65,
+            "RECORDED_QNX",
+            "square-dispatch-4f26b7cb870805aa"
+          ]
+        ],
+        "trucks": [
+          [
+            "forklift",
+            "Moving",
+            0.5799999999999979,
+            [
+              49.5,
+              15.703589743589747
+            ],
+            null
+          ],
+          [
+            "forklift-2",
+            "Moving",
+            0.5799999999999979,
+            [
+              36.6,
+              15.703589743589747
+            ],
+            null
+          ]
+        ]
+      }
+    },
+    "desktop": {
+      "held": {
+        "time": 5.999999999999995,
+        "selected": "forklift-2",
+        "tracked": "moving",
+        "viewed": "forklift",
+        "focus": "fleetCameraTruckStop",
+        "rows": [
+          {
+            "id": "forklift",
+            "phase": "operator-stop",
+            "seq": "99",
+            "label": "Forklift 01",
+            "eta": "—",
+            "points": "",
+            "caption": "Operator stop",
+            "reply": "Recorded #99 · ADMIT",
+            "box": {
+              "top": 198,
+              "bottom": 250.078125,
+              "width": 349.390625,
+              "height": 52.078125,
+              "visibleWidth": 349.390625,
+              "visibleHeight": 52.078125,
+              "visible": true
+            },
+            "plot": {
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0,
+              "visibleWidth": 0,
+              "visibleHeight": 0,
+              "visible": false
+            },
+            "reason": {
+              "top": 216.1875,
+              "bottom": 232.1875,
+              "width": 76.390625,
+              "height": 16,
+              "visibleWidth": 76.390625,
+              "visibleHeight": 16,
+              "visible": true
+            },
+            "unit": {
+              "top": 202,
+              "bottom": 217,
+              "width": 53.625,
+              "height": 15,
+              "visibleWidth": 53.625,
+              "visibleHeight": 15,
+              "visible": true
+            }
+          },
+          {
+            "id": "forklift-2",
+            "phase": "traffic-wait",
+            "seq": "65",
+            "label": "Forklift 02",
+            "eta": "—",
+            "points": "",
+            "caption": "Waiting for Forklift 01",
+            "reply": "Recorded #65 · ADMIT",
+            "box": {
+              "top": 253.078125,
+              "bottom": 305.15625,
+              "width": 349.390625,
+              "height": 52.078125,
+              "visibleWidth": 349.390625,
+              "visibleHeight": 52.078125,
+              "visible": true
+            },
+            "plot": {
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0,
+              "visibleWidth": 0,
+              "visibleHeight": 0,
+              "visible": false
+            },
+            "reason": {
+              "top": 271.265625,
+              "bottom": 287.265625,
+              "width": 118.265625,
+              "height": 16,
+              "visibleWidth": 118.265625,
+              "visibleHeight": 16,
+              "visible": true
+            },
+            "unit": {
+              "top": 257.078125,
+              "bottom": 272.078125,
+              "width": 53.625,
+              "height": 15,
+              "visibleWidth": 53.625,
+              "visibleHeight": 15,
+              "visible": true
+            }
+          }
+        ],
+        "wire": [
+          [
+            "forklift",
+            "99"
+          ],
+          [
+            "forklift-2",
+            "65"
+          ]
+        ],
+        "view": [
+          1440,
+          900
+        ],
+        "docWidth": 1440,
+        "scrollTop": [
+          0,
+          0
+        ],
+        "cab": {
+          "top": 117,
+          "bottom": 802.0625,
+          "width": 1065.609375,
+          "height": 685.0625,
+          "visibleWidth": 0,
+          "visibleHeight": 0,
+          "visible": false
+        },
+        "orders": [
+          [
+            "forklift",
+            99,
+            "RECORDED_QNX",
+            "square-dispatch-4f26b7cb870805aa"
+          ],
+          [
+            "forklift-2",
+            65,
+            "RECORDED_QNX",
+            "square-dispatch-4f26b7cb870805aa"
+          ]
+        ],
+        "trucks": [
+          [
+            "forklift",
+            "Stopped",
+            0,
+            [
+              49.5,
+              15.993589743589746
+            ],
+            "held"
+          ],
+          [
+            "forklift-2",
+            "Waiting",
+            0,
+            [
+              36.6,
+              15.993589743589746
+            ],
+            "traffic-wait"
+          ]
+        ]
+      },
+      "picture": {
+        "name": "candidate-desktop-held.jpg",
+        "sha256": "7b5bac88886de97857eef785608f04e0e8c2015857334477a07afe410c5b4b85"
+      },
+      "drilldown": "forklift-2",
+      "moving": {
+        "time": 6.999999999999991,
+        "selected": "forklift-2",
+        "tracked": "moving",
+        "viewed": "forklift",
+        "focus": "fleetCameraTruckStop",
+        "rows": [
+          {
+            "id": "forklift",
+            "phase": "en-route",
+            "seq": "99",
+            "label": "Forklift 01",
+            "eta": "38.8 s",
+            "points": "109.17,1.17 119.00,1.92",
+            "caption": "En route · 12 sim s · ETA scale 0–40 s",
+            "reply": "Recorded #99 · ADMIT",
+            "box": {
+              "top": 198,
+              "bottom": 290.796875,
+              "width": 334.390625,
+              "height": 92.796875,
+              "visibleWidth": 334.390625,
+              "visibleHeight": 92.796875,
+              "visible": true
+            },
+            "plot": {
+              "top": 221.296875,
+              "bottom": 254.296875,
+              "width": 318.390625,
+              "height": 33,
+              "visibleWidth": 318.390625,
+              "visibleHeight": 33,
+              "visible": true
+            },
+            "reason": {
+              "top": 272.796875,
+              "bottom": 284.796875,
+              "width": 208.9375,
+              "height": 12,
+              "visibleWidth": 208.9375,
+              "visibleHeight": 12,
+              "visible": true
+            },
+            "unit": {
+              "top": 203.546875,
+              "bottom": 218.546875,
+              "width": 53.625,
+              "height": 15,
+              "visibleWidth": 53.625,
+              "visibleHeight": 15,
+              "visible": true
+            }
+          },
+          {
+            "id": "forklift-2",
+            "phase": "en-route",
+            "seq": "65",
+            "label": "Forklift 02",
+            "eta": "22.2 s",
+            "points": "109.17,1.96 119.00,3.21",
+            "caption": "En route · 12 sim s · ETA scale 0–24 s",
+            "reply": "Recorded #65 · ADMIT",
+            "box": {
+              "top": 293.796875,
+              "bottom": 386.59375,
+              "width": 334.390625,
+              "height": 92.796875,
+              "visibleWidth": 334.390625,
+              "visibleHeight": 92.796875,
+              "visible": true
+            },
+            "plot": {
+              "top": 317.09375,
+              "bottom": 350.09375,
+              "width": 318.390625,
+              "height": 33,
+              "visibleWidth": 318.390625,
+              "visibleHeight": 33,
+              "visible": true
+            },
+            "reason": {
+              "top": 368.59375,
+              "bottom": 380.59375,
+              "width": 208.9375,
+              "height": 12,
+              "visibleWidth": 208.9375,
+              "visibleHeight": 12,
+              "visible": true
+            },
+            "unit": {
+              "top": 299.34375,
+              "bottom": 314.34375,
+              "width": 53.625,
+              "height": 15,
+              "visibleWidth": 53.625,
+              "visibleHeight": 15,
+              "visible": true
+            }
+          }
+        ],
+        "wire": [
+          [
+            "forklift",
+            "99"
+          ],
+          [
+            "forklift-2",
+            "65"
+          ]
+        ],
+        "view": [
+          1440,
+          900
+        ],
+        "docWidth": 1440,
+        "scrollTop": [
+          0,
+          0
+        ],
+        "cab": {
+          "top": 117,
+          "bottom": 802.0625,
+          "width": 1065.609375,
+          "height": 685.0625,
+          "visibleWidth": 0,
+          "visibleHeight": 0,
+          "visible": false
+        },
+        "orders": [
+          [
+            "forklift",
+            99,
+            "RECORDED_QNX",
+            "square-dispatch-4f26b7cb870805aa"
+          ],
+          [
+            "forklift-2",
+            65,
+            "RECORDED_QNX",
+            "square-dispatch-4f26b7cb870805aa"
+          ]
+        ],
+        "trucks": [
+          [
+            "forklift",
+            "Moving",
+            0.5799999999999979,
+            [
+              49.5,
+              15.703589743589747
+            ],
+            null
+          ],
+          [
+            "forklift-2",
+            "Moving",
+            0.5799999999999979,
+            [
+              36.6,
+              15.703589743589747
+            ],
+            null
+          ]
+        ]
+      }
+    },
+    "small": {
+      "held": {
+        "time": 5.999999999999995,
+        "selected": "forklift-2",
+        "tracked": "moving",
+        "viewed": "forklift",
+        "focus": "fleetCameraTruckStop",
+        "rows": [
+          {
+            "id": "forklift",
+            "phase": "operator-stop",
+            "seq": "99",
+            "label": "Forklift 01",
+            "eta": "—",
+            "points": "",
+            "caption": "Operator stop",
+            "reply": "Recorded #99 · ADMIT",
+            "box": {
+              "top": 519.015625,
+              "bottom": 571.09375,
+              "width": 150,
+              "height": 52.078125,
+              "visibleWidth": 150,
+              "visibleHeight": 52.078125,
+              "visible": true
+            },
+            "plot": {
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0,
+              "visibleWidth": 0,
+              "visibleHeight": 0,
+              "visible": false
+            },
+            "reason": {
+              "top": 537.203125,
+              "bottom": 553.203125,
+              "width": 76.390625,
+              "height": 16,
+              "visibleWidth": 76.390625,
+              "visibleHeight": 16,
+              "visible": true
+            },
+            "unit": {
+              "top": 523.015625,
+              "bottom": 538.015625,
+              "width": 53.625,
+              "height": 15,
+              "visibleWidth": 53.625,
+              "visibleHeight": 15,
+              "visible": true
+            }
+          },
+          {
+            "id": "forklift-2",
+            "phase": "traffic-wait",
+            "seq": "65",
+            "label": "Forklift 02",
+            "eta": "—",
+            "points": "",
+            "caption": "Waiting for Forklift 01",
+            "reply": "Recorded #65 · ADMIT",
+            "box": {
+              "top": 519.015625,
+              "bottom": 571.09375,
+              "width": 150,
+              "height": 52.078125,
+              "visibleWidth": 150,
+              "visibleHeight": 52.078125,
+              "visible": true
+            },
+            "plot": {
+              "top": 0,
+              "bottom": 0,
+              "width": 0,
+              "height": 0,
+              "visibleWidth": 0,
+              "visibleHeight": 0,
+              "visible": false
+            },
+            "reason": {
+              "top": 537.203125,
+              "bottom": 553.203125,
+              "width": 118.265625,
+              "height": 16,
+              "visibleWidth": 118.265625,
+              "visibleHeight": 16,
+              "visible": true
+            },
+            "unit": {
+              "top": 523.015625,
+              "bottom": 538.015625,
+              "width": 53.625,
+              "height": 15,
+              "visibleWidth": 53.625,
+              "visibleHeight": 15,
+              "visible": true
+            }
+          }
+        ],
+        "wire": [
+          [
+            "forklift",
+            "99"
+          ],
+          [
+            "forklift-2",
+            "65"
+          ]
+        ],
+        "view": [
+          320,
+          740
+        ],
+        "docWidth": 320,
+        "scrollTop": [
+          0,
+          0
+        ],
+        "cab": {
+          "top": 182.390625,
+          "bottom": 442.015625,
+          "width": 320,
+          "height": 259.625,
+          "visibleWidth": 0,
+          "visibleHeight": 0,
+          "visible": false
+        },
+        "orders": [
+          [
+            "forklift",
+            99,
+            "RECORDED_QNX",
+            "square-dispatch-4f26b7cb870805aa"
+          ],
+          [
+            "forklift-2",
+            65,
+            "RECORDED_QNX",
+            "square-dispatch-4f26b7cb870805aa"
+          ]
+        ],
+        "trucks": [
+          [
+            "forklift",
+            "Stopped",
+            0,
+            [
+              49.5,
+              15.993589743589746
+            ],
+            "held"
+          ],
+          [
+            "forklift-2",
+            "Waiting",
+            0,
+            [
+              36.6,
+              15.993589743589746
+            ],
+            "traffic-wait"
+          ]
+        ]
+      },
+      "picture": {
+        "name": "candidate-small-held.jpg",
+        "sha256": "27518df915a9da1ce056352f6dc1f735757b9de2d30346e9cff5c54ad210b8d3"
+      },
+      "drilldown": "forklift-2",
+      "moving": {
+        "time": 6.999999999999991,
+        "selected": "forklift-2",
+        "tracked": "moving",
+        "viewed": "forklift",
+        "focus": "fleetCameraTruckStop",
+        "rows": [
+          {
+            "id": "forklift",
+            "phase": "en-route",
+            "seq": "99",
+            "label": "Forklift 01",
+            "eta": "39.0 s",
+            "points": "111.13,1.17 119.00,1.77",
+            "caption": "En route · 12 sim s · ETA scale 0–40 s",
+            "reply": "Recorded #99 · ADMIT",
+            "box": {
+              "top": 519.015625,
+              "bottom": 615.8125,
+              "width": 150,
+              "height": 96.796875,
+              "visibleWidth": 150,
+              "visibleHeight": 74.84294458762886,
+              "visible": false
+            },
+            "plot": {
+              "top": 542.3125,
+              "bottom": 567.3125,
+              "width": 134,
+              "height": 25,
+              "visibleWidth": 134,
+              "visibleHeight": 25,
+              "visible": true
+            },
+            "reason": {
+              "top": 585.8125,
+              "bottom": 609.8125,
+              "width": 115.46875,
+              "height": 24,
+              "visibleWidth": 0,
+              "visibleHeight": 8,
+              "visible": false
+            },
+            "unit": {
+              "top": 524.5625,
+              "bottom": 539.5625,
+              "width": 53.625,
+              "height": 15,
+              "visibleWidth": 53.625,
+              "visibleHeight": 15,
+              "visible": true
+            }
+          },
+          {
+            "id": "forklift-2",
+            "phase": "en-route",
+            "seq": "65",
+            "label": "Forklift 02",
+            "eta": "22.4 s",
+            "points": "111.13,1.96 119.00,2.96",
+            "caption": "En route · 12 sim s · ETA scale 0–24 s",
+            "reply": "Recorded #65 · ADMIT",
+            "box": {
+              "top": 519.015625,
+              "bottom": 615.8125,
+              "width": 150,
+              "height": 96.796875,
+              "visibleWidth": 150,
+              "visibleHeight": 74.84294458762886,
+              "visible": false
+            },
+            "plot": {
+              "top": 542.3125,
+              "bottom": 567.3125,
+              "width": 134,
+              "height": 25,
+              "visibleWidth": 134,
+              "visibleHeight": 25,
+              "visible": true
+            },
+            "reason": {
+              "top": 585.8125,
+              "bottom": 609.8125,
+              "width": 115.46875,
+              "height": 24,
+              "visibleWidth": 0,
+              "visibleHeight": 8,
+              "visible": false
+            },
+            "unit": {
+              "top": 524.5625,
+              "bottom": 539.5625,
+              "width": 53.625,
+              "height": 15,
+              "visibleWidth": 53.625,
+              "visibleHeight": 15,
+              "visible": true
+            }
+          }
+        ],
+        "wire": [
+          [
+            "forklift",
+            "99"
+          ],
+          [
+            "forklift-2",
+            "65"
+          ]
+        ],
+        "view": [
+          320,
+          740
+        ],
+        "docWidth": 320,
+        "scrollTop": [
+          0,
+          0
+        ],
+        "cab": {
+          "top": 182.390625,
+          "bottom": 442.015625,
+          "width": 320,
+          "height": 259.625,
+          "visibleWidth": 0,
+          "visibleHeight": 0,
+          "visible": false
+        },
+        "orders": [
+          [
+            "forklift",
+            99,
+            "RECORDED_QNX",
+            "square-dispatch-4f26b7cb870805aa"
+          ],
+          [
+            "forklift-2",
+            65,
+            "RECORDED_QNX",
+            "square-dispatch-4f26b7cb870805aa"
+          ]
+        ],
+        "trucks": [
+          [
+            "forklift",
+            "Moving",
+            0.5799999999999979,
+            [
+              49.5,
+              15.703589743589747
+            ],
+            null
+          ],
+          [
+            "forklift-2",
+            "Moving",
+            0.5799999999999979,
+            [
+              36.6,
+              15.703589743589747
+            ],
+            null
+          ]
+        ]
+      }
+    }
+  },
+  "browser": "Chrome/158.0.8127.108"
+}

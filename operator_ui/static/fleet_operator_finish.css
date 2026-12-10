@@ -131,6 +131,7 @@ body:has(> #pairFloor) #turnReadout { color: #ffcca2; font-family: var(--operato
 .deliveryEdition #map>.truckMotionControl{position:absolute;bottom:9px;right:9px;z-index:4;max-width:calc(100% - 18px)}
 .deliveryEdition .truckMotionControl button{border:1px solid #e5ab69;border-radius:3px;background:#433225;color:#ffe8cb;min-height:38px;padding:.28rem .7rem;white-space:nowrap}
 .deliveryEdition .truckMotionControl button[data-command=resume]{background:#143d37;color:#b1f6e6;border-color:#7cb8ab}
+.truckMotionControl button[aria-disabled]{border-color:#647d89;color:#bcebf2;background:#243741;cursor:default}
 .deliveryEdition .truckMotionControl small{font:500 11px/1.3 system-ui,sans-serif;padding:0 .3rem}
 @media (max-width:1079px), (any-hover:none) {
   .deliveryEdition[data-fleet=true]:not([data-photo=true]) #fleetCameras {display:none}
@@ -138,15 +139,41 @@ body:has(> #pairFloor) #turnReadout { color: #ffcca2; font-family: var(--operato
   .mapExpanded #fleetCameras[data-view=map] {top:8px;right:8px;max-width:min(42%,220px)}
   .mapExpanded #fleetCameraView {grid-template-columns:minmax(0,1fr);min-width:0}
   .mapExpanded #fleetCameras .cameraViewHead {min-width:0;flex-wrap:wrap}
-  .mapExpanded #fleetCameras .cameraViewHead .truckMotionControl small {display:none}
   .mapExpanded #fleetCameras #fleetCameraBrowse {min-height:44px}
   .mapExpanded #fleetCameraPreviews {overflow-x:auto;max-width:100%;justify-content:flex-start;pointer-events:auto;overscroll-behavior-x:contain}
   .mapExpanded #fleetCameras #fleetCameraPreviews > button {width:95px;flex:0 0 95px;min-height:44px}
   .mapExpanded #fleetCameras .cameraViewBody:has(#motionMonitor[open]) {grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(0,27%)}
   .mapExpanded #fleetCameras #fleetCameraVehicles {display:flex;overflow-x:auto;scroll-snap-type:x proximity}
   .mapExpanded #fleetCameraVehicles button {flex:0 0 89px;scroll-snap-align:start}
-  .mapExpanded #fleetCameras #fleetCameraRestore {display:none}
+  #fleetCameras:not(:has([data-locate-vehicle])) #fleetCameraRestore {display:none}
   .mapExpanded #fleetCameraBack {flex-basis:75px}
 }
-@media(pointer:coarse){.deliveryEdition .truckMotionControl button{min-height:44px;min-width:44px}}
+@media(pointer:coarse){.truckMotionControl button[data-command]{min-height:44px;min-width:44px}}
 @media(max-width:650px){.deliveryEdition #fleetCameras .cameraViewHead{flex-wrap:wrap;gap:4px 8px}.deliveryEdition #fleetCameras .truckMotionControl{margin-left:auto}.deliveryEdition #fleetCameras .truckMotionControl small{max-width:9em}}
+
+/* A held order has a reason and its recorded admission, but no timed ETA sample. */
+#motionMonitor .motionFleetRow:is([data-phase=operator-stop],[data-phase=traffic-wait])[data-eta=""] {
+  grid-template: "unit" auto "reason" auto "reply" auto / minmax(0,1fr);
+  gap: 1px; min-height: 44px; padding: 4px 7px;
+  border-inline-start: 3px solid var(--lw-map-accent);
+}
+#motionMonitor .motionFleetRow[data-phase=operator-stop][data-eta=""] {
+  border-inline-start-color: var(--lw-accent);
+}
+#motionMonitor .motionFleetRow[data-eta=""]:is([data-phase=operator-stop],[data-phase=traffic-wait]) :is(.motionFleetPlot,.motionFleetEta) { display: none; }
+#motionMonitor .motionFleetRow[data-eta=""]:is([data-phase=operator-stop],[data-phase=traffic-wait]) .motionFleetScale {
+  grid-area: reason; color: var(--lw-type); font: 550 12px/1.2 system-ui,sans-serif;
+}
+@media (max-width:640px) {
+  .deliveryEdition .mapExpanded #motionMonitor[data-mode=moving] .motionPanel {
+    grid-template-columns: minmax(0,1fr); grid-template-areas: "source" "fleet" "wire" "command";
+  }
+  .deliveryEdition .mapExpanded #motionMonitor[data-mode=moving] .motionFleetRows {
+    grid-template-columns: repeat(auto-fit,minmax(min(100%,8.2rem),1fr));
+  }
+}
+@media (max-width:640px) and (orientation:portrait) {
+  .mapExpanded #fleetCameras .cameraViewBody:has(#motionMonitor[open][data-mode=moving]) {
+    grid-template-rows: minmax(0,1fr) clamp(9.5rem,28%,12rem);
+  }
+}

@@ -647,6 +647,8 @@ def expanded_assets(archive,prefix=""):
                 pair="results/endurance-review/twin-mobile-pick/paired-entry/"
                 studio_code+=tuple(pair+file for file in ("receipt.json","paired-map.jpg","paired-cameras.jpg",
                                                           "paired-cameras-phone.jpg"))
+                if b'join(original,"fleet-operator.css")' in archive.read(prefix+"operator_ui/check_paired_dispatch_entry.mjs"):
+                    studio_code+=(pair+"fleet-operator.css",)
                 if b"paired-optics.min.js" in archive.read(prefix+"operator_ui/static/paired_dispatch.html"):
                     studio_code+=("operator_ui/static/paired_scene.js","operator_ui/static/paired_materials.js",
                                   "operator_ui/static/paired_tracking.js","operator_ui/check_paired_optics.mjs",
@@ -666,6 +668,15 @@ def expanded_assets(archive,prefix=""):
                                       "operator_ui/check_forklift_turn_model.mjs","operator_ui/check_forklift_turns.mjs")
                         curves="results/endurance-review/twin-mobile-pick/curved-travel/"
                         drive_source = archive.read(prefix+"operator_ui/forklift_drive_edition.py")
+                        if b'checked_bundle(bundle="operator-style")' in drive_source:
+                            studio_code+=tuple("operator_ui/static/"+name for name in (
+                                "fleet-operator.min.css","fleet-operator-style-build.json",
+                                "packing-floor.min.css","packing-floor-style-build.json"))
+                        if b'checked_bundle(bundle="header-ident")' in drive_source:
+                            studio_code+=("operator_ui/static/fleet-header-ident.min.js",
+                                          "operator_ui/static/fleet-header-ident-build.json")
+                        if b"fleet_camera_locator.js" in drive_source:
+                            studio_code+=("operator_ui/static/fleet_camera_locator.js",)
                         if b'checked_bundle(bundle="fleet-lenses")' in drive_source:
                             studio_code+=tuple("operator_ui/static/"+file for file in
                                                ("fleet_tracking_switch.js","fleet-lenses.min.js","fleet-lenses-build.json","fleet_map_motion.js",
@@ -697,6 +708,8 @@ def expanded_assets(archive,prefix=""):
                             studio_code+=("operator_ui/forklift_stop_attachments.py","operator_ui/static/fleet_operator_stop.js",
                                           "operator_ui/static/fleet_operator_stop_ui.js","operator_ui/check_forklift_operator_stop.mjs",
                                           "operator_ui/check_operator_stop.mjs")
+                            if b'checked_bundle(bundle="operator-brake")' in archive.read(prefix+"operator_ui/forklift_stop_attachments.py"):
+                                studio_code+=("operator_ui/static/operator-brake.min.js","operator_ui/static/operator-brake-build.json")
                             stop="results/endurance-review/twin-mobile-pick/operator-stop/"
                             studio_code+=tuple(stop+file for file in ("browser.json","front-held.jpg","map-held.jpg"))
                         if b"fleet_dock_surfaces.js" in archive.read(prefix+"operator_ui/forklift_drive_edition.py"):
@@ -722,6 +735,9 @@ def expanded_assets(archive,prefix=""):
                             studio_code+=tuple("operator_ui/static/packing_floor_"+part+"."+ext
                                                for part in ("pin","camera") for ext in ("js","css"))
                             studio_code+=("operator_ui/check_packing_floor_pins.mjs",)
+                            if b"loadwise-packing-floor-pin-browser/4" in archive.read(prefix+"operator_ui/check_packing_floor_pins.mjs"):
+                                studio_code+=tuple("results/endurance-review/packing-map/map-camera-motion/"+name for name in
+                                                   ("map-cameras-build.json","map-cameras.min.js","fleet_map_motion.js"))
                             camera_editions=["map-camera"]
                             if b'checked_bundle(bundle="map-cameras")' in archive.read(prefix+"operator_ui/forklift_drive_edition.py"):
                                 camera_editions.append("map-camera-touch-entry")
