@@ -169,7 +169,8 @@
     // the two front eyes would expose the last forklift's floor on the following draw.
     const reflection=new T.PerspectiveCamera(),up=new T.Vector3(0,0,1),heading=new T.Vector3();
     reflection.layers.set(layer);
-    const plane=new T.Plane(up,0),clip=new T.Vector4(),q=new T.Vector4();
+    // Plane transforms its normal in place. Its scratch normal must never alias the fixed factory Z axis.
+    const plane=new T.Plane(),clip=new T.Vector4(),q=new T.Vector4();
     const uvBias=new T.Matrix4().set(.5,0,0,.5, 0,.5,0,.5, 0,0,.5,.5, 0,0,0,1);
     const viewport=new T.Vector4(),scissor=new T.Vector4(),clear=new T.Color();
     function slotFor(renderer,camera) {

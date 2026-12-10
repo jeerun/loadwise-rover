@@ -292,6 +292,7 @@ const editables=["operator_ui/static/fleet_corner_motion.js","operator_ui/static
 // predate the Packing crossing. Keep their original bytes usable in the history-free kit.
 const historicalReceipt="8d5bb65d346df32ecabe5508ddb966456c40bbc2ec23e8269a8b69d18dd3187f";
 const historicalFiles=new Map([
+  ["operator_ui/static/fleet_bay_light.js","fleet_bay_light.js"],
   ["operator_ui/static/paired_dispatch.html","paired_dispatch.html"],
   ["operator_ui/forklift_drive_edition.py","forklift_drive_edition.py"]
 ]);
@@ -377,7 +378,13 @@ if(python==="--inspect-trace"){
   assert.equal(r.edition,"forklift-corner/1");assert.match(r.drive_application_sha256,/^[0-9a-f]{64}$/);
   assert.deepEqual(r.editable_sha256,await sourceDigests(historical));
   for(const file of ["paired-optics-build.json","forklift-drive-build.json"]){
-    const built=await json("operator_ui/static/"+file);
+    const archived=historical && file==="forklift-drive-build.json";
+    const directory=archived?join(recordedFolder,"source-f41c5c19"):"operator_ui/static";
+    const built=await json(join(directory,file));
+    if(archived){
+      assert.equal(sha(await readFile(join(directory,"forklift-drive.min.js"))),built.output.sha256);
+      assert.equal(built.sources["operator_ui/static/fleet_bay_light.js"],r.editable_sha256["operator_ui/static/fleet_bay_light.js"]);
+    }
     assert.equal(r.sources[built.output.public_path],built.output.sha256);
   }
   assert.equal(r.sources[files.run],r.editable_sha256["operator_ui/static/paired_dispatch.html"]);

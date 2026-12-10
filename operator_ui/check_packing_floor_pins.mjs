@@ -7,10 +7,12 @@ import {until, withBrowser} from "./chromium.mjs";
 
 const [python, chrome, address, output] = process.argv.slice(2);
 const archive = "results/endurance-review/packing-map/map-camera";
-const current = "results/endurance-review/packing-map/map-camera-touch-entry";
+const touchEntry = "results/endurance-review/packing-map/map-camera-touch-entry";
+const current = "results/endurance-review/packing-map/map-camera-motion";
 const directory = output || current;
 const archivedSchema = "loadwise-packing-floor-pin-browser/1";
-const currentSchema = "loadwise-packing-floor-pin-browser/2";
+const touchSchema = "loadwise-packing-floor-pin-browser/2";
+const currentSchema = "loadwise-packing-floor-pin-browser/3";
 const sha = bytes => createHash("sha256").update(bytes).digest("hex");
 const readJSON = async path => JSON.parse(await readFile(path, "utf8"));
 const studio = "results/endurance-review/packing-map/studio";
@@ -20,23 +22,26 @@ async function sourceText(path) {
   return (await readFile(path, "utf8")).replaceAll("\r\n", "\n");
 }
 async function assetsFor(schema) {
-  assert.ok([archivedSchema, currentSchema].includes(schema), "Unknown Packing floor recording");
+  assert.ok([archivedSchema, touchSchema, currentSchema].includes(schema), "Unknown Packing floor recording");
   const styles = ["packing_floor_pin.css", "packing_floor_camera.css"];
-  if (schema === currentSchema) styles.push("fleet_touch_camera.css");
+  if (schema !== archivedSchema) styles.push("fleet_touch_camera.css");
   const joined = async names => (await Promise.all(names.map(name => sourceText("operator_ui/static/" + name)))).join("\n");
   let script;
   if (schema === archivedSchema) {
     script = await joined(["packing_floor_pin.js", "packing_floor_camera.js"]);
   } else {
-    const build = await readJSON("operator_ui/static/map-cameras-build.json");
+    const folder = schema === touchSchema ? touchEntry : "operator_ui/static";
+    const build = await readJSON(join(folder,"map-cameras-build.json"));
     assert.equal(build.schema, "loadwise-map-cameras-build/1");
     assert.equal(build.output.public_path, "submission/packing-floor.js");
     assert.equal(build.output.path, "operator_ui/static/map-cameras.min.js");
-    for (const name of ["packing_floor_pin.js", "packing_floor_camera.js", "fleet_touch_camera.js", "fleet_camera_tiles.js"]) {
+    const sources = ["packing_floor_pin.js", "packing_floor_camera.js", "fleet_touch_camera.js", "fleet_camera_tiles.js"];
+    if (schema === currentSchema) sources.push("fleet_map_motion.js");
+    for (const name of sources) {
       const path = "operator_ui/static/" + name;
       assert.equal(build.sources[path], sha(await sourceText(path)), "Registered camera source " + path);
     }
-    script = await readFile(build.output.path);
+    script = await readFile(join(folder,"map-cameras.min.js"));
     assert.equal(script.length, build.output.bytes);
     assert.equal(sha(script), build.output.sha256);
   }
@@ -103,7 +108,7 @@ function survey() {
 }
 
 if (python === "--check") {
-  for (const [folder, schema] of chrome ? [[chrome, null]] : [[archive, archivedSchema], [current, currentSchema]]) {
+  for (const [folder, schema] of chrome ? [[chrome, null]] : [[archive, archivedSchema], [touchEntry, touchSchema], [current, currentSchema]]) {
     const result = await readJSON(join(folder, "browser.json"));
     if (schema) assert.equal(result.schema, schema, "Registered edition in " + folder);
     await verify(result, folder);
@@ -111,6 +116,7 @@ if (python === "--check") {
 } else {
   assert.ok(python && chrome && address, "Use PYTHON CHROME STAGED_ROOT [OUTPUT] or --check [OUTPUT]");
   assert.notEqual(resolve(directory), resolve(archive), "Preserve the recorded Packing floor map");
+  assert.notEqual(resolve(directory), resolve(touchEntry), "Preserve the compact camera entrance recording");
   const root = new URL(address.endsWith("/") ? address : address + "/");
   const url = new URL("submission/Fleet-Orders.html?drive=curves", root);
   const observed = {};

@@ -665,7 +665,15 @@ def expanded_assets(archive,prefix=""):
                                       "operator_ui/static/forklift-drive.min.js","operator_ui/static/forklift-drive-build.json",
                                       "operator_ui/check_forklift_turn_model.mjs","operator_ui/check_forklift_turns.mjs")
                         curves="results/endurance-review/twin-mobile-pick/curved-travel/"
-                        if b"fleet_focus_lens.js" in archive.read(prefix+"operator_ui/forklift_drive_edition.py"):
+                        drive_source = archive.read(prefix+"operator_ui/forklift_drive_edition.py")
+                        if b'checked_bundle(bundle="fleet-lenses")' in drive_source:
+                            studio_code+=tuple("operator_ui/static/"+file for file in
+                                               ("fleet_tracking_switch.js","fleet-lenses.min.js","fleet-lenses-build.json","fleet_map_motion.js",
+                                                "fleet_header_ident.js","shared_pages/Fleet-Drive-presentation.bin"))
+                            studio_code+=("operator_ui/check_fleet_header_ident.mjs","operator_ui/check_fleet_map_motion.mjs",
+                                          "operator_ui/check_fleet_tracking_view.mjs","operator_ui/check_fleet_floor_reflection.mjs",
+                                          "results/endurance-review/factory-square/front-lens-motion/optical-check.json")
+                        if b"fleet_focus_lens.js" in drive_source or b'checked_bundle(bundle="fleet-lenses")' in drive_source:
                             studio_code+=("operator_ui/static/fleet_focus_lens.js","operator_ui/static/fleet_dispatch_finish.js",
                                           "operator_ui/check_focus_lens.mjs")
                             focus="results/endurance-review/twin-mobile-pick/focus-lens/"
@@ -717,6 +725,10 @@ def expanded_assets(archive,prefix=""):
                             camera_editions=["map-camera"]
                             if b'checked_bundle(bundle="map-cameras")' in archive.read(prefix+"operator_ui/forklift_drive_edition.py"):
                                 camera_editions.append("map-camera-touch-entry")
+                            if b"installFleetMapMotion" in drive_source:
+                                camera_editions.append("map-camera-motion")
+                                studio_code+=tuple("results/endurance-review/packing-map/map-camera-touch-entry/"+file for file in
+                                                   ("map-cameras.min.js","map-cameras-build.json"))
                             studio_code+=tuple("results/endurance-review/packing-map/"+edition+"/"+name for edition in camera_editions
                                                for name in ("browser.json","desktop-map.jpg","desktop-packing-plan.jpg","desktop-ramp.jpg",
                                                             "desktop-on-deck.jpg","phone-map.jpg","phone-ramp.jpg"))
@@ -726,6 +738,9 @@ def expanded_assets(archive,prefix=""):
                         if b"source-f41c5c19" in archive.read(prefix+"operator_ui/check_forklift_turns.mjs"):
                             studio_code += tuple(curves + "source-f41c5c19/" + name for name in
                                                  ("paired_dispatch.html", "forklift_drive_edition.py"))
+                            if b'["operator_ui/static/fleet_bay_light.js","fleet_bay_light.js"]' in archive.read(prefix+"operator_ui/check_forklift_turns.mjs"):
+                                studio_code += tuple(curves+"source-f41c5c19/"+name for name in
+                                                     ("fleet_bay_light.js", "forklift-drive-build.json", "forklift-drive.min.js"))
                         if b"judge_factory_environment" in archive.read(prefix+"scripts/stage_judge_site.py"):
                             studio_code+=("scripts/judge_factory_environment.py","operator_ui/static/fleet_factory_architecture.js",
                                           "operator_ui/static/fleet_floor_atlas.js","operator_ui/static/fleet_environment.js",

@@ -6,7 +6,85 @@ const frameFleetLensShadow = (() => {
   const halfWidthM = 12;
   const refreshSeconds = .10;
 
+  // These are the actual diffuser apertures in the finished room. Keep the
+  // lamp count fixed while the truck crosses from an aisle to a workbay.
+  // A private layer leaves the map, mirrors and small camera tiles on their
+  // existing light passes. No additional shadow map or geometry pass is needed.
+  const lampLayer = 28;
+  const desktopLens = matchMedia("(min-width: 1080px) and (any-hover: hover)");
+  const lighting = new WeakMap();
+
+  function collectLights(scene) {
+    const {T, world} = scene;
+    const sources = [], local = new T.Matrix4(), transform = new T.Matrix4();
+    const bounds = new T.Box3(), extent = new T.Vector3();
+    world.updateMatrixWorld(true);
+    world.traverse(mesh => {
+      const material = mesh.material;
+      if (!mesh.isMesh || !/(?:opal diffuser|Workshop \/ work light)$/i.test(material?.name)) return;
+      const geometry = mesh.geometry;
+      if (!geometry.boundingBox) geometry.computeBoundingBox();
+      for (let i=0; i<(mesh.isInstancedMesh ? mesh.count : 1); i++) {
+        if (mesh.isInstancedMesh) mesh.getMatrixAt(i, local);
+        else local.identity();
+        transform.multiplyMatrices(mesh.matrixWorld, local);
+        bounds.copy(geometry.boundingBox).applyMatrix4(transform);
+        bounds.getSize(extent);
+        if (bounds.min.z < 1.5 || Math.max(extent.x, extent.y) < .4) continue;
+        const center = bounds.getCenter(new T.Vector3());
+        center.z = bounds.min.z - .012;
+        sources.push({center, color:material.emissive, area:extent.x*extent.y, score:0});
+      }
+    });
+    const fixtures = new T.Group();
+    fixtures.name = "Onboard workbay lighting";
+    const lamps = [];
+    for (let i=0; i<Math.min(3, sources.length); i++) {
+      const lamp = new T.SpotLight(0xffffff, 0, 8, Math.PI * .37, .78, 2);
+      lamp.layers.set(lampLayer);
+      fixtures.add(lamp, lamp.target);
+      lamps.push(lamp);
+    }
+    world.add(fixtures);
+    window.addEventListener("pagehide", e => {
+      if (!e.persisted) { world.remove(fixtures); lighting.delete(world); }
+    }, {once:false});
+    return {sources, lamps, aim:new T.Vector3()};
+  }
+
+  function lightWorkbay(scene, lens, canvas) {
+    const expanded = canvas.id === "fleetCameraPicture" && desktopLens.matches && canvas.width >= 720;
+    if (!expanded || !window.fleetEnvironmentInspection) {
+      lens.layers.disable(lampLayer);
+      return;
+    }
+    let state = lighting.get(scene.world);
+    if (!state) { state = collectLights(scene); lighting.set(scene.world, state); }
+    lens.layers.enable(lampLayer);
+    const {aim, sources, lamps} = state;
+    lens.getWorldDirection(aim).multiplyScalar(2.5).add(lens.position);
+    for (const f of sources) f.score = f.area / (2 + f.center.distanceToSquared(aim));
+    sources.sort((a,b) => b.score-a.score);
+    // At the boundary between pools, the fourth aperture sets the fade
+    // threshold. Equal-ranking fixtures cross with zero gain at the swap.
+    const threshold = sources[lamps.length]?.score || 0;
+    for (const [i, lamp] of lamps.entries()) {
+      const f = sources[i];
+      const blend = scene.T.MathUtils.smoothstep(f.score, threshold, threshold * 1.6 + 1e-6);
+      lamp.position.copy(f.center);
+      lamp.target.position.copy(f.center);
+      lamp.target.position.z -= 1;
+      lamp.color.copy(f.color);
+      lamp.intensity = 38 * Math.sqrt(f.area) * blend;
+    }
+  }
+
   return (scene, renderer, lens, canvas, vehicle) => {
+    // The mast casting lies within 5.3 cm of the forklift optic. Clip its near-field
+    // glint from the image; the carried pallet and aisle are beyond this housing.
+    const near = scene.actors.get(vehicle)?.kind === "forklift" ? .06 : .025;
+    if (lens.near !== near) { lens.near = near; lens.updateProjectionMatrix(); }
+    lightWorkbay(scene, lens, canvas);
     const light = scene.world.children.find(node => node.isDirectionalLight && node.castShadow);
     const shadow = light?.shadow;
     if (!shadow?.camera.isOrthographicCamera) return;
