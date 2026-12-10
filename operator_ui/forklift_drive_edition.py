@@ -1,5 +1,6 @@
 """Register the interactive forklift drive without rewriting a recorded map."""
 import base64
+import gzip
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -8,6 +9,7 @@ from operator_ui.forklift_turn_attachments import scheduler_edits
 from operator_ui.forklift_stop_attachments import stop_edits
 from operator_ui.fleet_preview_attachments import preview_edits
 from operator_ui.paired_optics_build import DRIVE_PUBLIC, checked_bundle
+from scripts.judge_fleet_orders import register_extension, registered_extension
 
 
 MODEL = "forklift-corner/1"
@@ -29,7 +31,15 @@ def map_camera_assets(files):
     return script, sheet
 
 
-def register(files, application, loader_name):
+def decoded_edits(packet):
+    """Read the original plain or current compact driving edition."""
+    rows = packet["edits"]
+    if "presentation_gzip" in packet:
+        rows = rows + json.loads(gzip.decompress(base64.b64decode(packet["presentation_gzip"], validate=True)))
+    return rows
+
+
+def register(files, application, loader_name, *, register_transport=False):
     """Verify every insertion against the offline application the loader reconstructs."""
     script = checked_bundle(drive=True)
     sri = base64.b64encode(sha256(script).digest()).decode()
@@ -68,12 +78,24 @@ def register(files, application, loader_name):
     dock = (static / "fleet_dock_surfaces.js").read_text(encoding="utf-8").encode()
     files["submission/fleet-dock-surfaces.js"] = dock
     dock_sri = base64.b64encode(sha256(dock).digest()).decode()
-    finish = (static / "fleet_dispatch_finish.js").read_text(encoding="utf-8")
-    finish = finish.replace("@DOCK_INTEGRITY@", "sha256-" + dock_sri)
-    lens = (static / "fleet_focus_lens.js").read_text(encoding="utf-8")
-    edits[shadow_cache] = shadow_cache + "\n" + lens + "\n" + finish
+    lens = checked_bundle(bundle="fleet-lenses").decode()
+    edits[shadow_cache] = shadow_cache + "\n" + lens.replace("@DOCK_INTEGRITY@", "sha256-" + dock_sri)
+    ident = '  const key = "loadwise.ident.seen";'
+    edits[ident] = ((static / "fleet_header_ident.js").read_text(encoding="utf-8")
+                    + "\n  if (presentFleetHeaderIdent()) return;\n" + ident)
     lens_draw = "renderer.render(scene.world, lens);"
     edits[lens_draw] = "frameFleetLensShadow(scene, renderer, lens, canvas, vehicle);\n    " + lens_draw
+    # The existing two-truck observation camera can also follow the operator's selected vehicle.
+    scene_fields = "actors: model.actors,"
+    edits[scene_fields] = scene_fields + " survey: site,"
+    restore = '<button id="fleetCameraRestore"'
+    edits[restore] = ('<button type="button" data-track-vehicle aria-pressed="false" disabled>Track vehicle</button>\n      ' + restore)
+    tracker = 'const switches = new Map();'
+    edits[tracker] = tracker + '\n  const tracking = window.installFleetTrackingSwitch(viewer, picture, refresh);'
+    render = "function render(views, paused) {"
+    edits[render] = render + "\n    if (viewed) { const result = tracking.draw(viewed); if (result !== null) return result; }"
+    close = 'function returnToMap(restoreFocus) {'
+    edits[close] = close + "\n    tracking.reset();"
     # Packing faces the road at court_d. The section action opens a separate
     # browser simulation and keeps the operator's running shift in its tab.
     studies = "const studyLinks={"
@@ -88,15 +110,18 @@ def register(files, application, loader_name):
     edits[visibility] = visibility + '$("fleetFloorReplay").hidden=d?.id!=="D";'
     layer = 'layer.id="fleetLayer";layer.hidden=true;map.append(layer);'
     edits[layer] = layer + ('\n  const floorCamera=window.installPackingFloorPin?.({'
-                            'layer,map,project,site,features:shipping.packing.floor_features});')
+                            'layer,map,project,site,features:shipping.packing.floor_features});'
+                            '\n  const mapMotion=window.installFleetMapMotion?.({layer,project});')
     position = 'rackStock?.positionTag();'
-    edits[position] = position + '\n    floorCamera?.position(viewedSection()?.id);'
+    edits[position] = position + ('\n    floorCamera?.position(viewedSection()?.id);'
+                                  '\n    mapMotion?.draw(model.actors,model.time,map.clientWidth,map.clientHeight,$("scaleBar").hidden);')
     draw = 'rackStock?.drawPlan(ctx,projection,scale);'
     edits[draw] = draw + '\n    floorCamera?.drawPlan(ctx,projection,scale);'
     gesture = 'canvas,.fleetCarPin,.fleetStationPin,#pins .pin'
     edits[gesture] = gesture + ',#packingFloorPin'
     menu = '["mapPickupReplay",'
-    edits[menu] = ('["mapTwinFrontReplay", "Twin-Front-Replay.html", "Recorded front cameras · twin pickup"],\n      '
+    edits[menu] = ('["mapReplayOpening", "../index.html?intro=replay", "Replay opening"],\n      '
+                   '["mapTwinFrontReplay", "Twin-Front-Replay.html", "Recorded front cameras · twin pickup"],\n      '
                    '["mapRoadCrossing", "Mixed-Traffic.html", "Road crossing · delivery van"],\n      '
                    '["mapFreightReplay", "../index.html?view=motion", "Freight crossing · recorded replay"],\n      '
                    '["mapFloorReplay", "Packing-Fleet.html#cable", "Cable cover & ramp · north Packing D"],\n      ' + menu)
@@ -118,8 +143,17 @@ def register(files, application, loader_name):
             raise ValueError(f"Forklift drive attachment did not match one location: {before[:90]!r}")
         enhanced = enhanced.replace(before, after, 1)
     target = sha256(enhanced.encode()).hexdigest()
+    # Retain the exact order of substitutions. The control prefix stays readable
+    # and individually byte-accountable. Transfer the longer presentation code once.
+    rows = list(edits.items())
+    stop_keys = stop_edits().keys()
+    split = max(i for i, (key, _) in enumerate(rows) if key in stop_keys) + 1
+    visual = json.dumps(rows[split:], separators=(",", ":"), ensure_ascii=False).encode()
+    encode = register_extension if register_transport else registered_extension
+    packed = encode(visual, path=static / "shared_pages" / "Fleet-Drive-presentation.bin")
     patch = json.dumps(dict(model=MODEL, base=sha256(application).hexdigest(), result=target,
-                            edits=list(edits.items())), separators=(",", ":"), ensure_ascii=False).encode()
+                            edits=rows[:split], presentation_gzip=base64.b64encode(packed).decode()),
+                       separators=(",", ":"), ensure_ascii=False).encode()
     files[DRIVE_PUBLIC] = script
     files[EDITS] = patch
     loader = files[loader_name]
@@ -132,22 +166,25 @@ def register(files, application, loader_name):
         raise ValueError("Missing verified map document")
     extension = """    if (new URLSearchParams(location.search).get("drive") === "curves") {
       const response = await fetch("forklift-drive-edition.json", {mode:"same-origin"});
-      if (!response.ok) throw Error("Forklift drive edition unavailable");
+      if (!response.ok) throw Error("Drive edition unavailable");
       const bytes = await response.arrayBuffer();
-      if (await digest(bytes) !== "@PATCH_SHA@") throw Error("Forklift drive registration mismatch");
+      if (await digest(bytes) !== "@PATCH_SHA@") throw Error("Drive registration mismatch");
       const edition = JSON.parse(decoder.decode(bytes));
-      if (edition.base !== hashes.offlineSha256) throw Error("Forklift drive base mismatch");
-      for (const [before, after] of edition.edits) {
+      if (edition.base !== hashes.offlineSha256) throw Error("Drive base mismatch");
+      const member = Uint8Array.from(atob(edition.presentation_gzip), c => c.charCodeAt(0));
+      const data = new Blob([member]).stream().pipeThrough(new DecompressionStream("gzip"));
+      for (const [before, after] of edition.edits.concat(await new Response(data).json())) {
         const at = application.indexOf(before);
-        if (at < 0 || at !== application.lastIndexOf(before)) throw Error("Forklift drive attachment mismatch");
-        application = application.slice(0, at) + after + application.slice(at + before.length);
+        if (at < 0 || at !== application.lastIndexOf(before)) throw Error("Drive attachment mismatch");
+        application = application.replace(before, () => after);
       }
-      if (await digest(encoder.encode(application)) !== edition.result) throw Error("Forklift drive application mismatch");
+      if (await digest(encoder.encode(application)) !== edition.result) throw Error("Drive application mismatch");
     }
 """
     start = loader.index(b"<script>\n(async function openFleetOrders()")
     body = start + len(b"<script>\n")
     end = loader.index(b"\n</script>", body)
+    extension = "\n".join(line.strip() for line in extension.splitlines())
     launcher = loader[body:end].replace(opening, extension.replace("@PATCH_SHA@", sha256(patch).hexdigest()).encode() + opening)
     launcher_sri = base64.b64encode(sha256(launcher).digest())
     files["submission/open-fleet.js"] = launcher

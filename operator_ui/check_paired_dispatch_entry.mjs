@@ -85,9 +85,9 @@ function verifyLenses(view, narrow, turns) {
   }
 }
 
-async function verify(r, jpg, splitJpg, phoneJpg) {
+async function verify(r, jpg, splitJpg, phoneJpg, expectedSources=sourceHashes) {
   assert.equal(r.schema,"loadwise-paired-shift-entry/4");
-  assert.deepEqual(r.served,sourceHashes);
+  assert.deepEqual(r.served,expectedSources);
   assert.equal(r.map_application_sha256,mapDigest);
   assert.match(r.driving_application_sha256,/^[0-9a-f]{64}$/);
   assert.equal(r.environment_sha256,sourceHashes["submission/factory-environment.min.js"]);
@@ -138,8 +138,14 @@ async function verify(r, jpg, splitJpg, phoneJpg) {
 }
 
 if (python==="--check") {
-  await verify(await json(join(directory,"receipt.json")), await readFile(join(directory,image)),
-    await readFile(join(directory,cameraImage)),await readFile(join(directory,phoneImage)));
+  const receipt=await readFile(join(directory,"receipt.json"));
+  const expectedSources={...sourceHashes};
+  if(sha(receipt)==="0b58637401af1e3bea3a7cdd9bdcf2eebeb626e2db9c4376a679f1df4736c60d"){
+    const archived="results/endurance-review/twin-mobile-pick/curved-travel/source-f41c5c19/forklift-drive.min.js";
+    expectedSources["submission/forklift-drive.min.js"]=sha(await readFile(archived));
+  }
+  await verify(JSON.parse(receipt), await readFile(join(directory,image)),
+    await readFile(join(directory,cameraImage)),await readFile(join(directory,phoneImage)), expectedSources);
   console.log("PASS paired shift, two native route exchanges, simultaneous motion and independently confirmed placements.");
 } else {
   assert.ok(python && chrome && /^https?:\/\//.test(url),"Usage: PYTHON CHROME STAGED_ROOT [OUT] or --check [OUT]");

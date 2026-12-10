@@ -10,6 +10,7 @@ from unittest import mock
 import zlib
 
 from scripts import judge_fleet_orders
+from operator_ui.forklift_drive_edition import decoded_edits
 
 
 def canonical(raw, level):
@@ -19,6 +20,18 @@ def canonical(raw, level):
 
 class RegisteredExtension(unittest.TestCase):
     extension = b'<script id="deliveryDesk">' + bytes(range(256)) * 40 + b"</script>\n"
+
+    def test_drive_presentation_preserves_edit_order_and_literals(self):
+        control = [["hold()", "brake()"]]
+        visual = [["lens", "lens $& →"], ["lens $& →", "camera"]]
+        packet = dict(edits=control)
+        self.assertEqual(decoded_edits(packet), control)
+        member = canonical(json.dumps(visual, ensure_ascii=False).encode(), 9)
+        packet["presentation_gzip"] = base64.b64encode(member).decode()
+        self.assertEqual(decoded_edits(packet), control + visual)
+        packet["presentation_gzip"] = base64.b64encode(member[:-4]).decode()
+        with self.assertRaises(EOFError):
+            decoded_edits(packet)
 
     def setUp(self):
         folder = tempfile.TemporaryDirectory()

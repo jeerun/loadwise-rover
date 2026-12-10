@@ -468,17 +468,17 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
             raw=json.dumps(layout,separators=(",",":")).encode()
             files["submission/paired-camera-layout.json"]=raw
             delivery_viewer_bytes+=len(raw)
-            from operator_ui.forklift_drive_edition import EDITS, FLOOR_SCRIPT, FLOOR_STYLE, register as register_forklift_drive
+            from operator_ui.forklift_drive_edition import EDITS, FLOOR_SCRIPT, FLOOR_STYLE, decoded_edits, register as register_forklift_drive
             from operator_ui.forklift_stop_attachments import stop_edits
-            forklift_drive_hash, forklift_drive_bytes = register_forklift_drive(files, orders_app, orders_page)
+            forklift_drive_hash, forklift_drive_bytes = register_forklift_drive(files, orders_app, orders_page, register_transport=register_shared_pages)
             # Count precisely the optional stop/resume edits present in the signed patch.
             # Each serialized pair adds one comma to the nonempty list of driving edits.
-            registered = dict(json.loads(files[EDITS])["edits"])
+            registered = dict(decoded_edits(json.loads(files[EDITS])))
             surface_path = "submission/fleet-dock-surfaces.js"
             if surface_path in files:
                 surface = files[surface_path]
                 surface_sri = b"sha256-" + base64.b64encode(hashlib.sha256(surface).digest())
-                need(surface_path.split("/")[-1].encode() in files[EDITS] and surface_sri in files[EDITS],
+                need(any(surface_path.split("/")[-1] in value and surface_sri.decode() in value for value in registered.values()),
                      "Missing integrity registration for the optional dock surface pass")
                 dock_surface_bytes = len(surface)
                 need(0 < dock_surface_bytes <= 8*1024, "Optional dock surface pass exceeds 8 KiB")

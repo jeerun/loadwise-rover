@@ -1,5 +1,11 @@
 # Join the LoadWise Rover team
 
+The public map introduces the LoadWise mark on the first visit in a tab. Dispatch is available during the reveal. The reduced-motion preference shows the finished mark immediately. **Evidence → Replay opening** opens the longer entrance in its own tab.
+
+Moving vehicles leave two short tracks on the overhead map. Select a vehicle camera and press **Track vehicle** to watch the same trip from outside. The switch keeps the order, simulation clock, stop control and telemetry in view. Select it again to return to the cab.
+
+To rebuild the camera lighting and observer switch, use `python -m operator_ui.paired_optics_build --fleet-lenses --build PATH_TO_ESBUILD`. The mirror code is in the `--drive` bundle. After editing a registered attachment, run `python -m scripts.stage_judge_site --register-shared-pages`. Serve the staged directory and run `node operator_ui/check_fleet_header_ident.mjs PYTHON CHROME LOOPBACK_URL`, `check_fleet_map_motion.mjs` and `check_fleet_tracking_view.mjs` with the same arguments.
+
 For the live lenses, build the judge site with `python -m scripts.stage_judge_site --out build/judge-online/dist`, serve the directory over HTTP, and open `submission/Fleet-Orders.html?drive=curves`. On a phone, select a vehicle and tap **Front camera** on the map. The button names the vehicle it will open. Tap the **Map** thumbnail to return to the same shift. To compare moving vehicles, choose **Expand map** first and open a preview. The vehicle position, camera and local forklift brake use the same browser shift clock. Route authorizations come from the recorded QNX trials.
 
 After editing the touch shortcut or the Packing floor camera JavaScript, rebuild their shared file with `python -m operator_ui.paired_optics_build --map-cameras --build PATH_TO_ESBUILD` using esbuild 0.25.12. Verify the bundle with `--map-cameras --check`. To repeat both phone entry paths in Chrome touch emulation, run `node operator_ui/check_touch_lenses.mjs PYTHON CHROME LOOPBACK_URL OUTPUT_FOLDER` against a staged site. `node operator_ui/check_touch_lenses.mjs --check` verifies the saved camera checks.

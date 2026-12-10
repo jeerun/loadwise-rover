@@ -1,0 +1,21 @@
+{
+  "schema": "loadwise-fleet-lenses-build/1",
+  "compiler": "esbuild 0.25.12",
+  "flags": [
+    "--minify",
+    "--target=es2020",
+    "--charset=utf8",
+    "--legal-comments=none"
+  ],
+  "sources": {
+    "operator_ui/static/fleet_focus_lens.js": "c00cb2a1aa54d8a8b75db6dd25eb5fa33713761cae600870ded1ae50e1033054",
+    "operator_ui/static/fleet_tracking_switch.js": "93fcdb7ad2a4dab333f4d58e92de9d45e819136e7512c1d632cf2779cbc8b51b",
+    "operator_ui/static/fleet_dispatch_finish.js": "fba6a56660f7cbce4423f48ae9a2193b684bdcff901af340fa268f84adfbbc92"
+  },
+  "output": {
+    "path": "operator_ui/static/fleet-lenses.min.js",
+    "public_path": "inline:forklift-drive-edition",
+    "bytes": 5884,
+    "sha256": "e394da87def8efa9aa6f7f8f26b0bec0afacb0d797fcdb7aa5817e72cb5361da"
+  }
+}

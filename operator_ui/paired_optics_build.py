@@ -19,8 +19,14 @@ ENV_SOURCES = tuple("operator_ui/static/" + file for file in (
     "fleet_factory_architecture.js", "fleet_floor_atlas.js", "fleet_environment.js"))
 SITE = "sim/factory_square.json"
 BUNDLES = {
+    # Insert these functions in the signed drive edition at their existing camera closures.
+    "fleet-lenses": (("operator_ui/static/fleet_focus_lens.js", "operator_ui/static/fleet_tracking_switch.js",
+                     "operator_ui/static/fleet_dispatch_finish.js"),
+                    "operator_ui/static/fleet-lenses.min.js", "inline:forklift-drive-edition",
+                    ROOT / "operator_ui/static/fleet-lenses-build.json", "loadwise-fleet-lenses-build/1"),
     "map-cameras": (tuple("operator_ui/static/" + source for source in
-                          ("packing_floor_pin.js", "packing_floor_camera.js", "fleet_touch_camera.js", "fleet_camera_tiles.js")),
+                          ("packing_floor_pin.js", "packing_floor_camera.js", "fleet_touch_camera.js",
+                           "fleet_camera_tiles.js", "fleet_map_motion.js")),
                     "operator_ui/static/map-cameras.min.js", "submission/packing-floor.js",
                     ROOT / "operator_ui/static/map-cameras-build.json", "loadwise-map-cameras-build/1"),
     "paired": (SOURCES, OUTPUT, PUBLIC, RECEIPT, "loadwise-paired-optics-build/1"),
@@ -90,6 +96,7 @@ if __name__ == "__main__":
     group.add_argument("--drive", dest="bundle", action="store_const", const="drive")
     group.add_argument("--environment", dest="bundle", action="store_const", const="environment")
     group.add_argument("--map-cameras", dest="bundle", action="store_const", const="map-cameras")
+    group.add_argument("--fleet-lenses", dest="bundle", action="store_const", const="fleet-lenses")
     parser.set_defaults(bundle="paired")
     action = parser.add_mutually_exclusive_group(required=True)
     action.add_argument("--build", type=Path, metavar="ESBUILD")
