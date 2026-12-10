@@ -1,6 +1,6 @@
 # Next executable work
 
-On a physical phone, open the twin front-camera replay over mobile data, switch forklifts during the pickup, pause, and check that the two map markers stay with the displayed frame. In the dispatch map, stop a moving forklift and restart it by touch. Record the phone, browser, video startup delay and any missed taps. The desktop Chrome and emulated-touch checks are reproducible from the team instructions. [Camera and stop checks](TEAM_ONBOARDING.md)
+Ask a first-time operator on a physical phone to send two deliveries, open the front camera of a named forklift from the map, stop it and show where the other truck is going. Observe which control they find first, whether they identify the correct truck and how they return to the map. Record the phone, browser, time until the first moving image and any missed taps. In the separate twin-camera recording, switch forklifts during pickup and check that pausing keeps both map markers with the displayed frame. [Camera and stop checks](TEAM_ONBOARDING.md)
 
 Repeat the expanded forklift camera comparison on a laptop with integrated graphics. Use the same viewport and dispatch the two registered routes. Compare the 95th-percentile interval between displayed frames with the workstation captures and record any visible pause when switching vehicles. [Camera reproduction instructions](TEAM_ONBOARDING.md)
 

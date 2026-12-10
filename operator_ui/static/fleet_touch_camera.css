@@ -1,0 +1,15 @@
+[data-touch-vehicle-camera] {display:none}
+@media (max-width:1079px), (any-hover:none) {
+  .deliveryEdition[data-fleet=true]:not([data-photo=true]) .workspace:not(.mapExpanded) #map > [data-touch-vehicle-camera] {
+    position:absolute; z-index:4; top:60px; right:9px; display:inline-flex; align-items:center; gap:8px;
+    min-height:44px; padding:5px 10px; border:1px solid #84b2b6; border-radius:5px; background:#132833f5;
+    color:#f2faf9; text-align:left; font:650 12px/1.25 system-ui,sans-serif; cursor:pointer; touch-action:manipulation;
+  }
+  [data-touch-vehicle-camera] small {display:block; color:#addcd6; font-size:11px; font-weight:500}
+  [data-touch-vehicle-camera]:focus-visible {outline:3px solid #ffc35b; outline-offset:2px}
+  .touchCameraIcon {display:grid; place-items:center; width:19px; height:14px; border:1.5px solid #9de6d8; border-radius:3px}
+  .touchCameraIcon::after {content:""; width:6px; height:6px; border:1.5px solid #9de6d8; border-radius:50%}
+}
+@media (max-width:640px) {
+  .deliveryEdition[data-fleet=true]:not([data-photo=true]) .workspace:not(.mapExpanded) #map > [data-touch-vehicle-camera] {top:9px}
+}

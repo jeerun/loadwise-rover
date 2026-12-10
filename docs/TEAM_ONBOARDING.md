@@ -1,6 +1,8 @@
 # Join the LoadWise Rover team
 
-For the live lenses, build the judge site with `python -m scripts.stage_judge_site --out build/judge-online/dist`, serve the directory over HTTP, and open `submission/Fleet-Orders.html?drive=curves`. Send a delivery to see its mounted camera. On a phone expand the map first. Open the picture, switch vehicles, and use the map thumbnail to return. The vehicle position, camera and local forklift brake use the same browser shift clock. The route authorizations come from the recorded QNX trials.
+For the live lenses, build the judge site with `python -m scripts.stage_judge_site --out build/judge-online/dist`, serve the directory over HTTP, and open `submission/Fleet-Orders.html?drive=curves`. On a phone, select a vehicle and tap **Front camera** on the map. The button names the vehicle it will open. Tap the **Map** thumbnail to return to the same shift. To compare moving vehicles, choose **Expand map** first and open a preview. The vehicle position, camera and local forklift brake use the same browser shift clock. Route authorizations come from the recorded QNX trials.
+
+After editing the touch shortcut or the Packing floor camera JavaScript, rebuild their shared file with `python -m operator_ui.paired_optics_build --map-cameras --build PATH_TO_ESBUILD` using esbuild 0.25.12. Verify the bundle with `--map-cameras --check`. To repeat both phone entry paths in Chrome touch emulation, run `node operator_ui/check_touch_lenses.mjs PYTHON CHROME LOOPBACK_URL OUTPUT_FOLDER` against a staged site. `node operator_ui/check_touch_lenses.mjs --check` verifies the saved camera checks.
 
 The optional **Evidence → Recorded front cameras · twin pickup** entry opens the two Isaac films from the registered pickup trial. Its playback clock controls that recording.
 
