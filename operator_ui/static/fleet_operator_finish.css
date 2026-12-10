@@ -160,6 +160,12 @@ body:has(> #pairFloor) #turnReadout { color: #ffcca2; font-family: var(--operato
   grid-area: reason; color: var(--lw-type); font: 550 12px/1.2 system-ui,sans-serif;
 }
 @media (max-width:640px) {
+  .mapExpanded #fleetCameras[data-view=map] { width: calc(100% - 16px); max-width: none; }
+  .deliveryEdition .mapExpanded #fleetCameras #fleetCameraPreviews:not(:empty) {
+    --tile-width: min(95px,24vw); width: 100%;
+    grid-template-columns: repeat(2,var(--tile-width)); justify-content: space-between;
+  }
+  .deliveryEdition .mapExpanded #fleetCameras .cameraTileName { padding-inline: 2px; }
   .deliveryEdition .mapExpanded #motionMonitor[data-mode=moving] .motionPanel {
     grid-template-columns: minmax(0,1fr); grid-template-areas: "source" "fleet" "wire" "command";
   }

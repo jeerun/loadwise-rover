@@ -13,6 +13,9 @@ def preview_edits():
     button.style.gridColumnStart = slot % 2 + 1;
     button.style.gridRowStart = Math.floor(slot / 2) + 1;
     """ + append,
+            # Expanded maps also expose the dock to compact-screen keyboard users.
+            "&& desktop.matches ? opener : desktop.matches ? browse":
+                "&& dockAvailable() ? opener : dockAvailable() ? browse",
             draw: """if (!viewed) window.sizeFleetCameraTiles?.(views);
     const previewStarted = performance.now();
     """ + draw + """

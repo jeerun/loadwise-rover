@@ -1,4 +1,4 @@
-// node check_camera_targets.mjs PYTHON CHROME STAGE OPERATOR_UI baseline|candidate OUTPUT
+// node check_camera_targets.mjs PYTHON CHROME STAGE OPERATOR_UI baseline|candidate|compact OUTPUT
 // node check_camera_targets.mjs --check OUTPUT
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
@@ -29,8 +29,9 @@ function inspectMap() {
 
 function verifyEdition(r, mode) {
   assert.match(r.manifest,/^[a-f0-9]{64}$/);
-  for(const [layout,w,h] of sizes) {
-    for(const [scenario,id,beforeIds,afterIds] of scenarios){
+  const compact=mode==="compact";
+  for(const [layout,w,h] of compact?sizes.slice(0,1):sizes) {
+    for(const [scenario,id,beforeIds,afterIds] of compact?scenarios.slice(0,1):scenarios){
       const c=r.layouts[layout][scenario];
       for(const [sample,expected] of [[c.before,beforeIds],[c.after,afterIds]]) {
         assert.deepEqual(sample.viewport,[w,h]);
@@ -44,22 +45,32 @@ function verifyEdition(r, mode) {
       assert.equal(c.after.focus,scenario==="arrival"?"forklift":"fleetCameraBrowse");
       assert.ok(c.after.time_s>c.before.time_s);
       assert.equal(c.clicked.events.filter(e=>e.type==="click")[0]?.id||null,c.clicked.hit);
-      if(mode==="candidate") {
+      if(mode==="baseline" && scenario==="arrival")assert.equal(c.clicked.cab,"forklift-2");
+      if(mode!=="baseline") {
         assert.equal(c.clicked.hit,id,layout+" "+scenario+" tapped vehicle");
         assert.equal(c.clicked.cab,id);
         assert.equal(c.clicked.frame,id);
         assert.equal(c.clicked.tracked,id);
+        assert.equal(c.returned.focus,id);
+        assert.equal(c.returned.map,true);
         assert.ok(c.clicked.events.every(e=>e.trusted));
         const a=c.before.tiles.find(t=>t.id===id),b=c.after.tiles.find(t=>t.id===id);
         for(const k of ["left","top","width","height"])assert.ok(Math.abs(a[k]-b[k])<=1,layout+" "+scenario+" shifted "+k);
+      }
+      if(compact){
+        assert.equal(c.before.expanded,false);assert.equal(c.after.expanded,false);
+        assert.equal(c.clicked.wire.subject,id);assert.equal(c.clicked.wire.seq,"99");
+        assert.match(c.clicked.wire.reply,/\b99 ADMIT\b/);
       }
     }
   }
 }
 if(python==="--check") {
   const read = async name=>JSON.parse(await readFile(join(chrome,name+".json")));
-  const before=await read("baseline"),after=await read("candidate");
+  const before=await read("baseline"),after=await read("candidate"),normal=await read("compact");
   verifyEdition(before,"baseline");verifyEdition(after,"candidate");
+  verifyEdition(normal,"compact");
+  assert.equal(normal.browser,after.browser);assert.equal(normal.manifest,after.manifest);
   assert.equal(before.browser,after.browser);
   assert.notEqual(before.manifest,after.manifest);
   assert.notEqual(before.layouts.desktop.arrival.clicked.hit,ids[0]);
@@ -68,9 +79,27 @@ if(python==="--check") {
     for(const phase of ["before","after"])for(const k of ["time_s","poses","orders"])assert.deepEqual(a[phase][k],b[phase][k]);
     for(const c of [a,b])for(const img of c.images)assert.equal(digest(await readFile(join(chrome,img.file))),img.sha256);
   }
+  for(const img of normal.layouts.desktop.arrival.images)assert.equal(digest(await readFile(join(chrome,img.file))),img.sha256);
+  const fleet = await read("four-truck-check");
+  assert.deepEqual(fleet.map(run => run.width).sort((a,b) => a - b), [320,390,1440]);
+  for (const run of fleet) {
+    assert.equal(run.manifest, after.manifest);
+    const snapshot = run.snapshots.at(-1);
+    const stations = snapshot.pins.filter(pin => pin.id === "fleetStationPin");
+    assert.equal(stations.length, 6);
+    assert.ok(stations.every(pin => pin.center), "unobstructed station targets");
+    assert.ok(snapshot.controls.every(control => control.center), "accessible map controls");
+    assert.deepEqual(run.taps.map(tap => tap.camera).sort(), ["carrier-2","forklift","forklift-2","scout"]);
+    assert.ok(run.taps.every(tap => tap.camera === tap.telemetry && tap.camera === tap.pose));
+    if (run.width === 320) {
+      const capture = await readFile(join(chrome, "four-active-cameras-320.png"));
+      assert.equal(digest(capture), snapshot.image_sha256);
+    }
+  }
   console.log("PASS matched recorded routes and model poses, stable camera hit targets, verified screenshots.");process.exit(0);
 }
-assert.ok(["baseline","candidate"].includes(edition));
+assert.ok(["baseline","candidate","compact"].includes(edition));
+const compact=edition==="compact";
 const {withBrowser,until}=await import(pathToFileURL(resolve(ui,"chromium.mjs")));
 const {testClock}=await import(pathToFileURL(resolve(ui,"fleet_review_clock.mjs")));
 process.env.PYTHONDONTWRITEBYTECODE="1";
@@ -78,8 +107,11 @@ await mkdir(output,{recursive:true});
 const report={schema:"loadwise-camera-hit-targets/1",layouts:{}};
 await withBrowser(python,chrome,async({cdp,evaluate,origin,info,exceptions})=>{
   report.browser=info.product;
-  const response=await fetch(origin+"/manifest.json");assert.ok(response.ok);
-  report.manifest=digest(Buffer.from(await response.arrayBuffer()));
+  async function manifestHash(){
+    const response=await fetch(origin+"/manifest.json");assert.ok(response.ok);
+    return digest(Buffer.from(await response.arrayBuffer()));
+  }
+  report.manifest=await manifestHash();
   await cdp("Page.addScriptToEvaluateOnNewDocument",{source:"("+testClock.toString()+")()"});
   const wait=(expr,label)=>until(()=>evaluate(expr).catch(()=>false),label,25000);
   const choose=(id,v)=>evaluate("(()=>{const b=document.getElementById("+JSON.stringify(id)+");b.value="+JSON.stringify(v)+";b.dispatchEvent(new Event('change',{bubbles:true}))})()");
@@ -87,7 +119,7 @@ await withBrowser(python,chrome,async({cdp,evaluate,origin,info,exceptions})=>{
     await evaluate("opticsClock.target="+Math.round(1000*(1+t)));
     await wait("Math.abs(squareFleetInspection().time_s-"+t+")<.00001","model clock "+t);
   }
-  for(const [layout,width,height,touch] of sizes) {
+  for(const [layout,width,height,touch] of compact?sizes.slice(0,1):sizes) {
     const layoutResult=report.layouts[layout]={};
     await cdp("Emulation.setDeviceMetricsOverride",{width,height,mobile:touch,deviceScaleFactor:1});
     await cdp("Emulation.setTouchEmulationEnabled",{enabled:touch,maxTouchPoints:5});
@@ -104,7 +136,8 @@ await withBrowser(python,chrome,async({cdp,evaluate,origin,info,exceptions})=>{
       await clickPoint(xy);
     }
     async function screenshot(suffix){
-      const clip=await evaluate(`(()=>{const top=Math.max(0,Math.floor(fleetCameraBrowse.getBoundingClientRect().top)-6),width=Math.min(410,innerWidth);return {x:innerWidth-width+scrollX,y:top+scrollY,width,height:Math.min(196,innerHeight-top),scale:1}})()`);
+      const clip=await evaluate(`(()=>{const dock=fleetCameraBrowse.getBoundingClientRect(),top=Math.max(0,Math.floor(dock.top)-6),width=Math.min(410,innerWidth);
+        const right=${compact?"Math.min(innerWidth,Math.ceil(dock.right)+6)":"innerWidth"};return {x:Math.max(0,right-width)+scrollX,y:top+scrollY,width,height:Math.min(196,innerHeight-top),scale:1}})()`);
       const shot=await cdp("Page.captureScreenshot",{format:"jpeg",quality:85,clip});
       const data=Buffer.from(shot.data,"base64"),file=[edition,layout,suffix].join("-")+".jpg";
       await writeFile(join(output,file),data);
@@ -116,7 +149,11 @@ await withBrowser(python,chrome,async({cdp,evaluate,origin,info,exceptions})=>{
       const beforeString=beforeIds.slice().sort().join(",");
       const afterString=afterIds.slice().sort().join(",");
       console.log(layout,scenario,from,(await evaluate("probeMap()")).poses);
-      await wait(idsExpr+"==="+JSON.stringify(beforeString),scenario+" before previews "+beforeString);
+      try{await wait(idsExpr+"==="+JSON.stringify(beforeString),scenario+" before previews "+beforeString);}
+      catch(error){
+        const context=await evaluate("({map:probeMap(),expanded:!!document.querySelector('.workspace.mapExpanded'),view:fleetCameras.dataset.view,tiles:fleetCameraPreviews.innerText,moving:shiftMoving.innerText,button:mapSizeToggle.innerText,scroll:[scrollX,scrollY],focus:document.activeElement.id})");
+        throw new Error(error.message+" "+JSON.stringify(context),{cause:error});
+      }
       const selector='[data-camera-preview="'+id+'"]';
       await evaluate("document.querySelector("+JSON.stringify(selector)+").scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'})");
       // Aim within the visible part of the tile, including when compact layouts scroll.
@@ -125,20 +162,30 @@ await withBrowser(python,chrome,async({cdp,evaluate,origin,info,exceptions})=>{
       if(!touch)await cdp("Input.dispatchMouseEvent",{type:"mouseMoved",...point});
       await evaluate(`document.querySelector('[data-camera-preview="forklift"]').focus({preventScroll:true})`);
       const initialHit=await hit(),before=await evaluate("probeMap()"),images=[await screenshot(scenario+"-before")];
+      if(compact)before.expanded=await evaluate("!!document.querySelector('.workspace.mapExpanded')");
       await advance(to);
       console.log(layout,scenario,to,(await evaluate("probeMap()")).poses);
       await wait(idsExpr+"==="+JSON.stringify(afterString),scenario+" after previews "+afterString);
       const after=await evaluate("probeMap()"),underPoint=await hit();
+      if(compact)after.expanded=await evaluate("!!document.querySelector('.workspace.mapExpanded')");
       images.push(await screenshot(scenario+"-after"));
       await evaluate("inputLog.length=0");await clickPoint(point);
       await wait("inputLog.some(e=>e.type==='click')","actual pointer click");
       if(underPoint)await wait("JSON.parse(fleetCameraPicture.dataset.cameraSample||'null')?.vehicle===fleetCameras.dataset.vehicle && !fleetCameraView.hidden","rendered cab");
       const clicked=await evaluate("({events:inputLog.slice(),cab:fleetCameras.dataset.vehicle||null,frame:fleetCameraView.hidden?null:JSON.parse(fleetCameraPicture.dataset.cameraSample)?.vehicle,tracked:motionMonitor.dataset.vehicle})");
+      if(compact)clicked.wire=await wait(`(()=>{const row=fleetWireConsole.querySelector('.wireEntry[data-vehicle="forklift"]'),reply=row?.querySelector('[data-wire=reply]')?.textContent;return reply&&{subject:row.dataset.vehicle,seq:row.dataset.seq,reply}})()`,"cab recorded reply");
       clicked.hit=underPoint;
       console.log(layout,scenario,initialHit,"=>",underPoint,"cab",clicked.cab);
-      layoutResult[scenario]={before,after,point,initialHit,clicked,images};
+      let returned;
+      if(clicked.cab && edition!=="baseline"){
+        await wait("document.activeElement===fleetCameraBack","Map control has keyboard focus");
+        await cdp("Input.dispatchKeyEvent",{type:"keyDown",key:"Enter",code:"Enter",text:"\r",windowsVirtualKeyCode:13});
+        await cdp("Input.dispatchKeyEvent",{type:"keyUp",key:"Enter",code:"Enter",windowsVirtualKeyCode:13});
+        await wait("fleetCameras.dataset.view==='map' && fleetCameraView.hidden","keyboard return to map");
+        returned=await evaluate("({focus:document.activeElement?.dataset.cameraPreview||document.activeElement?.id,map:fleetCameras.dataset.view==='map'&&fleetCameraView.hidden})");
+      } else if(clicked.cab)await press("#fleetCameraBack");
+      layoutResult[scenario]={before,after,point,initialHit,clicked,returned,images};
       await writeFile(join(output,edition+".json"),JSON.stringify(report,null,2)+"\n");
-      if(clicked.cab)await press("#fleetCameraBack");
     }
     await choose("fleetRate","1");await choose("deliveryLoad","loaded-pallet");await choose("deliveryTo","shipping");
     await press("#deliverySend");await wait("squareFleetInspection().history.length===1","shipping admission");
@@ -148,11 +195,21 @@ await withBrowser(python,chrome,async({cdp,evaluate,origin,info,exceptions})=>{
     const dispatchAt=Math.floor(end)-8;
     await advance(dispatchAt);
     await choose("deliveryTo","packing");await press("#deliverySend");await wait("squareFleetInspection().history.length===2","packing admission");
-    await press("#mapSizeToggle");
+    if(!compact){
+      await press("#mapSizeToggle");
+      await wait("!!document.querySelector('.workspace.mapExpanded')","map expanded after tapping Expand");
+    }
     await measure(...scenarios[0],dispatchAt,dispatchAt+4.5);
-    await measure(...scenarios[1],Math.floor(end)-1,Math.ceil(end)+1);
+    if(!compact){
+      await measure(...scenarios[1],Math.floor(end)-1,Math.ceil(end)+1);
+      // A trusted Expand gesture may enter native fullscreen. Finish its asynchronous
+      // exit before resizing the browser for the next independent viewport journey.
+      await press("#mapSizeToggle");
+      await wait("!document.querySelector('.workspace.mapExpanded') && !document.fullscreenElement","restored normal map");
+    }
   }
   assert.deepEqual(exceptions,[]);
+  assert.equal(await manifestHash(),report.manifest,"staged files changed during camera tests");
 },["--stage",resolve(stage)],resolve(ui,"serve_camera_stage.py"));
 verifyEdition(report,edition);
 console.log("PASS",edition,report.manifest);

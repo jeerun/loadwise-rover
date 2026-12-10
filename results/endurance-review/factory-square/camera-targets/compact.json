@@ -1,0 +1,173 @@
+{
+  "schema": "loadwise-camera-hit-targets/1",
+  "layouts": {
+    "desktop": {
+      "arrival": {
+        "before": {
+          "time_s": 35,
+          "orders": [
+            {
+              "vehicle": "forklift",
+              "seq": 99,
+              "decision": "ADMIT",
+              "mode": "RECORDED_QNX",
+              "run_id": "square-dispatch-4f26b7cb870805aa",
+              "to": "shipping"
+            },
+            {
+              "vehicle": "forklift-2",
+              "seq": 65,
+              "decision": "ADMIT",
+              "mode": "RECORDED_QNX",
+              "run_id": "square-dispatch-4f26b7cb870805aa",
+              "to": "packing"
+            }
+          ],
+          "poses": [
+            [
+              "forklift",
+              "Moving",
+              [
+                54.03146097820349,
+                1.5000000000000002
+              ]
+            ],
+            [
+              "forklift-2",
+              "Lifting",
+              [
+                36.6,
+                16.12
+              ]
+            ]
+          ],
+          "viewport": [
+            1440,
+            900
+          ],
+          "focus": "forklift",
+          "tiles": [
+            {
+              "id": "forklift",
+              "left": 918.21875,
+              "top": 466.6875,
+              "width": 158.390625,
+              "height": 114.265625
+            }
+          ],
+          "expanded": false
+        },
+        "after": {
+          "time_s": 39.5,
+          "orders": [
+            {
+              "vehicle": "forklift",
+              "seq": 99,
+              "decision": "ADMIT",
+              "mode": "RECORDED_QNX",
+              "run_id": "square-dispatch-4f26b7cb870805aa",
+              "to": "shipping"
+            },
+            {
+              "vehicle": "forklift-2",
+              "seq": 65,
+              "decision": "ADMIT",
+              "mode": "RECORDED_QNX",
+              "run_id": "square-dispatch-4f26b7cb870805aa",
+              "to": "packing"
+            }
+          ],
+          "poses": [
+            [
+              "forklift",
+              "Moving",
+              [
+                49.84646097820343,
+                1.5000000000000009
+              ]
+            ],
+            [
+              "forklift-2",
+              "Moving",
+              [
+                36.6,
+                16.0475
+              ]
+            ]
+          ],
+          "viewport": [
+            1440,
+            900
+          ],
+          "focus": "forklift",
+          "tiles": [
+            {
+              "id": "forklift",
+              "left": 918.21875,
+              "top": 466.6875,
+              "width": 158.390625,
+              "height": 114.265625
+            },
+            {
+              "id": "forklift-2",
+              "left": 755.828125,
+              "top": 466.6875,
+              "width": 158.390625,
+              "height": 114.265625
+            }
+          ],
+          "expanded": false
+        },
+        "point": {
+          "x": 998,
+          "y": 524
+        },
+        "initialHit": "forklift",
+        "clicked": {
+          "events": [
+            {
+              "type": "pointerdown",
+              "id": "forklift",
+              "trusted": true
+            },
+            {
+              "type": "pointerup",
+              "id": "forklift",
+              "trusted": true
+            },
+            {
+              "type": "click",
+              "id": "forklift",
+              "trusted": true
+            }
+          ],
+          "cab": "forklift",
+          "frame": "forklift",
+          "tracked": "forklift",
+          "wire": {
+            "subject": "forklift",
+            "seq": "99",
+            "reply": "LWSQ1 C square-dispatch-4f26b7cb870805aa 99 ADMIT ADMITTED 33.420000000000002 0.37 6 pack hi_d lo_d lo_east east_s ship 4174"
+          },
+          "hit": "forklift"
+        },
+        "returned": {
+          "focus": "forklift",
+          "map": true
+        },
+        "images": [
+          {
+            "file": "compact-desktop-arrival-before.jpg",
+            "sha256": "3875177c4396ab5c21fc6cea11caad0f99a4cf442efccca4142da780d5d49096"
+          },
+          {
+            "file": "compact-desktop-arrival-after.jpg",
+            "sha256": "9d04cf12d0842ced317a607e617c8c83743f8165c2a4eebf483c4ab269cd73a4"
+          }
+        ]
+      }
+    }
+  },
+  "browser": "Chrome/158.0.8127.108",
+  "manifest": "7881ff4a5bf55bdce6f721dd00f4591342c6f1ebcc12b860ab6895747b5ef014"
+}
