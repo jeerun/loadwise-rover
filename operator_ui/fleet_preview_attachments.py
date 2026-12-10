@@ -1,11 +1,19 @@
-"""Size the live corner lenses on the public driving edition."""
+"""Place and size the live corner lenses on the public driving edition."""
 
 
 def preview_edits():
     # The photographed offline map is immutable. Insert the tile-sizing pass in
     # the live dock after it has installed all visible buttons in this batch.
     draw = "const ready = render(views, paused);"
-    return {draw: """if (!viewed) window.sizeFleetCameraTiles?.(views);
+    append = "previews.append(button);"
+    return {append: """// Keep a vehicle under the pointer when another camera joins or leaves.
+    let slot = 0;
+    while (previews.querySelector('[data-camera-slot="' + slot + '"]')) slot++;
+    button.dataset.cameraSlot = slot;
+    button.style.gridColumnStart = slot % 2 + 1;
+    button.style.gridRowStart = Math.floor(slot / 2) + 1;
+    """ + append,
+            draw: """if (!viewed) window.sizeFleetCameraTiles?.(views);
     const previewStarted = performance.now();
     """ + draw + """
     const tileDelayMs = views.length <= 2 && performance.now() - previewStarted < 40 ? 70 : 170;""",
