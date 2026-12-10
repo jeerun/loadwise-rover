@@ -19,6 +19,10 @@ ENV_SOURCES = tuple("operator_ui/static/" + file for file in (
     "fleet_factory_architecture.js", "fleet_floor_atlas.js", "fleet_environment.js"))
 SITE = "sim/factory_square.json"
 BUNDLES = {
+    "map-cameras": (tuple("operator_ui/static/" + source for source in
+                          ("packing_floor_pin.js", "packing_floor_camera.js", "fleet_touch_camera.js", "fleet_camera_tiles.js")),
+                    "operator_ui/static/map-cameras.min.js", "submission/packing-floor.js",
+                    ROOT / "operator_ui/static/map-cameras-build.json", "loadwise-map-cameras-build/1"),
     "paired": (SOURCES, OUTPUT, PUBLIC, RECEIPT, "loadwise-paired-optics-build/1"),
     "drive": (DRIVE_SOURCES, DRIVE_OUTPUT, DRIVE_PUBLIC, DRIVE_RECEIPT, "loadwise-forklift-drive-build/1"),
     "environment": (ENV_SOURCES + (SITE,), "operator_ui/static/factory-environment.min.js", ENV_PUBLIC,
@@ -85,6 +89,7 @@ if __name__ == "__main__":
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--drive", dest="bundle", action="store_const", const="drive")
     group.add_argument("--environment", dest="bundle", action="store_const", const="environment")
+    group.add_argument("--map-cameras", dest="bundle", action="store_const", const="map-cameras")
     parser.set_defaults(bundle="paired")
     action = parser.add_mutually_exclusive_group(required=True)
     action.add_argument("--build", type=Path, metavar="ESBUILD")

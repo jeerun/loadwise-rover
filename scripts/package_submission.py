@@ -679,6 +679,13 @@ def expanded_assets(archive,prefix=""):
                                 studio_code+=tuple(corners+edition+"/"+file for edition in ("baseline","candidate")
                                                    for file in ("map.png","forklift.png","forklift-2.png","browser.json"))
                                 studio_code+=tuple(corners+"touch/"+file for file in ("phone-map.jpg","phone-lens.jpg","receipt.json"))
+                                if b'checked_bundle(bundle="map-cameras")' in archive.read(prefix+"operator_ui/forklift_drive_edition.py"):
+                                    studio_code+=tuple("operator_ui/static/"+name for name in
+                                                       ("packing_floor_pin.js","packing_floor_camera.js","fleet_touch_camera.js","fleet_camera_tiles.js",
+                                                        "packing_floor_pin.css","packing_floor_camera.css","fleet_touch_camera.css",
+                                                        "map-cameras.min.js","map-cameras-build.json"))
+                                    studio_code+=tuple(corners+"touch-direct/"+file for file in
+                                                       ("phone-map.jpg","phone-lens.jpg","phone-vehicle-camera-entry.jpg","receipt.json"))
                             studio_code+=("operator_ui/forklift_stop_attachments.py","operator_ui/static/fleet_operator_stop.js",
                                           "operator_ui/static/fleet_operator_stop_ui.js","operator_ui/check_forklift_operator_stop.mjs",
                                           "operator_ui/check_operator_stop.mjs")
@@ -707,9 +714,12 @@ def expanded_assets(archive,prefix=""):
                             studio_code+=tuple("operator_ui/static/packing_floor_"+part+"."+ext
                                                for part in ("pin","camera") for ext in ("js","css"))
                             studio_code+=("operator_ui/check_packing_floor_pins.mjs",)
-                            studio_code+=tuple("results/endurance-review/packing-map/map-camera/"+name for name in
-                                               ("browser.json","desktop-map.jpg","desktop-packing-plan.jpg","desktop-ramp.jpg","desktop-on-deck.jpg",
-                                                "phone-map.jpg","phone-ramp.jpg"))
+                            camera_editions=["map-camera"]
+                            if b'checked_bundle(bundle="map-cameras")' in archive.read(prefix+"operator_ui/forklift_drive_edition.py"):
+                                camera_editions.append("map-camera-touch-entry")
+                            studio_code+=tuple("results/endurance-review/packing-map/"+edition+"/"+name for edition in camera_editions
+                                               for name in ("browser.json","desktop-map.jpg","desktop-packing-plan.jpg","desktop-ramp.jpg",
+                                                            "desktop-on-deck.jpg","phone-map.jpg","phone-ramp.jpg"))
                         studio_code+=tuple(curves+name for name in ("turns.json","travel.json.gz",
                             "LoadWise-factory-run.mp4","factory-run-capture.json","factory-run-poster.jpg",
                             "tracked-corner.jpg","onboard-pair.jpg","optics-capture.json"))

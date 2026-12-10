@@ -17,16 +17,15 @@ FLOOR_SCRIPT = "submission/packing-floor.js"
 FLOOR_STYLE = "submission/packing-floor.css"
 
 
-def floor_camera_assets(files):
+def map_camera_assets(files):
     static = Path(__file__).with_name("static")
-    integrity = {}
-    for path, extension in ((FLOOR_SCRIPT, "js"), (FLOOR_STYLE, "css")):
-        parts = [static / f"packing_floor_{part}.{extension}" for part in ("pin", "camera")]
-        data = "\n".join(source.read_text(encoding="utf-8") for source in parts).encode()
-        files[path] = data
-        integrity[path] = base64.b64encode(sha256(data).digest()).decode()
-    script = f'<script src="packing-floor.js" integrity="sha256-{integrity[FLOOR_SCRIPT]}" crossorigin="anonymous"></script>'
-    sheet = f'<link rel="stylesheet" href="packing-floor.css" integrity="sha256-{integrity[FLOOR_STYLE]}" crossorigin="anonymous">'
+    files[FLOOR_SCRIPT] = checked_bundle(bundle="map-cameras")
+    styles = ("packing_floor_pin.css", "packing_floor_camera.css", "fleet_touch_camera.css")
+    files[FLOOR_STYLE] = "\n".join((static / name).read_text(encoding="utf-8") for name in styles).encode()
+    script_sri = base64.b64encode(sha256(files[FLOOR_SCRIPT]).digest()).decode()
+    style_sri = base64.b64encode(sha256(files[FLOOR_STYLE]).digest()).decode()
+    script = f'<script src="packing-floor.js" integrity="sha256-{script_sri}" crossorigin="anonymous"></script>'
+    sheet = f'<link rel="stylesheet" href="packing-floor.css" integrity="sha256-{style_sri}" crossorigin="anonymous">'
     return script, sheet
 
 
@@ -39,7 +38,7 @@ def register(files, application, loader_name):
     files[STYLE] = style
     style_sri = base64.b64encode(sha256(style).digest()).decode()
     sheet = '<link rel="stylesheet" href="fleet-operator.css" integrity="sha256-' + style_sri + '" crossorigin="anonymous">'
-    floor_script, floor_sheet = floor_camera_assets(files)
+    floor_script, floor_sheet = map_camera_assets(files)
     edits = dict(scheduler_edits())
     edits.update(stop_edits())
     edits.update(preview_edits())
@@ -51,6 +50,15 @@ def register(files, application, loader_name):
     edits['const active = desktop.matches && document.body.matches'] = 'const active = dockAvailable() && document.body.matches'
     edits['desktop.addEventListener("change", refresh);'] = ('desktop.addEventListener("change", refresh);\n  '
                                                            'document.addEventListener("loadwise:map-expanded", refresh);')
+    # A shortcut from the compact map returns to that same layout. Entering
+    # from an already-expanded map keeps its existing return behavior.
+    ready = 'dock.dataset.ready = "true";'
+    edits[ready] = 'const touchCamera = window.installFleetTouchCamera?.(map, names, selectCamera);\n  ' + ready
+    focus = 'if (restoreFocus) {\n      const target = opener?.isConnected'
+    edits[focus] = '''if (restoreFocus && opener === touchCamera) {
+      if (map.closest(".mapExpanded")) document.getElementById("mapSizeToggle").click();
+      (touchCamera.offsetWidth ? touchCamera : browse).focus({preventScroll:true});
+    } else ''' + focus
     dock_media = '@media (min-width: 1080px) and (any-hover: hover) {\n  .deliveryEdition[data-fleet=true]:not([data-photo=true]) #fleetCameras {'
     edits[dock_media] = dock_media.replace('@media (min-width: 1080px) and (any-hover: hover)', '@media screen')
     # The archived fleet cameras have their own signed HTML and optics bundle.

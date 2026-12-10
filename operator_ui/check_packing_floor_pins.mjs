@@ -2,20 +2,45 @@
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {mkdir, readFile, writeFile} from "node:fs/promises";
-import {join} from "node:path";
+import {join, resolve} from "node:path";
 import {until, withBrowser} from "./chromium.mjs";
 
 const [python, chrome, address, output] = process.argv.slice(2);
-const directory = (python === "--check" ? chrome : output) || "results/endurance-review/packing-map/map-camera";
+const archive = "results/endurance-review/packing-map/map-camera";
+const current = "results/endurance-review/packing-map/map-camera-touch-entry";
+const directory = output || current;
+const archivedSchema = "loadwise-packing-floor-pin-browser/1";
+const currentSchema = "loadwise-packing-floor-pin-browser/2";
 const sha = bytes => createHash("sha256").update(bytes).digest("hex");
 const readJSON = async path => JSON.parse(await readFile(path, "utf8"));
 const studio = "results/endurance-review/packing-map/studio";
 const movie = await readJSON(join(studio, "passage-camera.json"));
 const audit = await readJSON(movie.source + "/report.json");
-const source = {};
-for (const ext of ["js", "css"]) {
-  const parts = await Promise.all(["pin","camera"].map(part => readFile("operator_ui/static/packing_floor_" + part + "." + ext, "utf8")));
-  source["packing-floor." + ext] = sha(parts.map(s => s.replaceAll("\r\n","\n")).join("\n"));
+async function sourceText(path) {
+  return (await readFile(path, "utf8")).replaceAll("\r\n", "\n");
+}
+async function assetsFor(schema) {
+  assert.ok([archivedSchema, currentSchema].includes(schema), "Unknown Packing floor recording");
+  const styles = ["packing_floor_pin.css", "packing_floor_camera.css"];
+  if (schema === currentSchema) styles.push("fleet_touch_camera.css");
+  const joined = async names => (await Promise.all(names.map(name => sourceText("operator_ui/static/" + name)))).join("\n");
+  let script;
+  if (schema === archivedSchema) {
+    script = await joined(["packing_floor_pin.js", "packing_floor_camera.js"]);
+  } else {
+    const build = await readJSON("operator_ui/static/map-cameras-build.json");
+    assert.equal(build.schema, "loadwise-map-cameras-build/1");
+    assert.equal(build.output.public_path, "submission/packing-floor.js");
+    assert.equal(build.output.path, "operator_ui/static/map-cameras.min.js");
+    for (const name of ["packing_floor_pin.js", "packing_floor_camera.js", "fleet_touch_camera.js", "fleet_camera_tiles.js"]) {
+      const path = "operator_ui/static/" + name;
+      assert.equal(build.sources[path], sha(await sourceText(path)), "Registered camera source " + path);
+    }
+    script = await readFile(build.output.path);
+    assert.equal(script.length, build.output.bytes);
+    assert.equal(sha(script), build.output.sha256);
+  }
+  return {"packing-floor.js":sha(script), "packing-floor.css":sha(await joined(styles))};
 }
 const chapters = {cable: audit.wheel_first_surface_sample_s.fl["cable-protector"], ramp: audit.wheel_first_surface_sample_s.fl["receiving-deck"]};
 const profiles = {desktop:[1440,900], phone:[390,844]};
@@ -34,9 +59,8 @@ function verifyChapter(name, state) {
   assert.equal(state.film_uncovered, true, "The decoded film is covered");
 }
 
-async function verify(result) {
-  assert.equal(result.schema, "loadwise-packing-floor-pin-browser/1");
-  assert.deepEqual(result.map_assets, source);
+async function verify(result, folder) {
+  assert.deepEqual(result.map_assets, await assetsFor(result.schema));
   assert.equal(result.run, movie.run_id);
   assert.equal(movie.run_id, audit.run_id);
   assert.equal(result.film_sha256, movie.sha256);
@@ -54,7 +78,7 @@ async function verify(result) {
     for (const chapter of Object.keys(chapters)) verifyChapter(chapter, s[chapter]);
     for (const kind of (name === "desktop" ? ["map", "ramp", "on-deck", "packing-plan"] : ["map", "ramp"])) {
       const image = name + "-" + kind + ".jpg";
-      const bytes = await readFile(join(directory, image));
+      const bytes = await readFile(join(folder, image));
       assert.equal(bytes.readUInt16BE(0), 0xffd8);
       assert.equal(sha(bytes), result.images[image]);
     }
@@ -79,19 +103,26 @@ function survey() {
 }
 
 if (python === "--check") {
-  await verify(await readJSON(join(directory, "browser.json")));
+  for (const [folder, schema] of chrome ? [[chrome, null]] : [[archive, archivedSchema], [current, currentSchema]]) {
+    const result = await readJSON(join(folder, "browser.json"));
+    if (schema) assert.equal(result.schema, schema, "Registered edition in " + folder);
+    await verify(result, folder);
+  }
 } else {
   assert.ok(python && chrome && address, "Use PYTHON CHROME STAGED_ROOT [OUTPUT] or --check [OUTPUT]");
+  assert.notEqual(resolve(directory), resolve(archive), "Preserve the recorded Packing floor map");
   const root = new URL(address.endsWith("/") ? address : address + "/");
   const url = new URL("submission/Fleet-Orders.html?drive=curves", root);
-  for (const [asset, hash] of Object.entries(source)) {
+  const observed = {};
+  for (const [asset, hash] of Object.entries(await assetsFor(currentSchema))) {
     const response = await fetch(new URL(asset, url));
     assert.equal(response.status, 200);
-    assert.equal(sha(Buffer.from(await response.arrayBuffer())), hash, "Staged " + asset);
+    observed[asset] = sha(Buffer.from(await response.arrayBuffer()));
+    assert.equal(observed[asset], hash, "Staged " + asset);
   }
   await mkdir(directory, {recursive:true});
   await withBrowser(python, chrome, async ({cdp,evaluate,onEvent,info,exceptions}) => {
-    const r = {schema:"loadwise-packing-floor-pin-browser/1", browser:info.product, map_assets:source, run:movie.run_id, views:{}, images:{}};
+    const r = {schema:currentSchema, browser:info.product, map_assets:observed, run:movie.run_id, views:{}, images:{}};
     let replayRequests = 0;
     await cdp("Network.enable");
     onEvent("Network.requestWillBeSent", e => { if (new URL(e.request.url).pathname.endsWith("/Packing-Fleet.html")) replayRequests++; });
@@ -204,7 +235,7 @@ if (python === "--check") {
       }
     }
     r.exceptions = exceptions;
-    await verify(r);
+    await verify(r, directory);
     await writeFile(join(directory,"browser.json"),JSON.stringify(r,null,2)+"\n");
   });
 }
