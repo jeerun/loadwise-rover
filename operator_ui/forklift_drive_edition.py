@@ -46,7 +46,10 @@ def map_projection_edits():
         "function positionPins(){\n    const w=area.clientWidth,h=area.clientHeight;":
             "function positionPins(w,h,project){",
         "function positionPins(){\n    if(!active)return;":
-            "function positionPins(w,h,project,perspective){\n    if(!active)return;",
+            "  const placeCompactPins = compactFleetPins(layer,pins);\n"
+            "  function positionPins(w,h,project,perspective){\n    if(!active)return;",
+        'pin.style.top=xy[1]+"px";}\n    }\n  }\n  function drawPlan(ctx,projection,scale){':
+            'pin.style.top=xy[1]+"px";}\n    }\n    placeCompactPins(w);\n  }\n  function drawPlan(ctx,projection,scale){',
         "floor[0]>map.clientWidth||floor[1]>map.clientHeight": "floor[0]>w||floor[1]>h",
         "xy[0]>map.clientWidth-4||xy[1]>map.clientHeight-4": "xy[0]>w-4||xy[1]>h-4",
         "    positionPins();\n    window.observeFleetMapCanvas":
@@ -67,10 +70,9 @@ def map_projection_edits():
     }
 
 
-def camera_locator_edits(static):
-    locator = (static / "fleet_camera_locator.js").read_text(encoding="utf-8")
+def camera_locator_edits():
     return {
-        "  let mapSurface;": locator + "\n  let mapSurface, mapLocator;",
+        "  let mapSurface;": "  let mapSurface, mapLocator;",
         "window.observeFleetMapCanvas = source => {\n    mapSurface = source;":
             "window.observeFleetMapCanvas = (source, vehicle, project, w, h) => {\n"
             "    mapSurface = source;\n    mapLocator = vehicle ? captureCameraLocator(vehicle, project, w, h) : null;",
@@ -176,7 +178,26 @@ def register(files, application, loader_name, *, register_transport=False):
     # Attach the current lens at their private renderer only for the driving edition.
     shadow_cache = "const localShadows = new Map();"
     static = Path(__file__).with_name("static")
-    edits.update(camera_locator_edits(static))
+    # Share one cached control-room script across the map and cameras. The signed
+    # attachment only wires controls into the historical dispatch application.
+    parts = ("fleet_camera_locator.js", "fleet_compact_pins.js", "fleet_shift_tour.js", "fleet_proof_dialog.js")
+    workspace = "\n;\n".join((static / name).read_text(encoding="utf-8") for name in parts).encode()
+    tour_style = (static / "fleet_shift_tour.css").read_text(encoding="utf-8").encode()
+    if len(workspace) + len(tour_style) > 20 * 1024:
+        raise ValueError("Factory map controls and walkthrough exceed 20 KiB")
+    files["submission/fleet-workspace.js"] = workspace
+    files["submission/fleet-tour.css"] = tour_style
+    workspace_sri = base64.b64encode(sha256(workspace).digest()).decode()
+    tour_sri = base64.b64encode(sha256(tour_style).digest()).decode()
+    tag += f'<script src="fleet-workspace.js" integrity="sha256-{workspace_sri}" crossorigin="anonymous"></script>'
+    sheet += f'<link rel="stylesheet" href="fleet-tour.css" integrity="sha256-{tour_sri}" crossorigin="anonymous">'
+    edits.update(camera_locator_edits())
+    # Keep the archived walker's bindings as fallback if the optional script is unavailable.
+    entry = "    const entry = new URL(location.href);"
+    edits[entry] = "    shiftTour = window.installShiftTour?.(desk, tour, tourStart, markTourControl);\n" + entry
+    edits["    const tour = $(\"deliveryTour\");"] = "    let shiftTour;\n    const tour = $(\"deliveryTour\");"
+    edits["      if (!tour.hidden) {"] = "      if (!tour.hidden && shiftTour) shiftTour.update();\n      else if (!tour.hidden) {"
+    edits["      openTour();"] = "      tourStart.click();"
     dock = (static / "fleet_dock_surfaces.js").read_text(encoding="utf-8").encode()
     files["submission/fleet-dock-surfaces.js"] = dock
     dock_sri = base64.b64encode(sha256(dock).digest()).decode()

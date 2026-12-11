@@ -64,4 +64,30 @@
     </div>
   </main>
   <footer><div class="wrap"><span>LoadWise Rover / GuardianLab</span><a href="#top" class="back">Back to top</a></div></footer>
+  <script>
+    // A bookmarked proof opens the public driving edition. The portable file uses its local map.
+    const fleetLink = document.getElementById("fleet-link");
+    if (location.protocol === "https:" || location.protocol === "http:") {
+      fleetLink.search = "?drive=curves";
+    }
+    // A same-tab visit from a standalone control room can return to its exact history entry,
+    // including its query string, even after visiting several sections in this index.
+    fleetLink.addEventListener("click", event => {
+      if (window !== window.top || event.defaultPrevented || event.button !== 0 ||
+          event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const nav = window.navigation;
+      if (!nav?.currentEntry) return;
+      for (const entry of nav.entries().slice(0, nav.currentEntry.index).reverse()) {
+        if (!entry.url) break;
+        const url = new URL(entry.url);
+        if (url.origin !== location.origin) break;
+        if (url.pathname === location.pathname) continue;
+        if (url.pathname === fleetLink.pathname) {
+          event.preventDefault();
+          nav.traverseTo(entry.key);
+        }
+        break;
+      }
+    });
+  </script>
 </body></html>

@@ -81,7 +81,8 @@ def render(root: Path = ROOT) -> bytes:
             raise ValueError(f"Empty control area {group_id}")
         title = escape(group["title"])
         nav.append(f'<li><a href="#{group_id}">{title}<span class="total" aria-hidden="true">{len(items)}</span></a></li>')
-        articles = "\n".join(item_html(root, item) for item in items)
+        # The template stays indented for editing. Repeated block tags need no indentation on the wire.
+        articles = "\n".join(re.sub(r"(?m)^ +(?=<)", "", item_html(root, item)) for item in items)
         groups_html.append(
             f'<section class="coverage-group" id="{group_id}" data-group="{group_id}" aria-labelledby="heading-{group_id}">\n'
             f'<div class="group-heading"><h2 id="heading-{group_id}">{title}</h2></div>\n'

@@ -216,6 +216,7 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
     first_delivery_movie = None
     delivery_viewer_bytes = 0
     forklift_drive_bytes = 0
+    workspace_bytes = 0
     operator_stop_bytes = 0
     dock_surface_bytes = 0
     equipment_bytes = 0
@@ -474,6 +475,12 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
             # Count precisely the optional stop/resume edits present in the signed patch.
             # Each serialized pair adds one comma to the nonempty list of driving edits.
             registered = dict(decoded_edits(json.loads(files[EDITS])))
+            for name in ("fleet-workspace.js", "fleet-tour.css"):
+                resource = files["submission/" + name]
+                integrity = "sha256-" + base64.b64encode(hashlib.sha256(resource).digest()).decode()
+                need(any(name in value and integrity in value for value in registered.values()),
+                     "Missing driving-edition integrity for " + name)
+                workspace_bytes += len(resource)
             surface_path = "submission/fleet-dock-surfaces.js"
             if surface_path in files:
                 surface = files[surface_path]
@@ -722,6 +729,10 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
     need(operator_stop_bytes <= 15*1024, "Registered operator stop controls exceed 15 KiB")
     need(forklift_drive_bytes - operator_stop_bytes <= 32*1024, "Unexpected optional forklift driving edition size")
     core_bytes -= forklift_drive_bytes
+    # These two signed resources are requested only by the enhanced control room.
+    # The independent driving and whole-site budgets still apply.
+    need(workspace_bytes <= 20*1024, "Factory map controls and walkthrough exceed 20 KiB")
+    core_bytes -= workspace_bytes
     need(environment_bytes <= 56*1024, "Factory scenery and camera interface exceed 56 KiB")
     core_bytes -= environment_bytes
     core_bytes -= crossing_bytes
@@ -793,7 +804,8 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
         # The separately capped optical geometry is lazy-loaded by the driving edition.
         # The cable/ramp film, UHD plate and source trace are fetched only on
         # opening the study; the original Packing card counts against the core.
-        need(total - environment_bytes - crossing_bytes - terrain_bytes - twin_front_bytes - operator_stop_bytes - dock_surface_bytes - equipment_bytes
+        # The signed shift controls have a separate 20 KiB allowance above, like the optional camera pass.
+        need(total - environment_bytes - crossing_bytes - terrain_bytes - twin_front_bytes - operator_stop_bytes - dock_surface_bytes - equipment_bytes - workspace_bytes
              < 261*1024*1024 - 1024*1024,
              f"Public build exceeds the hosting budget: {total:,} bytes")
     out.mkdir(parents=True,exist_ok=True)

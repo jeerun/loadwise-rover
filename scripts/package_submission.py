@@ -668,6 +668,13 @@ def expanded_assets(archive,prefix=""):
                                       "operator_ui/check_forklift_turn_model.mjs","operator_ui/check_forklift_turns.mjs")
                         curves="results/endurance-review/twin-mobile-pick/curved-travel/"
                         drive_source = archive.read(prefix+"operator_ui/forklift_drive_edition.py")
+                        if b"fleet_proof_dialog.js" in drive_source:
+                            studio_code+=("operator_ui/static/fleet_proof_dialog.js","operator_ui/check_fleet_proof_return.mjs",
+                                          "results/web-sweep/fleet-proof-return.json")
+                        if b"fleet_shift_tour.js" in drive_source:
+                            studio_code+=("operator_ui/static/fleet_shift_tour.js","operator_ui/static/fleet_shift_tour.css",
+                                          "operator_ui/static/fleet_camera_locator.js","operator_ui/static/fleet_compact_pins.js",
+                                          "operator_ui/check_shift_tour.mjs")
                         if b'checked_bundle(bundle="operator-style")' in drive_source:
                             studio_code+=tuple("operator_ui/static/"+name for name in (
                                 "fleet-operator.min.css","fleet-operator-style-build.json",
