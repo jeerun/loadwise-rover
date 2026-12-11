@@ -143,6 +143,10 @@ class ReleaseRecord(unittest.TestCase):
                 cpr.validate(record)
         with mock.patch.object(cpr, "RECORDED", ("old-site", "pages-1")):
             cpr.validate(self.record(old, pages))
+            with self.assertRaisesRegex(SystemExit, "the record begins with the releases old-site, pages-1, which RECORDED"):
+                cpr.validate(self.record(pages, old))
+            # The checker may name a release before --add-release appends it.
+            cpr.validate(self.record(old), adding="pages-1")
             # Its folder removed with it, the release is still missing.
             for kept in sorted((self.online / "releases/pages-1").rglob("*"), reverse=True):
                 kept.rmdir() if kept.is_dir() else kept.unlink()
@@ -154,8 +158,8 @@ class ReleaseRecord(unittest.TestCase):
         pages = self.pages_release()
         (self.online / "release.json").write_text(json.dumps(self.record(old, pages)), encoding="utf-8")
         with mock.patch.object(sys, "argv", ["check_public_release"]), mock.patch("builtins.print"):
-            with self.assertRaisesRegex(SystemExit, "^FAIL release pages-1 is recorded, and RECORDED in "
-                                                    "scripts/check_public_release.py does not name it yet"):
+            with self.assertRaisesRegex(SystemExit, "^FAIL RECORDED in scripts/check_public_release.py does not name yet: "
+                                                    "pages-1[.] Name every recorded release there"):
                 cpr.main()
             with mock.patch.object(cpr, "RECORDED", ("old-site", "pages-1")):
                 self.assertEqual(cpr.main(), 0)
@@ -426,17 +430,33 @@ class ReleaseRecord(unittest.TestCase):
         with mock.patch.object(sys, "argv", ["check_public_release"]), mock.patch("builtins.print"), \
              self.assertRaisesRegex(SystemExit, "^FAIL the release record or one of its receipts lacks the recorded structure"):
             cpr.main()
-        # So does a receipt that is not JSON, and a named record that is missing.
+        # So does a receipt that is not JSON, a named record that is missing, and a file that only the comparison
+        # with the checkout reads: a gallery receipt, a page.
         release = self.pages_release()
         (self.online / "release.json").write_text(json.dumps(self.record(self.old, release)), encoding="utf-8")
+        named = mock.patch.object(cpr, "RECORDED", ("old-site", "pages-1"))
+        named.start()
+        self.addCleanup(named.stop)
         for name, file in (("not JSON", self.root / next(iter(release["observed_by"]))),
-                           ("missing", self.online / release["verification"])):
+                           ("missing", self.online / release["verification"]),
+                           ("gallery receipt not JSON", self.root / cpr.GALLERY_RECEIPTS[0]),
+                           ("gallery receipt missing", self.root / cpr.GALLERY_RECEIPTS[1]),
+                           ("page missing", self.root / "submission/Fleet-Orders.html")):
             raw = file.read_bytes()
-            file.write_bytes(b"<html>") if name == "not JSON" else file.unlink()
+            file.write_bytes(b"<html>") if name.endswith("not JSON") else file.unlink()
             with self.subTest(name), mock.patch.object(sys, "argv", ["check_public_release"]), mock.patch("builtins.print"), \
-                 self.assertRaisesRegex(SystemExit, "^FAIL a record or receipt that the check reads is missing or is not JSON"):
+                 self.assertRaisesRegex(SystemExit, "^FAIL a file that the check reads is missing or is not JSON"):
                 cpr.main()
             file.write_bytes(raw)
+        with mock.patch.object(sys, "argv", ["check_public_release"]), mock.patch("builtins.print"):
+            self.assertEqual(cpr.main(), 0)
+        # --add-release for a folder that holds nothing fails the same way and records nothing.
+        before = (self.online / "release.json").read_bytes()
+        with mock.patch.object(sys, "argv", ["check_public_release", "--add-release", "pages-9", "--url", PAGES]), \
+             mock.patch("builtins.print"), \
+             self.assertRaisesRegex(SystemExit, "^FAIL a file that the check reads is missing or is not JSON"):
+            cpr.main()
+        self.assertEqual((self.online / "release.json").read_bytes(), before)
 
     def test_the_archive_names_the_inventory_that_the_checker_names_by_its_digest(self):
         """An archive as the November one is kept: a publication record, five receipts outside releases/, another
@@ -520,6 +540,13 @@ class ReleaseRecord(unittest.TestCase):
             self.assertTrue(any("RECORDED" in str(line) and '"pages-2"' in str(line) for line in printed.call_args_list))
             with self.assertRaises(SystemExit):
                 cpr.add_release("pages-2", PAGES, dist)
+            # A release that RECORDED names already is recorded without that reminder.
+            (self.online / "release.json").write_text(json.dumps(self.record(self.old)), encoding="utf-8")
+            printed.reset_mock()
+            with mock.patch.object(cpr, "RECORDED", ("old-site", "pages-2")):
+                cpr.add_release("pages-2", PAGES, dist)
+            self.assertTrue(any("recorded release pages-2" in str(line) for line in printed.call_args_list))
+            self.assertFalse(any("RECORDED" in str(line) for line in printed.call_args_list))
         releases = cpr.validate(json.loads((self.online / "release.json").read_bytes()))
         self.assertEqual([r["id"] for r in releases], ["old-site", "pages-2"])
         self.assertEqual(releases[0], self.old)

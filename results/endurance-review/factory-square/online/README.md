@@ -14,8 +14,10 @@ Each release records:
 - the Git revision whose pages carry the same SHA-256 digests (`repository_revision`);
 - the application digest of every page the receipts bind, and the served `/manifest.json` digests that the
   receipts read (`manifest_observed`);
-- optionally its publication record (`publication_record`, `publication.json` for the November archive)
-  and its Pages verification (`verification`, with the served manifest digest `manifest_sha256`);
+- its Pages verification (`verification`, with the served manifest digest `manifest_sha256`), which every
+  release after the November archive has, and optionally its publication record (`publication_record`,
+  `publication.json` for the archive). *Earlier text:* "optionally its publication record … and its Pages
+  verification …";
 - the receipts that observed it (`observed_by`) and the check that verifies each one.
 
 A receipt belongs to exactly one release: the one whose `observed_by` lists it, and every URL the receipt
@@ -304,7 +306,8 @@ it showed, and what holds now (the table above lists the rules):
   them out. They are required of every release except the archive. At the reviewed commit the checkout
   still held the page, so the mechanical test could not reach this.
 - **A named record that is missing, and a receipt that is not JSON,** ended the release check with a Python
-  traceback. It ends with a `FAIL` line, also in `--add-release`.
+  traceback. It ends with a `FAIL` line, also in `--add-release`. So does a missing or unreadable file that
+  only the comparison with the checkout reads: a gallery receipt or a page (see the third read below).
 - **The unit test that came with the change** imported the kit packager, which the `core` job cannot load
   from its sparse checkout, so `core` failed on that commit (GitHub run 47988886522). The test is in
   `scripts/test_nested_source.py`, which the `evidence` job runs on the whole checkout.
@@ -317,16 +320,49 @@ rounds are still rejected (27, 6 and 13 copies, and the 15 runs on the citations
 and the five rewrites without a change still pass. The counts in the two tables of removals above are
 those of the mechanical test; they were not taken again after these rules.
 
+A third independent read, of this round itself, found nothing that should keep it from main. It repeated
+the cases above on scratch copies, and it ran the recording steps with the real `--add-release`: a new
+release is recorded, the check then fails until `RECORDED` names it, and passes with `--history` after
+that. It found five things to correct, which are corrected: the list at the top of this page still called
+the Pages verification optional; the sentence on unit tests below claimed more than the tests hold; a
+missing gallery receipt or page still ended the check with a traceback; no test held the `FAIL` line of
+`--add-release`; and `RECORDED` could not name a release before `--add-release` appended it. With three
+cases for the gallery receipt and the page, the alterations tried in place are 42, in 52 runs of the
+checks, each with the expected result.
+
+The recording steps were then run once more at this change, on a scratch copy with the real
+`--add-release`, in both orders. Recorded first and named after: the check fails until `RECORDED` names
+the release, and then passes plain, with `--history` and with `--require-current`. Named first: the check
+fails until the release is recorded, `--add-release` records it, and the three modes pass with nothing
+else edited. Sixteen attempts that must fail each end with a `FAIL` line and leave the record unchanged,
+among them a missing or unreadable verification, a missing receipt, a receipt at another address, another
+manifest in the stage, the id of a recorded release, and a second unrecorded folder. One thing was
+corrected: `--add-release` printed its reminder to name the release in `RECORDED` also for a release that
+is named there already.
+
 What this leaves open:
 
 - The mechanical test removed keys and last elements. The review removed the other list elements of four
   receipts of the Pages release, 4,129 removals, all but the first-order receipt, and reported no further
   skipped rule. That pass is the review's own. It was not repeated here, and the other seven receipts did
   not have it.
-- The rules of `scripts/check_public_release.py` have unit tests, which `core` runs. The rules of the five
-  browser checks have none: CI runs those checks on the registered receipts, which must pass, and the
-  altered copies were tried on the workstation only. A rule of a browser check that stopped rejecting
-  would not fail CI.
+- The rules that this change added to `scripts/check_public_release.py` have unit tests, which `core`
+  runs: each of them, disabled, fails a test. Not every rule of that script has one. With each of its 62
+  rules disabled in turn, 28 fail a unit test, 2 are the two failure messages for an unreadable record, and
+  32 fail none: format rules of the record, the publication and redaction rules, and the comparisons of
+  `--history` with a real revision. Those are held by the `evidence` job on the real record only.
+  *Earlier text:* "The rules of `scripts/check_public_release.py` have unit tests, which `core` runs."
+- The rules of the five browser checks have no test in CI: CI runs those checks on the registered
+  receipts, which must pass, and the altered copies were tried on the workstation only. A rule of a
+  browser check that stopped rejecting would not fail CI.
+- `published_release.mjs` and the kit verifier (`scripts/package_submission.py`) read the record without
+  `RECORDED`, and the kit verifier asks only for an address under the release's site.
+  `python -m scripts.check_public_release` is the check that holds the record.
+- The release check does not fix which archived copy the archive registers for a check. The third read
+  registered another inventoried copy of the same address for three of the checks, and the release check
+  passed; the browser check of that receipt reads its content, which was not tried.
+- A site that served the map whole, without a loader, could not be registered: its first-order receipt
+  would record no address. Both releases served the loader.
 - `RECORDED` and the SHA-256 of the redaction record are part of the checker. A change that removed a
   release together with its name there would pass, as any change to a rule would; it shows in the diff of
   the checker.

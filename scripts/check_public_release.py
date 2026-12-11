@@ -232,8 +232,10 @@ def validate(record, *, adding=None):
     need(record.get("schema") == SCHEMA, "unknown release schema (expected " + SCHEMA + ")")
     releases = record.get("releases")
     need(isinstance(releases, list) and releases, "the record lists no release")
-    need([release.get("id") for release in releases[:len(RECORDED)]] == list(RECORDED),
-         "the record begins with the releases " + ", ".join(RECORDED) + ", which RECORDED in scripts/check_public_release.py "
+    # RECORDED may already name the release that --add-release is about to append.
+    named = [name for name in RECORDED if name != adding]
+    need([release.get("id") for release in releases[:len(named)]] == named,
+         "the record begins with the releases " + ", ".join(named) + ", which RECORDED in scripts/check_public_release.py "
          "names oldest first; a release is never removed from the record")
     ids, owner = set(), {}
     for release in releases:
@@ -493,8 +495,9 @@ def add_release(release_id, url, dist):
     validate(record)
     RECORD.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     print(f"recorded release {release_id}: {url} revision {revision[:12]}, {len(observed_by)} receipts")
-    print(f'Now name it in RECORDED of scripts/check_public_release.py, after the others: "{release_id}". The record '
-          "cannot state that it is complete, so the check fails until the checker names this release too.")
+    if release_id not in RECORDED:
+        print(f'Now name it in RECORDED of scripts/check_public_release.py, after the others: "{release_id}". The record '
+              "cannot state that it is complete, so the check fails until the checker names this release too.")
     print("Now verify each receipt against it: " + "; ".join(sorted(set(observed_by.values()))))
 
 
@@ -514,9 +517,9 @@ def main():
             add_release(args.add_release, args.url, args.dist)
             return 0
         releases = validate(load(RECORD))
-        need(len(releases) == len(RECORDED),
-             "release " + ", ".join(release["id"] for release in releases[len(RECORDED):]) + " is recorded, and RECORDED in "
-             "scripts/check_public_release.py does not name it yet; name it there, so that the record cannot lose it")
+        unnamed = [release["id"] for release in releases[len(RECORDED):]]
+        need(not unnamed, "RECORDED in scripts/check_public_release.py does not name yet: " + ", ".join(unnamed)
+             + ". Name every recorded release there, after the others, so that the record cannot lose one")
         for release in releases:
             publication = release.get("publication_record")
             print(f"release {release['id']}: {release['url']} revision {release['repository_revision'][:12]}, "
@@ -526,14 +529,15 @@ def main():
                 matched = history(release)
                 print(f"PASS release {release['id']}: {', '.join(matched[:-1])} and {matched[-1]} match "
                       f"revision {release['repository_revision'][:12]}")
+        # The comparison with this checkout reads its pages and the gallery receipts.
+        current = releases[-1]
+        problems = behind(current)
     except (AttributeError, KeyError, TypeError) as error:
         # A record or receipt of another shape than the checks read is a failed check, not a crash.
         need(False, f"the release record or one of its receipts lacks the recorded structure ({type(error).__name__}: {error})")
     except (OSError, ValueError) as error:
-        # So is a record or receipt that is named and missing, or that is not JSON.
-        need(False, f"a record or receipt that the check reads is missing or is not JSON ({type(error).__name__}: {error})")
-    current = releases[-1]
-    problems = behind(current)
+        # So is a file that the check reads and that is missing, or that is not JSON.
+        need(False, f"a file that the check reads is missing or is not JSON ({type(error).__name__}: {error})")
     for problem in problems:
         print("NOTE " + problem)
     if args.require_current:
