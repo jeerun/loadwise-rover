@@ -317,7 +317,10 @@ def package(destination):
     with tempfile.TemporaryDirectory(dir=destination.parent, prefix=".source-") as scratch:
         scratch = Path(scratch)
         archive = scratch / "source.zip"
-        subprocess.run(["git", "archive", "--format=zip", "--prefix=loadwise-rover/",
+        # text=auto uses the platform's EOL in git archive, too. Hash the same
+        # source bytes in the Windows handoff and in Linux CI.
+        subprocess.run(["git", "-c", "core.autocrlf=false", "-c", "core.eol=lf",
+                        "archive", "--format=zip", "--prefix=loadwise-rover/",
                         "--output", str(archive), revision], cwd=ROOT, check=True)
         with zipfile.ZipFile(archive) as zipped:
             if zipped.testzip() is not None or zipped.comment.decode("ascii") != revision:
@@ -328,7 +331,9 @@ def package(destination):
                 raise ValueError("Unexpected source archive path")
         # Release the extracted worktree and check products before any
         # fallback output copy. Both temporary areas are owned by this call.
-        with tempfile.TemporaryDirectory(dir=scratch, prefix="check-") as review:
+        # A kit destination can already be deep in a Windows worktree. Use the
+        # system temp folder for extraction so the nested source paths fit.
+        with tempfile.TemporaryDirectory(dir=None if os.name == "nt" else scratch, prefix="lw-check-") as review:
             review = Path(review)
             with zipfile.ZipFile(archive) as zipped:
                 zipped.extractall(review)
