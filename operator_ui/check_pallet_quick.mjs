@@ -508,6 +508,19 @@ async function verify(record) {
     const view = record.views[name];
     checkHandoffs(view.handoffs, mobile);
     const tour = view.handoffs.tour;
+    const shiftTour = tour.public_shift_tour;
+    const tourSheet = "submission/fleet-tour.css";
+    if (release) assert.equal(Boolean(shiftTour), Object.hasOwn(release.manifest_observed.files, tourSheet),
+      "The public entrance tour must match the edition that release " + release.id + " served");
+    if (shiftTour) {
+      assert.equal(shiftTour.map_query, "?drive=curves");
+      assert.match(shiftTour.sheet_sha256, /^[0-9a-f]{64}$/);
+      if (release) assert.equal(shiftTour.sheet_sha256, release.manifestFile(tourSheet));
+      assert.deepEqual(shiftTour.steps, ["1 of 6 · Find a carton", "2 of 6 · Dispatch a vehicle",
+        "3 of 6 · Open a front camera", "4 of 6 · Track one truck or the fleet",
+        "5 of 6 · Stop and resume", "6 of 6 · Inspect the QNX proof"]);
+      assert.deepEqual(shiftTour.finish, {closed:true, focus:"tourStart", orders:0});
+    }
     // The November archive's receipt describes a published map that predates named pins (release.archive).
     if (!release?.archive || tour.assigned_pins) {
       assert.deepEqual(tour.assigned_pins, [
@@ -809,16 +822,35 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, onEve
       const x=r.left+r.width/2,y=r.top+r.height/2;
       return {label:b.textContent,visible:y>=0&&y<innerHeight&&b.contains(document.elementFromPoint(x,y)),
         closed:document.getElementById('deliveryTour').hidden,orders:squareFleetInspection().history.length};})()`);
-    // On the public entrance the tour starts directly from the working map.
+    let publicTour;
+    // Visit the public entrance. The driving edition's six-step tour and the base
+    // map's delivery exercise have separate controls and must each be run on its own page.
     if (remote) {
       await open(new URL("../",url).href,"deliverySend");
       await activate("tourStart");
+      const sheet = await evaluate("document.querySelector('link[href=\"fleet-tour.css\"]')?.integrity");
+      if (sheet) {
+        assert.match(sheet, /^sha256-[A-Za-z0-9+/]{43}=$/);
+        publicTour = {map_query:await evaluate("location.search"), sheet_sha256:Buffer.from(sheet.slice(7), "base64").toString("hex"), steps:[]};
+        for (let step = 1; step <= 6; step++) {
+          const heading = await untilMoment(async () => {
+            const text = await evaluate("document.getElementById('tourStep').textContent.trim()");
+            return text.startsWith(step + " of 6") && text;
+          }, "public tour step " + step);
+          publicTour.steps.push(heading);
+          await activate("tourNext");
+        }
+        publicTour.finish = await evaluate("({closed:deliveryTour.hidden,focus:document.activeElement.id,orders:squareFleetInspection().history.length})");
+        await open(url, "deliverySend");
+        await activate("tourStart");
+      }
     } else {
       const guided = new URL(url);
       guided.searchParams.set("tour","1");
       await open(guided.href,"deliverySend");
     }
     const tour = {available, entry_focus:[await focused()], guidance:[], study_visible:[], highlights:[]};
+    if (publicTour) tour.public_shift_tour = publicTour;
     const sampleMarker = async id => {
       const shot = await untilMoment(async()=>{
         const sample = await evaluate("(" + observeTourMarker.toString() + ")()");

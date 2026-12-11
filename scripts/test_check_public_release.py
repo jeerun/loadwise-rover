@@ -541,6 +541,7 @@ class ReleaseRecord(unittest.TestCase):
                                   "submission/open-fleet.js": {"sha256": "2" * 64},
                                   "submission/Shipping-Forklift.html": {"sha256": "3" * 64},
                                   "submission/unread.js": {"sha256": "4" * 64},
+                                  "submission/fleet-tour.css": {"sha256": "d" * 64},
                                   "submission/factory-environment.min.js": {"sha256": "8" * 64},
                                   "submission/Factory-Control.html": {"sha256": "9" * 64}})
         manifest["forklift_driving_application_sha256"] = "5" * 64
@@ -555,7 +556,7 @@ class ReleaseRecord(unittest.TestCase):
         self.write(folder.relative_to(self.root) / cpr.VERIFICATION, {
             "schema": "loadwise-pages-verification/1", "url": PAGES, "checked_utc": "2026-12-07T00:00:00+00:00",
             "staged_manifest_sha256": sha(self.manifest), "served_manifest_sha256": sha(self.manifest),
-            "files": 9, "mismatches": [], "status": "PASS"})
+            "files": len(manifest["files"]), "mismatches": [], "status": "PASS"})
         self.receipts(folder.relative_to(self.root).as_posix(), PAGES)
         head = subprocess.CompletedProcess([], 0, stdout="3" * 40 + "\n")
         with mock.patch.object(cpr.subprocess, "run", return_value=head), \
@@ -570,6 +571,7 @@ class ReleaseRecord(unittest.TestCase):
             "files": {"index.html": self.pages["index.html"], "submission/Factory-Square.html": "a" * 64,
                       "submission/Fleet-Orders.html": "b" * 64, "submission/forklift-drive.min.js": "1" * 64,
                       "submission/open-fleet.js": "2" * 64, "submission/Shipping-Forklift.html": "3" * 64,
+                      "submission/fleet-tour.css": "d" * 64,
                       "submission/factory-environment.min.js": "8" * 64, "submission/Factory-Control.html": "9" * 64},
             "shared_page_application_sha256": {"submission/Shipping-Forklift.html": "6" * 64}})
         self.assertEqual(set(added["manifest_observed"]["files"]), {*cpr.MANIFEST_FILES, *cpr.LATER_MANIFEST_FILES})

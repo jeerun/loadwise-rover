@@ -1,0 +1,51 @@
+{
+  "browser": "Chrome/158.0.8127.108",
+  "width": 1440,
+  "height": 900,
+  "touch": false,
+  "source": "https://jeerun.github.io/loadwise-rover/",
+  "manifest_sha256": "559249e27ec11061aefe402bfa5c129fac4106fa5e3397166814167ac791f26e",
+  "steps": [
+    {
+      "step": "1 of 6 · Find a carton",
+      "control": "deliveryFindBox"
+    },
+    {
+      "step": "1 of 6 · Find a carton",
+      "control": "deliveryFindBox"
+    },
+    {
+      "step": "2 of 6 · Dispatch a vehicle",
+      "control": "deliverySend"
+    },
+    {
+      "step": "3 of 6 · Open a front camera",
+      "control": "fleetCameraBrowse"
+    },
+    {
+      "step": "3 of 6 · Open a front camera",
+      "control": "fleetCameraBack"
+    },
+    {
+      "step": "4 of 6 · Track one truck or the fleet",
+      "control": "motionSource"
+    },
+    {
+      "step": "5 of 6 · Stop and resume",
+      "control": "fleetCameraTruckStop"
+    },
+    {
+      "step": "4 of 6 · Track one truck or the fleet",
+      "control": "motionSource"
+    },
+    {
+      "step": "5 of 6 · Stop and resume",
+      "control": "fleetMapTruckStop"
+    },
+    {
+      "step": "6 of 6 · Inspect the QNX proof",
+      "control": "controlRoomProof"
+    }
+  ],
+  "orders": 1
+}
