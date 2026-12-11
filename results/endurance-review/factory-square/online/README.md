@@ -64,8 +64,7 @@ release in the record before it runs this check.
 checkout: every registered page must carry the checkout's digest, and the release's served manifest must be
 the stage that the gallery browser receipts observed (which `check_judge_gallery.mjs --stage` binds to this
 checkout in CI). `python scripts/package_submission.py KIT.zip --require-current` applies the same rule to a
-kit. Both failed until the first Pages release was recorded on December 7; see the current state below.
-*Earlier text:* "Both fail today; see the current state below."
+kit. The final entry in `release.json` identifies the deployment these two checks expect.
 
 ## After a GitHub Pages deployment: record the new release
 
@@ -103,9 +102,21 @@ the deployed commit checked out, `SITE=https://<owner>.github.io/loadwise-rover/
    `python -m scripts.check_public_release --require-current`, which passes once the newest release serves
    this checkout.
 
-## Current state: the Pages release of December 7
+## December 11 Pages release
 
-`pages-2026-12-07` is the newest release in `release.json`.
+The public site served revision `1b42e83bf88f` during the five Chrome 158 visits registered as
+`pages-2026-12-11`. At 10:41 UTC the file check matched all 384 files plus the manifest and landing
+page against stage `559249e27ec1`. [Deployment verification](releases/pages-2026-12-11/pages-verification.json)
+
+The [first visit](releases/pages-2026-12-11/first-visit/browser.json) enters the driving edition from the site root.
+The [delivery visit](releases/pages-2026-12-11/usability/browser.json) opens the six-step walkthrough from that
+entrance and checks its stylesheet identity. It also exercises the base map's three-step delivery walkthrough
+and places two forklifts' loads. The [rack exchange](releases/pages-2026-12-11/rack-slot-orders/browser.json)
+retains the selected shelf addresses. The [practice drive](releases/pages-2026-12-11/practice-visibility/check.json)
+checks the carrier on both routes. The [QNX index](releases/pages-2026-12-11/qnx-coverage/browser.json) covers
+35 entries and 75 distinct source paths. The phone visits use Chrome touch emulation.
+
+## December 7 Pages release
 
 - **Deployment.** `python -m scripts.verify_pages_site` compared the site with the stage of commit
   `564dc7c9d8e3` file by file on December 7, 23:05 UTC: 382 files, no difference, served manifest
@@ -363,5 +374,4 @@ To read an original directly, run `git show 771cd639:<repository-relative path>`
 
 These November observations bind Fleet-Orders.html `a5a9f346…` at revision `9211cd06cae1`.
 The current public location is [GitHub Pages](https://jeerun.github.io/loadwise-rover/).
-The registry can verify the current Pages release once its own online recordings have been added.
-*Since December 7:* they have been added, as release `pages-2026-12-07` (above).
+The final entry in [the release register](release.json) identifies the latest deployment observed by all five online recorders.

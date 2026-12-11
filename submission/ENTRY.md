@@ -1,5 +1,7 @@
 # LoadWise Rover
 
+**Judge cut included in the submission kit.** The 2:16 English film opens on the operator dispatching two forklifts from the factory map. It then shows the separate recorded pickup experiment. For the interactive version, the guided tour lets a reviewer find a carton, dispatch a vehicle, open its front camera and inspect the recorded QNX command. [Judge cut](LoadWise-Rack-Dispatch.mp4) · [English captions](LoadWise-Rack-Dispatch.srt) · [Film sources](LoadWise-Rack-Dispatch.json) · [Guided tour](https://jeerun.github.io/loadwise-rover/?tour=1)
+
 **Tagline.** A supervised set of QNX 8.0 processes grants every vehicle motion and machine permission in a simulated factory. In the registered runs, the shift's orders still completed after any one of these: a `kill -9` of the door cell, the traffic manager or the gateway; a 2 s SIGSTOP of the traffic manager; a 1 s loss of one vehicle's observations; a door obstruction; or forged frames. The supervisor itself was not killed; its services end when it is gone.
 
 **Category.** Robotics & Medical.

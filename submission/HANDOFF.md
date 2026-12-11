@@ -1,5 +1,9 @@
 # Submission handoff
 
+**Current submission kit.** Use the English **Rack Dispatch** judge cut (2:16) for the public YouTube upload. Enter its public URL in Devpost alongside the repository link. Reviewers can open the online factory map directly or start the guided tour. [Judge cut](LoadWise-Rack-Dispatch.mp4) · [Captions](LoadWise-Rack-Dispatch.srt) · [Factory map](https://jeerun.github.io/loadwise-rover/) · [Take the tour](https://jeerun.github.io/loadwise-rover/?tour=1)
+
+## Supporting factory demonstrations
+
 Start with [the square factory floor](Factory-Square.html). Use the same pickup and shipping destination under two gate states to inspect the changed route. The equipment directory opens the physical workcells. The new Shipping F film runs for 18.76 seconds and supplements the 160-second English submission film. [Gate walkthrough](../results/endurance-review/shipping-door/tour/dispatch.mp4) · [Route decisions](../results/endurance-v2/square-dispatch/README.md)
 
 Extract the private kit and open [the factory control room](index.html#control-room). Choose a receiving station, switch to the 2D plan, and click the motion chart to inspect the native command and measured motion. The four-wheel delivery film and English captions follow the primary factory mission. [160-second factory film](Factory-Transfer.mp4) · [English captions](Factory-Transfer.srt)
