@@ -1,0 +1,955 @@
+{
+  "schema": "loadwise-camera-hit-targets/1",
+  "layouts": {
+    "desktop": {
+      "arrival": {
+        "before": {
+          "time_s": 35,
+          "orders": [
+            {
+              "vehicle": "forklift",
+              "seq": 99,
+              "decision": "ADMIT",
+              "mode": "RECORDED_QNX",
+              "run_id": "square-dispatch-4f26b7cb870805aa",
+              "to": "shipping"
+            },
+            {
+              "vehicle": "forklift-2",
+              "seq": 65,
+              "decision": "ADMIT",
+              "mode": "RECORDED_QNX",
+              "run_id": "square-dispatch-4f26b7cb870805aa",
+              "to": "packing"
+            }
+          ],
+          "poses": [
+            [
+              "forklift",
+              "Moving",
+              [
+                54.03146097820349,
+                1.5000000000000002
+              ]
+            ],
+            [
+              "forklift-2",
+              "Lifting",
+              [
+                36.6,
+                16.12
+              ]
+            ]
+          ],
+          "viewport": [
+            1440,
+            900
+          ],
+          "focus": "forklift",
+          "tiles": [
+            {
+              "id": "forklift",
+              "left": 1272.609375,
+              "top": 146,
+              "width": 158.390625,
+              "height": 114.265625
+            }
+          ]
+        },
+        "after": {
+          "time_s": 39.5,
+          "orders": [
+            {
+              "vehicle": "forklift",
+              "seq": 99,
+              "decision": "ADMIT",
+              "mode": "RECORDED_QNX",
+              "run_id": "square-dispatch-4f26b7cb870805aa",
+              "to": "shipping"
+            },
+            {
+              "vehicle": "forklift-2",
+              "seq": 65,
+              "decision": "ADMIT",
+              "mode": "RECORDED_QNX",
+              "run_id": "square-dispatch-4f26b7cb870805aa",
+              "to": "packing"
+            }
+          ],
+          "poses": [
+            [
+              "forklift",
+              "Moving",
+              [
+                49.84646097820343,
+                1.5000000000000009
+              ]
+            ],
+            [
+              "forklift-2",
+              "Moving",
+              [
+                36.6,
+                16.0475
+              ]
+            ]
+          ],
+          "viewport": [
+            1440,
+            900
+          ],
+          "focus": "forklift",
+          "tiles": [
+            {
+              "id": "forklift",
+              "left": 1272.609375,
+              "top": 146,
+              "width": 158.390625,
+              "height": 114.265625
+            },
+            {
+              "id": "forklift-2",
+              "left": 1110.21875,
+              "top": 146,
+              "width": 158.390625,
+              "height": 114.265625
+            }
+          ]
+        },
+        "point": {
+          "x": 1352,
+          "y": 203
+        },
+        "initialHit": "forklift",
+        "clicked": {
+          "events": [
+            {
+              "type": "pointerdown",
+              "id": "forklift",
+              "trusted": true
+            },
+            {
+              "type": "pointerup",
+              "id": "forklift",
+              "trusted": true
+            },
+            {
+              "type": "click",
+              "id": "forklift",
+              "trusted": true
+            }
+          ],
+          "cab": "forklift",
+          "frame": "forklift",
+          "tracked": "forklift",
+          "hit": "forklift"
+        },
+        "returned": {
+          "focus": "forklift",
+          "map": true
+        },
+        "images": [
+          {
+            "file": "candidate-desktop-arrival-before.jpg",
+            "sha256": "38f0690f6f71e14eea370e781d615eef3fe8d98303a7ae9b32b10b9ece37ba5b"
+          },
+          {
+            "file": "candidate-desktop-arrival-after.jpg",
+            "sha256": "e8e432610ec7b40547be80c5dbf7a6390c3500924414dcef15ed4ede6677182a"
+          }
+        ]
+      },
+      "departure": {
+        "before": {
+          "time_s": 42,
+          "orders": [
+            {
+              "vehicle": "forklift",
+              "seq": 99,
+              "decision": "ADMIT",
+              "mode": "RECORDED_QNX",
+              "run_id": "square-dispatch-4f26b7cb870805aa",
+              "to": "shipping"
+            },
+            {
+              "vehicle": "forklift-2",
+              "seq": 65,
+              "decision": "ADMIT",
+              "mode": "RECORDED_QNX",
+              "run_id": "square-dispatch-4f26b7cb870805aa",
+              "to": "packing"
+            }
+          ],
+          "poses": [
+            [
+              "forklift",
+              "Moving",
+              [
+                47.52146097820339,
+                1.500000000000001
+              ]
+            ],
+            [
+              "forklift-2",
+              "Moving",
+              [
+                36.600000050781084,
+                14.273883008202723
+              ]
+            ]
+          ],
+          "viewport": [
+            1440,
+            900
+          ],
+          "focus": "forklift",
+          "tiles": [
+            {
+              "id": "forklift",
+              "left": 1272.609375,
+              "top": 146,
+              "width": 158.390625,
+              "height": 114.265625
+            },
+            {
+              "id": "forklift-2",
+              "left": 1110.21875,
+              "top": 146,
+              "width": 158.390625,
+              "height": 114.265625
+            }
+          ]
+        },
+        "after": {
+          "time_s": 45,
+          "orders": [
+            {
+              "vehicle": "forklift",
+              "seq": 99,
+              "decision": "ADMIT",
+              "mode": "RECORDED_QNX",
+              "run_id": "square-dispatch-4f26b7cb870805aa",
+              "to": "shipping"
+            },
+            {
+              "vehicle": "forklift-2",
+              "seq": 65,
+              "decision": "ADMIT",
+              "mode": "RECORDED_QNX",
+              "run_id": "square-dispatch-4f26b7cb870805aa",
+              "to": "packing"
+            }
+          ],
+          "poses": [
+            [
+              "forklift",
+              "Arrived",
+              [
+                46.3,
+                1.5
+              ]
+            ],
+            [
+              "forklift-2",
+              "Moving",
+              [
+                37.66857473707629,
+                13.8
+              ]
+            ]
+          ],
+          "viewport": [
+            1440,
+            900
+          ],
+          "focus": "fleetCameraBrowse",
+          "tiles": [
+            {
+              "id": "forklift-2",
+              "left": 1110.21875,
+              "top": 146,
+              "width": 158.390625,
+              "height": 114.265625
+            }
+          ]
+        },
+        "point": {
+          "x": 1190,
+          "y": 203
+        },
+        "initialHit": "forklift-2",
+        "clicked": {
+          "events": [
+            {
+              "type": "pointerdown",
+              "id": "forklift-2",
+              "trusted": true
+            },
+            {
+              "type": "pointerup",
+              "id": "forklift-2",
+              "trusted": true
+            },
+            {
+              "type": "click",
+              "id": "forklift-2",
+              "trusted": true
+            }
+          ],
+          "cab": "forklift-2",
+          "frame": "forklift-2",
+          "tracked": "forklift-2",
+          "hit": "forklift-2"
+        },
+        "returned": {
+          "focus": "forklift-2",
+          "map": true
+        },
+        "images": [
+          {
+            "file": "candidate-desktop-departure-before.jpg",
+            "sha256": "293b9542474251fe3726536ea253a61016bc996646afea6c9d049ba29eb27cd8"
+          },
+          {
+            "file": "candidate-desktop-departure-after.jpg",
+            "sha256": "e2cd68f81864a432b90044712b9e930c85ac324f78f42eceb6a09df6a9aac4b1"
+          }
+        ]
+      }
+    },
+    "phone": {
+      "arrival": {
+        "before": {
+          "time_s": 35,
+          "orders": [
+            {
+              "vehicle": "forklift",
+              "seq": 99,
+              "decision": "ADMIT",
+              "mode": "RECORDED_QNX",
+              "run_id": "square-dispatch-4f26b7cb870805aa",
+              "to": "shipping"
+            },
+            {
+              "vehicle": "forklift-2",
+              "seq": 65,
+              "decision": "ADMIT",
+              "mode": "RECORDED_QNX",
+              "run_id": "square-dispatch-4f26b7cb870805aa",
+              "to": "packing"
+            }
+          ],
+          "poses": [
+            [
+              "forklift",
+              "Moving",
+              [
+                54.03146097820349,
+                1.5000000000000002
+              ]
+            ],
+            [
+              "forklift-2",
+              "Lifting",
+              [
+                36.6,
+                16.12
+              ]
+            ]
+          ],
+          "viewport": [
+            390,
+            844
+          ],
+          "focus": "forklift",
+          "tiles": [
+            {
+              "id": "forklift",
+              "left": 287.40625,
+              "top": 160,
+              "width": 93.59375,
+              "height": 77.8125
+            }
+          ]
+        },
+        "after": {
+          "time_s": 39.5,
+          "orders": [
+            {
+              "vehicle": "forklift",
+              "seq": 99,
+              "decision": "ADMIT",
+              "mode": "RECORDED_QNX",
+              "run_id": "square-dispatch-4f26b7cb870805aa",
+              "to": "shipping"
+            },
+            {
+              "vehicle": "forklift-2",
+              "seq": 65,
+              "decision": "ADMIT",
+              "mode": "RECORDED_QNX",
+              "run_id": "square-dispatch-4f26b7cb870805aa",
+              "to": "packing"
+            }
+          ],
+          "poses": [
+            [
+              "forklift",
+              "Moving",
+              [
+                49.84646097820343,
+                1.5000000000000009
+              ]
+            ],
+            [
+              "forklift-2",
+              "Moving",
+              [
+                36.6,
+                16.0475
+              ]
+            ]
+          ],
+          "viewport": [
+            390,
+            844
+          ],
+          "focus": "forklift",
+          "tiles": [
+            {
+              "id": "forklift",
+              "left": 287.40625,
+              "top": 160,
+              "width": 93.59375,
+              "height": 77.8125
+            },
+            {
+              "id": "forklift-2",
+              "left": 13,
+              "top": 160,
+              "width": 93.59375,
+              "height": 77.8125
+            }
+          ]
+        },
+        "point": {
+          "x": 334,
+          "y": 199
+        },
+        "initialHit": "forklift",
+        "clicked": {
+          "events": [
+            {
+              "type": "pointerdown",
+              "id": "forklift",
+              "trusted": true
+            },
+            {
+              "type": "pointerup",
+              "id": "forklift",
+              "trusted": true
+            },
+            {
+              "type": "click",
+              "id": "forklift",
+              "trusted": true
+            }
+          ],
+          "cab": "forklift",
+          "frame": "forklift",
+          "tracked": "forklift",
+          "hit": "forklift"
+        },
+        "returned": {
+          "focus": "forklift",
+          "map": true
+        },
+        "images": [
+          {
+            "file": "candidate-phone-arrival-before.jpg",
+            "sha256": "32f7261e2595ae0a5362831212d69f2958fbdee1d218111678113529c9c56c4e"
+          },
+          {
+            "file": "candidate-phone-arrival-after.jpg",
+            "sha256": "3ee6b6a11a57f1f4cd8c20ac343bbea3e979c3bf1c46e5a1170df37e5432e11b"
+          }
+        ]
+      },
+      "departure": {
+        "before": {
+          "time_s": 42,
+          "orders": [
+            {
+              "vehicle": "forklift",
+              "seq": 99,
+              "decision": "ADMIT",
+              "mode": "RECORDED_QNX",
+              "run_id": "square-dispatch-4f26b7cb870805aa",
+              "to": "shipping"
+            },
+            {
+              "vehicle": "forklift-2",
+              "seq": 65,
+              "decision": "ADMIT",
+              "mode": "RECORDED_QNX",
+              "run_id": "square-dispatch-4f26b7cb870805aa",
+              "to": "packing"
+            }
+          ],
+          "poses": [
+            [
+              "forklift",
+              "Moving",
+              [
+                47.52146097820339,
+                1.500000000000001
+              ]
+            ],
+            [
+              "forklift-2",
+              "Moving",
+              [
+                36.600000050781084,
+                14.273883008202723
+              ]
+            ]
+          ],
+          "viewport": [
+            390,
+            844
+          ],
+          "focus": "forklift",
+          "tiles": [
+            {
+              "id": "forklift",
+              "left": 287.40625,
+              "top": 160,
+              "width": 93.59375,
+              "height": 77.8125
+            },
+            {
+              "id": "forklift-2",
+              "left": 13,
+              "top": 160,
+              "width": 93.59375,
+              "height": 77.8125
+            }
+          ]
+        },
+        "after": {
+          "time_s": 45,
+          "orders": [
+            {
+              "vehicle": "forklift",
+              "seq": 99,
+              "decision": "ADMIT",
+              "mode": "RECORDED_QNX",
+              "run_id": "square-dispatch-4f26b7cb870805aa",
+              "to": "shipping"
+            },
+            {
+              "vehicle": "forklift-2",
+              "seq": 65,
+              "decision": "ADMIT",
+              "mode": "RECORDED_QNX",
+              "run_id": "square-dispatch-4f26b7cb870805aa",
+              "to": "packing"
+            }
+          ],
+          "poses": [
+            [
+              "forklift",
+              "Arrived",
+              [
+                46.3,
+                1.5
+              ]
+            ],
+            [
+              "forklift-2",
+              "Moving",
+              [
+                37.66857473707629,
+                13.8
+              ]
+            ]
+          ],
+          "viewport": [
+            390,
+            844
+          ],
+          "focus": "fleetCameraBrowse",
+          "tiles": [
+            {
+              "id": "forklift-2",
+              "left": 13,
+              "top": 160,
+              "width": 93.59375,
+              "height": 77.8125
+            }
+          ]
+        },
+        "point": {
+          "x": 60,
+          "y": 199
+        },
+        "initialHit": "forklift-2",
+        "clicked": {
+          "events": [
+            {
+              "type": "pointerdown",
+              "id": "forklift-2",
+              "trusted": true
+            },
+            {
+              "type": "pointerup",
+              "id": "forklift-2",
+              "trusted": true
+            },
+            {
+              "type": "click",
+              "id": "forklift-2",
+              "trusted": true
+            }
+          ],
+          "cab": "forklift-2",
+          "frame": "forklift-2",
+          "tracked": "forklift-2",
+          "hit": "forklift-2"
+        },
+        "returned": {
+          "focus": "forklift-2",
+          "map": true
+        },
+        "images": [
+          {
+            "file": "candidate-phone-departure-before.jpg",
+            "sha256": "da60c81c137947f632fdc9f07474c183d35cbb2a00deab4a20cd09d1b29ccd8d"
+          },
+          {
+            "file": "candidate-phone-departure-after.jpg",
+            "sha256": "1bb37403d4f76a69d9d70857111442ca31c49cc922431e8d0e207b9523925384"
+          }
+        ]
+      }
+    },
+    "small": {
+      "arrival": {
+        "before": {
+          "time_s": 35,
+          "orders": [
+            {
+              "vehicle": "forklift",
+              "seq": 99,
+              "decision": "ADMIT",
+              "mode": "RECORDED_QNX",
+              "run_id": "square-dispatch-4f26b7cb870805aa",
+              "to": "shipping"
+            },
+            {
+              "vehicle": "forklift-2",
+              "seq": 65,
+              "decision": "ADMIT",
+              "mode": "RECORDED_QNX",
+              "run_id": "square-dispatch-4f26b7cb870805aa",
+              "to": "packing"
+            }
+          ],
+          "poses": [
+            [
+              "forklift",
+              "Moving",
+              [
+                54.03146097820349,
+                1.5000000000000002
+              ]
+            ],
+            [
+              "forklift-2",
+              "Lifting",
+              [
+                36.6,
+                16.12
+              ]
+            ]
+          ],
+          "viewport": [
+            320,
+            740
+          ],
+          "focus": "forklift",
+          "tiles": [
+            {
+              "id": "forklift",
+              "left": 234.203125,
+              "top": 160,
+              "width": 76.796875,
+              "height": 68.359375
+            }
+          ]
+        },
+        "after": {
+          "time_s": 39.5,
+          "orders": [
+            {
+              "vehicle": "forklift",
+              "seq": 99,
+              "decision": "ADMIT",
+              "mode": "RECORDED_QNX",
+              "run_id": "square-dispatch-4f26b7cb870805aa",
+              "to": "shipping"
+            },
+            {
+              "vehicle": "forklift-2",
+              "seq": 65,
+              "decision": "ADMIT",
+              "mode": "RECORDED_QNX",
+              "run_id": "square-dispatch-4f26b7cb870805aa",
+              "to": "packing"
+            }
+          ],
+          "poses": [
+            [
+              "forklift",
+              "Moving",
+              [
+                49.84646097820343,
+                1.5000000000000009
+              ]
+            ],
+            [
+              "forklift-2",
+              "Moving",
+              [
+                36.6,
+                16.0475
+              ]
+            ]
+          ],
+          "viewport": [
+            320,
+            740
+          ],
+          "focus": "forklift",
+          "tiles": [
+            {
+              "id": "forklift",
+              "left": 234.203125,
+              "top": 160,
+              "width": 76.796875,
+              "height": 68.359375
+            },
+            {
+              "id": "forklift-2",
+              "left": 13,
+              "top": 160,
+              "width": 76.796875,
+              "height": 68.359375
+            }
+          ]
+        },
+        "point": {
+          "x": 273,
+          "y": 194
+        },
+        "initialHit": "forklift",
+        "clicked": {
+          "events": [
+            {
+              "type": "pointerdown",
+              "id": "forklift",
+              "trusted": true
+            },
+            {
+              "type": "pointerup",
+              "id": "forklift",
+              "trusted": true
+            },
+            {
+              "type": "click",
+              "id": "forklift",
+              "trusted": true
+            }
+          ],
+          "cab": "forklift",
+          "frame": "forklift",
+          "tracked": "forklift",
+          "hit": "forklift"
+        },
+        "returned": {
+          "focus": "forklift",
+          "map": true
+        },
+        "images": [
+          {
+            "file": "candidate-small-arrival-before.jpg",
+            "sha256": "db334152b94a34912f304cfdaa6acbe44d816c37248d4ac51db50ff76861a712"
+          },
+          {
+            "file": "candidate-small-arrival-after.jpg",
+            "sha256": "0cc2a3508f5db93509e56d5b865841f2dcb597c2758b560d1724b1798892d447"
+          }
+        ]
+      },
+      "departure": {
+        "before": {
+          "time_s": 42,
+          "orders": [
+            {
+              "vehicle": "forklift",
+              "seq": 99,
+              "decision": "ADMIT",
+              "mode": "RECORDED_QNX",
+              "run_id": "square-dispatch-4f26b7cb870805aa",
+              "to": "shipping"
+            },
+            {
+              "vehicle": "forklift-2",
+              "seq": 65,
+              "decision": "ADMIT",
+              "mode": "RECORDED_QNX",
+              "run_id": "square-dispatch-4f26b7cb870805aa",
+              "to": "packing"
+            }
+          ],
+          "poses": [
+            [
+              "forklift",
+              "Moving",
+              [
+                47.52146097820339,
+                1.500000000000001
+              ]
+            ],
+            [
+              "forklift-2",
+              "Moving",
+              [
+                36.600000050781084,
+                14.273883008202723
+              ]
+            ]
+          ],
+          "viewport": [
+            320,
+            740
+          ],
+          "focus": "forklift",
+          "tiles": [
+            {
+              "id": "forklift",
+              "left": 234.203125,
+              "top": 160,
+              "width": 76.796875,
+              "height": 68.359375
+            },
+            {
+              "id": "forklift-2",
+              "left": 13,
+              "top": 160,
+              "width": 76.796875,
+              "height": 68.359375
+            }
+          ]
+        },
+        "after": {
+          "time_s": 45,
+          "orders": [
+            {
+              "vehicle": "forklift",
+              "seq": 99,
+              "decision": "ADMIT",
+              "mode": "RECORDED_QNX",
+              "run_id": "square-dispatch-4f26b7cb870805aa",
+              "to": "shipping"
+            },
+            {
+              "vehicle": "forklift-2",
+              "seq": 65,
+              "decision": "ADMIT",
+              "mode": "RECORDED_QNX",
+              "run_id": "square-dispatch-4f26b7cb870805aa",
+              "to": "packing"
+            }
+          ],
+          "poses": [
+            [
+              "forklift",
+              "Arrived",
+              [
+                46.3,
+                1.5
+              ]
+            ],
+            [
+              "forklift-2",
+              "Moving",
+              [
+                37.66857473707629,
+                13.8
+              ]
+            ]
+          ],
+          "viewport": [
+            320,
+            740
+          ],
+          "focus": "fleetCameraBrowse",
+          "tiles": [
+            {
+              "id": "forklift-2",
+              "left": 13,
+              "top": 160,
+              "width": 76.796875,
+              "height": 68.359375
+            }
+          ]
+        },
+        "point": {
+          "x": 51,
+          "y": 194
+        },
+        "initialHit": "forklift-2",
+        "clicked": {
+          "events": [
+            {
+              "type": "pointerdown",
+              "id": "forklift-2",
+              "trusted": true
+            },
+            {
+              "type": "pointerup",
+              "id": "forklift-2",
+              "trusted": true
+            },
+            {
+              "type": "click",
+              "id": "forklift-2",
+              "trusted": true
+            }
+          ],
+          "cab": "forklift-2",
+          "frame": "forklift-2",
+          "tracked": "forklift-2",
+          "hit": "forklift-2"
+        },
+        "returned": {
+          "focus": "forklift-2",
+          "map": true
+        },
+        "images": [
+          {
+            "file": "candidate-small-departure-before.jpg",
+            "sha256": "d9b8c6a76fea86a7629e4f7fe6224ece14eccb3874860481b3a755deec57a479"
+          },
+          {
+            "file": "candidate-small-departure-after.jpg",
+            "sha256": "84fb69ad065bbb7289c2467aee8038142864563f87adb16622877c1dac39d7f6"
+          }
+        ]
+      }
+    }
+  },
+  "browser": "Chrome/158.0.8127.108",
+  "manifest": "7881ff4a5bf55bdce6f721dd00f4591342c6f1ebcc12b860ab6895747b5ef014"
+}

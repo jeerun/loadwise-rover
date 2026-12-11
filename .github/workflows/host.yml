@@ -236,6 +236,7 @@ jobs:
           node operator_ui/check_forklift_operator_stop.mjs python
           node operator_ui/check_operator_stop.mjs --check
           node operator_ui/check_corner_map_cameras.mjs --check
+          node operator_ui/check_camera_targets.mjs --check results/endurance-review/factory-square/camera-targets
           node operator_ui/check_fleet_floor_reflection.mjs --check
           node operator_ui/check_touch_lenses.mjs --check
           python -m isaac_bridge.capture_twin_front --check
