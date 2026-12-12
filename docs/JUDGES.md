@@ -4,6 +4,10 @@ LoadWise is a factory controller for QNX 8.0. One page, the factory control room
 
 ## Five-minute path
 
+Start on the [factory map](https://jeerun.github.io/loadwise-rover/). Select **Off-center pallet** in the header for a [two-truck test](https://jeerun.github.io/loadwise-rover/?pickup=offset). Open **3D replay → Truck B** and switch between **B off center** and **Both aligned**. At 7.20 s, A carries its pallet in both trials. B receives `OFFSET_HOLD` with a 720 mm lateral error and `CARRY` when aligned. Expand **QNX reply #720**. Select **Play from start** on the Isaac still to watch the pickup, or select **Factory map** to resume operating the floor.
+
+The trials ran independently. The Isaac image, the browser's 3D reconstruction and the measured 2D plan use the selected trial's evidence. The image has one fixed shutter time. Selecting the image returns to that instant. The map's interactive delivery orders run separately. [Audit the paired commands and contacts](../results/endurance-v2/twin-mobile-pick/README.md)
+
 For a 30-second look at native route authority, open the QNX proof page and choose **When does QNX hold a route?** Compare the two recorded input ages for Dispatch E to Shipping F. Look for how many waypoints the guest sends back in each reply. [Open the comparison](../submission/Shift-Review.html?view=route-check)
 
 Use Chrome or Edge on a desktop or a phone. Open `submission/Fleet-Orders.html` from a clone or the submission kit, or open [the public control room](https://jeerun.github.io/loadwise-rover/). Every control named below exists on that page, on the QNX proof page or on the replay of the registered factory shift. `node operator_ui/check_judge_path.mjs` presses each of them on both screen sizes and fails if one is missing. [Last walk](../results/web-sweep/judge-path.json)

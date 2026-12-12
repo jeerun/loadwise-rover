@@ -1,5 +1,7 @@
 # Next executable work
 
+Test the [two-truck shortcut](https://jeerun.github.io/loadwise-rover/?pickup=offset) on a physical phone before presenting. Choose **3D replay → Truck B**, switch the alignment, expand the QNX line and return to **Factory map**. Record the phone, browser and any missed taps. The automated phone checks use Chrome touch emulation.
+
 Before submitting, the team should publish the English 2:12 Factory Dispatch cut on YouTube, check playback and captions while signed out and paste its public URL into Devpost. The linked technical replays cover separate studies. Open [the map](https://jeerun.github.io/loadwise-rover/) without a saved session and try **AI dispatch → Two pallets → Preview on map → Confirm 2 orders**.
 
 After March 12, 2027 at 08:22:09 UTC, verify the [public map](https://jeerun.github.io/loadwise-rover/) offers Local AI and My API key while the Worker returns 410 for team previews. The key owner can then retire the dedicated demo credential. [Worker checks](../dispatch_api/README.md)

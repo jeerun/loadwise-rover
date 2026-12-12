@@ -1,5 +1,25 @@
 # Join the LoadWise Rover team
 
+## Reproduce the two-truck comparison
+
+Open **Off-center pallet** on the [map](https://jeerun.github.io/loadwise-rover/) or use [the direct link](https://jeerun.github.io/loadwise-rover/?pickup=offset). The original offline [study](../submission/Twin-Mobile-Pick.html?case=offset) includes the Isaac still, measured plan, graph and packet journal. The staged map adds the 3D replay on demand. Choose **3D replay → Truck B** and toggle the two cases. The same sample index selects a different trial. Select **Isaac still** to return to its recorded shutter.
+
+From the repository root run these checks, substituting the local Python and Chrome executable paths for `PYTHON` and `CHROME`.
+
+```text
+python -m gazebo_bridge.check_twin_mobile_pick --check
+python -m operator_ui.export_twin_mobile_pick --check
+python -m isaac_bridge.capture_twin_mobile_pick --check
+python -m scripts.stage_judge_site
+node operator_ui/check_pickup_shortcut.mjs PYTHON CHROME build/judge-online/dist build/pickup-check
+```
+
+The last command uses a local server. Append the public root URL to check a matching deployment. It compares 120,000 link transforms with both archives and checks actual browser samples, same-time switching, packet text, graph navigation, fallback on corrupted pose data and return to the original shift.
+
+`operator_ui/pickup_motion.py` reads the two archived SDFs, poses and camera receipts. It packs XYZ and XYZW at a scale of 4000 into signed 16-bit planes, delta codes each plane and gzips the result. Quaternions are normalized on display. The mesh finish and contact shadows are visual. All link poses, including independent pallets, come from Gazebo. QNX commands come from the trial journal. [Original recordings and limits](../results/endurance-v2/twin-mobile-pick/README.md)
+
+After visual edits run `python -m operator_ui.paired_optics_build --pickup-scene --build ESBUILD` with esbuild 0.25.12. For map integration use `--workspace` and `--workspace-style` in separate calls. Then run `python -m scripts.stage_judge_site --register-shared-pages` in a clean staging directory and repeat the checks above. The shared Shipping Forklift and Factory Square members use libdeflate-gzip level 12 with gzip OS byte 255. Normal staging reuses their committed encodings and verifies the exact decompressed bytes.
+
 ## Check the dispatch map
 
 Use **Expand map** to see vehicle cameras, the arrival estimate and recorded QNX replies. The map arrows follow the admitted route segments. The colored rings follow the actual browser positions through turns. Choose Forklift 01 and press **Stop**. Its ring turns amber. Watch the other vehicle continue, then press **Resume**.
