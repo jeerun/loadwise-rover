@@ -1,5 +1,6 @@
 """Transport the canonical secondary applications using already-shipped factory assets."""
 import argparse
+import base64
 import gzip
 import hashlib
 from html import escape
@@ -56,28 +57,34 @@ def restore(base, literal, spans):
     return b"".join([*pieces, literal[position:]])
 
 
-# The issuer verifies all input pages before invoking this transport. On the web, a page
-# becomes executable only after its complete assembled bytes match the canonical hash.
+# Each page keeps its own payload, copy ranges and application hash. Share the
+# reconstruction code across the five secondary views, pinned to the same bytes.
 WRAPPER = """<!doctype html>
-<html lang="en" data-offline-sha256="@SHA@"><head><meta charset="utf-8">
+<html lang="en" data-offline-sha256="@SHA@"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>@TITLE@</title></head><body><main><p id="loading" role="status">Opening @LABEL@…</p>
-<noscript>Enable JavaScript to view this recorded factory application.</noscript>
+<title>@TITLE@</title><main><p id="loading" role="status">Opening @LABEL@…</p>
+<noscript>Enable JavaScript to open this view.</noscript>
 <a href="Pallet-Fleet.html">Open the fleet map</a></main>
-<script>
+<script src="restore-view.js" integrity="@SRI@" data-src="@PAYLOAD@" data-size="@SIZE@" data-spans="@SPANS@"></script>
+"""
+
+# The issuer verifies all input pages before invoking this transport. In the
+# browser only the complete, verified application can be passed to the parser.
+RESTORE = """
 (async () => {
-  const spans = @SPANS@;
   try {
+    const {src, size, spans:copy} = document.currentScript.dataset;
+    const spans = JSON.parse(copy);
     const read = async name => {
-      const response = await fetch(name, {mode:"same-origin", credentials:"same-origin"});
+      const response = await fetch(name, {mode:"same-origin"});
       if (!response.ok) throw Error("File unavailable");
       return response;
     };
     const [literal, base] = await Promise.all([
-      read("@PAYLOAD@").then(r => new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer()),
+      read(src).then(r => new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer()),
       spans.length ? read("Pallet-Fleet.html").then(r => r.arrayBuffer()) : new ArrayBuffer(0)
     ]);
-    const rest = new Uint8Array(literal), source = new Uint8Array(base), page = new Uint8Array(@SIZE@);
+    const rest = new Uint8Array(literal), source = new Uint8Array(base), page = new Uint8Array(+size);
     let output = 0, used = 0;
     for (const [offset, start, length] of spans) {
       if (offset < used || offset > rest.length || start + length > source.length) throw Error("Invalid page data");
@@ -100,7 +107,6 @@ WRAPPER = """<!doctype html>
     document.getElementById("loading").textContent = "This factory view could not open. Reload to try again.";
   }
 })();
-</script></body></html>
 """
 
 
@@ -109,6 +115,8 @@ def compact_shared_pages(files):
     base = files[BASE]
     ranges = base_ranges(base)
     logical = {}
+    loader = "\n".join(line.strip() for line in RESTORE.strip().splitlines()).encode()
+    pin = "sha256-" + base64.b64encode(hashlib.sha256(loader).digest()).decode()
     for name in PAGES:
         path = "submission/" + name + ".html"
         if path not in files:
@@ -123,11 +131,13 @@ def compact_shared_pages(files):
         files["submission/"+payload] = zipped
         title = re.search(rb"<title>(.*?)</title>", app, re.I | re.S)
         label = name.replace("-", " ")
-        template = (WRAPPER.replace("@SHA@", logical[path]).replace("@SIZE@", str(len(app)))
+        template = (WRAPPER.replace("@SRI@", pin).replace("@SHA@", logical[path]).replace("@SIZE@", str(len(app)))
                     .replace("@PAYLOAD@", payload).replace("@SPANS@", json.dumps(spans, separators=(",",":")))
                     .replace("@TITLE@", title[1].decode("utf8") if title else escape(label))
                     .replace("@LABEL@", escape(label)))
         files[path] = template.encode("utf8")
+    if logical:
+        files["submission/restore-view.js"] = loader
     return logical
 
 

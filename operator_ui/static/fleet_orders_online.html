@@ -4,23 +4,118 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>LoadWise · factory control on QNX 8.0</title>
+  <meta name="theme-color" content="#0b121b">
+  <link rel="icon" href="data:,">
   <style>
-    body{margin:0;background:#10201c;color:#f5f4ed;font:1rem/1.55 system-ui,sans-serif}
-    main{max-width:36rem;margin:14vh auto;padding:1.5rem}
-    h1{font-size:clamp(1.75rem,5vw,2.5rem);line-height:1.12}
-    a{color:#ffd18c;text-underline-offset:.22em}
-    b+b{color:#ffb65a}ul{display:flex;flex-wrap:wrap;gap:0 1rem;padding:0;list-style:none}li:before{content:"■ ";color:var(--c)}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 38%,#152d41,transparent 65%),#0b121b;color:#f4f6f7;font:1rem/1.4 system-ui,sans-serif}
+    main{width:min(90vw,40rem);padding:2rem 0}
+    header,.status,footer{display:flex;align-items:center;justify-content:space-between;gap:.4rem 1rem;flex-wrap:wrap}
+    header{padding-bottom:1rem;border-bottom:1px solid #415466}
+    .wordmark{font-size:clamp(1.12rem,3.7vw,1.42rem);display:flex;align-items:center;letter-spacing:-.055em;gap:.45rem}
+    .wordmark svg{width:1.7em}
+    .wordmark b{font-weight:750;margin-right:-.2rem}
+    .system,#loading,footer{font:500 .81rem/1.45 ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
+    .system{color:#ffc28f}
+    .plan{width:100%;display:block;margin:clamp(1rem,4vh,2.4rem) 0;overflow:visible}
+    .building{animation:ready .65s both;transform-box:fill-box}
+    .racks{animation:ready .65s .12s both}
+    .trace{stroke-dasharray:600;animation:draw 1s .2s both}
+    @keyframes ready{from{opacity:0;transform:translate(-11px,-13px)}}
+    @keyframes draw{from{stroke-dashoffset:600}to{stroke-dashoffset:0}}
+    @media(prefers-reduced-motion:reduce){*{animation:none!important}progress::-webkit-progress-value{transition:none!important}}
+    .status{align-items:baseline}
+    h1{margin:0;font-size:clamp(1.4rem,4.5vw,2rem);line-height:1.16;letter-spacing:-.04em}
+    #loading{color:#91e8de;font-size:.92rem}
+    progress{display:block;margin:1rem 0;width:100%;height:.36rem;appearance:none;border:0;border-radius:.2rem;background:#32495c;accent-color:#ffb16d}
+    progress::-webkit-progress-bar{background:#32495c;border-radius:.2rem}
+    progress::-webkit-progress-value{background:#ffb16d;border-radius:.2rem;transition:width .13s}
+    progress::-moz-progress-bar{background:#ffb16d;border-radius:.2rem}
+    p{color:#c1cfdb;font-size:.96rem;max-width:60ch;margin:0 0 1.3rem}
+    footer{font-size:.79rem;color:#aabccc}
+    a{color:#ffd09f;text-underline-offset:.2em}
+    a:focus-visible{outline:2px solid #91e8de;outline-offset:.25rem}
+    .failed progress,.failed h1{display:none}
+    .failed #loading{margin:0 0 1rem;color:#ffd09f}
+    @media(max-height:540px) and (orientation:landscape){main{padding:.7rem 0}.plan{height:37vh;margin:.4rem 0}header{padding-bottom:.4rem}p{margin-bottom:.5rem}}
   </style>
 </head>
 <body>
 <main>
-  <p><b>LoadWise</b> · factory control on <b>QNX 8.0</b></p>
-  <h1>Opening the factory map</h1>
-  <p>Every route on this map is a recorded decision of a native QNX 8.0 process; the vehicles move in your browser.</p>
-  <ul aria-label="Where each part runs"><li style="--c:#ffb65a">QNX 8.0 recorded decisions<li style="--c:#7cc4f2">Browser live motion<li style="--c:#97cf8f">Gazebo &amp; host recorded physics</ul>
-  <p id="loading" role="status">Opening the factory map…</p>
+  <header>
+    <span class="wordmark"><svg viewBox="0 0 44 28" aria-hidden="true"><path fill="#ffb16d" d="M5 0h39l-5 28H0Z"/><path stroke="#142230" stroke-width="3" d="M12 22 19 6M19 22 26 6M26 22 33 6"/></svg><b>LoadWise</b> Rover</span>
+    <span class="system">QNX 8.0</span>
+  </header>
+  <svg class="plan" viewBox="0 0 750 418" aria-hidden="true" fill="none" stroke-linejoin="round">
+    <defs>
+      <pattern id="tiles" patternUnits="userSpaceOnUse" width="12" height="12"><path stroke="#3a6176" stroke-width=".65" d="M12 0H0V12"/></pattern>
+      <radialGradient id="floor"><stop stop-color="#30506a"/><stop offset="1" stop-color="#162838"/></radialGradient>
+      <linearGradient id="side"><stop stop-color="#275875"/><stop offset="1" stop-color="#122b40"/></linearGradient>
+      <linearGradient id="glass" x2=".3" y2="1"><stop stop-color="#284660"/><stop offset="1" stop-color="#152e43"/></linearGradient>
+      <linearGradient id="path"><stop stop-color="#fa9b53"/><stop offset="1" stop-color="#ffca8e"/></linearGradient>
+      <g id="rack" stroke="#7da4b9" stroke-width="1">
+        <path d="M0 0h102v15H0z" transform="translate(4 4)" fill="#071523" opacity=".6" stroke="none"/>
+        <path d="M0 15h102l-20-24H-20z" fill="#142e40"/>
+        <path d="M102 15V0L82-24V-9z" fill="#2a4962"/>
+        <path d="M-20-9h102V-24H-20z" fill="#4b7185"/>
+        <path stroke="#cc9368" stroke-width="1.6" d="M-20-9h102M-13-1H89M-6 7H96"/>
+        <path d="M17 15-3-9M34 15 14-9M51 15 31-9M68 15 48-9M85 15 65-9M102 0H0" stroke="#718c9e"/>
+        <path opacity=".6" stroke="#c0d4da" d="M-20-24H82M-18-21h98M-12-14h94"/>
+        <path d="M-17-6h12M0-6h12M34-6h12M51-6h12M68-6h11M8 2h12M25 2h12M42 2h12M76 2h12M-2 10h12M15 10h12M49 10h12M66 10h12" stroke="#ccae8a" stroke-width="3.5"/>
+      </g>
+      <g id="cell" stroke="#93bccc" stroke-width="1.1">
+        <path fill="#102333" d="M0 26h28L14 9h-28z"/><path fill="#274964" d="M28 26V0L14-17V9z"/>
+        <path fill="#537788" d="M-14 9h28v-26h-28z"/><path fill="#203d50" d="M-10 5h20v-16h-20z"/>
+        <path stroke="#77e1d7" stroke-width="2.4" d="M0 18h10"/>
+      </g>
+      <g id="table" stroke="#88b4c2">
+        <path fill="#142b3a" d="M0 0v15h69V0z"/>
+        <path fill="#365469" d="M-4-5v15h69V-5zM65 10l4 5V0l-4-5z"/>
+        <path stroke-width="11" stroke-dasharray="1.5 2.5" d="M-1 2H60"/>
+      </g>
+      <g id="load" stroke="#ffbf82" stroke-width="1.3">
+        <path fill="#bf6937" d="M0 12h14L4 0h-14z"/><path fill="#914324" d="M14 12V-2L4-14V0z"/>
+        <path fill="#ffb169" d="M-10 0H4V-14h-14z"/><path stroke="#843d1b" d="M-3-14V0L7 12"/>
+      </g>
+      <g id="dot"><circle r="9" fill="#ffb16d" opacity=".2"/><circle fill="#fff6cd" stroke="#ffa34e" stroke-width="3" r="4.5"/></g>
+    </defs>
+    <g transform="matrix(1.02 .413 -.891 .484 352 57)">
+      <path fill="#050c12" d="M-4 4h368v365H-4z" transform="translate(13 16)" opacity=".55"/>
+      <path d="M0 360h360V0l8 10v360H8z" fill="url(#side)" stroke="#648ca3"/>
+      <path d="M0 0h360v360H0z" fill="url(#floor)" stroke="#94bac9" stroke-width="1.5"/>
+      <path d="M0 0h360v360H0z" fill="url(#tiles)"/>
+      <path d="M0 149h360v62H0zM330 0h30v149h-30zM318 211h42v149h-42z" fill="#0d2233" stroke="#7fa3b8" stroke-width="1.5"/>
+      <path d="M3 180H344M344 2V360" stroke="#7b9bae" stroke-width="1.6" stroke-dasharray="8 6"/>
+      <path d="M7 153H351M7 207H350M6 0V360" stroke="#7acac6"/>
+      <g class="building" stroke="#85a6bb" stroke-width="1.5">
+        <path fill="url(#glass)" d="M18 0h312l-29-35H-11zM18 211h300l-26-31H-8z"/>
+        <path fill="url(#side)" d="M18 0v149l-29-35V-35zM18 211v149l-26-31V180zM210 0v149l-29-35V-35zM198 211v149l-26-31V180z"/>
+        <path stroke="#bddee3" stroke-width="2.4" d="M-11 114V-35H301M181-35V114M-8 329V180h300M172 180v149"/>
+        <path d="M44 0 15-35M84 0 55-35M124 0 95-35M164 0 135-35M250 0 221-35M290 0 261-35M44 211 18 180M84 211 58 180M124 211 98 180M164 211 138 180M236 211 210 180M276 211 250 180" stroke="#617f95"/>
+      </g>
+      <g class="racks">
+        <use href="#rack" x="54" y="28"/><use href="#rack" x="54" y="58"/><use href="#rack" x="54" y="88"/>
+        <use href="#table" x="34" y="128"/><use href="#cell" x="166" y="97"/>
+        <use href="#cell" x="251" y="40"/><use href="#cell" x="293" y="40"/><use href="#table" x="238" y="98"/>
+        <use href="#load" x="265" y="91"/>
+        <use href="#rack" x="57" y="240"/><use href="#rack" x="57" y="273"/>
+        <use href="#table" x="51" y="320"/><use href="#cell" x="148" y="311"/>
+        <use href="#rack" x="209" y="242"/><use href="#table" x="225" y="323"/>
+        <use href="#load" x="253" y="314"/><use href="#load" x="272" y="314"/>
+        <path d="M33 149h65m46 0h66m26 0h54M18 360h103m44 0h53m61 0h38" stroke="#c9dbe2" stroke-width="2.4"/>
+      </g>
+      <g stroke-linecap="round">
+        <path d="M276 126v29q0 12 12 12h41q14 0 14 14v93q0 14-14 14h-79" stroke="#fc8a46" stroke-width="9" opacity=".14"/>
+        <path class="trace" d="M276 126v29q0 12 12 12h41q14 0 14 14v93q0 14-14 14h-79" stroke="url(#path)" stroke-width="3.5"/>
+        <use href="#dot" x="276" y="126"/><use href="#dot" x="250" y="288"/>
+      </g>
+    </g>
+  </svg>
+  <div class="status"><h1>Opening the factory map</h1><span id="loading" role="status">Connecting…</span></div>
+  <progress id="meter" aria-label="Factory map download" max="1" value="0"></progress>
+  <p>Your browser moves the vehicles using recorded QNX route approvals. Open a study to inspect commands and measurements.</p>
   <noscript><p>Enable JavaScript to use the map controls.</p></noscript>
-  <a href="Pallet-Fleet.html">@MAP_LINK@</a>
+  <footer><span>Transfer Court</span><a href="Pallet-Fleet.html">@MAP_LINK@</a></footer>
 </main>
 <script id="fleetOrderExtension" type="text/plain">@EXTENSION@</script>
 <script id="fleetMapEdits" type="application/json">@MAP_EDITS@</script>
@@ -46,7 +141,11 @@
   }
   try {
     const original = new URL("Pallet-Fleet.html", location.href);
-    const response = await fetch(original, {mode: "same-origin"});
+    const map = fetch(original, {mode: "same-origin"});
+    const members = typeof orderFiles === "function" && orderFiles().catch(() => null);
+    const driving = new URLSearchParams(location.search).get("drive") === "curves";
+    const patch = driving && typeof driveFiles === "function" && driveFiles().catch(() => null);
+    const response = await map;
     const resolved = new URL(response.url);
     if (!response.ok || resolved.origin !== original.origin ||
         (resolved.pathname !== original.pathname && resolved.pathname + ".html" !== original.pathname)) {
@@ -58,10 +157,18 @@
       const {done, value} = await reader.read();
       if (done) break;
       parts.push(value); got += value.length;
-      if (step < (step = Math.floor(got / total * 20))) say.textContent = "Loading the factory map · " + (got / 1e6).toFixed(1) + " of " + (total / 1e6).toFixed(1) + " MB";
+      if (step < (step = Math.floor(got / total * 20))) {
+        document.getElementById("meter").value = got / total;
+        say.textContent = (got / 1e6).toFixed(1) + " / " + (total / 1e6).toFixed(1) + " MB";
+      }
     }
     let base = withoutEdgeDetector(decoder.decode(await new Blob(parts).arrayBuffer()));
     if (await digest(encoder.encode(base)) !== hashes.baseSha256) throw Error("Base map mismatch");
+    say.textContent = "Preparing controls";
+    const first = base.indexOf('<script id="records"'), end = base.indexOf("function factoryHDRLoader()", first);
+    const data = first >= 0 && end > first ? base.slice(first,end) : "";
+    if (data) base = base.slice(0,first) + "\0" + base.slice(end);
+    const expand = text => data ? text.replace("\0", () => data) : text;
     const packed = JSON.parse(document.getElementById("fleetMapEdits").textContent);
     let edits = packed;
     if (typeof packed === "string" && packed.startsWith("gz.")) {
@@ -91,12 +198,13 @@
         .pipeThrough(new DecompressionStream("gzip"))).arrayBuffer() : bytes);
       application = base.slice(0, insertion) + extra + base.slice(insertion);
     }
-    if (await digest(encoder.encode(application)) !== hashes.offlineSha256) throw Error("Delivery map mismatch");
+    if (await digest(encoder.encode(expand(application))) !== hashes.offlineSha256) throw Error("Delivery map mismatch");
     document.open();
-    document.write(application);
+    document.write(expand(application));
     document.close();
   } catch (error) {
-    document.getElementById("loading").textContent = "The delivery map could not be loaded. Reload this page or open the original map.";
+    document.querySelector("main").classList.add("failed");
+    document.getElementById("loading").textContent = "Map unavailable. Reload or use the earlier edition.";
   }
 })();
 </script>

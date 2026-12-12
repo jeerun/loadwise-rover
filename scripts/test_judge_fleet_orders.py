@@ -10,7 +10,7 @@ import unittest
 from unittest import mock
 import zlib
 
-from scripts import judge_fleet_orders
+from scripts import judge_fleet_orders, judge_shared_pages
 from operator_ui.forklift_drive_edition import decoded_edits, dispatch_endpoint_meta
 
 
@@ -152,6 +152,37 @@ class RegisteredExtension(unittest.TestCase):
         self.assertIn(b'!== hashes.offlineSha256',new_launcher)
         self.assertIn(hashlib.sha256(application).hexdigest().encode(),files[page])
         self.assertIn(b"!== pin.slice(4)",new_launcher)
+
+
+class SharedLauncher(unittest.TestCase):
+    def test_one_pinned_loader_restores_distinct_views(self):
+        token = b"A" * 3000
+        base = b"<body>" + token + b"</body>"
+        files = {judge_shared_pages.BASE: base}
+        views = {"Factory-Square": b"<title>A</title>" + token, "Shipping-F": b"<title>B</title>"}
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(judge_shared_pages, "REGISTERED", Path(tmp)):
+            for name, original in views.items():
+                files[f"submission/{name}.html"] = original
+                (Path(tmp) / f"{name}.bin").write_bytes(canonical(original.replace(token, b""), 6))
+            hashes = judge_shared_pages.compact_shared_pages(files)
+        script = files["submission/restore-view.js"]
+        pin = base64.b64encode(hashlib.sha256(script).digest())
+        for name, original in views.items():
+            path = f"submission/{name}.html"
+            wrapper = files[path]
+            self.assertIn(b'src="restore-view.js" integrity="sha256-' + pin + b'"', wrapper)
+            self.assertEqual(hashes[path], hashlib.sha256(original).hexdigest())
+            self.assertIn(hashes[path].encode(), wrapper)
+            src = re.search(rb'data-src="([^"]+)"', wrapper)[1].decode()
+            spans = json.loads(re.search(rb'data-spans="([^"]+)"', wrapper)[1])
+            literal = gzip.decompress(files["submission/" + src])
+            self.assertEqual(judge_shared_pages.restore(base, literal, spans), original)
+            self.assertIn(f'data-size="{len(original)}"'.encode(), wrapper)
+
+    def test_no_secondary_views_need_no_script(self):
+        files = {judge_shared_pages.BASE: b"map"}
+        self.assertEqual(judge_shared_pages.compact_shared_pages(files), {})
+        self.assertNotIn("submission/restore-view.js", files)
 
 
 if __name__ == "__main__":

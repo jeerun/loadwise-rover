@@ -628,6 +628,9 @@ def expanded_assets(archive,prefix=""):
         if b"fleet_orders_online-20261127.html" in archive.read(prefix+"operator_ui/check_pallet_quick.mjs"):
             # The loader of the November 27 hosted release, which its online receipts are checked against.
             studio_code+=("operator_ui/static/fleet_orders_online-20261127.html",)
+        if b"fleet_orders_online-20261211.html" in archive.read(prefix+"operator_ui/check_pallet_quick.mjs"):
+            studio_code+=("operator_ui/static/fleet_orders_online-20261211.html","operator_ui/check_map_launch.mjs",
+                          "scripts/judge_shared_pages.py","operator_ui/check_shared_pages.mjs")
         if b"Fleet-Orders-extension.bin" in archive.read(prefix+"scripts/judge_fleet_orders.py"):
             # The committed gzip encoding the stage reuses on every Python and zlib build.
             studio_code+=("operator_ui/static/shared_pages/Fleet-Orders-extension.bin",)

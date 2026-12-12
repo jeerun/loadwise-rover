@@ -11,13 +11,16 @@ import zlib
 
 
 ROOT = Path(__file__).resolve().parents[1]
-# The loader screen. It says what the product is, labels the three sources and reports the download in bytes against
-# the signed map's length (@BASE_BYTES@). Its script accepts a host that canonicalizes .html URLs (Sites) as well as a
+# The loader reports decoded bytes against the signed map's length (@BASE_BYTES@).
+# Its script accepts a host that canonicalizes .html URLs as well as a
 # static server that serves the original path, and accepts only the one trailing edge detector recognized by
 # operator_ui/public_square_identity.mjs: the resulting map still has to match the original full-document digest.
 # The loader of the November 27 hosted release is kept byte for byte in fleet_orders_online-20261127.html for the
 # receipts of that release (operator_ui/check_pallet_quick.mjs).
 TEMPLATE = ROOT / "operator_ui/static/fleet_orders_online.html"
+# Dispatch still uses the shared loader observed by both December releases.
+# Keep that template byte-identical when the operator entry changes.
+DISPATCH_TEMPLATE = TEMPLATE.with_name("fleet_orders_online-20261211.html")
 # The text of each loader's link to Pallet-Fleet.html (@MAP_LINK@), the signed map that both loaders fetch. The
 # Fleet-Orders loader adds its delivery extension to that map, so Pallet-Fleet is its earlier edition. The
 # Fleet-Dispatch loader removes the pallet edition from it: Fleet-Dispatch (added in ac4181f) is the earlier edition,
@@ -34,7 +37,13 @@ ORDER_MEMBER_FILES = ("submission/fleet-orders-extension.bin", "submission/fleet
 
 
 def externalize_order_members(files, orders_page):
-    """Ship the registered gzip bytes directly for the enhanced online edition."""
+    """Ship the registered gzip bytes directly for the enhanced online edition.
+
+    The loader starts the hoisted orderFiles and driveFiles functions alongside
+    the map request when those optional sections are present. During string
+    edits it keeps the records, textures and Three.js source outside the working
+    string. Both application hashes and the final write expand that range.
+    """
     page = files[orders_page]
     launcher_name = "submission/open-fleet.js"
     launcher = files[launcher_name]
@@ -59,7 +68,7 @@ def externalize_order_members(files, orders_page):
         additions[name] = raw
         page = page[:start] + b"ref." + hashlib.sha256(raw).hexdigest().encode("ascii") + page[end:]
     start_mark = b'const packed = JSON.parse(document.getElementById("fleetMapEdits").textContent);'
-    end_mark = b'if (await digest(encoder.encode(application)) !== hashes.offlineSha256)'
+    end_mark = b'if (await digest(encoder.encode(expand(application))) !== hashes.offlineSha256)'
     if launcher.count(start_mark) != 1 or launcher.count(end_mark) != 1:
         raise ValueError("Unknown delivery map loader")
     replacement = (TEMPLATE.parent / "fleet_orders_members.js").read_text(encoding="utf-8").strip().encode()
@@ -166,7 +175,8 @@ def compact_page(base, application, edits=None, *, register=False):
         b"@EXTENSION@": instruction,
         b"@MAP_EDITS@": packed_edits,
     }
-    wrapper = TEMPLATE.read_text(encoding="utf-8").encode("utf-8")
+    template = DISPATCH_TEMPLATE if instruction == b"-" else TEMPLATE
+    wrapper = template.read_text(encoding="utf-8").encode("utf-8")
     if instruction != b"-":
         # The loader has no whitespace-sensitive blocks or multiline string
         # literals. Keep its editable template indented and ship just the lines.
