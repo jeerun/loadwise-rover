@@ -99,6 +99,18 @@ async function checkSaved(){
       assert.equal(sha(await readFile(path.join(stage,"manifest.json"))),r.staged_manifest_sha256,
         "Rebuilt stage differs from the observed release. Check the staged files. For an intentional change, " +
         "recapture both galleries using Python and Chrome as described in docs/TEAM_ONBOARDING.md.");
+      // The kit also joins the first visit to the driving application, which can
+      // change when the archived, non-driving Fleet-Orders page stays identical.
+      if(args.includes("--driver-gallery")){
+        const first=await json(path.join(root,"results/endurance-review/twin-mobile-pick/first-visit/offline/browser.json"));
+        assert.deepEqual(
+          [first.source,first.landing_application_sha256,first.manifest_landing_sha256,
+           first.map_application_sha256,first.driving_application_sha256],
+          ["loopback staged release",manifest.files["index.html"].sha256,manifest.files["index.html"].sha256,
+           manifest.fleet_orders_application_sha256,manifest.forklift_driving_application_sha256],
+          "First visit and driver gallery do not describe the same map. Check the stage and recapture the " +
+          "loopback visit with check_first_visit.mjs as described in docs/TEAM_ONBOARDING.md.");
+      }
     }
     assert.equal(manifest.files["index.html"].sha256,r.staged_index_sha256);
     assert.equal(manifest.files["showroom.html"].sha256,r.staged_gallery_sha256);

@@ -45,6 +45,16 @@ node operator_ui/check_traffic_stop.mjs PYTHON CHROME build/judge-online/dist bu
 
 Check both galleries before merging. A loader change can preserve the final application hash while changing the manifest of the files the browser downloads. If the manifest changed intentionally, run each gallery command again with `PYTHON CHROME` in place of `--check` to capture fresh desktop and phone visits. Inspect the screenshots and run both checks again. Commit the two receipts with their observed manifests. After publication, [record all five public visits](../results/endurance-review/factory-square/online/README.md) and use `python -m scripts.check_public_release --history --require-current` to check the release against the checkout.
 
+If the landing page or either map application changed, the kit also needs a new **loopback first visit**. Serve the freshly staged directory from the repository root with `PYTHON -m http.server 8834 --bind 127.0.0.1 --directory build/judge-online/dist`. In a second terminal at the same root, run the following commands.
+
+```text
+node operator_ui/check_first_visit.mjs PYTHON CHROME http://127.0.0.1:8834/
+node operator_ui/check_first_visit.mjs --check
+node operator_ui/check_judge_gallery.mjs --check --driver-gallery --stage build/judge-online/dist
+```
+
+Inspect the new desktop and touch captures in `results/endurance-review/twin-mobile-pick/first-visit/offline/`. Stop the local server with Ctrl+C. The driver gallery check compares both application hashes with that visit before the full kit build.
+
 The launch check pauses the map stream, captures the progress indicator and verifies the final application against the manifest. It also flips one byte in each input separately. The tour check waits for each numbered highlight to cover the intended control before proceeding. Phone widths use touch emulation.
 
 The [timing record](../results/web-sweep/map-launch/timing.json) measures navigation through the first animation frame with an enabled dispatch button and the inspection API available. Alternate the previous and current loaders over the same locally served files, disabling the HTTP cache and opening a fresh 1440 × 900 context for each load. Keep the map, attachments and final application hashes identical. Performance depends on the browser and machine.

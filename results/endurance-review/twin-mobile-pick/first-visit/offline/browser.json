@@ -2,7 +2,7 @@
   "schema": "loadwise-map-first-visit/8",
   "scope": "Cold visits to the dispatch map and a separate visit to the recorded freight crossing. Chrome uses desktop input or touch emulation on a workstation. Shutters and QNX replies are checked against the archived camera and native journal. Timings use the browser clock.",
   "source": "loopback staged release",
-  "root_path": "/loadwise-rover/",
+  "root_path": "/",
   "map_application_sha256": "9c05b1c744a25503022dee9ff244c2a3d975e270ab3fe7b74ee8bd1ee7a4ea55",
   "paired_application_sha256": "5d1066630a8abd8da57c03982f507f0f2cde544870e95bdd565c266908dc4126",
   "views": {
@@ -12,36 +12,36 @@
         900
       ],
       "input": "keyboard",
-      "home_to_entry_ms": 4705,
+      "home_to_entry_ms": 4667,
       "arrival": {
-        "root_path": "/loadwise-rover/",
+        "root_path": "/",
         "storage_keys_before_app": {
           "session": 0,
           "local": 0
         },
         "root_intro_seen": false,
-        "map_requested_ms": 67,
+        "map_requested_ms": 68,
         "map_query": "?drive=curves",
         "requests": [
+          "/",
           "/api/square/status",
-          "/loadwise-rover/",
-          "/loadwise-rover/submission/Fleet-Orders.html",
-          "/loadwise-rover/submission/Pallet-Fleet.html",
-          "/loadwise-rover/submission/factory-environment.min.js",
-          "/loadwise-rover/submission/factory-equipment.js",
-          "/loadwise-rover/submission/fleet-dispatch-hooks.json",
-          "/loadwise-rover/submission/fleet-dock-surfaces.js",
-          "/loadwise-rover/submission/fleet-operator.css",
-          "/loadwise-rover/submission/fleet-orders-edits.bin",
-          "/loadwise-rover/submission/fleet-orders-extension.bin",
-          "/loadwise-rover/submission/fleet-tour.css",
-          "/loadwise-rover/submission/fleet-workspace.js",
-          "/loadwise-rover/submission/forklift-drive-edition.json",
-          "/loadwise-rover/submission/forklift-drive.min.js",
-          "/loadwise-rover/submission/open-fleet.js",
-          "/loadwise-rover/submission/packing-floor.css",
-          "/loadwise-rover/submission/packing-floor.js",
-          "/loadwise-rover/submission/paired-optics.min.js"
+          "/submission/Fleet-Orders.html",
+          "/submission/Pallet-Fleet.html",
+          "/submission/factory-environment.min.js",
+          "/submission/factory-equipment.js",
+          "/submission/fleet-dispatch-hooks.json",
+          "/submission/fleet-dock-surfaces.js",
+          "/submission/fleet-operator.css",
+          "/submission/fleet-orders-edits.bin",
+          "/submission/fleet-orders-extension.bin",
+          "/submission/fleet-tour.css",
+          "/submission/fleet-workspace.js",
+          "/submission/forklift-drive-edition.json",
+          "/submission/forklift-drive.min.js",
+          "/submission/open-fleet.js",
+          "/submission/packing-floor.css",
+          "/submission/packing-floor.js",
+          "/submission/paired-optics.min.js"
         ],
         "back_to_previous_page": true
       },
@@ -51,12 +51,12 @@
         "visible_height": 581.109375,
         "drawn": true
       },
-      "operator_path": "/loadwise-rover/submission/Fleet-Orders.html",
+      "operator_path": "/submission/Fleet-Orders.html",
       "before_orders": 0,
       "drive": {
         "requested": "curves",
         "model": "forklift-corner/1",
-        "document_sha256": "2b63eef9ee6d8678e41b0324f681c47729ab82cd38f3e8a4be782be3b9e8f636",
+        "document_sha256": "909e41d697aaca03c5797c89f3144f4fe232cb4f7f3c2c7ccbd3ad128aa6ae11",
         "driver_integrity": "sha256-F3Ms/DBnMmD8KUnlQSIhW9H5eml6+HiOP8hH4sk1t2A="
       },
       "environment": {
@@ -113,7 +113,7 @@
           "source_href": "Forklift-Replay.html",
           "completion_event": "station_arrival"
         },
-        "requested_at": 1.1737999999999984
+        "requested_at": 0.9788999999999999
       },
       "optional_media_requests_after_dispatch": [],
       "entry_keyboard": [
@@ -136,7 +136,7 @@
         "visible": true,
         "hit": true
       },
-      "activation_to_answer_ms": 209,
+      "activation_to_answer_ms": 249,
       "offset": {
         "run": "twin-mobile-62a9b5eb41209fd4",
         "seq": 720,
@@ -245,36 +245,36 @@
         844
       ],
       "input": "emulated touch",
-      "home_to_entry_ms": 2535,
+      "home_to_entry_ms": 2711,
       "arrival": {
-        "root_path": "/loadwise-rover/",
+        "root_path": "/",
         "storage_keys_before_app": {
           "session": 0,
           "local": 0
         },
         "root_intro_seen": false,
-        "map_requested_ms": 11,
+        "map_requested_ms": 12,
         "map_query": "?drive=curves",
         "requests": [
+          "/",
           "/api/square/status",
-          "/loadwise-rover/",
-          "/loadwise-rover/submission/Fleet-Orders.html",
-          "/loadwise-rover/submission/Pallet-Fleet.html",
-          "/loadwise-rover/submission/factory-environment.min.js",
-          "/loadwise-rover/submission/factory-equipment.js",
-          "/loadwise-rover/submission/fleet-dispatch-hooks.json",
-          "/loadwise-rover/submission/fleet-dock-surfaces.js",
-          "/loadwise-rover/submission/fleet-operator.css",
-          "/loadwise-rover/submission/fleet-orders-edits.bin",
-          "/loadwise-rover/submission/fleet-orders-extension.bin",
-          "/loadwise-rover/submission/fleet-tour.css",
-          "/loadwise-rover/submission/fleet-workspace.js",
-          "/loadwise-rover/submission/forklift-drive-edition.json",
-          "/loadwise-rover/submission/forklift-drive.min.js",
-          "/loadwise-rover/submission/open-fleet.js",
-          "/loadwise-rover/submission/packing-floor.css",
-          "/loadwise-rover/submission/packing-floor.js",
-          "/loadwise-rover/submission/paired-optics.min.js"
+          "/submission/Fleet-Orders.html",
+          "/submission/Pallet-Fleet.html",
+          "/submission/factory-environment.min.js",
+          "/submission/factory-equipment.js",
+          "/submission/fleet-dispatch-hooks.json",
+          "/submission/fleet-dock-surfaces.js",
+          "/submission/fleet-operator.css",
+          "/submission/fleet-orders-edits.bin",
+          "/submission/fleet-orders-extension.bin",
+          "/submission/fleet-tour.css",
+          "/submission/fleet-workspace.js",
+          "/submission/forklift-drive-edition.json",
+          "/submission/forklift-drive.min.js",
+          "/submission/open-fleet.js",
+          "/submission/packing-floor.css",
+          "/submission/packing-floor.js",
+          "/submission/paired-optics.min.js"
         ],
         "back_to_previous_page": true
       },
@@ -284,12 +284,12 @@
         "visible_height": 243.15625,
         "drawn": true
       },
-      "operator_path": "/loadwise-rover/submission/Fleet-Orders.html",
+      "operator_path": "/submission/Fleet-Orders.html",
       "before_orders": 0,
       "drive": {
         "requested": "curves",
         "model": "forklift-corner/1",
-        "document_sha256": "2b63eef9ee6d8678e41b0324f681c47729ab82cd38f3e8a4be782be3b9e8f636",
+        "document_sha256": "909e41d697aaca03c5797c89f3144f4fe232cb4f7f3c2c7ccbd3ad128aa6ae11",
         "driver_integrity": "sha256-F3Ms/DBnMmD8KUnlQSIhW9H5eml6+HiOP8hH4sk1t2A="
       },
       "environment": {
@@ -346,7 +346,7 @@
           "source_href": "Forklift-Replay.html",
           "completion_event": "station_arrival"
         },
-        "requested_at": 3.5137999999999927
+        "requested_at": 3.4479000000000006
       },
       "optional_media_requests_after_dispatch": [],
       "entry": {
@@ -360,7 +360,7 @@
         "visible": true,
         "hit": true
       },
-      "activation_to_answer_ms": 258,
+      "activation_to_answer_ms": 282,
       "offset": {
         "run": "twin-mobile-62a9b5eb41209fd4",
         "seq": 720,
@@ -452,36 +452,36 @@
         700
       ],
       "input": "emulated touch",
-      "home_to_entry_ms": 2662,
+      "home_to_entry_ms": 2770,
       "arrival": {
-        "root_path": "/loadwise-rover/",
+        "root_path": "/",
         "storage_keys_before_app": {
           "session": 0,
           "local": 0
         },
         "root_intro_seen": false,
-        "map_requested_ms": 11,
+        "map_requested_ms": 12,
         "map_query": "?drive=curves",
         "requests": [
+          "/",
           "/api/square/status",
-          "/loadwise-rover/",
-          "/loadwise-rover/submission/Fleet-Orders.html",
-          "/loadwise-rover/submission/Pallet-Fleet.html",
-          "/loadwise-rover/submission/factory-environment.min.js",
-          "/loadwise-rover/submission/factory-equipment.js",
-          "/loadwise-rover/submission/fleet-dispatch-hooks.json",
-          "/loadwise-rover/submission/fleet-dock-surfaces.js",
-          "/loadwise-rover/submission/fleet-operator.css",
-          "/loadwise-rover/submission/fleet-orders-edits.bin",
-          "/loadwise-rover/submission/fleet-orders-extension.bin",
-          "/loadwise-rover/submission/fleet-tour.css",
-          "/loadwise-rover/submission/fleet-workspace.js",
-          "/loadwise-rover/submission/forklift-drive-edition.json",
-          "/loadwise-rover/submission/forklift-drive.min.js",
-          "/loadwise-rover/submission/open-fleet.js",
-          "/loadwise-rover/submission/packing-floor.css",
-          "/loadwise-rover/submission/packing-floor.js",
-          "/loadwise-rover/submission/paired-optics.min.js"
+          "/submission/Fleet-Orders.html",
+          "/submission/Pallet-Fleet.html",
+          "/submission/factory-environment.min.js",
+          "/submission/factory-equipment.js",
+          "/submission/fleet-dispatch-hooks.json",
+          "/submission/fleet-dock-surfaces.js",
+          "/submission/fleet-operator.css",
+          "/submission/fleet-orders-edits.bin",
+          "/submission/fleet-orders-extension.bin",
+          "/submission/fleet-tour.css",
+          "/submission/fleet-workspace.js",
+          "/submission/forklift-drive-edition.json",
+          "/submission/forklift-drive.min.js",
+          "/submission/open-fleet.js",
+          "/submission/packing-floor.css",
+          "/submission/packing-floor.js",
+          "/submission/paired-optics.min.js"
         ],
         "back_to_previous_page": true
       },
@@ -491,12 +491,12 @@
         "visible_height": 81.78125,
         "drawn": true
       },
-      "operator_path": "/loadwise-rover/submission/Fleet-Orders.html",
+      "operator_path": "/submission/Fleet-Orders.html",
       "before_orders": 0,
       "drive": {
         "requested": "curves",
         "model": "forklift-corner/1",
-        "document_sha256": "2b63eef9ee6d8678e41b0324f681c47729ab82cd38f3e8a4be782be3b9e8f636",
+        "document_sha256": "909e41d697aaca03c5797c89f3144f4fe232cb4f7f3c2c7ccbd3ad128aa6ae11",
         "driver_integrity": "sha256-F3Ms/DBnMmD8KUnlQSIhW9H5eml6+HiOP8hH4sk1t2A="
       },
       "environment": {
@@ -553,7 +553,7 @@
           "source_href": "Forklift-Replay.html",
           "completion_event": "station_arrival"
         },
-        "requested_at": 3.452699999999994
+        "requested_at": 3.4991999999999988
       },
       "optional_media_requests_after_dispatch": [],
       "entry": {
@@ -567,7 +567,7 @@
         "visible": true,
         "hit": true
       },
-      "activation_to_answer_ms": 274,
+      "activation_to_answer_ms": 238,
       "offset": {
         "run": "twin-mobile-62a9b5eb41209fd4",
         "seq": 720,
@@ -655,23 +655,23 @@
     }
   },
   "screenshots": {
-    "desktop-home.jpg": "30daa9e339060f859ab5b5b2a4656f96889b52224a327c1cf400db4b22e38edb",
-    "desktop-dispatched.jpg": "0a74553f7b2aad9324ef575e8274b67c7bb919077f4225a7858c3c52f83f3a13",
+    "desktop-home.jpg": "ecccad5edf1ede78e273348e83dcf41b6d60fbe4f701a4b5bf605d9b1b7cfda8",
+    "desktop-dispatched.jpg": "6c3e509b359b16ac18b935fb5d8d7da9a2e5155e6f01439d625e50bfc0a0cb98",
     "desktop-offset.jpg": "1f714eb4102ac8bf5d17ce299c6c886af530a5cd367fc1a8bbda3df2d2105924",
     "desktop-aligned.jpg": "8b50bdf4c89cf1cd5125da4cb130044a84afa88f825bcaf471e65f8bc29eb6b1",
-    "phone-home.jpg": "2c47c28222ed26a99c797eec18edee17ebe238e19e51181e21c2d60f8ebbf5d5",
-    "phone-dispatched.jpg": "78a4d684f858392ce280109e6d94e4cb870ba349dda35b0b6af2e6ca11126e21",
+    "phone-home.jpg": "2672821545926452242555dc61a381675d5f7ab544a1bac684a8f862beaed299",
+    "phone-dispatched.jpg": "119a7633686249db54a7757d2f6b511cfdfa1d9c12ab2c510911584042132377",
     "phone-offset.jpg": "55605ddbd14d67f70ce21100d15544f7aa2e70e916fb6faf2d9ed05a1a9fe1b5",
     "phone-aligned.jpg": "283cb1e53e4446eb80333e5dcacd3a755cf516e882708f17c2d372ba19564d41",
-    "narrow-home.jpg": "d459c13db3d6fdb14cb181a2619e3e2f4d80850b10560d6a49494afa093b7db8",
-    "narrow-dispatched.jpg": "7b85e0438ad7f29af08393f087b48c8db5c40cf97b71f5bea79ec8898df7e65f",
+    "narrow-home.jpg": "143a3195d964946fddc768a6fd04a465b0ef9ad3781c13fc8519ad8a824b0db5",
+    "narrow-dispatched.jpg": "33ca21806edb89dd917034bcff285b3aa74fa978e2f75b1a6432e35c78c430a6",
     "narrow-offset.jpg": "0d15a18fb2afbc0b7d364cc9529c88c76bdc83f6f8ef02e7eef2c0810e632d59",
-    "narrow-aligned.jpg": "cd33a6c2aede3f6c0ca9f374831ee72f17a8d624d5ca6080626522a43cde375c",
+    "narrow-aligned.jpg": "6f56fb657405060fdb9c7a59bf2f13c7aabde1299fcd81d4d0718f9bee38e9d0",
     "desktop-motion.jpg": "46fce91033ed7fd9bc799e3b01e6f4c4605e6d5a09e39ff46321288756ba94f0",
-    "phone-motion.jpg": "db35652de620c83870b6e95151086a3841eef250269a387dd1c9b28090513c97"
+    "phone-motion.jpg": "68eac7dfe6911f9603091e5a49e6a40a73701fd6a2e00fd2b89995e4f40922ce"
   },
   "browser": "Chrome/158.0.8127.108",
-  "driving_application_sha256": "2b63eef9ee6d8678e41b0324f681c47729ab82cd38f3e8a4be782be3b9e8f636",
+  "driving_application_sha256": "909e41d697aaca03c5797c89f3144f4fe232cb4f7f3c2c7ccbd3ad128aa6ae11",
   "drive_bundle_sha256": "17732cfc30673260fc2949e54122215bd1f97a697af8788e3fc847e2c935b760",
   "environment_sha256": "c0581e7841996cfa6031ec868378de61407327620101cb2e9a0d06b4e23b62a2",
   "manifest_landing_sha256": "8d459f2446f4c525fe1361aaf5fc187cc269a9f6dc14ffb18371c796fbba4d7f",
@@ -682,18 +682,18 @@
     "edge_script_bytes": 0
   },
   "tour_bookmark": {
-    "destination": "/loadwise-rover/submission/Fleet-Orders.html",
+    "destination": "/submission/Fleet-Orders.html",
     "displayed_map_query": "?drive=curves",
     "visible": true,
     "request": "?tour=1",
     "requested_map_query": "?tour=1&drive=curves",
     "optional_requests": []
   },
-  "showroom_url": "/loadwise-rover/showroom.html#shipping",
+  "showroom_url": "/showroom.html#shipping",
   "film": {
     "file": "submission/Paired-Pickup.mp4",
     "duration_s": 20,
-    "played_s": 0.179,
+    "played_s": 0.1292,
     "paused": true,
     "controls": true,
     "plays_inline": true,
@@ -739,7 +739,7 @@
             "presented_media_s": 16.72,
             "video_time_s": 16.724799,
             "video_paused": true,
-            "video_source": "http://127.0.0.1:50725/494554f5-1b08-435a-9d6b-11a980df3744",
+            "video_source": "http://127.0.0.1:63955/dfd145f5-9396-44ab-a83a-a33d02efe5dc",
             "poster_ready": true,
             "chart_sha256": [
               "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
@@ -773,7 +773,7 @@
             "presented_media_s": 17.92,
             "video_time_s": 17.9248,
             "video_paused": true,
-            "video_source": "http://127.0.0.1:50725/494554f5-1b08-435a-9d6b-11a980df3744",
+            "video_source": "http://127.0.0.1:63955/dfd145f5-9396-44ab-a83a-a33d02efe5dc",
             "poster_ready": true,
             "chart_sha256": [
               "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
@@ -807,7 +807,7 @@
             "presented_media_s": 19.72,
             "video_time_s": 19.7248,
             "video_paused": true,
-            "video_source": "http://127.0.0.1:50725/494554f5-1b08-435a-9d6b-11a980df3744",
+            "video_source": "http://127.0.0.1:63955/dfd145f5-9396-44ab-a83a-a33d02efe5dc",
             "poster_ready": true,
             "chart_sha256": [
               "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
@@ -841,7 +841,7 @@
             "presented_media_s": 33.36,
             "video_time_s": 33.3648,
             "video_paused": true,
-            "video_source": "http://127.0.0.1:50725/494554f5-1b08-435a-9d6b-11a980df3744",
+            "video_source": "http://127.0.0.1:63955/dfd145f5-9396-44ab-a83a-a33d02efe5dc",
             "poster_ready": true,
             "chart_sha256": [
               "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
@@ -910,9 +910,9 @@
           "height": 117,
           "overflow": false,
           "presented_media_s": 19.84,
-          "video_time_s": 19.8742,
+          "video_time_s": 19.8814,
           "video_paused": false,
-          "video_source": "http://127.0.0.1:50725/494554f5-1b08-435a-9d6b-11a980df3744",
+          "video_source": "http://127.0.0.1:63955/dfd145f5-9396-44ab-a83a-a33d02efe5dc",
           "poster_ready": true,
           "chart_sha256": [
             "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
@@ -944,9 +944,9 @@
           "height": 117,
           "overflow": false,
           "presented_media_s": 19.84,
-          "video_time_s": 19.8781,
+          "video_time_s": 19.8857,
           "video_paused": true,
-          "video_source": "http://127.0.0.1:50725/494554f5-1b08-435a-9d6b-11a980df3744",
+          "video_source": "http://127.0.0.1:63955/dfd145f5-9396-44ab-a83a-a33d02efe5dc",
           "poster_ready": true,
           "chart_sha256": [
             "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
@@ -1507,7 +1507,7 @@
             ]
           ],
           "dropped": 0,
-          "displayed": 79
+          "displayed": 78
         },
         "seek_input_frame": 833,
         "scrubbed": {
@@ -1533,7 +1533,7 @@
           "presented_media_s": 33.32,
           "video_time_s": 33.3248,
           "video_paused": true,
-          "video_source": "http://127.0.0.1:50725/494554f5-1b08-435a-9d6b-11a980df3744",
+          "video_source": "http://127.0.0.1:63955/dfd145f5-9396-44ab-a83a-a33d02efe5dc",
           "poster_ready": true,
           "chart_sha256": [
             "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
@@ -1590,7 +1590,7 @@
             "presented_media_s": 16.72,
             "video_time_s": 16.724799,
             "video_paused": true,
-            "video_source": "http://127.0.0.1:50725/a20a2b51-a1bf-4e0a-85f1-3cbd5731a1dd",
+            "video_source": "http://127.0.0.1:63955/cb824697-d2d0-4508-89c1-feb7b66a5f7f",
             "poster_ready": true,
             "chart_sha256": [
               "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
@@ -1624,7 +1624,7 @@
             "presented_media_s": 17.92,
             "video_time_s": 17.9248,
             "video_paused": true,
-            "video_source": "http://127.0.0.1:50725/a20a2b51-a1bf-4e0a-85f1-3cbd5731a1dd",
+            "video_source": "http://127.0.0.1:63955/cb824697-d2d0-4508-89c1-feb7b66a5f7f",
             "poster_ready": true,
             "chart_sha256": [
               "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
@@ -1658,7 +1658,7 @@
             "presented_media_s": 19.72,
             "video_time_s": 19.7248,
             "video_paused": true,
-            "video_source": "http://127.0.0.1:50725/a20a2b51-a1bf-4e0a-85f1-3cbd5731a1dd",
+            "video_source": "http://127.0.0.1:63955/cb824697-d2d0-4508-89c1-feb7b66a5f7f",
             "poster_ready": true,
             "chart_sha256": [
               "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
@@ -1692,7 +1692,7 @@
             "presented_media_s": 33.36,
             "video_time_s": 33.3648,
             "video_paused": true,
-            "video_source": "http://127.0.0.1:50725/a20a2b51-a1bf-4e0a-85f1-3cbd5731a1dd",
+            "video_source": "http://127.0.0.1:63955/cb824697-d2d0-4508-89c1-feb7b66a5f7f",
             "poster_ready": true,
             "chart_sha256": [
               "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
@@ -1761,9 +1761,9 @@
           "height": 84.390625,
           "overflow": false,
           "presented_media_s": 19.84,
-          "video_time_s": 19.8669,
+          "video_time_s": 19.8745,
           "video_paused": false,
-          "video_source": "http://127.0.0.1:50725/a20a2b51-a1bf-4e0a-85f1-3cbd5731a1dd",
+          "video_source": "http://127.0.0.1:63955/cb824697-d2d0-4508-89c1-feb7b66a5f7f",
           "poster_ready": true,
           "chart_sha256": [
             "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
@@ -1795,9 +1795,9 @@
           "height": 84.390625,
           "overflow": false,
           "presented_media_s": 19.84,
-          "video_time_s": 19.8769,
+          "video_time_s": 19.8871,
           "video_paused": true,
-          "video_source": "http://127.0.0.1:50725/a20a2b51-a1bf-4e0a-85f1-3cbd5731a1dd",
+          "video_source": "http://127.0.0.1:63955/cb824697-d2d0-4508-89c1-feb7b66a5f7f",
           "poster_ready": true,
           "chart_sha256": [
             "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
@@ -2358,7 +2358,7 @@
             ]
           ],
           "dropped": 0,
-          "displayed": 79
+          "displayed": 78
         },
         "seek_input_frame": 422,
         "scrubbed": {
@@ -2384,7 +2384,7 @@
           "presented_media_s": 16.88,
           "video_time_s": 16.8848,
           "video_paused": true,
-          "video_source": "http://127.0.0.1:50725/a20a2b51-a1bf-4e0a-85f1-3cbd5731a1dd",
+          "video_source": "http://127.0.0.1:63955/cb824697-d2d0-4508-89c1-feb7b66a5f7f",
           "poster_ready": true,
           "chart_sha256": [
             "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
@@ -2411,7 +2411,7 @@
         "returned": true
       }
     },
-    "manifest_sha256": "ce1f054529018f77c9c3950fc06121accf8e2071e112cf5760d7fd37b2ee551d",
+    "manifest_sha256": "8bc91053f2157d2c169415a7f68f7dc90bf2997ea5b7556448cc679f88c9a183",
     "served": {
       "index.html": {
         "bytes": 8755,
