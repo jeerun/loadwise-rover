@@ -92,6 +92,39 @@ test("API idioms retain ordinal forklift assignments and all map constraints",as
   assert.equal(env.calls.length,1);
 });
 
+test("both deployed map origins can preview while other origins fail before inference",async t=>{
+  const env=mock(t);
+  const {vars}=JSON.parse(readFileSync(new URL("./wrangler.jsonc",import.meta.url)));
+  const domain="https://loadwiserover.com";
+  await failure(request(body(),{Origin:domain}),env,403);
+  Object.assign(env,vars);
+  const preflight=Origin=>worker.fetch(new Request(url,{method:"OPTIONS",headers:{
+    Origin, "Access-Control-Request-Method":"POST", "Access-Control-Request-Headers":"content-type, authorization"
+  }}),env);
+  for (const Origin of [origin,domain]) {
+    const response=await preflight(Origin);
+    assert.equal(response.status,204);
+    assert.equal(response.headers.get("Access-Control-Allow-Origin"),Origin);
+    assert.equal(response.headers.get("Vary"),"Origin");
+    for (const req of [request(body(),{Origin}),request(personalBody(),{Origin,Authorization:"Bearer "+visitorKey})]) {
+      const draft=await worker.fetch(req,env);
+      assert.equal(draft.headers.get("Access-Control-Allow-Origin"),Origin);
+      assert.deepEqual(await draft.json(),{ok:true,legs});
+    }
+  }
+  for (const Origin of ["null","http://loadwiserover.com","https://www.loadwiserover.com",domain+":8443",
+    domain+".example.test",domain+"/",domain+"@example.test"]) {
+    const refused=await preflight(Origin);
+    assert.equal(refused.status,403);
+    assert.equal(refused.headers.has("Access-Control-Allow-Origin"),false);
+    await failure(request(body(),{Origin}),env,403);
+  }
+  env.ALLOWED_CUSTOM_ORIGIN="";
+  assert.equal((await preflight(domain)).status,403);
+  assert.equal((await preflight(origin)).status,204);
+  assert.equal(env.calls.length,4);
+});
+
 test("only the map origin, POST and the two supported CORS headers pass preflight",async t=>{
   const env=mock(t);
   const forbidden=await failure(request(body(),{Origin:origin + ".example.test"}),env,403);

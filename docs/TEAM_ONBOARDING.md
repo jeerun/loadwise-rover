@@ -1,5 +1,26 @@
 # Join the LoadWise Rover team
 
+## Publish the judge domain
+
+The [factory map](https://loadwiserover.com/) is a snapshot of the public judge stage. GitHub Actions publishes [Pages](https://jeerun.github.io/loadwise-rover/) independently. Keep the Pages URL for the existing film QR. Do not configure a Pages CNAME. Browser sessions and local preferences are specific to each origin.
+
+From a clean checkout of the intended Pages revision, run the following with Python 3.12+, Node 22+ and Wrangler 4. Use an empty staging directory. Stop on any failure, especially a mismatch with the public Pages release. Check that the two custom domains belong to `loadwise-map` in the team's Cloudflare account before deploying.
+
+```sh
+node --test dispatch_api/worker.test.mjs map_site/worker.test.mjs
+python -m scripts.stage_judge_site --out build/loadwise-map/site
+python -m scripts.stage_judge_site --out build/loadwise-map/site --check
+python -m scripts.verify_pages_site --dist build/loadwise-map/site
+python -m scripts.verify_pages_site https://jeerun.github.io/loadwise-rover/ --dist build/loadwise-map/site --receipt build/loadwise-map/pages.json
+wrangler deploy --config map_site/wrangler.jsonc --keep-vars
+python -m scripts.verify_pages_site https://loadwiserover.com/ --dist build/loadwise-map/site --receipt build/loadwise-map/production.json
+node map_site/check.mjs
+```
+
+The Worker serves only the public stage. It redirects HTTP and www to the apex, preserves explicit file paths and streams single MP4 ranges. HTML uses `no-transform` to keep the manifest valid. The last command compares three ranges per movie and checks both browser origins using preflights and empty drafts. It never submits a valid AI request. Run the Worker tests locally before publication. The host CI jobs cover different checks.
+
+The [dispatch Worker](../dispatch_api/README.md) has its own deployment and credentials. Redeploy it only for an API or origin change. Keep its secret off the map Worker. If the public verification fails, use Pages and roll back the affected Worker to its previous verified version. Keep the two deployment IDs separate.
+
 ## Reproduce the Shift F stop
 
 Run these commands from the repository root with Python 3.12 or later. Open `build/traffic-stop/Traffic-Stop.html` directly for an offline demonstration. The HTML contains its images, sampled positions, native replies and trace download. The publication step creates the same file under `submission/` in the staged site.

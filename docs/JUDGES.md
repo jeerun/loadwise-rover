@@ -4,7 +4,7 @@ LoadWise is a factory controller for QNX 8.0. One page, the factory control room
 
 ## Stop one truck. Can the other keep moving?
 
-On the [desktop map](https://jeerun.github.io/loadwise-rover/), choose **AI dispatch → Two pallets → Preview on map**. Check both endpoints before selecting **Confirm 2 orders**. The default Local AI works without an account. Forklift 01 heads to Shipping F and Forklift 02 heads to Packing D.
+On the [factory map](https://loadwiserover.com/) or its [Pages backup](https://jeerun.github.io/loadwise-rover/), choose **AI dispatch → Two pallets → Preview on map**. Check both endpoints before selecting **Confirm 2 orders**. The default Local AI works without an account. Forklift 01 heads to Shipping F and Forklift 02 heads to Packing D.
 
 1. Close the draft, expand the map and open Forklift 01's camera. Stop it as both vehicles start moving. If it blocks the future approach to Packing D, Forklift 02 brakes and waits. Resume 01 to free the route.
 2. Repeat from a fresh page. Let 01 clear that approach and turn towards Shipping F before stopping it. Forklift 02 can continue. Check the two camera tiles on the map.
