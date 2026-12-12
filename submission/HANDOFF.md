@@ -1,6 +1,6 @@
 # Submission handoff
 
-**Current submission kit.** Use the English **Rack Dispatch** judge cut (2:16) for the public YouTube upload. Enter its public URL in Devpost alongside the repository link. Reviewers can open the online factory map directly or start the guided tour. [Judge cut](LoadWise-Rack-Dispatch.mp4) · [Captions](LoadWise-Rack-Dispatch.srt) · [Factory map](https://jeerun.github.io/loadwise-rover/) · [Take the tour](https://jeerun.github.io/loadwise-rover/?tour=1)
+**Submission candidate.** The team’s separate release package contains **Factory Dispatch** (2:12) and its matching English captions. After the owner approves publication, upload that cut to public YouTube and add its URL to Devpost alongside the repository and [factory map](https://jeerun.github.io/loadwise-rover/). The repository retains the earlier [Rack Dispatch (2:16)](LoadWise-Rack-Dispatch.mp4) and [its captions](LoadWise-Rack-Dispatch.srt) for offline review. [Take the tour](https://jeerun.github.io/loadwise-rover/?tour=1)
 
 ## Supporting factory demonstrations
 
