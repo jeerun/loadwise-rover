@@ -122,8 +122,10 @@ await withBrowser(python, chrome, async ({cdp, evaluate, origin, info, exception
     const sampleKey = "sk-proj-" + "example".repeat(5);
     const personalPosts = [];
     const fixtureErrors = [];
+    let intercepted = 0;
     await cdp("Fetch.enable",{patterns:[{urlPattern:personalEndpoint,requestStage:"Request"}]});
     const removeFixture = onEvent("Fetch.requestPaused",async ({requestId,request})=>{
+      intercepted++;
       try {
         const headers = new Headers(request.headers);
         const preflight = request.method === "OPTIONS";
@@ -149,19 +151,45 @@ await withBrowser(python, chrome, async ({cdp, evaluate, origin, info, exception
       }
     });
     try {
-      await evaluate(`(()=>{let m=document.querySelector('meta[name=loadwise-dispatch-api]');if(!m){m=document.createElement('meta');m.name='loadwise-dispatch-api';document.head.append(m)}m.content=${JSON.stringify(personalEndpoint)}})()`);
+      await evaluate(`(()=>{
+        document.querySelector('meta[name=loadwise-dispatch-api]')?.remove();
+        const meta = document.createElement('meta');
+        meta.name = 'loadwise-dispatch-api';
+        meta.content = ${JSON.stringify(personalEndpoint)};
+        meta.dataset.funding = 'personal-only';
+        document.head.append(meta);
+      })()`);
       await click("dispatchOpen");
       await until(()=>evaluate("document.activeElement.id==='dispatchRequest'"),"Open optional key controls");
       assert.equal(await evaluate("dispatchSettings.open"),false);
+      await enter(sentence);
+      await click("dispatchPreview");
+      assert.equal((await rows()).length,2,"Local AI still previews both deliveries on personal-only deployments");
       await click("dispatchSettingsToggle");
       await click("dispatchModeApi"); await enter(sentence);
       assert.equal(await evaluate("dispatchUseKey.checked"),false);
+      assert.ok(await evaluate("dispatchKeyEntry.hidden && dispatchKeyField.disabled"));
+      assert.match(await evaluate("dispatchModeNote.textContent"), /key/i);
+      async function verifyBlockedPreview(reason) {
+        assert.equal(await evaluate("dispatchPreview.disabled"),true,reason);
+        await evaluate("dispatchRequest.focus()");
+        for (const type of ["keyDown","keyUp"]) {
+          await cdp("Input.dispatchKeyEvent",{type,key:"Enter",code:"Enter",windowsVirtualKeyCode:13});
+        }
+        assert.equal(await evaluate("dispatchStatus.dataset.state"),"error",reason);
+        assert.equal(await evaluate("dispatchComposeForm.hasAttribute('aria-busy')"),false);
+        assert.deepEqual(await rows(),[]);
+        assert.deepEqual(await history(),[]);
+        assert.equal(intercepted,0,"Blocked preview never issues an HTTP request or CORS preflight");
+      }
+      await verifyBlockedPreview("Pressing Enter cannot bypass the personal-key opt-in");
       await click("dispatchUseKey");
       assert.equal(await evaluate("dispatchKeyField.type"),"password");
       assert.equal(await evaluate("dispatchKeyNote.textContent.includes('dispatch-fixture.invalid')"),true);
       await evaluate("dispatchKeyField.scrollIntoView({block:'center',behavior:'instant'})");
       const {data} = await cdp("Page.captureScreenshot",{format:"jpeg",quality:88});
       await writeFile(join(output,"personal-key-option.jpg"),Buffer.from(data,"base64"));
+      await verifyBlockedPreview("An empty personal key cannot preview using the team account");
       const typeKey = async () => {
         await evaluate("dispatchKeyField.focus()");
         await cdp("Input.insertText",{text:sampleKey});
@@ -188,7 +216,8 @@ await withBrowser(python, chrome, async ({cdp, evaluate, origin, info, exception
       await click("dispatchConfirm");
       assert.equal((await history()).length,2);
       assert.equal(personalPosts.length,1,"Map confirmation does not run another inference");
-      receipt.personalKey = {transport:"HTTPS intercepted in Chrome using a dummy credential",previews:1,confirmedOrders:2};
+      receipt.personalKey = {funding:"personal-only",blockedRequestsBeforeKey:0,
+        transport:"HTTPS intercepted in Chrome using a dummy credential",previews:1,confirmedOrders:2};
     } finally {
       removeFixture();
       await cdp("Fetch.disable");

@@ -4,8 +4,9 @@
   const fail = message => ({ok:false, message});
   const loopback = host => ["localhost", "127.0.0.1", "[::1]"].includes(host);
   const taskByKind = {forklift:"loaded-pallet", carrier:"parts-case", scout:"scout-visit"};
+  const deployment = () => document.querySelector('meta[name="loadwise-dispatch-api"]');
   const endpoint = () => {
-    const value = document.querySelector('meta[name="loadwise-dispatch-api"]')?.content?.trim();
+    const value = deployment()?.content?.trim();
     if (!value) return null;
     try {
       const url = new URL(value);
@@ -18,8 +19,13 @@
   function configuration(url = endpoint()) {
     const target = url ? new URL(url) : null;
     const trustedPage = location.protocol === "https:" || loopback(location.hostname);
-    return {available:Boolean(target), personalAvailable:Boolean(trustedPage && target?.protocol === "https:" &&
-      target.pathname === "/interpret"), origin:target?.origin || ""};
+    const personalAvailable = Boolean(trustedPage && target?.protocol === "https:" && target.pathname === "/interpret");
+    const config = {available:Boolean(target), personalAvailable, origin:target?.origin || ""};
+    if (target && deployment()?.dataset?.funding === "personal-only") {
+      config.personalRequired = true;
+      config.available = personalAvailable;
+    }
+    return config;
   }
 
   // Preserve every named slot, quantity and condition. Only rewrite known dispatch idioms.
@@ -102,8 +108,10 @@
     if (!url) return fail("API mode has no configured endpoint. Use on-device mode.");
     const {signal,personalKey} = options;
     const personal = Object.hasOwn(options,"personalKey");
+    const config = configuration(url);
+    if (config.personalRequired && !personal) return fail("Select Use my API key or switch to Local AI.");
     if (personal) {
-      if (!configuration(url).personalAvailable) return fail("A trusted interpretation endpoint is required for your key.");
+      if (!config.personalAvailable) return fail("A trusted interpretation endpoint is required for your key.");
       if (typeof personalKey !== "string" || personalKey.length < 16 || personalKey.length > 512 ||
           !/^[A-Za-z0-9._~+\/-]+=*$/.test(personalKey) || /\s/.test(personalKey)) {
         return fail("Enter a valid API key for this preview or select another mode.");

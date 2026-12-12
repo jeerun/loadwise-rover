@@ -19,10 +19,10 @@ const catalogue = {
 const api = globalThis.LoadWiseDispatchAPI;
 const pair = ["shipping","packing"].map(destination => ({vehicle:null,task:"loaded-pallet",destination}));
 const sentence = "Send two pallets, one to Shipping F and one to Packing D";
-let endpoint = "", pageHost = "127.0.0.1", pageProtocol = "http:", received = [], response;
+let endpoint = "", funding, pageHost = "127.0.0.1", pageProtocol = "http:", received = [], response;
 globalThis.document = {querySelector: selector => {
   assert.equal(selector, 'meta[name="loadwise-dispatch-api"]');
-  return endpoint ? {content:endpoint} : null;
+  return endpoint ? {content:endpoint,dataset:{funding}} : null;
 }};
 globalThis.location = {get hostname() { return pageHost; },get protocol() { return pageProtocol; }};
 const server = http.createServer(async (req, res) => {
@@ -111,6 +111,16 @@ try {
     assert.deepEqual(await parse(),{ok:true,legs:pair});
     assert.equal(calls.at(-1).headers.has("Authorization"),false,"team preview cannot inherit the last key");
     assert.equal(calls.at(-1).payload.credential,undefined);
+    funding = "personal-only";
+    assert.equal(api.configuration().personalRequired,true);
+    const beforePersonal = calls.length;
+    assert.match(await rejectsDraft(), /key/i);
+    await rejectsDraft(sentence,{personalKey:""});
+    assert.equal(calls.length,beforePersonal,"personal-only calls without a key never reach the Worker");
+    assert.deepEqual(await parse(sentence,{personalKey:dummy}),{ok:true,legs:pair});
+    assert.equal(calls.length,beforePersonal + 1);
+    assert.equal(calls.at(-1).payload.credential,"personal");
+    funding = undefined;
     const count = calls.length;
     await rejectsDraft(sentence + " " + dummy,{personalKey:dummy});
     for (const key of [undefined, null, "", "short", dummy + "\n", dummy + " secret", "k".repeat(513), "ab=c" + dummy]) {

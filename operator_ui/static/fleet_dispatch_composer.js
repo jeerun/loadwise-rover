@@ -57,6 +57,7 @@
     const useKey = byId("dispatchUseKey"), key = byId("dispatchKeyField");
     const settings = byId("dispatchSettings"), settingsToggle = byId("dispatchSettingsToggle");
     const offline = "OpenAI API is not connected for this site. Use Local AI.";
+    const personalHint = "To preview with OpenAI, select Use my API key. Local AI works without a key.";
     let draft = null;
     let pending = null;
     const marked = new Set();
@@ -81,9 +82,11 @@
       byId("dispatchKeyNote").textContent = useKey.checked
         ? `Preview sends your key to the team service at ${api.origin}, which forwards it to OpenAI. Any charges apply to your OpenAI account.` : "";
       byId("dispatchModeNote").textContent = !apiMode.checked ? "Runs in this browser without installation or sign-in."
-        : available ? "Preview sends this request and the fleet options to the team’s OpenAI service." : offline;
+        : !available ? offline : api.personalRequired && !useKey.checked ? personalHint
+        : "Preview sends this request and the fleet options to the team’s OpenAI service.";
       settingsToggle.textContent = apiMode.checked && !settings.open ? (available ? "AI settings · OpenAI API" : "AI settings · API offline") : "AI settings";
-      preview.disabled = !available || Boolean(pending) || (useKey.checked && !key.value);
+      preview.disabled = !available || Boolean(pending) || (api?.personalRequired && !useKey.checked)
+        || (useKey.checked && !key.value);
       return available;
     }
     function stopRequest() {
@@ -224,6 +227,12 @@
       let keyForPreview = personal ? key.value : undefined;
       key.value = "";
       if (!updateMode()) return say(offline, "error");
+      if (apiMode.checked && !personal && window.LoadWiseDispatchAPI.configuration().personalRequired) {
+        say(personalHint, "error");
+        settings.open = true;
+        useKey.focus();
+        return;
+      }
       if (personal && (!useKey.checked || !keyForPreview)) {
         say(useKey.checked ? "Enter your OpenAI API key for this preview." : "Personal-key access changed. Review the selected service before retrying.", "error");
         if (useKey.checked) key.focus();

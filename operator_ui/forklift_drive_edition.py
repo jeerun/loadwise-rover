@@ -23,7 +23,10 @@ FLOOR_STYLE = "submission/packing-floor.css"
 
 
 def dispatch_endpoint_meta(config):
-    """Publish only the team's endpoint URL. Provider credentials stay on the server."""
+    """Expose the public route and which payment options that deployment offers."""
+    funding = config.get("funding", "team-or-personal")
+    if funding not in ("team-or-personal", "personal-only"):
+        raise ValueError("Unknown dispatch funding option")
     endpoint = config["endpoint"]
     if endpoint is None:
         return ""
@@ -33,7 +36,10 @@ def dispatch_endpoint_meta(config):
     if (url.scheme != "https" or not url.hostname or url.username is not None
             or url.password is not None or url.query or url.fragment or not url.path.strip("/")):
         raise ValueError("Use the public HTTPS interpretation route without credentials, query or fragment")
-    return '<meta name="loadwise-dispatch-api" content="' + escape(endpoint, quote=True) + '">'
+    if funding == "personal-only" and url.path != "/interpret":
+        raise ValueError("Personal keys require the HTTPS /interpret route")
+    funding_attr = ' data-funding="personal-only"' if funding == "personal-only" else ""
+    return '<meta name="loadwise-dispatch-api" content="' + escape(endpoint, quote=True) + '"' + funding_attr + '>'
 
 
 def map_camera_assets(files):
