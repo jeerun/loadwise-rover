@@ -10,6 +10,24 @@ The trials ran independently. The Isaac image, the browser's 3D reconstruction a
 
 The online comparison adds a 3D view to the [offline pickup study](../submission/Twin-Mobile-Pick.html?case=offset). The offline file includes the still, measured plan, lift graph and native reply. `node operator_ui/check_pickup_shortcut.mjs` verifies the web controls against the two trials. [Reproduction steps](TEAM_ONBOARDING.md#reproduce-the-two-truck-comparison)
 
+## Who stops CV2?
+
+[Open the registered shift at the incident](https://jeerun.github.io/loadwise-rover/submission/Factory-Control.html#incident). CV2 is the only vehicle moving when the host sends the request to terminate the guest traffic manager. Watch the speed after its last permission expires. Can a new QNX command explain the first drop?
+
+![CV2 slows between the expiry of GO and the next HOLD reply, then stops at 26.10 s](../results/lwfc/web/cv2-stop.svg)
+
+| Host time | Latest event or reply | Recorded CV2 speed |
+| --- | --- | --- |
+| 25.10 s | GO #2002 has about 203 ms left | 1.15 m/s |
+| 25.40 s | GO #2002 has expired. The host has no fresh reply. | 0.95 m/s |
+| 25.80 s | HOLD #2058 arrived at 25.703 s | 0.25 m/s |
+| 26.10 s | First sample with all five vehicles at rest | 0.00 m/s |
+| 26.40 s | GO #2106 arrived at 26.302 s | 0.05 m/s |
+
+The **host** began braking before HOLD arrived. Its 100 ms observations put the first stationary sample 1.088 s after the request. The **QNX supervisor** measured 585 ms from process death to replacement readiness on the guest clock. The replacement read 2,539 journal entries. The fleet finished all four orders after the restart. These times describe one recorded VM and host-model run.
+
+Run `python -m runtime.lwfc.inspect_stop --check` to verify the figure, print the three wire replies and match the latest received command to each of the 21 observations. [Raw run](../results/lwfc/shift-f-traffic-kill-20261201t130124z/) · [All registered outcomes, including the failed check](../results/lwfc/README.md)
+
 ## Five-minute path
 
 For a 30-second look at native route authority, open the QNX proof page and choose **When does QNX hold a route?** Compare the two recorded input ages for Dispatch E to Shipping F. Look for how many waypoints the guest sends back in each reply. [Open the comparison](../submission/Shift-Review.html?view=route-check)

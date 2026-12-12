@@ -22,6 +22,10 @@ In a [registered fault test](results/lwfc/shift-f-traffic-kill-20261201t130124z/
 
 Forklifts and carriers share aisles, doors and lifts. A delayed command can outlast the conditions that made it valid. In the registered factory study, QNX issues short-lived permissions called **leases**. The host independently enforces expiry, even when the process that issued a lease can no longer respond.
 
+![During the traffic fault, simulated CV2 slows while its permission has expired and comes to rest at 26.10 s](results/lwfc/web/cv2-stop.svg)
+
+At **25.40 s** CV2 was already slowing. Its next QNX command reached the host at **25.703 s**. [Inspect the commands and check the graph](docs/JUDGES.md#who-stops-cv2) · [Replay the incident](https://jeerun.github.io/loadwise-rover/submission/Factory-Control.html#incident)
+
 In a [separate Gazebo lift test](results/endurance-v2/twin-forklift/README.md), we moved one 33 kg pallet sideways by 720 mm before the lift. QNX withheld permission to lift it in all 1,100 decisions. That pallet stayed on the floor while the other forklift raised its load to a mean clearance of **428 mm**.
 
 ## How QNX is used
