@@ -2,11 +2,15 @@
 
 LoadWise is a factory controller for QNX 8.0. One page, the factory control room, puts the whole floor on one screen: five vehicles, the rack, the conveyor, the freight rail and the shipping door. Every route it plays is a recorded decision of a native QNX 8.0 process. Vehicle motion and scheduling run in your browser. The physical outcomes come from recorded Gazebo/DART or host-model trials. [Open the control room offline](../submission/Fleet-Orders.html) · [Open the QNX proof](../submission/QNX-Coverage.html) · [Replay the registered QNX shift](../submission/Factory-Control.html#incident)
 
-## Five-minute path
+## Web pickup comparison
 
 Start on the [factory map](https://jeerun.github.io/loadwise-rover/). Select **Off-center pallet** in the header for a [two-truck test](https://jeerun.github.io/loadwise-rover/?pickup=offset). Open **3D replay → Truck B** and switch between **B off center** and **Both aligned**. At 7.20 s, A carries its pallet in both trials. B receives `OFFSET_HOLD` with a 720 mm lateral error and `CARRY` when aligned. Expand **QNX reply #720**. Select **Play from start** on the Isaac still to watch the pickup, or select **Factory map** to resume operating the floor.
 
 The trials ran independently. The Isaac image, the browser's 3D reconstruction and the measured 2D plan use the selected trial's evidence. The image has one fixed shutter time. Selecting the image returns to that instant. The map's interactive delivery orders run separately. [Audit the paired commands and contacts](../results/endurance-v2/twin-mobile-pick/README.md)
+
+The online comparison adds a 3D view to the [offline pickup study](../submission/Twin-Mobile-Pick.html?case=offset). The offline file includes the still, measured plan, lift graph and native reply. `node operator_ui/check_pickup_shortcut.mjs` verifies the web controls against the two trials. [Reproduction steps](TEAM_ONBOARDING.md#reproduce-the-two-truck-comparison)
+
+## Five-minute path
 
 For a 30-second look at native route authority, open the QNX proof page and choose **When does QNX hold a route?** Compare the two recorded input ages for Dispatch E to Shipping F. Look for how many waypoints the guest sends back in each reply. [Open the comparison](../submission/Shift-Review.html?view=route-check)
 

@@ -11,6 +11,13 @@ assert.ok(out, "Usage: <python> <chrome> <stage> <output directory> [public root
 const sha = bytes => createHash("sha256").update(bytes).digest("hex");
 const read = file => readFile(join(stage, file));
 const manifest = await read("manifest.json");
+// The offline walker checks the standalone pages. Verify the guide's online
+// steps against visible controls in the map and its same-origin dialog here.
+const guide = await readFile(new URL("../docs/JUDGES.md",import.meta.url),"utf8");
+const section = guide.split(/^## /m).find(s=>s.startsWith("Web pickup comparison"));
+assert.ok(section,"The judge guide needs a Web pickup comparison section");
+const expectedLabels = [...section.matchAll(/\*\*(.+?)\*\*/g)].flatMap(m=>m[1].split(" → "));
+assert.ok(expectedLabels.length>0,"No named controls in the web pickup comparison");
 const bytes = await read("submission/pickup-poses.bin");
 const data = gunzipSync(bytes), split = data.indexOf(10);
 const meta = JSON.parse(data.subarray(0, split));
@@ -196,6 +203,7 @@ await withBrowser(python,chrome,async ({origin,cdp,evaluate,onEvent,exceptions,i
     await wait("!!window.squareFleetInspection && !deliverySend.disabled && document.querySelector('#fleetPickupProof') && !document.querySelector('dialog[open]')","fleet map");
     await wait("(()=>{const e=document.querySelector('#fleetPickupProof'),r=e.getBoundingClientRect();return r.top>=0 && r.bottom<=innerHeight && r.right<=innerWidth && e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))})()","first screen shortcut");
     assert.deepEqual(requests,[],"No pickup assets before opening the shortcut");
+    const labels = [await evaluate("document.getElementById('fleetPickupProof').innerText")];
     assert.equal(await evaluate("document.documentElement.scrollWidth-document.documentElement.clientWidth"),0);
     if(!touch){
       const deployed = await evaluate("fetch('../manifest.json',{cache:'no-store'}).then(r=>r.text())");
@@ -213,6 +221,9 @@ await withBrowser(python,chrome,async ({origin,cdp,evaluate,onEvent,exceptions,i
     assert.equal(await evaluate("new URL(location.href).searchParams.get('pickup')"),"offset");
     assert.deepEqual([...requests].sort(),[...assets].sort());
     await shot(name+"-still",record,"still",null,"offset");
+    labels.push(await evaluate("document.querySelector('#fleetProofDialog>button').innerText"),
+      ...await evaluate(inStudy("Array.from(d.querySelectorAll('#watchPickup,#aligned,#offset,#pickupReply b,[data-pickup]'))"+
+        ".filter(e=>e.getClientRects().length).map(e=>e.innerText)")));
     await press("#watchPickup");
     await wait(inStudy("w.twinMobileInspection().playing && w.pickupSceneInspection()?.seq>5"),"play from first decision");
     await press("#play");
@@ -223,6 +234,12 @@ await withBrowser(python,chrome,async ({origin,cdp,evaluate,onEvent,exceptions,i
     await shot(name+"-pair",record,"3d","pair","offset");
     await choose("b");
     const b=await shot(name+"-b",record,"3d","b","offset");
+    labels.push(...await evaluate(inStudy("Array.from(d.querySelectorAll('[data-pickup]'))"+
+      ".filter(e=>e.getClientRects().length).map(e=>e.innerText)")));
+    const shown = labels.map(label=>label.replace(/\s+/g," ").toLowerCase());
+    assert.deepEqual(expectedLabels.filter(label=>!shown.some(text=>text.includes(label.toLowerCase()))),[],
+      "Controls missing from the "+name+" web pickup path");
+    record.guide_labels=expectedLabels;
     await press("#aligned");
     const matched=await shot(name+"-aligned",record,"3d","b","aligned");
     assert.equal(matched.t,b.t);
@@ -280,6 +297,31 @@ await withBrowser(python,chrome,async ({origin,cdp,evaluate,onEvent,exceptions,i
   await wait("!!window.squareFleetInspection && !deliverySend.disabled","direct link returns to usable map");
   assert.equal(await evaluate("new URL(location.href).searchParams.has('pickup')"),false);
   evidence.direct=true;
+  if(!live){
+    // Let the iframe finish loading while its actual journal is still pending.
+    // Even a hot WebGL cache must wait for the first verified command pair.
+    const gate=await cdp("Page.addScriptToEvaluateOnNewDocument",{source:`(()=>{
+      if(!location.pathname.endsWith("/Twin-Mobile-Pick.html"))return;
+      const decode=Response.prototype.json;
+      Response.prototype.json=async function(...args){
+        const payload=await decode.apply(this,args);
+        await new Promise(resolve=>window.releaseJournal=resolve);
+        return payload;
+      };
+    })()`});
+    await press("#fleetPickupProof",true);
+    await wait(inStudy("!!w.releaseJournal && !!d.querySelector('#pickupReply')"),"pending journal");
+    assert.equal(await evaluate(inStudy("!!d.querySelector('script[src$=\"pickup-scene.js\"]')")),false);
+    await cdp("Page.removeScriptToEvaluateOnNewDocument",{identifier:gate.identifier});
+    await evaluate(inStudy("w.releaseJournal()"));
+    await opened();
+    await wait(inStudy("d.querySelector('[data-pickup=\"3d\"]')?.innerText==='3D replay'"),"warm scene with late journal");
+    await choose("3d");
+    await wait(inStudy("w.pickupSceneInspection?.()?.seq===720"),"late journal matches shutter");
+    evidence.delayed_journal=await evaluate(inStudy("w.pickupSceneInspection().seq"));
+    await press("#fleetProofDialog>button",true);
+    await returned();
+  }
   // Force the actual renderer to outlive the child document. No motion,
   // WebGL output or QNX packet is mocked. Instrument this one local tab only.
   if(!live){

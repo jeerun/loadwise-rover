@@ -1,7 +1,7 @@
 {
   "schema": "loadwise-map-pickup/1",
   "source": "local HTTP",
-  "manifest_sha256": "093f25248afcc433e589cf092c5fc7e5ef4e5025f33cdffd2850a2b499478a90",
+  "manifest_sha256": "32360735c06f71b07f5153ed64b539330e018fe26e3fdd98cabe4dd8f3bcf35a",
   "motion_sha256": "c865f4ece61a3d5c935835de03eed1242283cd376243fa45ba3c6626feba9408",
   "motion_bytes": 37414,
   "runs": [
@@ -44,9 +44,9 @@
         {
           "view": "3d",
           "angle": "pair",
-          "seq": 13,
-          "t": 0.13,
-          "reply": "LWTM1 C twin-mobile-62a9b5eb41209fd4 13 CHECK 0 0 -0.66137982221597935 58.8399 OFFSET_HOLD -3.4479923030700822e-20 0 -0.66137982221597658 58.839900000000014"
+          "seq": 12,
+          "t": 0.12,
+          "reply": "LWTM1 C twin-mobile-62a9b5eb41209fd4 12 CHECK 0 0 -0.69032885941576294 58.8399 OFFSET_HOLD -3.4479923030700822e-20 0 -0.69032885941575939 58.8399"
         },
         {
           "view": "3d",
@@ -86,9 +86,9 @@
         {
           "view": "3d",
           "angle": "pair",
-          "seq": 403,
-          "t": 4.03,
-          "reply": "LWTM1 C twin-mobile-62a9b5eb41209fd4 403 LIFT 0.60999999999999999 0.042000000000000016 1.8325426234007718 482.42977841534815 OFFSET_HOLD -3.4479923030700822e-20 0 0.0025602556909679022 58.839899999999659"
+          "seq": 404,
+          "t": 4.04,
+          "reply": "LWTM1 C twin-mobile-62a9b5eb41209fd4 404 LIFT 0.60999999999999999 0.043500000000000018 1.7401580677066668 494.39667026899696 OFFSET_HOLD -3.4479923030700822e-20 0 0.0025602556909679022 58.839900000000625"
         },
         {
           "view": "3d",
@@ -118,6 +118,16 @@
           "t": 7.2,
           "reply": "LWTM1 C twin-mobile-62a9b5eb41209fd4 720 CARRY -0.20000000000000001 0.20000000000000001 -0.0001474348760795626 382.45936610136346 OFFSET_HOLD -3.4479923030700822e-20 0 -0.0044969417036757713 58.839900000000952"
         }
+      ],
+      "guide_labels": [
+        "Off-center pallet",
+        "3D replay",
+        "Truck B",
+        "B off center",
+        "Both aligned",
+        "QNX reply #720",
+        "Play from start",
+        "Factory map"
       ]
     },
     "phone": {
@@ -135,9 +145,9 @@
         {
           "view": "3d",
           "angle": "pair",
-          "seq": 22,
-          "t": 0.22,
-          "reply": "LWTM1 C twin-mobile-62a9b5eb41209fd4 22 CHECK 0 0 -0.3582914742145179 58.809187219957145 OFFSET_HOLD -3.4479923030700822e-20 0 -0.35829147421451685 58.809187219957138"
+          "seq": 24,
+          "t": 0.24,
+          "reply": "LWTM1 C twin-mobile-62a9b5eb41209fd4 24 CHECK 0 0 -0.31072313574102295 58.815806609693389 OFFSET_HOLD -3.4479923030700822e-20 0 -0.3107231357410225 58.815806609693396"
         },
         {
           "view": "3d",
@@ -177,9 +187,9 @@
         {
           "view": "3d",
           "angle": "pair",
-          "seq": 417,
-          "t": 4.17,
-          "reply": "LWTM1 C twin-mobile-62a9b5eb41209fd4 417 LIFT 0.60999999999999999 0.063000000000000028 0.84311129250403394 361.69797593026209 OFFSET_HOLD -3.4479923030700822e-20 0 -0.0057284038819020514 58.839900000082181"
+          "seq": 408,
+          "t": 4.08,
+          "reply": "LWTM1 C twin-mobile-62a9b5eb41209fd4 408 LIFT 0.60999999999999999 0.049500000000000023 1.428212027446232 458.37208412151517 OFFSET_HOLD -3.4479923030700822e-20 0 -0.0057284038819020514 58.839900000000057"
         },
         {
           "view": "3d",
@@ -209,6 +219,16 @@
           "t": 7.2,
           "reply": "LWTM1 C twin-mobile-62a9b5eb41209fd4 720 CARRY -0.20000000000000001 0.20000000000000001 -0.0001474348760795626 382.45936610136346 OFFSET_HOLD -3.4479923030700822e-20 0 -0.0044969417036757713 58.839900000000952"
         }
+      ],
+      "guide_labels": [
+        "Off-center pallet",
+        "3D replay",
+        "Truck B",
+        "B off center",
+        "Both aligned",
+        "QNX reply #720",
+        "Play from start",
+        "Factory map"
       ]
     },
     "narrow": {
@@ -226,9 +246,9 @@
         {
           "view": "3d",
           "angle": "pair",
-          "seq": 22,
-          "t": 0.22,
-          "reply": "LWTM1 C twin-mobile-62a9b5eb41209fd4 22 CHECK 0 0 -0.3582914742145179 58.809187219957145 OFFSET_HOLD -3.4479923030700822e-20 0 -0.35829147421451685 58.809187219957138"
+          "seq": 23,
+          "t": 0.23,
+          "reply": "LWTM1 C twin-mobile-62a9b5eb41209fd4 23 CHECK 0 0 -0.33880357312856113 58.812716721341666 OFFSET_HOLD -3.4479923030700822e-20 0 -0.33880357312856024 58.812716721341666"
         },
         {
           "view": "3d",
@@ -268,9 +288,9 @@
         {
           "view": "3d",
           "angle": "pair",
-          "seq": 407,
-          "t": 4.07,
-          "reply": "LWTM1 C twin-mobile-62a9b5eb41209fd4 407 LIFT 0.60999999999999999 0.048000000000000022 1.5030406541061443 473.19577318997466 OFFSET_HOLD -3.4479923030700822e-20 0 0.0025602556909679022 58.839899999999687"
+          "seq": 419,
+          "t": 4.19,
+          "reply": "LWTM1 C twin-mobile-62a9b5eb41209fd4 419 LIFT 0.60999999999999999 0.066000000000000031 0.7332638626814566 353.32730891038472 OFFSET_HOLD -3.4479923030700822e-20 0 -0.0057284038819020514 58.839899999987757"
         },
         {
           "view": "3d",
@@ -300,6 +320,16 @@
           "t": 7.2,
           "reply": "LWTM1 C twin-mobile-62a9b5eb41209fd4 720 CARRY -0.20000000000000001 0.20000000000000001 -0.0001474348760795626 382.45936610136346 OFFSET_HOLD -3.4479923030700822e-20 0 -0.0044969417036757713 58.839900000000952"
         }
+      ],
+      "guide_labels": [
+        "Off-center pallet",
+        "3D replay",
+        "Truck B",
+        "B off center",
+        "Both aligned",
+        "QNX reply #720",
+        "Play from start",
+        "Factory map"
       ]
     }
   },
@@ -309,22 +339,23 @@
   "browser": "Chrome/158.0.8127.108",
   "captures": {
     "desktop-still.jpg": "0cbe12230303222416a68d781b397730c385fe45bec323a5dfc6891d6ff9d506",
-    "desktop-pair.jpg": "87da83d98f2c7f28174807edca3ee7c18bcb378590e69a2c28348f191cf5e6eb",
-    "desktop-b.jpg": "bcff1754681526370e66f182c447f085f15c17bafb331f450c60d8e31e5123f0",
-    "desktop-aligned.jpg": "6f4666de5cfd91a0b8f8570ceb2e9fe05f432a3eef346a4bd11687e2641489b7",
-    "desktop-reply.jpg": "e02675fe5918be7f5bcb92b7bc180f22b8dc2e987527b0fb24ad6413c91767ac",
+    "desktop-pair.jpg": "f13e2cdbb70009be4fdcd09de95b1f3829a3ee587407a2613516fdc0b8d4ee93",
+    "desktop-b.jpg": "db76dbc1da39a2801721061ae023c73492d2fa7a597cc0f833121bf4c13e8673",
+    "desktop-aligned.jpg": "aded426b9af9f4bb2c8f8c2d1d7306b13afc6979ea8996c5ac4bf5560d13112e",
+    "desktop-reply.jpg": "7c8c8a761d9195b1321491657a9036e2042919db9408e81f8272236d029b9042",
     "phone-still.jpg": "d1efa7ecec98f936fdb6767081ac4c240c46b4809301a6136a866dc0f120b5fe",
-    "phone-pair.jpg": "d4f55c9500ab03648e141626afe1bb061a636b3ed63f32d17e7e42faf0b3caac",
-    "phone-b.jpg": "91e0c7a8afbe998952a0c70a00c31291be8a7d042a149c2eb63c5cb6f9099288",
-    "phone-aligned.jpg": "09ff75a5cf620fbf6c7bba2880c076b1872b73710be6a63e7b18b27a5ee50fd0",
-    "phone-reply.jpg": "1ab4385739b8bf12cc71ce884377f4ba82f729de9fc5e5a58dfa042d8f0366af",
+    "phone-pair.jpg": "e890665905b79377181196f8b639072afc7518532d715a0a94afbfbe31d76d7e",
+    "phone-b.jpg": "5f536e3f265fc86ae71802cbb50b62906f5fb403c1626bb7ab587e3ec4c48fcb",
+    "phone-aligned.jpg": "a5cf4ade6252de0623214806a17f4be40cec1c040d53b2b8f40472f3c32ad6d8",
+    "phone-reply.jpg": "6730a307ca9cf7f140c11482e5c9e48006904730ca9b7434f5a139f3944c5910",
     "narrow-still.jpg": "9733070603262a30b10111093fe2dda39ee7aa27d4ca32373b6e3bfecba40312",
-    "narrow-pair.jpg": "d8f3dec12272ef913fb25bfbea7fcc5259be77be3568c23311ccbc270fd0d255",
-    "narrow-b.jpg": "5bd77d12326699d4199a599802398721a742b08d75a03134c3d92c65b2521d8c",
-    "narrow-aligned.jpg": "24e3fa726294e7c04dd8e767739fa60afc1f0ca4bcc1501dea8837374a02d243",
-    "narrow-reply.jpg": "674c6392e6ffb6cede3212b8d3b60fca94d8a39c7e82e887b9261a221d8d30bb"
+    "narrow-pair.jpg": "e77e460427819cc7c315fd31dd43e0a64e68f34685cb79c62506283453efbce4",
+    "narrow-b.jpg": "034ca104c6f850e74d844a77c42e2fda431e1f50081b9a33d77a54a9f47ea50e",
+    "narrow-aligned.jpg": "d60a07f1287b97527cdebb008f1a2f5416087ca796ff7b20b8215ff6aa405604",
+    "narrow-reply.jpg": "6f1e566a0487569a33420c6132af805b7a24bf71493fc38d8253e4c5334c211c"
   },
   "direct": true,
+  "delayed_journal": 720,
   "forced_close": {
     "created": 3,
     "compiled": 3,

@@ -46,6 +46,8 @@ function presentPickupProof(doc, standalone) {
 
   // Use the native LWTM1 line verbatim. A five-field command per truck starts at
   // fields 4 and 9. Never leave a previous decision visible on a bad sample.
+  const motion = document.querySelector('meta[name="pickup-motion"]');
+  let requested = false;
   function refresh() {
     const sample = doc.defaultView.twinMobileInspection?.();
     const wire = get("recorded").textContent.split("\n", 2)[1] || "";
@@ -62,16 +64,18 @@ function presentPickupProof(doc, standalone) {
     b.textContent = "B " + fields[9];
     b.classList.toggle("hold", fields[9] === "OFFSET_HOLD");
     line.textContent = wire;
+    // Frame load can precede the study's asynchronous gzip decode. A warm
+    // renderer must never try to read a clock the study hasn't created yet.
+    if (!requested && motion && window.fleetVehicleCameraScene?.()?.T) {
+      requested = true;
+      const script = doc.createElement("script");
+      script.src = "pickup-scene.js";
+      script.integrity = motion.content;
+      script.crossOrigin = "anonymous";
+      script.dataset.poses = motion.dataset.poses;
+      doc.head.append(script);
+    }
   }
   new MutationObserver(refresh).observe(get("recorded"), {childList:true});
   refresh();
-  const motion = document.querySelector('meta[name="pickup-motion"]');
-  if (motion && window.fleetVehicleCameraScene?.()?.T) {
-    const script = doc.createElement("script");
-    script.src = "pickup-scene.js";
-    script.integrity = motion.content;
-    script.crossOrigin = "anonymous";
-    script.dataset.poses = motion.dataset.poses;
-    doc.head.append(script);
-  }
 }
