@@ -1,0 +1,184 @@
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+:root {
+  color-scheme:dark;
+  --ink:#f2f7f6; --muted:#afc1c7; --border:#34464f; --dim:#879da8;
+  --base:#0d151b; --card:#15232c; --hot:#ffb673; --mint:#72e0ce;
+  --mono:ui-monospace,'Cascadia Mono',Consolas,monospace;
+  font: 15px/1.4 system-ui,-apple-system,sans-serif;
+  color:var(--ink); background:var(--base);
+  font-variant-numeric:tabular-nums;
+}
+body,h1,h2,p,figure,dl,dd {margin:0}
+a {color:var(--mint);text-underline-offset:4px}
+button,select,summary {cursor:pointer;font:inherit;font-weight:620;color:inherit}
+button,select {min-height:42px;border:1px solid var(--border);background:#172833;border-radius:5px}
+button:disabled {color:#708692;cursor:default}
+button:enabled:hover,select:hover {background:#243e48;border-color:var(--mint)}
+:focus-visible {outline:3px solid #fece88;outline-offset:3px;z-index:2}
+button,select,input,a,summary {touch-action:manipulation}
+.sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+header {background:#111d24;border-bottom:1px solid #293b44}
+.rail,main {width:min(1240px,94%);margin:auto}
+.rail,.brand,#fleet-link,.title,.transport,.switch,.stamp,figcaption,.wire h2,.readings {display:flex;align-items:center}
+.rail {height:54px;justify-content:space-between}
+.brand {letter-spacing:-.6px;font-size:18px;order:-1}
+.brand span {margin-left:4px;font-weight:400}
+.brand i {
+  width:32px;height:20px;background:repeating-linear-gradient(90deg,var(--hot) 0 5px,transparent 5px 8px);
+  border-left:3px solid var(--hot);border-right:5px solid var(--hot);
+  transform:skew(-18deg);margin:0 12px 0 3px
+}
+#fleet-link {color:var(--ink);text-decoration:none;font-weight:600;gap:9px;min-height:42px}
+#fleet-link span {color:var(--hot);font-size:20px}
+#fleet-link:hover {text-decoration:underline}
+main {padding:24px 0 44px}
+.title {gap:32px;margin:0 0 20px;flex-wrap:wrap}
+h1 {font-size:clamp(35px,3.6vw,52px);line-height:1.12;letter-spacing:-.05em}
+.eyebrow {font:650 12px var(--mono);letter-spacing:1.5px;text-transform:uppercase;color:var(--mint);margin-bottom:6px}
+.eyebrow span {color:var(--dim);margin:0 .4em}
+.lead {font-size:16px;line-height:1.47;color:#c5d2d8;max-width:43ch;border-left:1px solid var(--border);padding:2px 0 2px 24px}
+.dashboard {
+  display:grid;gap:14px;grid-template-columns:minmax(0,1.76fr) minmax(352px,1fr);
+  grid-template-areas:"camera data" "steps data" "results results" "records records"
+}
+.cinema,#instruments,.findings,details {border:1px solid var(--border);border-radius:10px;background:var(--card);min-width:0}
+.cinema {grid-area:camera;overflow:hidden;display:flex;flex-direction:column;background:#101d25}
+.frame {position:relative;aspect-ratio:16/9;overflow:hidden;background:#101c25}
+#camera,#camera img,#floor {display:block;width:100%;height:100%}
+#camera img {object-fit:contain}
+#tripKey {color:var(--muted);font-size:13px;text-align:center;padding:4px 0 6px}
+#tripKey b {color:var(--hot)}
+#tripKey span {margin-left:10px}
+#future::before {content:"";display:inline-block;width:17px;border-top:2px dashed #f2ca96;margin:0 6px 3px 0}
+.switch,.stamp {border-radius:6px;background:rgba(5,15,22,.91);border:1px solid #5f747b;position:absolute;left:12px}
+.switch {top:12px;gap:1px;padding:2px}
+.switch button {background:transparent;border:0;font-size:13px;min-height:34px;padding:4px 12px;color:#d2dee0}
+.switch button[aria-pressed=true] {background:#d9f6ef;color:#102127}
+.stamp {bottom:12px;padding:6px 11px;gap:8px;font:650 14px var(--mono)}
+.stamp i,figcaption i {display:inline-block;background:var(--hot);width:7px;height:7px;border-radius:2px}
+.transport {gap:8px;padding:10px 13px;flex:1;border-top:1px solid var(--border)}
+.transport input {min-width:0;flex:1;height:34px;accent-color:var(--hot);cursor:pointer;margin:0;touch-action:pan-y}
+#play,#download {background:var(--hot);border-color:var(--hot);color:#221a13}
+#play {width:106px;display:flex;align-items:center;justify-content:center;gap:9px;font-size:14px;white-space:nowrap}
+#play span {width:0;height:0;border-block:6px solid transparent;border-left:10px solid}
+#play.running span {height:12px;width:10px;border:0;border-inline:3px solid}
+#play:hover,#download:hover {background:#ffd09c}
+#prev,#next {width:41px;font:27px/1 Arial}
+#rate {width:63px;padding-inline:6px}
+#moments {grid-area:steps;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+#moments button {display:grid;align-content:center;gap:5px;font-size:14px;padding:12px 4px}
+#moments span {font:13px var(--mono);color:var(--muted)}
+#moments [aria-pressed=true] {background:#3a3028;color:#ffcb95;border-color:var(--hot);box-shadow:inset 0 2px var(--hot)}
+#moments [aria-pressed=true] span {color:#ffce9e}
+#instruments {grid-area:data;display:flex;flex-direction:column;justify-content:space-between;padding:20px 22px;gap:15px}
+.readings {gap:20px;align-items:start}
+.readings div {min-width:0;flex:auto}
+.readings div+div {padding-left:20px;border-left:1px solid var(--border)}
+h2 {font-size:14px;font-weight:580;color:#c3d2d9}
+.readings strong,.findings strong {font:700 32px/1.22 var(--mono);letter-spacing:-1.3px}
+.readings p {margin-top:5px;font:14px var(--mono);color:var(--mint)}
+#seq,#received {color:var(--muted);font:12px var(--mono)}
+#permit {color:var(--ink)}
+#valid {font-size:12px;white-space:nowrap}
+#permit strong {font-size:27px}
+#permit.warn,#permit.warn strong {color:var(--hot)}
+figure,#chart {width:100%;display:block}
+#chart {cursor:crosshair;touch-action:pan-y;overflow:visible;user-select:none}
+figcaption {justify-content:center;gap:6px;margin-top:6px;font-size:12px;color:var(--muted)}
+figcaption i {width:12px;height:10px;background:#6c4b31;border:1px solid var(--hot)}
+.explanation,.wire {border-top:1px solid var(--border);padding-top:14px}
+.explanation h2 {font-weight:700;font-size:24px;letter-spacing:-.65px;color:var(--ink);line-height:1.16}
+.explanation p,.findings p,.records p {color:#c6d3da;font-size:14px;line-height:1.5;margin-top:6px}
+.explanation p {min-height:4.5em}
+.wire h2 {color:var(--ink);gap:7px;font-weight:630}
+.wire h2 span:first-child {color:var(--hot);font-family:var(--mono)}
+#received {margin-left:auto}
+code {font:13px/1.5 var(--mono);overflow-wrap:anywhere;color:#cae8ea}
+#command,#run {display:block;background:#0b161d;padding:10px 12px;margin-top:10px;border-radius:4px;border-left:2px solid var(--mint)}
+#command {min-height:6em}
+.findings,.records {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.findings {grid-area:results;padding:20px 0}
+.findings section,.records section {padding:0 22px}
+.findings section+section,.records section+section {border-left:1px solid var(--border)}
+.findings strong {display:block;margin-top:5px;font-size:26px;letter-spacing:-.7px}
+.findings h2 span {margin-inline:2px;color:var(--mint)}
+.findings p,.records p {font-size:13px}
+details {grid-area:records;background:#111d25}
+summary {padding:15px 20px}
+summary:hover,.records h2 {color:var(--mint)}
+#sourceTime {margin-left:12px;color:var(--muted);font:12px var(--mono)}
+.records {border-top:1px solid var(--border);padding:22px 0}
+dl {margin-block:12px}
+dl>div {display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--border);padding:7px 0}
+dt {font-size:13px;color:var(--muted)}
+dd {font:13px var(--mono);text-align:right;align-self:center}
+#download,#other {display:block;font-size:14px;margin-top:18px;padding:6px 12px}
+#other {padding:4px 0}
+#problem {color:var(--hot)}
+@media(min-width:901px) and (max-width:1110px) {
+  .dashboard {grid-template-columns:minmax(0,1.68fr) minmax(346px,1fr);gap:10px}
+  #instruments {padding:14px;gap:8px}
+  #moments button {font-size:13px}
+  .explanation,.wire {padding-top:10px}
+  .records {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .records .provenance {grid-column:1/-1;border-left:none;margin-top:24px}
+}
+@media(max-width:900px) {
+  main,.rail {width:min(94%,720px)}
+  .title {display:block;margin-bottom:14px}
+  .lead {font-size:14px;border:0;padding:0;margin-top:7px;max-width:none}
+  .dashboard {grid-template-areas:"camera" "steps" "data" "results" "records";grid-template-columns:minmax(0,1fr);gap:10px}
+  #instruments {padding:15px;gap:13px}
+  .explanation {order:-1;border:0;padding-top:0}
+  .explanation p {min-height:3em}
+  #chart {max-width:500px;margin:auto}
+  .findings,.records {grid-template-columns:minmax(0,1fr);padding:0 16px}
+  .findings section,.records section {padding:16px 0}
+  .findings section+section,.records section+section {border-left:0;border-top:1px solid var(--border)}
+}
+@media(max-width:600px) {
+  .rail {height:46px;font-size:13px}
+  .brand {font-size:16px}
+  .brand i {width:25px;height:17px;margin-right:8px}
+  main {padding:14px 0 27px}
+  .title {margin-bottom:11px}
+  .eyebrow {font-size:10px;letter-spacing:1px;margin-bottom:3px}
+  h1 {font-size:30px}
+  .lead {line-height:1.35;font-size:13px}
+  .transport {gap:4px;padding:6px}
+  #play {width:81px;gap:5px;font-size:13px}
+  #prev,#next {width:33px}
+  #rate {width:50px;padding:0 2px;font-size:14px}
+  #moments {gap:3px}
+  #moments button {padding:10px 0;font-size:12px;letter-spacing:-.3px;gap:3px}
+  #moments span {font-size:11px}
+  #instruments {padding:13px;gap:10px}
+  .readings {gap:12px}
+  .readings div+div {padding-left:14px}
+  .readings strong {font-size:28px}
+  .explanation h2 {font-size:21px}
+  .explanation p {font-size:13px;margin-top:4px}
+  #command {font-size:12px;min-height:7em}
+  summary {padding:15px 11px;font-size:14px}
+  #sourceTime {margin-left:4px}
+}
+@media(max-width:690px),(min-width:901px) and (max-width:1150px) {
+  .frame {display:grid;grid-template-columns:1fr auto;align-items:center;aspect-ratio:auto;row-gap:4px;padding-top:5px}
+  .switch,.stamp {position:static;grid-row:1;justify-self:start;border:0;background:none}
+  #camera,#floor {grid-column:1/-1;grid-row:2;height:auto;aspect-ratio:16/9}
+  .switch {margin-left:5px}
+  .switch button {font-size:12px;min-height:32px;padding:2px 9px}
+  .stamp {font-size:13px;padding:5px 10px}
+  #tripKey {font-size:11px}
+}
+@media(max-width:370px) {
+  #moments button {font-size:11px}
+  #moments span {font-size:10px}
+  .readings p {font-size:12px}
+  .readings strong,#permit strong {font-size:23px}
+  #valid {font-size:11px}
+  #received {font-size:10px}
+  .explanation p {min-height:4.5em}
+  #sourceTime {display:none}
+}

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Inspect the loss of a QNX traffic process and the first host braking observation in a recorded five-vehicle factory shift.">
+<title>Who stops CV2? · LoadWise Rover</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<header>
+  <div class="rail">
+    <a id="fleet-link" href="Fleet-Orders.html?drive=curves"><span aria-hidden="true">←</span> Factory map</a>
+    <b class="brand"><i aria-hidden="true"></i>LoadWise<span>Rover</span></b>
+  </div>
+</header>
+<main>
+  <noscript>Enable JavaScript to inspect this recording.</noscript>
+  <div class="title">
+    <div>
+      <p class="eyebrow">Shift F <span>/</span> Recorded simulation</p>
+      <h1>Who stops CV2?</h1>
+    </div>
+    <p class="lead">The QNX traffic process stops. Does the carrier wait for another command?</p>
+  </div>
+  <div id="fault" class="dashboard" hidden>
+    <div class="cinema">
+      <div class="frame">
+        <div id="camera"></div>
+        <svg id="floor" viewBox="0 0 640 360" role="img" aria-label="Five recorded vehicle positions in the transfer court" hidden></svg>
+        <div class="switch" role="group" aria-label="View at the selected time">
+          <button id="lens" aria-pressed="true" aria-controls="camera">CV2 camera</button>
+          <button id="fleet" aria-pressed="false" aria-controls="floor">All 5 vehicles</button>
+        </div>
+        <div class="stamp"><i></i><span id="hostTime"></span></div>
+      </div>
+      <p id="tripKey"><b>CV2</b> Conveyor B to dispatch E <span id="future" hidden>Remaining trip</span><span id="case"></span></p>
+      <div class="transport">
+        <button id="play"><span aria-hidden="true"></span><b>Play</b></button>
+        <button id="prev" aria-label="Previous sample" title="Previous sample">‹</button>
+        <input type="range" id="seek" min="0" value="0" step="1" aria-label="Host observation time">
+        <button id="next" aria-label="Next sample" title="Next sample">›</button>
+        <select id="rate" aria-label="Replay speed">
+          <option value=".25">¼×</option><option value=".5" selected>½×</option><option value="1">1×</option>
+        </select>
+      </div>
+    </div>
+    <nav id="moments" aria-label="Jump to a recorded observation"></nav>
+    <section id="instruments" aria-label="At this observation">
+      <div class="readings">
+        <div><h2>CV2 speed</h2><p id="velocity"><strong id="speed"></strong> m/s</p></div>
+        <div><h2>QNX reply <span id="seq"></span></h2><p id="permit"><strong id="mode"></strong> <span id="valid"></span></p></div>
+      </div>
+      <figure>
+        <svg id="chart" viewBox="0 0 360 115" role="img" aria-label="Recorded CV2 speed in metres per second by host time. Select a sample or use the time slider."></svg>
+        <figcaption><i></i> GO expired before HOLD arrived</figcaption>
+      </figure>
+      <div class="explanation">
+        <h2 id="state"></h2>
+        <p id="why"></p>
+      </div>
+      <div class="wire"><h2><span aria-hidden="true">›_</span> Native QNX command <span id="received"></span></h2><code id="command"></code></div>
+      <p id="announce" class="sr" role="status"></p>
+    </section>
+    <div class="findings">
+      <section>
+        <h2>Host <span>·</span> First stationary sample</h2>
+        <strong id="stopInterval"></strong>
+        <p>From the kill request to all five vehicles at rest. Only CV2 was moving.</p>
+      </section>
+      <section>
+        <h2>QNX guest <span>·</span> Process restart</h2>
+        <strong id="restart"></strong>
+        <p id="recovery"></p>
+      </section>
+      <section>
+        <h2>Shift F <span>·</span> Delivery outcome</h2>
+        <strong id="completed"></strong>
+        <p id="outcome"></p>
+      </section>
+    </div>
+    <details id="evidence">
+      <summary>Inspect the source records <span id="sourceTime"></span></summary>
+      <div class="records">
+        <section>
+          <h2>Host observation</h2>
+          <dl id="hostData"></dl>
+          <p>Host time starts with the shift. The kinematic plant steps every 20 ms and records observations every 100 ms. The buttons select observations, so a reply can arrive between two steps on the chart.</p>
+        </section>
+        <section>
+          <h2>QNX 8.0 guest</h2>
+          <dl id="guestData"></dl>
+          <p>The supervisor confirmed the traffic process died and restarted it on the VM. Guest times are relative to process death on a separate clock. The VM and host remained running.</p>
+        </section>
+        <section class="provenance">
+          <h2>Recorded pose · Isaac Sim lighting</h2>
+          <p>The camera places a fixed LoadWise model at CV2’s recorded position and heading. The host logs a case and a route, without wheel angles, lift motion or load mass. Isaac renders the scene with physics paused. At the turn the recorded heading changes in one step.</p>
+          <p>The speed curve joins samples. Playback starts just after the turn. The shaded span runs from the last GO expiry to the first HOLD. The camera and fleet plan use the same host clock.</p>
+          <p>Check the archived run from a full checkout with <code>python -m runtime.lwfc.inspect_stop --check</code>.</p>
+          <code id="run"></code>
+          <button id="download">Download trace &amp; file hashes ↓</button>
+          <a id="other" href="Factory-Control.html#incident">Shift A · Separate emergency stop →</a>
+        </section>
+      </div>
+    </details>
+  </div>
+  <p id="problem" role="alert" hidden></p>
+</main>
+<script type="application/json" id="trace">@@TRACE@@</script>
+<script type="application/json" id="atlas">@@IMAGES@@</script>
+<script>@@SCRIPT@@</script>
+</body>
+</html>

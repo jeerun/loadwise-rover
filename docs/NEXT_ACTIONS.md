@@ -1,5 +1,7 @@
 # Next executable work
 
+Try **CV2 stop → All 5 vehicles → Stopped → Factory map** during a delivery on a phone. Verify the *same* order remains in the history. Use **What runs where → replay Shift A** for the separate emergency-stop study. Keep the [portable Shift F file](TEAM_ONBOARDING.md#reproduce-the-shift-f-stop) as a backup when offline.
+
 Open the [factory](https://jeerun.github.io/loadwise-rover/) on a physical phone in a new tab over mobile data. Check that the loading screen gives way to the map without a tap. Start **Take a tour**, send one order and enter its camera from the highlighted button. Note any obscured targets or delayed response. Automated timing uses a local network path.
 
 Test the [two-truck shortcut](https://jeerun.github.io/loadwise-rover/?pickup=offset) on a physical phone before presenting. Choose **3D replay → Truck B**, switch the alignment, expand the QNX line and return to **Factory map**. Record the phone, browser and any missed taps. The automated phone checks use Chrome touch emulation.

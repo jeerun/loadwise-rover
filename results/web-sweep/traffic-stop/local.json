@@ -1,0 +1,38 @@
+{
+  "schema": "loadwise-traffic-browser/1",
+  "run": "shift-f-traffic-kill-20261201t130124z",
+  "source": "local HTTP",
+  "manifest_sha256": "8bc91053f2157d2c169415a7f68f7dc90bf2997ea5b7556448cc679f88c9a183",
+  "page_sha256": "a2c47bdc7c3976e59d0ba063a8a6d1dc420f7f26c40c4635eeb1082f853d60f1",
+  "checks": [
+    {
+      "width": 1440,
+      "height": 900,
+      "emulated_touch": false,
+      "order": [
+        1,
+        "forklift",
+        "shipping",
+        99,
+        "ADMIT"
+      ],
+      "returned": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "emulated_touch": true,
+      "order": [
+        1,
+        "forklift",
+        "shipping",
+        99,
+        "ADMIT"
+      ],
+      "returned": true
+    }
+  ],
+  "browser": "Chrome/158.0.8127.108",
+  "samples": 21,
+  "photos": 19
+}

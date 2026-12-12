@@ -1,5 +1,32 @@
 # Join the LoadWise Rover team
 
+## Reproduce the Shift F stop
+
+Run these commands from the repository root with Python 3.12 or later. Open `build/traffic-stop/Traffic-Stop.html` directly for an offline demonstration. The HTML contains its images, sampled positions, native replies and trace download. The publication step creates the same file under `submission/` in the staged site.
+
+```text
+python -m runtime.lwfc.inspect_stop --check
+python -m operator_ui.traffic_stop_optics
+python -m operator_ui.export_traffic_stop
+python -m operator_ui.export_traffic_stop --check
+python -m unittest operator_ui.test_traffic_stop
+```
+
+Shift F is `shift-f-traffic-kill-20261201t130124z`. The builder checks six files against the [run register](../results/lwfc/registered-runs.sha256). It selects the last reply received by each 100 ms host observation. The QNX VM's supervisor events stay on their own clock. The 398 positions in the F02 path extend beyond the 21-sample stop window. Nineteen distinct poses share a fixed lens. Repeated stationary poses reuse the same photograph.
+
+The [camera record](../results/endurance-review/factory-square/traffic-stop/camera.json) binds each source line and command sequence to its USD transform, shutter hash and WebP. The display asset supplies the vehicle shape. The optical wall glazing, trim, labels and concrete belong to the paused view. Shift F measured only vehicle pose and motion on a kinematic host. The renderer adds no steering, wheel rotation, load dynamics or new QNX measurements.
+
+To regenerate the optical view, replace the three executable names below. Use the project browser export environment, Isaac Sim 6.2 with RTX and a host Python with Pillow. Use fresh output directories to compare images without touching the registered archive.
+
+```text
+node isaac_bridge/export_square_factory_stage.mjs PYTHON CHROME submission/Factory-Square.html build/fault-view/scene.json.gz
+node isaac_bridge/export_drive_owners.mjs PYTHON CHROME submission/Factory-Square.html build/fault-view/scene.json.gz build/fault-view/owners.json
+ISAAC_PYTHON isaac_bridge/capture_traffic_stop.py --scene build/fault-view/scene.json.gz --owners build/fault-view/owners.json --out build/fault-view/optics --lens 1
+python -m operator_ui.traffic_stop_optics --encode build/fault-view/optics --archive build/fault-view/web
+```
+
+Check vehicle clearance in frame at both ends of the window. GPU output can differ across drivers. Preserve existing run files. The capture and WebP encoding are the only steps that require Isaac or an image encoder.
+
 ## Verify the map launch
 
 Run these from the repository root. Replace `PYTHON` and `CHROME` with the executable paths on the review machine.
@@ -13,15 +40,26 @@ python -m scripts.verify_pages_site --serve-local --receipt build/launch-pages.j
 python -m unittest scripts.test_judge_fleet_orders
 node operator_ui/check_map_launch.mjs PYTHON CHROME build/judge-online/dist build/launch-check
 node operator_ui/check_shift_tour.mjs PYTHON CHROME build/judge-online/dist build/tour-check
+node operator_ui/check_traffic_stop.mjs PYTHON CHROME build/judge-online/dist build/traffic-browser.json
 ```
 
 Check both galleries before merging. A loader change can preserve the final application hash while changing the manifest of the files the browser downloads. If the manifest changed intentionally, run each gallery command again with `PYTHON CHROME` in place of `--check` to capture fresh desktop and phone visits. Inspect the screenshots and run both checks again. Commit the two receipts with their observed manifests. After publication, [record all five public visits](../results/endurance-review/factory-square/online/README.md) and use `python -m scripts.check_public_release --history --require-current` to check the release against the checkout.
+
+If the landing page or either map application changed, the kit also needs a new **loopback first visit**. Serve the freshly staged directory from the repository root with `PYTHON -m http.server 8834 --bind 127.0.0.1 --directory build/judge-online/dist`. In a second terminal at the same root, run the following commands.
+
+```text
+node operator_ui/check_first_visit.mjs PYTHON CHROME http://127.0.0.1:8834/
+node operator_ui/check_first_visit.mjs --check
+node operator_ui/check_judge_gallery.mjs --check --driver-gallery --stage build/judge-online/dist
+```
+
+Inspect the new desktop and touch captures in `results/endurance-review/twin-mobile-pick/first-visit/offline/`. Stop the local server with Ctrl+C. The driver gallery check compares both application hashes with that visit before the full kit build.
 
 The launch check pauses the map stream, captures the progress indicator and verifies the final application against the manifest. It also flips one byte in each input separately. The tour check waits for each numbered highlight to cover the intended control before proceeding. Phone widths use touch emulation.
 
 The [timing record](../results/web-sweep/map-launch/timing.json) measures navigation through the first animation frame with an enabled dispatch button and the inspection API available. Alternate the previous and current loaders over the same locally served files, disabling the HTTP cache and opening a fresh 1440 × 900 context for each load. Keep the map, attachments and final application hashes identical. Performance depends on the browser and machine.
 
-The launcher fetches the attachments alongside the map. It temporarily separates the unchanged embedded archive while applying text edits and restores it for each application hash and the final document. Preserve the dated template for historical exports. The shared viewer in `scripts/judge_shared_pages.py` serves five secondary studies. Update its integrity value through the staging script whenever its source changes.
+The launcher fetches the attachments alongside the map. It temporarily separates the unchanged embedded archive while applying text edits and restores it for each application hash and the final document. Preserve the dated template for historical exports. The shared viewer in `scripts/judge_shared_pages.py` serves six secondary studies. The turn study restores entirely from its own compressed bytes. Staging caps the new traffic stop at the number of bytes saved after accounting for the turn wrapper. Rebuild changed transport files with `python -m scripts.stage_judge_site --register-shared-pages` after rebuilding signed bundles and checking the underlying applications.
 
 ## Reproduce the two-truck comparison
 

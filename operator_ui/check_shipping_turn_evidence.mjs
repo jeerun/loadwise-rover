@@ -8,7 +8,8 @@ import {withBrowser,until} from "./chromium.mjs";
 import {publicSquareIdentity} from "./public_square_identity.mjs";
 
 const [python,chrome,input,output]=process.argv.slice(2);
-const remote=python==="--check-public"||/^https:\/\//.test(input||"");
+// The staged wrapper needs a secure context for its digest. Exercise it before deploy on loopback.
+const remote=python==="--check-public"||/^(?:https:\/\/|http:\/\/127\.0\.0\.1:\d+\/)/.test(input||"");
 const entry=resolve(remote?"submission/Shipping-Turn-Evidence.html":input||"submission/Shipping-Turn-Evidence.html");
 const out=resolve(output||"results/endurance-review/shipping-loaded-turn/browser"+(remote?"/online":""));
 const sha=b=>createHash("sha256").update(b).digest("hex");
@@ -58,6 +59,16 @@ await withBrowser(python,chrome,async({cdp,evaluate,exceptions,info,onEvent})=>{
     await cdp("Network.enable");
     onEvent("Network.requestWillBeSent",event=>{if(event.type!=="Document" && /^https?:/.test(event.request.url))requests.push(new URL(event.request.url).pathname)});
     await cdp("Page.addScriptToEvaluateOnNewDocument",{source:`
+      const write=Document.prototype.write;
+      Document.prototype.write=function(...pieces){
+        const raw=pieces.join("");
+        if(raw.includes('id="turnEvidence"')){
+          const bytes=new TextEncoder().encode(raw);
+          window.__turnAppHash=crypto.subtle.digest("SHA-256",bytes).then(buf=>
+            Array.from(new Uint8Array(buf),b=>b.toString(16).padStart(2,"0")).join(""));
+        }
+        return write.apply(this,pieces);
+      };
       const observer=new MutationObserver(()=>{if(document.querySelector('#plot .axisTitle')){
         window.__turnChartReady={navigation_to_chart_ms:performance.now(),resource_paths:performance.getEntriesByType('resource').map(e=>new URL(e.name).pathname)};
         observer.disconnect();
@@ -83,6 +94,12 @@ await withBrowser(python,chrome,async({cdp,evaluate,exceptions,info,onEvent})=>{
     }
     if(remote&&name==="desktop"){
       record.public_application=await evaluate("("+publicSquareIdentity.toString()+")()");
+      const parsed=await evaluate("window.__turnAppHash || null");
+      if(parsed){
+        record.public_application.wrapper_sha256=record.public_application.application_html_sha256;
+        assert.equal(parsed,sha(app),"Restored turn study differs from the archive");
+        record.public_application.application_html_sha256=parsed;
+      }
       record.raw_sha256=await evaluate(`(async()=>{const base='../'+JSON.parse(document.getElementById('turnEvidence').textContent).sources.base+'/';
         const files=['loaded-turn.png','native-high/wire.json.gz','recheck-20261127/report.json'];
         const pairs=await Promise.all(files.map(async name=>{const response=await fetch(base+name,{cache:'reload',credentials:'omit'});if(!response.ok)throw Error('Missing '+name);

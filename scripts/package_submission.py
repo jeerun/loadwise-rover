@@ -631,6 +631,16 @@ def expanded_assets(archive,prefix=""):
         if b"fleet_orders_online-20261211.html" in archive.read(prefix+"operator_ui/check_pallet_quick.mjs"):
             studio_code+=("operator_ui/static/fleet_orders_online-20261211.html","operator_ui/check_map_launch.mjs",
                           "scripts/judge_shared_pages.py","operator_ui/check_shared_pages.mjs")
+        if b"operator_ui.export_traffic_stop" in archive.read(prefix+"scripts/stage_judge_site.py"):
+            photos = "results/endurance-review/factory-square/traffic-stop/"
+            studio_code+=("isaac_bridge/capture_traffic_stop.py", "isaac_bridge/traffic_court.py",
+                          "operator_ui/traffic_stop.py", "operator_ui/traffic_stop_optics.py",
+                          "operator_ui/test_traffic_stop.py", "operator_ui/export_traffic_stop.py",
+                          "operator_ui/check_traffic_stop.mjs", "runtime/lwfc/inspect_stop.py",
+                          "operator_ui/static/traffic_stop.html", "operator_ui/static/traffic_stop.css",
+                          "operator_ui/static/traffic_stop.js", "operator_ui/static/shared_pages/Shipping-Turn-Evidence.bin",
+                          photos+"camera.json")
+            studio_code+=tuple(photos+f"cv2-1-{ms}.webp" for ms in range(24800,26801,100) if ms not in (26200,26300))
         if b"Fleet-Orders-extension.bin" in archive.read(prefix+"scripts/judge_fleet_orders.py"):
             # The committed gzip encoding the stage reuses on every Python and zlib build.
             studio_code+=("operator_ui/static/shared_pages/Fleet-Orders-extension.bin",)

@@ -10,7 +10,8 @@ import re
 
 
 BASE = "submission/Pallet-Fleet.html"
-PAGES = ("Factory-Square", "Mixed-Floor-3D", "Shipping-F", "Ground-Freight", "Shipping-Forklift")
+PAGES = ("Factory-Square", "Mixed-Floor-3D", "Shipping-F", "Ground-Freight", "Shipping-Forklift",
+         "Shipping-Turn-Evidence")
 REGISTERED = Path(__file__).resolve().parents[1] / "operator_ui/static/shared_pages"
 SCRIPTS = re.compile(rb"<script\b[^>]*>(.*?)</script\s*>", re.I | re.S)
 LARGE_TOKEN = re.compile(rb"[A-Za-z0-9+/]{2048,}={0,2}")
@@ -58,7 +59,7 @@ def restore(base, literal, spans):
 
 
 # Each page keeps its own payload, copy ranges and application hash. Share the
-# reconstruction code across the five secondary views, pinned to the same bytes.
+# reconstruction code across the secondary views, pinned to the same bytes.
 WRAPPER = """<!doctype html>
 <html lang="en" data-offline-sha256="@SHA@"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -111,7 +112,7 @@ RESTORE = """
 
 
 def compact_shared_pages(files):
-    """Replace five stage-only entries, add gzip byte streams, return path -> logical application SHA-256."""
+    """Replace secondary stage entries, add gzip streams and return logical application digests."""
     base = files[BASE]
     ranges = base_ranges(base)
     logical = {}

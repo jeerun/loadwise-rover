@@ -783,6 +783,18 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
         if register_shared_pages:
             register_files(files)
         shared_pages = compact_shared_pages(files)
+        if control_page:
+            # The self-contained Shift F viewer is fetched only on demand. Pay
+            # for every byte from the newly compressed turn study, including
+            # its restoration wrapper. Both count against the whole-site cap.
+            from operator_ui.export_traffic_stop import PAGE as stop_page, render as render_stop
+            turn = "submission/Shipping-Turn-Evidence.html"
+            payload = re.search(rb'data-src="(page-data/[0-9a-f]{64}\.bin)"', files[turn])
+            need(payload and shared_pages[turn] == digest(turn_evidence[turn]), "Missing turn study")
+            saving = len(turn_evidence[turn]) - len(files[turn]) - len(files["submission/"+payload[1].decode()])
+            files[stop_page] = render_stop()
+            need(len(files[stop_page]) <= saving, "Traffic stop exceeds turn study transport savings")
+            print(f"Shift F replay {len(files[stop_page]):,} bytes within {saving:,} bytes saved on turn transport")
         check_links(files)
     manifest=dict(schema="loadwise-public-judge-stage/3",camera_sha256=photo_record["camera_sha256"],
                   renditions_sha256=digest((gallery/"renditions.json").read_bytes()),
