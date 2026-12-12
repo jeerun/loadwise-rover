@@ -102,6 +102,26 @@ the deployed commit checked out, `SITE=https://<owner>.github.io/loadwise-rover/
    `python -m scripts.check_public_release --require-current`, which passes once the newest release serves
    this checkout.
 
+## December 12 Shift F release
+
+[Pages deployed `990142e1206c`](https://github.com/jeerun/loadwise-rover/actions/runs/49011524247).
+At 18:47 UTC the [anonymous check](releases/pages-2026-12-12-shift-f/pages-verification.json)
+matched all 394 files, the landing page and manifest `8bc91053f215`. The complete stage is
+299,480,527 bytes. The map opens the 1,889,140-byte Shift F page on demand.
+
+Chrome 158 started from [three clean visits](releases/pages-2026-12-12-shift-f/first-visit/browser.json),
+exercised [delivery and handoff](releases/pages-2026-12-12-shift-f/usability/browser.json),
+exchanged [two cartons on different tiers](releases/pages-2026-12-12-shift-f/rack-slot-orders/browser.json),
+checked [both driving routes](releases/pages-2026-12-12-shift-f/practice-visibility/check.json)
+and visited the [QNX control index](releases/pages-2026-12-12-shift-f/qnx-coverage/browser.json).
+Phone widths used desktop touch emulation.
+
+A separate [Shift F check](../../../web-sweep/traffic-stop/public.json) followed the map into
+the recorded stop and back to the same order at 1440 and 390 pixels. It compared the camera,
+speed and received command at 21 timestamps. Three samples share a stationary pose, so there are
+19 distinct pictures. The release records the served digest for `submission/Traffic-Stop.html`.
+[Reproduce the visit](../../../../docs/TEAM_ONBOARDING.md#reproduce-the-shift-f-stop)
+
 ## December 12 Pages release
 
 [Pages deployed `da84c1bb548a`](https://github.com/jeerun/loadwise-rover/actions/runs/48973423122).
