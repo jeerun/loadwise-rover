@@ -6,11 +6,16 @@ Run these from the repository root. Replace `PYTHON` and `CHROME` with the execu
 
 ```text
 python -m scripts.stage_judge_site
+python -m scripts.stage_judge_site --check
+node operator_ui/check_judge_gallery.mjs --check --stage build/judge-online/dist
+node operator_ui/check_judge_gallery.mjs --check --driver-gallery --stage build/judge-online/dist
 python -m scripts.verify_pages_site --serve-local --receipt build/launch-pages.json
 python -m unittest scripts.test_judge_fleet_orders
 node operator_ui/check_map_launch.mjs PYTHON CHROME build/judge-online/dist build/launch-check
 node operator_ui/check_shift_tour.mjs PYTHON CHROME build/judge-online/dist build/tour-check
 ```
+
+Check both galleries before merging. A loader change can preserve the final application hash while changing the manifest of the files the browser downloads. If the manifest changed intentionally, run each gallery command again with `PYTHON CHROME` in place of `--check` to capture fresh desktop and phone visits. Inspect the screenshots and run both checks again. Commit the two receipts with their observed manifests. After publication, [record all five public visits](../results/endurance-review/factory-square/online/README.md) and use `python -m scripts.check_public_release --history --require-current` to check the release against the checkout.
 
 The launch check pauses the map stream, captures the progress indicator and verifies the final application against the manifest. It also flips one byte in each input separately. The tour check waits for each numbered highlight to cover the intended control before proceeding. Phone widths use touch emulation.
 
