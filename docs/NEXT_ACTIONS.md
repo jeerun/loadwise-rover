@@ -1,5 +1,7 @@
 # Next executable work
 
+Open the [factory](https://jeerun.github.io/loadwise-rover/) on a physical phone in a new tab over mobile data. Check that the loading screen gives way to the map without a tap. Start **Take a tour**, send one order and enter its camera from the highlighted button. Note any obscured targets or delayed response. Automated timing uses a local network path.
+
 Test the [two-truck shortcut](https://jeerun.github.io/loadwise-rover/?pickup=offset) on a physical phone before presenting. Choose **3D replay → Truck B**, switch the alignment, expand the QNX line and return to **Factory map**. Record the phone, browser and any missed taps. The automated phone checks use Chrome touch emulation.
 
 Before submitting, the team should publish the English 2:12 Factory Dispatch cut on YouTube, check playback and captions while signed out and paste its public URL into Devpost. The linked technical replays cover separate studies. Open [the map](https://jeerun.github.io/loadwise-rover/) without a saved session and try **AI dispatch → Two pallets → Preview on map → Confirm 2 orders**.

@@ -133,6 +133,8 @@ async function loaderFromTemplate(transport, extension) {
   const inlineEdits = transport.map_edits_json?.startsWith("[");
   if (archivedLoader) templateFile = "operator_ui/static/fleet_orders_online-20261127.html";
   else if (inlineEdits) templateFile = "operator_ui/static/fleet_orders_online-inline.html";
+  else if (["pages-2026-12-07", "pages-2026-12-11"].includes(release?.id))
+    templateFile = "operator_ui/static/fleet_orders_online-20261211.html";
   const template = (await readFile(source(templateFile), "utf8")).replaceAll("\r\n","\n");
   if (transport.gzip_base64) assert.deepEqual(gunzipSync(Buffer.from(transport.gzip_base64,"base64")),extension);
   let encoded = transport.gzip_base64 ? "gz." + transport.gzip_base64 : extension.toString("base64");
@@ -162,7 +164,7 @@ async function loaderFromTemplate(transport, extension) {
   const compact = legacySpacing ? loader : loader.replace(/(^|\n) +/g, "$1");
   if (!refs) return compact;
   const startMark = 'const packed = JSON.parse(document.getElementById("fleetMapEdits").textContent);';
-  const endMark = 'if (await digest(encoder.encode(application)) !== hashes.offlineSha256)';
+  const endMark = 'if (await digest(encoder.encode(expand(application))) !== hashes.offlineSha256)';
   const start = compact.indexOf(startMark), end = compact.indexOf(endMark);
   assert.ok(start > 0 && end > start);
   const members = (await readFile(source("operator_ui/static/fleet_orders_members.js"),"utf8")).replaceAll("\r\n","\n").trim();

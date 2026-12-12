@@ -1,5 +1,23 @@
 # Join the LoadWise Rover team
 
+## Verify the map launch
+
+Run these from the repository root. Replace `PYTHON` and `CHROME` with the executable paths on the review machine.
+
+```text
+python -m scripts.stage_judge_site
+python -m scripts.verify_pages_site --serve-local --receipt build/launch-pages.json
+python -m unittest scripts.test_judge_fleet_orders
+node operator_ui/check_map_launch.mjs PYTHON CHROME build/judge-online/dist build/launch-check
+node operator_ui/check_shift_tour.mjs PYTHON CHROME build/judge-online/dist build/tour-check
+```
+
+The launch check pauses the map stream, captures the progress indicator and verifies the final application against the manifest. It also flips one byte in each input separately. The tour check waits for each numbered highlight to cover the intended control before proceeding. Phone widths use touch emulation.
+
+The [timing record](../results/web-sweep/map-launch/timing.json) measures navigation through the first animation frame with an enabled dispatch button and the inspection API available. Alternate the previous and current loaders over the same locally served files, disabling the HTTP cache and opening a fresh 1440 × 900 context for each load. Keep the map, attachments and final application hashes identical. Performance depends on the browser and machine.
+
+The launcher fetches the attachments alongside the map. It temporarily separates the unchanged embedded archive while applying text edits and restores it for each application hash and the final document. Preserve the dated template for historical exports. The shared viewer in `scripts/judge_shared_pages.py` serves five secondary studies. Update its integrity value through the staging script whenever its source changes.
+
 ## Reproduce the two-truck comparison
 
 Open **Off-center pallet** on the [map](https://jeerun.github.io/loadwise-rover/) or use [the direct link](https://jeerun.github.io/loadwise-rover/?pickup=offset). The original offline [study](../submission/Twin-Mobile-Pick.html?case=offset) includes the Isaac still, measured plan, graph and packet journal. The staged map adds the 3D replay on demand. Choose **3D replay → Truck B** and toggle the two cases. The same sample index selects a different trial. Select **Isaac still** to return to its recorded shutter.

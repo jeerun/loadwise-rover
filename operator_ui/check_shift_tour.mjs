@@ -41,8 +41,15 @@ for (const [width, height, touch] of [[1440, 900, false], [320, 690, true]]) {
       await until(() => evaluate(`(() => {
         const control = document.querySelector('[data-tour-target]');
         const ring = document.querySelector('#tourSpotlight');
+        // The tour changes targets before its next animation frame scrolls
+        // the control into view and places the spotlight over it.
+        if (!ring || ring.hidden || !control?.matches(${JSON.stringify(selector)})) return false;
+        const b = control.getBoundingClientRect(), r = ring.getBoundingClientRect();
+        const x = b.left + b.width / 2, y = b.top + b.height / 2;
         return document.querySelector('#tourStep')?.textContent.startsWith("${number} of 6")
-          && control?.matches(${JSON.stringify(selector)}) && ring && !ring.hidden && !document.querySelector('#tourNext').closest('[inert]');
+          && ring.querySelector('span')?.textContent === "${number}"
+          && b.width > 0 && b.height > 0 && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom
+          && !document.querySelector('#tourNext').closest('[inert]');
       })()`), "tour step " + number, 15000);
       rows.push(await evaluate("({step:tourStep.textContent,control:deliveryTour.dataset.control})"));
     };

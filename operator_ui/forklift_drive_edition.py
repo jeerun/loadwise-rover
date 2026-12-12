@@ -336,18 +336,21 @@ def register(files, application, loader_name, *, register_transport=False):
     files[DRIVE_PUBLIC] = script
     files[EDITS] = patch
     loader = files[loader_name]
-    anchor = b"document.write(application);"
+    anchor = b"document.write(expand(application));"
     if loader.count(anchor) != 1:
         raise ValueError("Missing verified map writer")
     # Finish all network work *before* document.open() destroys the loader.
     opening = b"document.open();"
     if loader.count(opening) != 1:
         raise ValueError("Missing verified map document")
-    extension = """    if (new URLSearchParams(location.search).get("drive") === "curves") {
-      const [response, hooksResponse] = await Promise.all([
+    extension = """    function driveFiles() {
+      return Promise.all([
         fetch("forklift-drive-edition.json", {mode:"same-origin"}),
         fetch("fleet-dispatch-hooks.json", {mode:"same-origin"})
       ]);
+    }
+    if (driving) {
+      const [response, hooksResponse] = await patch;
       if (!response.ok || !hooksResponse.ok) throw Error("Drive edition unavailable");
       const [bytes,hooksBytes] = await Promise.all([response.arrayBuffer(),hooksResponse.arrayBuffer()]);
       if (await digest(bytes) !== "@PATCH_SHA@") throw Error("Drive registration mismatch");
@@ -361,7 +364,7 @@ def register(files, application, loader_name, *, register_transport=False):
         if (at < 0 || at !== application.lastIndexOf(before)) throw Error("Drive attachment mismatch");
         application = application.replace(before, () => after);
       }
-      if (await digest(encoder.encode(application)) !== edition.result) throw Error("Drive application mismatch");
+      if (await digest(encoder.encode(expand(application))) !== edition.result) throw Error("Drive application mismatch");
     }
 """
     start = loader.index(b"<script>\n(async function openFleetOrders()")

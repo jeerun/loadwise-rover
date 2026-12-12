@@ -27,9 +27,9 @@ if (args[0] === "--port") {
   });
   server.listen(0, "127.0.0.1", () => console.log("http://127.0.0.1:" + server.address().port));
 } else {
-  const [chrome, canonicalDir, stage, receipt, publicOrigin] = args;
-  assert.ok(receipt, "Usage: node operator_ui/check_shared_pages.mjs CHROME UNWRAPPED_STAGE COMPACT_STAGE RECEIPT [HTTPS_ORIGIN]");
-  if (publicOrigin) assert.equal(new URL(publicOrigin).protocol, "https:");
+  const [chrome, canonicalDir, stage, receipt, publicRoot] = args;
+  assert.ok(receipt, "Usage: node operator_ui/check_shared_pages.mjs CHROME UNWRAPPED_STAGE COMPACT_STAGE RECEIPT [HTTPS_ROOT]");
+  if (publicRoot) assert.equal(new URL(publicRoot).protocol, "https:");
   const names = {
     "Factory-Square":"typeof squareInspection === 'function'",
     "Mixed-Floor-3D":"typeof floorInspection === 'function'",
@@ -38,7 +38,7 @@ if (args[0] === "--port") {
     "Shipping-Forklift":"!!document.querySelector('#desk[data-index]')"
   };
   const result = {schema:"loadwise-shared-page-browser/1", captured_utc:new Date().toISOString(),
-    source:publicOrigin ? new URL(publicOrigin).origin : "local HTTP", pages:{}};
+    source:publicRoot ? new URL(publicRoot).href.replace(/\/$/,"") : "local HTTP", pages:{}};
   await withBrowser(process.execPath, chrome, async ({origin, cdp, evaluate, info, onEvent, exceptions}) => {
     result.browser = info.product;
     await cdp("Network.enable");
@@ -61,10 +61,10 @@ if (args[0] === "--port") {
       const original = await readFile(path.join(canonicalDir,file));
       const expected = createHash("sha256").update(original).digest("hex");
       const suffix = name === "Factory-Square" ? "?check=transport#drive" : "?check=transport";
-      const url = (publicOrigin ? result.source : origin) + "/" + file + suffix;
+      const url = (publicRoot ? result.source : origin) + "/" + file + suffix;
       await cdp("Page.navigate", {url});
-      const permitted = publicOrigin ? [url,url.replace(".html?", "?")] : [url];
-      await until(() => evaluate(JSON.stringify(permitted) + ".includes(location.href) && !!window.__logicalSha"), name + " parser", publicOrigin ? 90000 : 30000);
+      const permitted = publicRoot ? [url,url.replace(".html?", "?")] : [url];
+      await until(() => evaluate(JSON.stringify(permitted) + ".includes(location.href) && !!window.__logicalSha"), name + " parser", publicRoot ? 90000 : 30000);
       assert.equal(await evaluate("window.__logicalSha"), expected, name + " full HTML checksum");
       assert.equal(await evaluate("window.__logicalSize"), original.length);
       await until(() => evaluate(ready), name + " initialization", 30000);
@@ -77,9 +77,9 @@ if (args[0] === "--port") {
       }
       console.log(name, original.length, expected);
     }
-    if (publicOrigin) {
+    if (publicRoot) {
       const manifest = await evaluate(`(async () => {
-        const response = await fetch("/manifest.json", {cache:"no-store"});
+        const response = await fetch("../manifest.json", {cache:"no-store"});
         if (!response.ok) throw Error("Public release manifest unavailable");
         const bytes = await response.arrayBuffer();
         const data = JSON.parse(new TextDecoder().decode(bytes));
@@ -88,13 +88,17 @@ if (args[0] === "--port") {
           logical:data.shared_page_application_sha256};
       })()`);
       assert.deepEqual(manifest.logical, Object.fromEntries(Object.entries(result.pages).map(([file,p]) => [file,p.sha256])));
+      const staged = await readFile(path.join(stage,"manifest.json"));
+      assert.equal(manifest.sha256, createHash("sha256").update(staged).digest("hex"), "Published stage identity");
       result.public_manifest = {schema:manifest.schema, sha256:manifest.sha256, agrees_with_five_browser_downloads:true};
     }
     // Supply the right length with one changed literal byte. A checksum mismatch must stop execution.
     const file = "submission/Shipping-Forklift.html";
     const wrapper = (await readFile(path.join(stage, file))).toString();
-    const payload = wrapper.match(/read\("(page-data\/[0-9a-f]{64}\.bin)"\)/)[1];
-    const broken = gunzipSync(await readFile(path.join(stage,"submission",payload)));
+    const payload = wrapper.match(/(?:data-src=|read\()"(page-data\/[0-9a-f]{64}\.bin)"/)[1];
+    const member = await readFile(path.join(stage,"submission",payload));
+    assert.equal(payload, "page-data/"+createHash("sha256").update(member).digest("hex")+".bin");
+    const broken = gunzipSync(member);
     broken[0] ^= 1;
     const body = gzipSync(broken).toString("base64");
     const unsubscribe = onEvent("Fetch.requestPaused", ({requestId}) => {

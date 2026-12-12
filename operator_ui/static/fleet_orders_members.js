@@ -7,10 +7,13 @@ async function readOrderMember(file, pin) {
   const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
   return decoder.decode(await new Response(stream).arrayBuffer());
 }
-const [extra, changes] = await Promise.all([
-  readOrderMember("fleet-orders-extension.bin", document.getElementById("fleetOrderExtension").textContent),
-  readOrderMember("fleet-orders-edits.bin", JSON.parse(document.getElementById("fleetMapEdits").textContent))
-]);
+async function orderFiles() {
+  return Promise.all([
+    readOrderMember("fleet-orders-extension.bin", document.getElementById("fleetOrderExtension").textContent),
+    readOrderMember("fleet-orders-edits.bin", JSON.parse(document.getElementById("fleetMapEdits").textContent))
+  ]);
+}
+const [extra, changes] = await members;
 const edits = JSON.parse(changes);
 if (!Array.isArray(edits)) throw Error("Unknown map edit format");
 for (const [before, after] of edits) {
