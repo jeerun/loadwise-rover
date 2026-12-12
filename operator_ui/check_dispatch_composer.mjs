@@ -7,6 +7,7 @@ import {until, withBrowser} from "./chromium.mjs";
 const [python, chrome, stage, output, publicUrl] = process.argv.slice(2);
 if (!output) throw Error("Usage: node operator_ui/check_dispatch_composer.mjs PYTHON CHROME STAGE OUTPUT [PUBLIC_URL]");
 const corpus = JSON.parse(await readFile("results/endurance-v2/square-dispatch/report.json", "utf8"));
+const service = JSON.parse(await readFile(new URL("./static/fleet_dispatch_service.json", import.meta.url), "utf8"));
 const receipt = {route_run:corpus.run_id, views:[]};
 await mkdir(output,{recursive:true});
 
@@ -79,6 +80,15 @@ await withBrowser(python, chrome, async ({origin, cdp, evaluate, info, exception
     assert.ok(await visible("dispatchModeApi"));
     await press("dispatchModeApi");
     assert.equal(await visible("dispatchKeyField"),false,"Choosing the provider alone never displays a password box");
+    if (service.endpoint && service.funding === "personal-only") {
+      assert.equal(await evaluate("document.querySelector('meta[name=loadwise-dispatch-api]')?.content"),service.endpoint);
+      assert.ok(await evaluate("LoadWiseDispatchAPI.configuration().personalRequired && dispatchPreview.disabled"));
+      await press("dispatchUseKey");
+      assert.ok(await visible("dispatchKeyField"));
+      assert.ok(await evaluate("dispatchKeyField.type === 'password' && dispatchPreview.disabled"));
+      assert.ok((await text("#dispatchKeyNote")).includes(new URL(service.endpoint).origin));
+      await capture("key-option");
+    }
     await press("dispatchClose");
     await press("dispatchOpen");
     assert.equal(await visible("dispatchModeApi"),false,"Reopening returns to the clean composer");
