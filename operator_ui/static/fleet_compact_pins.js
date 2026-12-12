@@ -1,28 +1,36 @@
+// The rail tag is laid out last and must avoid the same fixed controls.
+const fleetMapObstacles = "#fleetCameraPreviews button,#fleetCameraBrowse,.truckMotionControl,[data-touch-vehicle-camera],#factoryShelfPin,#rackFloorPin,#mapNavigation,#motionMonitor,#fleetSelectionRing,#mapCaption";
+
 // Keep the button tethered to its projected position when several stops share a small map.
 function compactFleetPins(layer, pins) {
   const moved = new Map();
   const clamp = (value, lo, hi) => Math.max(lo, Math.min(value, hi));
   const intersects = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+  // The camera dock can grow as more trucks leave. Place the fixed floor
+  // callout first, then stations, then moving vehicles around those controls.
+  const floor = layer.querySelector("#packingFloorPin");
+  const ordered = [...pins.values()].sort((a,b) =>
+    Number(b.hasAttribute("data-fleet-station")) - Number(a.hasAttribute("data-fleet-station")));
+  if (floor) ordered.unshift(floor);
   function reset(pin) {
     const previous = moved.get(pin);
     if (!previous) return;
     previous.line.remove();
     pin.style.removeProperty("translate");
+    if (pin === floor) pin.parentElement.style.removeProperty("--floor-leader");
     moved.delete(pin);
   }
   return function place(width) {
-    if (width > 374 || layer.hidden) {
+    if (width > 768 || layer.hidden) {
       for (const pin of moved.keys()) reset(pin);
       return;
     }
     const map = layer.parentElement;
     const bounds = layer.getBoundingClientRect();
-    const occupied = Array.from(map.querySelectorAll(
-      "#fleetCameraPreviews button,#fleetCameraBrowse,.truckMotionControl,#packingFloorPin,#rackFloorPin,#mapNavigation"
-    ), el => el.getBoundingClientRect()).filter(r => r.width && r.height && intersects(r, bounds));
+    const occupied = Array.from(map.querySelectorAll(fleetMapObstacles), el => el.getBoundingClientRect())
+      .filter(r => r.width && r.height && intersects(r, bounds));
     // Read once before writing. Keep a station's enlarged touch area clear, too.
-    const labels = Array.from(pins.values(), pin => ({pin, box:pin.getBoundingClientRect()}));
-    labels.sort((a,b) => Number(b.pin.hasAttribute("data-fleet-station")) - Number(a.pin.hasAttribute("data-fleet-station")));
+    const labels = ordered.map(pin => ({pin, box:pin.getBoundingClientRect()}));
     for (const {pin, box} of labels) {
       if (!box.width || !box.height) { reset(pin); continue; }
       const old = moved.get(pin);
@@ -34,8 +42,8 @@ function compactFleetPins(layer, pins) {
         r.right <= bounds.right && r.bottom <= bounds.bottom && !occupied.some(other => intersects(r,other));
       let best = rect(left,top);
       if (!fits(best)) {
-        // Prefer the previous side of the marker while moving along an aisle.
-        const prior = old && rect(left+old.dx,top+old.dy);
+        // Retain a nearby offset while moving. After a resize, find the closest opening again.
+        const prior = old?.width === width && Math.hypot(old.dx,old.dy) < 48 && rect(left+old.dx,top+old.dy);
         if (prior && fits(prior)) best = prior;
         else {
           let nearest = Infinity;
@@ -60,12 +68,15 @@ function compactFleetPins(layer, pins) {
         layer.prepend(line);
       }
       pin.style.translate = dx+"px "+dy+"px";
-      moved.set(pin,{dx,dy,line});
-      const x = parseFloat(pin.style.left), y = parseFloat(pin.style.top);
+      moved.set(pin,{dx,dy,line,width});
+      const anchor = pin === floor ? pin.parentElement : pin;
+      const x = parseFloat(anchor.style.left), y = parseFloat(anchor.style.top);
       const vx = clamp(x+bounds.left,best.left+pad,best.right-pad)-bounds.left-x;
       const vy = clamp(y+bounds.top,best.top+pad,best.bottom-pad)-bounds.top-y;
       line.style.left=x+"px"; line.style.top=y+"px"; line.style.width=Math.hypot(vx,vy)+"px";
-      line.style.transform="rotate("+Math.atan2(vy,vx)+"rad)";
+      const angle = Math.atan2(vy,vx)+"rad";
+      line.style.transform="rotate("+angle+")";
+      if (pin === floor) anchor.style.setProperty("--floor-leader",angle);
     }
   };
 }

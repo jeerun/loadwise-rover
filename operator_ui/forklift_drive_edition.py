@@ -94,6 +94,9 @@ def map_projection_edits():
             '    fleet?.positionPins(w,h,projectPin,perspective);',
         '    const perspective=(streetView||rail?.following)&&mode==="orbit";$("scaleBar").hidden=perspective;':
             '    $("scaleBar").hidden=perspective;',
+        # RT1 chooses its own offset after the fleet labels. Include the floor marker and camera dock
+        # in that search so its final position cannot steal their taps.
+        '#fleetEditMapOrder"': '#fleetEditMapOrder,#packingFloorPin,"+fleetMapObstacles',
         "const a=project(...mid),b=project(mid[0]+1,mid[1]),px=":
             "const a=projectPin(...mid),b=projectPin(mid[0]+1,mid[1]),px=",
         'if(perspective)$("scaleLabel").textContent=': "let scaleText;\n    if(perspective)scaleText=",

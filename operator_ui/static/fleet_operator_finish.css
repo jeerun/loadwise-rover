@@ -65,13 +65,13 @@ body:has(> #pairFloor) > header {
   color: var(--lw-type); background: #25333d; box-shadow: inset 3px 0 0 var(--lw-map-accent);
 }
 .deliveryEdition #motionMonitor > summary:hover { color: #b5f3ee; background: #30424c; }
-.deliveryEdition #motionMonitor .motionChart, .deliveryEdition #motionMonitor .motionFleetPlot { background-color: #101a21; }
-.deliveryEdition #motionMonitor .motionPlot polyline, .deliveryEdition #motionMonitor .motionFleetPlot polyline {
+.deliveryEdition #motionMonitor :is(.motionChart,.motionFleetPlot) { background-color: #101a21; }
+.deliveryEdition #motionMonitor :is(.motionPlot,.motionFleetPlot) polyline {
   stroke: var(--lw-map-accent);
 }
 .deliveryEdition #motionMonitor .motionGrid { stroke: #485b67; }
 .deliveryEdition #motionMonitor .motionAxis { stroke: #71838f; }
-.deliveryEdition #motionMonitor .motionReadout, .deliveryEdition #motionMonitor .motionFleetEta { color: #a3ece5; }
+.deliveryEdition #motionMonitor :is(.motionReadout,.motionFleetEta) { color: #a3ece5; }
 .deliveryEdition #motionMonitor .motionFleetRow {
   background: #1d2c35; border-color: #435863; border-inline-start-color: #729c9d;
 }
@@ -99,7 +99,7 @@ body:has(> #pairFloor) > header {
     color: #fff; border-bottom-color: var(--lw-map-accent);
   }
 }
-.deliveryEdition #fleetCameras .cameraViewHead, .deliveryEdition #fleetCameras .cameraViewBar { background: #1b2730; border-color: var(--lw-rule); }
+.deliveryEdition #fleetCameras :is(.cameraViewHead,.cameraViewBar) { background: #1b2730; border-color: var(--lw-rule); }
 .deliveryEdition #fleetCameraVehicles button[aria-pressed=true] {
   background: #264047; border-color: #7fa5a6; box-shadow: inset 0 -2px 0 var(--lw-map-accent);
 }
@@ -122,13 +122,18 @@ body:has(> #pairFloor) #turnReadout { color: #ffcca2; font-family: var(--operato
   body:has(> #pairFloor) header button, body:has(> #pairFloor) #trackExpand { min-height: 44px; }
 }
 .deliveryEdition .truckMotionControl{display:flex;align-items:center;gap:.45rem;background:#16232d;color:#e7eeee;border:1px solid #526770;border-radius:5px;padding:.25rem}
-.deliveryEdition .truckMotionControl[hidden],.deliveryEdition #map:has(#fleetCameras[data-view=camera])>.truckMotionControl{display:none}
-.deliveryEdition #map>.truckMotionControl{position:absolute;bottom:9px;right:9px;z-index:4;max-width:calc(100% - 18px)}
+.deliveryEdition .truckMotionControl[hidden],#map:has(#fleetCameras[data-view=camera])>.truckMotionControl{display:none}
+#map>.truckMotionControl{position:absolute;bottom:9px;right:9px;z-index:4;max-width:calc(100% - 18px)}
 .deliveryEdition .truckMotionControl button{border:1px solid #e5ab69;border-radius:3px;background:#433225;color:#ffe8cb;min-height:38px;padding:.28rem .7rem;white-space:nowrap}
 .deliveryEdition .truckMotionControl button[data-command=resume]{background:#143d37;color:#b1f6e6;border-color:#7cb8ab}
 .truckMotionControl button[aria-disabled]{border-color:#647d89;color:#bcebf2;background:#243741;cursor:default}
 .deliveryEdition .truckMotionControl small{font:500 11px/1.3 system-ui,sans-serif;padding:0 .3rem}
 @media (max-width:1079px), (any-hover:none) {
+  /* Keep Stop above the browser caption and across the map from the camera strip. */
+  #map>.truckMotionControl {left:9px;right:auto;bottom:34px}
+  #fleetMapStopState {max-width:8em}
+  /* Pickup can cover the B marker in landscape, even with pointer-events:none. */
+  #map #fleetLayer [data-trip-stop]:not(:focus-visible)::before {content:none}
   .deliveryEdition[data-fleet=true]:not([data-photo=true]) #fleetCameras {display:none}
   .deliveryEdition[data-fleet=true]:not([data-photo=true]) .mapExpanded #fleetCameras {display:block}
   .mapExpanded #fleetCameras[data-view=map] {top:8px;right:8px;max-width:min(60%,220px)}

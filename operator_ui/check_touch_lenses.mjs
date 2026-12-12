@@ -12,8 +12,43 @@ const archiveFolder=join(archives,"touch");
 const directFolder=join(archives,"touch-direct");
 const digest=bytes=>createHash("sha256").update(bytes).digest("hex");
 const ids=["carrier","forklift","scout","forklift-2","carrier-2"];
+const current = "loadwise-touch-mounted-cameras/3";
+const pairScreens=[[320,640],[390,844],[844,390]];
+// The selected truck, bay markers and the first feed share one small map.
+// A visible button can still send a tap to the canvas or to another order.
+function mapTargets() {
+  const floor = document.getElementById("fleetLayer");
+  return [...floor.querySelectorAll("button"), ...document.querySelectorAll("#fleetCameraPreviews button,#fleetCameraBrowse,#railPin,#fleetMapTruckStop")]
+    .filter(button => button.checkVisibility())
+    .map(button => {
+      const {x,y,width,height} = button.getBoundingClientRect();
+      const hit = document.elementFromPoint(x + width / 2, y + height / 2);
+      const id = button.id || button.dataset.fleetStation || button.dataset.fleetActor || "camera-" + button.dataset.cameraPreview;
+      // A pointer-transparent trip label can cover a neighbour while every hit test still passes.
+      const tripLabel = button.hasAttribute("data-trip-stop") ? getComputedStyle(button, "::before").content : "none";
+      return {id, x, y, width, height, reachable:button.contains(hit), tripLabel};
+    });
+}
+function checkMapTargets(targets, viewport, two=false) {
+  const names = [...ids, "storage","conveyor","service","packing","dispatch","shipping",
+    "packingFloorPin","rackFloorPin","railPin","fleetCameraBrowse","camera-forklift"];
+  if(two) names.push("camera-forklift-2","fleetMapTruckStop");
+  assert.deepEqual(targets.map(t=>t.id).sort(), names.sort(), "Every vehicle, destination and floor control must be present");
+  for (const [i, a] of targets.entries()) {
+    assert.equal(a.reachable, true, "Blocked tap on "+a.id);
+    assert.equal(a.tripLabel, "none", "Floating trip label beside "+a.id+" on a compact map");
+    assert.ok(a.width>0 && a.height>0 && a.x>=0 && a.y>=0 &&
+      a.x+a.width<=viewport[0] && a.y+a.height<=viewport[1], "Clipped "+a.id);
+    for (const b of targets.slice(i+1)) {
+      const dx = Math.min(a.x+a.width,b.x+b.width) - Math.max(a.x,b.x);
+      const dy = Math.min(a.y+a.height,b.y+b.height) - Math.max(a.y,b.y);
+      assert.ok(dx<=0 || dy<=0, a.id+" overlaps "+b.id);
+    }
+  }
+}
+
 async function check(report,folder){
-  assert.ok(["loadwise-touch-mounted-cameras/1","loadwise-touch-mounted-cameras/2"].includes(report.schema));
+  assert.ok(["loadwise-touch-mounted-cameras/1","loadwise-touch-mounted-cameras/2",current].includes(report.schema));
   assert.match(report.manifest_sha256,/^[0-9a-f]{64}$/);
   assert.deepEqual(report.viewport,[390,844]);
   assert.deepEqual(report.views.map(v=>v.vehicle),ids);
@@ -26,7 +61,27 @@ async function check(report,folder){
   assert.ok(report.brake.x>=0 && report.brake.right<=report.viewport[0]+1 && report.brake.height>=44);
   assert.deepEqual(report.errors,[]);
   assert.equal(report.returned,true);
-  if(report.schema==="loadwise-touch-mounted-cameras/2"){
+  if(report.schema===current) {
+    checkMapTargets(report.map_targets,report.viewport);
+    assert.deepEqual(report.pair.map(row=>row.viewport),pairScreens);
+    for(const row of report.pair) {
+      checkMapTargets(row.targets,row.viewport,true);
+      assert.ok(report.pictures["two-trucks-"+row.viewport[0]+".jpg"]);
+    }
+    const stop=report.landscape_stop;
+    assert.deepEqual(stop.before.map(v=>v.id),["forklift","forklift-2"]);
+    assert.deepEqual(stop.before.map(v=>v.seq),[99,65]);
+    assert.ok(stop.before.every(v=>v.state==="Moving" && v.speed>0));
+    assert.equal(stop.command[1].stop,"braking");
+    assert.equal(stop.held[1].stop,"held");
+    assert.equal(stop.held[1].speed,0);
+    assert.equal(stop.held[0].stop,null);
+    assert.ok(stop.held[0].speed>0);
+    assert.ok(stop.moving[1].speed>0 && !stop.moving[1].stop);
+    assert.equal(stop.resume,"stop");
+    assert.deepEqual(stop.orders,[1,2]);
+  }
+  if(report.schema!=="loadwise-touch-mounted-cameras/1"){
     const direct=report.direct_camera;
     assert.equal(direct.vehicle,"forklift-2");
     assert.equal(direct.frame.vehicle,direct.vehicle);
@@ -52,14 +107,15 @@ if(python==="--check"){
     await check(report,folder);
   }
 }else{
-  const folder=output||directFolder;
-  assert.notEqual(resolve(folder),resolve(archiveFolder),"Use a fresh directory to preserve the original touch-camera receipt");
+  const folder=output||"build/touch-map";
+  for(const previous of [archiveFolder,directFolder])
+    assert.notEqual(resolve(folder),resolve(previous),"Use a fresh directory to preserve earlier touch-camera receipts");
   const url=new URL("submission/Fleet-Orders.html?drive=curves",root);
   await mkdir(folder,{recursive:true});
   await withBrowser(python,chrome,async({cdp,evaluate,exceptions})=>{
     const manifest=await fetch(new URL("manifest.json",root));
     assert.ok(manifest.ok);
-    const report={schema:"loadwise-touch-mounted-cameras/2",viewport:[390,844],page:url.href,
+    const report={schema:current,viewport:[390,844],page:url.href,
       manifest_sha256:digest(Buffer.from(await manifest.arrayBuffer())),views:[],pictures:{}};
     await cdp("Emulation.setDeviceMetricsOverride",{width:390,height:844,deviceScaleFactor:2,mobile:true});
     await cdp("Emulation.setTouchEmulationEnabled",{enabled:true,maxTouchPoints:5});
@@ -125,7 +181,10 @@ if(python==="--check"){
     await tap("#mapSizeToggle");
     const tile="[data-camera-preview='forklift']";
     report.tile=await sample(tile+" canvas","forklift");
-    await photo("phone-map.jpg");await tap(tile);
+    report.map_targets=await evaluate("("+mapTargets.toString()+")()");
+    await photo("phone-map.jpg");
+    checkMapTargets(report.map_targets,report.viewport);
+    await tap(tile);
     await sample("#fleetCameraPicture","forklift");
     report.brake=await evaluate("fleetCameraTruckStop.getBoundingClientRect().toJSON()");
     await photo("phone-lens.jpg");
@@ -136,6 +195,40 @@ if(python==="--check"){
     await tap("#fleetCameraBack");
     await tap("#mapSizeToggle");
     report.returned=await wait("!fleetCameras.checkVisibility() && squareFleetInspection().history.length===1","return to embedded map");
+    // Let the second truck finish its pick so both feeds are on the floor.
+    // Rotate a short screen with two orders intact, then stop and resume by touch.
+    await evaluate("deliveryTo.value='packing';deliveryTo.dispatchEvent(new Event('change',{bubbles:true}))");
+    await tap("#deliverySend");
+    await wait("squareFleetInspection().history.length===2","second order");
+    await evaluate("opticsClock.target+=13000");
+    await wait("opticsClock.stamp===opticsClock.target","second pickup");
+    await tap("#mapSizeToggle");
+    await sample(tile+" canvas","forklift");
+    await sample("[data-camera-preview='forklift-2'] canvas","forklift-2");
+    report.pair=[];
+    for (const [width,height] of pairScreens) {
+      await cdp("Emulation.setDeviceMetricsOverride",{width,height,deviceScaleFactor:2,mobile:true});
+      await evaluate("new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done(true))))");
+      const targets=await evaluate("("+mapTargets.toString()+")()");
+      const shot={viewport:[width,height],targets};
+      report.pair.push(shot);
+      await photo("two-trucks-"+width+".jpg");
+      checkMapTargets(targets,shot.viewport,true);
+    }
+    const trucks=()=>evaluate(`squareFleetInspection().vehicles.filter(v=>v.kind==="forklift").map(v=>
+      ({id:v.id,seq:v.seq,state:v.state,speed:v.turn_motion.speed_m_s,stop:v.operator_stop?.phase??null}))`);
+    const stop=report.landscape_stop={before:await trucks()};
+    await tap("#fleetMapTruckStop");
+    stop.command=await trucks();
+    await evaluate("opticsClock.target+=2000");
+    await wait("opticsClock.stamp===opticsClock.target","controlled stop");
+    stop.held=await trucks();
+    await tap("#fleetMapTruckStop");
+    stop.resume=await evaluate("fleetMapTruckStop.dataset.command");
+    await evaluate("opticsClock.target+=800");
+    await wait("opticsClock.stamp===opticsClock.target","resume from map");
+    stop.moving=await trucks();
+    stop.orders=await evaluate("squareFleetInspection().history.map(o=>o.order)");
     direct.embedded_previews_rendered=await evaluate("window.embeddedPreviewCount");
     report.equipment=await evaluate("document.documentElement.dataset.factoryEquipment");
     report.video_requests=await evaluate("performance.getEntriesByType('resource').filter(e=>/\\.(mp4|webm)(\\?|$)/i.test(e.name)).length");
