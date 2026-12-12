@@ -1,13 +1,37 @@
 /* Inspect the QNX records without replacing the document that owns this shift. */
 (() => {
   const proofURL = new URL("QNX-Coverage.html", location.href);
+  const shiftURL = new URL("Factory-Control.html", location.href);
+  const faultURL = new URL("Traffic-Stop.html", location.href);
   const mapPath = location.pathname;
   const pickup = "fleetPickupProof";
   let viewer;
 
+  // The control strip mounts in a separate observer after the desk is ready.
+  function installTraffic() {
+    // Only the enhanced map ships the Shift F viewer. Keep Shift A in
+    // Evidence and in the control-room explanation, with its own incident.
+    const stop = document.getElementById("controlRoomShift");
+    if (!stop) return false;
+    stop.href = faultURL.href;
+    stop.innerHTML = '<span class="crLong">Replay</span>CV2 stop';
+    stop.setAttribute("aria-label", "Replay CV2 stop after a QNX traffic fault in Shift F");
+    stop.setAttribute("aria-haspopup", "dialog");
+    const incident = document.querySelector('#controlRoomDetail a[href^="Factory-Control.html"]');
+    if (incident) {
+      incident.id = "shiftIncident";
+      incident.textContent = "replay Shift A";
+      incident.setAttribute("aria-haspopup","dialog");
+    }
+    return true;
+  }
   // The strip already has the QNX index. Use the duplicate header slot for
   // the recorded comparison, keeping its original Evidence link for new tabs.
   window.addEventListener("loadwise:desk-ready", () => {
+    if (!installTraffic()) {
+      const observer = new MutationObserver(() => { if (installTraffic()) observer.disconnect(); });
+      observer.observe(document.body, {childList:true, subtree:true});
+    }
     const source = document.getElementById("mapPickupReplay");
     const slot = document.getElementById("qnxCoverageLink");
     if (!source || !slot) return;
@@ -77,13 +101,14 @@
       if (!inner) return;
       if (paired && inner.getElementById("recorded")) presentPickupProof(inner, standalone);
       // The proof has its own return link. Keep a return control on linked studies, too.
-      const home = inner.getElementById("fleet-link");
+      const home = inner.getElementById("fleet-link") || inner.getElementById("fcHome");
       returnButton.hidden = Boolean(home);
       frame.style.height = home ? "100%" : "calc(100% - 48px)";
       if (home) home.focus({preventScroll:true});
       inner.addEventListener("click", event => {
         const link = event.target.closest("a[href]");
-        if (plainClick(event) && link?.origin === location.origin && link.pathname === mapPath) {
+        if (plainClick(event) && link?.origin === location.origin &&
+            (link.pathname === mapPath || link.pathname === new URL("Fleet-Orders.html",location.href).pathname)) {
           event.preventDefault();
           closeProof();
         }
@@ -107,7 +132,8 @@
     if (push) {
       const route = new URL(location.href);
       if (paired) route.searchParams.set("pickup","offset");
-      history.pushState({...history.state, fleetProof:paired ? pickup : true}, "", route);
+      const id = trigger.id;
+      history.pushState({...history.state, fleetProof:paired || id === "controlRoomShift" || id === "shiftIncident" ? id : true}, "", route);
     }
     viewer = {closeProof};
     dialog.showModal();
@@ -116,15 +142,16 @@
   document.addEventListener("click", event => {
     const link = event.target.closest("a[href]");
     if (!plainClick(event) || !link || link.target || link.origin !== location.origin ||
-        (link.pathname !== proofURL.pathname && link.id !== pickup) || typeof HTMLDialogElement === "undefined") return;
+        (![proofURL.pathname, shiftURL.pathname, faultURL.pathname].includes(link.pathname) && link.id !== pickup)
+        || typeof HTMLDialogElement === "undefined") return;
     event.preventDefault();
     openProof(link, link.href, true);
   });
   window.addEventListener("popstate", () => {
     if (!history.state?.fleetProof) viewer?.closeProof(false);
     else if (!viewer) {
-      const paired = history.state.fleetProof === pickup;
-      const trigger = document.getElementById(paired ? pickup : "controlRoomProof");
+      const id = history.state.fleetProof;
+      const trigger = document.getElementById([pickup,"controlRoomShift","shiftIncident"].includes(id) ? id : "controlRoomProof");
       if (trigger) openProof(trigger, trigger.href, false);
     }
   });

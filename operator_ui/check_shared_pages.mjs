@@ -35,7 +35,8 @@ if (args[0] === "--port") {
     "Mixed-Floor-3D":"typeof floorInspection === 'function'",
     "Shipping-F":"typeof shippingDoorInspection === 'function'",
     "Ground-Freight":"typeof groundFreightInspection === 'function'",
-    "Shipping-Forklift":"!!document.querySelector('#desk[data-index]')"
+    "Shipping-Forklift":"!!document.querySelector('#desk[data-index]')",
+    "Shipping-Turn-Evidence":"document.querySelector('#plot .axisTitle')?.textContent==='Inside pair (N)'"
   };
   const result = {schema:"loadwise-shared-page-browser/1", captured_utc:new Date().toISOString(),
     source:publicRoot ? new URL(publicRoot).href.replace(/\/$/,"") : "local HTTP", pages:{}};
@@ -90,7 +91,7 @@ if (args[0] === "--port") {
       assert.deepEqual(manifest.logical, Object.fromEntries(Object.entries(result.pages).map(([file,p]) => [file,p.sha256])));
       const staged = await readFile(path.join(stage,"manifest.json"));
       assert.equal(manifest.sha256, createHash("sha256").update(staged).digest("hex"), "Published stage identity");
-      result.public_manifest = {schema:manifest.schema, sha256:manifest.sha256, agrees_with_five_browser_downloads:true};
+      result.public_manifest = {schema:manifest.schema, sha256:manifest.sha256, verified_applications:Object.keys(result.pages).length};
     }
     // Supply the right length with one changed literal byte. A checksum mismatch must stop execution.
     const file = "submission/Shipping-Forklift.html";
