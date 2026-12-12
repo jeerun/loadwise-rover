@@ -126,6 +126,28 @@ To rebuild the camera lighting and observer switch, use `python -m operator_ui.p
 
 For the live lenses, build the judge site with `python -m scripts.stage_judge_site --out build/judge-online/dist`, serve the directory over HTTP, and open `submission/Fleet-Orders.html?drive=curves`. On a phone, select a vehicle and tap **Front camera** on the map. The button names the vehicle it will open. Tap the **Map** thumbnail to return to the same shift. To compare moving vehicles, choose **Expand map** first and open a preview. The vehicle position, camera and local forklift brake use the same browser shift clock. Route authorizations come from the recorded QNX trials.
 
+### Check the map with two moving forklifts
+
+The enhanced map places the cable marker, destinations and vehicles around the camera tiles and brake control. The rail label takes the next free position. Leader lines keep displaced labels tied to their original map coordinates.
+
+Use esbuild 0.25.12 for both bundles. Refresh the two gallery records and the first visit using the procedure above when the signed inputs change.
+
+```text
+python -m operator_ui.paired_optics_build --workspace --build PATH_TO_ESBUILD
+python -m operator_ui.paired_optics_build --operator-style --build PATH_TO_ESBUILD
+python -m scripts.stage_judge_site --register-shared-pages
+python -m scripts.stage_judge_site --check
+```
+
+Serve the stage at the loopback address above, then run the touch recorder in a fresh folder.
+
+```text
+node operator_ui/check_touch_lenses.mjs PYTHON CHROME http://127.0.0.1:8834/ build/touch-map
+node operator_ui/check_touch_lenses.mjs --check build/touch-map
+```
+
+The recorder opens all five cameras. It checks which element receives a tap at each control's center, tests for overlapping rectangles and detects floating trip labels that could hide a neighbouring station. With forklifts 01 and 02 driving to Shipping F and Packing D, it resizes to 320 × 640, 390 × 844 and 844 × 390. It taps Stop and Resume for 02, verifies that 01 keeps moving and checks both order IDs. Chrome emulates touch input. The recorder uses the browser simulation without a guest or an AI API.
+
 After editing the touch shortcut or the Packing floor camera JavaScript, rebuild their shared file with `python -m operator_ui.paired_optics_build --map-cameras --build PATH_TO_ESBUILD` using esbuild 0.25.12. Verify the bundle with `--map-cameras --check`. To repeat both phone entry paths in Chrome touch emulation, run `node operator_ui/check_touch_lenses.mjs PYTHON CHROME LOOPBACK_URL OUTPUT_FOLDER` against a staged site. `node operator_ui/check_touch_lenses.mjs --check` verifies the saved camera checks.
 
 The optional **Evidence → Recorded front cameras · twin pickup** entry opens the two Isaac films from the registered pickup trial. Its playback clock controls that recording.
