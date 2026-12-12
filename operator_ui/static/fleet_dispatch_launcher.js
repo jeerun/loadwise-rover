@@ -33,6 +33,13 @@
     const launch = document.getElementById("fleetLaunch");
     if (!launch) return false;
     if (document.getElementById("dispatchOpen")) return true;
+    const style = document.createElement("style");
+    style.textContent = `@media(max-width:420px){
+      .deliveryEdition[data-fleet=true] #fleetLaunch:has(#dispatchOpen){display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);width:100%;gap:3px}
+      .deliveryEdition #fleetLaunch:has(#dispatchOpen)>:is(button,details),.deliveryEdition #fleetLaunch #deliveryScenarios>summary{min-width:0;min-height:44px;padding-inline:3px;font-size:12px;line-height:1.15;white-space:normal}
+      .deliveryEdition #fleetLaunch #deliveryScenarios .fleetPresets{left:auto;right:0}
+    }`;
+    document.head.append(style);
     const button = document.createElement("button");
     button.id = "dispatchOpen";
     button.type = "button";

@@ -668,6 +668,19 @@ def expanded_assets(archive,prefix=""):
                                       "operator_ui/check_forklift_turn_model.mjs","operator_ui/check_forklift_turns.mjs")
                         curves="results/endurance-review/twin-mobile-pick/curved-travel/"
                         drive_source = archive.read(prefix+"operator_ui/forklift_drive_edition.py")
+                        if b'checked_bundle(bundle="fleet-dispatch")' in drive_source:
+                            studio_code+=("operator_ui/fleet_batch_attachments.py","operator_ui/check_fleet_batch.mjs",
+                                          "operator_ui/check_dispatch_language.mjs","operator_ui/check_dispatch_composer.mjs",
+                                          "scripts/test_judge_fleet_orders.py")
+                            studio_code+=tuple("operator_ui/static/"+file for file in (
+                                "fleet_orders_members.js","fleet_dispatch_launcher.js","fleet_dispatch_language.js",
+                                "fleet_dispatch_paths.js","fleet_dispatch_batch.js","fleet_dispatch_composer.js",
+                                "fleet_dispatch_composer.css","fleet-dispatch.min.js","fleet-dispatch-build.json"))
+                            if b"fleet_dispatch_service.json" in drive_source:
+                                studio_code+=("operator_ui/static/fleet_dispatch_service.json","operator_ui/static/fleet_dispatch_api.js",
+                                              "operator_ui/check_dispatch_api.mjs","operator_ui/check_dispatch_api_map.mjs",
+                                              "dispatch_api/README.md","dispatch_api/worker.mjs",
+                                              "dispatch_api/worker.test.mjs","dispatch_api/wrangler.jsonc")
                         if b"fleet_proof_dialog.js" in drive_source:
                             studio_code+=("operator_ui/static/fleet_proof_dialog.js","operator_ui/check_fleet_proof_return.mjs",
                                           "results/web-sweep/fleet-proof-return.json")
