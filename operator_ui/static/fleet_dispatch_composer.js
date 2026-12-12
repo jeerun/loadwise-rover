@@ -24,6 +24,12 @@
         <label><input type="radio" name="dispatchMode" id="dispatchModeLocal" value="local" checked>Local AI</label>
         <label><input type="radio" name="dispatchMode" id="dispatchModeApi" value="api">OpenAI API</label>
       </div><small id="dispatchModeNote" aria-live="polite"></small></div>
+      <div id="dispatchKeyOption" hidden>
+        <label class="dispatchKeyToggle"><input id="dispatchUseKey" type="checkbox" aria-controls="dispatchKeyEntry" autocomplete="off" disabled>Use my API key</label>
+        <div id="dispatchKeyEntry" hidden><p id="dispatchKeyNote"></p>
+          <label for="dispatchKeyField">Your OpenAI API key</label>
+          <input id="dispatchKeyField" type="password" maxlength="512" aria-describedby="dispatchKeyNote" autocomplete="off" spellcheck="false" autocapitalize="none" autocorrect="off" disabled>
+        </div></div>
       <div class="dispatchInputRow"><textarea id="dispatchRequest" rows="2" maxlength="350" dir="auto"
         aria-describedby="dispatchHint" placeholder="Send a pallet to Shipping F and another to Packing D"></textarea>
         <button id="dispatchPreview" type="submit">Preview on map</button></div>
@@ -47,6 +53,7 @@
     if (byId("mapNavigation")) byId("mapNavigation").append(review);
     else map.after(review);
     const form = byId("dispatchComposeForm"), preview = byId("dispatchPreview"), apiMode = byId("dispatchModeApi");
+    const useKey = byId("dispatchUseKey"), key = byId("dispatchKeyField");
     const offline = "OpenAI API is not connected for this site. Use Local AI.";
     let draft = null;
     let pending = null;
@@ -56,11 +63,24 @@
       status.textContent = message;
       status.dataset.state = state;
     }
+    function forgetKey() {
+      key.value = "";
+      useKey.checked = false;
+    }
     function updateMode() {
-      const available = !apiMode.checked || window.LoadWiseDispatchAPI?.configuration()?.available === true;
+      const api = apiMode.checked ? window.LoadWiseDispatchAPI?.configuration() : null;
+      const available = !apiMode.checked || api?.available === true;
+      const canUseKey = api?.available === true && api.personalAvailable === true && Boolean(api.origin);
+      byId("dispatchKeyOption").hidden = !canUseKey;
+      useKey.disabled = !canUseKey;
+      if (!canUseKey) forgetKey();
+      byId("dispatchKeyEntry").hidden = !useKey.checked;
+      key.disabled = !useKey.checked || Boolean(pending);
+      byId("dispatchKeyNote").textContent = useKey.checked
+        ? `Preview sends your key to the team service at ${api.origin}, which forwards it to OpenAI. Any charges apply to your OpenAI account.` : "";
       byId("dispatchModeNote").textContent = !apiMode.checked ? "Runs in this browser without installation or sign-in."
         : available ? "Preview sends this request and the fleet options to the team’s OpenAI service." : offline;
-      preview.disabled = !available || Boolean(pending);
+      preview.disabled = !available || Boolean(pending) || (useKey.checked && !key.value);
       return available;
     }
     function stopRequest() {
@@ -84,6 +104,7 @@
       marked.clear();
     }
     function close(focus = true) {
+      forgetKey();
       stopRequest();
       clearDraft();
       say("");
@@ -101,6 +122,7 @@
       request.focus();
     };
     byId("dispatchClose").addEventListener("click", () => close());
+    window.addEventListener("pagehide", () => close(false));
     byId("tourStart")?.addEventListener("click", () => { if (!panel.hidden) close(false); }, true);
 
     function badge(index) {
@@ -180,7 +202,15 @@
       event.preventDefault();
       if (pending) return;
       clearDraft();
+      const personal = useKey.checked;
+      let keyForPreview = personal ? key.value : undefined;
+      key.value = "";
       if (!updateMode()) return say(offline, "error");
+      if (personal && (!useKey.checked || !keyForPreview)) {
+        say(useKey.checked ? "Enter your OpenAI API key for this preview." : "Personal-key access changed. Review the selected service before retrying.", "error");
+        if (useKey.checked) key.focus();
+        return;
+      }
       if (!request.value.trim()) {
         say("Enter a delivery request or choose an example below.", "error");
         request.focus();
@@ -192,9 +222,13 @@
         pending = job;
         form.setAttribute("aria-busy", "true");
         preview.disabled = true;
+        key.disabled = true;
         say("Preparing your API draft…");
         try {
-          parsed = await window.LoadWiseDispatchAPI.parse(request.value, batch.catalog(), {signal:job.signal});
+          const response = window.LoadWiseDispatchAPI.parse(request.value, batch.catalog(),
+            personal ? {signal:job.signal, personalKey:keyForPreview} : {signal:job.signal});
+          keyForPreview = undefined;
+          parsed = await response;
         } catch {
           parsed = {ok:false, message:"The API request failed. Try again or select Local AI."};
         }
@@ -217,8 +251,20 @@
       say(hadDraft ? "Request changed. Preview the new assignments." : "");
     });
     for (const radio of panel.querySelectorAll('[name="dispatchMode"]')) {
-      radio.addEventListener("change", () => { stopRequest(); clearDraft(); say(""); });
+      radio.addEventListener("change", () => { forgetKey(); stopRequest(); clearDraft(); say(""); });
     }
+    useKey.addEventListener("change", () => {
+      key.value = "";
+      stopRequest(); clearDraft(); say("");
+      if (useKey.checked) key.focus();
+    });
+    key.addEventListener("input", () => {
+      clearDraft(); say("");
+      preview.disabled = !key.value || Boolean(pending);
+    });
+    key.addEventListener("keydown", event => {
+      if (event.key === "Enter") { event.preventDefault(); if (!preview.disabled) preview.focus(); }
+    });
     request.addEventListener("keydown", event => {
       if (event.key !== "Enter" || event.shiftKey || event.isComposing || event.keyCode === 229) return;
       event.preventDefault();

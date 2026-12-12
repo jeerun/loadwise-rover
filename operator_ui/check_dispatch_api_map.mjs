@@ -13,7 +13,7 @@ const legs = ["shipping", "packing"].map(destination => ({vehicle:null, task:"lo
 const receipt = {scope:"Staged browser map and real cross-origin POST to a loopback fixture. No hosted inference or live QNX trial."};
 await mkdir(output,{recursive:true});
 
-await withBrowser(python, chrome, async ({cdp, click, evaluate, origin, info, exceptions}) => {
+await withBrowser(python, chrome, async ({cdp, click, evaluate, origin, info, exceptions, onEvent}) => {
   assert.equal(new URL(origin).hostname, "127.0.0.1");
   const posts = [];
   let preflights = 0;
@@ -63,6 +63,7 @@ await withBrowser(python, chrome, async ({cdp, click, evaluate, origin, info, ex
     await click("dispatchModeApi");
     assert.ok(await evaluate("dispatchPreview.disabled"));
     assert.equal(await evaluate("dispatchModeNote.textContent"),"OpenAI API is not connected for this site. Use Local AI.");
+    assert.equal(await evaluate("dispatchKeyField.getClientRects().length"),0,"Disconnected service never solicits a key");
     assert.deepEqual(await history(),[]);
     await evaluate(`(()=>{const m=document.createElement('meta');m.name='loadwise-dispatch-api';m.content=${JSON.stringify(url)};document.head.append(m)})()`);
     await click("dispatchModeLocal");await click("dispatchModeApi");await enter(sentence);
@@ -98,6 +99,81 @@ await withBrowser(python, chrome, async ({cdp, click, evaluate, origin, info, ex
     assert.deepEqual(receipt.orders.map(r=>[r.vehicle,r.to,r.decision]),[["forklift","shipping","ADMIT"],["forklift-2","packing","ADMIT"]]);
     assert.ok(preflights>=1,"Browser enforced cross-origin JSON preflight");
     assert.equal(posts.length,3);
+    // Exercise the optional billing choice with a dummy credential. This HTTPS
+    // hostname is reserved and intercepted inside the isolated test browser.
+    await cdp("Emulation.setDeviceMetricsOverride",{width:1280,height:820,deviceScaleFactor:1,mobile:false});
+    await cdp("Page.navigate",{url:origin+"/"});
+    await until(()=>evaluate("!!window.squareFleetInspection && !!document.getElementById('dispatchOpen')").catch(()=>false),"Fresh map");
+    const personalEndpoint = "https://dispatch-fixture.invalid/interpret";
+    const sampleKey = "sk-proj-" + "example".repeat(5);
+    const personalPosts = [];
+    const fixtureErrors = [];
+    await cdp("Fetch.enable",{patterns:[{urlPattern:personalEndpoint,requestStage:"Request"}]});
+    const removeFixture = onEvent("Fetch.requestPaused",async ({requestId,request})=>{
+      try {
+        const headers = new Headers(request.headers);
+        const preflight = request.method === "OPTIONS";
+        if (!preflight) {
+          assert.equal(request.url,personalEndpoint);
+          assert.equal(request.method,"POST");
+          assert.equal(headers.get("authorization")==="Bearer "+sampleKey,true,"Only the chosen visitor credential is forwarded");
+          assert.equal(request.postData.includes(sampleKey),false);
+          const payload = JSON.parse(request.postData);
+          assert.equal(payload.text,sentence);
+          assert.equal(payload.credential,"personal");
+          personalPosts.push(true);
+        }
+        const responseHeaders = Object.entries({
+          "Access-Control-Allow-Origin":origin, "Access-Control-Allow-Methods":"POST, OPTIONS",
+          "Access-Control-Allow-Headers":"Content-Type, Authorization", "Content-Type":"application/json"
+        }).map(([name,value])=>({name,value}));
+        await cdp("Fetch.fulfillRequest",{requestId,responseCode:preflight?204:200,responseHeaders,
+          ...(preflight?{}:{body:Buffer.from(JSON.stringify({ok:true,legs})).toString("base64")})});
+      } catch(error) {
+        fixtureErrors.push(error);
+        await cdp("Fetch.failRequest",{requestId,errorReason:"Failed"}).catch(()=>{});
+      }
+    });
+    try {
+      await evaluate(`(()=>{let m=document.querySelector('meta[name=loadwise-dispatch-api]');if(!m){m=document.createElement('meta');m.name='loadwise-dispatch-api';document.head.append(m)}m.content=${JSON.stringify(personalEndpoint)}})()`);
+      await click("dispatchOpen");
+      await until(()=>evaluate("document.activeElement.id==='dispatchRequest'"),"Open optional key controls");
+      await click("dispatchModeApi"); await enter(sentence);
+      assert.equal(await evaluate("dispatchUseKey.checked"),false);
+      await click("dispatchUseKey");
+      assert.equal(await evaluate("dispatchKeyField.type"),"password");
+      assert.equal(await evaluate("dispatchKeyNote.textContent.includes('dispatch-fixture.invalid')"),true);
+      await evaluate("dispatchKeyField.scrollIntoView({block:'center',behavior:'instant'})");
+      const {data} = await cdp("Page.captureScreenshot",{format:"jpeg",quality:88});
+      await writeFile(join(output,"personal-key-option.jpg"),Buffer.from(data,"base64"));
+      const typeKey = async () => {
+        await evaluate("dispatchKeyField.focus()");
+        await cdp("Input.insertText",{text:sampleKey});
+      };
+      await typeKey();
+      assert.equal(personalPosts.length,0,"Entering a credential sends nothing");
+      await click("dispatchModeLocal");
+      assert.equal(await evaluate("dispatchKeyField.value.length"),0,"Switching back to Local discards the entry");
+      await click("dispatchModeApi");
+      if (!await evaluate("dispatchUseKey.checked")) await click("dispatchUseKey");
+      await typeKey();
+      await click("dispatchPreview");
+      assert.equal(await evaluate("dispatchKeyField.value.length"),0,"Preview clears the input immediately");
+      await until(async()=>{
+        if(fixtureErrors.length) throw fixtureErrors[0];
+        return (await rows()).length===2;
+      },"Personal-key preview with a controlled HTTPS response",10000);
+      assert.equal(personalPosts.length,1);
+      assert.deepEqual(await history(),[],"Preview is separate from authorizing the two deliveries");
+      assert.equal(await evaluate(`[document.documentElement.outerHTML,JSON.stringify(localStorage),JSON.stringify(sessionStorage),location.href].some(v=>v.includes(${JSON.stringify(sampleKey)}))`),false);
+      await click("dispatchConfirm");
+      assert.equal((await history()).length,2);
+      assert.equal(personalPosts.length,1,"Map confirmation does not run another inference");
+      receipt.personalKey = {transport:"HTTPS intercepted in Chrome using a dummy credential",previews:1,confirmedOrders:2};
+    } finally {
+      removeFixture();
+      await cdp("Fetch.disable");
+    }
     assert.deepEqual(exceptions,[]);
     receipt.preflights=preflights;receipt.posts=posts.length;
   } finally {
@@ -106,4 +182,4 @@ await withBrowser(python, chrome, async ({cdp, click, evaluate, origin, info, ex
   }
 },["--stage",resolve(stage)],"operator_ui/serve_camera_stage.py");
 await writeFile(join(output,"api-map.json"),JSON.stringify(receipt,null,2)+"\n");
-console.log("Dispatch modes passed on the staged map with three loopback requests and two confirmed orders.");
+console.log("Dispatch modes passed on the staged map, including a one-preview visitor key and two distinct confirmed orders.");

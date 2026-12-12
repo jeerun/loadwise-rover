@@ -18,6 +18,8 @@ const catalogue = {
 const sentence = "Send FL1 to Shipping F and FL2 to Packing D";
 const legs = ["shipping","packing"].map((destination,i)=>({task:"loaded-pallet",destination,vehicle:catalogue.vehicles[i].id}));
 const body = (text=sentence) => JSON.stringify({text,catalogue});
+const personalBody = (text=sentence) => JSON.stringify({text,catalogue,credential:"personal"});
+const visitorKey = "private-test-token_9.~+/-=";
 function request(payload=body(), headers={}) {
   return new Request(url,{method:"POST",headers:{"Content-Type":"application/json",Origin:origin,...headers},body:payload});
 }
@@ -86,18 +88,85 @@ test("API idioms retain ordinal forklift assignments and all map constraints",as
   assert.equal(env.calls.length,1);
 });
 
-test("unknown origins, preflight methods and custom credential headers are rejected without inference",async t=>{
+test("only the map origin, POST and the two supported CORS headers pass preflight",async t=>{
   const env=mock(t);
   const forbidden=await failure(request(body(),{Origin:origin + ".example.test"}),env,403);
   assert.equal(forbidden.headers.get("Access-Control-Allow-Origin"),null);
-  for (const [method,headers,status] of [["POST","content-type",204],["DELETE","content-type",403],["POST","authorization",403]]) {
+  for (const [method,headers,status] of [["POST","content-type",204],["POST","Content-Type, Authorization",204],
+    ["DELETE","content-type",403],["POST","authorization, x-api-key",403]]) {
     const req=new Request(url,{method:"OPTIONS",headers:{Origin:origin,"Access-Control-Request-Method":method,"Access-Control-Request-Headers":headers}});
-    assert.equal((await worker.fetch(req,env)).status,status);
+    const response=await worker.fetch(req,env);
+    assert.equal(response.status,status);
+    if (status===204) {
+      assert.equal(response.headers.get("Access-Control-Allow-Headers"),"Content-Type, Authorization");
+      assert.equal(response.headers.get("Access-Control-Allow-Credentials"),null);
+    }
   }
   await failure(new Request(url,{headers:{Origin:origin}}),env,405);
   await failure(new Request(url+"/execute",{headers:{Origin:origin}}),env,404);
   await failure(request(body(),{Origin:"null"}),env,403);
   assert.equal(env.calls.length,0);
+});
+
+test("an opted-in visitor pays for one grounded preview with or without a team key",async t=>{
+  const env=mock(t), auth={Authorization:"Bearer " + visitorKey};
+  for (const teamKey of ["team-key-for-test",""]) {
+    env.OPENAI_API_KEY=teamKey;
+    const response=await worker.fetch(request(personalBody(),auth),env);
+    assert.deepEqual(await response.json(),{ok:true,legs});
+    const {endpoint,input,options}=env.calls.at(-1);
+    assert.equal(endpoint,"https://api.openai.com/v1/responses");
+    assert.equal(options.redirect,"error");
+    assert.equal(options.headers.Authorization,auth.Authorization);
+    assert.equal(options.body.includes(visitorKey),false);
+    assert.equal(input.store,false);
+  }
+  assert.equal(env.calls.length,2);
+  await failure(request(),env,503);
+  assert.equal(env.calls.length,2,"a later team request cannot reuse the previous visitor's key");
+});
+
+test("bad credentials, missing personal intent, insecure endpoints and wrong origins never reach OpenAI",async t=>{
+  const env=mock(t);
+  for (const authorization of ["", "Bearer", "Basic " + visitorKey, "Bearer short",
+    "Bearer " + "a".repeat(513), "Bearer key with spaces", "Bearer a visitor, Bearer " + visitorKey,
+    "Bearer aaa=bbb012345678901234567"]) {
+    await failure(request(personalBody(),{Authorization:authorization}),env,401);
+  }
+  await failure(request(personalBody()),env,401);
+  const auth={Authorization:"Bearer " + visitorKey};
+  await failure(request(body(),auth),env,400);
+  await failure(request(JSON.stringify({text:sentence,catalogue,credential:"team"}),auth),env,400);
+  const insecure=new Request(url.replace("https:","http:"),request(personalBody(),auth));
+  await failure(insecure,env,403);
+  const localOrigin="http://localhost:8181";
+  await failure(request(personalBody(),{...auth,Origin:localOrigin}),{...env,ALLOWED_ORIGIN:localOrigin},403);
+  await failure(request(personalBody(),{...auth,Origin:"https://other.invalid"}),env,403);
+  await failure(new Request(url + "?key=example",request(personalBody(),auth)),env,404);
+  assert.equal(env.calls.length,0);
+});
+
+test("personal previews share quota and semantics, suppress reflected keys, never retry against the team account",async t=>{
+  const env=mock(t), auth={Authorization:"Bearer " + visitorKey};
+  const loggers=["log","debug","info","warn","error"].map(name=>t.mock.method(console,name,()=>{}));
+  await failure(request(personalBody("Don't send a pallet to shipping"),auth),env,422);
+  await failure(request(personalBody(),auth),{...env,DISPATCH_LIMIT:{limit:async()=>({success:false})}},429);
+  assert.equal(env.calls.length,0);
+  for (const [upstream,expected] of [[401,401],[403,401],[429,429],[500,503],[302,503]]) {
+    env.reply=()=>new Response(visitorKey,{status:upstream,headers:{Location:"https://other.invalid/" + visitorKey}});
+    const response=await worker.fetch(request(personalBody(),auth),env);
+    assert.equal(response.status,expected);
+    assert.equal((await response.text()).includes(visitorKey),false);
+    assert.equal(JSON.stringify([...response.headers]).includes(visitorKey),false);
+  }
+  env.reply=()=>completion({legs:[{...legs[0],destination:visitorKey}]});
+  const malformed=await worker.fetch(request(personalBody(),auth),env);
+  assert.equal(malformed.status,422);
+  assert.equal((await malformed.text()).includes(visitorKey),false);
+  assert.equal(env.calls.length,6);
+  assert.ok(env.calls.every(call=>call.endpoint==="https://api.openai.com/v1/responses" &&
+    call.options.redirect==="error" && call.options.headers.Authorization===auth.Authorization));
+  assert.ok(loggers.every(fn=>fn.mock.callCount()===0));
 });
 
 test("malformed, oversized and unsupported requests use zero model calls",async t=>{

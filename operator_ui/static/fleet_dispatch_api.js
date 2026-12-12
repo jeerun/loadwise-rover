@@ -15,6 +15,12 @@
     } catch { /* An incomplete deployment URL disables the network mode. */ }
     return null;
   };
+  function configuration(url = endpoint()) {
+    const target = url ? new URL(url) : null;
+    const trustedPage = location.protocol === "https:" || loopback(location.hostname);
+    return {available:Boolean(target), personalAvailable:Boolean(trustedPage && target?.protocol === "https:" &&
+      target.pathname === "/interpret"), origin:target?.origin || ""};
+  }
 
   // Preserve every named slot, quantity and condition. Only rewrite known dispatch idioms.
   function groundedIntent(text, catalogue) {
@@ -91,9 +97,18 @@
     } finally { reader.releaseLock(); }
   }
 
-  async function parse(input, catalogue, {signal} = {}) {
+  async function parse(input, catalogue, options = {}) {
     const url = endpoint();
     if (!url) return fail("API mode has no configured endpoint. Use on-device mode.");
+    const {signal,personalKey} = options;
+    const personal = Object.hasOwn(options,"personalKey");
+    if (personal) {
+      if (!configuration(url).personalAvailable) return fail("A trusted interpretation endpoint is required for your key.");
+      if (typeof personalKey !== "string" || personalKey.length < 16 || personalKey.length > 512 ||
+          !/^[A-Za-z0-9._~+\/-]+=*$/.test(personalKey) || /\s/.test(personalKey)) {
+        return fail("Enter a valid API key for this preview or select another mode.");
+      }
+    }
     const text = typeof input === "string" ? input.trim() : "";
     if (!text || text.length > 350 || /[\x00-\x08\x0b\x0c\x0e-\x1f]/.test(text)) {
       return fail("Enter a delivery instruction of up to 350 characters.");
@@ -108,15 +123,26 @@
         vehicles:catalogue.vehicles.map(({id,name,code,kind,station,available}) => ({id,name,code,kind,station,available})),
         tasks:catalogue.tasks.map(({id,label,mass_kg,destinations}) => ({id,label,mass_kg,destinations}))
       };
-      const body = JSON.stringify({text, catalogue:map});
+      const payload = {text, catalogue:map};
+      const headers = {"Content-Type":"application/json"};
+      if (personal) {
+        payload.credential = "personal";
+        headers.Authorization = "Bearer " + personalKey;
+      }
+      const body = JSON.stringify(payload);
+      if (personal && body.includes(personalKey)) return fail("Keep your API key in the key field only.");
       if (body.length > 12288) return fail("This map catalogue is too large for API mode.");
       const response = await fetch(url, {
-        method:"POST", headers:{"Content-Type":"application/json"}, body,
+        method:"POST", headers, body,
         signal:controller.signal, mode:"cors", credentials:"omit", redirect:"error", cache:"no-store", referrerPolicy:"no-referrer"
       });
+      if (personal && response.status === 401) return fail("OpenAI could not authorize your key. Check the key or switch to Local AI.");
       if (response.status === 429) return fail("The interpretation service is busy. Retry or use on-device mode.");
       if (!response.ok && response.status !== 422) return fail("The interpretation service is unavailable. Use on-device mode.");
       const reply = await readReply(response);
+      if (personal && (response.status === 422 || reply?.ok === false)) {
+        return fail("OpenAI could not interpret this request. Name each load and destination, then preview again.");
+      }
       if (response.status === 422 && reply?.ok !== false) return fail("The service could not interpret that instruction.");
       return validate(reply, groundedIntent(text, map), map);
     } catch {
@@ -130,5 +156,5 @@
     }
   }
 
-  globalThis.LoadWiseDispatchAPI = Object.freeze({configuration:() => ({available:Boolean(endpoint())}), groundedIntent, parse});
+  globalThis.LoadWiseDispatchAPI = Object.freeze({configuration:() => configuration(), groundedIntent, parse});
 })();

@@ -19,17 +19,23 @@ const catalogue = {
 const api = globalThis.LoadWiseDispatchAPI;
 const pair = ["shipping","packing"].map(destination => ({vehicle:null,task:"loaded-pallet",destination}));
 const sentence = "Send two pallets, one to Shipping F and one to Packing D";
-let endpoint = "", pageHost = "127.0.0.1", received = [], response;
+let endpoint = "", pageHost = "127.0.0.1", pageProtocol = "http:", received = [], response;
 globalThis.document = {querySelector: selector => {
   assert.equal(selector, 'meta[name="loadwise-dispatch-api"]');
   return endpoint ? {content:endpoint} : null;
 }};
-globalThis.location = {get hostname() { return pageHost; }};
+globalThis.location = {get hostname() { return pageHost; },get protocol() { return pageProtocol; }};
 const server = http.createServer(async (req, res) => {
   let text = "";
   for await (const data of req) text += data;
   received.push({body:JSON.parse(text), req});
   response(res);
+});
+let redirected = 0;
+const otherOrigin = http.createServer((req,res) => {
+  redirected++;
+  res.writeHead(200,{"Content-Type":"application/json"});
+  res.end(JSON.stringify({ok:true,legs:pair}));
 });
 function respond(body, status = 200) {
   response = res => { res.writeHead(status, {"Content-Type":"application/json"}); res.end(JSON.stringify(body)); };
@@ -44,8 +50,9 @@ const rejectsDraft = async (text, opts) => {
 };
 
 server.listen(0, "127.0.0.1");
+otherOrigin.listen(0, "127.0.0.1");
 try {
-  await once(server, "listening");
+  await Promise.all([once(server,"listening"),once(otherOrigin,"listening")]);
   const loopback = "http://127.0.0.1:" + server.address().port + "/interpret";
   for (endpoint of ["", "/interpret", "http://other.test/interpret", "https://user:secret@other.test/x", "https://other.test/?key=x"]) {
     assert.equal(api.configuration().available,false);
@@ -56,6 +63,10 @@ try {
   assert.equal(api.configuration().available,false);
   endpoint = "https://api.example/interpret";
   assert.equal(api.configuration().available,true);
+  assert.equal(api.configuration().personalAvailable,false,"Public HTTP map cannot collect personal credentials");
+  pageProtocol = "https:";
+  assert.deepEqual(api.configuration(),{available:true,personalAvailable:true,origin:"https://api.example"});
+  pageProtocol = "http:";
   endpoint = loopback;
   pageHost = "127.0.0.1";
   assert.equal(api.configuration().available,true);
@@ -70,6 +81,66 @@ try {
   assert.equal(body.text,sentence);
   assert.deepEqual(Object.keys(body).sort(),["catalogue","text"]);
   assert.equal(JSON.stringify(body).includes("private"),false);
+
+  // Personal credentials require production-style HTTPS. A local fetch double verifies the wire contract
+  // without putting even a dummy bearer on the actual plaintext server.
+  const dummy = "loadwise-test_personal.token-123";
+  const plaintextCount = received.length;
+  assert.equal(api.configuration().personalAvailable,false);
+  await rejectsDraft(sentence,{personalKey:dummy});
+  assert.equal(received.length,plaintextCount);
+  const realFetch = globalThis.fetch, secureUrl = "https://dispatch-fixture.invalid/interpret";
+  let calls = [], secureReply = () => Response.json({ok:true,legs:pair});
+  try {
+    endpoint = secureUrl;
+    globalThis.fetch = async (url, options) => {
+      assert.equal(url,secureUrl);
+      calls.push({headers:new Headers(options.headers),payload:JSON.parse(options.body),options});
+      return secureReply();
+    };
+    assert.equal(api.configuration().personalAvailable,true);
+    assert.deepEqual(await parse(sentence,{personalKey:dummy}),{ok:true,legs:pair});
+    const personal = calls.at(-1);
+    assert.equal(personal.options.method,"POST");
+    assert.equal(personal.options.credentials,"omit");
+    assert.equal(personal.options.redirect,"error");
+    assert.equal(personal.options.referrerPolicy,"no-referrer");
+    assert.equal(personal.headers.get("Authorization"),"Bearer " + dummy);
+    assert.equal(personal.payload.credential,"personal");
+    assert.ok(!personal.options.body.includes(dummy));
+    assert.deepEqual(await parse(),{ok:true,legs:pair});
+    assert.equal(calls.at(-1).headers.has("Authorization"),false,"team preview cannot inherit the last key");
+    assert.equal(calls.at(-1).payload.credential,undefined);
+    const count = calls.length;
+    await rejectsDraft(sentence + " " + dummy,{personalKey:dummy});
+    for (const key of [undefined, null, "", "short", dummy + "\n", dummy + " secret", "k".repeat(513), "ab=c" + dummy]) {
+      await rejectsDraft(sentence,{personalKey:key});
+    }
+    for (endpoint of [secureUrl.replace("/interpret","/other/interpret"),secureUrl.replace("/interpret","/other")]) {
+      assert.equal(api.configuration().personalAvailable,false);
+      await rejectsDraft(sentence,{personalKey:dummy});
+    }
+    assert.equal(calls.length,count,"invalid personal mode must not send a request under either payer");
+    endpoint = secureUrl;
+    for (const status of [200,401,422]) {
+      secureReply = () => Response.json({ok:false,message:"echo " + dummy},{status});
+      assert.ok(!(await rejectsDraft(sentence,{personalKey:dummy})).includes(dummy));
+    }
+    secureReply = () => Response.redirect("https://other.invalid/interpret",307);
+    assert.equal(await rejectsDraft(sentence,{personalKey:dummy}),"The interpretation service is unavailable. Use on-device mode.");
+    assert.equal(calls.at(-1).options.redirect,"error");
+  } finally {
+    globalThis.fetch = realFetch;
+    endpoint = loopback;
+  }
+  // Real loopback requests verify fetch's redirect handling against a distinct listening origin.
+  for (const status of [302,307,308]) {
+    response = res => { res.writeHead(status,{Location:"http://127.0.0.1:" + otherOrigin.address().port + "/interpret"});res.end(); };
+    await rejectsDraft();
+    assert.equal(redirected,0,"a redirect must never reach another origin");
+    assert.equal(received.at(-1).req.headers.authorization,undefined);
+  }
+  respond({ok:true,legs:pair});
 
   const paraphrase = "Please haul two thirty-three kg pallets, one over to Shipping F and one over to Packing D";
   assert.equal(LoadWiseDispatchLanguage.parse(paraphrase,catalogue).ok,false);
@@ -114,8 +185,9 @@ try {
     realTimeout(() => pending.abort(),25);
     assert.match(await request,/cancelled/);
   } finally { globalThis.setTimeout = realTimeout; }
-  console.log("PASS dispatch API: real loopback POST, strict endpoint and result, protected meaning, clarification, timeout and cancellation.");
+  console.log("PASS dispatch API: team/personal isolation, explicit payer, redirects blocked across origins, protected meaning, clarification, timeout and cancellation.");
 } finally {
   server.closeAllConnections();
-  await new Promise(resolve => server.close(resolve));
+  otherOrigin.closeAllConnections();
+  await Promise.all([server,otherOrigin].map(s=>new Promise(resolve=>s.close(resolve))));
 }
