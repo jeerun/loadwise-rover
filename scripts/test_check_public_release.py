@@ -539,6 +539,8 @@ class ReleaseRecord(unittest.TestCase):
         manifest = json.loads(self.manifest)
         manifest["files"].update({"submission/forklift-drive.min.js": {"sha256": "1" * 64},
                                   "submission/open-fleet.js": {"sha256": "2" * 64},
+                                  "submission/fleet-orders-extension.bin": {"sha256": "a" * 64},
+                                  "submission/fleet-orders-edits.bin": {"sha256": "e" * 64},
                                   "submission/Shipping-Forklift.html": {"sha256": "3" * 64},
                                   "submission/unread.js": {"sha256": "4" * 64},
                                   "submission/fleet-tour.css": {"sha256": "d" * 64},
@@ -571,6 +573,8 @@ class ReleaseRecord(unittest.TestCase):
             "files": {"index.html": self.pages["index.html"], "submission/Factory-Square.html": "a" * 64,
                       "submission/Fleet-Orders.html": "b" * 64, "submission/forklift-drive.min.js": "1" * 64,
                       "submission/open-fleet.js": "2" * 64, "submission/Shipping-Forklift.html": "3" * 64,
+                      "submission/fleet-orders-extension.bin": "a" * 64,
+                      "submission/fleet-orders-edits.bin": "e" * 64,
                       "submission/fleet-tour.css": "d" * 64,
                       "submission/factory-environment.min.js": "8" * 64, "submission/Factory-Control.html": "9" * 64},
             "shared_page_application_sha256": {"submission/Shipping-Forklift.html": "6" * 64}})

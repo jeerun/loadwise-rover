@@ -128,6 +128,54 @@
         "results/endurance-review/factory-square/online/releases/pages-2026-12-11/practice-visibility/check.json": "node operator_ui/check_practice_visibility.mjs --check",
         "results/endurance-review/factory-square/online/releases/pages-2026-12-11/qnx-coverage/browser.json": "node operator_ui/check_qnx_coverage.mjs --check-public"
       }
+    },
+    {
+      "id": "pages-2026-12-12",
+      "url": "https://jeerun.github.io/loadwise-rover/",
+      "status": "Deployed by .github/workflows/pages.yml and verified file by file on 2026-12-12T12:42:06.220942+00:00 with python -m scripts.verify_pages_site (pages-verification.json). The receipts in observed_by were recorded against this deployment.",
+      "publication_record": null,
+      "repository_revision": "e7066b385467f67081667510e7eb9076408d832a",
+      "repository_revision_basis": "Each application digest equals the SHA-256 of the same path at this commit; index.html is operator_ui/static/factory_entry.html with LF line endings. The served manifest equals the stage of this commit.",
+      "verification": "releases/pages-2026-12-12/pages-verification.json",
+      "manifest_sha256": "ce1f054529018f77c9c3950fc06121accf8e2071e112cf5760d7fd37b2ee551d",
+      "applications": {
+        "index.html": "8d459f2446f4c525fe1361aaf5fc187cc269a9f6dc14ffb18371c796fbba4d7f",
+        "submission/Fleet-Orders.html": "9c05b1c744a25503022dee9ff244c2a3d975e270ab3fe7b74ee8bd1ee7a4ea55",
+        "submission/Paired-Pickup.mp4": "9d06ed0418780f584cfb5ddefbc1e3dce9e23d6bf49a23622812bd96bd234da5",
+        "submission/Pallet-Fleet.html": "8a48f5feae3eabb6baeee75c2d9f847d16e4fad77c4b3b75058b85af930b66c7",
+        "submission/QNX-Coverage.html": "3090e03d129830133e75758edc8723dcf09e01791ee35ccfb7d5e90703bab28f",
+        "submission/Twin-Mobile-Pick.html": "5d1066630a8abd8da57c03982f507f0f2cde544870e95bdd565c266908dc4126"
+      },
+      "application_sources": {
+        "index.html": "operator_ui/static/factory_entry.html"
+      },
+      "manifest_observed": {
+        "fleet_orders_application_sha256": "9c05b1c744a25503022dee9ff244c2a3d975e270ab3fe7b74ee8bd1ee7a4ea55",
+        "forklift_driving_application_sha256": "2b63eef9ee6d8678e41b0324f681c47729ab82cd38f3e8a4be782be3b9e8f636",
+        "files": {
+          "index.html": "8d459f2446f4c525fe1361aaf5fc187cc269a9f6dc14ffb18371c796fbba4d7f",
+          "submission/Factory-Square.html": "4c1c85f5bc653995fa1248f7d6f5876c4ad435c42a8f8cc829d5f217a19fe827",
+          "submission/Fleet-Orders.html": "74611bf27535560f68863f2e6eea8d3791b2c60e6f68d75efe834f13cbf0d71d",
+          "submission/forklift-drive.min.js": "17732cfc30673260fc2949e54122215bd1f97a697af8788e3fc847e2c935b760",
+          "submission/factory-environment.min.js": "c0581e7841996cfa6031ec868378de61407327620101cb2e9a0d06b4e23b62a2",
+          "submission/open-fleet.js": "71c674f1b778b926c1511cd626bf48de9169f37045c5bbb36098d0e34c39c9ce",
+          "submission/Factory-Control.html": "911fdb71f319b407253703ef9ecfab60a357991377e2be51906f4f7025bccb5b",
+          "submission/Shipping-Forklift.html": "90eeb58a9610f9efbf84e88df3186632cd3d0411787c0937d8bdaa54214edcdc",
+          "submission/fleet-tour.css": "2ac5375eeb13d6581d2f9cca73a6750f66f3dca14e1f5866404dd6a8c7d1d4c1",
+          "submission/fleet-orders-extension.bin": "83ac62168dbe1a0ab765bb2ae4b17d1fa5383a1fec51291f9d39cd9ae46e4a1b",
+          "submission/fleet-orders-edits.bin": "6da0ca48d3f1a74a2220e76a9a83f1120e308131ef2d4b4a46219c389e8396a3"
+        },
+        "shared_page_application_sha256": {
+          "submission/Shipping-Forklift.html": "021b92d490543a5448304f891a84380527c3ae73b1127641086367818f206339"
+        }
+      },
+      "observed_by": {
+        "results/endurance-review/factory-square/online/releases/pages-2026-12-12/first-visit/browser.json": "node operator_ui/check_first_visit.mjs --check-public",
+        "results/endurance-review/factory-square/online/releases/pages-2026-12-12/usability/browser.json": "node operator_ui/check_pallet_quick.mjs --check-public",
+        "results/endurance-review/factory-square/online/releases/pages-2026-12-12/rack-slot-orders/browser.json": "node operator_ui/check_rack_slot_desk.mjs --check-public",
+        "results/endurance-review/factory-square/online/releases/pages-2026-12-12/practice-visibility/check.json": "node operator_ui/check_practice_visibility.mjs --check",
+        "results/endurance-review/factory-square/online/releases/pages-2026-12-12/qnx-coverage/browser.json": "node operator_ui/check_qnx_coverage.mjs --check-public"
+      }
     }
   ]
 }

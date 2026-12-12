@@ -102,6 +102,21 @@ the deployed commit checked out, `SITE=https://<owner>.github.io/loadwise-rover/
    `python -m scripts.check_public_release --require-current`, which passes once the newest release serves
    this checkout.
 
+## December 12 Pages release
+
+[Pages deployed `da84c1bb548a`](https://github.com/jeerun/loadwise-rover/actions/runs/48973423122).
+At 12:42 UTC, [anonymous verification](releases/pages-2026-12-12/pages-verification.json) matched the
+manifest and all 392 files. Revision `e7066b385467` adds gallery and entrance receipts for that same
+stage. It is the comparison revision in `pages-2026-12-12`. Its manifest starts with `ce1f05452901`.
+This release includes the individual hashes of the two compressed order attachments. The delivery
+check rebuilds the public loader with those hashes and verifies the application it opened.
+
+Chrome 158 opened the [map and pickup comparison](releases/pages-2026-12-12/first-visit/browser.json),
+ran the [order walkthrough](releases/pages-2026-12-12/usability/browser.json), exchanged
+[two rack locations](releases/pages-2026-12-12/rack-slot-orders/browser.json), checked
+[vehicle visibility](releases/pages-2026-12-12/practice-visibility/check.json) and followed
+[QNX source links](releases/pages-2026-12-12/qnx-coverage/browser.json). Phone widths used desktop touch emulation.
+
 ## December 11 Pages release
 
 The public site served revision `1b42e83bf88f` during the five Chrome 158 visits registered as
