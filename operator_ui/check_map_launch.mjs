@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {mkdir, readFile, writeFile} from "node:fs/promises";
 import {join, resolve} from "node:path";
+import {gunzipSync} from "node:zlib";
 import {withBrowser, until} from "./chromium.mjs";
 
 const [python, chrome, stage, out] = process.argv.slice(2);
@@ -11,11 +12,33 @@ assert.ok(out,"Expected Python, Chrome, staged site, output directory");
 const manifestBytes = await readFile(join(stage,"manifest.json"));
 const manifest = JSON.parse(manifestBytes);
 const report = {schema:"loadwise-map-launch/1", source:"local HTTP",
-  manifest_sha256:createHash("sha256").update(manifestBytes).digest("hex"), visits:[], rejected:[]};
+  manifest_sha256:createHash("sha256").update(manifestBytes).digest("hex"), visits:[], rejected:[], single_byte:[]};
 await mkdir(out,{recursive:true});
 const members = ["fleet-orders-edits.bin","fleet-orders-extension.bin"];
 const drive = ["forklift-drive-edition.json","fleet-dispatch-hooks.json"];
 const map = "Pallet-Fleet.html";
+
+// Keep each format readable so a decoder error cannot mask a missing hash check.
+async function changeOneByte(file){
+  const original = await readFile(join(stage,"submission",file));
+  const sha = data => createHash("sha256").update(data).digest("hex");
+  assert.equal(sha(original),manifest.files["submission/"+file].sha256);
+  const altered = Buffer.from(original);
+  let offset;
+  if(members.includes(file)){
+    offset = 4; // gzip modification time, outside the compressed payload
+    altered[offset] ^= 1;
+    assert.deepEqual(gunzipSync(altered),gunzipSync(original));
+  }else{
+    // The doctype is case-insensitive. Both JSON inputs start with a string or a key.
+    offset = original.toString("ascii",0,64).search(/[a-z]/);
+    assert.ok(offset >= 0);
+    altered[offset] ^= 32;
+    if(file === map) assert.match(altered.toString("ascii",0,20),/^<!doctype html>/i);
+    else JSON.parse(altered.toString("utf8"));
+  }
+  return {bytes:altered,offset,sha256:sha(altered)};
+}
 
 await withBrowser(python,chrome,async ({cdp,evaluate,origin,info,exceptions,onEvent})=>{
   report.browser = info.product;
@@ -89,9 +112,11 @@ await withBrowser(python,chrome,async ({cdp,evaluate,origin,info,exceptions,onEv
     console.log("PASS",width,driving?"driving":"standard",sha.slice(0,12));
   }
   await cdp("Page.removeScriptToEvaluateOnNewDocument",{identifier:pause.identifier});
-  for(const file of [map,...members,...drive]){
+  async function expectRejection(file,bytes){
+    let served = 0;
     const off=onEvent("Fetch.requestPaused",({requestId})=>{
-      cdp("Fetch.fulfillRequest",{requestId,responseCode:200,body:Buffer.from("damaged").toString("base64")});
+      served++;
+      cdp("Fetch.fulfillRequest",{requestId,responseCode:200,body:bytes.toString("base64")});
     });
     await cdp("Fetch.enable",{patterns:[{urlPattern:"*/"+file}]});
     try{
@@ -99,13 +124,20 @@ await withBrowser(python,chrome,async ({cdp,evaluate,origin,info,exceptions,onEv
       await wait("document.querySelector('main.failed #loading')?.innerText.includes('unavailable')","reject "+file);
       assert.equal(await evaluate("!!window.squareFleetInspection||!!document.querySelector('#deliverySend')"),false);
       assert.equal(await evaluate("document.querySelector('main.failed a').getAttribute('href')"),map);
-      report.rejected.push(file);
+      assert.equal(served,1,"intercepted "+file);
     }finally{
       await cdp("Fetch.disable");
       off();
     }
   }
+  for(const file of [map,...members,...drive]){
+    await expectRejection(file,Buffer.from("damaged"));
+    report.rejected.push(file);
+    const {bytes,offset,sha256}=await changeOneByte(file);
+    await expectRejection(file,bytes);
+    report.single_byte.push({file,offset,sha256});
+  }
   assert.deepEqual(exceptions,[]);
 },["--stage",resolve(stage)],resolve("operator_ui/serve_camera_stage.py"));
 await writeFile(join(out,"receipt.json"),JSON.stringify(report,null,2)+"\n");
-console.log("PASS rejected damaged map and all four damaged attachments");
+console.log("PASS rejected invalid replacements and one-byte changes in the map and all four attachments");
