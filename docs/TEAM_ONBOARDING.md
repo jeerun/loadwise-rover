@@ -4,7 +4,9 @@ On the public map, **AI dispatch** drafts several orders from one English senten
 
 **Local AI** runs in the visitor's browser as soon as the dispatch tools have loaded. For a first visit, select **Two pallets** and preview the routes. On a phone, **See map pins** takes you to the vehicles and **Review 2 orders** brings you back to confirmation.
 
-To use OpenAI on the public map, open **AI dispatch → AI settings → OpenAI API → Use my API key**. The masked field identifies the receiving Cloudflare Worker. **Preview on map** sends the request, fleet catalogue and visitor's key through that Worker to OpenAI. The visitor's OpenAI project pays for inference. The field clears on preview or when settings close. **Confirm** sends the reviewed orders to the map scheduler without another model call. The public route and visitor-only setting live in `operator_ui/static/fleet_dispatch_service.json`. [Service setup and checks](../dispatch_api/README.md)
+For a judge preview, open **AI dispatch → AI settings → Team API**. Enter “Send FL1 to Shipping F and FL2 to Packing D” and select **Preview on map**. The team covers the model call until March 12, 2027 at 08:22:09 UTC. Review both destinations and choose **Confirm 2 orders** to send them to the scheduler. Confirmation uses the existing draft.
+
+**My API key** displays the receiving Cloudflare Worker and a masked field. The visitor's project pays for each preview. Switching modes, closing the settings or submitting a preview clears the field. After the team window closes, **Local AI** and **My API key** remain available. [Service setup and checks](../dispatch_api/README.md)
 
 The numbered pins pair each vehicle with its receiver. The preview draws that route's recorded waypoints. Editing or cancelling clears the group. An occupied receiver, an incompatible load or a vehicle that becomes busy can prevent confirmation.
 

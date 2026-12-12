@@ -27,6 +27,13 @@ class RegisteredExtension(unittest.TestCase):
         url = "https://factory.example/interpret"
         self.assertEqual(dispatch_endpoint_meta({"endpoint": url}),
                          '<meta name="loadwise-dispatch-api" content="' + url + '">')
+        config = {"endpoint": url, "funding": "team-or-personal", "team_expires_at": "2027-03-01T08:00:00Z"}
+        self.assertIn('data-team-expires-at="2027-03-01T08:00:00Z"', dispatch_endpoint_meta(config))
+        for bad_time in (None, "2027-02-31T00:00:00Z", "2027-03-01T08:00:00", "tomorrow"):
+            with self.subTest(expiry=bad_time), self.assertRaises(ValueError):
+                dispatch_endpoint_meta({**config, "team_expires_at": bad_time})
+        with self.assertRaises(ValueError):
+            dispatch_endpoint_meta({**config, "funding": "personal-only"})
         for unsafe in ("http://factory.example/interpret", url + "?key=private", url + "#secret",
                        "https://user:secret@factory.example/interpret"):
             with self.subTest(url=unsafe), self.assertRaises(ValueError):

@@ -11,9 +11,16 @@ const service = JSON.parse(await readFile(new URL("./static/fleet_dispatch_servi
 const receipt = {route_run:corpus.run_id, views:[]};
 await mkdir(output,{recursive:true});
 
-await withBrowser(python, chrome, async ({origin, cdp, evaluate, info, exceptions}) => {
+await withBrowser(python, chrome, async ({origin, cdp, evaluate, info, exceptions, onEvent}) => {
   receipt.browser = info.product;
   const entry = publicUrl || origin + "/";
+  await cdp("Network.enable");
+  await cdp("Network.setBlockedURLs",{urls:["*/interpret*","https://api.openai.com/*"]});
+  const attemptedPreviews = [];
+  onEvent("Network.requestWillBeSent",({request})=>{
+    const url = new URL(request.url);
+    if (url.pathname === "/interpret" || url.hostname === "api.openai.com") attemptedPreviews.push(url.origin);
+  });
   const history = () => evaluate(`squareFleetInspection().history.map(({order,vehicle,from,to,seq,decision,mode,run_id}) =>
     ({order,vehicle,from,to,seq,decision,mode,run_id}))`);
   const text = selector => evaluate(`document.querySelector(${JSON.stringify(selector)}).textContent.trim()`);
@@ -77,17 +84,37 @@ await withBrowser(python, chrome, async ({origin, cdp, evaluate, info, exception
     assert.equal(await visible("dispatchKeyField"),false);
     await capture("compose");
     await press("dispatchSettingsToggle");
-    assert.ok(await visible("dispatchModeApi"));
-    await press("dispatchModeApi");
-    assert.equal(await visible("dispatchKeyField"),false,"Choosing the provider alone never displays a password box");
-    if (service.endpoint && service.funding === "personal-only") {
-      assert.equal(await evaluate("document.querySelector('meta[name=loadwise-dispatch-api]')?.content"),service.endpoint);
-      assert.ok(await evaluate("LoadWiseDispatchAPI.configuration().personalRequired && dispatchPreview.disabled"));
+    assert.deepEqual(await evaluate(`Array.from(document.querySelectorAll('input[name=dispatchMode]'), input =>
+      [input.id, input.type, input.labels[0].textContent.trim()])`),[
+      ["dispatchModeLocal","radio","Local AI"],["dispatchUseKey","radio","My API key"],["dispatchModeApi","radio","Team API"]
+    ],"A single choice identifies who funds this preview");
+    assert.ok(await visible("dispatchModeApi") && await visible("dispatchUseKey"));
+    const deployment = await evaluate(`(() => {
+      const meta = document.querySelector('meta[name=loadwise-dispatch-api]');
+      return meta ? {endpoint:meta.content,funding:meta.dataset.funding,expires:meta.dataset.teamExpiresAt} : null;
+    })()`);
+    if (service.endpoint) {
+      assert.equal(deployment.endpoint,service.endpoint);
+      if (service.funding) assert.equal(deployment.funding,service.funding);
+      assert.equal(deployment.expires,service.team_expires_at);
+      const expired = service.team_expires_at && Date.now() >= Date.parse(service.team_expires_at);
+      const teamAvailable = service.funding !== "personal-only" && !expired;
+      assert.equal(await evaluate("dispatchModeApi.disabled"),!teamAvailable);
+      if (teamAvailable) {
+        await press("dispatchModeApi");
+        assert.equal(await visible("dispatchKeyField"),false,"Team API never asks for a visitor key");
+        await enter(request);
+        assert.ok(await evaluate("dispatchModeApi.checked && !dispatchPreview.disabled"));
+        await capture("team-api");
+      }
       await press("dispatchUseKey");
       assert.ok(await visible("dispatchKeyField"));
-      assert.ok(await evaluate("dispatchKeyField.type === 'password' && dispatchPreview.disabled"));
+      assert.ok(await evaluate("dispatchUseKey.checked && !dispatchModeApi.checked && dispatchKeyField.type === 'password' && dispatchPreview.disabled"));
       assert.ok((await text("#dispatchKeyNote")).includes(new URL(service.endpoint).origin));
       await capture("key-option");
+    } else {
+      assert.equal(deployment,null);
+      assert.ok(await evaluate("dispatchModeApi.disabled && dispatchUseKey.disabled && dispatchModeLocal.checked"));
     }
     await press("dispatchClose");
     await press("dispatchOpen");
@@ -178,6 +205,7 @@ await withBrowser(python, chrome, async ({origin, cdp, evaluate, info, exception
     receipt.views.push({layout,width,height,request,offlinePreview,draft,pins,plannedRoutes,clarification,orders});
     console.log(layout, "PASS", orders.map(o => o.vehicle+" → "+o.to+" #"+o.seq).join(", "));
   }
+  assert.deepEqual(attemptedPreviews,[],"Inspecting deployment options and using Local AI never requests hosted inference");
   assert.deepEqual(exceptions,[]);
 }, ["--stage",resolve(stage)], "operator_ui/serve_camera_stage.py");
 await writeFile(join(output,"dispatch-check.json"),JSON.stringify(receipt,null,2)+"\n");

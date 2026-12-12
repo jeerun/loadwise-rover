@@ -1,8 +1,18 @@
 import "../operator_ui/static/fleet_dispatch_language.js";
 import "../operator_ui/static/fleet_dispatch_api.js";
+import service from "../operator_ui/static/fleet_dispatch_service.json" with {type:"json"};
 
 const RESPONSES_URL = "https://api.openai.com/v1/responses";
 const MAX_BODY = 8192;
+const TEAM_WINDOW_MS = 90 * 24 * 60 * 60 * 1000;
+const teamEnd = Date.parse(service.team_expires_at);
+
+// Keep the same UTC cutoff across isolates, deployments and old browser tabs.
+function teamWindowOpen() {
+  const now = Date.now();
+  return service.funding === "team-or-personal" &&
+    now >= teamEnd - TEAM_WINDOW_MS && now < teamEnd;
+}
 const CLARIFY = "Name each load or vehicle and its destination, then preview again.";
 const families = {"loaded-pallet":"forklift","parts-case":"carrier","scout-visit":"scout"};
 const names = {storage:"A",conveyor:"B",service:"C",packing:"D",dispatch:"E",shipping:"F"};
@@ -85,7 +95,9 @@ async function infer(model, apiKey, text, catalogue) {
   const timer = setTimeout(() => controller.abort(),12000);
   try {
     const upstream = await fetch(RESPONSES_URL, {
-      method:"POST",redirect:"error",signal:controller.signal,
+      // This Workers compatibility date supports manual redirects. Reject all
+      // non-2xx replies below without forwarding Authorization to another host.
+      method:"POST",redirect:"manual",signal:controller.signal,
       headers:{"Content-Type":"application/json",Authorization:"Bearer " + apiKey},
       body:JSON.stringify({
         model, store:false, stream:false, max_output_tokens:320,
@@ -94,9 +106,11 @@ async function infer(model, apiKey, text, catalogue) {
       })
     });
     if (!upstream.ok) {
-      await upstream.body?.cancel();
+      // Retain only the error category. Provider text may include parts of a credential.
+      const {body} = await readBody(upstream,8192);
       const failure = new Error("Provider unavailable");
       failure.providerStatus = upstream.status;
+      failure.exhausted = ["insufficient_quota","credit_balance_exhausted","billing_hard_limit_reached"].includes(body?.error?.code);
       throw failure;
     }
     const {body} = await readBody(upstream,16384);
@@ -177,7 +191,9 @@ export default {
       if (!token || token.length < 16) return fail(401,"Enter a valid personal API key for this preview.");
       apiKey = token;
     } else {
-      apiKey = env.OPENAI_API_KEY;
+      if (!teamWindowOpen()) return fail(410,"Team API access is closed. Choose Local AI or My API key.");
+      // The production Worker uses OPENAI_API. Keep existing deployments compatible.
+      apiKey = env.OPENAI_API_KEY || env.OPENAI_API;
     }
     const text = body.text.trim(), catalogue = catalogueFor(body.catalogue);
     if (!catalogue) return fail(400,"Refresh the map to load the current fleet catalogue.");
@@ -188,6 +204,7 @@ export default {
       if (!apiKey || !env.OPENAI_MODEL || !env.DISPATCH_LIMIT?.limit) return fail(503,"OpenAI GPT is unavailable. Try Local AI.");
       const limit = await env.DISPATCH_LIMIT.limit({key:"interpret"});
       if (!limit.success) { headers.set("Retry-After","60"); return fail(429,"The dispatch API is busy. Try Local AI or retry in a minute."); }
+      if (!personal && !teamWindowOpen()) return fail(410,"Team API access is closed. Choose Local AI or My API key.");
       const draft = await infer(env.OPENAI_MODEL,apiKey,text,catalogue);
       const legs = validateDraft(draft,catalogue,intent.legs);
       if (!legs) return fail(422,CLARIFY);
@@ -199,6 +216,15 @@ export default {
       if (personal && error?.providerStatus === 429) {
         return fail(429,"OpenAI limited this preview. Check the personal project's quota and billing before retrying.");
       }
+      if (!personal) {
+        if (error?.exhausted) return fail(503,"The team project has no available API credits. Choose Local AI or My API key.");
+        if (error?.providerStatus === 429) return fail(429,"Team API is busy. Try again later or choose Local AI.");
+        if (error?.providerStatus === 401) return fail(503,"Team API authentication failed. Choose Local AI or My API key.");
+        if ([403,404].includes(error?.providerStatus)) return fail(503,"The team project cannot access this model. Choose Local AI or My API key.");
+        if (error?.providerStatus === 400) return fail(503,"The model declined this request format. Choose Local AI.");
+      }
+      if (error?.name === "AbortError") return fail(503,"The API preview timed out. Try Local AI.");
+      if (error?.name === "TypeError") return fail(503,"The service could not reach OpenAI. Try Local AI.");
       return fail(503,"OpenAI GPT could not complete the preview. Try again or use Local AI.");
     }
   }

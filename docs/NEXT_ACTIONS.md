@@ -1,6 +1,6 @@
 # Next executable work
 
-For the first paid OpenAI check, the key owner can select **AI dispatch → AI settings → OpenAI API → Use my API key** on the [public map](https://jeerun.github.io/loadwise-rover/). Preview “Send FL1 to Shipping F and FL2 to Packing D” once. Verify the two assignments before confirmation and record only the outcome and destinations. [Worker checks](../dispatch_api/README.md)
+After March 12, 2027 at 08:22:09 UTC, verify the [public map](https://jeerun.github.io/loadwise-rover/) offers Local AI and My API key while the Worker returns 410 for team previews. The key owner can then retire the dedicated demo credential. [Worker checks](../dispatch_api/README.md)
 
 Ask a first-time operator on a physical phone to send two deliveries, open the front camera of a named forklift from the map, stop it and show where the other truck is going. Observe which control they find first, whether they identify the correct truck and how they return to the map. Record the phone, browser, time until the first moving image and any missed taps. In the separate twin-camera recording, switch forklifts during pickup and check that pausing keeps both map markers with the displayed frame. [Camera and stop checks](TEAM_ONBOARDING.md)
 

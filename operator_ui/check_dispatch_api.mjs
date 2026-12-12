@@ -19,10 +19,10 @@ const catalogue = {
 const api = globalThis.LoadWiseDispatchAPI;
 const pair = ["shipping","packing"].map(destination => ({vehicle:null,task:"loaded-pallet",destination}));
 const sentence = "Send two pallets, one to Shipping F and one to Packing D";
-let endpoint = "", funding, pageHost = "127.0.0.1", pageProtocol = "http:", received = [], response;
+let endpoint = "", funding, teamExpiresAt, pageHost = "127.0.0.1", pageProtocol = "http:", received = [], response;
 globalThis.document = {querySelector: selector => {
   assert.equal(selector, 'meta[name="loadwise-dispatch-api"]');
-  return endpoint ? {content:endpoint,dataset:{funding}} : null;
+  return endpoint ? {content:endpoint,dataset:{funding,teamExpiresAt}} : null;
 }};
 globalThis.location = {get hostname() { return pageHost; },get protocol() { return pageProtocol; }};
 const server = http.createServer(async (req, res) => {
@@ -65,7 +65,8 @@ try {
   assert.equal(api.configuration().available,true);
   assert.equal(api.configuration().personalAvailable,false,"Public HTTP map cannot collect personal credentials");
   pageProtocol = "https:";
-  assert.deepEqual(api.configuration(),{available:true,personalAvailable:true,origin:"https://api.example"});
+  assert.equal(api.configuration().origin,"https://api.example");
+  assert.equal(api.configuration().personalAvailable,true);
   pageProtocol = "http:";
   endpoint = loopback;
   pageHost = "127.0.0.1";
@@ -120,7 +121,35 @@ try {
     assert.deepEqual(await parse(sentence,{personalKey:dummy}),{ok:true,legs:pair});
     assert.equal(calls.length,beforePersonal + 1);
     assert.equal(calls.at(-1).payload.credential,"personal");
+    funding = "team-or-personal";
+    const now = Date.now();
+    teamExpiresAt = new Date(now + 90 * 86400000).toISOString();
+    assert.equal(api.configuration().teamAvailable,true);
+    assert.equal(api.configuration().teamExpired,false);
+    assert.equal(api.configuration().teamExpiresAt,teamExpiresAt);
+    assert.deepEqual(await parse(),{ok:true,legs:pair});
+    assert.equal(calls.at(-1).headers.has("authorization"),false);
+    assert.equal(calls.at(-1).payload.credential,undefined);
+    // A worker can observe expiry before the local clock. It may never charge a different account.
+    secureReply = () => new Response(null,{status:410});
+    const beforeRefusal = calls.length;
+    const refusal = await rejectsDraft();
+    assert.match(refusal,/Local AI/i);
+    assert.match(refusal,/My API key/i);
+    assert.equal(calls.length,beforeRefusal+1);
+    assert.equal(calls.at(-1).headers.has("authorization"),false);
+    secureReply = () => Response.json({ok:true,legs:pair});
+    teamExpiresAt = new Date(now - 1).toISOString();
+    assert.equal(api.configuration().teamAvailable,false);
+    assert.equal(api.configuration().teamExpired,true);
+    assert.equal(api.configuration().personalAvailable,true);
+    const beforeExpiry = calls.length;
+    assert.match(await rejectsDraft(),/Local AI/i);
+    assert.equal(calls.length,beforeExpiry,"Expired team funding cannot initiate a team preview");
+    assert.deepEqual(await parse(sentence,{personalKey:dummy}),{ok:true,legs:pair});
+    assert.equal(calls.at(-1).payload.credential,"personal");
     funding = undefined;
+    teamExpiresAt = undefined;
     const count = calls.length;
     await rejectsDraft(sentence + " " + dummy,{personalKey:dummy});
     for (const key of [undefined, null, "", "short", dummy + "\n", dummy + " secret", "k".repeat(513), "ab=c" + dummy]) {
@@ -134,7 +163,10 @@ try {
     endpoint = secureUrl;
     for (const status of [200,401,422]) {
       secureReply = () => Response.json({ok:false,message:"echo " + dummy},{status});
+      const beforeError = calls.length;
       assert.ok(!(await rejectsDraft(sentence,{personalKey:dummy})).includes(dummy));
+      assert.equal(calls.length,beforeError+1,"Personal refusal must never trigger a team-funded retry");
+      assert.equal(calls.at(-1).payload.credential,"personal");
     }
     secureReply = () => Response.redirect("https://other.invalid/interpret",307);
     assert.equal(await rejectsDraft(sentence,{personalKey:dummy}),"The interpretation service is unavailable. Use on-device mode.");

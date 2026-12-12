@@ -47,9 +47,35 @@ await withBrowser(python, chrome, async ({cdp, evaluate, origin, info, exception
   try {
     receipt.browser = info.product;
     const url = `http://127.0.0.1:${fixture.address().port}/interpret`;
+    const personalEndpoint = "https://dispatch-fixture.invalid/interpret";
+    // Never let a staged production binding or a client regression send an inference from this harness.
+    await cdp("Page.addScriptToEvaluateOnNewDocument",{source:`{
+      const fixtureURLs = ${JSON.stringify([url,personalEndpoint])};
+      const originalFetch = window.fetch.bind(window);
+      window.fetch = (input, options) => {
+        const target = new URL(input instanceof Request ? input.url : input, location.href);
+        if (target.origin !== location.origin && !fixtureURLs.includes(target.href)) {
+          throw new Error("Unexpected external fetch during dispatch test");
+        }
+        return originalFetch(input, options);
+      };
+    }`});
     const rows = () => evaluate("Array.from(document.querySelectorAll('#dispatchLegs li'),e=>[e.dataset.draftVehicle,e.dataset.draftDestination])");
     const history = () => evaluate("squareFleetInspection().history.map(({order,vehicle,to,seq,decision})=>({order,vehicle,to,seq,decision}))");
     const positions = () => evaluate("squareFleetInspection().vehicles.filter(v=>v.kind==='forklift').map(v=>({id:v.id,xy:v.xy}))");
+    async function setDeployment(endpoint, funding, teamExpiresAt) {
+      await evaluate(`(() => {
+        document.querySelector('meta[name=loadwise-dispatch-api]')?.remove();
+        const spec = ${JSON.stringify({endpoint,funding,teamExpiresAt})};
+        if (!spec.endpoint) return;
+        const meta = document.createElement('meta');
+        meta.name = 'loadwise-dispatch-api';
+        meta.content = spec.endpoint;
+        if (spec.funding) meta.dataset.funding = spec.funding;
+        if (spec.teamExpiresAt) meta.dataset.teamExpiresAt = spec.teamExpiresAt;
+        document.head.append(meta);
+      })()`);
+    }
     const enter = async text => {
       await evaluate("dispatchRequest.focus();dispatchRequest.select()");
       await cdp("Input.insertText",{text});
@@ -64,23 +90,31 @@ await withBrowser(python, chrome, async ({cdp, evaluate, origin, info, exception
       post.res.setHeader("Content-Type","application/json");
       return post;
     };
+    async function openSettings() {
+      await click("dispatchOpen");
+      await until(()=>evaluate("document.getElementById('dispatchSettingsToggle')?.checkVisibility()"),"Composer settings loaded");
+      await click("dispatchSettingsToggle");
+    }
 
     await cdp("Page.navigate",{url:origin+"/"});
     await until(()=>evaluate("!!document.getElementById('dispatchOpen') && !!window.squareFleetInspection").catch(()=>false),"Staged map",60000);
     // Set the optional deployment metadata only in this temporary browser document.
-    await evaluate("document.querySelector('meta[name=loadwise-dispatch-api]')?.remove()");
+    await setDeployment(null);
     await click("dispatchOpen");
     await until(()=>evaluate("document.activeElement.id==='dispatchRequest'"),"Composer");
     assert.ok(await evaluate("dispatchModeLocal.checked"));
     assert.equal(await evaluate("dispatchSettings.open"),false);
     await click("dispatchSettingsToggle");
-    await click("dispatchModeApi");
-    assert.ok(await evaluate("dispatchPreview.disabled"));
-    assert.equal(await evaluate("dispatchModeNote.textContent"),"OpenAI API is not connected for this site. Use Local AI.");
+    assert.ok(await evaluate("dispatchModeApi.disabled && dispatchUseKey.disabled && dispatchModeLocal.checked"));
     assert.equal(await evaluate("dispatchKeyField.getClientRects().length"),0,"Disconnected service never solicits a key");
     assert.deepEqual(await history(),[]);
-    await evaluate(`(()=>{const m=document.createElement('meta');m.name='loadwise-dispatch-api';m.content=${JSON.stringify(url)};document.head.append(m)})()`);
-    await click("dispatchModeLocal");await click("dispatchModeApi");await enter(sentence);
+    await click("dispatchClose");
+    const futureExpiry = new Date(Date.now()+90*86400000).toISOString();
+    const pastExpiry = new Date(Date.now()-86400000).toISOString();
+    await setDeployment(url,"team-or-personal",futureExpiry);
+    await openSettings();
+    await click("dispatchModeApi");await enter(sentence);
+    assert.ok(await evaluate("dispatchModeApi.checked && dispatchKeyEntry.hidden && !dispatchPreview.disabled"));
     assert.equal(posts.length,0);
     const delayed = await nextPost(1);
     await enter("Send FL1 to Shipping F");
@@ -118,9 +152,9 @@ await withBrowser(python, chrome, async ({cdp, evaluate, origin, info, exception
     await cdp("Emulation.setDeviceMetricsOverride",{width:1280,height:820,deviceScaleFactor:1,mobile:false});
     await cdp("Page.navigate",{url:origin+"/"});
     await until(()=>evaluate("!!window.squareFleetInspection && !!document.getElementById('dispatchOpen')").catch(()=>false),"Fresh map");
-    const personalEndpoint = "https://dispatch-fixture.invalid/interpret";
     const sampleKey = "sk-proj-" + "example".repeat(5);
     const personalPosts = [];
+    const teamPosts = [];
     const fixtureErrors = [];
     let intercepted = 0;
     await cdp("Fetch.enable",{patterns:[{urlPattern:personalEndpoint,requestStage:"Request"}]});
@@ -132,33 +166,33 @@ await withBrowser(python, chrome, async ({cdp, evaluate, origin, info, exception
         if (!preflight) {
           assert.equal(request.url,personalEndpoint);
           assert.equal(request.method,"POST");
-          assert.equal(headers.get("authorization")==="Bearer "+sampleKey,true,"Only the chosen visitor credential is forwarded");
           assert.equal(request.postData.includes(sampleKey),false);
           const payload = JSON.parse(request.postData);
           assert.equal(payload.text,sentence);
-          assert.equal(payload.credential,"personal");
-          personalPosts.push(true);
+          if (payload.credential === "personal") {
+            assert.equal(headers.get("authorization")==="Bearer "+sampleKey,true,"Only the chosen visitor credential is forwarded");
+            personalPosts.push(true);
+          } else {
+            assert.equal(payload.credential,undefined);
+            assert.equal(headers.has("authorization"),false,"Team preview cannot send a visitor's bearer");
+            teamPosts.push(true);
+          }
         }
         const responseHeaders = Object.entries({
           "Access-Control-Allow-Origin":origin, "Access-Control-Allow-Methods":"POST, OPTIONS",
           "Access-Control-Allow-Headers":"Content-Type, Authorization", "Content-Type":"application/json"
         }).map(([name,value])=>({name,value}));
-        await cdp("Fetch.fulfillRequest",{requestId,responseCode:preflight?204:200,responseHeaders,
-          ...(preflight?{}:{body:Buffer.from(JSON.stringify({ok:true,legs})).toString("base64")})});
+        const teamExpired = !headers.has("authorization");
+        const reply = teamExpired ? {ok:false,message:"Team preview expired."} : {ok:true,legs};
+        await cdp("Fetch.fulfillRequest",{requestId,responseCode:preflight?204:teamExpired?410:200,responseHeaders,
+          ...(preflight?{}:{body:Buffer.from(JSON.stringify(reply)).toString("base64")})});
       } catch(error) {
         fixtureErrors.push(error);
         await cdp("Fetch.failRequest",{requestId,errorReason:"Failed"}).catch(()=>{});
       }
     });
     try {
-      await evaluate(`(()=>{
-        document.querySelector('meta[name=loadwise-dispatch-api]')?.remove();
-        const meta = document.createElement('meta');
-        meta.name = 'loadwise-dispatch-api';
-        meta.content = ${JSON.stringify(personalEndpoint)};
-        meta.dataset.funding = 'personal-only';
-        document.head.append(meta);
-      })()`);
+      await setDeployment(personalEndpoint,"personal-only");
       await click("dispatchOpen");
       await until(()=>evaluate("document.activeElement.id==='dispatchRequest'"),"Open optional key controls");
       assert.equal(await evaluate("dispatchSettings.open"),false);
@@ -166,10 +200,9 @@ await withBrowser(python, chrome, async ({cdp, evaluate, origin, info, exception
       await click("dispatchPreview");
       assert.equal((await rows()).length,2,"Local AI still previews both deliveries on personal-only deployments");
       await click("dispatchSettingsToggle");
-      await click("dispatchModeApi"); await enter(sentence);
-      assert.equal(await evaluate("dispatchUseKey.checked"),false);
-      assert.ok(await evaluate("dispatchKeyEntry.hidden && dispatchKeyField.disabled"));
-      assert.match(await evaluate("dispatchModeNote.textContent"), /key/i);
+      assert.ok(await evaluate("dispatchModeLocal.checked && dispatchModeApi.disabled && !dispatchUseKey.disabled"));
+      assert.ok(await evaluate("dispatchKeyEntry.hidden && dispatchKeyField.disabled && !dispatchUseKey.checked"));
+      await click("dispatchUseKey"); await enter(sentence);
       async function verifyBlockedPreview(reason) {
         assert.equal(await evaluate("dispatchPreview.disabled"),true,reason);
         await evaluate("dispatchRequest.focus()");
@@ -182,8 +215,6 @@ await withBrowser(python, chrome, async ({cdp, evaluate, origin, info, exception
         assert.deepEqual(await history(),[]);
         assert.equal(intercepted,0,"Blocked preview never issues an HTTP request or CORS preflight");
       }
-      await verifyBlockedPreview("Pressing Enter cannot bypass the personal-key opt-in");
-      await click("dispatchUseKey");
       assert.equal(await evaluate("dispatchKeyField.type"),"password");
       assert.equal(await evaluate("dispatchKeyNote.textContent.includes('dispatch-fixture.invalid')"),true);
       await evaluate("dispatchKeyField.scrollIntoView({block:'center',behavior:'instant'})");
@@ -201,8 +232,7 @@ await withBrowser(python, chrome, async ({cdp, evaluate, origin, info, exception
       assert.equal(await evaluate("dispatchKeyField.value.length"),0,"Collapsing settings discards the unsubmitted credential");
       assert.equal(personalPosts.length,0);
       await click("dispatchSettingsToggle");
-      await click("dispatchModeApi");
-      if (!await evaluate("dispatchUseKey.checked")) await click("dispatchUseKey");
+      await click("dispatchUseKey");
       await typeKey();
       await click("dispatchPreview");
       assert.equal(await evaluate("dispatchKeyField.value.length"),0,"Preview clears the input immediately");
@@ -218,6 +248,33 @@ await withBrowser(python, chrome, async ({cdp, evaluate, origin, info, exception
       assert.equal(personalPosts.length,1,"Map confirmation does not run another inference");
       receipt.personalKey = {funding:"personal-only",blockedRequestsBeforeKey:0,
         transport:"HTTPS intercepted in Chrome using a dummy credential",previews:1,confirmedOrders:2};
+      await cdp("Page.navigate",{url:origin+"/"});
+      await until(()=>evaluate("!!window.squareFleetInspection && !!document.getElementById('dispatchOpen')").catch(()=>false),"Fresh team deployment");
+      await setDeployment(personalEndpoint,"team-or-personal",futureExpiry);
+      await openSettings();await click("dispatchModeApi");await enter(sentence);
+      assert.ok(await evaluate("dispatchModeApi.checked && !dispatchUseKey.checked && dispatchKeyEntry.hidden"));
+      await click("dispatchPreview");
+      await until(()=>evaluate("dispatchStatus.dataset.state==='error'"),"Worker team-expiry refusal");
+      const expiryNotice = await evaluate("dispatchStatus.textContent");
+      assert.match(expiryNotice,/Local AI/i);
+      assert.match(expiryNotice,/My API key/i);
+      assert.equal(teamPosts.length,1);
+      assert.equal(personalPosts.length,1,"Expired team cannot trigger the visitor account");
+      assert.ok(await evaluate("dispatchModeApi.checked && !dispatchModeLocal.checked"));
+      assert.deepEqual(await rows(),[]);
+      assert.deepEqual(await history(),[]);
+      await click("dispatchClose");
+      await setDeployment(personalEndpoint,"team-or-personal",pastExpiry);
+      await openSettings();
+      assert.ok(await evaluate("dispatchModeLocal.checked && dispatchModeApi.disabled && !dispatchUseKey.disabled"));
+      await click("dispatchUseKey");
+      await enter(sentence);await typeKey();await click("dispatchPreview");
+      await until(async()=>(await rows()).length===2,"Personal preview after team expiry");
+      assert.equal(teamPosts.length,1);
+      assert.equal(personalPosts.length,2);
+      assert.deepEqual(await history(),[]);
+      assert.deepEqual(fixtureErrors,[]);
+      receipt.teamExpiry = {serverStatus:410,teamRequests:teamPosts.length,refusedOrders:0,personalPreviewsAfterExpiry:1};
     } finally {
       removeFixture();
       await cdp("Fetch.disable");
