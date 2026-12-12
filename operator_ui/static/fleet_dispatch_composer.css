@@ -43,6 +43,11 @@
 }
 #dispatchComposer .dispatchComposeHead { justify-content: space-between; margin: 0 0 5px; }
 #dispatchComposer #dispatchLabel { font: 650 16px/1.25 system-ui, sans-serif; color: #f3f7fa; }
+#dispatchComposer .dispatchExtras { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0 12px; }
+#dispatchComposer #dispatchSettings { min-width:0; margin:0; padding:0; border:0; background:transparent; }
+#dispatchComposer #dispatchSettings[open] { flex-basis:100%; }
+#dispatchComposer #dispatchSettingsToggle { display:list-item; width:fit-content; box-sizing:border-box; padding:5px 2px; color:#b7dedf; font:600 12px/1.3 system-ui,sans-serif; cursor:pointer; }
+#dispatchComposer #dispatchSettingsToggle:focus-visible { outline:2px solid #ffdcaa; outline-offset:2px; }
 #dispatchComposer .dispatchModeRow { display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; margin-block:0 8px; }
 #dispatchComposer .dispatchModes { display:inline-flex; border:1px solid #627a86; border-radius:4px; }
 #dispatchComposer .dispatchModes label { display:flex; align-items:center; gap:5px; padding:3px 8px; min-height:28px; box-sizing:border-box; color:#c6d4db; font:650 13px/1.2 system-ui,sans-serif; cursor:pointer; }
@@ -196,6 +201,7 @@
   #dispatchComposer :is(button,#dispatchClose,.dispatchExamples button,#dispatchShowMap,#dispatchCancel) { min-height: 44px; }
   #dispatchComposer #dispatchRequest { font-size: 16px; }
   #dispatchComposer .dispatchModes label { min-height:44px; }
+  #dispatchComposer #dispatchSettingsToggle { min-height:44px; padding-block:14px; }
   #dispatchKeyOption .dispatchKeyToggle { min-height:44px; }
 }
 @media (max-width: 640px) {

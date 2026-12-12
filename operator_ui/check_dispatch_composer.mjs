@@ -55,12 +55,34 @@ await withBrowser(python, chrome, async ({origin, cdp, evaluate, info, exception
     }
     await ready();
     assert.deepEqual(await history(),[]);
+    const visible = id => evaluate(`document.getElementById(${JSON.stringify(id)})?.checkVisibility() === true`);
+    async function capture(name) {
+      const frame = await cdp("Page.captureScreenshot",{format:"jpeg",quality:88});
+      await writeFile(join(output,layout+"-"+name+".jpg"),Buffer.from(frame.data,"base64"));
+    }
+    assert.equal(await visible("dispatchComposer"),false,"Visiting the map never opens the order composer");
+    assert.equal(await visible("dispatchKeyField"),false,"The entrance never shows a credential field");
+    await evaluate("document.fonts.ready.then(()=>true)");
+    await capture("entrance");
     const resources = () => evaluate("performance.getEntriesByType('resource').map(e=>new URL(e.name).pathname).filter(p=>/\\/fleet-dispatch\\.(css|js)$/.test(p))");
     assert.deepEqual(await resources(),[],"The optional composer must wait for the first click");
     await press("dispatchOpen");
     await until(async () => await evaluate("!!document.querySelector('#dispatchComposer:not([hidden]) #dispatchRequest')"),"open dispatch controls",10000);
     assert.equal(new Set(await resources()).size,2,"Load the signed script and style once on demand");
     assert.ok(await evaluate("document.getElementById('dispatchModeLocal').checked"),"Local AI starts ready for every visitor");
+    assert.ok(await visible("dispatchRequest"));
+    assert.ok(await visible("dispatchSettingsToggle"));
+    assert.equal(await visible("dispatchModeApi"),false,"Opening the composer shows the task before provider settings");
+    assert.equal(await visible("dispatchKeyField"),false);
+    await capture("compose");
+    await press("dispatchSettingsToggle");
+    assert.ok(await visible("dispatchModeApi"));
+    await press("dispatchModeApi");
+    assert.equal(await visible("dispatchKeyField"),false,"Choosing the provider alone never displays a password box");
+    await press("dispatchClose");
+    await press("dispatchOpen");
+    assert.equal(await visible("dispatchModeApi"),false,"Reopening returns to the clean composer");
+    assert.ok(await evaluate("dispatchModeLocal.checked && !dispatchSettings.open && !dispatchUseKey.checked"));
     // Once downloaded, the interpreter can draft without any server (including the developer's).
     const offlinePreview = layout === "desktop";
     if (offlinePreview) {

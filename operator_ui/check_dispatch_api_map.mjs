@@ -13,8 +13,20 @@ const legs = ["shipping", "packing"].map(destination => ({vehicle:null, task:"lo
 const receipt = {scope:"Staged browser map and real cross-origin POST to a loopback fixture. No hosted inference or live QNX trial."};
 await mkdir(output,{recursive:true});
 
-await withBrowser(python, chrome, async ({cdp, click, evaluate, origin, info, exceptions, onEvent}) => {
+await withBrowser(python, chrome, async ({cdp, evaluate, origin, info, exceptions, onEvent}) => {
   assert.equal(new URL(origin).hostname, "127.0.0.1");
+  async function click(id) {
+    const point = await evaluate(`(() => {
+      const element = document.getElementById(${JSON.stringify(id)});
+      if (!element?.checkVisibility()) throw Error("Control is hidden: " + ${JSON.stringify(id)});
+      element.scrollIntoView({block:"center",behavior:"instant"});
+      const box=element.getBoundingClientRect(), x=box.left+box.width/2, y=box.top+box.height/2;
+      if (!element.contains(document.elementFromPoint(x,y))) throw Error("Control is covered: "+element.id);
+      return {x,y};
+    })()`);
+    for (const type of ["mousePressed","mouseReleased"])
+      await cdp("Input.dispatchMouseEvent",{type,...point,button:"left",clickCount:1});
+  }
   const posts = [];
   let preflights = 0;
   const fixture = createServer(async (req, res) => {
@@ -60,6 +72,8 @@ await withBrowser(python, chrome, async ({cdp, click, evaluate, origin, info, ex
     await click("dispatchOpen");
     await until(()=>evaluate("document.activeElement.id==='dispatchRequest'"),"Composer");
     assert.ok(await evaluate("dispatchModeLocal.checked"));
+    assert.equal(await evaluate("dispatchSettings.open"),false);
+    await click("dispatchSettingsToggle");
     await click("dispatchModeApi");
     assert.ok(await evaluate("dispatchPreview.disabled"));
     assert.equal(await evaluate("dispatchModeNote.textContent"),"OpenAI API is not connected for this site. Use Local AI.");
@@ -138,6 +152,8 @@ await withBrowser(python, chrome, async ({cdp, click, evaluate, origin, info, ex
       await evaluate(`(()=>{let m=document.querySelector('meta[name=loadwise-dispatch-api]');if(!m){m=document.createElement('meta');m.name='loadwise-dispatch-api';document.head.append(m)}m.content=${JSON.stringify(personalEndpoint)}})()`);
       await click("dispatchOpen");
       await until(()=>evaluate("document.activeElement.id==='dispatchRequest'"),"Open optional key controls");
+      assert.equal(await evaluate("dispatchSettings.open"),false);
+      await click("dispatchSettingsToggle");
       await click("dispatchModeApi"); await enter(sentence);
       assert.equal(await evaluate("dispatchUseKey.checked"),false);
       await click("dispatchUseKey");
@@ -152,8 +168,11 @@ await withBrowser(python, chrome, async ({cdp, click, evaluate, origin, info, ex
       };
       await typeKey();
       assert.equal(personalPosts.length,0,"Entering a credential sends nothing");
-      await click("dispatchModeLocal");
-      assert.equal(await evaluate("dispatchKeyField.value.length"),0,"Switching back to Local discards the entry");
+      await click("dispatchSettingsToggle");
+      await until(()=>evaluate("!dispatchSettings.open && dispatchModeLocal.checked && !dispatchUseKey.checked"),"Hiding personal settings returns to Local");
+      assert.equal(await evaluate("dispatchKeyField.value.length"),0,"Collapsing settings discards the unsubmitted credential");
+      assert.equal(personalPosts.length,0);
+      await click("dispatchSettingsToggle");
       await click("dispatchModeApi");
       if (!await evaluate("dispatchUseKey.checked")) await click("dispatchUseKey");
       await typeKey();

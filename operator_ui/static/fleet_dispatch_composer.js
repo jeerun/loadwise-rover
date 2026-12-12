@@ -20,6 +20,13 @@
     panel.innerHTML = `<form id="dispatchComposeForm">
       <div class="dispatchComposeHead"><label for="dispatchRequest" id="dispatchLabel">Draft fleet orders</label>
         <button id="dispatchClose" type="button" aria-label="Close AI dispatch">Close</button></div>
+      <div class="dispatchInputRow"><textarea id="dispatchRequest" rows="2" maxlength="350" dir="auto"
+        aria-describedby="dispatchHint" placeholder="Send a pallet to Shipping F and another to Packing D"></textarea>
+        <button id="dispatchPreview" type="submit">Preview on map</button></div>
+      <div class="dispatchExtras"><div class="dispatchExamples"><span id="dispatchHint">Try a request</span>
+        <button type="button" data-example="pallets">Two pallets</button>
+        <button type="button" data-example="mixed">Pallet and parts case</button></div>
+      <details id="dispatchSettings"><summary id="dispatchSettingsToggle">AI settings</summary>
       <div class="dispatchModeRow"><div class="dispatchModes" role="radiogroup" aria-label="Dispatch mode" aria-describedby="dispatchModeNote">
         <label><input type="radio" name="dispatchMode" id="dispatchModeLocal" value="local" checked>Local AI</label>
         <label><input type="radio" name="dispatchMode" id="dispatchModeApi" value="api">OpenAI API</label>
@@ -29,13 +36,7 @@
         <div id="dispatchKeyEntry" hidden><p id="dispatchKeyNote"></p>
           <label for="dispatchKeyField">Your OpenAI API key</label>
           <input id="dispatchKeyField" type="password" maxlength="512" aria-describedby="dispatchKeyNote" autocomplete="off" spellcheck="false" autocapitalize="none" autocorrect="off" disabled>
-        </div></div>
-      <div class="dispatchInputRow"><textarea id="dispatchRequest" rows="2" maxlength="350" dir="auto"
-        aria-describedby="dispatchHint" placeholder="Send a pallet to Shipping F and another to Packing D"></textarea>
-        <button id="dispatchPreview" type="submit">Preview on map</button></div>
-      <div class="dispatchExamples"><span id="dispatchHint">Try a request</span>
-        <button type="button" data-example="pallets">Two pallets</button>
-        <button type="button" data-example="mixed">Pallet and parts case</button></div>
+        </div></div></details></div>
     </form>
     <p id="dispatchStatus" role="status" aria-live="polite" aria-atomic="true"></p>
     <ol id="dispatchLegs" aria-label="Proposed vehicle destinations" hidden></ol>
@@ -54,6 +55,7 @@
     else map.after(review);
     const form = byId("dispatchComposeForm"), preview = byId("dispatchPreview"), apiMode = byId("dispatchModeApi");
     const useKey = byId("dispatchUseKey"), key = byId("dispatchKeyField");
+    const settings = byId("dispatchSettings"), settingsToggle = byId("dispatchSettingsToggle");
     const offline = "OpenAI API is not connected for this site. Use Local AI.";
     let draft = null;
     let pending = null;
@@ -80,6 +82,7 @@
         ? `Preview sends your key to the team service at ${api.origin}, which forwards it to OpenAI. Any charges apply to your OpenAI account.` : "";
       byId("dispatchModeNote").textContent = !apiMode.checked ? "Runs in this browser without installation or sign-in."
         : available ? "Preview sends this request and the fleet options to the team’s OpenAI service." : offline;
+      settingsToggle.textContent = apiMode.checked && !settings.open ? (available ? "AI settings · OpenAI API" : "AI settings · API offline") : "AI settings";
       preview.disabled = !available || Boolean(pending) || (useKey.checked && !key.value);
       return available;
     }
@@ -105,6 +108,8 @@
     }
     function close(focus = true) {
       forgetKey();
+      byId("dispatchModeLocal").checked = true;
+      settings.open = false;
       stopRequest();
       clearDraft();
       say("");
@@ -115,6 +120,9 @@
     }
     window.toggleFleetDispatchComposer = () => {
       if (!panel.hidden) return close();
+      byId("dispatchModeLocal").checked = true;
+      forgetKey();
+      settings.open = false;
       panel.hidden = false;
       updateMode();
       desk.dataset.composing = "";
@@ -124,6 +132,16 @@
     byId("dispatchClose").addEventListener("click", () => close());
     window.addEventListener("pagehide", () => close(false));
     byId("tourStart")?.addEventListener("click", () => { if (!panel.hidden) close(false); }, true);
+
+    function leavePersonalMode() {
+      if (!useKey.checked) return;
+      forgetKey();
+      byId("dispatchModeLocal").checked = true;
+      stopRequest(); clearDraft();
+      say("Personal preview cleared. Local AI is selected.");
+    }
+    settingsToggle.addEventListener("click", () => { if (settings.open) leavePersonalMode(); });
+    settings.addEventListener("toggle", () => { if (!settings.open) leavePersonalMode(); updateMode(); });
 
     function badge(index) {
       const number = document.createElement("span");
