@@ -29,10 +29,10 @@
       <details id="dispatchSettings"><summary id="dispatchSettingsToggle">AI settings</summary>
       <div class="dispatchModeRow"><div class="dispatchModes" role="radiogroup" aria-label="Dispatch mode" aria-describedby="dispatchModeNote">
         <label><input type="radio" name="dispatchMode" id="dispatchModeLocal" value="local" checked>Local AI</label>
-        <label><input type="radio" name="dispatchMode" id="dispatchModeApi" value="api">OpenAI API</label>
+        <label><input type="radio" name="dispatchMode" id="dispatchUseKey" value="personal" aria-controls="dispatchKeyEntry" disabled>My API key</label>
+        <label><input type="radio" name="dispatchMode" id="dispatchModeApi" value="team" disabled>Team API</label>
       </div><small id="dispatchModeNote" aria-live="polite"></small></div>
       <div id="dispatchKeyOption" hidden>
-        <label class="dispatchKeyToggle"><input id="dispatchUseKey" type="checkbox" aria-controls="dispatchKeyEntry" autocomplete="off" disabled>Use my API key</label>
         <div id="dispatchKeyEntry" hidden><p id="dispatchKeyNote"></p>
           <label for="dispatchKeyField">Your OpenAI API key</label>
           <input id="dispatchKeyField" type="password" maxlength="512" aria-describedby="dispatchKeyNote" autocomplete="off" spellcheck="false" autocapitalize="none" autocorrect="off" disabled>
@@ -56,35 +56,50 @@
     const form = byId("dispatchComposeForm"), preview = byId("dispatchPreview"), apiMode = byId("dispatchModeApi");
     const useKey = byId("dispatchUseKey"), key = byId("dispatchKeyField");
     const settings = byId("dispatchSettings"), settingsToggle = byId("dispatchSettingsToggle");
-    const offline = "OpenAI API is not connected for this site. Use Local AI.";
+    const offline = "Online modes are disconnected. Local AI runs in this browser.";
     let draft = null;
     let pending = null;
+    let expiryTimer;
     const marked = new Set();
 
     function say(message, state = "") {
       status.textContent = message;
       status.dataset.state = state;
     }
-    function forgetKey() {
-      key.value = "";
-      useKey.checked = false;
-    }
     function updateMode() {
-      const api = apiMode.checked ? window.LoadWiseDispatchAPI?.configuration() : null;
-      const available = !apiMode.checked || api?.available === true;
-      const canUseKey = api?.available === true && api.personalAvailable === true && Boolean(api.origin);
-      byId("dispatchKeyOption").hidden = !canUseKey;
-      useKey.disabled = !canUseKey;
-      if (!canUseKey) forgetKey();
-      byId("dispatchKeyEntry").hidden = !useKey.checked;
-      key.disabled = !useKey.checked || Boolean(pending);
-      byId("dispatchKeyNote").textContent = useKey.checked
-        ? `Preview sends your key to the team service at ${api.origin}, which forwards it to OpenAI. Any charges apply to your OpenAI account.` : "";
-      byId("dispatchModeNote").textContent = !apiMode.checked ? "Runs in this browser without installation or sign-in."
-        : available ? "Preview sends this request and the fleet options to the team’s OpenAI service." : offline;
-      settingsToggle.textContent = apiMode.checked && !settings.open ? (available ? "AI settings · OpenAI API" : "AI settings · API offline") : "AI settings";
-      preview.disabled = !available || Boolean(pending) || (useKey.checked && !key.value);
-      return available;
+      const api = window.LoadWiseDispatchAPI?.configuration();
+      apiMode.disabled = !api?.teamAvailable;
+      useKey.disabled = !api?.personalAvailable;
+      const personal = useKey.checked && !useKey.disabled;
+      if (!personal) key.value = "";
+      byId("dispatchKeyOption").hidden = !personal;
+      byId("dispatchKeyEntry").hidden = !personal;
+      key.disabled = !personal || Boolean(pending);
+      byId("dispatchKeyNote").textContent = personal
+        ? `Preview sends your key to ${api.origin}, which forwards it to OpenAI. Your OpenAI account pays for this preview.` : "";
+
+      let note = "Local AI runs in this browser without a key.";
+      if (personal) note = "Your key is cleared after each preview.";
+      else if (api?.teamExpired) note = "Team funding has ended. Choose Local AI or My API key.";
+      else if (!api?.available) note = offline;
+      else if (api.personalRequired) note = "Team API is unavailable. Choose Local AI or My API key.";
+      else if (apiMode.checked) {
+        note = "The team funds OpenAI previews for judges. No key needed.";
+        if (api.teamExpiresAt) {
+          const date = new Date(api.teamExpiresAt).toLocaleString("en-US", {dateStyle:"medium", timeStyle:"short", timeZone:"UTC"});
+          note += ` Funding ends ${date} UTC.`;
+        }
+      }
+      byId("dispatchModeNote").textContent = note;
+      settingsToggle.textContent = apiMode.checked && !settings.open ? "AI settings · Team API" : "AI settings";
+      const unavailable = (apiMode.checked && apiMode.disabled) || (useKey.checked && useKey.disabled);
+      preview.disabled = unavailable || Boolean(pending) || (personal && !key.value);
+      clearTimeout(expiryTimer);
+      if (!panel.hidden && api?.teamAvailable && api.teamExpiresAt) {
+        const delay = Date.parse(api.teamExpiresAt) - Date.now();
+        expiryTimer = setTimeout(updateMode, Math.min(Math.max(0, delay), 2147483647));
+      }
+      return !unavailable;
     }
     function stopRequest() {
       pending?.abort();
@@ -107,13 +122,14 @@
       marked.clear();
     }
     function close(focus = true) {
-      forgetKey();
+      key.value = "";
       byId("dispatchModeLocal").checked = true;
       settings.open = false;
       stopRequest();
       clearDraft();
       say("");
       panel.hidden = true;
+      clearTimeout(expiryTimer);
       desk.removeAttribute("data-composing");
       open.setAttribute("aria-expanded", "false");
       if (focus) open.focus();
@@ -121,7 +137,7 @@
     window.toggleFleetDispatchComposer = () => {
       if (!panel.hidden) return close();
       byId("dispatchModeLocal").checked = true;
-      forgetKey();
+      key.value = "";
       settings.open = false;
       panel.hidden = false;
       updateMode();
@@ -135,7 +151,7 @@
 
     function leavePersonalMode() {
       if (!useKey.checked) return;
-      forgetKey();
+      key.value = "";
       byId("dispatchModeLocal").checked = true;
       stopRequest(); clearDraft();
       say("Personal preview cleared. Local AI is selected.");
@@ -223,10 +239,10 @@
       const personal = useKey.checked;
       let keyForPreview = personal ? key.value : undefined;
       key.value = "";
-      if (!updateMode()) return say(offline, "error");
-      if (personal && (!useKey.checked || !keyForPreview)) {
-        say(useKey.checked ? "Enter your OpenAI API key for this preview." : "Personal-key access changed. Review the selected service before retrying.", "error");
-        if (useKey.checked) key.focus();
+      if (!updateMode()) return say(byId("dispatchModeNote").textContent, "error");
+      if (personal && !keyForPreview) {
+        say("Enter your OpenAI API key for this preview.", "error");
+        key.focus();
         return;
       }
       if (!request.value.trim()) {
@@ -235,7 +251,7 @@
         return;
       }
       let parsed;
-      if (apiMode.checked) {
+      if (apiMode.checked || personal) {
         const job = new AbortController();
         pending = job;
         form.setAttribute("aria-busy", "true");
@@ -269,13 +285,8 @@
       say(hadDraft ? "Request changed. Preview the new assignments." : "");
     });
     for (const radio of panel.querySelectorAll('[name="dispatchMode"]')) {
-      radio.addEventListener("change", () => { forgetKey(); stopRequest(); clearDraft(); say(""); });
+      radio.addEventListener("change", () => { key.value = ""; stopRequest(); clearDraft(); say(""); });
     }
-    useKey.addEventListener("change", () => {
-      key.value = "";
-      stopRequest(); clearDraft(); say("");
-      if (useKey.checked) key.focus();
-    });
     key.addEventListener("input", () => {
       clearDraft(); say("");
       preview.disabled = !key.value || Boolean(pending);

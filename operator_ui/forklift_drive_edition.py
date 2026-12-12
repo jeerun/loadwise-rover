@@ -1,5 +1,6 @@
 """Register the interactive forklift drive without rewriting a recorded map."""
 import base64
+from datetime import datetime
 import gzip
 from hashlib import sha256
 from html import escape
@@ -23,7 +24,10 @@ FLOOR_STYLE = "submission/packing-floor.css"
 
 
 def dispatch_endpoint_meta(config):
-    """Publish only the team's endpoint URL. Provider credentials stay on the server."""
+    """Expose the public route and which payment options that deployment offers."""
+    funding = config.get("funding", "team-or-personal")
+    if funding not in ("team-or-personal", "personal-only"):
+        raise ValueError("Unknown dispatch funding option")
     endpoint = config["endpoint"]
     if endpoint is None:
         return ""
@@ -33,7 +37,18 @@ def dispatch_endpoint_meta(config):
     if (url.scheme != "https" or not url.hostname or url.username is not None
             or url.password is not None or url.query or url.fragment or not url.path.strip("/")):
         raise ValueError("Use the public HTTPS interpretation route without credentials, query or fragment")
-    return '<meta name="loadwise-dispatch-api" content="' + escape(endpoint, quote=True) + '">'
+    if funding == "personal-only" and url.path != "/interpret":
+        raise ValueError("Personal keys require the HTTPS /interpret route")
+    funding_attr = ' data-funding="personal-only"' if funding == "personal-only" else ""
+    if "team_expires_at" in config:
+        expiry = config["team_expires_at"]
+        if funding != "team-or-personal" or not isinstance(expiry, str):
+            raise ValueError("A team cutoff requires a team-funded service and a UTC timestamp")
+        utc_format = "%Y-%m-%dT%H:%M:%SZ"
+        if datetime.strptime(expiry, utc_format).strftime(utc_format) != expiry:
+            raise ValueError("Use an ISO UTC timestamp for the Team API cutoff")
+        funding_attr = f' data-funding="team-or-personal" data-team-expires-at="{expiry}"'
+    return '<meta name="loadwise-dispatch-api" content="' + escape(endpoint, quote=True) + '"' + funding_attr + '>'
 
 
 def map_camera_assets(files):

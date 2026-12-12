@@ -4,8 +4,11 @@
   const fail = message => ({ok:false, message});
   const loopback = host => ["localhost", "127.0.0.1", "[::1]"].includes(host);
   const taskByKind = {forklift:"loaded-pallet", carrier:"parts-case", scout:"scout-visit"};
+  const deployment = () => document.querySelector('meta[name="loadwise-dispatch-api"]');
+  let endedTeamOffer = null;
+  const teamEnded = "The team-funded period has ended. Choose Local AI or My API key.";
   const endpoint = () => {
-    const value = document.querySelector('meta[name="loadwise-dispatch-api"]')?.content?.trim();
+    const value = deployment()?.content?.trim();
     if (!value) return null;
     try {
       const url = new URL(value);
@@ -18,8 +21,18 @@
   function configuration(url = endpoint()) {
     const target = url ? new URL(url) : null;
     const trustedPage = location.protocol === "https:" || loopback(location.hostname);
-    return {available:Boolean(target), personalAvailable:Boolean(trustedPage && target?.protocol === "https:" &&
-      target.pathname === "/interpret"), origin:target?.origin || ""};
+    const personalAvailable = Boolean(trustedPage && target?.protocol === "https:" && target.pathname === "/interpret");
+    const data = target ? deployment()?.dataset : null;
+    const personalOnly = data?.funding === "personal-only";
+    const teamExpiresAt = data?.teamExpiresAt ?? null;
+    const cutoff = teamExpiresAt === null ? Infinity : Date.parse(teamExpiresAt);
+    const endedOnServer = Boolean(endedTeamOffer && endedTeamOffer.url === url && endedTeamOffer.expiresAt === teamExpiresAt);
+    const teamExpired = Boolean(target && !personalOnly && (endedOnServer || !(Date.now() < cutoff)));
+    const teamAvailable = Boolean(target && !personalOnly && !teamExpired);
+    const config = {available:teamAvailable || personalAvailable, personalAvailable, teamAvailable, teamExpired,
+      teamExpiresAt, origin:target?.origin || ""};
+    if (personalOnly) config.personalRequired = true;
+    return config;
   }
 
   // Preserve every named slot, quantity and condition. Only rewrite known dispatch idioms.
@@ -102,8 +115,12 @@
     if (!url) return fail("API mode has no configured endpoint. Use on-device mode.");
     const {signal,personalKey} = options;
     const personal = Object.hasOwn(options,"personalKey");
+    const config = configuration(url);
+    if (!personal && !config.teamAvailable) {
+      return fail(config.teamExpired ? teamEnded : "Team API is unavailable. Choose Local AI or My API key.");
+    }
     if (personal) {
-      if (!configuration(url).personalAvailable) return fail("A trusted interpretation endpoint is required for your key.");
+      if (!config.personalAvailable) return fail("A trusted interpretation endpoint is required for your key.");
       if (typeof personalKey !== "string" || personalKey.length < 16 || personalKey.length > 512 ||
           !/^[A-Za-z0-9._~+\/-]+=*$/.test(personalKey) || /\s/.test(personalKey)) {
         return fail("Enter a valid API key for this preview or select another mode.");
@@ -136,6 +153,11 @@
         method:"POST", headers, body,
         signal:controller.signal, mode:"cors", credentials:"omit", redirect:"error", cache:"no-store", referrerPolicy:"no-referrer"
       });
+      if (!personal && response.status === 410) {
+        endedTeamOffer = {url, expiresAt:config.teamExpiresAt};
+        return fail(teamEnded);
+      }
+      if (!personal && response.status === 503) return fail("Team API is unavailable. Choose Local AI or My API key.");
       if (personal && response.status === 401) return fail("OpenAI could not authorize your key. Check the key or switch to Local AI.");
       if (response.status === 429) return fail("The interpretation service is busy. Retry or use on-device mode.");
       if (!response.ok && response.status !== 422) return fail("The interpretation service is unavailable. Use on-device mode.");

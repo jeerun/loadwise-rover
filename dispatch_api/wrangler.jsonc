@@ -1,6 +1,8 @@
 {
   "name": "loadwise-dispatch",
   "main": "worker.mjs",
+  "workers_dev": true,
+  "preview_urls": false,
   "compatibility_date": "2026-12-01",
   "vars": {"ALLOWED_ORIGIN": "https://jeerun.github.io", "OPENAI_MODEL": "gpt-6-luna"},
   "ratelimits": [{

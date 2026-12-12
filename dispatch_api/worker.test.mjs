@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import {test} from "node:test";
 import {readFileSync} from "node:fs";
 import worker from "./worker.mjs";
+import service from "../operator_ui/static/fleet_dispatch_service.json" with {type:"json"};
 
 const origin = "https://jeerun.github.io";
 const url = "https://example.invalid/interpret";
@@ -28,6 +29,9 @@ function completion(draft) {
     content:[{type:"output_text",text:JSON.stringify(draft)}]}]});
 }
 function mock(t) {
+  const expires = Date.parse(service.team_expires_at);
+  assert.ok(Number.isFinite(expires));
+  t.mock.method(Date,"now",()=>expires - 60000);
   const env={
     calls:[],ALLOWED_ORIGIN:origin,OPENAI_API_KEY:"unit-test-placeholder",OPENAI_MODEL:"gpt-6-luna",
     DISPATCH_LIMIT:{async limit({key}) { assert.equal(key,"interpret"); return {success:true}; }},
@@ -56,7 +60,7 @@ test("calls the mocked OpenAI Responses endpoint once and returns two grounded p
   const [{endpoint,input,options}] = env.calls;
   assert.equal(endpoint,"https://api.openai.com/v1/responses");
   assert.equal(options.method,"POST");
-  assert.equal(options.redirect,"error");
+  assert.equal(options.redirect,"manual");
   assert.equal(options.headers.Authorization,"Bearer unit-test-placeholder");
   assert.ok(options.signal instanceof AbortSignal);
   assert.equal(input.model,env.OPENAI_MODEL);
@@ -116,7 +120,7 @@ test("an opted-in visitor pays for one grounded preview with or without a team k
     assert.deepEqual(await response.json(),{ok:true,legs});
     const {endpoint,input,options}=env.calls.at(-1);
     assert.equal(endpoint,"https://api.openai.com/v1/responses");
-    assert.equal(options.redirect,"error");
+    assert.equal(options.redirect,"manual");
     assert.equal(options.headers.Authorization,auth.Authorization);
     assert.equal(options.body.includes(visitorKey),false);
     assert.equal(input.store,false);
@@ -124,6 +128,43 @@ test("an opted-in visitor pays for one grounded preview with or without a team k
   assert.equal(env.calls.length,2);
   await failure(request(),env,503);
   assert.equal(env.calls.length,2,"a later team request cannot reuse the previous visitor's key");
+});
+
+test("the deployed OPENAI_API secret funds only explicitly selected team requests",async t=>{
+  const env=mock(t);
+  delete env.OPENAI_API_KEY;
+  env.OPENAI_API="team-secret-placeholder";
+  const response=await worker.fetch(request(),env);
+  assert.equal(response.status,200);
+  assert.equal(env.calls[0].options.headers.Authorization,"Bearer " + env.OPENAI_API);
+  assert.ok(!(await response.text()).includes(env.OPENAI_API));
+  await failure(request(personalBody()),env,401);
+  assert.equal(env.calls.length,1);
+});
+
+test("only the team credential expires after the fixed 90-day UTC window",async t=>{
+  const env=mock(t);
+  const end = Date.parse(service.team_expires_at);
+  const start = end - 90 * 86400000;
+  for (const now of [start - 1, end, end + 1]) {
+    Date.now.mock.mockImplementation(()=>now);
+    await failure(request(),env,410);
+  }
+  assert.equal(env.calls.length,0);
+  const auth={Authorization:"Bearer " + visitorKey};
+  assert.equal((await worker.fetch(request(personalBody(),auth),env)).status,200);
+  assert.equal(env.calls[0].options.headers.Authorization,auth.Authorization);
+  for (const now of [start,end - 1]) {
+    Date.now.mock.mockImplementation(()=>now);
+    assert.equal((await worker.fetch(request(),env)).status,200);
+    assert.equal(env.calls.at(-1).options.headers.Authorization,"Bearer " + env.OPENAI_API_KEY);
+  }
+  env.DISPATCH_LIMIT.limit=async()=>{
+    Date.now.mock.mockImplementation(()=>end);
+    return {success:true};
+  };
+  await failure(request(),env,410);
+  assert.equal(env.calls.length,3,"a request crossing the cutoff must stop before inference");
 });
 
 test("bad credentials, missing personal intent, insecure endpoints and wrong origins never reach OpenAI",async t=>{
@@ -165,7 +206,7 @@ test("personal previews share quota and semantics, suppress reflected keys, neve
   assert.equal((await malformed.text()).includes(visitorKey),false);
   assert.equal(env.calls.length,6);
   assert.ok(env.calls.every(call=>call.endpoint==="https://api.openai.com/v1/responses" &&
-    call.options.redirect==="error" && call.options.headers.Authorization===auth.Authorization));
+    call.options.redirect==="manual" && call.options.headers.Authorization===auth.Authorization));
   assert.ok(loggers.every(fn=>fn.mock.callCount()===0));
 });
 
@@ -214,6 +255,34 @@ test("rate limits, missing OpenAI key and provider errors offer a readable fallb
   const response=await worker.fetch(request(),env);
   assert.equal(response.status,503);
   assert.doesNotMatch(await response.text(),/private upstream details/);
+});
+
+test("all redirects stop at the original provider with no credential forwarding",async t=>{
+  const env=mock(t);
+  for (const status of [301,302,303,307,308]) {
+    env.reply=()=>new Response(null,{status,headers:{Location:"https://elsewhere.invalid/" + env.OPENAI_API_KEY}});
+    const before=env.calls.length;
+    await failure(request(),env,503);
+    assert.equal(env.calls.length,before + 1);
+    assert.equal(env.calls.at(-1).endpoint,"https://api.openai.com/v1/responses");
+    assert.equal(env.calls.at(-1).options.redirect,"manual");
+  }
+});
+
+test("distinguishes team quota, model and authentication errors without reflecting provider content",async t=>{
+  const env=mock(t);
+  for (const [status,code,expected,message] of [
+    [401,"invalid_api_key",503,/authentication/],[404,"model_not_found",503,/cannot access/],
+    [429,"insufficient_quota",503,/credits/],[429,"credit_balance_exhausted",503,/credits/],
+    [429,"rate_limit_exceeded",429,/busy/],[400,"invalid_request_error",503,/request format/]
+  ]) {
+    env.reply=()=>Response.json({error:{code,message:env.OPENAI_API_KEY}},{status});
+    const response=await worker.fetch(request(),env);
+    const text=await response.text();
+    assert.equal(response.status,expected);
+    assert.match(text,message);
+    assert.ok(!text.includes(env.OPENAI_API_KEY));
+  }
 });
 
 test("refused, incomplete, ambiguous and oversized OpenAI responses never produce previews",async t=>{
