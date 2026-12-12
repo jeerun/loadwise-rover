@@ -1,5 +1,15 @@
 # Join the LoadWise Rover team
 
+On the public map, **AI dispatch** drafts several orders from one English sentence. Try “Send a 33 kg pallet to Shipping F and another to Packing D.” Select **Preview on map** to see the assignments, then confirm the group or edit your request. The intent classifier runs locally. The scheduler matches available vehicles to the factory catalogue and recorded QNX admissions, and checks them again on confirmation. A presenter using the live QNX bridge can issue individual orders through the standard form.
+
+**Local AI** runs in the visitor's browser as soon as the dispatch tools have loaded. For a first visit, select **Two pallets** and preview the routes. On a phone, **See map pins** takes you to the vehicles and **Review 2 orders** brings you back to confirmation.
+
+Open **AI settings** inside the composer to select **OpenAI API**. This sends the request and the fleet catalogue through the team's Cloudflare Worker. The team can provide a server-side key. Selecting **Use my API key** reveals a masked field and charges one preview to the visitor's own OpenAI account. The field identifies the receiving Worker and clears when the visitor previews or closes the settings. Confirming the resulting orders uses the map's scheduler. To enable the API, deploy the Worker and configure its public HTTPS route in `operator_ui/static/fleet_dispatch_service.json`. Local AI works while the service is disconnected. [Service setup and checks](../dispatch_api/README.md)
+
+The numbered pins pair each vehicle with its receiver. The preview draws that route's recorded waypoints. Editing or cancelling clears the group. An occupied receiver, an incompatible load or a vehicle that becomes busy can prevent confirmation.
+
+Run `node operator_ui/check_dispatch_language.mjs` for English requests and `node operator_ui/check_fleet_batch.mjs PYTHON` for scheduler and inventory checks. After changing the composer JavaScript, rebuild it with `python -m operator_ui.paired_optics_build --fleet-dispatch --build ESBUILD` using esbuild 0.25.12. Stage the site with `python -m scripts.stage_judge_site`, then run `node operator_ui/check_dispatch_composer.mjs PYTHON CHROME build/judge-online/dist build/dispatch-check` from the repository root to exercise the public entrance with desktop and touch input.
+
 On the map, each moving vehicle keeps its corner camera in the same place while other vehicles start or finish their trips. Select a tile to follow that vehicle with its ETA and recorded QNX reply. On a phone, expand the map to see the tiles. [Matched mouse and touch captures](../results/endurance-review/factory-square/camera-targets/)
 
 In a vehicle camera, select **ETA & QNX → Track → In transit**. Send one loaded pallet to Shipping and a second to Packing. Try stopping Forklift 01 as it leaves. An operator hold and a wait for route clearance have distinct labels. Select a row for its recorded route admission. Resume the manually stopped vehicle to let the browser scheduler continue when the path clears.

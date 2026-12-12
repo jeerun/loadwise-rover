@@ -2,12 +2,15 @@
 import base64
 import gzip
 from hashlib import sha256
+from html import escape
 import json
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from operator_ui.forklift_turn_attachments import scheduler_edits
 from operator_ui.forklift_stop_attachments import stop_edits
 from operator_ui.fleet_preview_attachments import preview_edits
+from operator_ui.fleet_batch_attachments import batch_edits
 from operator_ui.paired_optics_build import DRIVE_PUBLIC, checked_bundle
 from scripts.judge_fleet_orders import register_extension, registered_extension
 
@@ -17,6 +20,20 @@ EDITS = "submission/forklift-drive-edition.json"
 STYLE = "submission/fleet-operator.css"
 FLOOR_SCRIPT = "submission/packing-floor.js"
 FLOOR_STYLE = "submission/packing-floor.css"
+
+
+def dispatch_endpoint_meta(config):
+    """Publish only the team's endpoint URL. Provider credentials stay on the server."""
+    endpoint = config["endpoint"]
+    if endpoint is None:
+        return ""
+    if not isinstance(endpoint, str) or any(c.isspace() for c in endpoint):
+        raise ValueError("Expected a public HTTPS dispatch endpoint")
+    url = urlsplit(endpoint)
+    if (url.scheme != "https" or not url.hostname or url.username is not None
+            or url.password is not None or url.query or url.fragment or not url.path.strip("/")):
+        raise ValueError("Use the public HTTPS interpretation route without credentials, query or fragment")
+    return '<meta name="loadwise-dispatch-api" content="' + escape(endpoint, quote=True) + '">'
 
 
 def map_camera_assets(files):
@@ -191,6 +208,22 @@ def register(files, application, loader_name, *, register_transport=False):
     tour_sri = base64.b64encode(sha256(tour_style).digest()).decode()
     tag += f'<script src="fleet-workspace.js" integrity="sha256-{workspace_sri}" crossorigin="anonymous"></script>'
     sheet += f'<link rel="stylesheet" href="fleet-tour.css" integrity="sha256-{tour_sri}" crossorigin="anonymous">'
+    # Keep natural-language ordering on the interactive map. The archived
+    # operator edition and the recorded QNX inputs retain their original bytes.
+    dispatch = checked_bundle(bundle="fleet-dispatch")
+    dispatch_style = (static / "fleet_dispatch_composer.css").read_text(encoding="utf-8").encode()
+    files["submission/fleet-dispatch.js"] = dispatch
+    files["submission/fleet-dispatch.css"] = dispatch_style
+    dispatch_sri = base64.b64encode(sha256(dispatch).digest()).decode()
+    dispatch_style_sri = base64.b64encode(sha256(dispatch_style).digest()).decode()
+    dispatch_bindings = batch_edits()
+    launch = (static / "fleet_dispatch_launcher.js").read_text(encoding="utf-8")
+    launch = launch.replace("@DISPATCH_JS_SRI@", "sha256-" + dispatch_sri)
+    launch = launch.replace("@DISPATCH_CSS_SRI@", "sha256-" + dispatch_style_sri)
+    service = json.loads((static / "fleet_dispatch_service.json").read_text(encoding="utf-8"))
+    dispatch_bindings["</head>"] = dispatch_endpoint_meta(service) + "<script>" + launch + "</script></head>"
+    hooks = json.dumps(list(dispatch_bindings.items()), separators=(",", ":"), ensure_ascii=False).encode()
+    files["submission/fleet-dispatch-hooks.json"] = hooks
     edits.update(camera_locator_edits())
     # Keep the archived walker's bindings as fallback if the optional script is unavailable.
     entry = "    const entry = new URL(location.href);"
@@ -264,7 +297,7 @@ def register(files, application, loader_name, *, register_transport=False):
     html_tag = "<html" + html_start + ">"
     edits[html_tag] = html_tag[:-1] + ' data-drive-edition="' + MODEL + '">'
     enhanced = application.decode()
-    for before, after in edits.items():
+    for before, after in (*edits.items(), *dispatch_bindings.items()):
         if enhanced.count(before) != 1:
             raise ValueError(f"Forklift drive attachment did not match one location: {before[:90]!r}")
         enhanced = enhanced.replace(before, after, 1)
@@ -291,15 +324,19 @@ def register(files, application, loader_name, *, register_transport=False):
     if loader.count(opening) != 1:
         raise ValueError("Missing verified map document")
     extension = """    if (new URLSearchParams(location.search).get("drive") === "curves") {
-      const response = await fetch("forklift-drive-edition.json", {mode:"same-origin"});
-      if (!response.ok) throw Error("Drive edition unavailable");
-      const bytes = await response.arrayBuffer();
+      const [response, hooksResponse] = await Promise.all([
+        fetch("forklift-drive-edition.json", {mode:"same-origin"}),
+        fetch("fleet-dispatch-hooks.json", {mode:"same-origin"})
+      ]);
+      if (!response.ok || !hooksResponse.ok) throw Error("Drive edition unavailable");
+      const [bytes,hooksBytes] = await Promise.all([response.arrayBuffer(),hooksResponse.arrayBuffer()]);
       if (await digest(bytes) !== "@PATCH_SHA@") throw Error("Drive registration mismatch");
+      if (await digest(hooksBytes) !== "@HOOKS_SHA@") throw Error("Dispatch registration mismatch");
       const edition = JSON.parse(decoder.decode(bytes));
       if (edition.base !== hashes.offlineSha256) throw Error("Drive base mismatch");
       const member = Uint8Array.from(atob(edition.presentation_gzip), c => c.charCodeAt(0));
       const data = new Blob([member]).stream().pipeThrough(new DecompressionStream("gzip"));
-      for (const [before, after] of edition.edits.concat(await new Response(data).json())) {
+      for (const [before, after] of edition.edits.concat(await new Response(data).json(),JSON.parse(decoder.decode(hooksBytes)))) {
         const at = application.indexOf(before);
         if (at < 0 || at !== application.lastIndexOf(before)) throw Error("Drive attachment mismatch");
         application = application.replace(before, () => after);
@@ -311,7 +348,8 @@ def register(files, application, loader_name, *, register_transport=False):
     body = start + len(b"<script>\n")
     end = loader.index(b"\n</script>", body)
     extension = "\n".join(line.strip() for line in extension.splitlines())
-    launcher = loader[body:end].replace(opening, extension.replace("@PATCH_SHA@", sha256(patch).hexdigest()).encode() + opening)
+    extension = extension.replace("@PATCH_SHA@", sha256(patch).hexdigest()).replace("@HOOKS_SHA@", sha256(hooks).hexdigest())
+    launcher = loader[body:end].replace(opening, extension.encode() + opening)
     launcher_sri = base64.b64encode(sha256(launcher).digest())
     files["submission/open-fleet.js"] = launcher
     files[loader_name] = (loader[:start] + b'<script src="open-fleet.js" integrity="sha256-' + launcher_sri

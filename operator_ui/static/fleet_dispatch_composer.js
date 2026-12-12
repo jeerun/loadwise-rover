@@ -1,0 +1,336 @@
+/* The operator reviews every vehicle assignment on the map before dispatch. */
+(() => {
+  "use strict";
+  const byId = id => document.getElementById(id);
+  const examples = {
+    pallets: "Send a 33 kg pallet to Shipping F and another to Packing D",
+    mixed: "Send FL1 to shipping and a 30 kg case to the conveyor"
+  };
+
+  function install() {
+    if (byId("dispatchComposer")) return true;
+    const open = byId("dispatchOpen"), desk = byId("deliveryDesk"), map = byId("map");
+    const batch = window.LoadWiseDispatchBatch, language = window.LoadWiseDispatchLanguage;
+    if (!open || !desk || !byId("deliveryForm") || !map || !batch || !language) return false;
+
+    const panel = document.createElement("section");
+    panel.id = "dispatchComposer";
+    panel.hidden = true;
+    panel.setAttribute("aria-labelledby", "dispatchLabel");
+    panel.innerHTML = `<form id="dispatchComposeForm">
+      <div class="dispatchComposeHead"><label for="dispatchRequest" id="dispatchLabel">Draft fleet orders</label>
+        <button id="dispatchClose" type="button" aria-label="Close AI dispatch">Close</button></div>
+      <div class="dispatchInputRow"><textarea id="dispatchRequest" rows="2" maxlength="350" dir="auto"
+        aria-describedby="dispatchHint" placeholder="Send a pallet to Shipping F and another to Packing D"></textarea>
+        <button id="dispatchPreview" type="submit">Preview on map</button></div>
+      <div class="dispatchExtras"><div class="dispatchExamples"><span id="dispatchHint">Try a request</span>
+        <button type="button" data-example="pallets">Two pallets</button>
+        <button type="button" data-example="mixed">Pallet and parts case</button></div>
+      <details id="dispatchSettings"><summary id="dispatchSettingsToggle">AI settings</summary>
+      <div class="dispatchModeRow"><div class="dispatchModes" role="radiogroup" aria-label="Dispatch mode" aria-describedby="dispatchModeNote">
+        <label><input type="radio" name="dispatchMode" id="dispatchModeLocal" value="local" checked>Local AI</label>
+        <label><input type="radio" name="dispatchMode" id="dispatchModeApi" value="api">OpenAI API</label>
+      </div><small id="dispatchModeNote" aria-live="polite"></small></div>
+      <div id="dispatchKeyOption" hidden>
+        <label class="dispatchKeyToggle"><input id="dispatchUseKey" type="checkbox" aria-controls="dispatchKeyEntry" autocomplete="off" disabled>Use my API key</label>
+        <div id="dispatchKeyEntry" hidden><p id="dispatchKeyNote"></p>
+          <label for="dispatchKeyField">Your OpenAI API key</label>
+          <input id="dispatchKeyField" type="password" maxlength="512" aria-describedby="dispatchKeyNote" autocomplete="off" spellcheck="false" autocapitalize="none" autocorrect="off" disabled>
+        </div></div></details></div>
+    </form>
+    <p id="dispatchStatus" role="status" aria-live="polite" aria-atomic="true"></p>
+    <ol id="dispatchLegs" aria-label="Proposed vehicle destinations" hidden></ol>
+    <div id="dispatchActions" hidden><button type="button" id="dispatchShowMap">See map pins</button>
+      <button type="button" id="dispatchCancel">Cancel draft</button>
+      <button type="button" id="dispatchConfirm">Confirm orders</button></div>`;
+    byId("deliveryForm").before(panel);
+    const request = byId("dispatchRequest"), status = byId("dispatchStatus");
+    const legsList = byId("dispatchLegs"), actions = byId("dispatchActions"), confirm = byId("dispatchConfirm");
+    const review = document.createElement("button");
+    review.id = "dispatchReview";
+    review.type = "button";
+    review.hidden = true;
+    review.setAttribute("aria-controls", "dispatchLegs dispatchConfirm");
+    if (byId("mapNavigation")) byId("mapNavigation").append(review);
+    else map.after(review);
+    const form = byId("dispatchComposeForm"), preview = byId("dispatchPreview"), apiMode = byId("dispatchModeApi");
+    const useKey = byId("dispatchUseKey"), key = byId("dispatchKeyField");
+    const settings = byId("dispatchSettings"), settingsToggle = byId("dispatchSettingsToggle");
+    const offline = "OpenAI API is not connected for this site. Use Local AI.";
+    let draft = null;
+    let pending = null;
+    const marked = new Set();
+
+    function say(message, state = "") {
+      status.textContent = message;
+      status.dataset.state = state;
+    }
+    function forgetKey() {
+      key.value = "";
+      useKey.checked = false;
+    }
+    function updateMode() {
+      const api = apiMode.checked ? window.LoadWiseDispatchAPI?.configuration() : null;
+      const available = !apiMode.checked || api?.available === true;
+      const canUseKey = api?.available === true && api.personalAvailable === true && Boolean(api.origin);
+      byId("dispatchKeyOption").hidden = !canUseKey;
+      useKey.disabled = !canUseKey;
+      if (!canUseKey) forgetKey();
+      byId("dispatchKeyEntry").hidden = !useKey.checked;
+      key.disabled = !useKey.checked || Boolean(pending);
+      byId("dispatchKeyNote").textContent = useKey.checked
+        ? `Preview sends your key to the team service at ${api.origin}, which forwards it to OpenAI. Any charges apply to your OpenAI account.` : "";
+      byId("dispatchModeNote").textContent = !apiMode.checked ? "Runs in this browser without installation or sign-in."
+        : available ? "Preview sends this request and the fleet options to the team’s OpenAI service." : offline;
+      settingsToggle.textContent = apiMode.checked && !settings.open ? (available ? "AI settings · OpenAI API" : "AI settings · API offline") : "AI settings";
+      preview.disabled = !available || Boolean(pending) || (useKey.checked && !key.value);
+      return available;
+    }
+    function stopRequest() {
+      pending?.abort();
+      pending = null;
+      form.removeAttribute("aria-busy");
+      updateMode();
+    }
+    function clearDraft() {
+      if (draft) batch.cancel(draft.token);
+      draft = null;
+      actions.hidden = true;
+      review.hidden = true;
+      confirm.disabled = true;
+      legsList.hidden = true;
+      legsList.replaceChildren();
+      for (const pin of marked) {
+        delete pin.dataset.dispatchDraft;
+        pin.querySelector(".dispatchPinMarks")?.remove();
+      }
+      marked.clear();
+    }
+    function close(focus = true) {
+      forgetKey();
+      byId("dispatchModeLocal").checked = true;
+      settings.open = false;
+      stopRequest();
+      clearDraft();
+      say("");
+      panel.hidden = true;
+      desk.removeAttribute("data-composing");
+      open.setAttribute("aria-expanded", "false");
+      if (focus) open.focus();
+    }
+    window.toggleFleetDispatchComposer = () => {
+      if (!panel.hidden) return close();
+      byId("dispatchModeLocal").checked = true;
+      forgetKey();
+      settings.open = false;
+      panel.hidden = false;
+      updateMode();
+      desk.dataset.composing = "";
+      open.setAttribute("aria-expanded", "true");
+      request.focus();
+    };
+    byId("dispatchClose").addEventListener("click", () => close());
+    window.addEventListener("pagehide", () => close(false));
+    byId("tourStart")?.addEventListener("click", () => { if (!panel.hidden) close(false); }, true);
+
+    function leavePersonalMode() {
+      if (!useKey.checked) return;
+      forgetKey();
+      byId("dispatchModeLocal").checked = true;
+      stopRequest(); clearDraft();
+      say("Personal preview cleared. Local AI is selected.");
+    }
+    settingsToggle.addEventListener("click", () => { if (settings.open) leavePersonalMode(); });
+    settings.addEventListener("toggle", () => { if (!settings.open) leavePersonalMode(); updateMode(); });
+
+    function badge(index) {
+      const number = document.createElement("span");
+      number.className = "dispatchNumber";
+      number.dataset.number = String(index);
+      number.textContent = String(index);
+      return number;
+    }
+    function markPin(attribute, id, index) {
+      const pin = byId("fleetLayer")?.querySelector(`[${attribute}="${CSS.escape(id)}"]`);
+      if (!pin) return;
+      let wrap = pin.querySelector(".dispatchPinMarks");
+      if (!wrap) {
+        wrap = document.createElement("span");
+        wrap.className = "dispatchPinMarks";
+        wrap.setAttribute("aria-hidden", "true");
+        pin.append(wrap);
+      }
+      wrap.append(badge(index));
+      pin.dataset.dispatchDraft = Array.from(wrap.children, mark => mark.textContent).join(",");
+      marked.add(pin);
+    }
+    function fullFloor() {
+      if (byId("fleetCameras")?.dataset.view === "camera") byId("fleetCameraBack")?.click();
+      byId("whole")?.click();
+    }
+    byId("dispatchShowMap").addEventListener("click", () => {
+      if (!draft) return;
+      fullFloor();
+      map.scrollIntoView({block:"center", inline:"nearest"});
+      const pin = byId("fleetLayer").querySelector(".fleetStationPin[data-dispatch-draft]:not([hidden])");
+      pin?.focus({preventScroll:true});
+    });
+    review.addEventListener("click", () => {
+      function returnToDraft() {
+        if (!draft) return;
+        if (document.documentElement.classList.contains("mapRestoring")) return requestAnimationFrame(returnToDraft);
+        legsList.scrollIntoView({block:"center", inline:"nearest"});
+        confirm.focus({preventScroll:true});
+      }
+      if (map.closest(".mapExpanded")) byId("mapSizeToggle")?.click();
+      returnToDraft();
+    });
+    function showFailure(result) {
+      say(result.message, "error");
+    }
+
+    function drawPreview(next) {
+      draft = next;
+      for (const [i, leg] of next.legs.entries()) {
+        const item = document.createElement("li");
+        item.dataset.draftVehicle = leg.vehicle;
+        item.dataset.draftDestination = leg.destination;
+        const assignment = document.createElement("div");
+        const title = document.createElement("strong");
+        title.textContent = leg.vehicleName + " → " + leg.destinationName;
+        const detail = document.createElement("small");
+        detail.textContent = leg.loadName + " · From " + leg.originName;
+        assignment.append(title, detail);
+        item.append(badge(i + 1), assignment);
+        legsList.append(item);
+        markPin("data-fleet-actor", leg.vehicle, i + 1);
+        markPin("data-fleet-station", leg.destination, i + 1);
+      }
+      fullFloor();
+      legsList.hidden = false;
+      actions.hidden = false;
+      confirm.disabled = false;
+      const n = next.legs.length;
+      review.textContent = `Review ${n} ${n === 1 ? "order" : "orders"}`;
+      review.hidden = false;
+      confirm.textContent = `Confirm ${n} ${n === 1 ? "order" : "orders"}`;
+      say("Draft ready. Match the numbers on the map, then confirm.", "preview");
+    }
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      if (pending) return;
+      clearDraft();
+      const personal = useKey.checked;
+      let keyForPreview = personal ? key.value : undefined;
+      key.value = "";
+      if (!updateMode()) return say(offline, "error");
+      if (personal && (!useKey.checked || !keyForPreview)) {
+        say(useKey.checked ? "Enter your OpenAI API key for this preview." : "Personal-key access changed. Review the selected service before retrying.", "error");
+        if (useKey.checked) key.focus();
+        return;
+      }
+      if (!request.value.trim()) {
+        say("Enter a delivery request or choose an example below.", "error");
+        request.focus();
+        return;
+      }
+      let parsed;
+      if (apiMode.checked) {
+        const job = new AbortController();
+        pending = job;
+        form.setAttribute("aria-busy", "true");
+        preview.disabled = true;
+        key.disabled = true;
+        say("Preparing your API draft…");
+        try {
+          const response = window.LoadWiseDispatchAPI.parse(request.value, batch.catalog(),
+            personal ? {signal:job.signal, personalKey:keyForPreview} : {signal:job.signal});
+          keyForPreview = undefined;
+          parsed = await response;
+        } catch {
+          parsed = {ok:false, message:"The API request failed. Try again or select Local AI."};
+        }
+        if (pending !== job) return;
+        pending = null;
+        form.removeAttribute("aria-busy");
+        updateMode();
+      } else {
+        parsed = language.parse(request.value, batch.catalog());
+      }
+      if (!parsed.ok) return showFailure(parsed);
+      const next = batch.preview(parsed.legs);
+      if (!next.ok) return showFailure(next);
+      drawPreview(next);
+    });
+    request.addEventListener("input", () => {
+      const hadDraft = Boolean(draft || pending);
+      stopRequest();
+      clearDraft();
+      say(hadDraft ? "Request changed. Preview the new assignments." : "");
+    });
+    for (const radio of panel.querySelectorAll('[name="dispatchMode"]')) {
+      radio.addEventListener("change", () => { forgetKey(); stopRequest(); clearDraft(); say(""); });
+    }
+    useKey.addEventListener("change", () => {
+      key.value = "";
+      stopRequest(); clearDraft(); say("");
+      if (useKey.checked) key.focus();
+    });
+    key.addEventListener("input", () => {
+      clearDraft(); say("");
+      preview.disabled = !key.value || Boolean(pending);
+    });
+    key.addEventListener("keydown", event => {
+      if (event.key === "Enter") { event.preventDefault(); if (!preview.disabled) preview.focus(); }
+    });
+    request.addEventListener("keydown", event => {
+      if (event.key !== "Enter" || event.shiftKey || event.isComposing || event.keyCode === 229) return;
+      event.preventDefault();
+      byId("dispatchComposeForm").requestSubmit();
+    });
+    for (const button of panel.querySelectorAll("[data-example]")) {
+      button.addEventListener("click", () => {
+        request.value = examples[button.dataset.example];
+        request.dispatchEvent(new Event("input", {bubbles:true}));
+        request.focus();
+      });
+    }
+    byId("dispatchCancel").addEventListener("click", () => {
+      clearDraft();
+      say("Draft cancelled.");
+      request.focus();
+    });
+    confirm.addEventListener("click", () => {
+      if (!draft || confirm.disabled) return;
+      const current = draft;
+      confirm.disabled = true;
+      const result = batch.confirm(current.token);
+      draft = null;
+      clearDraft();
+      if (!result.ok) {
+        showFailure(result);
+        byId("dispatchPreview").focus();
+        return;
+      }
+      const sent = result.orders.map(order => {
+        const leg = current.legs.find(l => l.vehicle === order.vehicle);
+        return "#" + order.order + " " + leg.vehicleName + " → " + leg.destinationName;
+      });
+      say("Orders sent. " + sent.join(" · "), "sent");
+      request.value = "";
+      byId("dispatchClose").focus();
+    });
+    panel.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !event.isComposing) { event.preventDefault(); close(); }
+    });
+    window.dispatchEvent(new Event("loadwise:composer-ready"));
+    return true;
+  }
+  window.installFleetDispatchComposer = install;
+  // A signed map may install its delivery controls after the extension script.
+  if (!install()) {
+    const pending = new MutationObserver(() => { if (install()) pending.disconnect(); });
+    pending.observe(document.documentElement, {childList:true, subtree:true});
+    window.addEventListener("loadwise:batch-ready", () => { if (install()) pending.disconnect(); }, {once:true});
+  }
+})();

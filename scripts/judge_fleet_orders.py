@@ -4,6 +4,7 @@ import gzip
 import hashlib
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import zlib
@@ -29,6 +30,47 @@ DISPATCH_MAP_LINK = "Pallet-Fleet edition (the map this loader opens)"
 REGISTERED = ROOT / "operator_ui/static/shared_pages/Fleet-Orders-extension.bin"
 REGISTERED_EDITS = ROOT / "operator_ui/static/shared_pages/Fleet-Orders-edits.bin"
 REFRESH = "python -m scripts.stage_judge_site --register-shared-pages"
+ORDER_MEMBER_FILES = ("submission/fleet-orders-extension.bin", "submission/fleet-orders-edits.bin")
+
+
+def externalize_order_members(files, orders_page):
+    """Ship the registered gzip bytes directly for the enhanced online edition."""
+    page = files[orders_page]
+    launcher_name = "submission/open-fleet.js"
+    launcher = files[launcher_name]
+    pin = b'open-fleet.js" integrity="sha256-' + base64.b64encode(hashlib.sha256(launcher).digest()) + b'"'
+    if page.count(pin) != 1:
+        raise ValueError("Missing pinned delivery launcher")
+    additions = {}
+    for name, opening, closing in (
+        (ORDER_MEMBER_FILES[0], b'<script id="fleetOrderExtension" type="text/plain">', b"</script>"),
+        (ORDER_MEMBER_FILES[1], b'<script id="fleetMapEdits" type="application/json">"', b'"</script>'),
+    ):
+        if page.count(opening) != 1 or name in files:
+            raise ValueError(f"Ambiguous delivery attachment {name}")
+        start = page.index(opening) + len(opening)
+        end = page.index(closing, start)
+        value = page[start:end]
+        if not re.fullmatch(rb"gz\.[A-Za-z0-9+/]+=*", value):
+            raise ValueError(f"Missing registered gzip bytes for {name}")
+        raw = base64.b64decode(value[3:], validate=True)
+        if base64.b64encode(raw) != value[3:]:
+            raise ValueError(f"Noncanonical delivery attachment {name}")
+        additions[name] = raw
+        page = page[:start] + b"ref." + hashlib.sha256(raw).hexdigest().encode("ascii") + page[end:]
+    start_mark = b'const packed = JSON.parse(document.getElementById("fleetMapEdits").textContent);'
+    end_mark = b'if (await digest(encoder.encode(application)) !== hashes.offlineSha256)'
+    if launcher.count(start_mark) != 1 or launcher.count(end_mark) != 1:
+        raise ValueError("Unknown delivery map loader")
+    replacement = (TEMPLATE.parent / "fleet_orders_members.js").read_text(encoding="utf-8").strip().encode()
+    start = launcher.index(start_mark)
+    end = launcher.index(end_mark, start)
+    launcher = launcher[:start] + replacement + b"\n" + launcher[end:]
+    new_pin = b'open-fleet.js" integrity="sha256-' + base64.b64encode(hashlib.sha256(launcher).digest()) + b'"'
+    files.update(additions)
+    files[launcher_name] = launcher
+    files[orders_page] = page.replace(pin, new_pin)
+    return sum(map(len, additions.values()))
 
 
 def registered_extension(extension, *, path=None):
