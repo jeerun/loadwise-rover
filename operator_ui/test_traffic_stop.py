@@ -90,10 +90,15 @@ class TrafficStop(unittest.TestCase):
 
 class ShiftFDeployment(unittest.TestCase):
     def test_browser_reopened_the_registered_stop_and_preserved_the_order(self):
-        # Compare the first public Shift F visit with its own deployment, even after a later release.
         releases = json.loads((optics.ROOT / "results/endurance-review/factory-square/online/release.json").read_bytes())["releases"]
-        release, = (r for r in releases if r["id"] == "pages-2026-12-12-shift-f")
-        visit = json.loads((optics.ROOT / "results/web-sweep/traffic-stop/public.json").read_bytes())
+        for release_id, name in (("pages-2026-12-12-shift-f", "public.json"),
+                                 ("pages-2026-12-12-touch-map", "touch-map.json")):
+            with self.subTest(release=release_id):
+                release, = (r for r in releases if r["id"] == release_id)
+                visit = json.loads((optics.ROOT / "results/web-sweep/traffic-stop" / name).read_bytes())
+                self.check_visit(visit, release)
+
+    def check_visit(self, visit, release):
         self.assertEqual(visit["schema"], "loadwise-traffic-browser/1")
         self.assertEqual(visit["source"], release["url"])
         self.assertEqual(visit["manifest_sha256"], release["manifest_sha256"])

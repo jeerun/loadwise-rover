@@ -74,7 +74,7 @@ VERIFICATION = "pages-verification.json"
 # the record cannot state that it is complete. So the record lists exactly the releases named here: after
 # --add-release, name the new one.
 RECORDED = ("archive-20261127", "pages-2026-12-07", "pages-2026-12-11", "pages-2026-12-12",
-            "pages-2026-12-12-shift-f")
+            "pages-2026-12-12-shift-f", "pages-2026-12-12-touch-map")
 # The first of them was published in November, before a release kept its Pages verification and its receipts in a
 # folder of its own. It has a publication record instead, and an inventory of its archived copies: every copy with
 # the digest of its original (check_redacted_origin). That archive does not change, so the inventory is named here

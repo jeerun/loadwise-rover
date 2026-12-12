@@ -102,6 +102,33 @@ the deployed commit checked out, `SITE=https://<owner>.github.io/loadwise-rover/
    `python -m scripts.check_public_release --require-current`, which passes once the newest release serves
    this checkout.
 
+## December 12 touch map release
+
+[Pages deployed `7d797db534ea`](https://github.com/jeerun/loadwise-rover/actions/runs/49021792203).
+At 20:27 UTC the [anonymous check](releases/pages-2026-12-12-touch-map/pages-verification.json)
+matched all 394 files, the landing page and manifest `21c77320bc25`. The stage totals
+299,480,945 bytes including the manifest. Five map files changed after the Shift F release.
+
+Chrome 158 repeated the [first visits](releases/pages-2026-12-12-touch-map/first-visit/browser.json),
+[deliveries](releases/pages-2026-12-12-touch-map/usability/browser.json),
+[rack exchange](releases/pages-2026-12-12-touch-map/rack-slot-orders/browser.json),
+[practice drives](releases/pages-2026-12-12-touch-map/practice-visibility/check.json)
+and [QNX index visit](releases/pages-2026-12-12-touch-map/qnx-coverage/browser.json).
+
+The [touch recording](../corner-front-cameras/touch-map/receipt.json) checks all five camera
+views and 18 map controls with two active orders in [small portrait](../corner-front-cameras/touch-map/two-trucks-320.jpg),
+[portrait](../corner-front-cameras/touch-map/two-trucks-390.jpg) and
+[landscape](../corner-front-cameras/touch-map/two-trucks-844.jpg).
+Stopping Forklift 02 left 01 moving and both order IDs intact. Chrome emulated touch on a desktop.
+The [repeat visit to Shift F](../../../web-sweep/traffic-stop/touch-map.json) also returned to the
+same order after all 21 recorded timestamps. These two additional checks use this release's
+manifest even after a future deployment.
+
+```text
+node operator_ui/check_touch_lenses.mjs --check
+python -m unittest operator_ui.test_traffic_stop.ShiftFDeployment
+```
+
 ## December 12 Shift F release
 
 [Pages deployed `990142e1206c`](https://github.com/jeerun/loadwise-rover/actions/runs/49011524247).
