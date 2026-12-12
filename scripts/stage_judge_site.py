@@ -703,9 +703,18 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
         core_bytes-=sum(map(len,(cell,commands,machines,transfer)))
     mobile_pick = "submission/Twin-Mobile-Pick.html"
     if mobile_pick in files:
-        # Loading the map or the landing never downloads these 5,000 paired observations.
-        need(len(files[mobile_pick]) <= 1536*1024, "Unexpected paired transfer replay size")
-        core_bytes -= len(files[mobile_pick])
+        # Keep the complete on-demand study, including its optional WebGL view,
+        # within the original 1.5 MiB. None of these files belongs on map startup.
+        from operator_ui.pickup_motion import SCENE, POSES
+        pickup_bytes = len(files[mobile_pick])
+        if SCENE in files or POSES in files:
+            pickup_bytes += len(files[SCENE]) + len(files[POSES])
+            sri = "sha256-" + base64.b64encode(hashlib.sha256(files[SCENE]).digest()).decode()
+            stamp = hashlib.sha256(files[POSES]).hexdigest()
+            need(any(sri in value and stamp in value and "<script src=\"pickup-scene.js\"" not in value
+                     for value in registered.values()), "Missing paired motion registration")
+        need(pickup_bytes <= 1536*1024, "Unexpected paired transfer replay size")
+        core_bytes -= pickup_bytes
         need(len(opening) <= 1024*1024 and b'preload="none"' in files[gallery_page],
              "The optional opening film must stay under 1 MiB and load on demand")
         core_bytes -= len(opening)

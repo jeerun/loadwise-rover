@@ -13,6 +13,7 @@ from operator_ui.forklift_stop_attachments import stop_edits
 from operator_ui.fleet_preview_attachments import preview_edits
 from operator_ui.fleet_batch_attachments import batch_edits
 from operator_ui.paired_optics_build import DRIVE_PUBLIC, checked_bundle
+from operator_ui import pickup_motion
 from scripts.judge_fleet_orders import register_extension, registered_extension
 
 
@@ -212,9 +213,8 @@ def register(files, application, loader_name, *, register_transport=False):
     static = Path(__file__).with_name("static")
     # Share one cached control-room script across the map and cameras. The signed
     # attachment only wires controls into the historical dispatch application.
-    parts = ("fleet_camera_locator.js", "fleet_compact_pins.js", "fleet_shift_tour.js", "fleet_proof_dialog.js")
-    workspace = "\n;\n".join((static / name).read_text(encoding="utf-8") for name in parts).encode()
-    tour_style = (static / "fleet_shift_tour.css").read_text(encoding="utf-8").encode()
+    workspace = checked_bundle(bundle="workspace")
+    tour_style = checked_bundle(bundle="workspace-style")
     if len(workspace) + len(tour_style) > 20 * 1024:
         raise ValueError("Factory map controls and walkthrough exceed 20 KiB")
     files["submission/fleet-workspace.js"] = workspace
@@ -223,6 +223,11 @@ def register(files, application, loader_name, *, register_transport=False):
     tour_sri = base64.b64encode(sha256(tour_style).digest()).decode()
     tag += f'<script src="fleet-workspace.js" integrity="sha256-{workspace_sri}" crossorigin="anonymous"></script>'
     sheet += f'<link rel="stylesheet" href="fleet-tour.css" integrity="sha256-{tour_sri}" crossorigin="anonymous">'
+    # Only a visit to the paired pickup requests poses and WebGL dressing.
+    motion = checked_bundle(bundle="pickup-scene")
+    poses_hash = pickup_motion.register(files, motion, register_transport)
+    motion_sri = base64.b64encode(sha256(motion).digest()).decode()
+    tag += f'<meta name="pickup-motion" content="sha256-{motion_sri}" data-poses="{poses_hash}">'
     # Keep natural-language ordering on the interactive map. The archived
     # operator edition and the recorded QNX inputs retain their original bytes.
     dispatch = checked_bundle(bundle="fleet-dispatch")

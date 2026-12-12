@@ -16,7 +16,7 @@ function installShiftTour(desk, tour, launcher, mark) {
     ["Open a front camera", "Open a vehicle camera to follow its route. The map thumbnail returns you to the same shift.", ["#fleetCameraBack", "[data-touch-vehicle-camera]", "#fleetCameraBrowse", "#mapSizeToggle"]],
     ["Track one truck or the fleet", "In ETA & QNX, choose In transit or a vehicle. The graph shows the browser’s arrival estimate. Each route decision identifies its recorded QNX reply.", ["#motionSource", "#motionMonitor > summary"]],
     ["Stop and resume", "Stop brakes the selected moving forklift. When it comes to rest, Resume continues its delivery. The map and camera follow the same truck.", ["#fleetCameraTruckStop", "#fleetMapTruckStop"]],
-    ["Inspect the QNX proof", "Open the QNX proof to inspect recorded native decisions. Factory control room brings you back to your orders.", ["#controlRoomProof"]]
+    ["Inspect the QNX proof", "QNX proof lists the recorded decisions. For a quick comparison, open Off-center pallet at the top. Switch to Both aligned to see which truck changes at the same instant.", ["#controlRoomProof"]]
   ];
   let index = 0, target = null, pending = 0;
   function visible(selectors) {

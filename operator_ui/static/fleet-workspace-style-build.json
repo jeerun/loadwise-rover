@@ -1,0 +1,21 @@
+{
+  "schema": "loadwise-fleet-workspace-style/1",
+  "compiler": "esbuild 0.25.12",
+  "flags": [
+    "--minify",
+    "--target=es2020",
+    "--charset=utf8",
+    "--legal-comments=none",
+    "--loader=css"
+  ],
+  "sources": {
+    "operator_ui/static/fleet_shift_tour.css": "c68b8de5e2c43bbde2200b9273873ee81659488cd443909647df64c436ce7147",
+    "operator_ui/static/fleet_pickup_proof.css": "72e2abfb68de04927a0dd4603f5f44fa63bc390f969a8bef2641360b4618d422"
+  },
+  "output": {
+    "path": "operator_ui/static/fleet-workspace.min.css",
+    "public_path": "submission/fleet-tour.css",
+    "bytes": 5942,
+    "sha256": "2ac5375eeb13d6581d2f9cca73a6750f66f3dca14e1f5866404dd6a8c7d1d4c1"
+  }
+}

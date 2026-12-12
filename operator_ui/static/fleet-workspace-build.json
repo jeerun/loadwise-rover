@@ -1,0 +1,23 @@
+{
+  "schema": "loadwise-fleet-workspace/1",
+  "compiler": "esbuild 0.25.12",
+  "flags": [
+    "--minify",
+    "--target=es2020",
+    "--charset=utf8",
+    "--legal-comments=none"
+  ],
+  "sources": {
+    "operator_ui/static/fleet_camera_locator.js": "a33fb2fea0dd3f5d5879462446a9a22bf8480e3508ea9ee31018861a632dd3d7",
+    "operator_ui/static/fleet_compact_pins.js": "e325578f5b99de27bf5e93ae175684b886e7d52bdfd1fe51d88e8114d7032c02",
+    "operator_ui/static/fleet_shift_tour.js": "b67e677f5dce0c95524ca35c6f39be29e0a7fe2981fbb0710ce5bb27de87f8f1",
+    "operator_ui/static/fleet_pickup_proof.js": "e511d256d6b6f084e20ecf25b12d663999aad82c78606ca4f5ceed8b95b7ebf5",
+    "operator_ui/static/fleet_proof_dialog.js": "e55e479d82293220679a31d5c0e55b99808ef27b76fc8286b25e915d992bb7e4"
+  },
+  "output": {
+    "path": "operator_ui/static/fleet-workspace.min.js",
+    "public_path": "submission/fleet-workspace.js",
+    "bytes": 13166,
+    "sha256": "2287d795c101e9976cca7e945b164e00cf71b1ca1917141cf3b7a7b3ff104929"
+  }
+}
