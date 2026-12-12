@@ -5,11 +5,13 @@ import {join,resolve} from "node:path";
 import {createHash} from "node:crypto";
 import {until,withBrowser} from "./chromium.mjs";
 import {testClock} from "./fleet_review_clock.mjs";
+import {publishedReleases} from "./published_release.mjs";
 
 const [python,chrome,root,output]=process.argv.slice(2);
 const archives="results/endurance-review/factory-square/corner-front-cameras";
 const archiveFolder=join(archives,"touch");
 const directFolder=join(archives,"touch-direct");
+const mapFolder=join(archives,"touch-map");
 const digest=bytes=>createHash("sha256").update(bytes).digest("hex");
 const ids=["carrier","forklift","scout","forklift-2","carrier-2"];
 const current = "loadwise-touch-mounted-cameras/3";
@@ -100,15 +102,26 @@ async function check(report,folder){
     assert.equal(digest(await readFile(join(folder,name))),hash);
 }
 if(python==="--check"){
-  const sources=chrome?[[chrome,null]]:[[archiveFolder,"loadwise-touch-mounted-cameras/1"],[directFolder,"loadwise-touch-mounted-cameras/2"]];
+  const sources=chrome?[[chrome,null]]:[
+    [archiveFolder,"loadwise-touch-mounted-cameras/1"],
+    [directFolder,"loadwise-touch-mounted-cameras/2"],
+    [mapFolder,current]
+  ];
   for(const [folder,schema] of sources){
     const report=JSON.parse(await readFile(join(folder,"receipt.json")));
     if(schema)assert.equal(report.schema,schema);
+    if(resolve(folder)===resolve(mapFolder)){
+      // Later deployments must leave this visit bound to its own map.
+      const release=(await publishedReleases()).releases.find(r=>r.id==="pages-2026-12-12-touch-map");
+      assert.ok(release,"Missing public touch map release");
+      assert.equal(report.page,new URL("submission/Fleet-Orders.html?drive=curves",release.base).href);
+      assert.equal(report.manifest_sha256,release.manifest_sha256);
+    }
     await check(report,folder);
   }
 }else{
   const folder=output||"build/touch-map";
-  for(const previous of [archiveFolder,directFolder])
+  for(const previous of [archiveFolder,directFolder,mapFolder])
     assert.notEqual(resolve(folder),resolve(previous),"Use a fresh directory to preserve earlier touch-camera receipts");
   const url=new URL("submission/Fleet-Orders.html?drive=curves",root);
   await mkdir(folder,{recursive:true});
