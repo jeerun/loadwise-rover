@@ -60,9 +60,20 @@ await withBrowser(python, chrome, async ({origin, cdp, evaluate, info, exception
     await press("dispatchOpen");
     await until(async () => await evaluate("!!document.querySelector('#dispatchComposer:not([hidden]) #dispatchRequest')"),"open dispatch controls",10000);
     assert.equal(new Set(await resources()).size,2,"Load the signed script and style once on demand");
+    assert.ok(await evaluate("document.getElementById('dispatchModeLocal').checked"),"Local AI starts ready for every visitor");
+    // Once downloaded, the interpreter can draft without any server (including the developer's).
+    const offlinePreview = layout === "desktop";
+    if (offlinePreview) {
+      await cdp("Network.enable");
+      await cdp("Network.emulateNetworkConditions",{offline:true, latency:0, downloadThroughput:0, uploadThroughput:0});
+      assert.equal(await evaluate("navigator.onLine"),false);
+    }
     await enter(request);
     await press("dispatchPreview");
     await until(async () => (await rows()).length===2,"two proposed legs",8000);
+    if (offlinePreview) {
+      await cdp("Network.emulateNetworkConditions",{offline:false, latency:0, downloadThroughput:-1, uploadThroughput:-1});
+    }
     const draft = await rows();
     assert.equal(new Set(draft.map(d => d.vehicle)).size,2);
     assert.deepEqual(draft.map(d => d.destination).sort(),["packing","shipping"]);
@@ -117,7 +128,7 @@ await withBrowser(python, chrome, async ({origin, cdp, evaluate, info, exception
     }
     assert.deepEqual(await marks(),[]);
     assert.deepEqual(await routes(),[]);
-    receipt.views.push({layout,width,height,request,draft,pins,plannedRoutes,clarification,orders});
+    receipt.views.push({layout,width,height,request,offlinePreview,draft,pins,plannedRoutes,clarification,orders});
     console.log(layout, "PASS", orders.map(o => o.vehicle+" → "+o.to+" #"+o.seq).join(", "));
   }
   assert.deepEqual(exceptions,[]);

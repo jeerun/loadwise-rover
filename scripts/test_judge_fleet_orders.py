@@ -11,7 +11,7 @@ from unittest import mock
 import zlib
 
 from scripts import judge_fleet_orders
-from operator_ui.forklift_drive_edition import decoded_edits
+from operator_ui.forklift_drive_edition import decoded_edits, dispatch_endpoint_meta
 
 
 def canonical(raw, level):
@@ -21,6 +21,16 @@ def canonical(raw, level):
 
 class RegisteredExtension(unittest.TestCase):
     extension = b'<script id="deliveryDesk">' + bytes(range(256)) * 40 + b"</script>\n"
+
+    def test_public_dispatch_service_registration(self):
+        self.assertEqual(dispatch_endpoint_meta({"endpoint": None}), "")
+        url = "https://factory.example/interpret"
+        self.assertEqual(dispatch_endpoint_meta({"endpoint": url}),
+                         '<meta name="loadwise-dispatch-api" content="' + url + '">')
+        for unsafe in ("http://factory.example/interpret", url + "?key=private", url + "#secret",
+                       "https://user:secret@factory.example/interpret"):
+            with self.subTest(url=unsafe), self.assertRaises(ValueError):
+                dispatch_endpoint_meta({"endpoint": unsafe})
 
     def test_drive_presentation_preserves_edit_order_and_literals(self):
         control = [["hold()", "brake()"]]

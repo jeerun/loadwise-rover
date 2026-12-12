@@ -20,7 +20,7 @@ ENV_SOURCES = tuple("operator_ui/static/" + file for file in (
 SITE = "sim/factory_square.json"
 BUNDLES = {
     "fleet-dispatch": (tuple("operator_ui/static/fleet_dispatch_" + part + ".js"
-                            for part in ("language", "paths", "batch", "composer")),
+                            for part in ("language", "api", "paths", "batch", "composer")),
                       "operator_ui/static/fleet-dispatch.min.js", "submission/fleet-dispatch.js",
                       ROOT / "operator_ui/static/fleet-dispatch-build.json", "loadwise-fleet-dispatch/1"),
     "header-ident": (("operator_ui/static/fleet_header_ident.js",),

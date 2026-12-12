@@ -2,8 +2,10 @@
 import base64
 import gzip
 from hashlib import sha256
+from html import escape
 import json
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from operator_ui.forklift_turn_attachments import scheduler_edits
 from operator_ui.forklift_stop_attachments import stop_edits
@@ -18,6 +20,20 @@ EDITS = "submission/forklift-drive-edition.json"
 STYLE = "submission/fleet-operator.css"
 FLOOR_SCRIPT = "submission/packing-floor.js"
 FLOOR_STYLE = "submission/packing-floor.css"
+
+
+def dispatch_endpoint_meta(config):
+    """Publish only the team's endpoint URL. Provider credentials stay on the server."""
+    endpoint = config["endpoint"]
+    if endpoint is None:
+        return ""
+    if not isinstance(endpoint, str) or any(c.isspace() for c in endpoint):
+        raise ValueError("Expected a public HTTPS dispatch endpoint")
+    url = urlsplit(endpoint)
+    if (url.scheme != "https" or not url.hostname or url.username is not None
+            or url.password is not None or url.query or url.fragment or not url.path.strip("/")):
+        raise ValueError("Use the public HTTPS interpretation route without credentials, query or fragment")
+    return '<meta name="loadwise-dispatch-api" content="' + escape(endpoint, quote=True) + '">'
 
 
 def map_camera_assets(files):
@@ -204,7 +220,8 @@ def register(files, application, loader_name, *, register_transport=False):
     launch = (static / "fleet_dispatch_launcher.js").read_text(encoding="utf-8")
     launch = launch.replace("@DISPATCH_JS_SRI@", "sha256-" + dispatch_sri)
     launch = launch.replace("@DISPATCH_CSS_SRI@", "sha256-" + dispatch_style_sri)
-    dispatch_bindings["</head>"] = "<script>" + launch + "</script></head>"
+    service = json.loads((static / "fleet_dispatch_service.json").read_text(encoding="utf-8"))
+    dispatch_bindings["</head>"] = dispatch_endpoint_meta(service) + "<script>" + launch + "</script></head>"
     hooks = json.dumps(list(dispatch_bindings.items()), separators=(",", ":"), ensure_ascii=False).encode()
     files["submission/fleet-dispatch-hooks.json"] = hooks
     edits.update(camera_locator_edits())

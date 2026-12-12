@@ -20,6 +20,10 @@
     panel.innerHTML = `<form id="dispatchComposeForm">
       <div class="dispatchComposeHead"><label for="dispatchRequest" id="dispatchLabel">Draft fleet orders</label>
         <button id="dispatchClose" type="button" aria-label="Close AI dispatch">Close</button></div>
+      <div class="dispatchModeRow"><div class="dispatchModes" role="radiogroup" aria-label="Dispatch mode" aria-describedby="dispatchModeNote">
+        <label><input type="radio" name="dispatchMode" id="dispatchModeLocal" value="local" checked>Local AI</label>
+        <label><input type="radio" name="dispatchMode" id="dispatchModeApi" value="api">OpenAI API</label>
+      </div><small id="dispatchModeNote" aria-live="polite"></small></div>
       <div class="dispatchInputRow"><textarea id="dispatchRequest" rows="2" maxlength="350" dir="auto"
         aria-describedby="dispatchHint" placeholder="Send a pallet to Shipping F and another to Packing D"></textarea>
         <button id="dispatchPreview" type="submit">Preview on map</button></div>
@@ -35,12 +39,28 @@
     byId("deliveryForm").before(panel);
     const request = byId("dispatchRequest"), status = byId("dispatchStatus");
     const legsList = byId("dispatchLegs"), actions = byId("dispatchActions"), confirm = byId("dispatchConfirm");
+    const form = byId("dispatchComposeForm"), preview = byId("dispatchPreview"), apiMode = byId("dispatchModeApi");
+    const offline = "OpenAI API is not connected for this site. Use Local AI.";
     let draft = null;
+    let pending = null;
     const marked = new Set();
 
     function say(message, state = "") {
       status.textContent = message;
       status.dataset.state = state;
+    }
+    function updateMode() {
+      const available = !apiMode.checked || window.LoadWiseDispatchAPI?.configuration()?.available === true;
+      byId("dispatchModeNote").textContent = !apiMode.checked ? "Runs in this browser without installation or sign-in."
+        : available ? "Preview sends this request and the fleet options to the team’s OpenAI service." : offline;
+      preview.disabled = !available || Boolean(pending);
+      return available;
+    }
+    function stopRequest() {
+      pending?.abort();
+      pending = null;
+      form.removeAttribute("aria-busy");
+      updateMode();
     }
     function clearDraft() {
       if (draft) batch.cancel(draft.token);
@@ -56,6 +76,7 @@
       marked.clear();
     }
     function close(focus = true) {
+      stopRequest();
       clearDraft();
       say("");
       panel.hidden = true;
@@ -66,6 +87,7 @@
     window.toggleFleetDispatchComposer = () => {
       if (!panel.hidden) return close();
       panel.hidden = false;
+      updateMode();
       desk.dataset.composing = "";
       open.setAttribute("aria-expanded", "true");
       request.focus();
@@ -134,25 +156,49 @@
       confirm.textContent = `Confirm ${n} ${n === 1 ? "order" : "orders"}`;
       say("Draft ready. Match the numbers on the map, then confirm.", "preview");
     }
-    byId("dispatchComposeForm").addEventListener("submit", event => {
+    form.addEventListener("submit", async event => {
       event.preventDefault();
+      if (pending) return;
       clearDraft();
+      if (!updateMode()) return say(offline, "error");
       if (!request.value.trim()) {
         say("Enter a delivery request or choose an example below.", "error");
         request.focus();
         return;
       }
-      const parsed = language.parse(request.value, batch.catalog());
+      let parsed;
+      if (apiMode.checked) {
+        const job = new AbortController();
+        pending = job;
+        form.setAttribute("aria-busy", "true");
+        preview.disabled = true;
+        say("Preparing your API draft…");
+        try {
+          parsed = await window.LoadWiseDispatchAPI.parse(request.value, batch.catalog(), {signal:job.signal});
+        } catch {
+          parsed = {ok:false, message:"The API request failed. Try again or select Local AI."};
+        }
+        if (pending !== job) return;
+        pending = null;
+        form.removeAttribute("aria-busy");
+        updateMode();
+      } else {
+        parsed = language.parse(request.value, batch.catalog());
+      }
       if (!parsed.ok) return showFailure(parsed);
       const next = batch.preview(parsed.legs);
       if (!next.ok) return showFailure(next);
       drawPreview(next);
     });
     request.addEventListener("input", () => {
-      const hadDraft = Boolean(draft);
+      const hadDraft = Boolean(draft || pending);
+      stopRequest();
       clearDraft();
       say(hadDraft ? "Request changed. Preview the new assignments." : "");
     });
+    for (const radio of panel.querySelectorAll('[name="dispatchMode"]')) {
+      radio.addEventListener("change", () => { stopRequest(); clearDraft(); say(""); });
+    }
     request.addEventListener("keydown", event => {
       if (event.key !== "Enter" || event.shiftKey || event.isComposing || event.keyCode === 229) return;
       event.preventDefault();
