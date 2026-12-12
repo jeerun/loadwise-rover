@@ -37,10 +37,10 @@ await withBrowser(python, chrome, async ({origin, cdp, evaluate, info, exception
   ]) {
     await cdp("Emulation.setDeviceMetricsOverride",{width,height,deviceScaleFactor:1,mobile:touch});
     await cdp("Emulation.setTouchEmulationEnabled",{enabled:touch});
-    async function press(id) {
+    async function press(id, scroll = true) {
       const point = await evaluate(`(() => {
         const e = document.getElementById(${JSON.stringify(id)});
-        e.scrollIntoView({block:"center",behavior:"instant"});
+        if (${scroll}) e.scrollIntoView({block:"center",behavior:"instant"});
         const r = e.getBoundingClientRect(), x = r.left+r.width/2, y=r.top+r.height/2;
         if (!r.width || !r.height || !e.contains(document.elementFromPoint(x,y))) throw Error("Covered control: "+e.id);
         return {x,y};
@@ -91,18 +91,32 @@ await withBrowser(python, chrome, async ({origin, cdp, evaluate, info, exception
       assert.ok(visible.some(p => p.vehicle===leg.vehicle), "Missing vehicle marker: "+leg.vehicle);
     });
     assert.ok(await evaluate("document.documentElement.scrollWidth <= innerWidth+2"),"Horizontal overflow");
-    await evaluate("document.getElementById('map').scrollIntoView({block:'center',behavior:'instant'})");
+    if (touch) {
+      await press("dispatchShowMap");
+      assert.equal(await text("#dispatchReview"),"Review 2 orders");
+    } else {
+      assert.equal(await evaluate("document.getElementById('dispatchReview').getClientRects().length"),0);
+      await evaluate("document.getElementById('map').scrollIntoView({block:'center',behavior:'instant'})");
+    }
     const screenshot = await cdp("Page.captureScreenshot",{format:"jpeg",quality:88});
     await writeFile(join(output, layout+"-preview.jpg"),Buffer.from(screenshot.data,"base64"));
+    if (touch) {
+      await press("dispatchReview",false);
+      assert.equal(await evaluate("document.activeElement.id"),"dispatchConfirm");
+      assert.equal(await evaluate("Array.from(document.querySelectorAll('#dispatchLegs li, #dispatchConfirm'),e=>e.getBoundingClientRect()).every(r=>r.height>0 && r.top>=0 && r.bottom<=innerHeight)"),true,"Numbered assignments and confirmation are in view");
+      assert.deepEqual(await history(),[],"Returning to review must leave both orders unsent");
+    }
     await press("dispatchCancel");
     assert.deepEqual(await history(),[]);
     assert.deepEqual(await marks(),[],"Cancel clears the map preview");
+    assert.ok(await evaluate("document.getElementById('dispatchReview').hidden"));
     assert.deepEqual(await routes(),[],"Cancel removes tentative routes");
     if (!await evaluate("document.getElementById('dispatchRequest').getClientRects().length")) await press("dispatchOpen");
     await enter(request);
     await press("dispatchPreview");
     await until(async () => (await rows()).length===2,"second preview",8000);
     await enter(request+" XYZ-UNKNOWN");
+    assert.ok(await evaluate("document.getElementById('dispatchReview').hidden"),"Editing removes the return to review control");
     assert.ok(await evaluate("!document.getElementById('dispatchConfirm').getClientRects().length || document.getElementById('dispatchConfirm').disabled"),"Editing invalidates the preview");
     await enter("Send a forklift to Atlantis");
     await press("dispatchPreview");
@@ -128,6 +142,7 @@ await withBrowser(python, chrome, async ({origin, cdp, evaluate, info, exception
     }
     assert.deepEqual(await marks(),[]);
     assert.deepEqual(await routes(),[]);
+    assert.ok(await evaluate("document.getElementById('dispatchReview').hidden"),"Confirmation clears the draft return button");
     receipt.views.push({layout,width,height,request,offlinePreview,draft,pins,plannedRoutes,clarification,orders});
     console.log(layout, "PASS", orders.map(o => o.vehicle+" → "+o.to+" #"+o.seq).join(", "));
   }

@@ -183,6 +183,7 @@
 .deliveryEdition #fleetLayer:has([data-dispatch-draft]) :is(.fleetCarPin,.fleetStationPin):not([data-dispatch-draft]):not(:hover,:focus-visible),
 .deliveryEdition #map:has([data-dispatch-draft]) :is(#rackFloorPin,#packingFloorPin):not(:hover,:focus-visible) { opacity: .4; }
 .deliveryEdition #dispatchComposer :is(#dispatchLegs,#dispatchActions)[hidden] { display: none; }
+.deliveryEdition #dispatchReview { display:none; }
 @media (max-width: 640px), (pointer: coarse) {
   .deliveryEdition #fleetLaunch #dispatchOpen,
   #dispatchComposer :is(button,#dispatchClose,.dispatchExamples button,#dispatchShowMap,#dispatchCancel) { min-height: 44px; }
@@ -190,6 +191,8 @@
   #dispatchComposer .dispatchModes label { min-height:44px; }
 }
 @media (max-width: 640px) {
+  .deliveryEdition #mapNavigation:has(#dispatchReview:not([hidden])) { max-width:100%; min-width:0; flex-wrap:wrap; }
+  .deliveryEdition #dispatchReview:not([hidden]) { display:inline-flex; align-items:center; min-height:44px; padding:4px 8px; border:1px solid #83c9bb; border-radius:4px; background:#1f4145; color:#cefff3; font:650 12px/1.2 system-ui,sans-serif; cursor:pointer; }
   .deliveryEdition #dispatchComposer { padding: 6px 10px; }
   .deliveryEdition #fleetLaunch #dispatchOpen { padding-inline: 6px; font-size: 12px; }
   #dispatchComposer .dispatchInputRow { grid-template-columns: minmax(0,1fr); gap: 5px; }

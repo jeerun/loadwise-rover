@@ -39,6 +39,13 @@
     byId("deliveryForm").before(panel);
     const request = byId("dispatchRequest"), status = byId("dispatchStatus");
     const legsList = byId("dispatchLegs"), actions = byId("dispatchActions"), confirm = byId("dispatchConfirm");
+    const review = document.createElement("button");
+    review.id = "dispatchReview";
+    review.type = "button";
+    review.hidden = true;
+    review.setAttribute("aria-controls", "dispatchLegs dispatchConfirm");
+    if (byId("mapNavigation")) byId("mapNavigation").append(review);
+    else map.after(review);
     const form = byId("dispatchComposeForm"), preview = byId("dispatchPreview"), apiMode = byId("dispatchModeApi");
     const offline = "OpenAI API is not connected for this site. Use Local AI.";
     let draft = null;
@@ -66,6 +73,7 @@
       if (draft) batch.cancel(draft.token);
       draft = null;
       actions.hidden = true;
+      review.hidden = true;
       confirm.disabled = true;
       legsList.hidden = true;
       legsList.replaceChildren();
@@ -127,6 +135,16 @@
       const pin = byId("fleetLayer").querySelector(".fleetStationPin[data-dispatch-draft]:not([hidden])");
       pin?.focus({preventScroll:true});
     });
+    review.addEventListener("click", () => {
+      function returnToDraft() {
+        if (!draft) return;
+        if (document.documentElement.classList.contains("mapRestoring")) return requestAnimationFrame(returnToDraft);
+        legsList.scrollIntoView({block:"center", inline:"nearest"});
+        confirm.focus({preventScroll:true});
+      }
+      if (map.closest(".mapExpanded")) byId("mapSizeToggle")?.click();
+      returnToDraft();
+    });
     function showFailure(result) {
       say(result.message, "error");
     }
@@ -153,6 +171,8 @@
       actions.hidden = false;
       confirm.disabled = false;
       const n = next.legs.length;
+      review.textContent = `Review ${n} ${n === 1 ? "order" : "orders"}`;
+      review.hidden = false;
       confirm.textContent = `Confirm ${n} ${n === 1 ? "order" : "orders"}`;
       say("Draft ready. Match the numbers on the map, then confirm.", "preview");
     }
