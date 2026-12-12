@@ -217,6 +217,8 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
     delivery_viewer_bytes = 0
     forklift_drive_bytes = 0
     workspace_bytes = 0
+    dispatch_bytes = 0
+    order_member_bytes = 0
     operator_stop_bytes = 0
     dock_surface_bytes = 0
     equipment_bytes = 0
@@ -475,6 +477,20 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
             # Count precisely the optional stop/resume edits present in the signed patch.
             # Each serialized pair adds one comma to the nonempty list of driving edits.
             registered = dict(decoded_edits(json.loads(files[EDITS])))
+            # Only the enhanced map installs the signed dispatch button. Loading
+            # its language model, scheduler adapter and form requires a click.
+            hook = files["submission/fleet-dispatch-hooks.json"]
+            launcher = dict(json.loads(hook))["</head>"]
+            need(len(hook) <= 10*1024 and hashlib.sha256(hook).hexdigest().encode() in files["submission/open-fleet.js"],
+                 "Missing signed dispatch launcher or oversized attachment")
+            dispatch_bytes = len(hook)
+            for name in ("fleet-dispatch.js", "fleet-dispatch.css"):
+                resource = files["submission/" + name]
+                sri = "sha256-" + base64.b64encode(hashlib.sha256(resource).digest()).decode()
+                need(name in launcher and sri in launcher and '<script src=' not in launcher and '<link ' not in launcher,
+                     "Dispatch assets must be integrity-checked and loaded on request")
+                dispatch_bytes += len(resource)
+            need(dispatch_bytes <= 52*1024, "Optional fleet order composer exceeds 52 KiB")
             for name in ("fleet-workspace.js", "fleet-tour.css"):
                 resource = files["submission/" + name]
                 integrity = "sha256-" + base64.b64encode(hashlib.sha256(resource).digest()).decode()
@@ -498,6 +514,8 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
             forklift_drive_bytes -= len(files["submission/open-fleet.js"])
             from scripts.judge_factory_environment import register as register_environment
             environment_bytes, environment_hash = register_environment(files, orders_page)
+            from scripts.judge_fleet_orders import externalize_order_members
+            order_member_bytes = externalize_order_members(files, orders_page)
             equipment_bytes = len(files["submission/factory-equipment.js"])
             need(0 < equipment_bytes <= 16*1024, "Factory equipment exceeds its 16 KiB optical asset budget")
             from scripts.judge_twin_front import register as register_twin_front
@@ -666,8 +684,9 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
              and sum(map(len,pallet_media.values()))<=120*1024*1024,"Unexpected recorded rack edition size")
         core_bytes-=len(files[pallet_fleet])+len(files[rack_page_name])
     if orders_page in files:
-        need(len(files[orders_page])<=192*1024,"Unexpected public delivery extension size")
-        core_bytes-=len(files[orders_page])
+        orders_bytes = len(files[orders_page]) + order_member_bytes
+        need(orders_bytes<=192*1024,"Unexpected public delivery extension size")
+        core_bytes-=orders_bytes
     if "submission/factory-freight.js" in files:
         # The operator loads the cell from a button. The native replay is a
         # separate document opened from its evidence link, like the picking film.
@@ -733,6 +752,7 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
     # The independent driving and whole-site budgets still apply.
     need(workspace_bytes <= 20*1024, "Factory map controls and walkthrough exceed 20 KiB")
     core_bytes -= workspace_bytes
+    core_bytes -= dispatch_bytes
     need(environment_bytes <= 56*1024, "Factory scenery and camera interface exceed 56 KiB")
     core_bytes -= environment_bytes
     core_bytes -= crossing_bytes

@@ -1,6 +1,7 @@
 """The public delivery loader carries one committed gzip encoding, never a build-time compression."""
 import base64
 import gzip
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -109,6 +110,31 @@ class RegisteredExtension(unittest.TestCase):
         base = dispatch.replace(b'</body>', b'<script id="palletFleetEdition"></script>\n</body>')
         wrapper = judge_fleet_orders.compact_page(base, dispatch)
         self.assertIn(b'<script id="fleetMapEdits" type="application/json">[]</script>', wrapper)
+
+    def test_external_members_preserve_registered_bytes_and_repin_the_launcher(self):
+        base = b"<body>old</body>"
+        application = b"<body>new" + self.extension + b"</body>"
+        with mock.patch("builtins.print"):
+            inline = judge_fleet_orders.compact_page(base, application, {"old":"new"}, register=True)
+        start = inline.index(b"<script>\n(async function openFleetOrders()")
+        end = inline.index(b"\n</script>", start)
+        launcher = inline[start + len(b"<script>\n"):end]
+        pin = base64.b64encode(hashlib.sha256(launcher).digest())
+        tag = b'<script src="open-fleet.js" integrity="sha256-' + pin + b'" crossorigin="anonymous">'
+        page = "submission/Fleet-Orders.html"
+        files = {page: inline[:start] + tag + inline[end:], "submission/open-fleet.js":launcher}
+        members = [self.stored.read_bytes(), self.edits.read_bytes()]
+        self.assertEqual(judge_fleet_orders.externalize_order_members(files,page), sum(map(len,members)))
+        for name, member in zip(judge_fleet_orders.ORDER_MEMBER_FILES,members):
+            self.assertEqual(files[name],member)
+            self.assertIn(b"ref." + hashlib.sha256(member).hexdigest().encode(),files[page])
+            self.assertNotIn(base64.b64encode(member),files[page])
+        new_launcher = files["submission/open-fleet.js"]
+        self.assertIn(base64.b64encode(hashlib.sha256(new_launcher).digest()), files[page])
+        self.assertNotIn(pin,files[page])
+        self.assertIn(b'!== hashes.offlineSha256',new_launcher)
+        self.assertIn(hashlib.sha256(application).hexdigest().encode(),files[page])
+        self.assertIn(b"!== pin.slice(4)",new_launcher)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,22 @@
+{
+  "schema": "loadwise-fleet-dispatch/1",
+  "compiler": "esbuild 0.25.12",
+  "flags": [
+    "--minify",
+    "--target=es2020",
+    "--charset=utf8",
+    "--legal-comments=none"
+  ],
+  "sources": {
+    "operator_ui/static/fleet_dispatch_language.js": "2384bcae7e835341648b8947d6b597718def6b03f528ebeeb342c8dd27963eb6",
+    "operator_ui/static/fleet_dispatch_paths.js": "72f4c92928a7be9796ecbf03b0dc0aa5499895ec48ce1c54c44d756ae8c1f994",
+    "operator_ui/static/fleet_dispatch_batch.js": "21e2a1f184fd97dbcdcfdea99f3185f07ce6dddd13b9d3d64f45bd56ce7fca69",
+    "operator_ui/static/fleet_dispatch_composer.js": "86ecf1d8b6300ee3043e6762b9ed2f745eb525c9ed386074a0f5e1c892b47c4a"
+  },
+  "output": {
+    "path": "operator_ui/static/fleet-dispatch.min.js",
+    "public_path": "submission/fleet-dispatch.js",
+    "bytes": 20658,
+    "sha256": "40cd3298c60d921d78c026a60295f93b0ec8594f7c0f857c9014d856d42b52f4"
+  }
+}

@@ -1,0 +1,125 @@
+// Exercise the same map entrance and confirmation controls an operator uses.
+import assert from "node:assert/strict";
+import {mkdir, readFile, writeFile} from "node:fs/promises";
+import {join, resolve} from "node:path";
+import {until, withBrowser} from "./chromium.mjs";
+
+const [python, chrome, stage, output, publicUrl] = process.argv.slice(2);
+if (!output) throw Error("Usage: node operator_ui/check_dispatch_composer.mjs PYTHON CHROME STAGE OUTPUT [PUBLIC_URL]");
+const corpus = JSON.parse(await readFile("results/endurance-v2/square-dispatch/report.json", "utf8"));
+const receipt = {route_run:corpus.run_id, views:[]};
+await mkdir(output,{recursive:true});
+
+await withBrowser(python, chrome, async ({origin, cdp, evaluate, info, exceptions}) => {
+  receipt.browser = info.product;
+  const entry = publicUrl || origin + "/";
+  const history = () => evaluate(`squareFleetInspection().history.map(({order,vehicle,from,to,seq,decision,mode,run_id}) =>
+    ({order,vehicle,from,to,seq,decision,mode,run_id}))`);
+  const text = selector => evaluate(`document.querySelector(${JSON.stringify(selector)}).textContent.trim()`);
+  const rows = () => evaluate(`Array.from(document.querySelectorAll("#dispatchLegs [data-draft-vehicle]"),
+    e => ({vehicle:e.dataset.draftVehicle,destination:e.dataset.draftDestination}))`);
+  const marks = () => evaluate(`Array.from(document.querySelectorAll("#fleetLayer [data-dispatch-draft]"),
+    e => ({leg:e.dataset.dispatchDraft, vehicle:e.dataset.fleetActor, destination:e.dataset.fleetStation,
+           visible:!!e.getClientRects().length}))`);
+  const routes = () => evaluate(`Array.from(document.querySelectorAll("#fleetLayer [data-draft-route]"),
+    e => ({vehicle:e.dataset.draftRoute, seq:Number(e.dataset.routeSeq), length:e.getTotalLength()}))`);
+  async function ready() {
+    await cdp("Page.navigate",{url:entry});
+    await until(async () => {try {return await evaluate("document.getElementById('dispatchOpen') && !!window.squareFleetInspection")} catch {return false}}, "map dispatch assistant",45000);
+  }
+  async function enter(value) {
+    await evaluate("document.getElementById('dispatchRequest').focus();document.getElementById('dispatchRequest').select()");
+    await cdp("Input.insertText",{text:value});
+  }
+  for (const [layout,width,height,touch,request] of [
+    ["desktop",1440,900,false,"Send a 33 kg pallet to Shipping F and another to Packing D"],
+    ["phone",390,844,true,"Send forklifts one and two to Shipping F and Packing D respectively"]
+  ]) {
+    await cdp("Emulation.setDeviceMetricsOverride",{width,height,deviceScaleFactor:1,mobile:touch});
+    await cdp("Emulation.setTouchEmulationEnabled",{enabled:touch});
+    async function press(id) {
+      const point = await evaluate(`(() => {
+        const e = document.getElementById(${JSON.stringify(id)});
+        e.scrollIntoView({block:"center",behavior:"instant"});
+        const r = e.getBoundingClientRect(), x = r.left+r.width/2, y=r.top+r.height/2;
+        if (!r.width || !r.height || !e.contains(document.elementFromPoint(x,y))) throw Error("Covered control: "+e.id);
+        return {x,y};
+      })()`);
+      if (touch) {
+        await cdp("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[point]});
+        await cdp("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});
+      } else {
+        await cdp("Input.dispatchMouseEvent",{type:"mousePressed",...point,button:"left",clickCount:1});
+        await cdp("Input.dispatchMouseEvent",{type:"mouseReleased",...point,button:"left",clickCount:1});
+      }
+    }
+    await ready();
+    assert.deepEqual(await history(),[]);
+    const resources = () => evaluate("performance.getEntriesByType('resource').map(e=>new URL(e.name).pathname).filter(p=>/\\/fleet-dispatch\\.(css|js)$/.test(p))");
+    assert.deepEqual(await resources(),[],"The optional composer must wait for the first click");
+    await press("dispatchOpen");
+    await until(async () => await evaluate("!!document.querySelector('#dispatchComposer:not([hidden]) #dispatchRequest')"),"open dispatch controls",10000);
+    assert.equal(new Set(await resources()).size,2,"Load the signed script and style once on demand");
+    await enter(request);
+    await press("dispatchPreview");
+    await until(async () => (await rows()).length===2,"two proposed legs",8000);
+    const draft = await rows();
+    assert.equal(new Set(draft.map(d => d.vehicle)).size,2);
+    assert.deepEqual(draft.map(d => d.destination).sort(),["packing","shipping"]);
+    assert.deepEqual(await history(),[],"Preview must not issue an order");
+    await until(async () => (await routes()).filter(p=>p.length>0).length===2,"both projected routes",8000);
+    const plannedRoutes = await routes();
+    for (const leg of draft) {
+      const path = plannedRoutes.find(p => p.vehicle === leg.vehicle);
+      assert.equal(corpus.cases.find(r => r.seq === path.seq)?.destination, leg.destination);
+    }
+    const pins = await marks();
+    draft.forEach((leg,i) => {
+      const visible = pins.filter(p => p.visible && p.leg.split(",").includes(String(i+1)));
+      assert.ok(visible.some(p => p.destination===leg.destination), "Missing destination marker: "+leg.destination);
+      assert.ok(visible.some(p => p.vehicle===leg.vehicle), "Missing vehicle marker: "+leg.vehicle);
+    });
+    assert.ok(await evaluate("document.documentElement.scrollWidth <= innerWidth+2"),"Horizontal overflow");
+    await evaluate("document.getElementById('map').scrollIntoView({block:'center',behavior:'instant'})");
+    const screenshot = await cdp("Page.captureScreenshot",{format:"jpeg",quality:88});
+    await writeFile(join(output, layout+"-preview.jpg"),Buffer.from(screenshot.data,"base64"));
+    await press("dispatchCancel");
+    assert.deepEqual(await history(),[]);
+    assert.deepEqual(await marks(),[],"Cancel clears the map preview");
+    assert.deepEqual(await routes(),[],"Cancel removes tentative routes");
+    if (!await evaluate("document.getElementById('dispatchRequest').getClientRects().length")) await press("dispatchOpen");
+    await enter(request);
+    await press("dispatchPreview");
+    await until(async () => (await rows()).length===2,"second preview",8000);
+    await enter(request+" XYZ-UNKNOWN");
+    assert.ok(await evaluate("!document.getElementById('dispatchConfirm').getClientRects().length || document.getElementById('dispatchConfirm').disabled"),"Editing invalidates the preview");
+    await enter("Send a forklift to Atlantis");
+    await press("dispatchPreview");
+    assert.deepEqual(await history(),[]);
+    assert.deepEqual(await marks(),[]);
+    const clarification = await text("#dispatchStatus");
+    assert.ok(clarification.length > 0);
+    await enter(request);
+    await press("dispatchPreview");
+    const accepted = await rows();
+    await press("dispatchConfirm");
+    await until(async () => (await history()).length===2,"commit both confirmed orders",6000);
+    // An extra activation from a repeat click cannot submit the same draft.
+    await evaluate("document.getElementById('dispatchConfirm').click()");
+    const orders = await history();
+    assert.equal(orders.length,2);
+    for (const order of orders) {
+      const row = corpus.cases.find(r => r.seq===order.seq);
+      assert.ok(row && row.vehicle==="forklift");
+      assert.deepEqual([order.run_id,order.decision,order.from,order.to,order.mode],
+        [corpus.run_id,"ADMIT",row.origin_station,row.destination,"RECORDED_QNX"]);
+      assert.ok(accepted.some(item => item.vehicle===order.vehicle && item.destination===order.to));
+    }
+    assert.deepEqual(await marks(),[]);
+    assert.deepEqual(await routes(),[]);
+    receipt.views.push({layout,width,height,request,draft,pins,plannedRoutes,clarification,orders});
+    console.log(layout, "PASS", orders.map(o => o.vehicle+" → "+o.to+" #"+o.seq).join(", "));
+  }
+  assert.deepEqual(exceptions,[]);
+}, ["--stage",resolve(stage)], "operator_ui/serve_camera_stage.py");
+await writeFile(join(output,"dispatch-check.json"),JSON.stringify(receipt,null,2)+"\n");

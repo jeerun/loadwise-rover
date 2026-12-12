@@ -1,0 +1,206 @@
+/* The operator reviews every vehicle assignment on the map before dispatch. */
+(() => {
+  "use strict";
+  const byId = id => document.getElementById(id);
+  const examples = {
+    pallets: "Send a 33 kg pallet to Shipping F and another to Packing D",
+    mixed: "Send FL1 to shipping and a 30 kg case to the conveyor"
+  };
+
+  function install() {
+    if (byId("dispatchComposer")) return true;
+    const open = byId("dispatchOpen"), desk = byId("deliveryDesk"), map = byId("map");
+    const batch = window.LoadWiseDispatchBatch, language = window.LoadWiseDispatchLanguage;
+    if (!open || !desk || !byId("deliveryForm") || !map || !batch || !language) return false;
+
+    const panel = document.createElement("section");
+    panel.id = "dispatchComposer";
+    panel.hidden = true;
+    panel.setAttribute("aria-labelledby", "dispatchLabel");
+    panel.innerHTML = `<form id="dispatchComposeForm">
+      <div class="dispatchComposeHead"><label for="dispatchRequest" id="dispatchLabel">Draft fleet orders</label>
+        <button id="dispatchClose" type="button" aria-label="Close AI dispatch">Close</button></div>
+      <div class="dispatchInputRow"><textarea id="dispatchRequest" rows="2" maxlength="350" dir="auto"
+        aria-describedby="dispatchHint" placeholder="Send a pallet to Shipping F and another to Packing D"></textarea>
+        <button id="dispatchPreview" type="submit">Preview on map</button></div>
+      <div class="dispatchExamples"><span id="dispatchHint">Try a request</span>
+        <button type="button" data-example="pallets">Two pallets</button>
+        <button type="button" data-example="mixed">Pallet and parts case</button></div>
+    </form>
+    <p id="dispatchStatus" role="status" aria-live="polite" aria-atomic="true"></p>
+    <ol id="dispatchLegs" aria-label="Proposed vehicle destinations" hidden></ol>
+    <div id="dispatchActions" hidden><button type="button" id="dispatchShowMap">See map pins</button>
+      <button type="button" id="dispatchCancel">Cancel draft</button>
+      <button type="button" id="dispatchConfirm">Confirm orders</button></div>`;
+    byId("deliveryForm").before(panel);
+    const request = byId("dispatchRequest"), status = byId("dispatchStatus");
+    const legsList = byId("dispatchLegs"), actions = byId("dispatchActions"), confirm = byId("dispatchConfirm");
+    let draft = null;
+    const marked = new Set();
+
+    function say(message, state = "") {
+      status.textContent = message;
+      status.dataset.state = state;
+    }
+    function clearDraft() {
+      if (draft) batch.cancel(draft.token);
+      draft = null;
+      actions.hidden = true;
+      confirm.disabled = true;
+      legsList.hidden = true;
+      legsList.replaceChildren();
+      for (const pin of marked) {
+        delete pin.dataset.dispatchDraft;
+        pin.querySelector(".dispatchPinMarks")?.remove();
+      }
+      marked.clear();
+    }
+    function close(focus = true) {
+      clearDraft();
+      say("");
+      panel.hidden = true;
+      desk.removeAttribute("data-composing");
+      open.setAttribute("aria-expanded", "false");
+      if (focus) open.focus();
+    }
+    window.toggleFleetDispatchComposer = () => {
+      if (!panel.hidden) return close();
+      panel.hidden = false;
+      desk.dataset.composing = "";
+      open.setAttribute("aria-expanded", "true");
+      request.focus();
+    };
+    byId("dispatchClose").addEventListener("click", () => close());
+    byId("tourStart")?.addEventListener("click", () => { if (!panel.hidden) close(false); }, true);
+
+    function badge(index) {
+      const number = document.createElement("span");
+      number.className = "dispatchNumber";
+      number.dataset.number = String(index);
+      number.textContent = String(index);
+      return number;
+    }
+    function markPin(attribute, id, index) {
+      const pin = byId("fleetLayer")?.querySelector(`[${attribute}="${CSS.escape(id)}"]`);
+      if (!pin) return;
+      let wrap = pin.querySelector(".dispatchPinMarks");
+      if (!wrap) {
+        wrap = document.createElement("span");
+        wrap.className = "dispatchPinMarks";
+        wrap.setAttribute("aria-hidden", "true");
+        pin.append(wrap);
+      }
+      wrap.append(badge(index));
+      pin.dataset.dispatchDraft = Array.from(wrap.children, mark => mark.textContent).join(",");
+      marked.add(pin);
+    }
+    function fullFloor() {
+      if (byId("fleetCameras")?.dataset.view === "camera") byId("fleetCameraBack")?.click();
+      byId("whole")?.click();
+    }
+    byId("dispatchShowMap").addEventListener("click", () => {
+      if (!draft) return;
+      fullFloor();
+      map.scrollIntoView({block:"center", inline:"nearest"});
+      const pin = byId("fleetLayer").querySelector(".fleetStationPin[data-dispatch-draft]:not([hidden])");
+      pin?.focus({preventScroll:true});
+    });
+    function showFailure(result) {
+      say(result.message, "error");
+    }
+
+    function drawPreview(next) {
+      draft = next;
+      for (const [i, leg] of next.legs.entries()) {
+        const item = document.createElement("li");
+        item.dataset.draftVehicle = leg.vehicle;
+        item.dataset.draftDestination = leg.destination;
+        const assignment = document.createElement("div");
+        const title = document.createElement("strong");
+        title.textContent = leg.vehicleName + " → " + leg.destinationName;
+        const detail = document.createElement("small");
+        detail.textContent = leg.loadName + " · From " + leg.originName;
+        assignment.append(title, detail);
+        item.append(badge(i + 1), assignment);
+        legsList.append(item);
+        markPin("data-fleet-actor", leg.vehicle, i + 1);
+        markPin("data-fleet-station", leg.destination, i + 1);
+      }
+      fullFloor();
+      legsList.hidden = false;
+      actions.hidden = false;
+      confirm.disabled = false;
+      const n = next.legs.length;
+      confirm.textContent = `Confirm ${n} ${n === 1 ? "order" : "orders"}`;
+      say("Draft ready. Match the numbers on the map, then confirm.", "preview");
+    }
+    byId("dispatchComposeForm").addEventListener("submit", event => {
+      event.preventDefault();
+      clearDraft();
+      if (!request.value.trim()) {
+        say("Enter a delivery request or choose an example below.", "error");
+        request.focus();
+        return;
+      }
+      const parsed = language.parse(request.value, batch.catalog());
+      if (!parsed.ok) return showFailure(parsed);
+      const next = batch.preview(parsed.legs);
+      if (!next.ok) return showFailure(next);
+      drawPreview(next);
+    });
+    request.addEventListener("input", () => {
+      const hadDraft = Boolean(draft);
+      clearDraft();
+      say(hadDraft ? "Request changed. Preview the new assignments." : "");
+    });
+    request.addEventListener("keydown", event => {
+      if (event.key !== "Enter" || event.shiftKey || event.isComposing || event.keyCode === 229) return;
+      event.preventDefault();
+      byId("dispatchComposeForm").requestSubmit();
+    });
+    for (const button of panel.querySelectorAll("[data-example]")) {
+      button.addEventListener("click", () => {
+        request.value = examples[button.dataset.example];
+        request.dispatchEvent(new Event("input", {bubbles:true}));
+        request.focus();
+      });
+    }
+    byId("dispatchCancel").addEventListener("click", () => {
+      clearDraft();
+      say("Draft cancelled.");
+      request.focus();
+    });
+    confirm.addEventListener("click", () => {
+      if (!draft || confirm.disabled) return;
+      const current = draft;
+      confirm.disabled = true;
+      const result = batch.confirm(current.token);
+      draft = null;
+      clearDraft();
+      if (!result.ok) {
+        showFailure(result);
+        byId("dispatchPreview").focus();
+        return;
+      }
+      const sent = result.orders.map(order => {
+        const leg = current.legs.find(l => l.vehicle === order.vehicle);
+        return "#" + order.order + " " + leg.vehicleName + " → " + leg.destinationName;
+      });
+      say("Orders sent. " + sent.join(" · "), "sent");
+      request.value = "";
+      byId("dispatchClose").focus();
+    });
+    panel.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !event.isComposing) { event.preventDefault(); close(); }
+    });
+    window.dispatchEvent(new Event("loadwise:composer-ready"));
+    return true;
+  }
+  window.installFleetDispatchComposer = install;
+  // A signed map may install its delivery controls after the extension script.
+  if (!install()) {
+    const pending = new MutationObserver(() => { if (install()) pending.disconnect(); });
+    pending.observe(document.documentElement, {childList:true, subtree:true});
+    window.addEventListener("loadwise:batch-ready", () => { if (install()) pending.disconnect(); }, {once:true});
+  }
+})();

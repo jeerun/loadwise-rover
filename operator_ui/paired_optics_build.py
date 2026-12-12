@@ -19,6 +19,10 @@ ENV_SOURCES = tuple("operator_ui/static/" + file for file in (
     "fleet_factory_architecture.js", "fleet_floor_atlas.js", "fleet_environment.js"))
 SITE = "sim/factory_square.json"
 BUNDLES = {
+    "fleet-dispatch": (tuple("operator_ui/static/fleet_dispatch_" + part + ".js"
+                            for part in ("language", "paths", "batch", "composer")),
+                      "operator_ui/static/fleet-dispatch.min.js", "submission/fleet-dispatch.js",
+                      ROOT / "operator_ui/static/fleet-dispatch-build.json", "loadwise-fleet-dispatch/1"),
     "header-ident": (("operator_ui/static/fleet_header_ident.js",),
                      "operator_ui/static/fleet-header-ident.min.js", "inline:forklift-drive-edition",
                      ROOT / "operator_ui/static/fleet-header-ident-build.json", "loadwise-header-ident/1"),
@@ -110,7 +114,7 @@ def build(executable, bundle):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group()
-    for name in ("header-ident", "map-style", "operator-style"):
+    for name in ("header-ident", "map-style", "operator-style", "fleet-dispatch"):
         group.add_argument("--" + name, dest="bundle", action="store_const", const=name)
     group.add_argument("--operator-brake", dest="bundle", action="store_const", const="operator-brake")
     group.add_argument("--drive", dest="bundle", action="store_const", const="drive")

@@ -1,0 +1,190 @@
+.deliveryEdition #fleetLaunch:has(#dispatchOpen) {
+  width: auto;
+  max-width: 100%;
+}
+.deliveryEdition #fleetLaunch #dispatchOpen {
+  min-height: 38px;
+  margin: 0;
+  padding: 4px 9px;
+  border: 1px solid #638b91;
+  border-radius: 5px;
+  color: #b6eee4;
+  background: #18333e;
+  font: 650 13px/1.2 system-ui, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.deliveryEdition #fleetLaunch #dispatchOpen:is(:hover,[aria-expanded=true]) {
+  border-color: #8ee8d4;
+  background: #23464d;
+  color: #ecfffb;
+}
+.deliveryEdition #deliveryDesk[data-composing] > :is(#deliveryForm,#deliveryMessage) { display: none; }
+.deliveryEdition #dispatchComposer {
+  margin: 0;
+  padding: 12px 14px;
+  background: #192d3a;
+  border: 1px solid #466170;
+  border-inline-start: 3px solid #83dfcf;
+  border-radius: 5px;
+  color: #f1f6f5;
+  font: 14px/1.4 system-ui, sans-serif;
+  text-align: left;
+}
+#dispatchComposer [hidden], .deliveryEdition #dispatchComposer[hidden] { display: none; }
+#dispatchComposeForm { display: block; margin: 0; }
+#dispatchComposer .dispatchComposeHead,
+#dispatchComposer .dispatchExamples,
+#dispatchComposer #dispatchActions {
+  display: flex;
+  align-items: center;
+  gap: 6px 12px;
+  flex-wrap: wrap;
+}
+#dispatchComposer .dispatchComposeHead { justify-content: space-between; margin: 0 0 5px; }
+#dispatchComposer #dispatchLabel { font: 650 16px/1.25 system-ui, sans-serif; color: #f3f7fa; }
+#dispatchComposer .dispatchInputRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: stretch;
+  gap: 8px;
+}
+#dispatchComposer #dispatchRequest {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 50px;
+  padding: 7px 10px;
+  margin: 0;
+  resize: vertical;
+  border: 1px solid #758a97;
+  border-radius: 4px;
+  background: #11202a;
+  color: #f2f8fc;
+  font: 500 15px/1.35 system-ui, sans-serif;
+}
+#dispatchComposer #dispatchRequest::placeholder { color: #a9b9c1; opacity: 1; }
+#dispatchComposer button {
+  box-sizing: border-box;
+  min-height: 34px;
+  margin: 0;
+  padding: 4px 9px;
+  border: 1px solid #68808d;
+  border-radius: 4px;
+  background: #203541;
+  color: #e0edf3;
+  font: 650 13px/1.25 system-ui, sans-serif;
+  cursor: pointer;
+}
+#dispatchComposer button:hover { background: #2c4652; }
+#dispatchComposer #dispatchPreview {
+  color: #ccfff5;
+  border-color: #6aada9;
+  background: #22464c;
+}
+#dispatchComposer #dispatchConfirm {
+  margin-inline-start: auto;
+  color: #27190e;
+  background: #ffb17b;
+  border-color: #ffd0a4;
+}
+#dispatchComposer #dispatchConfirm:hover { background: #ffc695; }
+#dispatchComposer :is(#dispatchClose,.dispatchExamples button,#dispatchShowMap,#dispatchCancel) {
+  min-height: 27px;
+  padding-inline: 3px;
+  border-color: transparent;
+  background: transparent;
+  color: #b7dedf;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+#dispatchComposer :is(button,textarea):focus-visible,
+.deliveryEdition #fleetLaunch #dispatchOpen:focus-visible {
+  outline: 3px solid #ffe0a6;
+  outline-offset: 2px;
+}
+#dispatchComposer .dispatchExamples {
+  margin-top: 3px;
+  font-size: 12px;
+  color: #bdcfd7;
+}
+#dispatchStatus {
+  margin: 5px 0 0;
+  color: #dbe9ec;
+  font: 550 13px/1.45 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+#dispatchStatus:empty { margin: 0; }
+#dispatchStatus[data-state=error] { color: #ffd3ae; }
+#dispatchStatus[data-state=sent] { color: #acead3; }
+#dispatchComposer #dispatchLegs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  list-style: none;
+  margin: 6px 0;
+  padding: 7px 0;
+  border-block: 1px solid #3a5462;
+}
+#dispatchLegs li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  padding: 2px 0;
+  overflow-wrap: anywhere;
+}
+#dispatchLegs strong, #dispatchLegs small { display: block; }
+#dispatchLegs strong { color: #f0f7fa; font: 650 14px/1.35 system-ui, sans-serif; }
+#dispatchLegs small { color: #bad0d7; font: 450 12px/1.4 system-ui, sans-serif; }
+.deliveryEdition .dispatchNumber {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-width: 21px;
+  height: 21px;
+  flex: none;
+  border: 1px solid #efffff;
+  border-radius: 4px;
+  color: #102e34;
+  background: #8de4d1;
+  font: 750 12px/1 ui-monospace, monospace;
+}
+.deliveryEdition .dispatchNumber[data-number="2"] { background: #ffc698; color: #332719; border-color: #ffe8ce; }
+.deliveryEdition .dispatchNumber[data-number="3"] { background: #c7c4f7; color: #292947; border-color: #e9e6ff; }
+.deliveryEdition .dispatchNumber[data-number="4"] { background: #f2c3d6; color: #402532; border-color: #ffe4fa; }
+.deliveryEdition .dispatchNumber[data-number="5"] { background: #a7dcf1; color: #1b3042; border-color: #e2f9ff; }
+.deliveryEdition #fleetLayer [data-dispatch-draft] { z-index: 5; outline: 2px solid #8de4d1; outline-offset: 1px; }
+.deliveryEdition #fleetLayer [data-dispatch-draft^="2"] { outline-color: #ffc698; }
+.deliveryEdition #fleetLayer [data-dispatch-draft^="3"] { outline-color: #c7c4f7; }
+.deliveryEdition #fleetLayer [data-dispatch-draft^="4"] { outline-color: #f2c3d6; }
+.deliveryEdition #fleetLayer [data-dispatch-draft^="5"] { outline-color: #a7dcf1; }
+.deliveryEdition #fleetLayer .dispatchPinMarks {
+  position: absolute;
+  display: flex;
+  gap: 2px;
+  left: 0;
+  bottom: 100%;
+  transform: translate(-45%, -3px);
+  pointer-events: none;
+  filter: drop-shadow(0 1px 2px #0b1724);
+}
+.deliveryEdition #fleetLayer .dispatchNumber { min-width: 18px; height: 18px; font-size: 11px; }
+.deliveryEdition #fleetLayer:has([data-dispatch-draft]) .fleetStationPin[data-trip-stop]::before { content: none; }
+.deliveryEdition #fleetLayer:has([data-dispatch-draft]) :is(.fleetCarPin,.fleetStationPin):not([data-dispatch-draft]):not(:hover,:focus-visible),
+.deliveryEdition #map:has([data-dispatch-draft]) :is(#rackFloorPin,#packingFloorPin):not(:hover,:focus-visible) { opacity: .4; }
+.deliveryEdition #dispatchComposer :is(#dispatchLegs,#dispatchActions)[hidden] { display: none; }
+@media (max-width: 640px), (pointer: coarse) {
+  .deliveryEdition #fleetLaunch #dispatchOpen,
+  #dispatchComposer :is(button,#dispatchClose,.dispatchExamples button,#dispatchShowMap,#dispatchCancel) { min-height: 44px; }
+  #dispatchComposer #dispatchRequest { font-size: 16px; }
+}
+@media (max-width: 640px) {
+  .deliveryEdition #dispatchComposer { padding: 6px 10px; }
+  .deliveryEdition #fleetLaunch #dispatchOpen { padding-inline: 6px; font-size: 12px; }
+  #dispatchComposer .dispatchInputRow { grid-template-columns: minmax(0,1fr); gap: 5px; }
+  #dispatchComposer .dispatchExamples { margin: 0; }
+  #dispatchComposer #dispatchActions { gap: 4px 8px; }
+  #dispatchComposer #dispatchLegs { gap: 4px 12px; }
+}

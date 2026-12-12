@@ -135,16 +135,38 @@ async function loaderFromTemplate(transport, extension) {
   else if (inlineEdits) templateFile = "operator_ui/static/fleet_orders_online-inline.html";
   const template = (await readFile(source(templateFile), "utf8")).replaceAll("\r\n","\n");
   if (transport.gzip_base64) assert.deepEqual(gunzipSync(Buffer.from(transport.gzip_base64,"base64")),extension);
-  const encoded = transport.gzip_base64 ? "gz." + transport.gzip_base64 : extension.toString("base64");
+  let encoded = transport.gzip_base64 ? "gz." + transport.gzip_base64 : extension.toString("base64");
+  let editsData = transport.map_edits_json ?? transport.map_edits_base64;
+  const refs = transport.external_order_members;
+  if (refs) {
+    assert.ok(!archivedLoader && !inlineEdits);
+    const editsValue = JSON.parse(editsData);
+    assert.ok(encoded.startsWith("gz.") && editsValue.startsWith("gz."));
+    for (const [key, value] of [["extension",encoded],["edits",editsValue]]) {
+      const member = Buffer.from(value.slice(3),"base64");
+      assert.equal("gz." + member.toString("base64"), value);
+      assert.equal(sha(member),refs[key]);
+      if (release) assert.equal(refs[key],release.manifestFile("submission/" + orderMemberFile(key)));
+    }
+    encoded = "ref." + refs.extension;
+    editsData = JSON.stringify("ref." + refs.edits);
+  }
   // The Fleet-Orders loader's link text (scripts/judge_fleet_orders.py ORDERS_MAP_LINK); the November 27 template has none.
   const loader = template.replace("@BASE_SHA@", publishedBaseHash).replace("@APP_SHA@", appHash)
     .replace("@EXTENSION@", encoded).replace("@BASE_BYTES@", String(publishedBase.length))
     .replace("@MAP_LINK@", "Earlier edition of the factory map")
-    .replace("@MAP_EDITS@", () => transport.map_edits_json ?? transport.map_edits_base64);
+    .replace("@MAP_EDITS@", () => editsData);
   // Current Pages packaging removes leading ASCII spaces after substituting the payload.
   // The November archive and the earlier inline-array format predate that change.
   const legacySpacing = archivedLoader || (release && inlineEdits);
-  return legacySpacing ? loader : loader.replace(/(^|\n) +/g, "$1");
+  const compact = legacySpacing ? loader : loader.replace(/(^|\n) +/g, "$1");
+  if (!refs) return compact;
+  const startMark = 'const packed = JSON.parse(document.getElementById("fleetMapEdits").textContent);';
+  const endMark = 'if (await digest(encoder.encode(application)) !== hashes.offlineSha256)';
+  const start = compact.indexOf(startMark), end = compact.indexOf(endMark);
+  assert.ok(start > 0 && end > start);
+  const members = (await readFile(source("operator_ui/static/fleet_orders_members.js"),"utf8")).replaceAll("\r\n","\n").trim();
+  return compact.slice(0,start) + members + "\n" + compact.slice(end);
 }
 
 // Since December 4 the stage ships the loader's start script as a file of its own, open-fleet.js, which the
@@ -152,6 +174,7 @@ async function loaderFromTemplate(transport, extension) {
 // script at two places: before document.open() (the optional driving edition) and after document.close()
 // (the optional factory scenery, scripts/judge_factory_environment.py).
 const startScriptFile = "submission/open-fleet.js";
+const orderMemberFile = key => "fleet-orders-" + key + ".bin";
 const startScriptTag = /<script src="open-fleet\.js" integrity="sha256-([A-Za-z0-9+/]{43}=)" crossorigin="anonymous">/;
 function startScript(loader) {
   const opening = "<script>\n(async function openFleetOrders()";
@@ -190,7 +213,7 @@ async function captureIdentity(response, evaluate) {
   const wrapper = await publicSquareIdentity(main);
   if (wrapper.application_html_sha256 === deskHash) return {...wrapper, transport: "standalone"};
   const html = main.toString("utf8");
-  const payload = html.match(/<script id="fleetOrderExtension" type="text\/plain">(gz\.)?([A-Za-z0-9+/=]+)<\/script>/);
+  const payload = html.match(/<script id="fleetOrderExtension" type="text\/plain">(gz\.|ref\.)?([A-Za-z0-9+/=]+)<\/script>/);
   const mapEdits = [...html.matchAll(/<script id="fleetMapEdits" type="(application\/json|text\/plain)">([^<]*)<\/script>/g)];
   assert.equal(mapEdits.length,1,"Expected one registered set of rack hooks");
   const [,editType,editPayload] = mapEdits[0];
@@ -202,6 +225,24 @@ async function captureIdentity(response, evaluate) {
   assert.equal(wrapper.application_html_sha256, expected, "Served loader differs from published manifest");
   assert.equal(manifest.fleet_orders_application_sha256, deskHash);
   assert.equal(manifest.onboard_optics_sha256, sha(opticsReceipt));
+  let extensionEncoding = payload[2], external = {};
+  if (payload[1] === "ref.") {
+    assert.equal(editType,"application/json");
+    const changes = JSON.parse(editPayload);
+    assert.match(changes,/^ref\.[0-9a-f]{64}$/);
+    const refs = {extension:payload[2], edits:changes.slice(4)};
+    const [extension, editsMember] = await Promise.all(Object.entries(refs).map(async ([key, pin]) => {
+      const file = orderMemberFile(key), href = new URL(file,url).href;
+      const fetched = await response(href);
+      assert.equal(fetched.url,href);
+      assert.equal(sha(fetched.bytes),pin);
+      assert.equal(pin,manifest.files["submission/" + file].sha256);
+      return fetched.bytes.toString("base64");
+    }));
+    extensionEncoding = extension;
+    edits.map_edits_json = JSON.stringify("gz." + editsMember);
+    external = {external_order_members:refs};
+  }
   const fetched = await response(new URL("Pallet-Fleet.html", url).href);
   const base = await publicSquareIdentity(fetched.bytes);
   assert.equal(base.application_html_sha256, publishedBaseHash, "Browser fetched a different base map");
@@ -209,12 +250,12 @@ async function captureIdentity(response, evaluate) {
   const signed = applyPublishedMapEdits(edits);
   const end = signed.indexOf("</body>");
   assert.ok(end >= 0 && end === signed.lastIndexOf("</body>"), "Expected one insertion point");
-  const wire = Buffer.from(payload[2], "base64");
-  assert.equal(wire.toString("base64"), payload[2], "Noncanonical public extension");
+  const wire = Buffer.from(extensionEncoding, "base64");
+  assert.equal(wire.toString("base64"), extensionEncoding, "Noncanonical public extension");
   const extension = payload[1] ? gunzipSync(wire) : wire;
   const assembled = Buffer.concat([signed.subarray(0,end), extension, signed.subarray(end)]);
   assert.equal(sha(assembled), deskHash, "Fetched extension and verified base do not reconstruct the offline page");
-  const packed = payload[1] ? {gzip_base64:payload[2]} : {};
+  const packed = payload[1] ? {gzip_base64:extensionEncoding, ...external} : {};
   // A loader that pins open-fleet.js: record the script Chrome received and what it adds to the template's script.
   const pinned = html.match(startScriptTag);
   let launcher = null;
@@ -431,6 +472,10 @@ async function verify(record) {
         `Release ${release.id} served the map ${loader ? "through a loader" : "whole"}; its receipt records another transport`);
       assert.equal(record.served.launcher !== undefined, Object.hasOwn(release.manifest_observed.files, startScriptFile),
         `The receipt records a start script exactly when the manifest of release ${release.id} lists ${startScriptFile}`);
+      for (const key of ["extension","edits"]) {
+        assert.equal(Boolean(record.served.external_order_members),Object.hasOwn(release.manifest_observed.files,
+          "submission/" + orderMemberFile(key)), "The receipt must identify each external delivery attachment");
+      }
     }
     if (record.served.transport === "verified-extension") {
       const transport = record.served;
@@ -671,7 +716,7 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, onEve
     // Copy each original response before Blink evicts the large base from its inspector cache.
     // Continue with the original status, headers and bytes; the application performs its own verification.
     const watched = [...[requestedDocument.href, new URL("Pallet-Fleet.html", url).href].flatMap(documentRoutes),
-      new URL("open-fleet.js", url).href];
+      ...["open-fleet.js",orderMemberFile("extension"),orderMemberFile("edits")].map(file=>new URL(file,url).href)];
     onEvent("Fetch.requestPaused", ({requestId, request, responseStatusCode}) => {
       if (responseStatusCode !== 200) {
         void cdp('Fetch.continueRequest', {requestId});
