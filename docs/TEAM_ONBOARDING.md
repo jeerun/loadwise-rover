@@ -43,6 +43,15 @@ node operator_ui/check_shift_tour.mjs PYTHON CHROME build/judge-online/dist buil
 node operator_ui/check_traffic_stop.mjs PYTHON CHROME build/judge-online/dist build/traffic-browser.json
 ```
 
+After Pages finishes publishing, use the public root as the last argument to repeat the Shift F visit against the hosted bytes. Keep the output under `build/` for a recheck. The [first public visit](../results/web-sweep/traffic-stop/public.json) belongs to its own [release](../results/endurance-review/factory-square/online/README.md#december-12-shift-f-release).
+
+```text
+node operator_ui/check_traffic_stop.mjs PYTHON CHROME build/judge-online/dist build/traffic-public.json https://jeerun.github.io/loadwise-rover/
+python -m unittest operator_ui.test_traffic_stop.ShiftFDeployment
+```
+
+The recorder keeps a forklift order open, checks both study links, compares every displayed camera frame with the host sample and QNX wire reply, and checks the order again on return. The unit test joins the stored visit to the served manifest and page digest without contacting the site.
+
 Check both galleries before merging. A loader change can preserve the final application hash while changing the manifest of the files the browser downloads. If the manifest changed intentionally, run each gallery command again with `PYTHON CHROME` in place of `--check` to capture fresh desktop and phone visits. Inspect the screenshots and run both checks again. Commit the two receipts with their observed manifests. After publication, [record all five public visits](../results/endurance-review/factory-square/online/README.md) and use `python -m scripts.check_public_release --history --require-current` to check the release against the checkout.
 
 If the landing page or either map application changed, the kit also needs a new **loopback first visit**. Serve the freshly staged directory from the repository root with `PYTHON -m http.server 8834 --bind 127.0.0.1 --directory build/judge-online/dist`. In a second terminal at the same root, run the following commands.

@@ -51,10 +51,11 @@ MANIFEST_FILES = ("index.html", "submission/Factory-Square.html", "submission/Fl
 # and two pages that the site serves
 # in another form than the checkout's file (check_qnx_coverage.mjs): the public reading copy of the factory-control
 # replay, and the forklift page as a transport, with the page that this transport writes.
+# The Shift F browser check reads the standalone replay directly from its public URL.
 LATER_MANIFEST_FILES = ("submission/forklift-drive.min.js", "submission/factory-environment.min.js",
                         "submission/open-fleet.js", "submission/Factory-Control.html", "submission/Shipping-Forklift.html",
                         "submission/fleet-tour.css", "submission/fleet-orders-extension.bin",
-                        "submission/fleet-orders-edits.bin")
+                        "submission/fleet-orders-edits.bin", "submission/Traffic-Stop.html")
 LATER_MANIFEST_DIGESTS = ("forklift_driving_application_sha256",)
 SHARED_PAGES = ("submission/Shipping-Forklift.html",)
 # online/releases/<id>/<folder>/<receipt>, recorded with the command's recorder and checked by the command.
@@ -72,7 +73,8 @@ VERIFICATION = "pages-verification.json"
 # The releases of the record, oldest first. A release left out of the record would take its receipts with it, and
 # the record cannot state that it is complete. So the record lists exactly the releases named here: after
 # --add-release, name the new one.
-RECORDED = ("archive-20261127", "pages-2026-12-07", "pages-2026-12-11", "pages-2026-12-12")
+RECORDED = ("archive-20261127", "pages-2026-12-07", "pages-2026-12-11", "pages-2026-12-12",
+            "pages-2026-12-12-shift-f")
 # The first of them was published in November, before a release kept its Pages verification and its receipts in a
 # folder of its own. It has a publication record instead, and an inventory of its archived copies: every copy with
 # the digest of its original (check_redacted_origin). That archive does not change, so the inventory is named here

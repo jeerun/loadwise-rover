@@ -6,7 +6,9 @@ Open the [factory](https://jeerun.github.io/loadwise-rover/) on a physical phone
 
 Test the [two-truck shortcut](https://jeerun.github.io/loadwise-rover/?pickup=offset) on a physical phone before presenting. Choose **3D replay → Truck B**, switch the alignment, expand the QNX line and return to **Factory map**. Record the phone, browser and any missed taps. The automated phone checks use Chrome touch emulation.
 
-Before submitting, the team should publish the English 2:12 Factory Dispatch cut on YouTube, check playback and captions while signed out and paste its public URL into Devpost. The linked technical replays cover separate studies. Open [the map](https://jeerun.github.io/loadwise-rover/) without a saved session and try **AI dispatch → Two pallets → Preview on map → Confirm 2 orders**.
+For submission, use the English **2:12** `LoadWise-Judge-Cut.mp4` in the team's local `LoadWise-Final-Shift-F` handoff. Its SHA-256 is `82e022976eec944de193898c003fc9b9c99d3cff7cb354888f2d161fddba5d5c`. At 1:40 the fixed camera follows the logged CV2 stop. The private evidence kit also preserves the earlier rack and process films.
+
+Upload the cut with the matching English SRT to YouTube, set it to **Public**, check playback and links while signed out, then add the watch URL to [Devpost](https://qnx.devpost.com/rules). Open [the map](https://jeerun.github.io/loadwise-rover/) without a saved session and try **AI dispatch → Two pallets → Preview on map → Confirm 2 orders**. The optional tutorial field can point to the [QNX device lab](QNX_STATUS_LAB.md).
 
 After March 12, 2027 at 08:22:09 UTC, verify the [public map](https://jeerun.github.io/loadwise-rover/) offers Local AI and My API key while the Worker returns 410 for team previews. The key owner can then retire the dedicated demo credential. [Worker checks](../dispatch_api/README.md)
 

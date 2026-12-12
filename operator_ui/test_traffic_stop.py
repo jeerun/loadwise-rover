@@ -88,5 +88,24 @@ class TrafficStop(unittest.TestCase):
             self.assertEqual(s["image"], self.camera["web"]["files"][shot["file"]]["file"])
 
 
+class ShiftFDeployment(unittest.TestCase):
+    def test_browser_reopened_the_registered_stop_and_preserved_the_order(self):
+        # Compare the first public Shift F visit with its own deployment, even after a later release.
+        releases = json.loads((optics.ROOT / "results/endurance-review/factory-square/online/release.json").read_bytes())["releases"]
+        release, = (r for r in releases if r["id"] == "pages-2026-12-12-shift-f")
+        visit = json.loads((optics.ROOT / "results/web-sweep/traffic-stop/public.json").read_bytes())
+        self.assertEqual(visit["schema"], "loadwise-traffic-browser/1")
+        self.assertEqual(visit["source"], release["url"])
+        self.assertEqual(visit["manifest_sha256"], release["manifest_sha256"])
+        self.assertEqual(visit["page_sha256"], release["manifest_observed"]["files"]["submission/Traffic-Stop.html"])
+        self.assertEqual(visit["run"], "shift-f-traffic-kill-20261201t130124z")
+        self.assertEqual((visit["samples"], visit["photos"]), (21, 19))
+        self.assertEqual(visit["checks"], [
+            {"width": w, "height": h, "emulated_touch": touch, "returned": True,
+             "order": [1, "forklift", "shipping", 99, "ADMIT"]}
+            for w, h, touch in ((1440, 900, False), (390, 844, True))
+        ])
+
+
 if __name__ == "__main__":
     unittest.main()

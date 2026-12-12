@@ -2,6 +2,15 @@
 
 LoadWise is a factory controller for QNX 8.0. One page, the factory control room, puts the whole floor on one screen: five vehicles, the rack, the conveyor, the freight rail and the shipping door. Every route it plays is a recorded decision of a native QNX 8.0 process. Vehicle motion and scheduling run in your browser. The physical outcomes come from recorded Gazebo/DART or host-model trials. [Open the control room offline](../submission/Fleet-Orders.html) · [Open the QNX proof](../submission/QNX-Coverage.html) · [Replay the registered QNX shift](../submission/Factory-Control.html#incident)
 
+## Stop one truck. Can the other keep moving?
+
+On the [desktop map](https://jeerun.github.io/loadwise-rover/), choose **AI dispatch → Two pallets → Preview on map**. Check both endpoints before selecting **Confirm 2 orders**. The default Local AI works without an account. Forklift 01 heads to Shipping F and Forklift 02 heads to Packing D.
+
+1. Close the draft, expand the map and open Forklift 01's camera. Stop it as both vehicles start moving. If it blocks the future approach to Packing D, Forklift 02 brakes and waits. Resume 01 to free the route.
+2. Repeat from a fresh page. Let 01 clear that approach and turn towards Shipping F before stopping it. Forklift 02 can continue. Check the two camera tiles on the map.
+
+The [browser scheduler](../operator_ui/static/fleet_operator_stop.js) checks the remaining routes against the braking path and stopped position. The exercise uses recorded QNX route approvals. The following two experiments show independent native runs.
+
 ## Web pickup comparison
 
 Start on the [factory map](https://jeerun.github.io/loadwise-rover/). Select **Off-center pallet** in the header for a [two-truck test](https://jeerun.github.io/loadwise-rover/?pickup=offset). Open **3D replay → Truck B** and switch between **B off center** and **Both aligned**. At 7.20 s, A carries its pallet in both trials. B receives `OFFSET_HOLD` with a 720 mm lateral error and `CARRY` when aligned. Expand **QNX reply #720**. Select **Play from start** on the Isaac still to watch the pickup, or select **Factory map** to resume operating the floor.
