@@ -1,0 +1,105 @@
+{
+  "schema": "loadwise-desktop-loader-pairs/1",
+  "reference": "8ea43283d06f5a8daa56d950d6dcf6f7987ccf02",
+  "reference_manifest_sha256": "32360735c06f71b07f5153ed64b539330e018fe26e3fdd98cabe4dd8f3bcf35a",
+  "manifest_sha256": "ce1f054529018f77c9c3950fc06121accf8e2071e112cf5760d7fd37b2ee551d",
+  "browser": "Chrome/158.0.8127.108",
+  "application_sha256": "2b63eef9ee6d8678e41b0324f681c47729ab82cd38f3e8a4be782be3b9e8f636",
+  "method": "Loopback, one fresh 1440 by 900 desktop context per load. Alternate which build opens first in each pair. Both use identical base, order, drive and dispatch data. The host served uncompressed assets with caching disabled. Time starts at the map document navigation. Handoff ends at the full document write. Ready ends at the first animation callback with the dispatch control enabled and the inspection API installed. This measures local browser startup, not the public download or control loop.",
+  "loads": [
+    {
+      "pair": 1,
+      "build": "before",
+      "handoff_ms": 3022.3,
+      "ready_ms": 6029
+    },
+    {
+      "pair": 1,
+      "build": "after",
+      "handoff_ms": 434.1,
+      "ready_ms": 2004.8
+    },
+    {
+      "pair": 2,
+      "build": "after",
+      "handoff_ms": 426.4,
+      "ready_ms": 1940.4
+    },
+    {
+      "pair": 2,
+      "build": "before",
+      "handoff_ms": 2989.8,
+      "ready_ms": 4558.6
+    },
+    {
+      "pair": 3,
+      "build": "before",
+      "handoff_ms": 3000.3,
+      "ready_ms": 4549.7
+    },
+    {
+      "pair": 3,
+      "build": "after",
+      "handoff_ms": 429.8,
+      "ready_ms": 1987.1
+    },
+    {
+      "pair": 4,
+      "build": "after",
+      "handoff_ms": 431.5,
+      "ready_ms": 1880.4
+    },
+    {
+      "pair": 4,
+      "build": "before",
+      "handoff_ms": 3019.3,
+      "ready_ms": 4517
+    },
+    {
+      "pair": 5,
+      "build": "before",
+      "handoff_ms": 3016.3,
+      "ready_ms": 4567.4
+    },
+    {
+      "pair": 5,
+      "build": "after",
+      "handoff_ms": 428.9,
+      "ready_ms": 1989.4
+    },
+    {
+      "pair": 6,
+      "build": "after",
+      "handoff_ms": 433.7,
+      "ready_ms": 1960
+    },
+    {
+      "pair": 6,
+      "build": "before",
+      "handoff_ms": 3056.8,
+      "ready_ms": 4609.1
+    },
+    {
+      "pair": 7,
+      "build": "before",
+      "handoff_ms": 3042.1,
+      "ready_ms": 4571.4
+    },
+    {
+      "pair": 7,
+      "build": "after",
+      "handoff_ms": 429.1,
+      "ready_ms": 1959.2
+    }
+  ],
+  "medians": {
+    "before": {
+      "handoff_ms": 3019.3,
+      "ready_ms": 4567.4
+    },
+    "after": {
+      "handoff_ms": 429.8,
+      "ready_ms": 1960
+    }
+  }
+}
