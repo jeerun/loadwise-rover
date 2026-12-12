@@ -1,5 +1,15 @@
 # Join the LoadWise Rover team
 
+## Check the dispatch map
+
+Use **Expand map** to see vehicle cameras, the arrival estimate and recorded QNX replies. The map arrows follow the admitted route segments. The colored rings follow the actual browser positions through turns. Choose Forklift 01 and press **Stop**. Its ring turns amber. Watch the other vehicle continue, then press **Resume**.
+
+Run `python -m scripts.stage_judge_site`, then `node operator_ui/check_survey_desk.mjs PYTHON CHROME` from the repository root. Replace the last two arguments with the executable paths. The check writes map and camera captures and timed poses to `build/survey-desk`. To check the public deployment, append `build/judge-online/dist build/survey-live https://jeerun.github.io/loadwise-rover/`.
+
+The 3D desk and floor finishes are optical only. Rebuild edits to `fleet_factory_finish.js` and `fleet_dock_surfaces.js` with esbuild 0.25.12 before staging. Run `python -m operator_ui.paired_optics_build --factory-equipment --build ESBUILD` and repeat with `--dock-surfaces`. If a changed asset alters the embedded loader integrity, regenerate its transport with `python -m scripts.stage_judge_site --register-shared-pages`, review the generated diff, then stage again normally.
+
+## Draft a group of orders
+
 On the public map, **AI dispatch** drafts several orders from one English sentence. Try “Send a 33 kg pallet to Shipping F and another to Packing D.” Select **Preview on map** to see the assignments, then confirm the group or edit your request. The intent classifier runs locally. The scheduler matches available vehicles to the factory catalogue and recorded QNX admissions, and checks them again on confirmation. A presenter using the live QNX bridge can issue individual orders through the standard form.
 
 **Local AI** runs in the visitor's browser as soon as the dispatch tools have loaded. For a first visit, select **Two pallets** and preview the routes. On a phone, **See map pins** takes you to the vehicles and **Review 2 orders** brings you back to confirmation.

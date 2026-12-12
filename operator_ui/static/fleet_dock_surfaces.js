@@ -15,16 +15,19 @@ function finishDockSurfaces(T, reg, world) {
     "Industrial powder coat", "Dock enamel and powder coat"]);
   const zinc = new Set(["Court / galv", "Weathered zinc", "Facade folded zinc and steel"]);
   const finished = new Set();
+  const {survey,rigs}=window.fleetVehicleCameraScene();
+  const wear=polishAisles(T,survey);
   function surface(material) {
     const curb = material?.name === "Court / curb";
-    if (!material || finished.has(material) || (!curb && !coated.has(material.name) && !zinc.has(material.name))) return;
+    const floor = wear && /^(Sealed facility floor|concrete|Court \/ (asphalt|concrete)|Aisle \/ worn epoxy vehicle lane)$/.test(material?.name);
+    if (!material || finished.has(material) || (!floor && !curb && !coated.has(material.name) && !zinc.has(material.name))) return;
     finished.add(material);
     if (curb) { material.color.setHex(0x888779); material.roughness = .88; material.metalness = .008; }
     else if (zinc.has(material.name)) { material.roughness = .48; material.metalness = .62; }
     const old = material.onBeforeCompile, key = material.customProgramCacheKey();
     material.onBeforeCompile = function(shader, renderer) {
       old.call(this, shader, renderer);
-      shader.uniforms.dockFinishScan = {value:stone};
+      shader.uniforms.dockFinishScan = {value:floor?wear.mask:stone};
       shader.vertexShader = "varying vec3 dockPoint;\n" + shader.vertexShader.replace("#include <project_vertex>", `
         #include <project_vertex>
         vec4 dockLocal = vec4(transformed, 1.);
@@ -32,7 +35,18 @@ function finishDockSurfaces(T, reg, world) {
           dockLocal = instanceMatrix * dockLocal;
         #endif
         dockPoint = (modelMatrix * dockLocal).xyz;`);
-      shader.fragmentShader = "varying vec3 dockPoint; uniform sampler2D dockFinishScan;\n" + shader.fragmentShader
+      shader.fragmentShader = "varying vec3 dockPoint; uniform sampler2D dockFinishScan;\n" + shader.fragmentShader;
+      if(floor) {
+        shader.uniforms.dockScale={value:wear.projection};
+        shader.fragmentShader="uniform vec4 dockScale;\n"+shader.fragmentShader.replace("#include <metalnessmap_fragment>",`
+          #include <metalnessmap_fragment>
+          float worn=texture2D(dockFinishScan,(dockPoint.xy-dockScale.xy)*dockScale.zw).a
+                     *(1.-smoothstep(.015,.06,abs(dockPoint.z)));
+          diffuseColor.rgb*=1.-.44*worn;
+          roughnessFactor=max(.26,roughnessFactor-.30*worn);`);
+        return;
+      }
+      shader.fragmentShader = shader.fragmentShader
         .replace("#include <color_fragment>", `#include <color_fragment>
           vec2 dockUV = vec2(dockPoint.x + dockPoint.y*.57, dockPoint.z + dockPoint.y*.83);
           float dockPore = texture2D(dockFinishScan, dockUV * ${curb ? "1.4" : "3.8"}).g;
@@ -44,10 +58,10 @@ function finishDockSurfaces(T, reg, world) {
         .replace("#include <roughnessmap_fragment>", `#include <roughnessmap_fragment>
           roughnessFactor = clamp(roughnessFactor + .36*(dockPore-.18) + .14*dockFoot, .25, .99);`);
     };
-    material.customProgramCacheKey = () => key + "/dock-finish-1/" + (curb ? "curb" : "coat");
+    material.customProgramCacheKey = () => key + "/dock-finish-2/" + (floor ? "floor" : curb ? "curb" : "coat");
     material.needsUpdate = true;
   }
-  world.traverse(node => { if (node.isInstancedMesh) surface(node.material); });
+  world.traverse(node => { if (node.material?.isMeshStandardMaterial) surface(node.material); });
   // The facade is attached just after the initial truck pass. Capture its two
   // material families as soon as the completed environment registers itself.
   function finishFacade() {
@@ -121,6 +135,101 @@ function finishDockSurfaces(T, reg, world) {
     anchors.forEach((p,i)=>caps.setMatrixAt(i,matrix.makeTranslation(...p)));
     caps.receiveShadow=true;caps.raycast=()=>{};caps.name="Bolted receiver feet";world.add(caps);
   }
-  world.userData.dockSurfaces={footprints:indices.length/6,anchors:anchors.length,
+  const seals=printPackingTape(T,rigs);
+  world.userData.dockSurfaces={footprints:indices.length/6,anchors:anchors.length,seals,
     get materials(){return Array.from(finished,m=>m.name).sort();}};
+}
+
+// A single, fixed wear mask per floor. This is a material finish derived from
+// aisle geometry, not a recording of wheel tracks or an active route overlay.
+// Work in metres and let mipmaps filter the marks in the overhead view.
+function polishAisles(T, site) {
+  if (!site?.edges?.length) return 0;
+  const [west,east,south,north]=site.bounds_xy_m;
+  const points=new Map(site.nodes.map(n=>[n.id,n.xy_m]));
+  const canvas=document.createElement("canvas");
+  canvas.width=canvas.height=1024;
+  const g=canvas.getContext("2d");
+  g.scale(canvas.width/(east-west),canvas.height/(north-south));
+  g.translate(-west,-south);
+  g.lineCap="round";
+  g.strokeStyle="white";
+  let seed=1709;
+  const next=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+  const turns=new Map();
+  function approach(id,x,y) {
+    if(!turns.has(id))turns.set(id,[]);
+    turns.get(id).push([x,y]);
+  }
+  for(const {a,b} of site.edges) {
+    const [x,y]=points.get(a), [u,v]=points.get(b);
+    const length=Math.hypot(u-x,v-y);
+    if (length<.01)continue;
+    approach(a,(u-x)/length,(v-y)/length);
+    approach(b,(x-u)/length,(y-v)/length);
+    g.save();g.translate(x,y);g.rotate(Math.atan2(v-y,u-x));
+    for(const side of [-1,1]) {
+      for(let j=0;j<10;j++) {
+        const y0=side*(.18+next()*.15), y1=side*(.18+next()*.15);
+        g.lineWidth=.06+next()*.14;g.globalAlpha=.04+next()*.075;
+        g.beginPath();g.moveTo(0,y0);g.lineTo(length,y1);g.stroke();
+      }
+      for(let j=0;j<length*1.7;j++) {
+        const x0=next()*length,y0=side*(.10+next()*.35);
+        g.lineWidth=.027+next()*.038;g.globalAlpha=.14+next()*.31;
+        g.beginPath();g.moveTo(x0,y0);g.lineTo(Math.min(length,x0+.08+next()*.59),y0+next()*.06-.03);g.stroke();
+      }
+    }
+    g.restore();
+  }
+  // Rubber scuffs follow only actual perpendicular connections.
+  for(const [id,axes] of turns) {
+    const [x,y]=points.get(id);
+    for(const [i,[a,b]] of axes.entries())for(const [c,d] of axes.slice(i+1)){
+      if(Math.abs(a*c+b*d)>.01)continue;
+      g.save();g.transform(a,b,c,d,x,y);
+      for(let j=0;j<7;j++)for(const side of [-1,1]){
+        const off=side*(.19+next()*.13), r=.58+next()*.52;
+        g.lineWidth=.04+next()*.07;g.globalAlpha=.08+next()*.19;
+        g.beginPath();g.moveTo(r,off);g.quadraticCurveTo(off,off,off,r);g.stroke();
+      }
+      g.restore();
+    }
+  }
+  const mask=new T.CanvasTexture(canvas);
+  mask.flipY=false;
+  mask.anisotropy=4;
+  const projection=new T.Vector4(west,south,1/(east-west),1/(north-south));
+  return {mask,projection};
+}
+
+// Reuse the two actual tape meshes. The stock sticker and its recorded mass
+// remain untouched. Fine paper creasing follows the lid rather than the lens.
+function printPackingTape(T,rigs){
+  const sheet=document.createElement("canvas");
+  sheet.width=1024;sheet.height=80;
+  const g=sheet.getContext("2d");
+  g.fillStyle="#d4a269";g.fillRect(0,0,1024,80);
+  g.fillStyle="#6e492d";
+  for(let i=0;i<1024;i+=160){
+    for(let j=0;j<3;j++){
+      g.save();g.translate(i+25+j*15,19);g.transform(1,0,-.42,1,0,0);
+      g.fillRect(0,0,8,42);g.restore();
+    }
+  }
+  const fold=g.createLinearGradient(0,0,0,80);
+  for(const [offset,color] of [[0,"#3d241868"],[.04,"#ffe2ae4a"],[.12,"#fff0"],[.46,"#fff0"],
+    [.5,"#301d1659"],[.53,"#ffeaaf38"],[.6,"#fff0"],[.95,"#fff0"],[1,"#3d24187c"]])
+    fold.addColorStop(offset,color);
+  g.fillStyle=fold;g.fillRect(0,0,1024,80);
+  const stock=new T.CanvasTexture(sheet);
+  stock.colorSpace=T.SRGBColorSpace;stock.anisotropy=8;
+  let count=0;
+  for(const rig of rigs.values()){
+    const tape=rig.getObjectByName("Sealed lid centre seam");
+    if(!tape)continue;
+    tape.material.color.setHex(0xffffff);tape.material.map=stock;
+    tape.material.needsUpdate=true;count++;
+  }
+  return count;
 }

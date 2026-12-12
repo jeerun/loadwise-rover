@@ -3,6 +3,142 @@
   "use strict";
   const installations = new WeakMap();
 
+  // Orthographic desk only. Keep this below the cutaway, including its lower
+  // apron. Bake the soft contact and relief once from the footprint that the
+  // operator is actually looking at, so they stay registered during orbit.
+  function surveyDesk(scene) {
+    const {T,world,actors}=scene;
+    const apron=world.getObjectByName("Bedded concrete edge");
+    const boundary=apron?.geometry.parameters.shapes;
+    if(!boundary?.getPoints || !actors)return;
+    const outline=boundary.getPoints(),bounds=new T.Box2().setFromPoints(outline);
+    const center=bounds.getCenter(new T.Vector2()),size=bounds.getSize(new T.Vector2());
+    const span=Math.ceil(Math.max(size.x,size.y)+36);
+    const canvas=document.createElement("canvas");
+    canvas.width=canvas.height=matchMedia("(max-width: 760px)").matches?1024:2048;
+    const g=canvas.getContext("2d"),h=canvas.width/2,scale=canvas.width/span;
+    const glow=g.createRadialGradient(h,h,0,h,h,h);
+    glow.addColorStop(0,"#46708a");glow.addColorStop(.58,"#23435b");glow.addColorStop(1,"#0d1b2a");
+    g.fillStyle=glow;g.fillRect(0,0,2*h,2*h);
+    g.translate(h,h);g.scale(scale,-scale);g.translate(-center.x,-center.y);
+    // A metre grid, with larger survey crosses every five metres.
+    const left=Math.floor(center.x-span/2),bottom=Math.floor(center.y-span/2);
+    g.fillStyle="#88d2e552";
+    for(let x=left;x<left+span;x++)for(let y=bottom;y<bottom+span;y++){
+      if(x%5===0 && y%5===0){
+        g.fillRect(x-.17,y-.025,.34,.05);g.fillRect(x-.025,y-.17,.05,.34);
+      }else g.fillRect(x-.036,y-.036,.072,.072);
+    }
+    const fade=g.createRadialGradient(center.x,center.y,span*.34,center.x,center.y,span*.49);
+    fade.addColorStop(0,"#0d1b2a00");fade.addColorStop(1,"#0d1b2a");
+    g.fillStyle=fade;g.fillRect(left,bottom,span+2,span+2);
+    g.beginPath();
+    for(const p of outline)g.lineTo(p.x,p.y);
+    g.closePath();
+    g.lineJoin="round";
+    g.save();
+    g.fillStyle="#061421";g.shadowColor="#020911";
+    for(const radius of [2.7,.58]){
+      g.shadowBlur=radius*scale;g.shadowOffsetY=radius*.5*scale;g.fill();
+    }
+    g.restore();
+    g.lineWidth=.08;g.strokeStyle="#79d6f28c";g.stroke();
+    const texture=new T.CanvasTexture(canvas);texture.colorSpace=T.SRGBColorSpace;
+    const board=new T.Mesh(new T.PlaneGeometry(span,span),new T.MeshBasicMaterial({
+      map:texture,toneMapped:false,fog:false,depthWrite:false
+    }));
+    board.name="Survey cutaway · contact plane";
+    board.position.set(center.x,center.y,apron.position.z-.05);
+    board.renderOrder=-999;board.raycast=()=>{};
+    const view=document.getElementById("world"),background=view.style.background;
+    view.style.background="#0d1b2a";
+
+    // Keep held vehicles visible when the controller releases their plan.
+    // Both map cues use the dispatcher coordinates without a second clock.
+    const pen=document.createElement("canvas");
+    pen.width=pen.height=256;
+    const p=pen.getContext("2d");
+    p.translate(128,128);
+    p.strokeStyle="white";p.shadowColor="white";p.shadowBlur=9;p.lineWidth=11;
+    for(let i=0;i<4;i++){
+      const a=i*Math.PI/2;
+      p.beginPath();p.arc(0,0,94,a-.6,a+.6);p.stroke();
+    }
+    p.lineWidth=3;p.beginPath();p.arc(0,0,112,0,Math.PI*2);p.stroke();
+    function overlay(label,canvas,capacity,order) {
+      const layer=new T.InstancedMesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({
+        map:new T.CanvasTexture(canvas),transparent:true,depthTest:false,depthWrite:false,toneMapped:false,fog:false
+      }),capacity);
+      layer.name="Survey cutaway · "+label;layer.raycast=()=>{};
+      layer.frustumCulled=false;layer.renderOrder=order;
+      layer.instanceMatrix.setUsage(T.DynamicDrawUsage);
+      return layer;
+    }
+    const rings=overlay("dispatched vehicles",pen,actors.size,1000);
+    // Static arrows show the direction of the admitted graph edges, including
+    // the stretches obscured by shelves in the cutaway. They never stand in
+    // for the truck's curved path or its actual heading.
+    const arrow=document.createElement("canvas");arrow.width=arrow.height=64;
+    const a=arrow.getContext("2d");
+    a.beginPath();a.moveTo(13,10);a.lineTo(49,32);a.lineTo(13,54);
+    a.lineJoin="round";a.lineCap="round";
+    a.strokeStyle="#06141f";a.lineWidth=16;a.stroke();
+    a.strokeStyle="white";a.lineWidth=10;a.stroke();
+    const budget=32,marks=overlay("admitted routes",arrow,budget*actors.size,999);
+    const matrix=new T.Matrix4(),color=new T.Color(),scaleMark=new T.Vector3(.55,.55,1);
+    const courses=new WeakMap();
+    function course(route){
+      if(courses.has(route))return courses.get(route);
+      const steps=[],points=route.xy_m;
+      for(let i=1;i<points.length;i++){
+        const [x,y]=points[i-1],dx=points[i][0]-x,dy=points[i][1]-y;
+        const n=Math.floor(Math.hypot(dx,dy)/2.6);
+        for(let k=1;k<=n;k++){
+          const u=k/(n+1);
+          steps.push([x+dx*u,y+dy*u,Math.atan2(dy,dx)]);
+        }
+      }
+      courses.set(route,steps);return steps;
+    }
+    function finish(layer,count){
+      layer.count=count;layer.visible=count>0;
+      if(count){layer.instanceMatrix.needsUpdate=true;layer.instanceColor.needsUpdate=true;}
+    }
+    const previous=world.onBeforeRender;
+    function select(renderer,world,camera,target){
+      board.visible=rings.visible=marks.visible=false;
+      previous.call(this,renderer,world,camera,target);
+      board.visible=camera.isOrthographicCamera && renderer.domElement===view && !target;
+      if(!board.visible || !scene.active())return;
+      let count=0,directions=0;
+      for(const actor of actors.values()){
+        if(!actor.job || !(actor.plan || actor.operatorStop))continue;
+        const width=actor.radius*2.58;
+        matrix.makeScale(width,width,1).setPosition(...actor.xy,.04);
+        rings.setMatrixAt(count,matrix);
+        rings.setColorAt(count++,color.set(actor.operatorStop?"#ffaf69":actor.color));
+        if(!actor.plan || actor.operatorStop)continue;
+        const steps=course(actor.job.route);
+        for(let i=0;i<steps.length;i+=Math.ceil(steps.length/budget)){
+          const [x,y,yaw]=steps[i];
+          if(Math.hypot(actor.xy[0]-x,actor.xy[1]-y)<actor.radius+.42)continue;
+          matrix.makeRotationZ(yaw).scale(scaleMark).setPosition(x,y,.035);
+          marks.setMatrixAt(directions,matrix);marks.setColorAt(directions++,color);
+        }
+      }
+      finish(rings,count);finish(marks,directions);
+    }
+    world.add(board,rings,marks);world.onBeforeRender=select;
+    return ()=>{
+      if(world.onBeforeRender===select)world.onBeforeRender=previous;
+      view.style.background=background;world.remove(board,rings,marks);
+      for(const item of [board,rings,marks]){
+        item.geometry.dispose();item.material.map.dispose();item.material.dispose();
+      }
+      rings.dispose();marks.dispose();
+    };
+  }
+
   // A coarse visibility volume for indirect light under shelves and along steelwork.
   // Bake it once from the existing opaque fixed structure. Pallets, doors and
   // vehicles are deliberately excluded because they can leave their initial poses.
@@ -93,6 +229,7 @@
     const {T,world,reg}=scene;
     if(installations.has(world))return installations.get(world);
     const illumination=rackLight(T,reg,site);
+    const removeDesk=surveyDesk(scene);
     const root=new T.Group();root.name="Workshop equipment · fixed service fittings";
     const box=new T.BoxGeometry(1,1,1),cylinder=new T.CylinderGeometry(.5,.5,1,24);
     const ring=new T.TorusGeometry(1,.038,6,32);
@@ -236,7 +373,7 @@
     world.add(root);
     const result={enabled:true,instances,drawCalls:root.children.length,roof:!!roof,cowls:cowls.length,rackPosts,
       skyCasters:illumination.casters,shadedFinishes:illumination.finishes,dispose(){
-        illumination.dispose();world.remove(root);root.children.forEach(mesh=>mesh.dispose());
+        removeDesk?.();illumination.dispose();world.remove(root);root.children.forEach(mesh=>mesh.dispose());
         for(const resource of [box,cylinder,ring,zinc,enamel])resource.dispose();
         installations.delete(world);
       }};

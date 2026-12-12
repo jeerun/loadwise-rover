@@ -1,0 +1,19 @@
+{
+  "schema": "loadwise-dock-surfaces-build/1",
+  "compiler": "esbuild 0.25.12",
+  "flags": [
+    "--minify",
+    "--target=es2020",
+    "--charset=utf8",
+    "--legal-comments=none"
+  ],
+  "sources": {
+    "operator_ui/static/fleet_dock_surfaces.js": "aae34d4a8b1ddc9759318f19f1d504904baa348041eb7697c00369332044e34b"
+  },
+  "output": {
+    "path": "operator_ui/static/fleet-dock-surfaces.min.js",
+    "public_path": "submission/fleet-dock-surfaces.js",
+    "bytes": 8108,
+    "sha256": "9dfa4ea79de3d623e2eac8a9dcee0297beb9bbdc5f0f5b18e4acbb6a8dd4f3d1"
+  }
+}

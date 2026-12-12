@@ -1,16 +1,26 @@
 # LoadWise Rover
 
-**QNX 8.0 decides when a loaded factory vehicle may move, and it stops the fleet safely when anything goes wrong.**
+**Can a factory finish its orders if the traffic manager crashes mid-delivery?**
 
-A factory with forklifts, carriers, doors, lifts and conveyors is controlled by one supervised set of QNX processes. The vehicles and machines are simulated. Every motion is a short **lease** granted by QNX. If a QNX process crashes, stalls or receives stale or forged input, the leases run out and the vehicles brake. The supervisor then restarts the process and the fleet resumes from a recovered journal.
+In a [registered fault test](results/lwfc/shift-f-traffic-kill-20261201t130124z/), we terminated the traffic manager on a QNX 8.0 virtual machine. When permission to move expired, the host braked the simulated fleet to rest within **1.09 seconds** of the kill request. The QNX supervisor restarted the manager, which recovered 2,539 journal entries. The fleet resumed and completed **all four orders**.
 
-▶ **[Open the factory control room](https://jeerun.github.io/loadwise-rover/)** · 🎬 **[Judge film (2:50)](submission/LoadWise-Factory-Control.mp4)** · 📊 **[Registered results](results/lwfc/README.md)**
+**[Open the factory map](https://jeerun.github.io/loadwise-rover/)** · [Take the tour](https://jeerun.github.io/loadwise-rover/?tour=1) · [Technical replay (2:50)](submission/LoadWise-Factory-Control.mp4) · [Registered results](results/lwfc/README.md)
+
+## Dispatch two forklifts
+
+1. Select **AI dispatch → Two pallets → Preview on map**. Match each numbered forklift to its destination, Shipping F or Packing D. Both vehicles stay put until you confirm.
+2. Select **Confirm 2 orders**. Open **Vehicle cameras** to ride along or choose **In transit** in **ETA & QNX** to compare both trips.
+3. Open **QNX proof** to inspect recorded decisions and their source files. The browser simulates movement and estimates arrival times. It reuses recorded QNX route approvals without connecting to a live guest.
+
+**Local AI** drafts orders in the browser without a key. Under **AI settings**, **Team API** charges the team during the demo window and **My API key** charges your OpenAI account. Both online options can incur a charge at preview. [Dispatch modes and privacy](dispatch_api/README.md)
 
 ![Loaded carrier crossing the Shipping F gate](results/endurance-review/factory-square/isaac/carrier.jpg)
 
 ## The problem
 
-Automated vehicles in factories share aisles, doors and lifts with each other and with people. The dangerous moments are failures: a crashed controller, a frozen process, a late sensor message, or a spoofed command. LoadWise asks a simple question: **when the control software itself fails, does the machinery end up stopped and safe, and does it recover on its own?**
+Forklifts and carriers share aisles, doors and lifts. A delayed command can outlast the conditions that made it valid. In the registered factory study, QNX issues short-lived permissions called **leases**. The host independently enforces expiry, even when the process that issued a lease can no longer respond.
+
+In a [separate Gazebo lift test](results/endurance-v2/twin-forklift/README.md), we moved one 33 kg pallet sideways by 720 mm before the lift. QNX withheld permission to lift it in all 1,100 decisions. That pallet stayed on the floor while the other forklift raised its load to a mean clearance of **428 mm**.
 
 ## How QNX is used
 
@@ -55,7 +65,7 @@ The test plan was registered before the runs. Limits are in brackets. [Full tabl
 | Fault injected | What happened |
 | --- | --- |
 | Operator ESTOP via `/dev/lwfc/control` | Fleet at rest within **699 ms** (1,500 ms) |
-| `lwfc_traffic` killed | Respawned, **2,539 journal lines recovered**, fleet at rest within 1,088 ms and moving again 1.39 s later |
+| `lwfc_traffic` killed | Respawned, **2,539 journal lines recovered**, fleet at rest by 1.09 s and moving again by 1.39 s after the kill request |
 | `lwfc_traffic` frozen (SIGSTOP) | Gateway `MsgSend` timed out, leases expired, fleet at rest within **686 ms** (1,500 ms) |
 | `lwfc_gw` killed | Every vehicle lease expired **292 ms** after the kill (500 ms), re-paired at 611 ms |
 | Door obstructed while closing | Door commanded OPEN in **82 ms** (400 ms), 0 CLOSE commands while obstructed |

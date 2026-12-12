@@ -246,7 +246,7 @@ def register(files, application, loader_name, *, register_transport=False):
     edits["    const tour = $(\"deliveryTour\");"] = "    let shiftTour;\n    const tour = $(\"deliveryTour\");"
     edits["      if (!tour.hidden) {"] = "      if (!tour.hidden && shiftTour) shiftTour.update();\n      else if (!tour.hidden) {"
     edits["      openTour();"] = "      tourStart.click();"
-    dock = (static / "fleet_dock_surfaces.js").read_text(encoding="utf-8").encode()
+    dock = checked_bundle(bundle="dock-surfaces")
     files["submission/fleet-dock-surfaces.js"] = dock
     dock_sri = base64.b64encode(sha256(dock).digest()).decode()
     lens = checked_bundle(bundle="fleet-lenses").decode()

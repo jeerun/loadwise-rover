@@ -1,0 +1,19 @@
+{
+  "schema": "loadwise-factory-equipment/1",
+  "compiler": "esbuild 0.25.12",
+  "flags": [
+    "--minify",
+    "--target=es2020",
+    "--charset=utf8",
+    "--legal-comments=none"
+  ],
+  "sources": {
+    "operator_ui/static/fleet_factory_finish.js": "88c3cf60b65107e3cc81c809d2fc7a2c330baa78fe0308f3fe8edaa96ac95bcd"
+  },
+  "output": {
+    "path": "operator_ui/static/factory-equipment.min.js",
+    "public_path": "submission/factory-equipment.js",
+    "bytes": 13149,
+    "sha256": "a5072dfbde0e43c9edee6a124fa4a74bc0838751ac0167949a01d5cd368648eb"
+  }
+}

@@ -19,6 +19,9 @@ ENV_SOURCES = tuple("operator_ui/static/" + file for file in (
     "fleet_factory_architecture.js", "fleet_floor_atlas.js", "fleet_environment.js"))
 SITE = "sim/factory_square.json"
 BUNDLES = {
+    "factory-equipment": (("operator_ui/static/fleet_factory_finish.js",),
+                          "operator_ui/static/factory-equipment.min.js", "submission/factory-equipment.js",
+                          ROOT / "operator_ui/static/factory-equipment-build.json", "loadwise-factory-equipment/1"),
     "fleet-dispatch": (tuple("operator_ui/static/fleet_dispatch_" + part + ".js"
                             for part in ("language", "api", "paths", "batch", "composer")),
                       "operator_ui/static/fleet-dispatch.min.js", "submission/fleet-dispatch.js",
@@ -48,6 +51,9 @@ BUNDLES = {
                     ROOT / "operator_ui/static/map-cameras-build.json", "loadwise-map-cameras-build/1"),
     "paired": (SOURCES, OUTPUT, PUBLIC, RECEIPT, "loadwise-paired-optics-build/1"),
     "drive": (DRIVE_SOURCES, DRIVE_OUTPUT, DRIVE_PUBLIC, DRIVE_RECEIPT, "loadwise-forklift-drive-build/1"),
+    "dock-surfaces": (("operator_ui/static/fleet_dock_surfaces.js",),
+                      "operator_ui/static/fleet-dock-surfaces.min.js", "submission/fleet-dock-surfaces.js",
+                      ROOT / "operator_ui/static/fleet-dock-surfaces-build.json", "loadwise-dock-surfaces-build/1"),
     "environment": (ENV_SOURCES + (SITE,), "operator_ui/static/factory-environment.min.js", ENV_PUBLIC,
                     ROOT / "operator_ui/static/factory-environment-build.json", "loadwise-factory-environment-build/1"),
 }
@@ -114,7 +120,8 @@ def build(executable, bundle):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group()
-    for name in ("header-ident", "map-style", "operator-style", "fleet-dispatch"):
+    group.add_argument("--factory-equipment", dest="bundle", action="store_const", const="factory-equipment")
+    for name in ("header-ident", "map-style", "operator-style", "fleet-dispatch", "dock-surfaces"):
         group.add_argument("--" + name, dest="bundle", action="store_const", const=name)
     group.add_argument("--operator-brake", dest="bundle", action="store_const", const="operator-brake")
     group.add_argument("--drive", dest="bundle", action="store_const", const="drive")

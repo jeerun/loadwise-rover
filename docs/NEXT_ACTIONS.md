@@ -1,5 +1,7 @@
 # Next executable work
 
+Before submitting, the team should publish the English 2:12 Factory Dispatch cut on YouTube, check playback and captions while signed out and paste its public URL into Devpost. The linked technical replays cover separate studies. Open [the map](https://jeerun.github.io/loadwise-rover/) without a saved session and try **AI dispatch → Two pallets → Preview on map → Confirm 2 orders**.
+
 After March 12, 2027 at 08:22:09 UTC, verify the [public map](https://jeerun.github.io/loadwise-rover/) offers Local AI and My API key while the Worker returns 410 for team previews. The key owner can then retire the dedicated demo credential. [Worker checks](../dispatch_api/README.md)
 
 Ask a first-time operator on a physical phone to send two deliveries, open the front camera of a named forklift from the map, stop it and show where the other truck is going. Observe which control they find first, whether they identify the correct truck and how they return to the map. Record the phone, browser, time until the first moving image and any missed taps. In the separate twin-camera recording, switch forklifts during pickup and check that pausing keeps both map markers with the displayed frame. [Camera and stop checks](TEAM_ONBOARDING.md)
