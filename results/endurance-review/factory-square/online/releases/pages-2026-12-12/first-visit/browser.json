@@ -1,0 +1,2528 @@
+{
+  "schema": "loadwise-map-first-visit/8",
+  "scope": "Cold visits to the dispatch map and a separate visit to the recorded freight crossing. Chrome uses desktop input or touch emulation on a workstation. Shutters and QNX replies are checked against the archived camera and native journal. Timings use the browser clock.",
+  "source": "https://jeerun.github.io/loadwise-rover/",
+  "root_path": "/loadwise-rover/",
+  "map_application_sha256": "9c05b1c744a25503022dee9ff244c2a3d975e270ab3fe7b74ee8bd1ee7a4ea55",
+  "paired_application_sha256": "5d1066630a8abd8da57c03982f507f0f2cde544870e95bdd565c266908dc4126",
+  "views": {
+    "desktop": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "input": "keyboard",
+      "home_to_entry_ms": 6530,
+      "arrival": {
+        "root_path": "/loadwise-rover/",
+        "storage_keys_before_app": {
+          "session": 0,
+          "local": 0
+        },
+        "root_intro_seen": false,
+        "map_requested_ms": 10,
+        "map_query": "?drive=curves",
+        "requests": [
+          "/loadwise-rover/",
+          "/loadwise-rover/submission/Fleet-Orders.html",
+          "/loadwise-rover/submission/Pallet-Fleet.html",
+          "/loadwise-rover/submission/factory-environment.min.js",
+          "/loadwise-rover/submission/factory-equipment.js",
+          "/loadwise-rover/submission/fleet-dispatch-hooks.json",
+          "/loadwise-rover/submission/fleet-dock-surfaces.js",
+          "/loadwise-rover/submission/fleet-operator.css",
+          "/loadwise-rover/submission/fleet-orders-edits.bin",
+          "/loadwise-rover/submission/fleet-orders-extension.bin",
+          "/loadwise-rover/submission/fleet-tour.css",
+          "/loadwise-rover/submission/fleet-workspace.js",
+          "/loadwise-rover/submission/forklift-drive-edition.json",
+          "/loadwise-rover/submission/forklift-drive.min.js",
+          "/loadwise-rover/submission/open-fleet.js",
+          "/loadwise-rover/submission/packing-floor.css",
+          "/loadwise-rover/submission/packing-floor.js",
+          "/loadwise-rover/submission/paired-optics.min.js"
+        ],
+        "back_to_previous_page": true
+      },
+      "map": {
+        "width": 1048.609375,
+        "height": 627,
+        "visible_height": 581.109375,
+        "drawn": true
+      },
+      "operator_path": "/loadwise-rover/submission/Fleet-Orders.html",
+      "before_orders": 0,
+      "drive": {
+        "requested": "curves",
+        "model": "forklift-corner/1",
+        "document_sha256": "2b63eef9ee6d8678e41b0324f681c47729ab82cd38f3e8a4be782be3b9e8f636",
+        "driver_integrity": "sha256-F3Ms/DBnMmD8KUnlQSIhW9H5eml6+HiOP8hH4sk1t2A="
+      },
+      "environment": {
+        "model": "industrial-floor/1",
+        "integrity": "sha256-wFgeeEGZbPpgMeyGg3jeYUBzJ2IBAcsumg0GtOI7YqI="
+      },
+      "reduced_motion": false,
+      "home_fits": true,
+      "saw_first_visit_logo": false,
+      "saw_opening_hero": false,
+      "send": {
+        "text": "Send delivery",
+        "href": null,
+        "enabled": true,
+        "x": 1295.0078125,
+        "y": 179.90625,
+        "height": 43,
+        "visible": true,
+        "hit": true
+      },
+      "optional_media_requests_before_action": [],
+      "order": {
+        "order": 1,
+        "vehicle": "forklift",
+        "from": "packing",
+        "to": "shipping",
+        "route_evidence": {
+          "reason": "ADMITTED",
+          "required_margin_m": 0.16,
+          "guest_decision_ns": 4174,
+          "host_roundtrip_ns": 954800,
+          "distance_m": 33.42,
+          "min_clearance_m": 0.37
+        },
+        "seq": 99,
+        "decision": "ADMIT",
+        "mode": "RECORDED_QNX",
+        "run_id": "square-dispatch-4f26b7cb870805aa",
+        "manifest": {
+          "ok": true,
+          "cargo_id": "loaded-pallet",
+          "cargo_label": "Loaded pallet",
+          "mass_kg": 33,
+          "reference": "",
+          "vehicle_id": "forklift",
+          "vehicle_kind": "forklift",
+          "station_id": "shipping",
+          "shelf_level": null,
+          "height_m": null,
+          "target_label": "Shipping gate exit",
+          "target_kind": "approach",
+          "source_run_id": "mixed-d6a58c1a61c2bafb",
+          "source_sha256": "e8c1d275a72bd1aafafcbb75e6d8bf328df2142857f054042b568a8fbc7b0a97",
+          "source_href": "Forklift-Replay.html",
+          "completion_event": "station_arrival"
+        },
+        "requested_at": 1.240599999999998
+      },
+      "optional_media_requests_after_dispatch": [],
+      "entry_keyboard": [
+        "mapReplayOpening",
+        "mapTwinFrontReplay",
+        "mapRoadCrossing",
+        "mapFreightReplay",
+        "mapFloorReplay",
+        "mapPickupReplay"
+      ],
+      "entry_focus_visible": true,
+      "entry": {
+        "text": "Compare two forklift pickups",
+        "href": "Twin-Mobile-Pick.html?case=offset",
+        "target": "_blank",
+        "enabled": true,
+        "x": 1261.3125,
+        "y": 282,
+        "height": 40,
+        "visible": true,
+        "hit": true
+      },
+      "activation_to_answer_ms": 472,
+      "offset": {
+        "run": "twin-mobile-62a9b5eb41209fd4",
+        "seq": 720,
+        "time_s": 7.2,
+        "selection": "offset",
+        "selected_button": "offset",
+        "photo": "048197bd9df8f3c2bb6e90355363cf82bc2c9803a1635955bd70ff447b68f90d",
+        "first_screen": true,
+        "fits": true,
+        "cards": [
+          {
+            "text": "Truck A\nCarrying\n\nPallet 178 mm above floor",
+            "state": "Carrying",
+            "detail": "Pallet 178 mm above floor"
+          },
+          {
+            "text": "Truck B\nHolding\n\n720 mm off the fork line",
+            "state": "Holding",
+            "detail": "720 mm off the fork line"
+          }
+        ]
+      },
+      "case_keyboard": [
+        "A",
+        "A",
+        "A",
+        "aligned"
+      ],
+      "case_focus_visible": true,
+      "aligned": {
+        "run": "twin-mobile-5bf543319a7f46cd",
+        "seq": 720,
+        "time_s": 7.2,
+        "selection": "aligned",
+        "selected_button": "aligned",
+        "photo": "ebebb12c89c020f3a0810e21437a57ded17055bfe707cbdf1d8200df95ad8d34",
+        "first_screen": true,
+        "fits": true,
+        "cards": [
+          {
+            "text": "Truck A\nCarrying\n\nPallet 178 mm above floor",
+            "state": "Carrying",
+            "detail": "Pallet 178 mm above floor"
+          },
+          {
+            "text": "Truck B\nCarrying\n\nPallet 178 mm above floor",
+            "state": "Carrying",
+            "detail": "Pallet 178 mm above floor"
+          }
+        ]
+      },
+      "freight_link": {
+        "href": "../index.html?view=motion",
+        "separate_tab": true,
+        "poster_ready": true,
+        "paused": true,
+        "source_attached": false
+      },
+      "inputs": [
+        {
+          "id": "deliverySend",
+          "type": "keydown",
+          "trusted": true
+        },
+        {
+          "id": "deliverySend",
+          "type": "click",
+          "trusted": true
+        },
+        {
+          "id": "mapFreightReplay",
+          "type": "keydown",
+          "trusted": true
+        },
+        {
+          "id": "mapPickupReplay",
+          "type": "keydown",
+          "trusted": true
+        },
+        {
+          "id": "mapPickupReplay",
+          "type": "click",
+          "trusted": true
+        },
+        {
+          "id": "mapPickupReplay",
+          "type": "keydown",
+          "trusted": true
+        },
+        {
+          "id": "mapFreightReplay",
+          "type": "keydown",
+          "trusted": true
+        },
+        {
+          "id": "mapFreightReplay",
+          "type": "click",
+          "trusted": true
+        }
+      ],
+      "order_preserved": true
+    },
+    "phone": {
+      "viewport": [
+        390,
+        844
+      ],
+      "input": "emulated touch",
+      "home_to_entry_ms": 2893,
+      "arrival": {
+        "root_path": "/loadwise-rover/",
+        "storage_keys_before_app": {
+          "session": 0,
+          "local": 0
+        },
+        "root_intro_seen": false,
+        "map_requested_ms": 12,
+        "map_query": "?drive=curves",
+        "requests": [
+          "/loadwise-rover/",
+          "/loadwise-rover/submission/Fleet-Orders.html",
+          "/loadwise-rover/submission/Pallet-Fleet.html",
+          "/loadwise-rover/submission/factory-environment.min.js",
+          "/loadwise-rover/submission/factory-equipment.js",
+          "/loadwise-rover/submission/fleet-dispatch-hooks.json",
+          "/loadwise-rover/submission/fleet-dock-surfaces.js",
+          "/loadwise-rover/submission/fleet-operator.css",
+          "/loadwise-rover/submission/fleet-orders-edits.bin",
+          "/loadwise-rover/submission/fleet-orders-extension.bin",
+          "/loadwise-rover/submission/fleet-tour.css",
+          "/loadwise-rover/submission/fleet-workspace.js",
+          "/loadwise-rover/submission/forklift-drive-edition.json",
+          "/loadwise-rover/submission/forklift-drive.min.js",
+          "/loadwise-rover/submission/open-fleet.js",
+          "/loadwise-rover/submission/packing-floor.css",
+          "/loadwise-rover/submission/packing-floor.js",
+          "/loadwise-rover/submission/paired-optics.min.js"
+        ],
+        "back_to_previous_page": true
+      },
+      "map": {
+        "width": 376,
+        "height": 405.109375,
+        "visible_height": 243.15625,
+        "drawn": true
+      },
+      "operator_path": "/loadwise-rover/submission/Fleet-Orders.html",
+      "before_orders": 0,
+      "drive": {
+        "requested": "curves",
+        "model": "forklift-corner/1",
+        "document_sha256": "2b63eef9ee6d8678e41b0324f681c47729ab82cd38f3e8a4be782be3b9e8f636",
+        "driver_integrity": "sha256-F3Ms/DBnMmD8KUnlQSIhW9H5eml6+HiOP8hH4sk1t2A="
+      },
+      "environment": {
+        "model": "industrial-floor/1",
+        "integrity": "sha256-wFgeeEGZbPpgMeyGg3jeYUBzJ2IBAcsumg0GtOI7YqI="
+      },
+      "reduced_motion": true,
+      "home_fits": true,
+      "saw_first_visit_logo": false,
+      "saw_opening_hero": false,
+      "send": {
+        "text": "Send delivery",
+        "href": null,
+        "enabled": true,
+        "x": 277.75,
+        "y": 333.46875,
+        "height": 44,
+        "visible": true,
+        "hit": true
+      },
+      "optional_media_requests_before_action": [],
+      "order": {
+        "order": 1,
+        "vehicle": "forklift",
+        "from": "packing",
+        "to": "shipping",
+        "route_evidence": {
+          "reason": "ADMITTED",
+          "required_margin_m": 0.16,
+          "guest_decision_ns": 4174,
+          "host_roundtrip_ns": 954800,
+          "distance_m": 33.42,
+          "min_clearance_m": 0.37
+        },
+        "seq": 99,
+        "decision": "ADMIT",
+        "mode": "RECORDED_QNX",
+        "run_id": "square-dispatch-4f26b7cb870805aa",
+        "manifest": {
+          "ok": true,
+          "cargo_id": "loaded-pallet",
+          "cargo_label": "Loaded pallet",
+          "mass_kg": 33,
+          "reference": "",
+          "vehicle_id": "forklift",
+          "vehicle_kind": "forklift",
+          "station_id": "shipping",
+          "shelf_level": null,
+          "height_m": null,
+          "target_label": "Shipping gate exit",
+          "target_kind": "approach",
+          "source_run_id": "mixed-d6a58c1a61c2bafb",
+          "source_sha256": "e8c1d275a72bd1aafafcbb75e6d8bf328df2142857f054042b568a8fbc7b0a97",
+          "source_href": "Forklift-Replay.html",
+          "completion_event": "station_arrival"
+        },
+        "requested_at": 3.430399999999991
+      },
+      "optional_media_requests_after_dispatch": [],
+      "entry": {
+        "text": "Compare two forklift pickups",
+        "href": "Twin-Mobile-Pick.html?case=offset",
+        "target": "_blank",
+        "enabled": true,
+        "x": 251.3125,
+        "y": 280,
+        "height": 40,
+        "visible": true,
+        "hit": true
+      },
+      "activation_to_answer_ms": 292,
+      "offset": {
+        "run": "twin-mobile-62a9b5eb41209fd4",
+        "seq": 720,
+        "time_s": 7.2,
+        "selection": "offset",
+        "selected_button": "offset",
+        "photo": "048197bd9df8f3c2bb6e90355363cf82bc2c9803a1635955bd70ff447b68f90d",
+        "first_screen": true,
+        "fits": true,
+        "cards": [
+          {
+            "text": "Truck A\nCarrying\n\nPallet 178 mm above floor",
+            "state": "Carrying",
+            "detail": "Pallet 178 mm above floor"
+          },
+          {
+            "text": "Truck B\nHolding\n\n720 mm off the fork line",
+            "state": "Holding",
+            "detail": "720 mm off the fork line"
+          }
+        ]
+      },
+      "aligned": {
+        "run": "twin-mobile-5bf543319a7f46cd",
+        "seq": 720,
+        "time_s": 7.2,
+        "selection": "aligned",
+        "selected_button": "aligned",
+        "photo": "ebebb12c89c020f3a0810e21437a57ded17055bfe707cbdf1d8200df95ad8d34",
+        "first_screen": true,
+        "fits": true,
+        "cards": [
+          {
+            "text": "Truck A\nCarrying\n\nPallet 178 mm above floor",
+            "state": "Carrying",
+            "detail": "Pallet 178 mm above floor"
+          },
+          {
+            "text": "Truck B\nCarrying\n\nPallet 178 mm above floor",
+            "state": "Carrying",
+            "detail": "Pallet 178 mm above floor"
+          }
+        ]
+      },
+      "freight_link": {
+        "href": "../index.html?view=motion",
+        "separate_tab": true,
+        "poster_ready": true,
+        "paused": true,
+        "source_attached": false
+      },
+      "inputs": [
+        {
+          "id": "deliverySend",
+          "type": "touchstart",
+          "trusted": true
+        },
+        {
+          "id": "deliverySend",
+          "type": "click",
+          "trusted": true
+        },
+        {
+          "id": "mapPickupReplay",
+          "type": "touchstart",
+          "trusted": true
+        },
+        {
+          "id": "mapPickupReplay",
+          "type": "click",
+          "trusted": true
+        },
+        {
+          "id": "mapFreightReplay",
+          "type": "touchstart",
+          "trusted": true
+        },
+        {
+          "id": "mapFreightReplay",
+          "type": "click",
+          "trusted": true
+        }
+      ],
+      "order_preserved": true
+    },
+    "narrow": {
+      "viewport": [
+        320,
+        700
+      ],
+      "input": "emulated touch",
+      "home_to_entry_ms": 2727,
+      "arrival": {
+        "root_path": "/loadwise-rover/",
+        "storage_keys_before_app": {
+          "session": 0,
+          "local": 0
+        },
+        "root_intro_seen": false,
+        "map_requested_ms": 11,
+        "map_query": "?drive=curves",
+        "requests": [
+          "/loadwise-rover/",
+          "/loadwise-rover/submission/Fleet-Orders.html",
+          "/loadwise-rover/submission/Pallet-Fleet.html",
+          "/loadwise-rover/submission/factory-environment.min.js",
+          "/loadwise-rover/submission/factory-equipment.js",
+          "/loadwise-rover/submission/fleet-dispatch-hooks.json",
+          "/loadwise-rover/submission/fleet-dock-surfaces.js",
+          "/loadwise-rover/submission/fleet-operator.css",
+          "/loadwise-rover/submission/fleet-orders-edits.bin",
+          "/loadwise-rover/submission/fleet-orders-extension.bin",
+          "/loadwise-rover/submission/fleet-tour.css",
+          "/loadwise-rover/submission/fleet-workspace.js",
+          "/loadwise-rover/submission/forklift-drive-edition.json",
+          "/loadwise-rover/submission/forklift-drive.min.js",
+          "/loadwise-rover/submission/open-fleet.js",
+          "/loadwise-rover/submission/packing-floor.css",
+          "/loadwise-rover/submission/packing-floor.js",
+          "/loadwise-rover/submission/paired-optics.min.js"
+        ],
+        "back_to_previous_page": true
+      },
+      "map": {
+        "width": 306,
+        "height": 336,
+        "visible_height": 81.78125,
+        "drawn": true
+      },
+      "operator_path": "/loadwise-rover/submission/Fleet-Orders.html",
+      "before_orders": 0,
+      "drive": {
+        "requested": "curves",
+        "model": "forklift-corner/1",
+        "document_sha256": "2b63eef9ee6d8678e41b0324f681c47729ab82cd38f3e8a4be782be3b9e8f636",
+        "driver_integrity": "sha256-F3Ms/DBnMmD8KUnlQSIhW9H5eml6+HiOP8hH4sk1t2A="
+      },
+      "environment": {
+        "model": "industrial-floor/1",
+        "integrity": "sha256-wFgeeEGZbPpgMeyGg3jeYUBzJ2IBAcsumg0GtOI7YqI="
+      },
+      "reduced_motion": false,
+      "home_fits": true,
+      "saw_first_visit_logo": false,
+      "saw_opening_hero": false,
+      "send": {
+        "text": "Send delivery",
+        "href": null,
+        "enabled": true,
+        "x": 227,
+        "y": 333.46875,
+        "height": 44,
+        "visible": true,
+        "hit": true
+      },
+      "optional_media_requests_before_action": [],
+      "order": {
+        "order": 1,
+        "vehicle": "forklift",
+        "from": "packing",
+        "to": "shipping",
+        "route_evidence": {
+          "reason": "ADMITTED",
+          "required_margin_m": 0.16,
+          "guest_decision_ns": 4174,
+          "host_roundtrip_ns": 954800,
+          "distance_m": 33.42,
+          "min_clearance_m": 0.37
+        },
+        "seq": 99,
+        "decision": "ADMIT",
+        "mode": "RECORDED_QNX",
+        "run_id": "square-dispatch-4f26b7cb870805aa",
+        "manifest": {
+          "ok": true,
+          "cargo_id": "loaded-pallet",
+          "cargo_label": "Loaded pallet",
+          "mass_kg": 33,
+          "reference": "",
+          "vehicle_id": "forklift",
+          "vehicle_kind": "forklift",
+          "station_id": "shipping",
+          "shelf_level": null,
+          "height_m": null,
+          "target_label": "Shipping gate exit",
+          "target_kind": "approach",
+          "source_run_id": "mixed-d6a58c1a61c2bafb",
+          "source_sha256": "e8c1d275a72bd1aafafcbb75e6d8bf328df2142857f054042b568a8fbc7b0a97",
+          "source_href": "Forklift-Replay.html",
+          "completion_event": "station_arrival"
+        },
+        "requested_at": 3.602799999999992
+      },
+      "optional_media_requests_after_dispatch": [],
+      "entry": {
+        "text": "Compare two forklift pickups",
+        "href": "Twin-Mobile-Pick.html?case=offset",
+        "target": "_blank",
+        "enabled": true,
+        "x": 181.3125,
+        "y": 280,
+        "height": 40,
+        "visible": true,
+        "hit": true
+      },
+      "activation_to_answer_ms": 276,
+      "offset": {
+        "run": "twin-mobile-62a9b5eb41209fd4",
+        "seq": 720,
+        "time_s": 7.2,
+        "selection": "offset",
+        "selected_button": "offset",
+        "photo": "048197bd9df8f3c2bb6e90355363cf82bc2c9803a1635955bd70ff447b68f90d",
+        "first_screen": true,
+        "fits": true,
+        "cards": [
+          {
+            "text": "Truck A\nCarrying\n\nPallet 178 mm above floor",
+            "state": "Carrying",
+            "detail": "Pallet 178 mm above floor"
+          },
+          {
+            "text": "Truck B\nHolding\n\n720 mm off the fork line",
+            "state": "Holding",
+            "detail": "720 mm off the fork line"
+          }
+        ]
+      },
+      "aligned": {
+        "run": "twin-mobile-5bf543319a7f46cd",
+        "seq": 720,
+        "time_s": 7.2,
+        "selection": "aligned",
+        "selected_button": "aligned",
+        "photo": "ebebb12c89c020f3a0810e21437a57ded17055bfe707cbdf1d8200df95ad8d34",
+        "first_screen": true,
+        "fits": true,
+        "cards": [
+          {
+            "text": "Truck A\nCarrying\n\nPallet 178 mm above floor",
+            "state": "Carrying",
+            "detail": "Pallet 178 mm above floor"
+          },
+          {
+            "text": "Truck B\nCarrying\n\nPallet 178 mm above floor",
+            "state": "Carrying",
+            "detail": "Pallet 178 mm above floor"
+          }
+        ]
+      },
+      "freight_link": {
+        "href": "../index.html?view=motion",
+        "separate_tab": true,
+        "poster_ready": true,
+        "paused": true,
+        "source_attached": false
+      },
+      "inputs": [
+        {
+          "id": "deliverySend",
+          "type": "touchstart",
+          "trusted": true
+        },
+        {
+          "id": "deliverySend",
+          "type": "click",
+          "trusted": true
+        },
+        {
+          "id": "mapPickupReplay",
+          "type": "touchstart",
+          "trusted": true
+        },
+        {
+          "id": "mapPickupReplay",
+          "type": "click",
+          "trusted": true
+        },
+        {
+          "id": "mapFreightReplay",
+          "type": "touchstart",
+          "trusted": true
+        },
+        {
+          "id": "mapFreightReplay",
+          "type": "click",
+          "trusted": true
+        }
+      ],
+      "order_preserved": true
+    }
+  },
+  "screenshots": {
+    "desktop-home.jpg": "5f51dc8e6857f08eaf7f77d2a638770743806d45309069076ee44995c04056b8",
+    "desktop-dispatched.jpg": "1d8f036d9f7ba0cd54fb8fb87a5b0cf744cf4ebbbc602b34525a430176a9577d",
+    "desktop-offset.jpg": "1f714eb4102ac8bf5d17ce299c6c886af530a5cd367fc1a8bbda3df2d2105924",
+    "desktop-aligned.jpg": "8b50bdf4c89cf1cd5125da4cb130044a84afa88f825bcaf471e65f8bc29eb6b1",
+    "phone-home.jpg": "2c47c28222ed26a99c797eec18edee17ebe238e19e51181e21c2d60f8ebbf5d5",
+    "phone-dispatched.jpg": "f154a6e73056b0b3cf14ed8baf9f2f0440fc08b193d042147e3dc7a39ae5e83c",
+    "phone-offset.jpg": "55605ddbd14d67f70ce21100d15544f7aa2e70e916fb6faf2d9ed05a1a9fe1b5",
+    "phone-aligned.jpg": "388bbae2cd751ed41b6c06dc8861835a8e65c646f7b3682462a4028d036e314b",
+    "narrow-home.jpg": "d459c13db3d6fdb14cb181a2619e3e2f4d80850b10560d6a49494afa093b7db8",
+    "narrow-dispatched.jpg": "6d08fe044070f04ba985a7fc4157118ffdf69d1dcf226f245fe6b686859dc2e2",
+    "narrow-offset.jpg": "0d15a18fb2afbc0b7d364cc9529c88c76bdc83f6f8ef02e7eef2c0810e632d59",
+    "narrow-aligned.jpg": "cd33a6c2aede3f6c0ca9f374831ee72f17a8d624d5ca6080626522a43cde375c",
+    "desktop-motion.jpg": "46fce91033ed7fd9bc799e3b01e6f4c4605e6d5a09e39ff46321288756ba94f0",
+    "phone-motion.jpg": "34af7da1a1e0b5e92a40884ea30603ae64fc353aada7ca2701f96a253390afb0"
+  },
+  "browser": "Chrome/158.0.8127.108",
+  "driving_application_sha256": "2b63eef9ee6d8678e41b0324f681c47729ab82cd38f3e8a4be782be3b9e8f636",
+  "drive_bundle_sha256": "17732cfc30673260fc2949e54122215bd1f97a697af8788e3fc847e2c935b760",
+  "environment_sha256": "c0581e7841996cfa6031ec868378de61407327620101cb2e9a0d06b4e23b62a2",
+  "manifest_landing_sha256": "8d459f2446f4c525fe1361aaf5fc187cc269a9f6dc14ffb18371c796fbba4d7f",
+  "landing_application_sha256": "8d459f2446f4c525fe1361aaf5fc187cc269a9f6dc14ffb18371c796fbba4d7f",
+  "public_pair_identity": {
+    "served_page_sha256": "5d1066630a8abd8da57c03982f507f0f2cde544870e95bdd565c266908dc4126",
+    "application_html_sha256": "5d1066630a8abd8da57c03982f507f0f2cde544870e95bdd565c266908dc4126",
+    "edge_script_bytes": 0
+  },
+  "tour_bookmark": {
+    "destination": "/loadwise-rover/submission/Fleet-Orders.html",
+    "displayed_map_query": "?drive=curves",
+    "visible": true,
+    "request": "?tour=1",
+    "requested_map_query": "?tour=1&drive=curves",
+    "optional_requests": []
+  },
+  "showroom_url": "/loadwise-rover/showroom.html#shipping",
+  "film": {
+    "file": "submission/Paired-Pickup.mp4",
+    "duration_s": 20,
+    "played_s": 0.1798,
+    "paused": true,
+    "controls": true,
+    "plays_inline": true,
+    "name": "Recorded forklift comparison. Truck A carries its pallet while truck B holds.",
+    "preload": "none",
+    "autoplay": false,
+    "poster": "results/endurance-review/twin-mobile-pick/native-offset/review.jpg",
+    "sha256": "9d06ed0418780f584cfb5ddefbc1e3dce9e23d6bf49a23622812bd96bd234da5"
+  },
+  "motion": {
+    "run": "ground-freight-ce2f0dd17c897d11",
+    "wire_sha256": "7699e9c25107961f6c2b8d1cd211df08971c53a11c36718740382f7da0408a80",
+    "movie_sha256": "08609fc9481d2e1f257f9d08501e018545ebd9eb441c5b0274aab136aaf2edcb",
+    "views": {
+      "desktop": {
+        "viewport": [
+          1440,
+          900
+        ],
+        "input": "mouse and keyboard",
+        "preview_opt_in": "replay",
+        "events": {
+          "brake": {
+            "mode": "replay",
+            "presented": "movie",
+            "frame": 418,
+            "first": 0,
+            "last": 844,
+            "clock": "16.72 s",
+            "command": "0.00 m/s",
+            "speed": "0.90 m/s",
+            "sequence": "#837",
+            "reason": "CROSSING_OCCUPIED",
+            "wire": "LWFRT1 C ground-freight-ce2f0dd17c897d11-occupied 837 CROSSING_OCCUPIED 0 0 0 132",
+            "request": "LWFRT1 ground-freight-ce2f0dd17c897d11-occupied 00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a 837 MOVE 13770 900 0 1 1 1 1 120",
+            "cursor": [
+              418,
+              418
+            ],
+            "width": 265.71875,
+            "height": 117,
+            "overflow": false,
+            "presented_media_s": 16.72,
+            "video_time_s": 16.724799,
+            "video_paused": true,
+            "video_source": "/loadwise-rover/results/endurance-review/factory-square/ground-optics/passage.mp4",
+            "poster_ready": true,
+            "chart_sha256": [
+              "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
+              "a4cde9e9e98ddbb5a063f058c4419058e4aa9d035085bbd522ce20bcd010f2a6"
+            ],
+            "svg_error_m_s": [
+              5.91278076500501e-8,
+              7.820129399593867e-8
+            ]
+          },
+          "stop": {
+            "mode": "replay",
+            "presented": "movie",
+            "frame": 448,
+            "first": 0,
+            "last": 844,
+            "clock": "17.92 s",
+            "command": "0.00 m/s",
+            "speed": "0.00 m/s",
+            "sequence": "#897",
+            "reason": "CROSSING_OCCUPIED",
+            "wire": "LWFRT1 C ground-freight-ce2f0dd17c897d11-occupied 897 CROSSING_OCCUPIED 0 0 0 140",
+            "request": "LWFRT1 ground-freight-ce2f0dd17c897d11-occupied 00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a 897 MOVE 14310 0 0 1 1 1 1 120",
+            "cursor": [
+              448,
+              448
+            ],
+            "width": 265.71875,
+            "height": 117,
+            "overflow": false,
+            "presented_media_s": 17.92,
+            "video_time_s": 17.9248,
+            "video_paused": true,
+            "video_source": "/loadwise-rover/results/endurance-review/factory-square/ground-optics/passage.mp4",
+            "poster_ready": true,
+            "chart_sha256": [
+              "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
+              "a4cde9e9e98ddbb5a063f058c4419058e4aa9d035085bbd522ce20bcd010f2a6"
+            ],
+            "svg_error_m_s": [
+              5.91278076500501e-8,
+              7.820129399593867e-8
+            ]
+          },
+          "restart": {
+            "mode": "replay",
+            "presented": "movie",
+            "frame": 493,
+            "first": 0,
+            "last": 844,
+            "clock": "19.72 s",
+            "command": "0.90 m/s",
+            "speed": "0.00 m/s",
+            "sequence": "#987",
+            "reason": "TRAVEL",
+            "wire": "LWFRT1 C ground-freight-ce2f0dd17c897d11-occupied 987 TRAVEL 900 0 0 500",
+            "request": "LWFRT1 ground-freight-ce2f0dd17c897d11-occupied 00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a 987 MOVE 14310 0 0 0 1 1 1 120",
+            "cursor": [
+              493,
+              493
+            ],
+            "width": 265.71875,
+            "height": 117,
+            "overflow": false,
+            "presented_media_s": 19.72,
+            "video_time_s": 19.7248,
+            "video_paused": true,
+            "video_source": "/loadwise-rover/results/endurance-review/factory-square/ground-optics/passage.mp4",
+            "poster_ready": true,
+            "chart_sha256": [
+              "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
+              "a4cde9e9e98ddbb5a063f058c4419058e4aa9d035085bbd522ce20bcd010f2a6"
+            ],
+            "svg_error_m_s": [
+              5.91278076500501e-8,
+              7.820129399593867e-8
+            ]
+          },
+          "delivery": {
+            "mode": "replay",
+            "presented": "movie",
+            "frame": 834,
+            "first": 0,
+            "last": 844,
+            "clock": "33.36 s",
+            "command": "0.00 m/s",
+            "speed": "0.00 m/s",
+            "sequence": "#1669",
+            "reason": "ARRIVED",
+            "wire": "LWFRT1 C ground-freight-ce2f0dd17c897d11-occupied 1669 ARRIVED 0 0 1 134",
+            "request": "LWFRT1 ground-freight-ce2f0dd17c897d11-occupied 00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a 1669 MOVE 25128 0 0 0 1 1 1 120",
+            "cursor": [
+              834,
+              834
+            ],
+            "width": 265.71875,
+            "height": 117,
+            "overflow": false,
+            "presented_media_s": 33.36,
+            "video_time_s": 33.3648,
+            "video_paused": true,
+            "video_source": "/loadwise-rover/results/endurance-review/factory-square/ground-optics/passage.mp4",
+            "poster_ready": true,
+            "chart_sha256": [
+              "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
+              "a4cde9e9e98ddbb5a063f058c4419058e4aa9d035085bbd522ce20bcd010f2a6"
+            ],
+            "svg_error_m_s": [
+              5.91278076500501e-8,
+              7.820129399593867e-8
+            ]
+          }
+        },
+        "full_opt_in": "motion",
+        "opening": {
+          "mode": "replay",
+          "presented": "poster",
+          "frame": 380,
+          "first": 0,
+          "last": 844,
+          "clock": "15.20 s",
+          "command": "0.90 m/s",
+          "speed": "0.90 m/s",
+          "sequence": "#761",
+          "reason": "TRAVEL",
+          "wire": "LWFRT1 C ground-freight-ce2f0dd17c897d11-occupied 761 TRAVEL 900 0 0 203",
+          "request": "LWFRT1 ground-freight-ce2f0dd17c897d11-occupied 00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a 761 MOVE 12402 900 0 0 1 1 1 120",
+          "cursor": [
+            380,
+            380
+          ],
+          "width": 265.71875,
+          "height": 117,
+          "overflow": false,
+          "presented_media_s": null,
+          "video_time_s": 0,
+          "video_paused": true,
+          "video_source": null,
+          "poster_ready": true,
+          "chart_sha256": [
+            "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
+            "a4cde9e9e98ddbb5a063f058c4419058e4aa9d035085bbd522ce20bcd010f2a6"
+          ],
+          "svg_error_m_s": [
+            5.91278076500501e-8,
+            7.820129399593867e-8
+          ]
+        },
+        "initial_movies": [],
+        "played": {
+          "mode": "replay",
+          "presented": "movie",
+          "frame": 496,
+          "first": 0,
+          "last": 844,
+          "clock": "19.84 s",
+          "command": "0.90 m/s",
+          "speed": "0.05 m/s",
+          "sequence": "#993",
+          "reason": "TRAVEL",
+          "wire": "LWFRT1 C ground-freight-ce2f0dd17c897d11-occupied 993 TRAVEL 900 0 0 190",
+          "request": "LWFRT1 ground-freight-ce2f0dd17c897d11-occupied 00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a 993 MOVE 14313 54 0 0 1 1 1 120",
+          "cursor": [
+            496,
+            496
+          ],
+          "width": 265.71875,
+          "height": 117,
+          "overflow": false,
+          "presented_media_s": 19.84,
+          "video_time_s": 19.868,
+          "video_paused": false,
+          "video_source": "/loadwise-rover/results/endurance-review/factory-square/ground-optics/passage.mp4",
+          "poster_ready": true,
+          "chart_sha256": [
+            "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
+            "a4cde9e9e98ddbb5a063f058c4419058e4aa9d035085bbd522ce20bcd010f2a6"
+          ],
+          "svg_error_m_s": [
+            5.91278076500501e-8,
+            7.820129399593867e-8
+          ]
+        },
+        "paused": {
+          "mode": "replay",
+          "presented": "movie",
+          "frame": 496,
+          "first": 0,
+          "last": 844,
+          "clock": "19.84 s",
+          "command": "0.90 m/s",
+          "speed": "0.05 m/s",
+          "sequence": "#993",
+          "reason": "TRAVEL",
+          "wire": "LWFRT1 C ground-freight-ce2f0dd17c897d11-occupied 993 TRAVEL 900 0 0 190",
+          "request": "LWFRT1 ground-freight-ce2f0dd17c897d11-occupied 00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a 993 MOVE 14313 54 0 0 1 1 1 120",
+          "cursor": [
+            496,
+            496
+          ],
+          "width": 265.71875,
+          "height": 117,
+          "overflow": false,
+          "presented_media_s": 19.84,
+          "video_time_s": 19.872,
+          "video_paused": true,
+          "video_source": "/loadwise-rover/results/endurance-review/factory-square/ground-optics/passage.mp4",
+          "poster_ready": true,
+          "chart_sha256": [
+            "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
+            "a4cde9e9e98ddbb5a063f058c4419058e4aa9d035085bbd522ce20bcd010f2a6"
+          ],
+          "svg_error_m_s": [
+            5.91278076500501e-8,
+            7.820129399593867e-8
+          ]
+        },
+        "playback": {
+          "shutters": [
+            [
+              419,
+              "#839",
+              "CROSSING_OCCUPIED",
+              "0.87 m/s",
+              "0.00 m/s"
+            ],
+            [
+              420,
+              "#841",
+              "CROSSING_OCCUPIED",
+              "0.84 m/s",
+              "0.00 m/s"
+            ],
+            [
+              421,
+              "#843",
+              "CROSSING_OCCUPIED",
+              "0.81 m/s",
+              "0.00 m/s"
+            ],
+            [
+              422,
+              "#845",
+              "CROSSING_OCCUPIED",
+              "0.78 m/s",
+              "0.00 m/s"
+            ],
+            [
+              423,
+              "#847",
+              "CROSSING_OCCUPIED",
+              "0.75 m/s",
+              "0.00 m/s"
+            ],
+            [
+              424,
+              "#849",
+              "CROSSING_OCCUPIED",
+              "0.72 m/s",
+              "0.00 m/s"
+            ],
+            [
+              425,
+              "#851",
+              "CROSSING_OCCUPIED",
+              "0.69 m/s",
+              "0.00 m/s"
+            ],
+            [
+              426,
+              "#853",
+              "CROSSING_OCCUPIED",
+              "0.66 m/s",
+              "0.00 m/s"
+            ],
+            [
+              427,
+              "#855",
+              "CROSSING_OCCUPIED",
+              "0.63 m/s",
+              "0.00 m/s"
+            ],
+            [
+              428,
+              "#857",
+              "CROSSING_OCCUPIED",
+              "0.60 m/s",
+              "0.00 m/s"
+            ],
+            [
+              429,
+              "#859",
+              "CROSSING_OCCUPIED",
+              "0.57 m/s",
+              "0.00 m/s"
+            ],
+            [
+              430,
+              "#861",
+              "CROSSING_OCCUPIED",
+              "0.54 m/s",
+              "0.00 m/s"
+            ],
+            [
+              431,
+              "#863",
+              "CROSSING_OCCUPIED",
+              "0.51 m/s",
+              "0.00 m/s"
+            ],
+            [
+              432,
+              "#865",
+              "CROSSING_OCCUPIED",
+              "0.48 m/s",
+              "0.00 m/s"
+            ],
+            [
+              433,
+              "#867",
+              "CROSSING_OCCUPIED",
+              "0.45 m/s",
+              "0.00 m/s"
+            ],
+            [
+              434,
+              "#869",
+              "CROSSING_OCCUPIED",
+              "0.42 m/s",
+              "0.00 m/s"
+            ],
+            [
+              435,
+              "#871",
+              "CROSSING_OCCUPIED",
+              "0.39 m/s",
+              "0.00 m/s"
+            ],
+            [
+              436,
+              "#873",
+              "CROSSING_OCCUPIED",
+              "0.36 m/s",
+              "0.00 m/s"
+            ],
+            [
+              437,
+              "#875",
+              "CROSSING_OCCUPIED",
+              "0.33 m/s",
+              "0.00 m/s"
+            ],
+            [
+              438,
+              "#877",
+              "CROSSING_OCCUPIED",
+              "0.30 m/s",
+              "0.00 m/s"
+            ],
+            [
+              439,
+              "#879",
+              "CROSSING_OCCUPIED",
+              "0.27 m/s",
+              "0.00 m/s"
+            ],
+            [
+              440,
+              "#881",
+              "CROSSING_OCCUPIED",
+              "0.24 m/s",
+              "0.00 m/s"
+            ],
+            [
+              441,
+              "#883",
+              "CROSSING_OCCUPIED",
+              "0.21 m/s",
+              "0.00 m/s"
+            ],
+            [
+              442,
+              "#885",
+              "CROSSING_OCCUPIED",
+              "0.18 m/s",
+              "0.00 m/s"
+            ],
+            [
+              443,
+              "#887",
+              "CROSSING_OCCUPIED",
+              "0.15 m/s",
+              "0.00 m/s"
+            ],
+            [
+              444,
+              "#889",
+              "CROSSING_OCCUPIED",
+              "0.12 m/s",
+              "0.00 m/s"
+            ],
+            [
+              445,
+              "#891",
+              "CROSSING_OCCUPIED",
+              "0.09 m/s",
+              "0.00 m/s"
+            ],
+            [
+              446,
+              "#893",
+              "CROSSING_OCCUPIED",
+              "0.06 m/s",
+              "0.00 m/s"
+            ],
+            [
+              447,
+              "#895",
+              "CROSSING_OCCUPIED",
+              "0.03 m/s",
+              "0.00 m/s"
+            ],
+            [
+              448,
+              "#897",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              449,
+              "#899",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              450,
+              "#901",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              451,
+              "#903",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              452,
+              "#905",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              453,
+              "#907",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              454,
+              "#909",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              455,
+              "#911",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              456,
+              "#913",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              457,
+              "#915",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              458,
+              "#917",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              459,
+              "#919",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              460,
+              "#921",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              461,
+              "#923",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              462,
+              "#925",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              463,
+              "#927",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              464,
+              "#929",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              465,
+              "#931",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              466,
+              "#933",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              467,
+              "#935",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              468,
+              "#937",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              469,
+              "#939",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              470,
+              "#941",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              471,
+              "#943",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              472,
+              "#945",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              473,
+              "#947",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              474,
+              "#949",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              475,
+              "#951",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              476,
+              "#953",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              477,
+              "#955",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              478,
+              "#957",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              479,
+              "#959",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              480,
+              "#961",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              481,
+              "#963",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              482,
+              "#965",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              483,
+              "#967",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              484,
+              "#969",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              485,
+              "#971",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              486,
+              "#973",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              487,
+              "#975",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              488,
+              "#977",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              489,
+              "#979",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              490,
+              "#981",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              491,
+              "#983",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              492,
+              "#985",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              493,
+              "#987",
+              "TRAVEL",
+              "0.00 m/s",
+              "0.90 m/s"
+            ],
+            [
+              494,
+              "#989",
+              "TRAVEL",
+              "0.02 m/s",
+              "0.90 m/s"
+            ],
+            [
+              495,
+              "#991",
+              "TRAVEL",
+              "0.04 m/s",
+              "0.90 m/s"
+            ],
+            [
+              496,
+              "#993",
+              "TRAVEL",
+              "0.05 m/s",
+              "0.90 m/s"
+            ]
+          ],
+          "dropped": 0,
+          "displayed": 78
+        },
+        "seek_input_frame": 833,
+        "scrubbed": {
+          "mode": "replay",
+          "presented": "movie",
+          "frame": 833,
+          "first": 0,
+          "last": 844,
+          "clock": "33.32 s",
+          "command": "0.00 m/s",
+          "speed": "0.01 m/s",
+          "sequence": "#1667",
+          "reason": "APPROACH",
+          "wire": "LWFRT1 C ground-freight-ce2f0dd17c897d11-occupied 1667 APPROACH 0 0 0 213",
+          "request": "LWFRT1 ground-freight-ce2f0dd17c897d11-occupied 00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a 1667 MOVE 25127 15 0 0 1 1 1 120",
+          "cursor": [
+            833,
+            833
+          ],
+          "width": 265.71875,
+          "height": 117,
+          "overflow": false,
+          "presented_media_s": 33.32,
+          "video_time_s": 33.3248,
+          "video_paused": true,
+          "video_source": "/loadwise-rover/results/endurance-review/factory-square/ground-optics/passage.mp4",
+          "poster_ready": true,
+          "chart_sha256": [
+            "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
+            "a4cde9e9e98ddbb5a063f058c4419058e4aa9d035085bbd522ce20bcd010f2a6"
+          ],
+          "svg_error_m_s": [
+            5.91278076500501e-8,
+            7.820129399593867e-8
+          ]
+        },
+        "actions": [
+          "click:brake",
+          "click:motionPlay",
+          "click:motionPlay",
+          "click:stop",
+          "click:restart",
+          "click:delivery",
+          "input:motionSeek"
+        ],
+        "disclosed": true,
+        "movies": [
+          "results/endurance-review/factory-square/ground-optics/passage.mp4"
+        ],
+        "returned": true
+      },
+      "phone": {
+        "viewport": [
+          390,
+          844
+        ],
+        "input": "touch emulation",
+        "preview_opt_in": null,
+        "events": {
+          "brake": {
+            "mode": "replay",
+            "presented": "movie",
+            "frame": 418,
+            "first": 0,
+            "last": 844,
+            "clock": "16.72 s",
+            "command": "0.00 m/s",
+            "speed": "0.90 m/s",
+            "sequence": "#837",
+            "reason": "CROSSING_OCCUPIED",
+            "wire": "LWFRT1 C ground-freight-ce2f0dd17c897d11-occupied 837 CROSSING_OCCUPIED 0 0 0 132",
+            "request": "LWFRT1 ground-freight-ce2f0dd17c897d11-occupied 00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a 837 MOVE 13770 900 0 1 1 1 1 120",
+            "cursor": [
+              418,
+              418
+            ],
+            "width": 296.8125,
+            "height": 84.390625,
+            "overflow": false,
+            "presented_media_s": 16.72,
+            "video_time_s": 16.724799,
+            "video_paused": true,
+            "video_source": "/loadwise-rover/results/endurance-review/factory-square/ground-optics/passage.mp4",
+            "poster_ready": true,
+            "chart_sha256": [
+              "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
+              "a4cde9e9e98ddbb5a063f058c4419058e4aa9d035085bbd522ce20bcd010f2a6"
+            ],
+            "svg_error_m_s": [
+              5.91278076500501e-8,
+              7.820129399593867e-8
+            ]
+          },
+          "stop": {
+            "mode": "replay",
+            "presented": "movie",
+            "frame": 448,
+            "first": 0,
+            "last": 844,
+            "clock": "17.92 s",
+            "command": "0.00 m/s",
+            "speed": "0.00 m/s",
+            "sequence": "#897",
+            "reason": "CROSSING_OCCUPIED",
+            "wire": "LWFRT1 C ground-freight-ce2f0dd17c897d11-occupied 897 CROSSING_OCCUPIED 0 0 0 140",
+            "request": "LWFRT1 ground-freight-ce2f0dd17c897d11-occupied 00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a 897 MOVE 14310 0 0 1 1 1 1 120",
+            "cursor": [
+              448,
+              448
+            ],
+            "width": 296.8125,
+            "height": 84.390625,
+            "overflow": false,
+            "presented_media_s": 17.92,
+            "video_time_s": 17.9248,
+            "video_paused": true,
+            "video_source": "/loadwise-rover/results/endurance-review/factory-square/ground-optics/passage.mp4",
+            "poster_ready": true,
+            "chart_sha256": [
+              "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
+              "a4cde9e9e98ddbb5a063f058c4419058e4aa9d035085bbd522ce20bcd010f2a6"
+            ],
+            "svg_error_m_s": [
+              5.91278076500501e-8,
+              7.820129399593867e-8
+            ]
+          },
+          "restart": {
+            "mode": "replay",
+            "presented": "movie",
+            "frame": 493,
+            "first": 0,
+            "last": 844,
+            "clock": "19.72 s",
+            "command": "0.90 m/s",
+            "speed": "0.00 m/s",
+            "sequence": "#987",
+            "reason": "TRAVEL",
+            "wire": "LWFRT1 C ground-freight-ce2f0dd17c897d11-occupied 987 TRAVEL 900 0 0 500",
+            "request": "LWFRT1 ground-freight-ce2f0dd17c897d11-occupied 00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a 987 MOVE 14310 0 0 0 1 1 1 120",
+            "cursor": [
+              493,
+              493
+            ],
+            "width": 296.8125,
+            "height": 84.390625,
+            "overflow": false,
+            "presented_media_s": 19.72,
+            "video_time_s": 19.7248,
+            "video_paused": true,
+            "video_source": "/loadwise-rover/results/endurance-review/factory-square/ground-optics/passage.mp4",
+            "poster_ready": true,
+            "chart_sha256": [
+              "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
+              "a4cde9e9e98ddbb5a063f058c4419058e4aa9d035085bbd522ce20bcd010f2a6"
+            ],
+            "svg_error_m_s": [
+              5.91278076500501e-8,
+              7.820129399593867e-8
+            ]
+          },
+          "delivery": {
+            "mode": "replay",
+            "presented": "movie",
+            "frame": 834,
+            "first": 0,
+            "last": 844,
+            "clock": "33.36 s",
+            "command": "0.00 m/s",
+            "speed": "0.00 m/s",
+            "sequence": "#1669",
+            "reason": "ARRIVED",
+            "wire": "LWFRT1 C ground-freight-ce2f0dd17c897d11-occupied 1669 ARRIVED 0 0 1 134",
+            "request": "LWFRT1 ground-freight-ce2f0dd17c897d11-occupied 00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a 1669 MOVE 25128 0 0 0 1 1 1 120",
+            "cursor": [
+              834,
+              834
+            ],
+            "width": 296.8125,
+            "height": 84.390625,
+            "overflow": false,
+            "presented_media_s": 33.36,
+            "video_time_s": 33.3648,
+            "video_paused": true,
+            "video_source": "/loadwise-rover/results/endurance-review/factory-square/ground-optics/passage.mp4",
+            "poster_ready": true,
+            "chart_sha256": [
+              "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
+              "a4cde9e9e98ddbb5a063f058c4419058e4aa9d035085bbd522ce20bcd010f2a6"
+            ],
+            "svg_error_m_s": [
+              5.91278076500501e-8,
+              7.820129399593867e-8
+            ]
+          }
+        },
+        "full_opt_in": "motion",
+        "opening": {
+          "mode": "replay",
+          "presented": "poster",
+          "frame": 380,
+          "first": 0,
+          "last": 844,
+          "clock": "15.20 s",
+          "command": "0.90 m/s",
+          "speed": "0.90 m/s",
+          "sequence": "#761",
+          "reason": "TRAVEL",
+          "wire": "LWFRT1 C ground-freight-ce2f0dd17c897d11-occupied 761 TRAVEL 900 0 0 203",
+          "request": "LWFRT1 ground-freight-ce2f0dd17c897d11-occupied 00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a 761 MOVE 12402 900 0 0 1 1 1 120",
+          "cursor": [
+            380,
+            380
+          ],
+          "width": 296.8125,
+          "height": 84.390625,
+          "overflow": false,
+          "presented_media_s": null,
+          "video_time_s": 0,
+          "video_paused": true,
+          "video_source": null,
+          "poster_ready": true,
+          "chart_sha256": [
+            "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
+            "a4cde9e9e98ddbb5a063f058c4419058e4aa9d035085bbd522ce20bcd010f2a6"
+          ],
+          "svg_error_m_s": [
+            5.91278076500501e-8,
+            7.820129399593867e-8
+          ]
+        },
+        "initial_movies": [],
+        "played": {
+          "mode": "replay",
+          "presented": "movie",
+          "frame": 496,
+          "first": 0,
+          "last": 844,
+          "clock": "19.84 s",
+          "command": "0.90 m/s",
+          "speed": "0.05 m/s",
+          "sequence": "#993",
+          "reason": "TRAVEL",
+          "wire": "LWFRT1 C ground-freight-ce2f0dd17c897d11-occupied 993 TRAVEL 900 0 0 190",
+          "request": "LWFRT1 ground-freight-ce2f0dd17c897d11-occupied 00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a 993 MOVE 14313 54 0 0 1 1 1 120",
+          "cursor": [
+            496,
+            496
+          ],
+          "width": 296.8125,
+          "height": 84.390625,
+          "overflow": false,
+          "presented_media_s": 19.84,
+          "video_time_s": 19.8746,
+          "video_paused": false,
+          "video_source": "/loadwise-rover/results/endurance-review/factory-square/ground-optics/passage.mp4",
+          "poster_ready": true,
+          "chart_sha256": [
+            "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
+            "a4cde9e9e98ddbb5a063f058c4419058e4aa9d035085bbd522ce20bcd010f2a6"
+          ],
+          "svg_error_m_s": [
+            5.91278076500501e-8,
+            7.820129399593867e-8
+          ]
+        },
+        "paused": {
+          "mode": "replay",
+          "presented": "movie",
+          "frame": 496,
+          "first": 0,
+          "last": 844,
+          "clock": "19.84 s",
+          "command": "0.90 m/s",
+          "speed": "0.05 m/s",
+          "sequence": "#993",
+          "reason": "TRAVEL",
+          "wire": "LWFRT1 C ground-freight-ce2f0dd17c897d11-occupied 993 TRAVEL 900 0 0 190",
+          "request": "LWFRT1 ground-freight-ce2f0dd17c897d11-occupied 00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a 993 MOVE 14313 54 0 0 1 1 1 120",
+          "cursor": [
+            496,
+            496
+          ],
+          "width": 296.8125,
+          "height": 84.390625,
+          "overflow": false,
+          "presented_media_s": 19.84,
+          "video_time_s": 19.8825,
+          "video_paused": true,
+          "video_source": "/loadwise-rover/results/endurance-review/factory-square/ground-optics/passage.mp4",
+          "poster_ready": true,
+          "chart_sha256": [
+            "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
+            "a4cde9e9e98ddbb5a063f058c4419058e4aa9d035085bbd522ce20bcd010f2a6"
+          ],
+          "svg_error_m_s": [
+            5.91278076500501e-8,
+            7.820129399593867e-8
+          ]
+        },
+        "playback": {
+          "shutters": [
+            [
+              419,
+              "#839",
+              "CROSSING_OCCUPIED",
+              "0.87 m/s",
+              "0.00 m/s"
+            ],
+            [
+              420,
+              "#841",
+              "CROSSING_OCCUPIED",
+              "0.84 m/s",
+              "0.00 m/s"
+            ],
+            [
+              421,
+              "#843",
+              "CROSSING_OCCUPIED",
+              "0.81 m/s",
+              "0.00 m/s"
+            ],
+            [
+              422,
+              "#845",
+              "CROSSING_OCCUPIED",
+              "0.78 m/s",
+              "0.00 m/s"
+            ],
+            [
+              423,
+              "#847",
+              "CROSSING_OCCUPIED",
+              "0.75 m/s",
+              "0.00 m/s"
+            ],
+            [
+              424,
+              "#849",
+              "CROSSING_OCCUPIED",
+              "0.72 m/s",
+              "0.00 m/s"
+            ],
+            [
+              425,
+              "#851",
+              "CROSSING_OCCUPIED",
+              "0.69 m/s",
+              "0.00 m/s"
+            ],
+            [
+              426,
+              "#853",
+              "CROSSING_OCCUPIED",
+              "0.66 m/s",
+              "0.00 m/s"
+            ],
+            [
+              427,
+              "#855",
+              "CROSSING_OCCUPIED",
+              "0.63 m/s",
+              "0.00 m/s"
+            ],
+            [
+              428,
+              "#857",
+              "CROSSING_OCCUPIED",
+              "0.60 m/s",
+              "0.00 m/s"
+            ],
+            [
+              429,
+              "#859",
+              "CROSSING_OCCUPIED",
+              "0.57 m/s",
+              "0.00 m/s"
+            ],
+            [
+              430,
+              "#861",
+              "CROSSING_OCCUPIED",
+              "0.54 m/s",
+              "0.00 m/s"
+            ],
+            [
+              431,
+              "#863",
+              "CROSSING_OCCUPIED",
+              "0.51 m/s",
+              "0.00 m/s"
+            ],
+            [
+              432,
+              "#865",
+              "CROSSING_OCCUPIED",
+              "0.48 m/s",
+              "0.00 m/s"
+            ],
+            [
+              433,
+              "#867",
+              "CROSSING_OCCUPIED",
+              "0.45 m/s",
+              "0.00 m/s"
+            ],
+            [
+              434,
+              "#869",
+              "CROSSING_OCCUPIED",
+              "0.42 m/s",
+              "0.00 m/s"
+            ],
+            [
+              435,
+              "#871",
+              "CROSSING_OCCUPIED",
+              "0.39 m/s",
+              "0.00 m/s"
+            ],
+            [
+              436,
+              "#873",
+              "CROSSING_OCCUPIED",
+              "0.36 m/s",
+              "0.00 m/s"
+            ],
+            [
+              437,
+              "#875",
+              "CROSSING_OCCUPIED",
+              "0.33 m/s",
+              "0.00 m/s"
+            ],
+            [
+              438,
+              "#877",
+              "CROSSING_OCCUPIED",
+              "0.30 m/s",
+              "0.00 m/s"
+            ],
+            [
+              439,
+              "#879",
+              "CROSSING_OCCUPIED",
+              "0.27 m/s",
+              "0.00 m/s"
+            ],
+            [
+              440,
+              "#881",
+              "CROSSING_OCCUPIED",
+              "0.24 m/s",
+              "0.00 m/s"
+            ],
+            [
+              441,
+              "#883",
+              "CROSSING_OCCUPIED",
+              "0.21 m/s",
+              "0.00 m/s"
+            ],
+            [
+              442,
+              "#885",
+              "CROSSING_OCCUPIED",
+              "0.18 m/s",
+              "0.00 m/s"
+            ],
+            [
+              443,
+              "#887",
+              "CROSSING_OCCUPIED",
+              "0.15 m/s",
+              "0.00 m/s"
+            ],
+            [
+              444,
+              "#889",
+              "CROSSING_OCCUPIED",
+              "0.12 m/s",
+              "0.00 m/s"
+            ],
+            [
+              445,
+              "#891",
+              "CROSSING_OCCUPIED",
+              "0.09 m/s",
+              "0.00 m/s"
+            ],
+            [
+              446,
+              "#893",
+              "CROSSING_OCCUPIED",
+              "0.06 m/s",
+              "0.00 m/s"
+            ],
+            [
+              447,
+              "#895",
+              "CROSSING_OCCUPIED",
+              "0.03 m/s",
+              "0.00 m/s"
+            ],
+            [
+              448,
+              "#897",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              449,
+              "#899",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              450,
+              "#901",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              451,
+              "#903",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              452,
+              "#905",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              453,
+              "#907",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              454,
+              "#909",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              455,
+              "#911",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              456,
+              "#913",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              457,
+              "#915",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              458,
+              "#917",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              459,
+              "#919",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              460,
+              "#921",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              461,
+              "#923",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              462,
+              "#925",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              463,
+              "#927",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              464,
+              "#929",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              465,
+              "#931",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              466,
+              "#933",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              467,
+              "#935",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              468,
+              "#937",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              469,
+              "#939",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              470,
+              "#941",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              471,
+              "#943",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              472,
+              "#945",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              473,
+              "#947",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              474,
+              "#949",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              475,
+              "#951",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              476,
+              "#953",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              477,
+              "#955",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              478,
+              "#957",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              479,
+              "#959",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              480,
+              "#961",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              481,
+              "#963",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              482,
+              "#965",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              483,
+              "#967",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              484,
+              "#969",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              485,
+              "#971",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              486,
+              "#973",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              487,
+              "#975",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              488,
+              "#977",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              489,
+              "#979",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              490,
+              "#981",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              491,
+              "#983",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              492,
+              "#985",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              493,
+              "#987",
+              "TRAVEL",
+              "0.00 m/s",
+              "0.90 m/s"
+            ],
+            [
+              494,
+              "#989",
+              "TRAVEL",
+              "0.02 m/s",
+              "0.90 m/s"
+            ],
+            [
+              495,
+              "#991",
+              "TRAVEL",
+              "0.04 m/s",
+              "0.90 m/s"
+            ],
+            [
+              496,
+              "#993",
+              "TRAVEL",
+              "0.05 m/s",
+              "0.90 m/s"
+            ]
+          ],
+          "dropped": 0,
+          "displayed": 79
+        },
+        "seek_input_frame": 422,
+        "scrubbed": {
+          "mode": "replay",
+          "presented": "movie",
+          "frame": 422,
+          "first": 0,
+          "last": 844,
+          "clock": "16.88 s",
+          "command": "0.00 m/s",
+          "speed": "0.78 m/s",
+          "sequence": "#845",
+          "reason": "CROSSING_OCCUPIED",
+          "wire": "LWFRT1 C ground-freight-ce2f0dd17c897d11-occupied 845 CROSSING_OCCUPIED 0 0 0 192",
+          "request": "LWFRT1 ground-freight-ce2f0dd17c897d11-occupied 00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a 845 MOVE 13904 780 0 1 1 1 1 120",
+          "cursor": [
+            422,
+            422
+          ],
+          "width": 296.8125,
+          "height": 84.390625,
+          "overflow": false,
+          "presented_media_s": 16.88,
+          "video_time_s": 16.8848,
+          "video_paused": true,
+          "video_source": "/loadwise-rover/results/endurance-review/factory-square/ground-optics/passage.mp4",
+          "poster_ready": true,
+          "chart_sha256": [
+            "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
+            "a4cde9e9e98ddbb5a063f058c4419058e4aa9d035085bbd522ce20bcd010f2a6"
+          ],
+          "svg_error_m_s": [
+            5.91278076500501e-8,
+            7.820129399593867e-8
+          ]
+        },
+        "actions": [
+          "click:brake",
+          "click:motionPlay",
+          "click:motionPlay",
+          "click:stop",
+          "click:restart",
+          "click:delivery",
+          "input:motionSeek"
+        ],
+        "disclosed": true,
+        "movies": [
+          "results/endurance-review/factory-square/ground-optics/passage.mp4"
+        ],
+        "returned": true
+      }
+    },
+    "manifest_sha256": "ce1f054529018f77c9c3950fc06121accf8e2071e112cf5760d7fd37b2ee551d",
+    "served": {
+      "index.html": {
+        "bytes": 8755,
+        "sha256": "8d459f2446f4c525fe1361aaf5fc187cc269a9f6dc14ffb18371c796fbba4d7f"
+      },
+      "entry-motion.js": {
+        "bytes": 9631,
+        "sha256": "3fe598a91f5d6d00dcd48d4c294f41e86b8e9da3094eea12285e7db90dab0c37"
+      },
+      "entry-motion.css": {
+        "bytes": 11321,
+        "sha256": "f6664ace4403cb8dcc8a3a2b57a9b6a203192708294410a84e954c8f6ab80f2f"
+      },
+      "results/endurance-review/factory-square/entry-motion/opening.jpg": {
+        "bytes": 47256,
+        "sha256": "0513f8853ef05f6d77c3f7a228dbc63bffade14c23f231d56a621e3d147f2e69"
+      },
+      "results/endurance-review/factory-square/entry-motion/opening.mp4": {
+        "bytes": 226454,
+        "sha256": "d02e0579f411251d69db405a6ccd1aa54b429d2f42185c50d99b038d6df01245"
+      },
+      "results/endurance-review/factory-square/entry-motion/preview.json": {
+        "bytes": 26007,
+        "sha256": "ca0ca2289e61e533060add047b3b0a6661377f85d70f7a5d393a32ed14d038b3"
+      },
+      "results/endurance-review/factory-square/entry-motion/telemetry.json": {
+        "bytes": 210904,
+        "sha256": "df96455d50650d5648c1a6c337b090e619d408699e1c243f47af8ab3e31abfa2"
+      },
+      "results/endurance-review/factory-square/ground-optics/passage.mp4": {
+        "bytes": 20976909,
+        "sha256": "08609fc9481d2e1f257f9d08501e018545ebd9eb441c5b0274aab136aaf2edcb"
+      }
+    },
+    "save_data": {
+      "shutter": {
+        "mode": "entrance",
+        "presented": "poster",
+        "frame": 380,
+        "first": 380,
+        "last": 477,
+        "clock": "15.20 s",
+        "command": "0.90 m/s",
+        "speed": "0.90 m/s",
+        "sequence": "#761",
+        "reason": "TRAVEL",
+        "wire": "LWFRT1 C ground-freight-ce2f0dd17c897d11-occupied 761 TRAVEL 900 0 0 203",
+        "request": "",
+        "cursor": [
+          380,
+          380
+        ],
+        "width": 269.765625,
+        "height": 117,
+        "overflow": false,
+        "presented_media_s": null,
+        "video_time_s": 0,
+        "video_paused": true,
+        "video_source": null,
+        "poster_ready": true,
+        "chart_sha256": [
+          "a906a71476f36a989077785f8770fa6bf9ec2395f5bb16b395514192e08bce68",
+          "c5c058d2a46e7df09fa5b876e3114c7eb579678a71227fe3beed9fdebc830832"
+        ],
+        "svg_error_m_s": [
+          3.5762786843029915e-8,
+          5.7220459037665705e-8
+        ]
+      },
+      "movies": [],
+      "attempted": false,
+      "preview_opt_in": "replay",
+      "returned": true
+    },
+    "blocked_play": {
+      "shutter": {
+        "mode": "entrance",
+        "presented": "poster",
+        "frame": 380,
+        "first": 380,
+        "last": 477,
+        "clock": "15.20 s",
+        "command": "0.90 m/s",
+        "speed": "0.90 m/s",
+        "sequence": "#761",
+        "reason": "TRAVEL",
+        "wire": "LWFRT1 C ground-freight-ce2f0dd17c897d11-occupied 761 TRAVEL 900 0 0 203",
+        "request": "",
+        "cursor": [
+          380,
+          380
+        ],
+        "width": 269.765625,
+        "height": 117,
+        "overflow": false,
+        "presented_media_s": null,
+        "video_time_s": 0,
+        "video_paused": true,
+        "video_source": null,
+        "poster_ready": true,
+        "chart_sha256": [
+          "a906a71476f36a989077785f8770fa6bf9ec2395f5bb16b395514192e08bce68",
+          "c5c058d2a46e7df09fa5b876e3114c7eb579678a71227fe3beed9fdebc830832"
+        ],
+        "svg_error_m_s": [
+          3.5762786843029915e-8,
+          5.7220459037665705e-8
+        ]
+      },
+      "movies": [],
+      "attempted": true,
+      "preview_opt_in": "replay",
+      "returned": true
+    }
+  },
+  "exceptions": []
+}

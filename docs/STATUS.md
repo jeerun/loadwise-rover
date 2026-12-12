@@ -1,5 +1,7 @@
 # Engineering status
 
+The [December 12 deployment](../results/endurance-review/factory-square/online/README.md#december-12-pages-release) matched all 392 files and the staged manifest. The delivery receipt also records both compressed order attachments. Run `python -m scripts.check_public_release --history --require-current` to compare the public record with a full checkout.
+
 The [factory map](https://jeerun.github.io/loadwise-rover/) shows the base map download and opens as soon as verification finishes. A desktop Chrome comparison against [8ea4328](https://github.com/jeerun/loadwise-rover/commit/8ea43283d06f5a8daa56d950d6dcf6f7987ccf02) measured a median of 1.960 s to an enabled dispatch control, down from 4.567 s. The [seven paired loads](../results/web-sweep/map-launch/timing.json) used fresh contexts and uncompressed local HTTP. Public network times vary. All 14 loads produced the same driving application SHA-256.
 
 The [launch check](../results/web-sweep/map-launch/receipt.json) covers four viewports, [a phone-sized loading screen](../results/web-sweep/map-launch/loading-390.png) and reduced motion. The map and four attachments each faced two checks, an invalid replacement and a one-byte change that preserved the file format. All ten blocked opening the map. [Reproduce the launch checks](TEAM_ONBOARDING.md#verify-the-map-launch)

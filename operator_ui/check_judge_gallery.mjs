@@ -96,7 +96,9 @@ async function checkSaved(){
     const catalogue=await json(path.join(root,rel,"driver-gallery/photographs.json"));
     assert.equal(sha(manifestBytes),r.staged_manifest_sha256);
     if(args.includes("--check")&&args.includes("--stage")){
-      assert.equal(sha(await readFile(path.join(stage,"manifest.json"))),r.staged_manifest_sha256,"Rebuilt stage differs from the observed release");
+      assert.equal(sha(await readFile(path.join(stage,"manifest.json"))),r.staged_manifest_sha256,
+        "Rebuilt stage differs from the observed release. Check the staged files. For an intentional change, " +
+        "recapture both galleries using Python and Chrome as described in docs/TEAM_ONBOARDING.md.");
     }
     assert.equal(manifest.files["index.html"].sha256,r.staged_index_sha256);
     assert.equal(manifest.files["showroom.html"].sha256,r.staged_gallery_sha256);
@@ -198,9 +200,25 @@ if(!args.includes("--check")){
   try{await withBrowser(python,chrome,async({cdp,evaluate,click,exceptions,info})=>{
     proof.browser=info.product;
     const dist=(width,height,deviceScaleFactor,mobile)=>cdp("Emulation.setDeviceMetricsOverride",{width,height,deviceScaleFactor,mobile});
-    const screenshot=async name=>{await evaluate("new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))");
-      const b=Buffer.from((await cdp("Page.captureScreenshot",{format:"jpeg",quality:93,fromSurface:true})).data,"base64");
-      await writeFile(path.join(out,name),b);proof.views[name]={sha256:sha(b),dimensions:jpegSize(b)};};
+    async function screenshot(name) {
+      const capture = async () => Buffer.from((await cdp("Page.captureScreenshot",
+        {format:"jpeg", quality:93, fromSurface:true})).data, "base64");
+      await evaluate("new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))");
+      let b = await capture();
+      if (proof.landing_actions?.pair && ["desktop.jpg", "phone.jpg"].includes(name)) {
+        // A decoded poster can still have Chrome's transient loading ring over it.
+        // Wait for three identical, unmodified captures of the paused gallery.
+        let repeated = 0;
+        await until(async () => {
+          const next = await capture();
+          repeated = next.equals(b) ? repeated + 1 : 0;
+          b = next;
+          return repeated >= 2;
+        }, "stable gallery poster on " + name, 8000);
+      }
+      await writeFile(path.join(out, name), b);
+      proof.views[name] = {sha256:sha(b), dimensions:jpegSize(b)};
+    }
     const nav=async()=>{await cdp("Page.navigate",{url:origin+"/"+galleryPage});await until(()=>evaluate("document.getElementById('plate')?.complete && document.getElementById('plate').naturalWidth>0"),"staged gallery");
       await evaluate("Promise.all([...document.querySelectorAll('.strip img')].map(i=>i.decode()))");};
     async function openRackCamera(device){
