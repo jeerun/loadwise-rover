@@ -14,7 +14,7 @@ function installShiftTour(desk, tour, launcher, mark) {
     ["Find a carton", "Find a box shows the shelf, tier and bay of each carton. Open it to inspect a box, then close it to return here.", ["#deliveryFindBox"]],
     ["Dispatch a vehicle", "Send one delivery with the form. For several destinations, open AI dispatch and describe the jobs in one sentence. Match the numbered routes to their receivers before confirming.", ["#deliverySend", "#deliveryAnother", "#deliveryTo"]],
     ["Open a front camera", "Open a vehicle camera to follow its route. The map thumbnail returns you to the same shift.", ["#fleetCameraBack", "[data-touch-vehicle-camera]", "#fleetCameraBrowse", "#mapSizeToggle"]],
-    ["Track one truck or the fleet", "In ETA & QNX, choose All moving or a vehicle. The graph shows the browser’s arrival estimate. Each route decision identifies its recorded QNX reply.", ["#motionSource", "#motionMonitor > summary"]],
+    ["Track one truck or the fleet", "In ETA & QNX, choose In transit or a vehicle. The graph shows the browser’s arrival estimate. Each route decision identifies its recorded QNX reply.", ["#motionSource", "#motionMonitor > summary"]],
     ["Stop and resume", "Stop brakes the selected moving forklift. When it comes to rest, Resume continues its delivery. The map and camera follow the same truck.", ["#fleetCameraTruckStop", "#fleetMapTruckStop"]],
     ["Inspect the QNX proof", "Open the QNX proof to inspect recorded native decisions. Factory control room brings you back to your orders.", ["#controlRoomProof"]]
   ];

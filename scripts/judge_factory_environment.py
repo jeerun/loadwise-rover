@@ -16,7 +16,7 @@ def register(files, page):
     root = Path(__file__).resolve().parents[1]
     survey = json.loads((root / "sim/factory_square.json").read_bytes())
     layout = dict(bounds_xy_m=survey["bounds_xy_m"], fixtures=[f for f in survey["fixtures"] if f["kind"] == "roller"])
-    details = (root / "operator_ui/static/fleet_factory_finish.js").read_text(encoding="utf-8").encode()
+    details = checked_bundle(bundle="factory-equipment")
     details += b"\n{" + b"const site=" + json.dumps(layout, separators=(",", ":")).encode() + b";" + b"""
       let equipment;
       const changes=new MutationObserver(fit);

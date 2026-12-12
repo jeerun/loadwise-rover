@@ -714,6 +714,11 @@ def expanded_assets(archive,prefix=""):
                             if b"fleet_preview_attachments" in archive.read(prefix+"operator_ui/forklift_drive_edition.py"):
                                 studio_code+=("operator_ui/fleet_preview_attachments.py","operator_ui/static/fleet_factory_finish.js",
                                               "operator_ui/check_corner_map_cameras.mjs","operator_ui/check_touch_lenses.mjs")
+                                if b'"factory-equipment"' in archive.read(prefix+"operator_ui/paired_optics_build.py"):
+                                    studio_code+=("operator_ui/check_survey_desk.mjs",
+                                                  "operator_ui/serve_camera_stage.py",
+                                                  "operator_ui/static/factory-equipment.min.js",
+                                                  "operator_ui/static/factory-equipment-build.json")
                                 corners="results/endurance-review/factory-square/corner-front-cameras/"
                                 studio_code+=tuple(corners+edition+"/"+file for edition in ("baseline","candidate")
                                                    for file in ("map.png","forklift.png","forklift-2.png","browser.json"))
@@ -732,7 +737,11 @@ def expanded_assets(archive,prefix=""):
                                 studio_code+=("operator_ui/static/operator-brake.min.js","operator_ui/static/operator-brake-build.json")
                             stop="results/endurance-review/twin-mobile-pick/operator-stop/"
                             studio_code+=tuple(stop+file for file in ("browser.json","front-held.jpg","map-held.jpg"))
-                        if b"fleet_dock_surfaces.js" in archive.read(prefix+"operator_ui/forklift_drive_edition.py"):
+                        drive_source=archive.read(prefix+"operator_ui/forklift_drive_edition.py")
+                        if b'checked_bundle(bundle="dock-surfaces")' in drive_source:
+                            studio_code+=("operator_ui/static/fleet-dock-surfaces.min.js",
+                                          "operator_ui/static/fleet-dock-surfaces-build.json")
+                        if b"fleet_dock_surfaces.js" in drive_source or b'checked_bundle(bundle="dock-surfaces")' in drive_source:
                             studio_code+=("operator_ui/static/fleet_dock_surfaces.js",)
                             dock="results/endurance-review/twin-mobile-pick/rtx-dock/"
                             studio_code+=tuple(dock+edition+suffix for edition in ("baseline","candidate")
