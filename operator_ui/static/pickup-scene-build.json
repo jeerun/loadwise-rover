@@ -1,0 +1,22 @@
+{
+  "schema": "loadwise-pickup-scene/1",
+  "compiler": "esbuild 0.25.12",
+  "flags": [
+    "--minify",
+    "--target=es2020",
+    "--charset=utf8",
+    "--legal-comments=none"
+  ],
+  "sources": {
+    "operator_ui/static/pickup_studio.js": "6ab3fb18b828ee757f517d55405064c39ad3185741a37b46048209bf820e1635",
+    "operator_ui/static/pickup_truck.js": "f642def668964ba6d5ecd1368a1d09fe337d5517947647c75a404b6a9cafbaab",
+    "operator_ui/static/pickup_warehouse.js": "3bb2074b8e9ddfff2846dd2490bdd058fa4bb5361235cf59dbe9eb3c48325a66",
+    "operator_ui/static/pickup_motion.js": "da9c75fb12827dc3daad5f2969c0b1b746e8c8d39481c3a11b3fac1a7f15686f"
+  },
+  "output": {
+    "path": "operator_ui/static/pickup-scene.min.js",
+    "public_path": "submission/pickup-scene.js",
+    "bytes": 24449,
+    "sha256": "46075c2d954c222554b8bcfc93bd1c03164fcbe69e84bc4c34763e0dfefad508"
+  }
+}

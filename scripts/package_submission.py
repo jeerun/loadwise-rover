@@ -681,10 +681,21 @@ def expanded_assets(archive,prefix=""):
                                               "operator_ui/check_dispatch_api.mjs","operator_ui/check_dispatch_api_map.mjs",
                                               "dispatch_api/README.md","dispatch_api/worker.mjs",
                                               "dispatch_api/worker.test.mjs","dispatch_api/wrangler.jsonc")
-                        if b"fleet_proof_dialog.js" in drive_source:
+                        workspace = b'checked_bundle(bundle="workspace")' in drive_source
+                        if workspace:
+                            studio_code+=tuple("operator_ui/static/"+name for name in (
+                                "fleet_pickup_proof.js","fleet_pickup_proof.css","fleet-workspace.min.js",
+                                "fleet-workspace.min.css","fleet-workspace-build.json","fleet-workspace-style-build.json"))
+                            studio_code+=("operator_ui/check_pickup_shortcut.mjs",)
+                        if b'checked_bundle(bundle="pickup-scene")' in drive_source:
+                            studio_code+=("operator_ui/pickup_motion.py",)
+                            studio_code+=tuple("operator_ui/static/"+name for name in (
+                                "pickup_studio.js","pickup_truck.js","pickup_warehouse.js","pickup_motion.js",
+                                "pickup-scene.min.js","pickup-scene-build.json","shared_pages/Pickup-poses.bin"))
+                        if workspace or b"fleet_proof_dialog.js" in drive_source:
                             studio_code+=("operator_ui/static/fleet_proof_dialog.js","operator_ui/check_fleet_proof_return.mjs",
                                           "results/web-sweep/fleet-proof-return.json")
-                        if b"fleet_shift_tour.js" in drive_source:
+                        if workspace or b"fleet_shift_tour.js" in drive_source:
                             studio_code+=("operator_ui/static/fleet_shift_tour.js","operator_ui/static/fleet_shift_tour.css",
                                           "operator_ui/static/fleet_camera_locator.js","operator_ui/static/fleet_compact_pins.js",
                                           "operator_ui/check_shift_tour.mjs")

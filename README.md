@@ -12,6 +12,8 @@ In a [registered fault test](results/lwfc/shift-f-traffic-kill-20261201t130124z/
 2. Select **Confirm 2 orders**. Open **Vehicle cameras** to ride along or choose **In transit** in **ETA & QNX** to compare both trips.
 3. Open **QNX proof** to inspect recorded decisions and their source files. The browser simulates movement and estimates arrival times. It reuses recorded QNX route approvals without connecting to a live guest.
 
+**[Which truck keeps working?](https://jeerun.github.io/loadwise-rover/?pickup=offset)** Open **Off-center pallet** on the map, choose **3D replay → Truck B**, then switch to **Both aligned**. At the same 7.20 s instant the two recordings show B holding or carrying, with A still carrying in both. Expand **QNX reply** to see the command. **Factory map** returns to your dispatch. [Source trials](results/endurance-v2/twin-mobile-pick/)
+
 **Local AI** drafts orders in the browser without a key. Under **AI settings**, **Team API** charges the team during the demo window and **My API key** charges your OpenAI account. Both online options can incur a charge at preview. [Dispatch modes and privacy](dispatch_api/README.md)
 
 ![Loaded carrier crossing the Shipping F gate](results/endurance-review/factory-square/isaac/carrier.jpg)
