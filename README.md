@@ -4,7 +4,7 @@
 
 In a [registered fault test](results/lwfc/shift-f-traffic-kill-20261201t130124z/), we terminated the traffic manager on a QNX 8.0 virtual machine. When permission to move expired, the host braked the simulated fleet to rest within **1.09 seconds** of the kill request. The QNX supervisor restarted the manager, which recovered 2,539 journal entries. The fleet resumed and completed **all four orders**.
 
-**[Open the factory map](https://jeerun.github.io/loadwise-rover/)** · [Take the tour](https://jeerun.github.io/loadwise-rover/?tour=1) · [Technical replay (2:50)](submission/LoadWise-Factory-Control.mp4) · [Registered results](results/lwfc/README.md)
+**[Open the factory map](https://loadwiserover.com/)** · [Take the tour](https://loadwiserover.com/?tour=1) · [Backup map](https://jeerun.github.io/loadwise-rover/) · [Technical replay (2:50)](submission/LoadWise-Factory-Control.mp4) · [Registered results](results/lwfc/README.md)
 
 ## Dispatch two forklifts
 

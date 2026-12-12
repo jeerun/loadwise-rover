@@ -1,5 +1,7 @@
 # Next executable work
 
+Use [loadwiserover.com](https://loadwiserover.com/) for the judging link. Keep the film QR pointing to the [Pages copy](https://jeerun.github.io/loadwise-rover/). After any new Pages release, [refresh and check the separate domain deployment](TEAM_ONBOARDING.md#publish-the-judge-domain) before distributing links.
+
 On a physical phone, dispatch two pallets and expand the map. With both camera tiles visible, tap **Cable & ramp**, return and select Forklift 02. Rotate to landscape, stop 02, then resume it. Confirm the order IDs stay the same. The [automated check](TEAM_ONBOARDING.md#check-the-map-with-two-moving-forklifts) covers these map targets using emulated touch and verifies the stop and resume sequence.
 
 Try **CV2 stop → All 5 vehicles → Stopped → Factory map** during a delivery on a phone. Verify the *same* order remains in the history. Use **What runs where → replay Shift A** for the separate emergency-stop study. Keep the [portable Shift F file](TEAM_ONBOARDING.md#reproduce-the-shift-f-stop) as a backup when offline.

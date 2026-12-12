@@ -160,7 +160,9 @@ export default {
     const url = new URL(request.url);
     if (url.pathname !== "/interpret" || url.search) return fail(404,"Unknown API endpoint.");
     const origin = request.headers.get("Origin");
-    if (!trustedOrigin(origin,env.ALLOWED_ORIGIN)) return fail(403,"This origin cannot use the dispatch API.");
+    if (!trustedOrigin(origin,env.ALLOWED_ORIGIN) && !trustedOrigin(origin,env.ALLOWED_CUSTOM_ORIGIN)) {
+      return fail(403,"This origin cannot use the dispatch API.");
+    }
     headers.set("Access-Control-Allow-Origin",origin);
     if (request.method === "OPTIONS") {
       if (request.headers.get("Access-Control-Request-Method") !== "POST" ||
