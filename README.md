@@ -10,6 +10,8 @@ Dispatch four loads and a Scout from one screen. Stop Forklift 01 after it clear
 
 [Film captions](results/web-sweep/one-map/LoadWise-One-Map.srt) · [Closing QR frame](results/web-sweep/one-map/TryIt.jpg) · [Check the 2:50 film](docs/TEAM_ONBOARDING.md#verify-the-one-map-film)
 
+**[Move one box with two vehicles](https://loadwiserover.com/?relay=F-N2-L3-B5)** · Pick a high bay, watch the reach truck load the carrier and decide when to release it for West. Track the same box across the factory and save its delivery record. [Try the handoff](docs/DEMO.md#handoff-from-a-high-bay) · [Verify the browser model](docs/TEAM_ONBOARDING.md#check-the-rack-to-carrier-relay)
+
 ## Run the fleet from one map
 
 1. Choose **Try all 5 robots**. Match each number on the map to its destination and recorded QNX reply. Nothing moves until you confirm.
