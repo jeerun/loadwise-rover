@@ -484,8 +484,8 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
             relay_member = len(packet["relay_gzip"]) + len(',"relay_gzip":""')
             need(0 < relay_member <= 8 * 1024, "Oversized shelf relay map bindings")
             forklift_drive_bytes -= relay_member
-            from operator_ui.rack_carrier_edition import RELAY, OPTICS, CELL
-            for name in (RELAY, OPTICS, CELL):
+            from operator_ui.rack_carrier_edition import RELAY, OPTICS, CELL, BALANCE
+            for name in (RELAY, OPTICS, CELL, BALANCE):
                 resource = files[name]
                 sri = "sha256-" + base64.b64encode(hashlib.sha256(resource).digest()).decode()
                 need(0 < len(resource) <= 64 * 1024 and any(sri in v for v in registered.values())
@@ -717,7 +717,7 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
         core_bytes-=orders_bytes
     if "submission/factory-relay.js" in files:
         # No relay workcell code or textures are requested on the initial map.
-        core_bytes -= sum(len(files[k]) for k in (RELAY, OPTICS, CELL))
+        core_bytes -= sum(len(files[k]) for k in (RELAY, OPTICS, CELL, BALANCE))
     if "submission/factory-freight.js" in files:
         # The operator loads the cell from a button. The native replay is a
         # separate document opened from its evidence link, like the picking film.

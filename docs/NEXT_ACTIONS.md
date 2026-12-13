@@ -1,5 +1,7 @@
 # Next executable work
 
+In the next authorized physical study, measure rear axle force during raised withdrawal, lowering and the first turn at the actual departure points. Reproduce the observed brief [wheel clearance](DEMO.md#can-a-tall-truck-tip) at both step sizes before varying load placement. Record the first sustained lift or slip separately from any rollover. Keep the browser estimate and pad experiment available as baselines.
+
 Try [the published relay](https://loadwiserover.com/?relay=F-N2-L3-B5) on a physical phone. Ask a first-time operator to identify which vehicle owns the box during withdrawal, release PT1, confirm receipt and pick a different box. The [recorded visits](TEAM_ONBOARDING.md#verify-the-published-handoff) cover desktop browser engines and emulated touch.
 
 Before using the [rack-to-carrier job](DEMO.md#handoff-from-a-high-bay) for a physical handling claim, measure pallet registration and retention under braking, including an off-center placement. The nominal centered stack has 5 mm of end clearance. Record contacts, wheel loads, a missed transfer and an inhibited departure under a new run identity. Retain the existing pick and open-pad trials with their own scopes.

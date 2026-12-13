@@ -17,6 +17,7 @@ from operator_ui import export_fleet_orders, export_freight_orders
 from operator_ui.rack_order_edition import PLAN, ROOT, STATIC
 
 RELAY = "submission/factory-relay.js"
+BALANCE = "submission/relay-balance.js"
 CELL = "submission/relay-freight.js"
 OPTICS = "submission/relay-rollers.js"
 APP = "submission/Fleet-Orders.html"
@@ -112,7 +113,9 @@ def scene_edits():
   const stands=new T.Group();stands.name="Removable receiving stands";group.add(stands);""",
         "part.scale.set(w,d,h); group.add(part);": "part.scale.set(w,d,h); stands.add(part);",
         "instance:part.instanceId,matrix:origin.clone(),": "instance:part.instanceId,global:mesh.matrixWorld.clone().multiply(origin),",
-        place: source("placement.js"),
+        place: '  group.userData.inspection = {byCargo, timber, prints, box};\n' + source("placement.js"),
+        'return {pos, original:pos.array.slice(), stride:pos.count/registry.items.length};':
+            'return {mesh, pos, original:pos.array.slice(), stride:pos.count/registry.items.length};',
         "    const job = state.active;": """    stands.visible=!state.relay;
     if (state.relay?.picked) {
       const r=state.relay;
@@ -172,6 +175,7 @@ def desk_edits(assets):
             'if(!window.LoadWiseRailLoading)await script("relay-rollers.js");',
         'if(!window.mountFactoryFreightJobs)await script("factory-freight.js");':
             '''if(!window.installCarrierDesk)await script("factory-relay.js");
+      if(!window.installReachLens)await script("relay-balance.js");
       if(!window.mountFactoryFreightJobs)await script("relay-freight.js");''',
         "}).finally(()=>{fetching=null;});": "}).finally(()=>{fetching=null;});\n    return fetching;",
         '  return {open,receiveCase,focusCargo(id){if(!freight)return;open("receiving");freight.focusCargo(id);},':
@@ -289,14 +293,27 @@ const turnExample=""" + json.dumps(turn_excerpt(), separators=(",", ":")) + """;
 const relayRoom=""" + json.dumps(geometry, separators=(",", ":")) + """;
 const {railLoadingLayout,railLoadingStroke}=window.LoadWiseRailLoading;
 window.bindRackCarrier=function(freightRouteMotion) {
+const checkWithdrawal=window.checkRackWithdrawal;
 """ + source("relay.js") + """
 return createRackCarrierRelay;
 };
 """ + source("desk.js") + "\n})();\n").encode()
 
 
+def balance():
+    from operator_ui import reach_balance
+    model = reach_balance.spec()
+    settings = {"rig": model, "historySet": reach_balance.recordings(model)}
+    config = json.dumps(settings, separators=(",", ":"), allow_nan=False)
+    return ("(() => {\n\"use strict\";\nconst {rig,historySet}=" + config + ";\n"
+            "const css=document.createElement('style');css.textContent="
+            + json.dumps(source("lens.css")) + ";document.head.append(css);\n"
+            + "\n".join(source(asset + ".js") for asset in ("balance", "recording", "bench", "lens"))
+            + "\nwindow.checkRackWithdrawal=screenWithdrawal.bind(null,rig);\n})();\n").encode()
+
+
 def register(files):
-    assets = {OPTICS: rollers(), CELL: workcell(), RELAY: controller()}
+    assets = {OPTICS: rollers(), CELL: workcell(), RELAY: controller(), BALANCE: balance()}
     if files.keys() & assets.keys():
         raise ValueError("Duplicate relay assets")
     files.update(assets)
@@ -311,11 +328,12 @@ def offline():
 
 
 def models():
+    from operator_ui import reach_balance
     # The no-browser test executes the actual functions used in the public bindings.
     inventory = (STATIC / "rack_slot_orders.js").read_text(encoding="utf-8")
     edits = {k:v for k,v in rack_edits().items() if k in inventory}
     road = (STATIC / "freight_transfer_sequence.js").read_text(encoding="utf-8")
-    return {"inventory":apply(inventory, edits), "road":apply(road, road_edits()),
+    return {"inventory":apply(inventory, edits), "road":apply(road, road_edits()), "rig":reach_balance.spec(),
             "tines":tines(), "steering":steering(), "radius":turn_radius()}
 
 
@@ -333,7 +351,11 @@ if __name__ == "__main__":
         truck = "results/endurance-review/pallet-rack/truck.js"
         plot = "results/endurance-v2/shipping-loaded-turn/loaded-turn.png"
         journal = "results/endurance-v2/shipping-loaded-turn/native-high/wire.json.gz"
-        for name, data in (offline() | {f: (ROOT / f).read_bytes() for f in (truck, plot, journal)}).items():
+        from operator_ui import reach_balance
+        inputs = {truck, plot, journal}
+        for case, run in reach_balance.recordings(reach_balance.spec())["runs"].items():
+            inputs.update(f"results/endurance-v2/shipping-loaded-turn/{case}/{f}" for f in run["files"])
+        for name, data in (offline() | {f: (ROOT / f).read_bytes() for f in sorted(inputs)}).items():
             path = base / name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(data)

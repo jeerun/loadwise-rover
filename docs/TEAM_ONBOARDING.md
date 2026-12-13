@@ -25,6 +25,39 @@ node operator_ui/check_rack_carrier_desk.mjs webkit http://127.0.0.1:8215/ build
 - **UI** owns the matching `rack_carrier_*` views, moving links and labels. The map, chart and close camera consume the same samples. Keep the two views synchronized when paused or when returning to the fleet.
 - **Integration** owns the staged transforms and checked transport streams. Regenerate affected streams with `python -m scripts.stage_judge_site --register-shared-pages --out build/relay/registered` when an input changes. Review changes under `operator_ui/static/shared_pages` before committing. Rebuild without registration and check the delivered stage.
 
+## Verify reach truck balance
+
+Run these from the project root. The first three commands read existing recordings. The controller replay runs on the host. If the matching host executable is absent, first build with `python -m runtime.shipping_loaded_turn` using a C++17 compiler.
+
+```sh
+python -m gazebo_bridge.shipping_matrix_mechanics --check
+python -m gazebo_bridge.check_shipping_matrix --check
+python -m gazebo_bridge.check_shipping_loaded_turn --check
+python -m runtime.check_shipping_loaded_turn
+python -m runtime.check_shipping_loaded_turn --replay results/endurance-v2/shipping-loaded-turn/native-low results/endurance-v2/shipping-loaded-turn/native-high
+node operator_ui/check_rack_carrier_relay.mjs python
+node operator_ui/check_reach_balance.mjs python --check
+```
+
+The last test reassembles the [registered estimates](../results/web-sweep/reach-balance/analysis.json), exercises 480 combinations, checks clocks, packets and wheel heights in 6,600 samples and rejects missing or altered files. To keep a new report, replace `--check` with a fresh output path. With the stage above served at the origin root, inspect real UI transitions in Chrome and WebKit.
+
+```sh
+node operator_ui/check_reach_lens.mjs chromium http://127.0.0.1:8215/ build/relay/balance-desktop 1440x900
+node operator_ui/check_reach_lens.mjs chromium http://127.0.0.1:8215/ build/relay/balance-wide 1366x768
+node operator_ui/check_reach_lens.mjs webkit http://127.0.0.1:8215/ build/relay/balance-touch 390x844
+node operator_ui/check_reach_lens.mjs webkit http://127.0.0.1:8215/ build/relay/balance-small 320x568
+```
+
+The [workstation visits](../results/web-sweep/reach-balance/local/) check all 13 recorded bodies at ten instants per viewport, the empty forks after seating, the operator hold and a deliberately damaged response on loopback. Phone widths use desktop emulation. A browser with WebGL, Web Crypto and gzip decompression on HTTPS or loopback is required for these views. The new module loads on entry to the relay. The recordings load when selected.
+
+### How to read the margin
+
+The [specification reader](../operator_ui/reach_balance.py) verifies the donor trial, SDF, link masses, pallet, tine face and counterweight first moment. The four wheel centers sit at ±0.340 m forward and ±0.220 m left. The center of mass of the truck includes the carriage at zero stroke and the fixed mast. Add the 6 kg carriage's vertical moment change, the pallet and the carton. Divide the first moments by total mass to get `x` forward and `z` above the floor. Excluding ballast subtracts its mass and its moment once. The housing remains visible.
+
+For level, centered, rigid motion with total mass `M` and forward braking force magnitude `F`, equilibrium requires floor support at `p = x + F z / (M g)`. The front margin is `0.340 m − p`. A nonpositive value leaves no rear support reserve in this approximation. At full pickup and travel strokes of 2.825 m and 0.455 m the 100 kg example has a combined height of 1.074585 m and 0.553185 m respectively. The 200 N slider is a stress case at the model limit. During [actual planned withdrawal](../results/web-sweep/reach-balance/local/delivery.json) the truck starts in reverse at 0.11 m/s² and caps speed at 0.055 m/s. The 11 N estimate leaves 210.2 mm forward at departure and 445.7 mm aft at the stop. The order gate also checks model, force and speed limits.
+
+This screen omits roll, slip, flexibility and cargo shift. The [recorded donor pick](../results/endurance-v2/shipping-pallet-matrix/F-N2-L3-B5/) had all four wheel bits set at 369 of 369 withdrawal samples with 70 ms contact memory. A bit can remain set briefly after separation. The separate pad tests measure clearance from the wheel collision sphere to the floor and inspect actual poses. Their 12 kg result cannot establish ratings for the 30 different browser masses, the stacked handoff or hardware. [Inspect the runs](DEMO.md#can-a-tall-truck-tip)
+
 ## Verify the published handoff
 
 [Release observations](../results/endurance-review/factory-square/online/README.md#rack-to-carrier) bind

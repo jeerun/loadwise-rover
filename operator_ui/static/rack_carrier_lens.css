@@ -1,0 +1,174 @@
+/* The live summary is also the single entry to the inspection lens. */
+#rackRelay .relayLoad .taking :is(dt,dd){color:var(--mint)}
+#rackRelay .relayLoad .weighOpen{display:flex;gap:7px;align-items:center;justify-content:flex-start;width:calc(100% + 12px);
+  margin:12px -6px -6px;padding:0 8px;border:1px solid #44616a;background:#122630;min-height:39px;color:var(--mint);font-size:13px}
+#rackRelay .weighOpen svg{height:19px;width:19px;fill:none;stroke:currentColor;stroke-width:1.7;flex:none}
+#rackRelay .weighOpen strong{font-weight:620}
+#rackRelay .relayLoad .weighOpen span{margin:0 0 0 auto;font-size:12px;color:#cae1e6;font-variant-numeric:tabular-nums}
+#rackRelay .weighOpen b{font:21px/1 system-ui}
+#rackRelay .relayLoad .weighOpen:hover{border-color:var(--mint);background:#173738}
+#rackRelay:not([data-phase=preview]) .relayChain li{padding-block:9px}
+#rackRelay.hasBench :is(.relaySide,.relayTarget,.relayOverlay,.relayTop,.relayPlayback){display:none!important}
+#reachPanel{min-width:0;min-height:0;overflow:hidden;display:flex;flex-direction:column;border-left:1px solid var(--line);background:#101c26;--pad:clamp(15px,1.55vw,25px);
+  font-variant-numeric:tabular-nums}
+#reachPanel .balanceBody{flex:1;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#506671 transparent;padding:var(--pad)}
+#reachPanel .benchHeading small,#rackRelay .benchCaption small{color:var(--mint);font:600 12px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.04em}
+#reachPanel .benchHeading h2{margin-top:3px}
+#reachPanel .benchSwitch{display:flex;gap:4px;padding:3px;border-radius:8px;background:#0a141e;border:1px solid #2a3b46;align-items:stretch}
+#rackRelay #reachPanel .benchSwitch button{flex:1;padding:6px;font-size:13px;background:transparent;min-height:35px;border:1px solid transparent;font-weight:550;color:#bcd0d8}
+#rackRelay #reachPanel .benchSwitch button[aria-pressed=true]{background:#27414a;color:#abf6e6;border-color:#3a6568}
+#rackRelay #reachPanel .benchSwitch button:hover{color:white;border-color:#588184}
+#reachPanel .modeSelect{margin:16px 0 18px}
+#rackRelay #reachPanel .modeSelect button[aria-pressed=true]{background:var(--mint);color:#0c2327;border-color:transparent}
+#reachPanel .benchStock{margin-bottom:12px}
+#reachPanel .benchStock strong{font-size:18px;font-weight:610;letter-spacing:-.03em}
+#reachPanel .benchStock span{display:block;color:var(--quiet);font-size:13px;margin-top:2px}
+#reachPanel .benchStats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:15px 0}
+#reachPanel .benchStats dt{font:12px/1.35 system-ui;color:var(--quiet)}
+#reachPanel .benchStats dd{font:620 clamp(14px,1.08vw,17px)/1.45 system-ui;letter-spacing:-.02em;text-wrap:nowrap;margin:3px 0 0;font-variant-numeric:tabular-nums}
+#reachPanel .forcePanel{background:#172a36;border:1px solid #33505e;border-radius:8px;padding:12px 15px}
+#reachPanel .supportTitle{display:flex;align-items:baseline;justify-content:space-between;gap:5px;flex-wrap:wrap}
+#reachPanel .supportTitle strong{font-size:clamp(18px,1.55vw,22px);font-weight:610;letter-spacing:-.04em;color:var(--mint)}
+#reachPanel .supportTitle span{font-size:13px;color:var(--quiet)}
+#reachPanel .supportPlot{display:block;width:100%;max-height:64px;margin:4px 0 10px;overflow:visible}
+#reachPanel .supportPlot text{font:12px system-ui;fill:#c1d3dc}
+#reachPanel [data-load-point]{fill:var(--mint);stroke:#162b35;stroke-width:1.4}
+#reachPanel.outside .forcePanel{background:#322528;border-color:#904837}
+#reachPanel.outside .supportTitle strong{color:#ff967b}
+#reachPanel.outside [data-load-point]{fill:#ff967b}
+#reachPanel.outside [data-support-span]{stroke:#ff967b}
+#reachPanel p{font:13px/1.46 system-ui;margin:9px 0;color:#d3dfe7}
+#reachPanel .forcePanel p{margin:0}
+#reachPanel .ballastToggle,#reachPanel .benchCaptionRow,#reachPanel .quickBrake,.balanceTools,#reachPanel .graphLegend{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#reachPanel .ballastToggle{cursor:pointer;margin:4px 0 13px;min-height:52px;border-bottom:1px solid var(--line);font-weight:600}
+#reachPanel .ballastToggle [data-ballast-label]{margin-left:auto;font-weight:500;font-size:13px;color:var(--quiet)}
+#reachPanel .ballastToggle input{appearance:none;cursor:pointer;background:#485b67;border-radius:30px;padding:3px;width:42px;height:24px;margin:0 0 0 3px}
+#reachPanel .ballastToggle input:after{content:"";display:block;width:18px;height:18px;border-radius:100%;background:white}
+#reachPanel .ballastToggle input:checked{background:var(--mint)}
+#reachPanel .ballastToggle input:checked:after{margin-left:auto;background:#12242b}
+#reachPanel input:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+#reachPanel input[type=range]{accent-color:var(--mint);margin:0;width:100%;height:35px;cursor:pointer}
+#reachPanel .benchCaptionRow{font-size:13px;font-weight:560}
+#reachPanel output{font:600 14px ui-monospace,Consolas,monospace;color:var(--mint)}
+#rackRelay #reachPanel .quickBrake button{flex:1;padding:0 8px;min-height:36px;font-size:13px}
+#reachPanel .balanceFooter{border-top:1px solid var(--line);padding:13px var(--pad) max(13px,env(safe-area-inset-bottom))}
+#rackRelay #reachPanel .balanceFooter button{width:100%;background:var(--hot);border-color:var(--hot);color:#161d21;min-height:46px;font-size:15px}
+#reachPanel .balanceSources{font-size:13px;border-top:1px solid var(--line);margin-top:12px;padding-block:4px}
+#reachPanel .balanceSources :is(a,code),#reachPanel .benchCommand{display:block;overflow-wrap:anywhere;font-size:12px}
+#reachPanel .balanceSources code{color:#a6c0cc;margin-bottom:5px}
+#reachPanel p.basis{margin:12px 0;color:var(--quiet)}
+#reachPanel [data-observer]{margin-top:18px}
+#reachPanel .brakePlot{display:block;width:100%;margin:5px 0;color:var(--hot)}
+#reachPanel .brakePlot [data-curve]{stroke:currentColor}
+#reachPanel .graphLegend{font-size:11px;color:var(--quiet)}
+#reachPanel .transport strong{min-width:68px;font:600 13px/1.2 ui-monospace,Consolas,monospace;text-align:center}
+#rackRelay #reachPanel [data-slow]{width:100%;font-size:13px;margin-top:6px;min-height:34px;background:#112530;border-color:#34535d;color:var(--mint)}
+#rackRelay #reachPanel [data-slow]:is(:hover,[aria-pressed=true]){border-color:var(--mint);background:#163c41}
+#reachPanel .benchCommand{border-radius:6px;border-left:3px solid var(--mint);background:#07151e;color:#adeedd;padding:10px;font:12px/1.5 ui-monospace,monospace}
+#reachPanel .runSummary{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
+#reachPanel .runSummary strong{display:block;font-weight:600;margin-bottom:10px}
+#reachPanel .runSummary div{display:grid;grid-template-columns:64px 1fr 80px;gap:6px;align-items:center;margin-block:5px;font-size:13px}
+#reachPanel .runSummary i{height:5px;background:var(--mint);border-radius:3px}
+#reachPanel .runSummary div:first-of-type i{background:var(--hot)}
+#reachPanel .runSummary b{text-align:right;font-weight:510}
+
+#rackRelay .reachHUD{position:absolute;inset:0;z-index:2;isolation:isolate;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 50%,transparent 43%,#020e18a1),linear-gradient(#08142085,transparent 13%,transparent 82%,#061019b0)}
+#rackRelay .balanceTools{position:absolute;inset:max(16px,env(safe-area-inset-top)) 18px auto;z-index:2}
+#rackRelay .balanceTools button,.reachHUD [data-kind]{pointer-events:auto;background:#0a1a24ed;color:#e5f2f6;border-color:#54707d;font-size:13px}
+#rackRelay .balanceTools [data-kind]{color:#c6e7eb;pointer-events:none;border-radius:4px;padding:6px 10px;font-weight:540}
+#rackRelay .reachLines{position:absolute;inset:0;overflow:visible;stroke:var(--mint);fill:none;stroke-width:1.5;stroke-linejoin:round}
+#rackRelay .reachLines path[data-front-tag-line],#rackRelay .reachLines path[data-ballast-tag-line],
+#rackRelay .reachLines [data-mass-tag-line],#rackRelay .reachLines [data-fork-tag-line],#rackRelay .reachLines [data-gap-tag-line]{stroke:#dfedfaac;stroke-width:1.1}
+#rackRelay .reachLines [data-gravity]{stroke-width:2.1;stroke-dasharray:5 4}
+#rackRelay .reachLines :is([data-pressure],[data-mass],[data-wheel]){fill:#0a1924;stroke:var(--mint);stroke-width:2}
+#rackRelay .reachLines [data-mass] circle+path+circle,#rackRelay .reachLines [data-pressure]{fill:var(--mint)}
+#rackRelay .reachLines [data-pivot]{fill:var(--hot);stroke:var(--hot)}
+#rackRelay .reachHUD.outside .reachLines :is([data-gravity],[data-pressure]){stroke:#ff8063}
+#rackRelay .reachHUD div:is(.modelInk,.turnInk) span{position:absolute;color:#f1f5f7;font:600 13px/1.26 system-ui;letter-spacing:-.01em;
+  padding:6px 9px;background:#10212bf2;border:1px solid #52636d;border-radius:4px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#rackRelay .reachHUD div.modelInk [data-mass-tag],#rackRelay .reachHUD div.turnInk [data-gap-tag]{color:var(--mint);border-color:#78d5c1}
+#rackRelay .reachHUD div.modelInk [data-ballast-tag]{color:var(--hot);border-color:#d29256}
+#rackRelay .reachHUD:not(.benchRecorded) .turnInk,#rackRelay .benchRecorded .modelInk,#rackRelay .noPose :is(.reachLines,.modelInk,.turnInk){display:none}
+#rackRelay .benchCaption{position:absolute;left:20px;bottom:20px;display:grid;gap:3px;text-shadow:0 1px 2px #101b27}
+#rackRelay .benchCaption span{font-size:15px;font-weight:600}
+#rackRelay [data-loading]{position:absolute;inset:0;display:grid;place-items:center;background:#10202b;z-index:1;color:var(--mint)}
+@media(max-width:760px) and (orientation:portrait), (max-width:640px){
+  #rackRelay.hasBench[open]{grid-template-rows:minmax(0,43%) minmax(0,57%)}
+  #reachPanel{--pad:14px;border-left:none;border-top:1px solid var(--line)}
+  #reachPanel .balanceBody{padding-block:10px}
+  #reachPanel .benchHeading{display:none}
+  #reachPanel .modeSelect{margin:0 0 8px}
+  #reachPanel .benchStock{margin-bottom:7px}
+  #reachPanel .benchStock strong{font-size:15px}
+  #reachPanel .benchStock span{font-size:12px}
+  #reachPanel .benchStats{margin-block:9px}
+  #reachPanel .forcePanel{padding:8px 12px}
+  #reachPanel .supportPlot{max-height:42px;margin:2px 0 6px}
+  #reachPanel .ballastToggle{min-height:44px;margin:0 0 8px}
+  #reachPanel .balanceFooter{padding-block:7px max(7px,env(safe-area-inset-bottom))}
+  #rackRelay #reachPanel .balanceFooter button{min-height:39px}
+  #rackRelay .relayLoad .weighOpen{margin-top:8px;min-height:36px}
+}
+@media(max-height:535px),(max-width:760px){
+  #rackRelay .balanceTools{inset:8px 10px auto}
+  #rackRelay .balanceTools button{min-height:34px;font-size:12px;padding-inline:9px}
+  #rackRelay .balanceTools [data-kind]{padding:3px 6px;font-size:11px}
+  #rackRelay .reachHUD div:is(.modelInk,.turnInk) span{padding:4px 5px;font-size:11px}
+  #rackRelay .benchCaption{bottom:6px;left:12px;right:12px;display:flex;justify-content:space-between;flex-wrap:wrap}
+  #rackRelay .benchCaption :is(small,span){font-size:11px;letter-spacing:0}
+  #rackRelay .relayLoad .weighOpen{font-size:12px;gap:5px}
+  #rackRelay .relayLoad .weighOpen span{font-size:11px}
+}
+@media(max-height:520px) and (orientation:landscape){
+  #reachPanel{--pad:10px}#rackRelay.hasBench[open]{grid-template-columns:1fr 292px}
+  #reachPanel .benchHeading{display:none}#reachPanel .modeSelect{margin-top:0}
+  #reachPanel .balanceFooter{padding-block:6px}
+}
+
+#reachPanel .supportOverline{font-size:12px;line-height:1.25;color:#c0d1db;margin-bottom:4px}
+#reachPanel.braking:not(.outside) .supportTitle strong{color:var(--hot)}
+#reachPanel.braking:not(.outside) [data-load-point]{fill:var(--hot)}
+#rackRelay .wheelDetail{position:absolute;top:15%;right:4%;width:clamp(200px,25%,296px);border-radius:7px;overflow:hidden;
+  border:1px solid #577181;box-shadow:0 4px 16px #08141e33;isolation:isolate}
+#rackRelay .wheelDetail div:not([data-macro-frame]){display:flex;align-items:center;gap:6px;background:#102431;padding:8px 11px;font-size:12px}
+#rackRelay .wheelDetail b{margin-left:auto;font:600 13px ui-monospace,Consolas,monospace;color:var(--mint)}
+#rackRelay .wheelDetail i{width:11px;height:2px;background:var(--mint)}
+#rackRelay .wheelDetail i+i{margin-left:auto;background:var(--hot)}
+#rackRelay [data-macro-frame]{position:relative;aspect-ratio:2.35;overflow:hidden}
+#rackRelay [data-macro-frame] svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-width:1.3}
+#rackRelay [data-sphere]{stroke:var(--mint);stroke-dasharray:4 2}
+#rackRelay [data-floor]{stroke:var(--hot);fill:#0b1d2bda}
+#rackRelay [data-measure]{stroke:white;stroke-width:1.75}
+@media(max-width:1150px){
+  #rackRelay .wheelDetail{width:25%;right:10px;min-width:146px;top:35%}
+  #rackRelay .wheelDetail div:not([data-macro-frame]){font-size:11px;padding:5px;gap:3px}
+  #rackRelay .wheelDetail b{font-size:11px}
+}
+@media(max-width:850px),(max-height:510px){
+  #rackRelay .wheelDetail{width:31%;min-width:106px;top:35%;right:8px}
+  #rackRelay .wheelDetail div:first-of-type{justify-content:center;font-size:0;gap:0}
+  #rackRelay .wheelDetail b{margin:0}
+  #rackRelay .wheelDetail div:last-of-type{font-size:10px;gap:3px;padding:4px}
+  #rackRelay .wheelDetail i{width:7px}
+}
+@media(max-width:380px),(max-height:480px){
+  #rackRelay .wheelDetail{min-width:0;width:30%}
+  #rackRelay .wheelDetail div:last-of-type{display:none}
+  #rackRelay .benchCaption :is(small,span){font-size:10px}
+  #rackRelay .relayLoad .weighOpen span{font-size:10.5px}
+}
+
+#rackRelay .tireReadings{width:100%;border-collapse:separate;border-spacing:0;background:#0c202b;
+  color:#d9e3ea;font-size:12px;line-height:1.3;border-radius:0 0 7px 7px;margin:0}
+#rackRelay .tireReadings caption{background:#102431;border-radius:7px 7px 0 0;font:600 13px system-ui;
+  padding:8px 10px;text-align:left;color:#eaf4f9}
+#rackRelay .tireReadings :is(th,td){text-align:right;padding:4px 9px;border:0;font-weight:500}
+#rackRelay .tireReadings th{color:#a4bcc7}
+#rackRelay .tireReadings th[scope]{text-align:left}
+#rackRelay .tireReadings td{font:600 12px ui-monospace,Consolas,monospace}
+#rackRelay .tireReadings tr:last-child td:first-of-type{color:var(--mint)}
+#rackRelay .tireReadings tbody tr:last-child>*{padding-bottom:10px}
+#rackRelay .tireReadings td.above{background:#573c29;color:#ffbe79!important}
+#rackRelay .reachHUD .tireReadings{position:absolute;right:4%;bottom:15%;width:clamp(200px,25%,296px)}
+#rackRelay #reachPanel .tireReadings{margin-top:12px}

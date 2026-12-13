@@ -1,5 +1,24 @@
 # Isaac Sim · current capture and physical feasibility
 
+## F-RT hands one carton to PT1
+
+![One carton in bay N2, above the aisle, lowered for the turn and supported by PT1](../results/web-sweep/reach-balance/optics/preview.jpg)
+
+The [six 4K stills](../results/web-sweep/reach-balance/optics/gallery.json) use Isaac Sim for lighting and optics. Browser motion supplies the wheel, steering, mast, fork, pallet and carton poses. The first 34 shutters have the box on its shelf, the next 620 have F-RT supporting it, and the last 126 have PT1 supporting it. The transfer at shutter 654 is at browser time 148.20 s. PT1 remains stationary throughout this sequence. The [separate turn recordings](DEMO.md#can-a-tall-truck-tip) supply the physical observations.
+
+Use the Playwright and Chrome setup in [Team onboarding](TEAM_ONBOARDING.md#verify-reach-truck-balance). Pick an unused output folder for each pass. The private directory holds the uncompressed browser entry and its scripts. The public stage has different HTML transport. The 780 shutters cover 61.00 through 164.87 active seconds at 30 fps and 4×. There is no pose interpolation between sampled turns by the renderer.
+
+```powershell
+python -B -m operator_ui.rack_carrier_edition --out build/optics/preview
+node isaac_bridge/export_reach_handoff.cjs build/optics/preview build/optics/source
+python -B -m isaac_bridge.reach_cameras gallery build/optics/gallery.json --label hero_
+$env:LW_KIT = (Get-Content "$env:ISAAC_SIM_DIR/VERSION").Trim()
+& "$env:ISAAC_SIM_DIR/python.bat" isaac_bridge/capture_reach_handoff.py build/optics/preview build/optics/source build/optics/gallery build/optics/gallery.json
+python -B -m isaac_bridge.check_reach_handoff build/optics/preview build/optics/source build/optics/gallery gallery --label hero_ --report build/optics/gallery-report.json
+```
+
+`ISAAC_SIM_DIR` points to the licensed installation. Clear unrelated Python paths before launching Kit. Use `proof` for a sweep of smaller test frames or `film` with a fresh output root and label for the full motion sequence. Keep the camera mode and label the same in the generator and checker. The first tests exposed a renderer name mismatch and stale lights when changing camera setups. This pass selects an explicit Kit mode, replaces moved lamp banks and checks the renderer, timeline, camera and all moving links. The [manifest](../results/web-sweep/reach-balance/optics/manifest.json) records exact input bytes, machine, texture and tool identities. Expect new digests across checkouts with different line endings or graphics stacks. Keep full frame directories outside the published stage.
+
 The all-pallet installation reads each carton and all four pieces of its separate timber carrier from the selected trial's SDF. The original continuous orange beams, individual labels and both racks are visible in the overview. Each address has three shutters registered to its own native run. The fixed-view upper-tier film samples every eighth 50 Hz measurement at 25 fps, giving exactly four times simulated speed. The camera covers the full mast and wheels at both ends of the approach. Isaac advances its renderer with physics paused. [Optical construction](../isaac_bridge/pallet_rack_optics.py) · [Capture and independent shutter checks](../isaac_bridge/capture_pallet_rack.py)
 
 The selected carton, pallet and truck use their measured link poses at each exposure. Each address opens in a fresh Kit process with its own SDF, receiver and thirty registered carton/pallet pairs. Each shutter includes a 16-bit camera-depth image and the thirty pairs' USD world positions. Multiple addresses passed to `--slots` launch independent processes in sequence. An earlier renderer reused one stage and left previously delivered cartons visible in other bays' photographs. The sealed upper-tier film was captured in its own process; the film receipt preserves that capture's source revision.

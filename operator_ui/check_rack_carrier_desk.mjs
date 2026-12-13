@@ -24,7 +24,7 @@ const manifest=async()=>{
   const r=await page.request.get(new URL("manifest.json",root).href);
   assert.ok(r.ok());return sha(await r.body());
 };
-const assets=new Set(), names=["factory-relay.js","relay-rollers.js","relay-freight.js"];
+const assets=new Set(), names=["factory-relay.js","relay-rollers.js","relay-freight.js","relay-balance.js"];
 page.on("pageerror",e=>report.errors.push(e.stack||e.message));
 page.on("response",res=>{
   const {pathname,hostname}=new URL(res.url());

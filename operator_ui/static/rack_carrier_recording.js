@@ -1,0 +1,60 @@
+// Reuse the signed downloads from Shipping-Turn-Evidence. The map never
+// drives the replay, and moving the replay cursor never writes a vehicle.
+const turnFiles="../results/endurance-v2/shipping-loaded-turn/";
+async function readBalanceTurn(key,signal){
+  const meta=historySet.runs[key];
+  if(!Object.hasOwn(historySet.runs,key))throw Error("Unknown comparison");
+  async function request(file){
+    const reply=await fetch(turnFiles+key+"/"+file,{signal});
+    if(!reply.ok)throw Error("Missing turn sample");
+    const data=await reply.arrayBuffer();
+    const hash=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",data)),
+      x=>x.toString(16).padStart(2,"0")).join("");
+    if(hash!==meta.files[file])throw Error("Recording digest differs");
+    if(!file.endsWith(".gz"))return new TextDecoder().decode(data);
+    const stream=new Blob([data]).stream().pipeThrough(new DecompressionStream("gzip"));
+    return new Response(stream).json();
+  }
+  const native=meta.mode==="QNX";
+  const [track,csv,wire]=await Promise.all([request("poses.json.gz"),request("trace.csv"),
+    native?request("wire.json.gz"):null]);
+  const order=track.link_order.rover, tires=["fl","fr","rl","rr"];
+  const idx=tires.map(id=>order.indexOf("wheel_"+id));
+  const [header,...rows]=csv.trim().split(/\r?\n/).map(s=>s.split(","));
+  const require=ok=>{if(!ok)throw Error("Motion, clock or control record differs");};
+  require(track.run_id===meta.id && track.frame==="world XYZ metres, quaternion xyzw" &&
+    order.join()===["base","mast_assembly","fork",...tires.map(id=>"knuckle_"+id),...tires.map(id=>"wheel_"+id)].join() &&
+    rows.length===meta.samples && track.frames.length===rows.length &&
+    (!native||wire.length===rows.length));
+  const values=track.frames.map(({seq,time_s:t,poses},i)=>{
+    const row=rows[i], n=name=>{
+      const v=row[header.indexOf(name)];
+      require(v?.trim().length&&Number.isFinite(Number(v)));
+      return Number(v);
+    };
+    const reason=row[header.indexOf("reason")];
+    require(reason&&row.length===header.length&&seq===i+1 && n("seq")===seq && n("time_s")===t && Math.abs(t-meta.dt*seq)<1e-8 &&
+      poses.rover.length===order.length && poses.pallet.length===1 && poses.selected_carton.length===1 &&
+      Object.values(poses).flat().every(p=>p.length===7 && p.every(Number.isFinite) &&
+        Math.abs(Math.hypot(...p.slice(3))-1)<1e-5));
+    if(native){
+      const pkt=wire[i], answer=pkt.command.split(" "), asked=pkt.request.split(" ");
+      const same=(data,fields)=>data.length===fields.length && fields.every((v,j)=>Number(data[j])===n(v));
+      require(pkt.seq===seq && asked.slice(0,4).join(" ")==="LWLT1 "+meta.id+" "+meta.world+" "+seq &&
+        answer.slice(0,5).join(" ")==="LWLT1 C "+meta.id+" "+seq+" "+reason &&
+        same(asked.slice(4),["time_s","requested_speed_mps","requested_curvature_inv_m","speed_mps","mast_m","mast_mps"]) &&
+        same(answer.slice(5),["approved_speed_mps","approved_curvature_inv_m","mast_goal_m"]));
+    }
+    const clearance=idx.map(j=>(poses.rover[j][2]-rig.radius-meta.floor)*1000);
+    return {seq,t,poses,reason,wire:wire?.[i],stroke:n("mast_m"),speed:n("speed_mps"),
+      request:n("requested_speed_mps"),approved:n("approved_speed_mps"),
+      clearance,gap:clearance[2]};
+  });
+  const index=seconds=>Math.round(seconds/meta.dt)-1;
+  const moving=values.slice(index(meta.request));
+  require(Math.abs(values[index(meta.peakTime)].gap-meta.peak)<1e-6 &&
+    Math.abs(Math.max(...moving.map(v=>v.gap))-meta.peak)<1e-6 &&
+    moving.filter(v=>v.gap>historySet.threshold).length===meta.count &&
+    (!native || moving.find(v=>v.reason==="ADMIT")?.t===meta.admit));
+  return {meta,native,order,values,index,key};
+}

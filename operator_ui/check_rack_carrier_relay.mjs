@@ -16,9 +16,11 @@ const equipment=JSON.parse((await get("submission/factory-freight.js")).match(/c
 plan.tines=modules.tines;plan.direct_steer=modules.steering;
 equipment.relay_turn_radius_m=modules.radius;
 const source=[modules.inventory,await get("operator_ui/static/rail_loading_sequence.js"),
-  modules.road,await get("operator_ui/static/rack_carrier_relay.js")];
-const {make,dispatch,reservation,motion,layout}=vm.runInNewContext(source.join("\n")+
-  "\n({make:createRackSlotOrders,dispatch:createRackCarrierRelay,reservation:freightTrafficReservation,motion:freightRouteMotion,layout:railLoadingLayout})",{structuredClone});
+  modules.road,await get("operator_ui/static/rack_carrier_balance.js"),
+  "const checkWithdrawal=screenWithdrawal.bind(null,"+JSON.stringify(modules.rig)+");",
+  await get("operator_ui/static/rack_carrier_relay.js")];
+const {make,dispatch,reservation,motion,layout,planDirectPick}=vm.runInNewContext(source.join("\n")+
+  "\n({make:createRackSlotOrders,dispatch:createRackCarrierRelay,reservation:freightTrafficReservation,motion:freightRouteMotion,layout:railLoadingLayout,planDirectPick})",{structuredClone});
 const rack=make(slots,plan,cartons), {transferRoute:route,feeder}=equipment;
 const constants=layout(equipment);
 const road=reservation(route,motion(route,feeder.control),feeder,constants);
@@ -31,6 +33,15 @@ const near=(a,b,d=1e-7)=>assert.ok(Math.abs(a-b)<=d, a+" differs from "+b);
 assert.throws(()=>engine.advance(-1));
 assert.throws(()=>engine.advance(Infinity));
 const fresh=rack.snapshot();
+for(const change of [{counterweight_mass_kg:0},{model_id:"different"},{drive_force_limit_n:10},{brake_force_limit_n:10}]){
+  const example=rack.relaySource(first,first);
+  Object.assign(example.plan,change);
+  assert.match(planDirectPick(example,equipment).reason,/verify straight withdrawal/);
+}
+const fast=rack.relaySource(first,first);
+fast.elevated=1;fast.plan.speed_cap_mps=1.1;fast.plan.drive_force_limit_n=300;fast.plan.brake_force_limit_n=300;
+assert.match(planDirectPick(fast,equipment).reason,/verify straight withdrawal/);
+assert.equal(rack.busy,false);
 assert.equal(engine.start(first,"F-N1-L1-B1").ok,false);
 other="Already booked";
 assert.equal(engine.start(first,first).reason,other);
@@ -181,6 +192,18 @@ assert.equal(engine.receipts().length,0);
 for(const id of [first,...slots.map(s=>s.id).filter(s=>s!==first)]){
   const entry=engine.preview(id,id);
   assert.equal(entry.ok,true,entry.reason);levels.add(entry.level);loads.add(entry.net_kg);
+  const q=entry.withdrawal;
+  assert.equal(q.model,plan.model_id);
+  const fraction=entry.level>1?cartons.handling_policy.elevated_speed_fraction:1;
+  near(q.speed_cap_mps,plan.speed_cap_mps*fraction);
+  near(q.acceleration_mps2,2*q.speed_cap_mps);
+  near(q.loaded_kg,entry.rack_kg+plan.truck_mass_kg);
+  near(q.drive_estimate_n,q.acceleration_mps2*q.loaded_kg);
+  assert.ok(q.front_margin_at_start_m>0&&q.rear_margin_at_stop_m>0);
+  if(id===first) {
+    near(q.drive_estimate_n,11);
+    near(q.front_margin_at_start_m,.210181510786);
+  }
   const result=engine.start(id,id);
   assert.equal(result.ok,true,result.reason);
   const {ticket}=result;

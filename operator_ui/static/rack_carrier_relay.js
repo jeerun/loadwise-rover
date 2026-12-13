@@ -55,10 +55,12 @@ function planDirectPick(source, equipment) {
   const crab=Math.min(...wheels.map(w=>Math.min(-w.min_rad,w.max_rad)))-reserve_rad;
   if (!(crab>0&&crab<north&&slew_rad_s>0&&acceleration_rad_s2>0))
     return reject("Missing steering travel or slew limits.");
-  let angles=wheels.map(()=>0), rolls=rest.roll_rad||wheels.map(()=>0);
+  let angles=wheels.map(()=>0), rolls=rest.roll_rad||wheels.map(()=>0), withdrawal;
   function cut(phase,next,distance,speed,arc=false,steer=angles,roll=rolls,adjust=false) {
     if(distance<1e-9){ends[phase]=time;pose=next;return;}
-    const motion=railLoadingStroke(distance,speed,adjust?acceleration_rad_s2:2*speed);
+    const acceleration=adjust?acceleration_rad_s2:2*speed;
+    const motion=railLoadingStroke(distance,speed,acceleration);
+    if(phase==="extract"&&!adjust)withdrawal=checkWithdrawal(source,speed,acceleration);
     legs.push({phase,arc,begin:time,motion,from:pose,to:next,distance,angles,steer,rolls,roll,adjust});
     time+=motion.duration;ends[phase]=time;pose=next;
     angles=steer;rolls=roll;
@@ -109,6 +111,7 @@ function planDirectPick(source, equipment) {
   mast("insert",floor+pickup);
   mast("lift",floor+plan.lifting_relative_to_board_m,true);
   move("extract",sx,northLane);
+  if(!withdrawal)return reject("Cannot verify straight withdrawal against this truck and load.");
   mast("lower",travel);
   move("cross",dockX,northLane);
   move("cross",dockX,arcY);
@@ -138,7 +141,7 @@ function planDirectPick(source, equipment) {
   // transport pallet at its final position. Stage PT1 short of the
   // handoff until the rear wheels have left that corner.
   const lead=2*plan.wheel_radius_m;
-  return {ok:true,duration:time,ends,sample,slot,stack,bottom,mass,dz,deck:[u,v,target],lead,
+  return {ok:true,duration:time,ends,sample,slot,stack,bottom,mass,dz,deck:[u,v,target],lead,withdrawal,
     pad:[Math.min(Math.min(sx,crossoverX,arcX)-.72,x-vehicle.length_m/2-lead-.10), v-load.size_m[1]/2-.10,
       Math.max(sx,crossoverX,arcX)+.72, plan.rack_front_y_m]};
 }
@@ -180,7 +183,7 @@ function createRackCarrierRelay({rack,equipment,road,traffic,available,activateR
       [landed,"Pallet on the receiving pad"],
       [end,"PT1 withdrawn"]
     ];
-    const facts={ok:true,from:id,unit_id:expected,contents:slot.contents,net_kg:slot.net_mass_kg,
+    const facts={ok:true,from:id,unit_id:expected,contents:slot.contents,net_kg:slot.net_mass_kg,withdrawal:pick.withdrawal,
       rack_kg:slot.gross_mass_kg,transport_kg:pick.mass,level:slot.level,height_m:slot.height_m,
       top_m:pick.stack+pick.bottom,carry_bottom_m:pick.bottom,travel_mast_m:source.plan.travel_mast_m,
       prep_s:prep,ready_s:gate,delivery_s:end,route_m:route.length_m,route_id:route.id,

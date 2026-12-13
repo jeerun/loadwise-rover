@@ -61,7 +61,7 @@ window.installCarrierDesk=function({relay,rack,onRelease}) {
         </div>
         <div class="relayLoad">
           <strong data-content></strong><span data-bay></span>
-          <dl><div><dt>Box</dt><dd data-net></dd></div><div><dt>On F-RT</dt><dd data-stack></dd></div><div><dt>On PT1</dt><dd data-gross></dd></div></dl>
+          <dl><div><dt>Box</dt><dd data-net></dd></div><div><dt>F-RT lift</dt><dd data-stack></dd></div><div><dt>PT1 load</dt><dd data-gross></dd></div></dl>
         </div>
         <ol class="relayChain">${rows.map(([id,name,note],i)=>`<li><b>${i+1}</b><div><strong>${name}</strong><small>${note}</small></div><span>${id}</span></li>`).join("")}</ol>
         <section class="relayPlot" hidden aria-label="Handling plan">
@@ -91,7 +91,7 @@ window.installCarrierDesk=function({relay,rack,onRelease}) {
         <details class="relayNotes"><summary>Why two vehicles?</summary>
           <p>F-RT reaches the upper tiers. PT1 takes the long route so the reach truck can stay in the rack aisle. The small pallet stays under the box on a larger transport pallet.</p>
           <p data-policy></p>
-          <p>Here the browser moves both vehicles. It assumes level floors, ideal alignment, a secured stack and an empty aisle with the stands removed. It does not calculate tipping or contact forces.</p>
+          <p>Here the browser moves both vehicles. It assumes level floors, ideal alignment, a secured stack and an empty aisle with the stands removed. The separate balance estimate cannot predict contact forces or a rollover.</p>
         </details>
       </div>
       <div class="relayActions"><p role="status" data-hint></p>
@@ -104,6 +104,8 @@ window.installCarrierDesk=function({relay,rack,onRelease}) {
   const frame=dialog.querySelector(".relayFrame"), chain=Array.from(dialog.querySelectorAll("li"));
   const stock=dialog.querySelector(".relayStock"), playback=dialog.querySelector(".relayPlayback");
   const body=dialog.querySelector(".relayBody");
+  const balance=window.installReachLens({dialog,scene,pause,
+    getStock:()=>chosen,getJob:()=>relay.state(),refresh:()=>{signature="";if(relay.busy())step();}});
   for(const note of body.querySelectorAll(".relayNotes"))note.addEventListener("toggle",()=>{
     if(note.open&&dialog.open)note.scrollIntoView({block:"nearest"});
   });
@@ -158,6 +160,7 @@ window.installCarrierDesk=function({relay,rack,onRelease}) {
     chain.forEach(l=>l.removeAttribute("data-state"));
     plot.hidden=true;displayChart=null;last=null;
     profile=p.ok?relay.outline(selected,expected):null;
+    balance.sync(null,p.ok,p.withdrawal);
     signature="";
     overlay.style.visibility=profile?"visible":"hidden";
   }
@@ -197,6 +200,7 @@ window.installCarrierDesk=function({relay,rack,onRelease}) {
     const rule=s.phase==="delivered"?"Delivery complete. PT1 is clear of the load.":reverse?"Empty return for the next pallet.":atWest?"Floor route complete. PT1 must leave the pad clear.":
       road?"PT1 carries both pallets. F-RT stays in Shipping F.":
       s.phase==="check"?"Pallet seated  ·  Forks clear  ·  PT1 stopped":
+      s.phase==="extract"?"Straight back · "+s.withdrawal.speed_cap_mps.toFixed(3)+" m/s limit. Lower before turning.":
       s.cart.mast_m>s.travel_mast_m+1e-6?"Above travel height. Only straight movement allowed.":
       s.seated?"PT1 stays still until the reach truck clears the aisle.":
       "Turn only at or below "+s.travel_mast_m.toFixed(3)+" m.";
@@ -211,6 +215,8 @@ window.installCarrierDesk=function({relay,rack,onRelease}) {
     write(chip,(hold?"Release PT1":done?"Receive at West":who+" · "+caption)+" →");
     chip.hidden=dialog.open;
     if(!dialog.open)return;
+    balance.sync(s,true);
+    if(balance.open)return;
     const stopped=pause.textContent==="Resume";
     instrument(s);
     if (priorRate) {
@@ -304,6 +310,7 @@ window.installCarrierDesk=function({relay,rack,onRelease}) {
   let signature="";
   function journey(project){
     if(!dialog.open)return;
+    if(balance.open&&get("world").hidden)balance.tick();
     if(present){
       const src=get("world").hidden?get("diagram"):get("world");
       if(src.width&&src.height){
@@ -313,7 +320,7 @@ window.installCarrierDesk=function({relay,rack,onRelease}) {
         present.globalCompositeOperation="copy";present.drawImage(src,0,0);
       }
     }
-    if(!overview||!profile)return;
+    if(!overview||!profile||balance.open)return;
     const {boxRoute,truckRoute,west}=profile;
     const screen=xyz=>project(...xyz);
     const start=screen(boxRoute[0]), handover=screen(boxRoute.at(-1)), receiver=screen(west);
@@ -360,12 +367,13 @@ window.installCarrierDesk=function({relay,rack,onRelease}) {
   // browser coordinates, including while the lens is exchanged for the map.
   const finder=dialog.querySelector(".relayTarget"),point=new T.Vector3();
   function locateBox(cam,w,h) {
-    finder.hidden=Boolean(!chosen.cargo_id || overview || (last && !["align","reach","insert"].includes(last.phase)));
+    const high=chosen.height_m>1&&["extract","lower"].includes(last?.phase);
+    finder.hidden=Boolean(!chosen.cargo_id || overview || (last&&!high&&!["align","reach","insert"].includes(last.phase)));
     if(finder.hidden)return;
-    const [x,y,z]=chosen.cargo_center_xyz_m,[a,b,c]=chosen.cargo_size_m;
+    const [x,y,z]=high?last.cart.cargo_center_xyz_m:chosen.cargo_center_xyz_m,[a,b,c]=chosen.cargo_size_m;
     let l=w,r=0,t=h,u=0;
-    for(const dx of [-1,1])for(const dz of [-1,1]){
-      point.set(x+dx*a/2,y-b/2,z+dz*c/2).project(cam);
+    for(const dx of [-1,1])for(const dz of [-1,1])for(const dy of high?[-1,1]:[-1]){
+      point.set(x+dx*a/2,y+dy*b/2,z+dz*c/2).project(cam);
       if(point.z>1){finder.hidden=true;return;}
       const i=(1+point.x)*w/2,j=(1-point.y)*h/2;
       l=Math.min(l,i);r=Math.max(r,i);t=Math.min(t,j);u=Math.max(u,j);
@@ -376,6 +384,7 @@ window.installCarrierDesk=function({relay,rack,onRelease}) {
     finder.firstElementChild.hidden=Boolean(last)||t<91;
   }
   function camera(width,height) {
+    if(balance.open){finder.hidden=true;return balance.camera(width,height);}
     if(!dialog.open||overview||!chosen){finder.hidden=true;return;}
     const s=last, phase=s?.phase, [x,y,z]=s?.cart.cargo_center_xyz_m??chosen.cargo_center_xyz_m??chosen.center_xyz_m;
     const aspect=width/Math.max(1,height), short=height<420;
@@ -389,6 +398,10 @@ window.installCarrierDesk=function({relay,rack,onRelease}) {
     }else if(phase==="align"||phase==="reach") {
       const [a,b]=s.cart.vehicle_xy_m;
       target=[a,b+.42,1.29];offset=[3.36*side,-5.12,1.3];
+    }else if(["extract","lower"].includes(phase)&&chosen.height_m>1){
+      // Keep the top shelf, the mast crown and both axles in the same
+      // frame as the pallet comes out and is lowered. No scale change.
+      target=[x,xyz[1]-.98,1.51];offset=[5.1*side,-3.79,.69];
     }else if(["insert","lift","extract"].includes(phase)){
       target=[x,y-.33,z-.03];offset=[1.74*side,-2.58,.23];
     }else if(phase==="lower"||phase==="cross"){
@@ -459,6 +472,7 @@ window.installCarrierDesk=function({relay,rack,onRelease}) {
   const daylight=scene.world.children.find(o=>o.isDirectionalLight&&o.castShadow);
   const warm=new T.Color(0xffead1);
   function render(renderer,cam) {
+    if(balance.open)return balance.render(renderer,cam);
     const environment=scene.world,roof=scene.reg?.aisleFinish?.ceiling;
     const exposure=renderer.toneMappingExposure,light=daylight.intensity,sky=environment.environmentIntensity;
     dashes??=environment.getObjectByName("PT1 floor route");
@@ -515,9 +529,11 @@ window.installCarrierDesk=function({relay,rack,onRelease}) {
     if(relay.busy())step();
     window.dispatchEvent(new Event("resize"));
     (start.disabled?q("close"):start).focus({preventScroll:true});
+    balance.linked(id);
   }
   function close(){
     if (!dialog.open)return;
+    if(balance.open)balance.exit();
     window.paintRackRoute=null;
     window.rackRelayCamera=null;window.renderRackRelay=null;
     restoreRate();
@@ -533,7 +549,7 @@ window.installCarrierDesk=function({relay,rack,onRelease}) {
   }
   q("close").onclick=close;
   q("lens").onclick=()=>setView(!overview);
-  dialog.oncancel=e=>{e.preventDefault();close();};
+  dialog.oncancel=e=>{e.preventDefault();if(balance.open)balance.exit();else close();};
   q("pause").onclick=()=>{pause.click();step();};
   q("rate").onchange=e=>{
     if(e.target.value==="auto")return;
