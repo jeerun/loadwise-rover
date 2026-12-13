@@ -179,6 +179,23 @@ class SharedLauncher(unittest.TestCase):
             self.assertEqual(judge_shared_pages.restore(base, literal, spans), original)
             self.assertIn(f'data-size="{len(original)}"'.encode(), wrapper)
 
+    def test_standalone_freight_needs_no_map_even_if_they_share_a_library(self):
+        token = b"A" * 3000
+        base = b"<body>" + token + b"</body>"
+        original = b"<title>Loading</title>" + token + b"<p>PT1</p>"
+        path = "submission/Freight-Loading.html"
+        files = {judge_shared_pages.BASE: base, path: original}
+        names = judge_shared_pages.STANDALONE
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(judge_shared_pages, "REGISTERED", Path(tmp)):
+            judge_shared_pages.register_files(files, names=names)
+            with self.assertRaisesRegex(ValueError, "Refresh Freight-Loading"):
+                judge_shared_pages.compact_shared_pages({**files, path: original + b"!"}, names=names)
+            hashes = judge_shared_pages.compact_shared_pages(files, names=names)
+        self.assertEqual(hashes, {path: hashlib.sha256(original).hexdigest()})
+        self.assertIn(b'data-spans="[]"', files[path])
+        src = re.search(rb'data-src="([^"]+)"', files[path])[1].decode()
+        self.assertEqual(gzip.decompress(files["submission/" + src]), original)
+
     def test_no_secondary_views_need_no_script(self):
         files = {judge_shared_pages.BASE: b"map"}
         self.assertEqual(judge_shared_pages.compact_shared_pages(files), {})
