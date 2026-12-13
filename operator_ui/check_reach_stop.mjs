@@ -258,7 +258,11 @@ try{
     });
     assert.deepEqual(note.movie,[1920,1080,1780,16,"Could this truck tip over?"]);
     await hit("#close");
+    // The dialog's native close event runs in a later task. Wait for the
+    // listener to release media, then check both DOM removal and focus.
+    await locator("video").waitFor({state:"detached"});
     assert.equal(await locator("video").count(),0);
+    assert.equal(await page.evaluate(()=>document.activeElement?.id),"watch");
   }
   // Damage one bound payload in memory only. No overwritten files or sensor edits.
   const bad=await browser.newPage({offline:engine==="chromium"});

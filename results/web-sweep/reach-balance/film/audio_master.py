@@ -14,10 +14,11 @@ pilot=sys.argv[4]=="pilot" if len(sys.argv)>4 else False
 work.mkdir()
 ff=os.getenv("LW_FF","ffmpeg")
 fps=30
-end=1780
+end=2107 if sys.argv[4:]==["delivery"] else 1780
 mix=source/"rough.wav"
 captions=(source/"captions.srt").read_text(encoding="utf8").strip().split("\n\n")
 chapters=(source/"chapters.txt").read_text(encoding="utf8").strip().split("[CHAPTER]\n")
+assert f"END={end}\n" in chapters[-1]
 if pilot:
     # Skip only the relay footage still being rendered in the full edition.
     splice=1035

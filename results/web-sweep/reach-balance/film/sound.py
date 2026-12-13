@@ -12,8 +12,10 @@ import numpy as np
 root=Path(sys.argv[1])
 out=root/sys.argv[2]
 out.mkdir()
-voice=root/"speech2"
-plan=json.loads((root/"edit.json").read_bytes())
+relay=len(sys.argv)==4
+voice=root/(sys.argv[3] if relay else "speech2")
+directory=Path(__file__).resolve().parents[1]/"delivery" if relay else root
+plan=json.loads((directory/"edit.json").read_bytes())
 credits=json.loads((voice/"voice.json").read_bytes())
 rate=48000
 fps=plan["rate"]
@@ -76,7 +78,8 @@ for name,k in plan["starts"].items():
             cues.append((s,e,"\n".join(parts)))
 subtitles="\n\n".join(f"{j+1}\n{timecode(a)} --> {timecode(b)}\n{msg}" for j,(a,b,msg) in enumerate(cues))+"\n"
 (out/"captions.srt").write_text(subtitles,encoding="utf-8",newline="\n")
-meta=";FFMETADATA1\ntitle="+plan["name"]+"\ncomment=Frame-checked browser relay with recorded Gazebo and QNX trials. English synthetic narration and original sound design.\n"
+scope=plan["scope"] if relay else "Frame-checked browser relay with recorded Gazebo and QNX trials. English synthetic narration and original sound design."
+meta=";FFMETADATA1\ntitle="+plan["name"]+"\ncomment="+scope+"\n"
 for j,(frame,title) in enumerate(plan["chapters"]):
     stop=plan["chapters"][j+1][0] if j+1<len(plan["chapters"]) else end
     meta+=f"[CHAPTER]\nTIMEBASE=1/{fps}\nSTART={frame}\nEND={stop}\ntitle={title}\n"
@@ -143,42 +146,92 @@ def air(t,v):
     s=np.convolve(n,np.hanning(42)/13,"same")-np.convolve(n,np.hanning(82)/26,"same")
     stereo(fx,w,s*(np.sin(math.pi*x/x[-1])**2),v,-.17)
 # Original score. 120 beats per minute, with space around the paired stops.
-notes=[(38,[50,57,60,65]),(34,[46,53,57,62]),(41,[53,57,60,67]),(36,[48,55,62,64])]
-for i in range(15):
-    f,upper=notes[i%4]
-    level=.55 if 4<=i<6 else 1.
-    if i>=13:
-        f,upper=notes[0]
-    pad(4*i,upper,5.05,.0053*level)
-    if i==14:
-        pluck(56.5,77,.013,.27)
-        pluck(56.75,69,.013,-.31)
-        continue
-    for j in range(8):
-        k=4*i+j*.5
-        if k>=54.2 or 18.5<=k<21.5:
+def brake_score():
+    notes=[(38,[50,57,60,65]),(34,[46,53,57,62]),(41,[53,57,60,67]),(36,[48,55,62,64])]
+    for i in range(15):
+        f,upper=notes[i%4]
+        level=.55 if 4<=i<6 else 1.
+        if i>=13:
+            f,upper=notes[0]
+        pad(4*i,upper,5.05,.0053*level)
+        if i==14:
+            pluck(56.5,77,.013,.27)
+            pluck(56.75,69,.013,-.31)
             continue
-        if j in [0,1,3,4,6,7]:
-            bass(k,f+12*(j in (3,7)),(.046 if j%4==0 else .027)*level)
-        if j in [0,4,7]:
-            kick(k,.072*level if j!=7 else .035*level)
-        if i not in (0,1,4,5) and j in [1,3,5,7]:
-            snap(k+.25,.023*level,.4 if j<4 else -.4)
-        if j in (1,4,7):
-            pluck(k+.25,upper[{1:3,4:1,7:2}[j]]+12,.013*level,[-.26,.14,.32][j%3])
-for k in [0,185,428,758,1035,1346,1630]:
-    t=k/fps
-    kick(t,.098)
-    if t>0:air(t-.495,.033)
-for k in [34,341,560,927,1504,1563]:
-    soft_clack(k/fps,.059)
-for k in [927,1630]:
-    pluck(k/fps,69,.037,-.21)
-    pluck(k/fps+.115,76,.028,.26)
-servo(.27,1.32,.006,.1,False)
-servo(34.5,3.09,.008,-.11,True)
-servo(48.31,2.01,.006,.18,True)
-servo(50.34,1.82,.004,.21,False)
+        for j in range(8):
+            k=4*i+j*.5
+            if k>=54.2 or 18.5<=k<21.5:
+                continue
+            if j in [0,1,3,4,6,7]:
+                bass(k,f+12*(j in (3,7)),(.046 if j%4==0 else .027)*level)
+            if j in [0,4,7]:
+                kick(k,.072*level if j!=7 else .035*level)
+            if i not in (0,1,4,5) and j in [1,3,5,7]:
+                snap(k+.25,.023*level,.4 if j<4 else -.4)
+            if j in (1,4,7):
+                pluck(k+.25,upper[{1:3,4:1,7:2}[j]]+12,.013*level,[-.26,.14,.32][j%3])
+    for k in [0,185,428,758,1035,1346,1630]:
+        t=k/fps
+        kick(t,.098)
+        if t>0:air(t-.495,.033)
+    for k in [34,341,560,927,1504,1563]:
+        soft_clack(k/fps,.059)
+    for k in [927,1630]:
+        pluck(k/fps,69,.037,-.21)
+        pluck(k/fps+.115,76,.028,.26)
+    servo(.27,1.32,.006,.1,False)
+    servo(34.5,3.09,.008,-.11,True)
+    servo(48.31,2.01,.006,.18,True)
+    servo(50.34,1.82,.004,.21,False)
+
+
+def relay_score():
+    # Link the score to the change of custody. The operator hold is quiet.
+    # Foley is editorial. No microphone or drive signal is implied.
+    chords=[(33,[45,52,59,61]),(37,[49,56,61,64]),(30,[42,52,57,61]),(38,[50,57,61,64])]
+    for k in range(24):
+        start=3*k
+        root,tones=chords[(k//2)%4] if k<22 else chords[0]
+        level=.54 if 12<=k<15 else .76 if k<15 else 1.
+        pad(start,tones,4.25,.006*level)
+        for j in range(6):
+            t=start+.5*j
+            if t>=68.7 or 42.40<=t<44.:continue
+            if j in (0,2,5):
+                bass(t,root+(12 if j==2 else 0),.065*level)
+            if j in (0,3) and k>1:kick(t,.063*level)
+            if j in (0,1,3,4,5) and k>2:
+                snap(t+.24,.017*level,(-1)**j*.31)
+            if j in (1,4) or (k>14 and j==5):
+                pluck(t+.15,tones[(k+j)%3+1]+12,.016*level,.31 if j==1 else -.18)
+    for f in (0,246,735,954,1319,1713,2013):
+        kick(f/fps,.094)
+        if f>0:air(f/fps-.49,.025)
+    for f in (492,1112,2068):
+        soft_clack(f/fps,.072)
+    for f in (1319,2068):
+        pluck(f/fps,73,.034,-.3)
+        pluck(f/fps+.187,80,.024,.2)
+    for a,b,down in ((246,350,False),(492,501,False),(643,735,True),(1102,1117,True),(2052,2068,True)):
+        servo(a/fps,(b-a)/fps,.008,.17,down)
+    # Use actual exported travel to vary the register of the motor texture.
+    import gzip
+    source=Path(__file__).resolve().parents[1]/"delivery/delivery.json.gz"
+    rows=json.loads(gzip.decompress(source.read_bytes()))["frames"]
+    xy=np.array([f["cart"]["vehicle_xy_m"] for f in rows])
+    clocks=np.array([f["clock"] for f in rows])
+    speed=np.r_[0,np.linalg.norm(np.diff(xy,axis=0),axis=1)/np.diff(clocks)]
+    speed+=np.array([abs(f["feeder"]["speed_m_s"]) for f in rows])
+    motion=np.interp(np.arange(length)/rate*fps,np.arange(len(rows)),speed)
+    phase=np.cumsum((85.+motion*175.)*tau/rate)
+    hum=np.sin(phase)+.35*np.sin(2*phase+.28*np.sin(phase))+.15*np.sin(5.03*phase)
+    stereo(fx,slice(None),hum*np.sqrt(motion),.011,-.13)
+
+
+if relay:
+    relay_score()
+else:
+    brake_score()
 # Duck backing under speech, then let each scene change breathe.
 bins=(length+479)//480
 loud=np.sqrt(np.mean(np.pad(stems,(0,bins*480-length)).reshape(-1,480)**2,axis=1))

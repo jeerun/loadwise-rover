@@ -13,10 +13,14 @@ p = argparse.ArgumentParser()
 p.add_argument("model",type=Path)
 p.add_argument("script",type=Path)
 p.add_argument("output",type=Path)
+p.add_argument("--terms",type=Path,help="Optional extra words for the local English voice")
 a = p.parse_args()
 a.output.mkdir(exist_ok=False,parents=True)
 lex=a.output/"extra.txt"
 lex.write_text("millimeters m ˈ ɪ l ə m ˌ i ɾ ə ɹ z\nthat's ð ˈ æ t s\n",encoding="utf-8",newline="\n")
+if a.terms:
+    with lex.open("a",encoding="utf-8",newline="\n") as stream:
+        stream.write(a.terms.read_text(encoding="utf-8").strip()+"\n")
 model=a.model
 config=sherpa_onnx.OfflineTtsConfig(model=sherpa_onnx.OfflineTtsModelConfig(
     kokoro=sherpa_onnx.OfflineTtsKokoroModelConfig(

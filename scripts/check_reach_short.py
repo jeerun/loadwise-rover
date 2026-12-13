@@ -267,6 +267,18 @@ def main():
                   clock=sha(FILM / "frames.json"))
     for kind in MEDIA:
         media(read(FILM / f"{kind}.json"), kind, inputs, images, args.media)
+    player = read(FILM/"playback.json")
+    offline = read(PROOF/"stop/desktop.json")
+    require(player["html"] == offline["html"] and player["index"] == offline["index"]
+            and player["pass"] and player["rejected"] and not player["errors"] and not player["network"]
+            and player["inspected"] == 2267 and len(player["checks"]) == 61
+            and player["movie"] == [1920, 1080, LENGTH, 16, "Could this truck tip over?"],
+            "Different local movie, player or missing subtitles")
+    if args.media:
+        for kind in ("short", "phone"):
+            sidecar = (args.media/MEDIA[kind][0]).with_suffix(".srt")
+            require(sha(sidecar) == inputs["captions"], "Different English sidecar")
+        require(sha(args.media/"Open-Lift-Review.html") == player["html"], "Wrong local player")
     received = " and three private files" if args.media else ""
     print(f"PASS {LENGTH} cuts and holds, 780 ordered optical frames, three media receipts{received}")
 
