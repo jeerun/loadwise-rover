@@ -110,6 +110,7 @@ def validate(local_only=False):
             for picture in ("paired", "tires", "hold"):
                 require(panel["images"][picture]["sha256"] == sha(path/(picture+".jpg")), "Changed hosted screenshot")
         check_running(DEPLOY, manifest)
+        check_running(DEPLOY, manifest, host=PAGES)
     singles = 0
     for panel, origin, engine, size in tests:
         singles += verify_lens(panel, manifest, engine, size, origin, analysis, traces)

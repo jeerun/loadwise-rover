@@ -1,7 +1,8 @@
 """Mutate copies of the receipts. The original files and media stay unchanged."""
 import unittest
+from unittest.mock import patch
 
-from scripts.check_reach_pair_release import PAIR, check_pair, observations, read
+from scripts.check_reach_pair_release import DEPLOY, PAGES, PAIR, check_pair, check_running, observations, read
 
 
 class PairedStop(unittest.TestCase):
@@ -24,6 +25,12 @@ class PairedStop(unittest.TestCase):
     def test_crossed_trials(self):
         self.frame["states"].reverse()
         self.rejected()
+
+    def test_wrong_host_on_normal_clock(self):
+        original = read(DEPLOY/"running.json")
+        with patch("scripts.check_reach_balance_release.read", side_effect=[original, read(DEPLOY/"desktop/receipt.json")]):
+            with self.assertRaisesRegex(ValueError, "Running order"):
+                check_running(DEPLOY, original["manifest"], host=PAGES)
 
     def test_unmatched_time(self):
         self.frame["time"] += .02
