@@ -1,5 +1,7 @@
 # Next executable work
 
+Try [the published relay](https://loadwiserover.com/?relay=F-N2-L3-B5) on a physical phone. Ask a first-time operator to identify which vehicle owns the box during withdrawal, release PT1, confirm receipt and pick a different box. The [recorded visits](TEAM_ONBOARDING.md#verify-the-published-handoff) cover desktop browser engines and emulated touch.
+
 Before using the [rack-to-carrier job](DEMO.md#handoff-from-a-high-bay) for a physical handling claim, measure pallet registration and retention under braking, including an off-center placement. The nominal centered stack has 5 mm of end clearance. Record contacts, wheel loads, a missed transfer and an inhibited departure under a new run identity. Retain the existing pick and open-pad trials with their own scopes.
 
 Use [loadwiserover.com](https://loadwiserover.com/) for the judging link. The [verified closing QR](../results/web-sweep/one-map/mobile/scan-through.json) encodes that same root URL. Retain [Pages](https://jeerun.github.io/loadwise-rover/) as a backup for earlier cuts. After any new Pages release, [refresh and check the separate domain deployment](TEAM_ONBOARDING.md#publish-the-judge-domain) before distributing links.

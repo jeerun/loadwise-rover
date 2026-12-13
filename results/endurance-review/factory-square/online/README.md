@@ -102,6 +102,34 @@ the deployed commit checked out, `SITE=https://<owner>.github.io/loadwise-rover/
    `python -m scripts.check_public_release --require-current`, which passes once the newest release serves
    this checkout.
 
+## Rack to carrier
+
+[Pages deployed `08959294835c`](https://github.com/jeerun/loadwise-rover/actions/runs/49109494476).
+[Pages](releases/pages-2026-12-13-rack-carrier/pages-verification.json) and the
+[judge domain](../../../web-sweep/rack-carrier/production.json) each served the 400 files listed in
+manifest `299f306c520d`, plus the manifest itself and the correct landing page.
+The full stage is 299,113,012 bytes. [All five online visits](releases/pages-2026-12-13-rack-carrier/)
+are separate from the [walkthrough](../../../web-sweep/rack-carrier/walkthrough/browser-frames.json).
+
+[Start the relay](https://loadwiserover.com/?relay=F-N2-L3-B5) or inspect the
+[Chrome handoff](../../../web-sweep/rack-carrier/desktop/handoff.jpg),
+[WebKit release control](../../../web-sweep/rack-carrier/phone/release.jpg) and
+[route across the map](../../../web-sweep/rack-carrier/desktop/route.jpg).
+The two [desktop](../../../web-sweep/rack-carrier/desktop/check.json) and
+[touch](../../../web-sweep/rack-carrier/phone/check.json) visits recorded the same seven samples and
+the same delivery events. Their final wheel angles differ by about 7 × 10⁻¹⁵ rad. All phone sizes
+were desktop browser viewports.
+
+In [Chrome on the normal animation clock](../../../web-sweep/rack-carrier/running.json) we selected
+1× after launch. PT1 made no progress along the route before operator release. The load and
+both vehicles stayed still during a separate pause at 10.196 m. The
+[downloaded receipt](../../../web-sweep/rack-carrier/desktop/receipt.json) is byte-identical to
+Chrome's scripted delivery. Another [two orders](../../../web-sweep/rack-carrier/reorders/result.json)
+delivered 8.1 and 3.9 kg of stock. The second included 92.658 s for PT1 to return empty.
+[Reproduce the checks](../../../../docs/TEAM_ONBOARDING.md#verify-the-published-handoff).
+
+These are interactive browser results. The linked QNX turn study and the Isaac render have their own scopes.
+
 ## Five-robot shift results
 
 [Pages deployed `9db0d2b60adc`](https://github.com/jeerun/loadwise-rover/actions/runs/49086316738) on December 13.

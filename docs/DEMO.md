@@ -25,6 +25,8 @@ Start on a clear floor. Choose **Rack to carrier** on the map or [start at the t
 3. Press **Send PT1 to West**. Switch between **Whole map** and **Follow box**. F-RT stays in Shipping F. PT1 travels about 51 m, sets the stack on the receiving pad and backs out.
 4. **Save delivery record** before **Confirm receipt**. West can now accept another stack. Pick a different bay to see PT1 come back empty. The session resets on reload.
 
+[Handoff on the map](../results/web-sweep/rack-carrier/desktop/handoff.jpg) · [Ready to release on a narrow screen](../results/web-sweep/rack-carrier/phone/release.jpg) · [4K render at the same handoff](../results/web-sweep/rack-carrier/optics/handoff/F.jpg) · [Check the active times](../results/web-sweep/rack-carrier/desktop/receipt.json)
+
 **Why lower first? · QNX test** opens a separate recorded experiment on an open pad. At 1.50 s the controller withheld travel with the mast high. At 13.72 s it allowed 0.65 m/s. The speed sample at approval still reads zero. The handoff itself uses browser geometry and one browser clock. The operator pause has no preset length.
 
 ## Five-minute presenter script

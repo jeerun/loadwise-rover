@@ -1,0 +1,239 @@
+{
+  "mode": "Browser rack relay optics",
+  "notice": "Shipping F to West. Browser kinematics only. No controller, contact solution or physics validation.",
+  "base_revision": "e2c75ed5da3f80a965f418f4a797fdec11d6e687",
+  "source_inputs": {
+    "submission/Fleet-Orders.html": "3fea6e33ee935b7e621ead2a529721579b4c8be894b32832939ee2d499af6938",
+    "submission/relay-freight.js": "1c24b95ddcdb3b6c1938ab98d25c6ea5676e83162eedcd20cb46d2f52295d481",
+    "submission/relay-rollers.js": "024e57c77b57ce6a4def06f1d053dc9b2a32f1d03ceb76685570bf361ad0ec97",
+    "submission/factory-relay.js": "e5566f301e3acb9ee35778fa6e88b6e0fa10fa49b5aa15b8e8125ac7ca248cd5",
+    "results/endurance-review/pallet-rack/truck.js": "07700a6b2b0b7afd4bb3c052e8eef1e721e7d8008bb9356d6e2c66488687c4a5",
+    "sim/shipping_west_route.json": "def0fef0a5001631d5658fea4ef61f8ea0b52a6abf856be23a0952c04ede2e71",
+    "sim/factory_square.json": "3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803",
+    "sim/shipping_f_cartons.json": "6eb326ec3dba444ea5cd2e6386fb64eb1a15eed61bf7db0847f76d4e6e02d4fc",
+    "isaac_bridge/export_square_factory_stage.mjs": "b8916007bdf2052ae9b964a3a7af6cb84a85370f6116b16de4de8e59e2031bd0"
+  },
+  "pose": {
+    "ok": true,
+    "from": "F-N2-L3-B5",
+    "unit_id": "F-N2-L3-B5",
+    "contents": "Gear blanks",
+    "net_kg": 12,
+    "rack_kg": 16,
+    "transport_kg": 36,
+    "level": 3,
+    "height_m": 2.706,
+    "top_m": 0.86,
+    "carry_bottom_m": 0.12,
+    "travel_mast_m": 0.455,
+    "prep_s": 0,
+    "ready_s": 175.66728383620023,
+    "delivery_s": 280.6954214612581,
+    "route_m": 51.1574895193,
+    "route_id": "shipping-f-west-pt1-v1",
+    "base_kg": 20,
+    "deck_edge_margin_m": 0.0050000000000000044,
+    "ticket": "WEST-01",
+    "authority": "browser kinematics",
+    "phase": "setdown",
+    "elapsed_s": 275,
+    "eta_s": 5.695421461258093,
+    "owner": "PT1",
+    "cart": {
+      "phase": "retire",
+      "aligning_wheels": false,
+      "steer_rad": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "roll_rad": [
+        7.625000000000001,
+        7.625000000000001,
+        7.625000000000001,
+        7.625000000000001
+      ],
+      "vehicle_xy_m": [
+        48.76,
+        4.83
+      ],
+      "mast_m": 0.254,
+      "vehicle_heading_rad": 1.5707963267948966,
+      "cargo_center_xyz_m": [
+        27.6,
+        12.34,
+        0.495
+      ],
+      "cargo_yaw_rad": 3.141592653589793,
+      "picked": true,
+      "on_forks": false
+    },
+    "feeder": {
+      "x_m": 27.6,
+      "y_m": 11.99,
+      "yaw_rad": 1.5707963267948966,
+      "fork_top_m": 0.10143467212343603,
+      "speed_m_s": 0,
+      "station_m": 51.1574895193,
+      "carrying_id": "F-N2-L3-B5"
+    },
+    "board_xyz_m": [
+      27.6,
+      12.34,
+      0
+    ],
+    "board_yaw_rad": 0,
+    "seated": true,
+    "clear": true,
+    "released": true,
+    "events": [
+      {
+        "time_s": 0,
+        "event": "Reserve both vehicles"
+      },
+      {
+        "time_s": 65.40042786866012,
+        "event": "F-RT picks up the carton"
+      },
+      {
+        "time_s": 97.92757560575103,
+        "event": "Mast at travel height"
+      },
+      {
+        "time_s": 148.1396642936758,
+        "event": "Pallet seated on PT1"
+      },
+      {
+        "time_s": 156.0578461118576,
+        "event": "F-RT forks clear"
+      },
+      {
+        "time_s": 175.66728383620023,
+        "event": "Ready for release"
+      },
+      {
+        "time_s": 175.66728383620023,
+        "event": "Operator confirmed load and released PT1"
+      },
+      {
+        "time_s": 268.3252825723692,
+        "event": "PT1 arrives at West"
+      }
+    ]
+  },
+  "extractor_sha256": "1521e60f9e22e42d52e0784cd6351087894b306afd0b759d59ebded6dd1af332",
+  "export_sha256": "fd0456d97f7d61668ad4c430f65be84b4d475d08f7785f2a6c978b1d19a03ca5",
+  "page": "3fea6e33ee935b7e621ead2a529721579b4c8be894b32832939ee2d499af6938",
+  "gpu": "NVIDIA GeForce RTX 5080, 596.49, 16303 MiB",
+  "kit": "6.2.0-rc.14+release.52805.02189a84.gl",
+  "script_sha256": "d0b04dba842678cedca477c5a3e00a6bfdebc397d1fe420892a2cf97b6c049df",
+  "instances": 10895,
+  "triangles": 1006207,
+  "textures": {
+    "assets/factory-optics/concrete_floor_02_diff_1k.jpg": "6db84a6d87dc50508b9d134d6fbd2b7e876b8081a5f43a118a249ca18de73af5",
+    "assets/factory-optics/concrete_floor_02_nor_gl_1k.jpg": "fcda391b57a816d646ae15544688be53790478da5cd48dbe514b3c6901415e61",
+    "assets/factory-optics/machine_shop_01_1k.hdr": "0c4b0aef41f93bd9f3ab598e8ca87c46813b67505d49331d42c86fde0f8d6b63",
+    "assets/factory-optics/rover-finish-v1/brushed-normal.png": "97cf85305ffa6bf74b7e688f9e94842144b2a276b21b8ebab06525b6805d8953",
+    "assets/factory-optics/rover-finish-v1/brushed-roughness.png": "a9e6615d91d43d6869aa89e820eb1b98c26ae5e30f6512e0686d573e41d89010",
+    "assets/factory-optics/rover-finish-v1/powder-normal.png": "fe83bc901f377828b12e1813a37de9b9738999765b8f7c05eb40423b9671677d",
+    "assets/factory-optics/rover-finish-v1/powder-roughness.png": "4b8a0479acd5a96c21702758eddf2aa915f2a3e47be6f2c6c2148e67554d1178",
+    "assets/factory-optics/rover-finish-v1/rubber-normal.png": "065ce705c0102755aff2d8b51d4c1d3e52181e4bf5837fd35bd111185ace2f99",
+    "assets/factory-optics/rover-finish-v1/rubber-roughness.png": "851d1b5e29c085c30de8f73f72c04e49c0c52b26b81069c4614d14dc4409e9e2"
+  },
+  "machine_textures": {
+    "c2ffbba2a00791a5f356": "c2ffbba2a00791a5f356366df47a108eb2979f9f90375bb1343341097420bdd3",
+    "6ce520021a6eded16a3a": "6ce520021a6eded16a3a8ee259e61eb33930de21c4b877cacc6611ba368f5102",
+    "e281275ce058687c25b6": "e281275ce058687c25b6437bbeaec53a9317b2727fd567d75d77140b8780c1cd"
+  },
+  "grain": {
+    "fibre": {
+      "albedo_decoded_png_sha256": "ca246506aca0c8e8df55e8aae0278fd5b01ede49e94abc499559d9e974d28d16",
+      "roughness_sha256": "13475f2d9831f5238a5e4ca7d1b959e5bdf2e72f9934c2aa1ce545be3e17a93d",
+      "normal_sha256": "7f0c4cec6261e27a94a5e916fec74f3f1d83a31139a46c1967f3ed155b481aba"
+    },
+    "timber": {
+      "albedo_decoded_png_sha256": "823f08bbc22263c6c626187ee8a9403ae11608de0984c77705624d91aee53c52",
+      "roughness_sha256": "4c2dc8ba995893033f0d1fc96846aac370a8893a0e056efa9fc584e7b866b0e6",
+      "normal_sha256": "aa051aeb21fc438c1487512296e359cae0e78b9a115b4ca63252b34c3275e0f7"
+    }
+  },
+  "coats": {
+    "GuardianFinish_EnduranceFlank": {
+      "sha256": "1afcabde4b87a87595779b2cff06e91015e851cc2f522f1d71cc394c69f853ba",
+      "normal_scale": [
+        0.27,
+        0.27
+      ]
+    },
+    "GuardianFinish_EnduranceGraphite": {
+      "sha256": "1afcabde4b87a87595779b2cff06e91015e851cc2f522f1d71cc394c69f853ba",
+      "normal_scale": [
+        0.27,
+        0.27
+      ]
+    },
+    "GuardianFinish_EnduranceMachined": {
+      "sha256": "16b94f15814ea90dd4dcf5830f64ef16c995955f7f3953c22daf5bc40d57b991",
+      "normal_scale": [
+        0.27,
+        0.27
+      ]
+    },
+    "GuardianFinish_EnduranceRubber": {
+      "sha256": "1afcabde4b87a87595779b2cff06e91015e851cc2f522f1d71cc394c69f853ba",
+      "normal_scale": [
+        0.52,
+        0.52
+      ]
+    },
+    "GuardianFinish_EnduranceTitanium": {
+      "sha256": "16b94f15814ea90dd4dcf5830f64ef16c995955f7f3953c22daf5bc40d57b991",
+      "normal_scale": [
+        0.27,
+        0.27
+      ]
+    },
+    "GuardianFinish_CellBeadBlast": {
+      "sha256": "16b94f15814ea90dd4dcf5830f64ef16c995955f7f3953c22daf5bc40d57b991",
+      "normal_scale": [
+        0.27,
+        0.27
+      ]
+    },
+    "GuardianFinish_CellCastEnamel": {
+      "sha256": "1afcabde4b87a87595779b2cff06e91015e851cc2f522f1d71cc394c69f853ba",
+      "normal_scale": [
+        0.27,
+        0.27
+      ]
+    },
+    "GuardianFinish_CellCornerRubber": {
+      "sha256": "1afcabde4b87a87595779b2cff06e91015e851cc2f522f1d71cc394c69f853ba",
+      "normal_scale": [
+        0.52,
+        0.52
+      ]
+    },
+    "GuardianFinish_CellPressedGraphite": {
+      "sha256": "1afcabde4b87a87595779b2cff06e91015e851cc2f522f1d71cc394c69f853ba",
+      "normal_scale": [
+        0.27,
+        0.27
+      ]
+    },
+    "GuardianFinish_EnduranceTread": {
+      "sha256": "1afcabde4b87a87595779b2cff06e91015e851cc2f522f1d71cc394c69f853ba",
+      "normal_scale": [
+        0.52,
+        0.52
+      ]
+    }
+  },
+  "layout": {
+    "site_sha256": "3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803",
+    "agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "id": "west"
+  },
+  "optical_physics_steps": 0
+}
