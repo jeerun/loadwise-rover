@@ -302,13 +302,14 @@ return createRackCarrierRelay;
 
 def balance():
     from operator_ui import reach_balance
+    from operator_ui.paired_optics_build import checked_bundle
     model = reach_balance.spec()
     settings = {"rig": model, "historySet": reach_balance.recordings(model)}
     config = json.dumps(settings, separators=(",", ":"), allow_nan=False)
     return ("(() => {\n\"use strict\";\nconst {rig,historySet}=" + config + ";\n"
             "const css=document.createElement('style');css.textContent="
             + json.dumps(source("lens.css")) + ";document.head.append(css);\n"
-            + "\n".join(source(asset + ".js") for asset in ("balance", "recording", "bench", "lens"))
+            + checked_bundle(bundle="reach-lens").decode("utf-8")
             + "\nwindow.checkRackWithdrawal=screenWithdrawal.bind(null,rig);\n})();\n").encode()
 
 

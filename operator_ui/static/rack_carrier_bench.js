@@ -167,31 +167,52 @@ function reachBench({T,world},hud){
   soft.position.set(0,0,1);macro.add(sidelight,soft);
   const pad=$("macro-frame"), side=new T.Vector3();
   const viewport=new T.Vector4(), crop=new T.Vector4(),size=new T.Vector2();
-  let wheel,box=null;
-  function detail(row){
-    const rect=pad.getBoundingClientRect(), outer=hud.getBoundingClientRect();
-    if(!rect.width||!rect.height)return;
+  let wheel,box=null,pair=null;
+  function detail(row,frame=pad){
+    const rect=frame.getBoundingClientRect(),outer=hud.getBoundingClientRect();
     const w=rect.width,h=rect.height;
-    box=[(rect.left-outer.left)/outer.width,(outer.bottom-rect.bottom)/outer.height,w/outer.width,h/outer.height];
+    if(!w||!h)return null;
     const hub=links.get("wheel_rl");
     if(!wheel){wheel=hub.clone();macro.add(wheel);}
+    const scale=h/.046, top=.046*.76;
+    const R=rig.radius*scale, y=(top-row.gap/1000)*scale, floor=top*scale;
+    const delta=R-Math.sqrt(Math.max(0,R*R-w*w/4));
+    const path=(id,d)=>attr(frame.querySelector("[data-"+id+"]"),"d",d);
+    path("sphere","M0 "+(y-delta)+" A"+R+" "+R+" 0 0 0 "+w+" "+(y-delta));
+    path("floor","M0 "+floor+"H"+w+"V"+h+"H0Z");
+    path("measure","M"+(w/2)+" "+y+"V"+floor);
+    return {row,top,half:w/(2*scale),rect:[(rect.left-outer.left)/outer.width,
+      (outer.bottom-rect.bottom)/outer.height,w/outer.width,h/outer.height]};
+  }
+  function tire(renderer,{row,top,half,rect}){
     wheel.position.set(0,0,rig.radius+row.gap/1000);
-    wheel.quaternion.copy(hub.quaternion);
+    wheel.quaternion.copy(links.get("wheel_rl").quaternion);
     side.set(0,1,0).applyQuaternion(wheel.quaternion);
     side.z=0;side.normalize();
     // The lower 24 percent is below the floor datum.
-    const scale=h/.046, top=.046*.76, bottom=top-.046;
-    zoomLens.left=-w/(2*scale);zoomLens.right=-zoomLens.left;
-    zoomLens.top=top;zoomLens.bottom=bottom;
+    zoomLens.left=-half;zoomLens.right=half;
+    zoomLens.top=top;zoomLens.bottom=top-.046;
     zoomLens.position.copy(side).multiplyScalar(.46);
     zoomLens.lookAt(0,0,0);zoomLens.updateProjectionMatrix();
-    sidelight.position.copy(side).add(new T.Vector3(-.52,.25,-.43));
-    const R=rig.radius*scale, y=(top-row.gap/1000)*scale, floor=top*scale;
-    const delta=R-Math.sqrt(Math.max(0,R*R-w*w/4));
-    attr($("sphere"),"d","M0 "+(y-delta)+" A"+R+" "+R+" 0 0 0 "+w+" "+(y-delta));
-    attr($("floor"),"d","M0 "+floor+"H"+w+"V"+h+"H0Z");
-    attr($("measure"),"d","M"+(w/2)+" "+y+"V"+floor);
+    sidelight.position.set(-.52,.25,-.43).add(side);
+    const dims=rect.map((k,i)=>Math.round(k*(i%2?size.y:size.x)));
+    renderer.setScissor(...dims);renderer.setViewport(...dims);
+    renderer.render(macro,zoomLens);
   }
+  function recorded(turn,row){
+    for(const [i,name] of turn.order.entries())setPose(links.get(name),row.poses.rover[i]);
+    setPose(carton(rig.donor.id),row.poses.selected_carton[0]);
+    pallet.visible=true;setPose(pallet,row.poses.pallet[0]);
+    const base=links.get("base");
+    shadow.position.set(base.position.x,base.position.y,0);
+    shadow.rotation.z=new T.Euler().setFromQuaternion(base.quaternion,"ZYX").z;
+    centre.set(base.position.x,base.position.y,1.56);
+  }
+  function look(camera){
+    camera.position.copy(centre).add(eye);
+    camera.lookAt(centre);camera.updateProjectionMatrix();camera.updateMatrixWorld(true);
+  }
+  const right=lens.clone();
   let width,height,signature;
   function camera(w,h,view){
     width=w;height=h;
@@ -199,26 +220,43 @@ function reachBench({T,world},hud){
     $("loading").hidden=ok&&!view.message;
     $("loading").textContent=view.message||"Loading F-RT…";
     if(!ok||view.message||(!view.reading&&!view.row)){
-      hud.classList.add("noPose");stage.visible=false;signature=null;box=null;return lens;
+      hud.classList.add("noPose");stage.visible=false;signature=box=pair=null;return lens;
     }
     stage.visible=true;
     const {reading:q,row,turn,stock,angle}=view;
-    const next=[width,height,row?turn.key:stock.cargo_id,row?.seq,q?.stroke,q?.force,q?.ballast,q?.load,!!view.current,angle].join("/");
+    const next=[width,height,row?turn.key:stock.cargo_id,row?.seq,q?.stroke,q?.force,q?.ballast,
+      q?.load,!!view.current,angle,view.second?.key,view.tires].join("/");
     if(next===signature)return lens;
-    signature=next;box=null;
+    signature=next;box=pair=null;
     hud.classList.remove("noPose");
     hud.classList.toggle("benchRecorded",!!row);
     axes.visible=!row;
+    eye.set(row?3:-3.6,-9,2.5);
+    if(angle===1)eye.set(0,-10,.9);
+    if(angle===2)eye.set(5.7,-8,3.05);
+    if(view.second){
+      // One scale and orientation, fitted to the unobstructed area. Only
+      // translation follows each base. Never shift or rotate the recording.
+      const area=hud.getBoundingClientRect();
+      const free=hud.querySelector(".testSpace").getBoundingClientRect();
+      const scale=Math.min(w/2/2.82,(Math.max(1,free.height)/area.height*h)/3.84);
+      const mid=(free.top+free.height/2-area.top)/area.height*h;
+      pair=[turn,view.second].map((source,i)=>{
+        const sample=source.values[row.seq-1],cam=i?right:lens;
+        recorded(source,sample);
+        centre.x+=.26*Math.cos(shadow.rotation.z);
+        centre.y+=.26*Math.sin(shadow.rotation.z);
+        centre.z=1.64;
+        cam.right=w/4/scale;cam.left=-cam.right;cam.top=mid/scale;cam.bottom=cam.top-h/scale;
+        look(cam);
+        return {source,sample,cam,detail:detail(sample,$("tread-"+i))};
+      });
+      return lens;
+    }
     if(row){
       // Absolute Gazebo poses, including measured pitch, roll, wheel angles
       // and the two free bodies. The camera follows translation only.
-      for(const [i,name] of turn.order.entries())setPose(links.get(name),row.poses.rover[i]);
-      setPose(carton(rig.donor.id),row.poses.selected_carton[0]);
-      pallet.visible=true;setPose(pallet,row.poses.pallet[0]);
-      const base=links.get("base");
-      shadow.position.set(base.position.x,base.position.y,0);
-      shadow.rotation.z=new T.Euler().setFromQuaternion(base.quaternion,"ZYX").z;
-      centre.set(base.position.x,base.position.y,1.56);
+      recorded(turn,row);
     }else{
       for(const [name,mesh] of links){
         mesh.position.copy(rest.get(name));mesh.quaternion.identity();
@@ -241,11 +279,7 @@ function reachBench({T,world},hud){
     const compact=h<480||w<620, zoom=h<300?5.65:compact?5.08:4.62;
     const span=Math.max(zoom,3/(w/h)), half=span*w/h/2;
     lens.left=-half;lens.right=half;lens.top=span/2;lens.bottom=-span/2;
-    eye.set(row?3:-3.6,-9,2.5);
-    if(angle===1)eye.set(0,-10,.9);
-    if(angle===2)eye.set(5.7,-8,3.05);
-    lens.position.copy(centre).add(eye);
-    lens.lookAt(centre);lens.updateProjectionMatrix();lens.updateMatrixWorld(true);
+    look(lens);
     const project=(x,y,z)=>{
       pt.set(x,y,z).project(lens);
       return [(1+pt.x)*w/2,(1-pt.y)*h/2];
@@ -254,7 +288,7 @@ function reachBench({T,world},hud){
       const at=project(...links.get("wheel_rl").position.toArray());
       mark("wheel",at);
       put("gap-tag",at,h*.55,"Rear left · "+gapText(row.gap),"left");
-      detail(row);
+      box=detail(row);
     }else{
       const com=project(q.x,0,q.z), base=project(q.pressure,0,.004);
       const rear=project(rig.rear,0,0), front=project(rig.front,0,0);
@@ -274,14 +308,23 @@ function reachBench({T,world},hud){
     const previous=renderer.toneMappingExposure;
     try{
       renderer.toneMappingExposure=1.08;
-      renderer.render(stage,lens);
-      if(box){
+      if(!pair)renderer.render(stage,lens);
+      if(box||pair){
         renderer.getSize(size);renderer.getViewport(viewport);renderer.getScissor(crop);
         const test=renderer.getScissorTest();
-        const dims=box.map((k,i)=>Math.round(k*(i%2?size.y:size.x)));
         try{
-          renderer.setScissorTest(true);renderer.setScissor(...dims);renderer.setViewport(...dims);
-          renderer.render(macro,zoomLens);
+          renderer.setScissorTest(true);
+          if(box)tire(renderer,box);
+          if(pair){
+            const split=Math.floor(size.x/2);
+            for(const [i,p] of pair.entries()){
+              const dims=[i?split:0,0,i?size.x-split:split,size.y];
+              renderer.setScissor(...dims);renderer.setViewport(...dims);
+              recorded(p.source,p.sample);
+              renderer.render(stage,p.cam);
+              if(p.detail)tire(renderer,p.detail);
+            }
+          }
         }finally{
           renderer.setViewport(viewport);renderer.setScissor(crop);renderer.setScissorTest(test);
         }

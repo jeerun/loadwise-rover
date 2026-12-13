@@ -62,8 +62,8 @@
 #reachPanel .brakePlot [data-curve]{stroke:currentColor}
 #reachPanel .graphLegend{font-size:11px;color:var(--quiet)}
 #reachPanel .transport strong{min-width:68px;font:600 13px/1.2 ui-monospace,Consolas,monospace;text-align:center}
-#rackRelay #reachPanel [data-slow]{width:100%;font-size:13px;margin-top:6px;min-height:34px;background:#112530;border-color:#34535d;color:var(--mint)}
-#rackRelay #reachPanel [data-slow]:is(:hover,[aria-pressed=true]){border-color:var(--mint);background:#163c41}
+#rackRelay #reachPanel .stopLink{width:100%;font-size:13px;margin-top:6px;min-height:37px;background:#112530;border-color:#34535d;color:var(--mint)}
+#rackRelay #reachPanel .stopLink:is(:hover,[aria-pressed=true]){border-color:var(--mint);background:#163c41}
 #reachPanel .benchCommand{border-radius:6px;border-left:3px solid var(--mint);background:#07151e;color:#adeedd;padding:10px;font:12px/1.5 ui-monospace,monospace}
 #reachPanel .runSummary{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
 #reachPanel .runSummary strong{display:block;font-weight:600;margin-bottom:10px}
@@ -89,7 +89,8 @@
   padding:6px 9px;background:#10212bf2;border:1px solid #52636d;border-radius:4px;white-space:nowrap;font-variant-numeric:tabular-nums}
 #rackRelay .reachHUD div.modelInk [data-mass-tag],#rackRelay .reachHUD div.turnInk [data-gap-tag]{color:var(--mint);border-color:#78d5c1}
 #rackRelay .reachHUD div.modelInk [data-ballast-tag]{color:var(--hot);border-color:#d29256}
-#rackRelay .reachHUD:not(.benchRecorded) .turnInk,#rackRelay .benchRecorded .modelInk,#rackRelay .noPose :is(.reachLines,.modelInk,.turnInk){display:none}
+#rackRelay .reachHUD:not(.benchRecorded) .turnInk,#rackRelay .benchRecorded .modelInk,#rackRelay .noPose :is(.reachLines,.modelInk,.turnInk,.twinInk),
+#rackRelay .reachHUD.paired :is(.turnInk,.benchCaption){display:none}
 #rackRelay .benchCaption{position:absolute;left:20px;bottom:20px;display:grid;gap:3px;text-shadow:0 1px 2px #101b27}
 #rackRelay .benchCaption span{font-size:15px;font-weight:600}
 #rackRelay [data-loading]{position:absolute;inset:0;display:grid;place-items:center;background:#10202b;z-index:1;color:var(--mint)}
@@ -172,3 +173,77 @@
 #rackRelay .tireReadings td.above{background:#573c29;color:#ffbe79!important}
 #rackRelay .reachHUD .tireReadings{position:absolute;right:4%;bottom:15%;width:clamp(200px,25%,296px)}
 #rackRelay #reachPanel .tireReadings{margin-top:12px}
+
+/* A shared clock with independent, full-scale rear-left wheel insets. */
+#rackRelay #reachPanel .cases{gap:1px}
+#rackRelay #reachPanel .cases button{padding-inline:4px;min-height:38px}
+#reachPanel:not(.paired) :is(.benchPair,[data-low-dot],[data-low-curve],[data-brake-line]){display:none}
+#reachPanel [data-low-curve]{stroke:var(--mint)}
+#reachPanel [data-low-dot]{fill:var(--mint)}
+#reachPanel .benchPair{width:100%;border-spacing:0;margin-block:10px;line-height:1.3}
+#reachPanel .benchPair :is(td,th){border:0;text-align:right;font-size:13px;padding:5px 0;font-weight:580}
+#reachPanel .benchPair th:first-child{font-weight:480;text-align:left;color:var(--quiet)}
+#reachPanel .benchPair thead>*{box-shadow:inset 0 -1px var(--line)}
+#reachPanel .benchPair thead th:nth-child(2),#reachPanel .benchPair tbody tr:first-child td:nth-child(2){color:var(--hot)}
+#reachPanel .benchPair thead th:last-child,#reachPanel .benchPair tbody tr:first-child td:last-child{color:var(--mint)}
+#reachPanel.paired [data-observed]{font-size:12px}
+#rackRelay .twinInk{position:absolute;inset:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));font-variant-numeric:tabular-nums;container-type:size}
+#rackRelay .testHalf{display:grid;position:relative;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;
+  --case:var(--hot);padding:72px 0 15px;background:radial-gradient(ellipse at 50% 52%,transparent 45%,#07172273)}
+#rackRelay .testHalf+div{--case:var(--mint);border-left:1px solid #92b6c46b}
+#rackRelay .testName,#rackRelay .testContact>div:last-child{display:flex;align-items:center;justify-content:center;gap:10px}
+#rackRelay .testName{z-index:1;text-shadow:0 1px 4px #0c1822;white-space:nowrap}
+#rackRelay .testName strong{font-size:clamp(17px,2cqw,26px);letter-spacing:-.035em;color:var(--case)}
+#rackRelay .testName b{font:550 14px ui-monospace,Consolas,monospace;color:var(--ink)}
+#rackRelay .testContact{width:min(86%,26cqw,35cqh,314px);margin-inline:auto;overflow:hidden;
+  border-radius:8px;box-shadow:0 1px 12px #08141e5c;border:1px solid #628090}
+#rackRelay .testContact>div:first-child{position:relative;width:100%;aspect-ratio:2.5}
+#rackRelay .testContact svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-width:1.25}
+#rackRelay .testContact>div:last-child{background:#102431;color:#d6e8ea;padding:7px 8px;font-size:13px}
+#rackRelay .testContact b{color:var(--case);font:650 15px ui-monospace,Consolas,monospace}
+#rackRelay .tireZoom .testContact{position:absolute;margin:auto;inset:52px 0 0;width:min(90%,76cqh);height:fit-content;
+  box-shadow:0 0 0 200vmax #08151fee}
+#rackRelay .tireZoom .testContact>div:first-child{aspect-ratio:1.28}
+#rackRelay .tireZoom .testContact [data-measure]{stroke-width:2.5}
+#rackRelay .balanceTools [data-watch]{background:var(--hot);border-color:var(--hot);color:#122029;
+  display:flex;align-items:center;justify-content:center;gap:6px;margin-inline:auto;font-variant-numeric:tabular-nums}
+#rackRelay [data-watch] svg{fill:currentColor}
+#rackRelay [data-watch][aria-pressed=false] path+path,#rackRelay [data-watch][aria-pressed=true] path:first-child{display:none}
+#rackRelay [data-watch][aria-pressed=true]{background:var(--mint);border-color:var(--mint)}
+#rackRelay .paired [data-tires]{color:var(--mint)}
+#rackRelay .paired [data-tires][aria-pressed=true]{color:#102431;background:var(--mint)}
+@container (height < 580px) or (width < 654px){
+  #rackRelay .testHalf{padding:48px 0 8px}
+  #rackRelay .testName{gap:6px}
+  #rackRelay .testName strong{font-size:15px}
+  #rackRelay .testName b{font-size:12px}
+  #rackRelay .testContact>div:last-child{padding:4px;gap:6px;font-size:11px}
+  #rackRelay .testContact b{font-size:12px}
+  #rackRelay .testContact{width:min(93%,196px)}
+  #rackRelay .tireZoom .testContact{width:min(92%,55cqh)}
+}
+@container (height < 465px) or (width < 350px){
+  #rackRelay .testContact>div:first-child{display:none}
+  #rackRelay .tireZoom .testContact>div:first-child{display:block}
+  #rackRelay .testContact{width:92%;border-radius:5px}
+  #rackRelay .testName strong{font-size:14px}
+}
+@media(max-width:850px),(max-height:535px){
+  #rackRelay .balanceTools{inset:8px 10px auto}
+  #rackRelay .paired [data-kind]{display:none}
+  #reachPanel.paired [data-observer]{margin-top:10px}
+  #reachPanel.paired .graphLegend{font-size:10px}
+  #rackRelay #reachPanel .cases button{font-size:12px}
+  #reachPanel.paired .basis{margin:4px 0 8px}
+}
+@media(max-width:560px){
+  #rackRelay .paired .balanceTools{inset:8px 6px auto;gap:4px}
+  #rackRelay .paired .balanceTools button{padding-inline:6px}
+  #rackRelay .paired [data-watch]{min-width:60px;flex:1}
+}
+@media(max-width:375px){
+  #rackRelay .paired [data-watch] span{display:none}
+}
+@media(max-width:560px) and (min-width:376px){
+  #rackRelay .paired [data-watch]{gap:4px}
+}
