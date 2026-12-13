@@ -18,9 +18,13 @@ For the optional browser regression, use the existing Playwright installation or
 node operator_ui/check_shift_view.mjs chromium URL build/check-shift/chromium
 node operator_ui/check_shift_view.mjs webkit URL build/check-shift/webkit 390x844 844x390 667x375 320x640 1280x720
 node operator_ui/check_shift_view.mjs firefox URL build/check-shift/firefox 1280x720 844x390 1440x900
+node operator_ui/check_shift_view.mjs chromium URL build/check-shift/turn-chrome --rotate
+node operator_ui/check_shift_view.mjs webkit URL build/check-shift/turn-webkit --rotate
 ```
 
 The checker compares all five orders with the film rehearsal, checks the 21 controls and samples painted pixels after resize. It switches between plan and orbit, opens every lens at 8 simulation seconds, compares pose and clock with its preview and returns to the same shift. These are desktop browser tests. Repeat the QR scan and rotate a physical phone before a live presentation.
+
+`--rotate` starts at 390 × 844 and rotates to 844 × 390 while the camera is open. It advances the fleet clock at the film’s 25 fps. A tap follows the last unaffected frame. The first braking sample appears at 14.68 s, the hold lasts from 15.84 to 18.76 s and the first resumed sample is at 18.80 s. The check measures both trucks, taps Resume on the map and verifies the five orders survived the resize.
 
 The [Chrome](../results/web-sweep/one-map/mobile/chromium.json), [WebKit](../results/web-sweep/one-map/mobile/webkit.json) and [Firefox](../results/web-sweep/one-map/mobile/firefox.json) reports retain the manifest and screenshot hashes. The checked-in sample pictures use the browser name as a prefix. The mobile layout followed the film shoot. Use `operator_ui/factory_environment_source.mjs` for earlier paired-camera receipts. Three exact recording hashes select [the original environment build](../results/endurance-review/twin-mobile-pick/factory-environment/source-6c4db542/) from `6c4db542`. New captures use the current signed build.
 
@@ -31,6 +35,8 @@ The original environment film and paired entry use the [bundle from 6c4db542](..
 Use the 1080p master in the team handoff. The [last frame](../results/web-sweep/one-map/TryIt.jpg), main [QR artwork](../results/web-sweep/one-map/LoadWise-Rover.svg) and [English subtitles](../results/web-sweep/one-map/LoadWise-One-Map.srt) all point to [loadwiserover.com](https://loadwiserover.com/). The Tour code starts a guided visit. Keep the movie outside Git. In a new private kit manifest, `upload_master` identifies that separate film, its verified QR and captions. The older `recommended_film` entry carries the offline study for historical playback.
 
 Run `python -m scripts.check_one_map --movie PATH_TO_MASTER` with Python 3.11 or later. It verifies the 1080p file hash and compares the saved QR scans, captions, recorded QNX route decisions and five browser jobs. Omitting `--movie` checks only the repository records. The 720p review copy and previous cuts must fail the upload check. In the extracted handoff, `python Verification/verify.py` also checks the camera samples, shift outcomes and file digests. Scan the final 12 seconds again after YouTube transcodes the upload.
+
+Run `python -m unittest scripts.test_check_one_map` to exercise the handoff checks, including a wrong movie, a changed QR destination, an incomplete route replay and a missing camera. The [original capture](../results/web-sweep/one-map/production.json) and the [subsequent mobile release](../results/web-sweep/one-map/mobile/production.json) have distinct manifests. The checker compares the five jobs, route IDs, sample digest, placement events and final state across them. The [scan record](../results/web-sweep/one-map/mobile/scan-through.json) includes the HTTPS responses reached from the final card.
 
 The [recorded domain session](../results/web-sweep/one-map/domain-session.json) used mouse input with a controlled simulation clock. Its `match` entry identifies the 588 comparison samples in the private handoff's `Verification/floor-trace.json`. The rehearsal compared all five vehicles at every sample and followed the four unload confirmations through to the Scout's arrival. It did not record a second sequence of images. Recheck the public route preview on a new release before presenting.
 

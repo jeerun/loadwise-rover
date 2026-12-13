@@ -1,5 +1,5 @@
 // Optional pre-release test. The site itself does not ship Playwright.
-// node operator_ui/check_shift_view.mjs chromium|webkit|firefox URL OUTPUT [WIDTHxHEIGHT ...]
+// node operator_ui/check_shift_view.mjs chromium|webkit|firefox URL OUTPUT [WIDTHxHEIGHT ...] or OUTPUT --rotate
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {mkdir,readFile,writeFile} from "node:fs/promises";
@@ -11,7 +11,14 @@ const [engine,root,dir,...screens]=process.argv.slice(2);
 const runner=createRequire(import.meta.url)("playwright")[engine];
 assert.ok(runner && dir && root.endsWith("/"),"Pass a browser, the site root with its trailing slash, and an output directory");
 const digest=bytes=>createHash("sha256").update(bytes).digest("hex");
-const recorded=JSON.parse(await readFile(new URL("../results/web-sweep/one-map/domain-session.json",import.meta.url)));
+const film=name=>readFile(new URL("../results/web-sweep/one-map/"+name+".json",import.meta.url),"utf8").then(JSON.parse);
+const recorded=await film("domain-session");
+const rotate=screens.length===1 && screens[0]==="--rotate";
+if(rotate){
+  assert.ok(["chromium","webkit"].includes(engine),"Rotation requires touch emulation");
+  screens[0]="390x844";
+}
+const session=await film("operator-session"), edit=await film("film-edit");
 const ids=recorded.orders.map(row=>row[0]);
 const manifest=async()=>{
   const r=await fetch(new URL("manifest.json",root),{cache:"no-store"});
@@ -66,6 +73,64 @@ function verifyTargets(list,width,height) {
   }
 }
 
+// With --rotate, test the same button sequence as the film on a resizing touch viewport.
+async function followStop({page,state,advance,sample,click,waitMap,frame,initial}) {
+  const stop=session.operator_stop, step=1/edit.fps;
+  const size=async(width,height)=>{
+    await page.setViewportSize({width,height});
+    await page.waitForFunction(([w,h])=>innerWidth===w&&innerHeight===h,[width,height]);
+    await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
+  };
+  const mounted=async()=>{
+    const cam=await sample("#fleetCameraPicture","forklift"), s=await state();
+    const truck=s.vehicles.find(v=>v.id===cam.vehicle);
+    assert.deepEqual(cam.xy_m,truck.xy);
+    assert.deepEqual(s.history.map(h=>[h.order,h.vehicle,h.to]),initial.history.map(h=>[h.order,h.vehicle,h.to]));
+    const clear=await page.locator("#fleetCameraTruckStop").evaluate(el=>{
+      const r=el.getBoundingClientRect();
+      return r.height>=44 && el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+    });
+    assert.ok(clear,"The stop control is obscured after rotating the camera");
+    return {
+      phase:truck.operator_stop?.phase??null,state:truck.state,time:s.time_s,
+      xy:truck.xy,peer:s.vehicles.find(v=>v.id==="forklift-2").xy
+    };
+  };
+  await click('[data-camera-preview="forklift"]');
+  await mounted();
+  await size(844,390);
+  // A command's timestamp is its first affected frame. Tap after displaying the previous frame.
+  await advance(stop.request_s-step);
+  await mounted();
+  await click("#fleetCameraTruckStop");
+  await advance(stop.request_s);
+  const braking=await mounted();
+  assert.equal(braking.phase,"braking");
+  await advance(stop.held_from_s);
+  const held=await mounted();
+  assert.equal(held.state,"Stopped");
+  assert.equal(held.phase,"held");
+  await frame("stopped","#fleetCameraPicture");
+  await size(390,844);
+  assert.deepEqual(await mounted(),held);
+  await advance(stop.held_through_s);
+  const later=await mounted();
+  assert.equal(later.phase,"held");
+  assert.deepEqual(later.xy,held.xy);
+  const peerTravel=Math.hypot(...later.peer.map((x,i)=>x-held.peer[i]));
+  assert.ok(Math.abs(peerTravel-stop.travel_m["forklift-2"])<recorded.match.xy_tolerance_m);
+  await click("#fleetCameraBack");
+  await waitMap();
+  await frame("held","#world");
+  await click("#fleetMapTruckStop");
+  await advance(stop.resume_s);
+  const resumed=(await state()).vehicles.find(v=>v.id==="forklift");
+  assert.equal(resumed.state,"Moving");
+  assert.notDeepEqual(resumed.xy,held.xy);
+  await waitMap();
+  return {braking,held,later,peerTravel,resumed:resumed.xy};
+}
+
 async function exercise(browser,width,height) {
   const size=width+"x"+height;
   const touch=width<1080 && engine!=="firefox";
@@ -76,7 +141,14 @@ async function exercise(browser,width,height) {
   const click=s=>touch?page.locator(s).tap():page.locator(s).click();
   const state=()=>page.evaluate(()=>squareFleetInspection());
   const advance=async t=>{
-    await page.evaluate(time=>{window.opticsClock.target=1000+time*1000},t);
+    await page.evaluate(async ({time,step})=>{
+      const clock=window.opticsClock,end=1000+Math.round(time*1000);
+      if(!step){clock.target=end;return;}
+      while(clock.stamp<end){
+        clock.target=Math.min(end,clock.stamp+step);
+        do {await new Promise(resolve=>requestAnimationFrame(resolve))} while(clock.stamp!==clock.target);
+      }
+    },{time:t,step:rotate?1000/edit.fps:0});
     await page.waitForFunction(time=>Math.abs(squareFleetInspection().time_s-time)<1e-6,t);
   };
   const run={width,height,touch,pictures:{},views:[]};
@@ -144,6 +216,7 @@ async function exercise(browser,width,height) {
   const final=await state();
   for (const k of ["time_s","history","vehicles","station_inventory"])assert.deepEqual(final[k],initial[k],k);
   await frame("return","#world");
+  if(rotate)run.rotation=await followStop({page,state,advance,sample,click,waitMap,frame,initial});
   await click("#mapSizeToggle");
   await page.locator(".mapExpanded").waitFor({state:"detached"});
   assert.equal((await state()).history.length,5);

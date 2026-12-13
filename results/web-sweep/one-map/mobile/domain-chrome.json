@@ -1,0 +1,349 @@
+{
+  "browser": "chromium",
+  "views": [
+    {
+      "width": 390,
+      "height": 844,
+      "touch": true,
+      "pictures": {
+        "390x844-floor": {
+          "width": 390,
+          "height": 488.453125,
+          "count": 2662,
+          "light": 786,
+          "jpg_sha256": "bb2f95e1034212a980efab68e39d905e62a0b1af40394d2ff2c314d8064d8c64"
+        },
+        "390x844-forklift": {
+          "width": 390,
+          "height": 486.53125,
+          "count": 3795,
+          "light": 2258,
+          "jpg_sha256": "b13d3c792dbd6ffd36bd17ebe8837cc18cfc441ad3e63b1cc0e663c73a1ed6bf"
+        },
+        "390x844-return": {
+          "width": 390,
+          "height": 488.453125,
+          "count": 2662,
+          "light": 794,
+          "jpg_sha256": "7475293d91f85d7419645e2a1bd170a01c9e0b46131e6092d408a69bf3b48111"
+        }
+      },
+      "views": [
+        {
+          "id": "forklift",
+          "box": {
+            "x": 0,
+            "y": 97.796875,
+            "width": 390,
+            "height": 486.53125
+          },
+          "time": 7.999999999999988,
+          "eye": [
+            49.5,
+            12.865603448275877,
+            0.916
+          ]
+        },
+        {
+          "id": "forklift-2",
+          "box": {
+            "x": 0,
+            "y": 97.796875,
+            "width": 390,
+            "height": 486.53125
+          },
+          "time": 7.999999999999988,
+          "eye": [
+            36.88516721088266,
+            13.709922768535112,
+            0.916
+          ]
+        },
+        {
+          "id": "carrier",
+          "box": {
+            "x": 0,
+            "y": 97.796875,
+            "width": 390,
+            "height": 486.53125
+          },
+          "time": 7.999999999999988,
+          "eye": [
+            40.1308,
+            1.516,
+            0.152
+          ]
+        },
+        {
+          "id": "carrier-2",
+          "box": {
+            "x": 0,
+            "y": 97.796875,
+            "width": 390,
+            "height": 486.53125
+          },
+          "time": 7.999999999999988,
+          "eye": [
+            42.1308,
+            16.136,
+            0.152
+          ]
+        },
+        {
+          "id": "scout",
+          "box": {
+            "x": 0,
+            "y": 97.796875,
+            "width": 390,
+            "height": 486.53125
+          },
+          "time": 7.999999999999988,
+          "eye": [
+            27.55,
+            16.12,
+            0.498
+          ]
+        }
+      ],
+      "orders": [
+        [
+          "forklift",
+          "shipping",
+          99,
+          "ADMIT",
+          "RECORDED_QNX",
+          "square-dispatch-4f26b7cb870805aa"
+        ],
+        [
+          "forklift-2",
+          "packing",
+          65,
+          "ADMIT",
+          "RECORDED_QNX",
+          "square-dispatch-4f26b7cb870805aa"
+        ],
+        [
+          "carrier",
+          "conveyor",
+          43,
+          "ADMIT",
+          "RECORDED_QNX",
+          "square-dispatch-4f26b7cb870805aa"
+        ],
+        [
+          "carrier-2",
+          "storage",
+          11,
+          "ADMIT",
+          "RECORDED_QNX",
+          "square-dispatch-4f26b7cb870805aa"
+        ],
+        [
+          "scout",
+          "dispatch",
+          147,
+          "ADMIT",
+          "RECORDED_QNX",
+          "square-dispatch-4f26b7cb870805aa"
+        ]
+      ],
+      "targets": [
+        "packingFloorPin",
+        "carrier",
+        "forklift",
+        "scout",
+        "forklift-2",
+        "carrier-2",
+        "storage",
+        "conveyor",
+        "service",
+        "packing",
+        "dispatch",
+        "shipping",
+        "rackFloorPin",
+        "railPin",
+        "fleetMapTruckStop",
+        "fleetCameraBrowse",
+        "cam-scout",
+        "cam-carrier",
+        "cam-carrier-2",
+        "cam-forklift",
+        "cam-forklift-2"
+      ]
+    },
+    {
+      "width": 667,
+      "height": 375,
+      "touch": true,
+      "pictures": {
+        "667x375-floor": {
+          "width": 466.90625,
+          "height": 216,
+          "count": 1237,
+          "light": 337,
+          "jpg_sha256": "76431b7a2748fe799b12298a14348d8464dbc76b6d576d7d91480b806910e111"
+        },
+        "667x375-forklift": {
+          "width": 460.234375,
+          "height": 251.515625,
+          "count": 2275,
+          "light": 1434,
+          "jpg_sha256": "65f9dc60280f9ca16e30787adbeb1e92471dad1118d0480c57cad3a622441506"
+        },
+        "667x375-return": {
+          "width": 466.90625,
+          "height": 216,
+          "count": 1242,
+          "light": 340,
+          "jpg_sha256": "73b3fdbb417741aacc604140c6eb8a505d48457976ba441b9342cebf18239e17"
+        }
+      },
+      "views": [
+        {
+          "id": "forklift",
+          "box": {
+            "x": 0,
+            "y": 61,
+            "width": 460.234375,
+            "height": 251.515625
+          },
+          "time": 7.999999999999988,
+          "eye": [
+            49.5,
+            12.865603448275877,
+            0.916
+          ]
+        },
+        {
+          "id": "forklift-2",
+          "box": {
+            "x": 0,
+            "y": 61,
+            "width": 460.234375,
+            "height": 251.515625
+          },
+          "time": 7.999999999999988,
+          "eye": [
+            36.88516721088266,
+            13.709922768535112,
+            0.916
+          ]
+        },
+        {
+          "id": "carrier",
+          "box": {
+            "x": 0,
+            "y": 61,
+            "width": 460.234375,
+            "height": 251.515625
+          },
+          "time": 7.999999999999988,
+          "eye": [
+            40.1308,
+            1.516,
+            0.152
+          ]
+        },
+        {
+          "id": "carrier-2",
+          "box": {
+            "x": 0,
+            "y": 61,
+            "width": 460.234375,
+            "height": 251.515625
+          },
+          "time": 7.999999999999988,
+          "eye": [
+            42.1308,
+            16.136,
+            0.152
+          ]
+        },
+        {
+          "id": "scout",
+          "box": {
+            "x": 0,
+            "y": 61,
+            "width": 460.234375,
+            "height": 251.515625
+          },
+          "time": 7.999999999999988,
+          "eye": [
+            27.55,
+            16.12,
+            0.498
+          ]
+        }
+      ],
+      "orders": [
+        [
+          "forklift",
+          "shipping",
+          99,
+          "ADMIT",
+          "RECORDED_QNX",
+          "square-dispatch-4f26b7cb870805aa"
+        ],
+        [
+          "forklift-2",
+          "packing",
+          65,
+          "ADMIT",
+          "RECORDED_QNX",
+          "square-dispatch-4f26b7cb870805aa"
+        ],
+        [
+          "carrier",
+          "conveyor",
+          43,
+          "ADMIT",
+          "RECORDED_QNX",
+          "square-dispatch-4f26b7cb870805aa"
+        ],
+        [
+          "carrier-2",
+          "storage",
+          11,
+          "ADMIT",
+          "RECORDED_QNX",
+          "square-dispatch-4f26b7cb870805aa"
+        ],
+        [
+          "scout",
+          "dispatch",
+          147,
+          "ADMIT",
+          "RECORDED_QNX",
+          "square-dispatch-4f26b7cb870805aa"
+        ]
+      ],
+      "targets": [
+        "packingFloorPin",
+        "carrier",
+        "forklift",
+        "scout",
+        "forklift-2",
+        "carrier-2",
+        "storage",
+        "conveyor",
+        "service",
+        "packing",
+        "dispatch",
+        "shipping",
+        "rackFloorPin",
+        "railPin",
+        "fleetMapTruckStop",
+        "fleetCameraBrowse",
+        "cam-scout",
+        "cam-carrier",
+        "cam-carrier-2",
+        "cam-forklift",
+        "cam-forklift-2"
+      ]
+    }
+  ],
+  "errors": [],
+  "writes": [],
+  "manifest_sha256": "0b414c6243c710419d9cf4ec11ef39ea3e0a9e5ca5229bd92f61b438428a0b5c",
+  "version": "158.0.8127.108"
+}
