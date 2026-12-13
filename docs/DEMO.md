@@ -29,6 +29,8 @@ Start on a clear floor. Choose **Rack to carrier** on the map or [start at the t
 
 ### Can a tall truck tip?
 
+Try [Pallet shift](https://loadwiserover.com/?relay=F-N2-L3-B5&view=compare&metric=pallet). At 5.56 s the lower truck has the larger displacement on the forks. Switch to **Rear-left gap** at the same instant, then select **Peak gap**. At 5.78 s the raised truck has the larger clearance. **Carton shift** measures the box on its pallet. **Body roll** displays the magnitude of the truck's side tilt. Each peak refers only to the displayed 1.50–7.00 s window. [Check the numbers](../results/web-sweep/reach-balance/channels/)
+
 [Open both recorded stops on the map](https://loadwiserover.com/?relay=F-N2-L3-B5&view=compare) or use **Rack to carrier → Balance → Compare two recorded stops**. Select **Rear tires**, then press **▶ 0.1×**. The white line marks the gap between the collision profile and floor. The equal-scale close-ups follow the measured wheel positions. In the raised run the gap reaches 2.306 mm at 5.78 s. The lowered run reads 0.000 mm at that same instant. Its own 0.031 mm peak occurred earlier at 5.54 s. Both stopped upright.
 
 **Jump to brake request** moves both to 5.50 s. Each arrow-key step on the slider advances or rewinds 20 ms. On a phone the slow-play button stays above the vehicle. **Whole trucks** restores both vehicles. **QNX** opens the separate native trial at its first request. The direct comparison itself uses two host-controlled runs. [Measurements and controls](../results/web-sweep/reach-balance/paired/)

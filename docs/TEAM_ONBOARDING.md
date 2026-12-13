@@ -27,6 +27,8 @@ node operator_ui/check_rack_carrier_desk.mjs webkit http://127.0.0.1:8215/ build
 
 ## Verify reach truck balance
 
+The [measurement selector](../results/web-sweep/reach-balance/channels/) checks both independent trajectories. The browser reader uses inverse rotations to express the load in its support frame. The test reads the original poses, projects the change on the local axes and checks all 276 graph points per curve. Keep the signed [first paired release](../results/web-sweep/reach-balance/paired/) intact. Current checks also use the `channels/` records. Reproduce the viewport checks below after rebuilding.
+
 After a change to the map inspector, check both galleries against the staged directory **before merging**. The driver edition includes the relay attachment in its identity even when its opening photograph looks the same.
 
 ```sh

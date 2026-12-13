@@ -123,7 +123,17 @@ window.installReachLens=function({dialog,scene,pause,getStock,getJob,refresh}){
           <button type="button" data-study="native-high">QNX</button>
         </div>
         <div data-observer>
-          <div class="benchCaptionRow"><strong data-metric></strong><output data-observed></output></div>
+          <div class="benchCaptionRow">
+            <strong data-metric></strong>
+            <select data-trace aria-label="Compare measurements">
+              <option value="gap">Rear-left gap</option><option value="pallet">Pallet shift</option>
+              <option value="box">Carton shift</option><option value="roll">Body roll</option>
+            </select>
+            <div class="traceValues">
+              <span>Raised <b data-value-0></b></span><span>Low <b data-value-1></b></span>
+            </div>
+            <output data-observed></output>
+          </div>
           <svg viewBox="0 0 300 94" class="brakePlot" aria-hidden="true">
             <path d="M4 8H296M4 48H296M4 88H296" stroke="#2b4350" />
             <path data-ref-line stroke="#c6d1db" stroke-dasharray="3 4"/>
@@ -167,6 +177,7 @@ window.installReachLens=function({dialog,scene,pause,getStock,getJob,refresh}){
           <p>The truck stopped upright in all three runs. With the forks raised, the gap exceeded ${historySet.threshold} mm at ${high.count} samples. It did not last the ${historySet.sustained*1000} ms required to count as sustained lift.</p>
         </div>
         <details class="balanceSources"><summary>Evidence and limitations</summary>
+          <p>In Compare, change the chart to track the pallet on the forks, the carton on its pallet or the magnitude of body roll. Each shift is horizontal in the rotating frame underneath, relative to the first turn request at 1.50 s. Peak in view checks both traces in the displayed interval. A small wheel gap can coincide with a larger pallet shift.</p>
           <p>Raised and Lowered are host-controlled comparisons. During the ${historySet.yaw.join("–")}° left turn, the two inside tires carried ${high.inside.toFixed(1)} N on average when raised and ${low.inside.toFixed(1)} N when lowered. Tire gap is wheel center height minus collision radius. The ${fine.step*1000} ms raised repeat peaked at ${fine.peak.toFixed(2)} mm.</p>
           <p>The QNX 8 guest issued setpoints in a separate run. Gazebo measured motion. The replay uses the original truck, pallet and carton poses. In the wheel close-up the teal arc traces the collision sphere, not the tread mesh. Slight negative gaps indicate solver penetration. A gap alone does not show a rollover.</p>
           <p>In the separate straight rack pickup, all four contact flags were present in ${rig.donor.maskCount}/${rig.donor.samples} withdrawal observations (${rig.donor.memory*1000} ms memory). Those flags do not measure individual wheel loads.</p>
@@ -198,6 +209,29 @@ window.installReachLens=function({dialog,scene,pause,getStock,getJob,refresh}){
   let bench=null,job=null,mode="",setting="",resume=false,chosenRun="",pending=null,marked=false;
   let playing=false,started=0,origin=0,rate=1,until=0;
   const frame=$("scrub"),force=$("brake"),ballast=$("ballast");
+  const measure=$("trace");
+  const names={gap:"Rear-left gap",pallet:"Pallet on forks",box:"Carton on pallet",roll:"Body roll"};
+  const notes={
+    gap:"Both runs ended upright. The raised truck briefly lifted a rear wheel. Change the graph to see what moved on the forks.",
+    pallet:"The pallet moved further on the low truck. Shift is measured on the forks from 1.50 s. Neither truck tipped.",
+    box:"The carton and pallet moved independently. This is the carton’s shift on its pallet since 1.50 s.",
+    roll:"Absolute side tilt of the truck. Peak tilt and peak tire gap occur at different times. Both trucks stopped upright."
+  };
+  const reading=(value,key)=>key==="roll"?value.toFixed(3)+"°":gapText(value);
+  // Keep the channel, both readings and the cursor time together when
+  // jumping on a short screen. Do not chase the scrubber during playback.
+  function revealPlot(){
+    if(!view.second)return;
+    const panel=scroll.getBoundingClientRect(),start=measure.getBoundingClientRect().top;
+    const end=$("jump").getBoundingClientRect().bottom;
+    scroll.scrollTop+=Math.min(start-panel.top-6,Math.max(0,end-panel.bottom+6));
+  }
+  measure.onchange=()=>{
+    if(!view.second)return;
+    stop();
+    graph(view.turn,view.row.t);
+    revealPlot();
+  };
   function sync(s,ok,limit=s?.withdrawal){
     if(!marked){
       const truck=scene.world.getObjectByName("F-RT/mast_assembly");
@@ -297,21 +331,24 @@ window.installReachLens=function({dialog,scene,pause,getStock,getJob,refresh}){
     });
     const speed=n=>(Math.abs(n)<.005?"0.00":n.toFixed(2))+" m/s";
     if(view.second){
-      const other=view.second.values[i], dt=r.t-meta.stop;
+      const other=view.second.values[i], dt=r.t-meta.stop, key=measure.value;
       $("low-dot").setAttribute("cx",x);
       $("low-dot").setAttribute("cy",turn.chartY(other));
       for(const [id,s] of [r,other].entries()){
+        set($("value-"+id),reading(s[key],key));
         set($("gap-"+id),gapText(s.gap));
         set($("lift-"+id),gapText(s.gap));
         set($("velocity-"+id),speed(s.speed));
         set($("fork-"+id),m(s.stroke));
         set($("level-"+id),m(s.stroke));
       }
-      set($("observed"),dt===0?"Brake request":Math.abs(dt).toFixed(2)+" s "+(dt<0?"before":"after")+" brake");
+      const relation=dt===0?"Brake request":Math.abs(dt).toFixed(2)+" s "+(dt<0?"before":"after")+" brake";
+      set($("observed"),relation);
+      set($("reference"),relation);
       set($("kind"),"Host tests · "+sec);
-      frame.setAttribute("aria-valuetext",sec+". Rear left gap. Raised "+gapText(r.gap)+", lowered "+gapText(other.gap));
+      frame.setAttribute("aria-valuetext",sec+". "+names[key]+". Raised "+reading(r[key],key)+", lowered "+reading(other[key],key));
       set($("packet"),"Host · #"+r.seq+"   "+r.reason+"   "+speed(r.request));
-      set($("outcome"),"Both runs ended upright. The raised load opened a larger gap under the rear left tire. Select QNX to see the command to lower first.");
+      set($("outcome"),notes[key]+" Select QNX to see the lowering command.");
       return;
     }
     set($("speed"),native?speed(r.request):m(r.stroke));
@@ -348,7 +385,8 @@ window.installReachLens=function({dialog,scene,pause,getStock,getJob,refresh}){
   $("watch").onclick=()=>{
     if(playing){stop();return;}
     const {index,meta}=view.turn;
-    roll(index(meta.stop-.26),index(meta.peakTime),.1);
+    roll(Math.min(index(meta.stop-.26),view.turn.jump),view.turn.jump,.1);
+    revealPlot();
   };
   $("slow").onclick=()=>{
     const {index,meta}=view.turn;
@@ -357,22 +395,26 @@ window.installReachLens=function({dialog,scene,pause,getStock,getJob,refresh}){
   };
   $("jump").onclick=()=>{
     stop();
-    const {native,meta,index}=view.turn;
-    renderSample(index(native?meta.admit:meta.peakTime));
+    renderSample(view.turn.jump);
+    revealPlot();
   };
   function graph(turn,matchedTime){
     const {meta,values,index,native}=turn;
     const a=index(meta.request), b=Math.min(values.length-1,index(meta.stop+1.5));
     frame.min=a;frame.max=b;
-    const series=r=>native?r.stroke:r.gap;
+    const key=view.second?measure.value:"gap", cargo=key!=="gap";
+    const series=r=>native?r.stroke:r[key];
     const samples=values.slice(a,b+1);
     const paired=view.second, match=paired?.values.slice(a,b+1);
     const lo=Math.min(0,...samples.map(series),...(match||[]).map(series));
-    const hi=native?rig.limit:Math.ceil(high.peak*2)/2;
+    const maximum=cargo?Math.max(...samples.map(series),...match.map(series)):0;
+    const hi=cargo?maximum*1.14:native?rig.limit:Math.ceil(high.peak*2)/2;
+    turn.jump=cargo?a+samples.findIndex((r,i)=>Math.max(series(r),series(match[i]))===maximum):
+      index(native?meta.admit:meta.peakTime);
     const x=turn.chartX=i=>4+292*(i-a)/(b-a);
     const yi=n=>88-80*(n-lo)/(hi-lo);
     const y=turn.chartY=r=>yi(series(r));
-    const ref=native?rig.travel:historySet.threshold;
+    const ref=cargo?maximum:native?rig.travel:historySet.threshold;
     const trace=rows=>rows.map((r,i)=>(i?"L":"M")+x(a+i).toFixed(2)+" "+y(r).toFixed(2)).join("");
     $("curve").setAttribute("d",trace(samples));
     if(paired){
@@ -383,21 +425,21 @@ window.installReachLens=function({dialog,scene,pause,getStock,getJob,refresh}){
     }
     $("ref-line").setAttribute("d","M4 "+yi(ref)+"H296");
     set($("reference"),native?"Travel · "+m(ref):paired?"Brake at "+meta.stop.toFixed(2)+" s":ref+" mm reference");
-    set($("ref-label"),paired?ref+" mm":"");
+    set($("ref-label"),cargo?reading(ref,key):paired?ref+" mm":"");
     $("ref-label").setAttribute("y",yi(ref)-5);
     set($("metric"),native?"Fork stroke":"Rear-left gap");
     set($("tmin"),values[a].t.toFixed(2)+" s");set($("tmax"),values[b].t.toFixed(2)+" s");
     set($("speed-label"),native?"Asked":"Fork stroke");
     set($("command-label"),native?"QNX":"Asked");
     set($("third-label"),"Measured");
-    set($("jump"),native?"First grant":"Peak gap");
+    set($("jump"),cargo?"Peak in view":native?"First grant":"Peak gap");
     set($("slow"),paired?"Jump to brake request":"Watch the stop · ¼ speed");
     if(paired)$("slow").removeAttribute("aria-pressed");
     set($("journal"),paired?"Raised trace ↓":"Selected trace ↓");
     set($("run-id"),(paired?"Raised · ":"")+meta.id);
     $("journal").href=turnFiles+turn.key+"/trace.csv";
     $("observer").hidden=false;
-    renderSample(index(matchedTime??(native?meta.request:meta.peakTime)));
+    renderSample(matchedTime!=null?index(matchedTime):native?index(meta.request):turn.jump);
     if(!native&&matchedTime==null)set($("play"),"Replay");
   }
   function clearTurn(){
@@ -480,7 +522,7 @@ window.installReachLens=function({dialog,scene,pause,getStock,getJob,refresh}){
     view.angle=(view.angle+1)%3;
     set($("angle"),["Side view","Front ¾","Rear ¾"][view.angle]);
   };
-  function enter(tab="balance"){
+  function enter(tab="balance",metric=null){
     if(!panel.hidden||button.hidden)return;
     view.stock=getStock();job=getJob();
     resume=!!job && !["delivered","check"].includes(job.phase) && pause.textContent!=="Resume";
@@ -490,6 +532,7 @@ window.installReachLens=function({dialog,scene,pause,getStock,getJob,refresh}){
     bench.invalidate();
     settings[0].hidden=!job;
     setting=job?"now":"pick";ballast.checked=true;force.value=0;
+    measure.value=tab==="compare"&&Object.hasOwn(names,metric)?metric:"gap";
     view.angle=0;set($("angle"),"Side view");
     set($("exit"),resume?"Resume factory":"Return to relay");
     set($("home"),resume?"← Resume":"← Relay");
@@ -520,7 +563,7 @@ window.installReachLens=function({dialog,scene,pause,getStock,getJob,refresh}){
     if(!initial)return;
     initial=false;
     const p=new URLSearchParams(location.search),tab=p.get("view");
-    if(id&&id===getStock().id&&id===p.get("relay")&&!getJob()&&["balance","brake","qnx","compare"].includes(tab))enter(tab);
+    if(id&&id===getStock().id&&id===p.get("relay")&&!getJob()&&["balance","brake","qnx","compare"].includes(tab))enter(tab,p.get("metric"));
   }
   return {sync,exit,linked,tick,get open(){return !panel.hidden;},
     camera(w,h){if(mode==="record")tick();return bench.camera(w,h,view);},

@@ -306,9 +306,15 @@ def balance():
     model = reach_balance.spec()
     settings = {"rig": model, "historySet": reach_balance.recordings(model)}
     config = json.dumps(settings, separators=(",", ":"), allow_nan=False)
+    # The scoped sheet repeats the same two IDs over 200 times. Store their
+    # names once in the 64 KiB lazy chunk, preserving selector specificity.
+    sheet = source("lens.css")
+    if "#!" in sheet or "#@" in sheet:
+        raise ValueError("Reserved rack selector alias in lens.css")
+    compact = sheet.replace("#rackRelay", "#!").replace("#reachPanel", "#@")
     return ("(() => {\n\"use strict\";\nconst {rig,historySet}=" + config + ";\n"
             "const css=document.createElement('style');css.textContent="
-            + json.dumps(source("lens.css")) + ";document.head.append(css);\n"
+            + json.dumps(compact) + ".replaceAll('#!','#rackRelay').replaceAll('#@','#reachPanel');document.head.append(css);\n"
             + checked_bundle(bundle="reach-lens").decode("utf-8")
             + "\nwindow.checkRackWithdrawal=screenWithdrawal.bind(null,rig);\n})();\n").encode()
 
