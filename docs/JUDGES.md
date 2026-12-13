@@ -4,6 +4,8 @@ LoadWise is a factory controller for QNX 8.0. One page, the factory control room
 
 ## Dispatch five robots
 
+[Five destinations on desktop](../results/web-sweep/one-map/desktop-shift-preview.jpg) · [Phone view](../results/web-sweep/one-map/phone-shift-preview.jpg) · [Get the map QR](../results/web-sweep/one-map/LoadWise-Rover.png)
+
 Open [loadwiserover.com](https://loadwiserover.com/). Choose **Try all 5 robots** and check the five numbered routes. **Send 5 orders** starts the shift. Expand the map to see the cameras and the recorded route approvals. Look for the Scout waiting for Endurance 01. Watch its status change when the shared aisle clears. Arrival with a load aboard is distinct from unloading it.
 
 This browser exercise uses recorded replies from the [square dispatch run](../results/endurance-v2/square-dispatch/). The [traffic manager failure](https://loadwiserover.com/submission/Traffic-Stop.html) is a separate registered QNX run with four orders.

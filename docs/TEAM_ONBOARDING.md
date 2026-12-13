@@ -8,6 +8,14 @@ The launcher loads the signed composer on demand. The presets in `operator_ui/st
 
 Run `node operator_ui/check_fleet_batch.mjs PYTHON` to exercise admission and rollback. After staging below, run `node operator_ui/check_dispatch_composer.mjs PYTHON CHROME build/loadwise-map/site build/loadwise-map/dispatch`. The browser check compares each mapped route to the registered record, cancels the draft, sends five jobs, and checks the monitor. Rebuild changed composer JavaScript with `python -m operator_ui.paired_optics_build --fleet-dispatch --build PATH_TO_ESBUILD_0_25_12`.
 
+## Verify the One Map film
+
+Use the 1080p master in the team handoff. The [last frame](../results/web-sweep/one-map/TryIt.jpg), main [QR artwork](../results/web-sweep/one-map/LoadWise-Rover.svg) and [English subtitles](../results/web-sweep/one-map/LoadWise-One-Map.srt) all point to [loadwiserover.com](https://loadwiserover.com/). The Tour code starts a guided visit. Keep the movie outside Git.
+
+Run `python -m scripts.check_one_map --movie PATH_TO_MASTER` with Python 3.11 or later. It verifies the 1080p file hash and compares the saved QR scans, captions, recorded QNX route decisions and five browser jobs. Omitting `--movie` checks only the repository records. The 720p review copy and previous cuts must fail the upload check. In the extracted handoff, `python Verification/verify.py` also checks the camera samples, shift outcomes and file digests. Scan the final 12 seconds again after YouTube transcodes the upload.
+
+The [recorded domain session](../results/web-sweep/one-map/domain-session.json) used mouse input with a controlled simulation clock. Its `match` entry identifies the 588 comparison samples in the private handoff's `Verification/floor-trace.json`. The rehearsal compared all five vehicles at every sample and followed the four unload confirmations through to the Scout's arrival. It did not record a second sequence of images. Recheck the public route preview on a new release before presenting.
+
 ## Publish the judge domain
 
 The [factory map](https://loadwiserover.com/) is a snapshot of the public judge stage. GitHub Actions publishes [Pages](https://jeerun.github.io/loadwise-rover/) independently. Use https://loadwiserover.com/ for the film, QR code and judge link. Keep Pages available for backups and historical cuts. Do not configure a Pages CNAME. Browser sessions and local preferences are specific to each origin.
