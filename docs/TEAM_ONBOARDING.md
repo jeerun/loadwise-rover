@@ -58,6 +58,12 @@ For level, centered, rigid motion with total mass `M` and forward braking force 
 
 This screen omits roll, slip, flexibility and cargo shift. The [recorded donor pick](../results/endurance-v2/shipping-pallet-matrix/F-N2-L3-B5/) had all four wheel bits set at 369 of 369 withdrawal samples with 70 ms contact memory. A bit can remain set briefly after separation. The separate pad tests measure clearance from the wheel collision sphere to the floor and inspect actual poses. Their 12 kg result cannot establish ratings for the 30 different browser masses, the stacked handoff or hardware. [Inspect the runs](DEMO.md#can-a-tall-truck-tip)
 
+### Verify the published balance views
+
+Run `python -m scripts.check_reach_balance_release` with the [publication receipts](../results/endurance-review/factory-square/online/README.md#reach-truck-balance) present. It reads the archived poses, native commands, seven browser visits and one running relay without connecting to a controller. It also hashes the photographs referenced by the desktop and touch reports. The [earlier relay](#verify-the-published-handoff) retains its own manifest.
+
+To capture a fresh visit, substitute the current origin with a trailing slash in the `check_reach_lens.mjs` commands above and use **new** output directories. The published visits omit the local-only corrupt-response check. Use the separate `check_rack_carrier_running.mjs` test below to measure the pause and release at 1×. Photographs are browser captures, including WebKit at 390 × 844.
+
 ## Verify the published handoff
 
 [Release observations](../results/endurance-review/factory-square/online/README.md#rack-to-carrier) bind

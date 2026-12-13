@@ -29,6 +29,8 @@ Start on a clear floor. Choose **Rack to carrier** on the map or [start at the t
 
 ### Can a tall truck tip?
 
+For a quick visual reference, inspect the actual [balance controls](../results/web-sweep/reach-balance/desktop/balance.jpg), [rear wheel clearance](../results/web-sweep/reach-balance/desktop/raised.jpg) and [permission to turn](../results/web-sweep/reach-balance/desktop/hold.jpg). The [touch layout](../results/web-sweep/reach-balance/phone/raised.jpg) was captured in WebKit at phone width.
+
 Select **Balance** before starting a delivery or during pickup. The job freezes at its current position. **As paused** shows what the forks hold at that instant. Once the box is on PT1 the forks can still be inside the pallet without carrying its weight. **Return to relay** respects a manual pause.
 
 1. [Try the upper bay](https://loadwiserover.com/?relay=F-N2-L3-B5&view=balance). Compare **Pickup** and **Travel** with zero braking. The loaded center of gravity moves down by 521 mm. Its distance behind the front axle stays the same.

@@ -102,6 +102,22 @@ the deployed commit checked out, `SITE=https://<owner>.github.io/loadwise-rover/
    `python -m scripts.check_public_release --require-current`, which passes once the newest release serves
    this checkout.
 
+## Reach truck balance
+
+[Pages deployed `895a71cf04a7`](https://github.com/jeerun/loadwise-rover/actions/runs/49141757054).
+[All five Pages recorders](releases/pages-2026-12-13-reach-balance/) observed this revision.
+[Pages](releases/pages-2026-12-13-reach-balance/pages-verification.json) and the
+[judge domain](../../../web-sweep/reach-balance/production.json) each served all 401 listed files
+and manifest `ed1ac93e71d5` unchanged. The staged directory is 299,178,151 bytes including the manifest.
+Only the relay inspection needs the recorded wheel poses.
+
+The [desktop](../../../web-sweep/reach-balance/desktop/), [phone-width WebKit](../../../web-sweep/reach-balance/phone/)
+and [Pages](../../../web-sweep/reach-balance/pages/) visits follow the same carton.
+In the [unaccelerated browser visit](../../../web-sweep/reach-balance/running.json), PT1 waited for
+operator release. The [offline verification](../../../../docs/TEAM_ONBOARDING.md#verify-the-published-balance-views)
+checks which truck owns the carton and matches the selected recorded test, instant and command.
+The moving handoff is a browser scenario. The earlier open-pad recordings are separate experiments.
+
 ## Rack to carrier
 
 [Pages deployed `08959294835c`](https://github.com/jeerun/loadwise-rover/actions/runs/49109494476).
