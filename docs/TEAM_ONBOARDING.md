@@ -58,6 +58,31 @@ For level, centered, rigid motion with total mass `M` and forward braking force 
 
 This screen omits roll, slip, flexibility and cargo shift. The [recorded donor pick](../results/endurance-v2/shipping-pallet-matrix/F-N2-L3-B5/) had all four wheel bits set at 369 of 369 withdrawal samples with 70 ms contact memory. A bit can remain set briefly after separation. The separate pad tests measure clearance from the wheel collision sphere to the floor and inspect actual poses. Their 12 kg result cannot establish ratings for the 30 different browser masses, the stacked handoff or hardware. [Inspect the runs](DEMO.md#can-a-tall-truck-tip)
 
+### Open the offline wheel loads
+
+Open `LoadWise-Wheel-Loads.html` in a recent desktop browser. This optional file is independent of the public map. It contains the existing truck mesh, Three.js license, recorded transforms, control samples and tire reactions for all 30 straight pick trials. Use **Evidence → Show source shapes** to compare the rendered truck with its simple model geometry. A floor, walls, lights, rack details and printed markings are visual context only. The receiver is a stationary stand. [Walkthrough](DEMO.md#what-did-the-tires-actually-carry)
+
+To rebuild from the full checkout, start with unused output paths and Python 3. The export reads original Gazebo contact packets, SDF inertial offsets, traces, poses, actuation and QNX receipts. It needs no GPU or guest. The browser uses WebGL to display the 3D view.
+
+```sh
+python -m scripts.check_reach_projection
+python -m scripts.check_reach_reactions
+python -m scripts.draw_reach_reactions
+python -m unittest scripts.test_check_reach_balance_release
+python -m operator_ui.export_reach_forces --build --cache build/wheels/a --out build/wheels/LoadWise-Wheel-Loads.html
+python -m operator_ui.export_reach_forces --build --cache build/wheels/b --check build/wheels/LoadWise-Wheel-Loads.html
+node operator_ui/check_reach_forces.mjs chromium build/wheels/LoadWise-Wheel-Loads.html build/wheels/desktop 1440x900 all
+node operator_ui/check_reach_forces.mjs webkit build/wheels/LoadWise-Wheel-Loads.html build/wheels/phone 390x844 all
+```
+
+The recorded output was 26,628,973 bytes (SHA-256 `e827521bf813dcb457bb9afa9008b79166fb0fc3d2bf40d31e5a91458b47d576`). Rebuilding twice on this workstation reproduced the exact file. A different gzip implementation can change compressed bytes. The [desktop](../results/web-sweep/reach-balance/forces/desktop/check.json) and [WebKit](../results/web-sweep/reach-balance/forces/phone/check.json) checks each visited every bay, compared the 13 link transforms and reply at 156 selected instants and rejected a corrupted in-memory copy. The chart must return pixel-for-pixel after a one-sample step and reversal. The [320 px](../results/web-sweep/reach-balance/forces/narrow/check.json) and [1,024 px](../results/web-sweep/reach-balance/forces/tablet/check.json) visits used the four-bay `sample` option. All touch visits used desktop emulation.
+
+The [projection](../scripts/check_reach_projection.py) rotates each link's local center of mass into its recorded world pose, mass-weights all 13 centers, then measures the signed distance to each edge between consecutive wheel centers. A positive projection only describes the gravity line. The [force audit](../scripts/check_reach_reactions.py) uses the separate wheel-floor wrenches. It checks equal and opposite force pairs and sums rear left and right only at the same solver nanosecond with both front readings present. The lowest sum can differ from the sum of independent minima.
+
+Use the inclusive first and last control instants of `RETRACT`, `TRAVEL_HEIGHT` and `CARRY` for each address. The archived sensor stream kept the first packet per collider-pair set per 10 ms. It can omit extrema between samples. The reported 53,010 sets exclude the 0.5 ms host repeat. The longer inspector shows lift and set-down as well. Ten tier-one `LIFT` packets (one per bay at 13.063 s) lack rear readings. Gaps have no inferred force. The 70 ms contact flags are a separate signal.
+
+For F-N2-L3-B5, trial `matrix-pick-6b9d0d6f8e5bd174` held a 2.825 m mast target and reached 0.160 m/s in reverse. Its 737 pull-out readings span 29.10–36.46 s. The two rear readings at 29.15 s were each 89.964 N. The mean total vertical reaction over this interval was 980.542 N. For reference, 100 kg at the specified gravity gives 980.665 N, and the last parked second unloaded averaged 823.759 N for the 84 kg truck. The [finer host repeat](../results/endurance-v2/shipping-pallet-matrix/host-fine-F-N2-L3-B5/) is `matrix-pick-6f98f9897d4069b5`. The interactive relay uses a slower 0.055 m/s withdrawal and a separate clock. Do not attach these force values to that motion.
+
 ### Verify the published balance views
 
 Run `python -m scripts.check_reach_balance_release` with the [publication receipts](../results/endurance-review/factory-square/online/README.md#reach-truck-balance) present. It reads the archived poses, native commands, seven browser visits and one running relay without connecting to a controller. It also hashes the photographs referenced by the desktop and touch reports. The [earlier relay](#verify-the-published-handoff) retains its own manifest.

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<title>LoadWise Rover · Wheel loads</title>
+<style>@@STYLES@@</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg width="34" viewBox="0 0 48 28" aria-hidden="true"><path fill="currentColor" d="M8 0h40l-8 28H0Z"/><path stroke="#0b1419" stroke-width="3" d="m12 22 8-16m0 16 8-16m0 16 8-16"/></svg><span>LoadWise <b>Rover</b></span></div>
+  <div class="location">Shipping F <span>/</span> Wheel loads</div>
+  <button id="choose" aria-haspopup="dialog" disabled><span>Choose bay</span><strong id="address">—</strong><span aria-hidden="true">⌄</span></button>
+  <button id="read" aria-haspopup="dialog" disabled>Evidence</button>
+</header>
+<main id="app" aria-busy="true">
+ <section class="left" aria-label="Recorded rack pickup">
+  <div id="stage">
+   <canvas id="world" aria-label="Orbit the recorded four-wheel reach truck"></canvas>
+   <div class="shade"></div>
+   <div id="tracking" aria-hidden="true" hidden></div>
+   <div class="title">
+    <div class="tag"><i></i>Recorded simulation</div>
+    <h1 id="title">Checking pickup…</h1>
+    <span id="sub">Loading local measurements</span>
+   </div>
+   <nav class="view" aria-label="3D view">
+    <button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button>
+    <button id="side" aria-label="Rotate the truck view">↻</button><button id="wheels" aria-pressed="false">Wheels</button><button id="home" aria-label="Reset view">Reset</button>
+   </nav>
+   <span id="gesture">Drag to orbit</span>
+   <div id="fallback" hidden>3D needs WebGL 2. The recorded measurements remain available.</div>
+   <div id="watermark">Gazebo · <span id="run"></span></div>
+   <div class="hud">
+    <div><span>Mast stroke</span><b id="height">—</b></div>
+    <div><span>Forward speed</span><b id="speed">—</b></div>
+    <div><span>Trial time</span><b id="clock">—</b></div>
+   </div>
+  </div>
+  <section class="player" aria-label="Pickup timeline">
+   <div class="timeline">
+    <button id="play" type="button" disabled>Play</button>
+    <input id="seek" type="range" min="0" value="0" max="1" aria-label="Recorded pose, in 20 millisecond steps" disabled>
+    <button id="back" aria-label="Previous sample" disabled>‹</button>
+    <button id="next" aria-label="Next sample" disabled>›</button>
+    <select id="rate" aria-label="Playback rate">
+     <option value=".1">0.1×</option><option value=".25">0.25×</option><option value="1" selected>1×</option><option value="2">2×</option>
+    </select>
+   </div>
+   <nav id="steps" aria-label="Pick a phase"></nav>
+  </section>
+ </section>
+ <aside aria-label="Recorded tire and controller measurements">
+  <section class="loads">
+   <div class="kicker">Vertical force <span>·</span> floor contact</div>
+   <div class="headline"><h2>Rear axle</h2><output id="rear" aria-live="off">—</output></div>
+   <div class="headline front"><span>Front axle</span><span id="front">—</span></div>
+   <div class="wheels" aria-label="Individual wheel loads in newtons">
+    <div class="load frontPair"><label for="fl">Front left</label><output id="fl">—</output><div><i></i></div></div>
+    <div class="load frontPair"><label for="fr">Front right</label><output id="fr">—</output><div><i></i></div></div>
+    <div class="load"><label for="rl">Rear left</label><output id="rl">—</output><div><i></i></div></div>
+    <div class="load"><label for="rr">Rear right</label><output id="rr">—</output><div><i></i></div></div>
+   </div>
+  </section>
+  <section class="history">
+   <div class="line"><h3>Rear force <span>· N</span></h3><button id="scale" aria-pressed="false">Zoom to 0.6 s</button></div>
+   <canvas id="plot" aria-label="Rear reaction history. Tap the plot or use the timeline to inspect the nearest pose."></canvas>
+   <button id="low"><span>Pull-out minimum</span><b id="minimum">—</b><span aria-hidden="true">↗</span></button>
+   <p id="explain"></p>
+  </section>
+  <section class="authority">
+   <div class="line"><h3>QNX 8.0 <span>· recorded reply</span></h3><b id="number"></b></div>
+   <div class="state"><strong id="phase"></strong><span id="phaseClock"></span></div>
+   <div class="effort">
+    <div>Drive force<b id="drive">—</b></div>
+    <div>Lift force<b id="lift">—</b></div>
+    <div>Per wheel<b id="torque">—</b></div>
+   </div>
+   <details id="packet"><summary>Original command</summary><code id="raw"></code></details>
+  </section>
+  <p class="scope">12 kg carton + 4 kg pallet on an 84 kg truck. Separate, straight picks to a fixed stand. These trials end before any carrier transfer.</p>
+ </aside>
+</main>
+<dialog id="picker" aria-labelledby="pickHeading">
+ <form method="dialog" class="line"><h2 id="pickHeading">Choose a pickup</h2><button>Close</button></form>
+ <p>Each bay opens its own recorded trial with the same 16 kg on the forks. Compare the minimum rear force during pull-out.</p>
+ <div id="stock"></div>
+ <p>Cell values are newtons. Each minimum comes from simultaneous left and right wheel measurements.</p>
+</dialog>
+<dialog id="refs" aria-labelledby="refHeading">
+ <form method="dialog" class="line"><h2 id="refHeading">What was measured?</h2><button>Close</button></form>
+ <p>Gazebo recorded a straight pickup at each of 30 bays. The counterweight alone weighs 48 kg. The mast rails stay fixed as the carriage lowers. Each replay starts with the tines in the pallet and ends as they leave the stationary receiver.</p>
+ <p>The graph shows how strongly the rear tires pressed on the floor. Each point sums the two rear wheels at a single solver instant when all four forces were available. Gaps indicate missing measurements. Individual bars use the same scale for every tire.</p>
+ <p>The archive kept the first packet per contact set per 10 ms. The pose and QNX reply update every 20 ms. A minimum between poses has its own time. Selecting it shows the preceding pose and command. Drive torque is the applied host effort at each wheel.</p>
+ <p>Positive rear force in these samples does not establish stability in a turn, on sloping floors or with a different load. The native controller ran in a QNX 8.0 VM. No controller is connected to this offline replay.</p>
+ <button id="source" aria-pressed="false">Show source shapes</button>
+ <dl id="details"></dl>
+</dialog>
+<div id="problem" role="alert" hidden></div>
+<noscript>This offline viewer requires JavaScript.</noscript>
+<script id="data" type="application/json">@@INDEX@@</script>
+@@BUNDLES@@
+<!-- @@LICENSE@@ -->
+<script>@@THREE@@</script>
+<script>@@ORBIT@@</script>
+<script>@@PLAYER@@</script>
+<script>@@TRUCK@@</script>
+</body>
+</html>

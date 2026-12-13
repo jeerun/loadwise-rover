@@ -40,6 +40,16 @@ Select **Balance** before starting a delivery or during pickup. The job freezes 
 
 All three turns were separate tests on an open pad with the same 12 kg carton. Choosing a different carton changes the estimate only. The browser handoff and the recorded tests have independent clocks. [Sources and limits](TEAM_ONBOARDING.md#verify-reach-truck-balance)
 
+### What did the tires actually carry?
+
+[Compare the three tiers](../results/web-sweep/reach-balance/rear-reaction.svg) before moving to the open-pad turn. During straight pull-out the observed minimum rear force was about 247 N at the bottom tier and 179–180 N at the top. Each of these 30 recorded picks used the **same** 12 kg carton and 4 kg pallet. The map's variable inventory belongs to the browser estimate.
+
+For questions about an individual wheel, open the [optional offline inspection](TEAM_ONBOARDING.md#open-the-offline-wheel-loads). In **Choose bay**, try N2, tier 3, bay 5. Select **Pull-out minimum → Wheels**. The minimum occurred at 29.15 s. The chart marks it in orange. The truck and **Original command** show the preceding control sample at 29.14 s. Step forward once to see 29.16 s. **Play pick** on a freshly opened bay starts with the tines inside the pallet.
+
+[High lift](../results/web-sweep/reach-balance/forces/desktop/pickup.jpg) · [Wheel camera and original reply](../results/web-sweep/reach-balance/forces/desktop/minimum.jpg) · [All 30 bays](../results/web-sweep/reach-balance/forces/phone/bays.jpg)
+
+The reach truck hands the pallet to a fixed stand in these recordings. Use the [map relay](#handoff-from-a-high-bay) for the separate interactive PT1 handoff.
+
 ## Five-minute presenter script
 
 Present from the factory control room, `submission/Fleet-Orders.html`, opened from disk in Chrome or Edge. Use only the controls below. They are the same controls the [judge's guide](JUDGES.md#five-minute-path) names, and `node operator_ui/check_judge_path.mjs` presses them on a desktop and a phone. Say "recorded" for every QNX decision on screen. The page replays the decisions; it does not contact a guest.
