@@ -4,6 +4,8 @@ LoadWise is a factory controller for QNX 8.0. One page, the factory control room
 
 ## Dispatch five robots
 
+In **One map. Five robots.** (2:50), pause at 00:26 to see an operator stop one forklift. At 02:08 a separate experiment interrupts the traffic manager. Look for the difference between a camera control in the browser and the host braking on lost authority. [Film captions](../results/web-sweep/one-map/LoadWise-One-Map.srt) · [Closing QR](../results/web-sweep/one-map/TryIt.jpg)
+
 [Five destinations on desktop](../results/web-sweep/one-map/desktop-shift-preview.jpg) · [Phone view](../results/web-sweep/one-map/phone-shift-preview.jpg) · [Get the map QR](../results/web-sweep/one-map/LoadWise-Rover.png)
 
 Open [loadwiserover.com](https://loadwiserover.com/). Choose **Try all 5 robots** and check the five numbered routes. **Send 5 orders** starts the shift. Expand the map to see the cameras and the recorded route approvals. Look for the Scout waiting for Endurance 01. Watch its status change when the shared aisle clears. Arrival with a load aboard is distinct from unloading it.

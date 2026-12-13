@@ -28,7 +28,7 @@ The original environment film and paired entry use the [bundle from 6c4db542](..
 
 ## Verify the One Map film
 
-Use the 1080p master in the team handoff. The [last frame](../results/web-sweep/one-map/TryIt.jpg), main [QR artwork](../results/web-sweep/one-map/LoadWise-Rover.svg) and [English subtitles](../results/web-sweep/one-map/LoadWise-One-Map.srt) all point to [loadwiserover.com](https://loadwiserover.com/). The Tour code starts a guided visit. Keep the movie outside Git.
+Use the 1080p master in the team handoff. The [last frame](../results/web-sweep/one-map/TryIt.jpg), main [QR artwork](../results/web-sweep/one-map/LoadWise-Rover.svg) and [English subtitles](../results/web-sweep/one-map/LoadWise-One-Map.srt) all point to [loadwiserover.com](https://loadwiserover.com/). The Tour code starts a guided visit. Keep the movie outside Git. In a new private kit manifest, `upload_master` identifies that separate film, its verified QR and captions. The older `recommended_film` entry carries the offline study for historical playback.
 
 Run `python -m scripts.check_one_map --movie PATH_TO_MASTER` with Python 3.11 or later. It verifies the 1080p file hash and compares the saved QR scans, captions, recorded QNX route decisions and five browser jobs. Omitting `--movie` checks only the repository records. The 720p review copy and previous cuts must fail the upload check. In the extracted handoff, `python Verification/verify.py` also checks the camera samples, shift outcomes and file digests. Scan the final 12 seconds again after YouTube transcodes the upload.
 

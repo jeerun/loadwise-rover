@@ -8,6 +8,7 @@ import {until, withBrowser} from "./chromium.mjs";
 const [python, chrome, address, output] = process.argv.slice(2);
 const archive = "results/endurance-review/packing-map/map-camera";
 const touchEntry = "results/endurance-review/packing-map/map-camera-touch-entry";
+const archivedTiles = join(touchEntry, "fleet_camera_tiles.js");
 const motion = "results/endurance-review/packing-map/map-camera-motion";
 const directory = output || "build/packing-floor-browser";
 const archivedSchema = "loadwise-packing-floor-pin-browser/1";
@@ -40,7 +41,13 @@ async function assetsFor(schema) {
     if (schema !== touchSchema) sources.push("fleet_map_motion.js");
     for (const name of sources) {
       const path = "operator_ui/static/" + name;
-      const editable = schema === motionSchema && name === "fleet_map_motion.js" ? join(motion,name) : path;
+      // Both archived camera builds used the tile source from 7de55bac.
+      // Keep their input beside the first receipt, independent of the live dock.
+      let editable = path;
+      if (schema === motionSchema && name === "fleet_map_motion.js") editable = join(motion, name);
+      if ((schema === touchSchema || schema === motionSchema) && name === "fleet_camera_tiles.js") {
+        editable = archivedTiles;
+      }
       assert.equal(build.sources[path], sha(await sourceText(editable)), "Registered camera source " + path);
     }
     script = await readFile(join(folder,"map-cameras.min.js"));

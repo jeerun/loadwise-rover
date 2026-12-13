@@ -42,6 +42,32 @@ class MemberFacts(dict):
         return self[name] if name in self else default
 
 
+class FilmSelectionTests(unittest.TestCase):
+    film = "submission/LoadWise-Rack-Dispatch.mp4"
+
+    def test_five_robot_upload_and_offline_study_are_distinct(self):
+        archive = CheckoutMembers()
+        result = kit.film_selection(archive, MemberFacts(archive), self.film, 136)
+        self.assertEqual(result["recommended_film"]["use"], "offline study only")
+        upload = result["upload_master"]
+        self.assertEqual(upload["file"], "LoadWise-One-Map.mp4")
+        self.assertEqual(upload["url"], "https://loadwiserover.com/")
+        self.assertEqual(upload["seconds"], 170.2)
+        self.assertEqual(upload["sha256"], "34cac83be3f02d61b1f218b7257fe3ba1ae31d004ec2521636ac0da461fe7187")
+
+    def test_rejects_substituted_qr_target_or_artwork(self):
+        path = kit.ONE_MAP + "master.json"
+        old = CheckoutMembers().read(path).replace(b"loadwiserover.com", b"previous.invalid")
+        for change in ({path:old}, {kit.ONE_MAP+"LoadWise-Rover.png":b"other"}):
+            archive = CheckoutMembers(change)
+            with self.assertRaisesRegex(ValueError, "Wrong One Map"):
+                kit.film_selection(archive, MemberFacts(archive), self.film, 136)
+
+    def test_earlier_kit(self):
+        self.assertEqual(kit.film_selection(None, {}, self.film, 136),
+                         dict(recommended_film=dict(path=self.film, seconds=136)))
+
+
 class LwfcKitTests(unittest.TestCase):
     def test_standalone_verifies_actual_film_and_public_sources_without_history(self):
         archive = CheckoutMembers()
