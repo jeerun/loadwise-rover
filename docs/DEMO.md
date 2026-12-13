@@ -29,6 +29,10 @@ Start on a clear floor. Choose **Rack to carrier** on the map or [start at the t
 
 ### Can a tall truck tip?
 
+[Open both recorded stops on the map](https://loadwiserover.com/?relay=F-N2-L3-B5&view=compare) or use **Rack to carrier → Balance → Compare two recorded stops**. Select **Rear tires**, then press **▶ 0.1×**. The white line marks the gap between the collision profile and floor. The equal-scale close-ups follow the measured wheel positions. In the raised run the gap reaches 2.306 mm at 5.78 s. The lowered run reads 0.000 mm at that same instant. Its own 0.031 mm peak occurred earlier at 5.54 s. Both stopped upright.
+
+**Jump to brake request** moves both to 5.50 s. Each arrow-key step on the slider advances or rewinds 20 ms. On a phone the slow-play button stays above the vehicle. **Whole trucks** restores both vehicles. **QNX** opens the separate native trial at its first request. The direct comparison itself uses two host-controlled runs. [Measurements and controls](../results/web-sweep/reach-balance/paired/)
+
 For the 59.33 s English walkthrough use **Watch film** in the offline paired viewer or open `LoadWise-Could-It-Tip.mp4`. Its [frames, caption sources and decoded QR](../results/web-sweep/reach-balance/film/) cover the fixed rails, rear ballast, a momentary wheel gap and the recorded QNX hold. The film leads back to the [interactive brake test](https://loadwiserover.com/?relay=F-N2-L3-B5&view=brake). Use the direct link when only the web is available.
 
 For a quick visual reference, inspect the actual [balance controls](../results/web-sweep/reach-balance/desktop/balance.jpg), [rear wheel clearance](../results/web-sweep/reach-balance/desktop/raised.jpg) and [permission to turn](../results/web-sweep/reach-balance/desktop/hold.jpg). The [touch layout](../results/web-sweep/reach-balance/phone/raised.jpg) was captured in WebKit at phone width.

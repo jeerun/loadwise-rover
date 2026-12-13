@@ -27,6 +27,8 @@ node operator_ui/check_rack_carrier_desk.mjs webkit http://127.0.0.1:8215/ build
 
 ## Verify reach truck balance
 
+The side-by-side brake comparison lives in `operator_ui/static/rack_carrier_{recording,bench,lens}.js` and `rack_carrier_lens.css`. The shared model is in `rack_carrier_balance.js`. The existing 64 KiB limit applies to the complete on-demand script. If you edit the JavaScript, rebuild the registered code with `python -m operator_ui.paired_optics_build --reach-lens --build PATH_TO_ESBUILD_0_25_12`. The source hashes and output are checked on every stage. A CSS or JavaScript change requires refreshing the signed relay attachment as above. A clean checkout needs no compiler for the web stage.
+
 Run these from the project root. The first three commands read existing recordings. The controller replay runs on the host. If the matching host executable is absent, first build with `python -m runtime.shipping_loaded_turn` using a C++17 compiler.
 
 ```sh
@@ -39,16 +41,22 @@ node operator_ui/check_rack_carrier_relay.mjs python
 node operator_ui/check_reach_balance.mjs python --check
 ```
 
-The last test reassembles the [registered estimates](../results/web-sweep/reach-balance/analysis.json), exercises 480 combinations, checks clocks, packets and wheel heights in 6,600 samples and rejects missing or altered files. To keep a new report, replace `--check` with a fresh output path. With the stage above served at the origin root, inspect real UI transitions in Chrome and WebKit.
+The last test reassembles the [registered estimates](../results/web-sweep/reach-balance/paired/analysis.json), exercises 480 combinations, checks clocks, packets and wheel heights in 6,600 samples and rejects missing or altered files. It also compares the estimates and controls to the [earlier version](../results/web-sweep/reach-balance/analysis.json) and verifies the new browser reports. To keep a new report, replace `--check` with a fresh output path. With the stage above served at the origin root, inspect real UI transitions in Chrome and WebKit.
 
 ```sh
 node operator_ui/check_reach_lens.mjs chromium http://127.0.0.1:8215/ build/relay/balance-desktop 1440x900
 node operator_ui/check_reach_lens.mjs chromium http://127.0.0.1:8215/ build/relay/balance-wide 1366x768
 node operator_ui/check_reach_lens.mjs webkit http://127.0.0.1:8215/ build/relay/balance-touch 390x844
 node operator_ui/check_reach_lens.mjs webkit http://127.0.0.1:8215/ build/relay/balance-small 320x568
+node operator_ui/check_reach_lens.mjs webkit http://127.0.0.1:8215/ build/relay/balance-rotated 844x390
+python -m scripts.verify_pages_site --dist build/relay/site --serve-local --receipt build/relay/manifest-check.json
+node operator_ui/check_reach_delivery.mjs http://127.0.0.1:8215/ build/relay/desktop.json chromium 1440x900 build/relay/manifest-check.json
+node operator_ui/check_reach_delivery.mjs http://127.0.0.1:8215/ build/relay/touch.json webkit 390x844 build/relay/manifest-check.json
 ```
 
-The [workstation visits](../results/web-sweep/reach-balance/local/) check all 13 recorded bodies at ten instants per viewport, the empty forks after seating, the operator hold and a deliberately damaged response on loopback. Phone widths use desktop emulation. A browser with WebGL, Web Crypto and gzip decompression on HTTPS or loopback is required for these views. The new module loads on entry to the relay. The recordings load when selected.
+The [new workstation visits](../results/web-sweep/reach-balance/paired/) add eight paired inspections per viewport to the ten single-view checks from the [earlier edition](../results/web-sweep/reach-balance/local/). Each side checks 13 recorded bodies, the chart and camera. The test also checks the empty forks after seating, the operator hold and damaged or late responses on loopback. Phone widths use desktop emulation. Use WebGL, Web Crypto and gzip decompression on HTTPS or loopback. The inspection loads on entry to the relay. The recordings load when selected.
+
+For a hosted delivery check, pass the production URL and the fresh JSON receipt from `scripts.verify_pages_site` for that exact URL. Omitting the last argument checks the original release. Before reproducing the original optical capture, build the source bundle in a separate worktree at `895a71cf04a74cfe2abe9130fb2faf4662129b61` with `python -m operator_ui.rack_carrier_edition --out build/reach/original`. Keep its files together. The paired lens changes the signed browser package, so the new preview cannot stand in for the original capture inputs.
 
 ### How to read the margin
 
