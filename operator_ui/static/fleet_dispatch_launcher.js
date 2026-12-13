@@ -17,6 +17,46 @@
     return assets.get(file);
   }
 
+  // Keep the first paint and route controller independent of the review pane.
+  // Only retry a failed download on an explicit click. Never replay an order.
+  let report, refresh;
+  window.trackLoadWiseShift = (monitor, state, ...helpers) => {
+    if (monitor.dataset.mode !== "moving" && monitor.dataset.recent === "true") {
+      monitor.dataset.recent = "false";
+      monitor.querySelector("#motionSource").options[1].text = "In transit";
+    }
+    if (report) {
+      report.hidden = !state.history.length;
+      return refresh?.(state);
+    }
+    if (!state.history.length) return;
+    report = document.createElement("button");
+    report.id = "shiftResults";
+    report.type = "button";
+    report.setAttribute("aria-haspopup", "dialog");
+    // The map normally passes pointer events through its panel. Retain retry
+    // even when the results stylesheet is missing or fails integrity checks.
+    report.style.pointerEvents = "auto";
+    monitor.querySelector(".motionSourceBar").append(report);
+    const start = async () => {
+      report.disabled = true;
+      report.textContent = "Loading results…";
+      try {
+        await Promise.all([load("fleet-results.js", "@RESULTS_JS_SRI@", "script"),
+                           load("fleet-results.css", "@RESULTS_CSS_SRI@", "link")]);
+        report.onclick = null;
+        refresh = window.installShiftResults(monitor, report, ...helpers);
+        refresh(window.fleetTelemetrySnapshot());
+      } catch {
+        report.textContent = "Retry results";
+        report.onclick = start;
+      } finally {
+        report.disabled = false;
+      }
+    };
+    start();
+  };
+
   function ready() {
     if (window.installFleetDispatchComposer?.()) return Promise.resolve();
     return new Promise((resolve, reject) => {

@@ -218,6 +218,7 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
     forklift_drive_bytes = 0
     workspace_bytes = 0
     dispatch_bytes = 0
+    results_bytes = 0
     order_member_bytes = 0
     operator_stop_bytes = 0
     dock_surface_bytes = 0
@@ -491,6 +492,12 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
                      "Dispatch assets must be integrity-checked and loaded on request")
                 dispatch_bytes += len(resource)
             need(dispatch_bytes <= 52*1024, "Optional fleet order composer exceeds 52 KiB")
+            for name in ("fleet-results.js", "fleet-results.css"):
+                raw = files["submission/" + name]
+                sri = "sha256-" + base64.b64encode(hashlib.sha256(raw).digest()).decode()
+                need(name in launcher and sri in launcher, "Missing shift results integrity for " + name)
+                results_bytes += len(raw)
+            need(0 < results_bytes <= 20*1024, "On-demand shift results exceed 20 KiB")
             for name in ("fleet-workspace.js", "fleet-tour.css"):
                 resource = files["submission/" + name]
                 integrity = "sha256-" + base64.b64encode(hashlib.sha256(resource).digest()).decode()
@@ -762,6 +769,9 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
     need(workspace_bytes <= 20*1024, "Factory map controls and walkthrough exceed 20 KiB")
     core_bytes -= workspace_bytes
     core_bytes -= dispatch_bytes
+    # Loaded after the first order. Pay for both assets out of existing transport
+    # savings below, with no change to the full-site budget.
+    core_bytes -= results_bytes
     need(environment_bytes <= 56*1024, "Factory scenery and camera interface exceed 56 KiB")
     core_bytes -= environment_bytes
     core_bytes -= crossing_bytes
@@ -793,8 +803,8 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
             need(payload and shared_pages[turn] == digest(turn_evidence[turn]), "Missing turn study")
             saving = len(turn_evidence[turn]) - len(files[turn]) - len(files["submission/"+payload[1].decode()])
             files[stop_page] = render_stop()
-            need(len(files[stop_page]) <= saving, "Traffic stop exceeds turn study transport savings")
-            print(f"Shift F replay {len(files[stop_page]):,} bytes within {saving:,} bytes saved on turn transport")
+            need(len(files[stop_page]) + results_bytes <= saving, "Stop replay and shift results exceed turn transport savings")
+            print(f"Shift F replay {len(files[stop_page]):,} + shift results {results_bytes:,} bytes within {saving:,} bytes saved on turn transport")
         check_links(files)
     manifest=dict(schema="loadwise-public-judge-stage/3",camera_sha256=photo_record["camera_sha256"],
                   renditions_sha256=digest((gallery/"renditions.json").read_bytes()),

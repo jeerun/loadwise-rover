@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 from operator_ui.forklift_turn_attachments import scheduler_edits
 from operator_ui.forklift_stop_attachments import stop_edits
 from operator_ui.fleet_preview_attachments import preview_edits
-from operator_ui.fleet_batch_attachments import batch_edits
+from operator_ui.fleet_batch_attachments import batch_edits, shift_result_edits
 from operator_ui.paired_optics_build import DRIVE_PUBLIC, checked_bundle
 from operator_ui import pickup_motion
 from scripts.judge_fleet_orders import register_extension, registered_extension
@@ -244,8 +244,13 @@ def register(files, application, loader_name, *, register_transport=False):
     files["submission/fleet-dispatch.css"] = dispatch_style
     dispatch_sri = base64.b64encode(sha256(dispatch).digest()).decode()
     dispatch_style_sri = base64.b64encode(sha256(dispatch_style).digest()).decode()
-    dispatch_bindings = batch_edits()
-    launch = (static / "fleet_dispatch_launcher.js").read_text(encoding="utf-8")
+    dispatch_bindings = {**shift_result_edits(), **batch_edits()}
+    launch = checked_bundle(bundle="fleet-launcher").decode()
+    for kind, bundle in (("js", "shift-results"), ("css", "shift-style")):
+        asset = checked_bundle(bundle=bundle)
+        files["submission/fleet-results." + kind] = asset
+        integrity = base64.b64encode(sha256(asset).digest()).decode()
+        launch = launch.replace(f"@RESULTS_{kind.upper()}_SRI@", "sha256-" + integrity)
     launch = launch.replace("@DISPATCH_JS_SRI@", "sha256-" + dispatch_sri)
     launch = launch.replace("@DISPATCH_CSS_SRI@", "sha256-" + dispatch_style_sri)
     service = json.loads((static / "fleet_dispatch_service.json").read_text(encoding="utf-8"))

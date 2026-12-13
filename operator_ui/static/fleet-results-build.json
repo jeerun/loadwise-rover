@@ -1,0 +1,19 @@
+{
+  "schema": "loadwise-fleet-results/1",
+  "compiler": "esbuild 0.25.12",
+  "flags": [
+    "--minify",
+    "--target=es2020",
+    "--charset=utf8",
+    "--legal-comments=none"
+  ],
+  "sources": {
+    "operator_ui/static/fleet_shift_results.js": "1ae51b6683105a80f3c1f85a27ed6f1f1ba747795c1b0902afd5d935bcd593e5"
+  },
+  "output": {
+    "path": "operator_ui/static/fleet-results.min.js",
+    "public_path": "submission/fleet-results.js",
+    "bytes": 10610,
+    "sha256": "a730b40f01442bcc544fb9b497125cce1b601cb1f8a80ecaeefec53a4805a26d"
+  }
+}

@@ -1,0 +1,143 @@
+/* Read-only shift review. Keep the tracking controls in a single row,
+   including the compact map overlay and detached camera instrument. */
+#motionMonitor .motionSourceBar:has(#shiftResults:not([hidden])) .motionSourceLabel { display:none }
+#motionMonitor .motionSourceBar:has(#shiftResults:not([hidden])) #motionSource { flex:1 1 85px }
+#motionMonitor #shiftResults {
+  align-items:center; gap:4px; border-radius:4px; border:1px solid #53888b;
+  padding:3px 6px; min-height:30px; background:#18363e; color:#abf5ea;
+  font:660 12px/1.15 system-ui,sans-serif; pointer-events:auto; cursor:pointer;
+}
+#motionMonitor #shiftResults:not([hidden]) { display:inline-flex }
+#motionMonitor #shiftResults:hover { background:#23515b; color:white }
+#motionMonitor .motionFleetRows:has(.shiftRecap:not([hidden])) .motionFleetEmpty { display:none }
+#motionMonitor .shiftRecap { grid-column:1/-1; color:#c2d5e3; font:550 12px/1.35 system-ui,sans-serif; min-width:0 }
+#motionMonitor .shiftRecap > div:first-child { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 6px; justify-content:space-between }
+#motionMonitor .shiftRecap strong { color:#edfaff; font-size:13px }
+#motionMonitor .shiftRecap span { color:#91efda }
+#motionMonitor .shiftRecap p { color:#adbecd; margin:2px 0 7px; font-size:11px }
+#motionMonitor .srBrief { display:grid; gap:3px }
+#motionMonitor .srBrief button {
+  display:grid; text-align:left; grid-template-columns:1fr auto; align-items:center; padding:5px 7px;
+  margin:0; min-width:0; gap:1px 3px; font:600 12px/1.2 system-ui,sans-serif; cursor:pointer;
+  background:#1c2f3e; border:1px solid #354e60; border-radius:4px; color:#e8f0f6;
+}
+#motionMonitor .srBrief button:hover { border-color:#99e0da }
+#motionMonitor .srBrief button span { color:inherit }
+#motionMonitor .srBrief small { grid-area:2/1; color:#bed0dd; font-size:11px }
+#motionMonitor .srBrief b { grid-area:1/2/3/3; font-size:11px; color:#ffcd94; font-variant-numeric:tabular-nums }
+#motionMonitor .srBrief :is([data-phase=placed],[data-phase=visit-complete]) b { color:#92ebda }
+#motionMonitor:not(.mapExpanded #motionMonitor) .srBrief b { grid-area:3/1/4/3 }
+@media (pointer:coarse),(max-width:640px) {
+  #motionMonitor #shiftResults, #motionMonitor .srBrief button { min-height:44px }
+}
+#shiftReport {
+  --edge:#354857; --soft:#aebfce; --mint:#78ead4; --apricot:#ffc38b;
+  --mono:ui-monospace,Consolas,monospace;
+  color-scheme:dark; position:fixed; padding:0; box-sizing:border-box; margin:auto;
+  color:#f4f8fb; background:#101c27; border:1px solid #435b6a; border-radius:16px;
+  box-shadow:0 32px 100px #0009; font:500 14px/1.4 system-ui,sans-serif; text-align:start;
+  max-width:none; width:min(1060px,96vw); max-height:min(92dvh,900px);
+  font-variant-numeric:tabular-nums; overscroll-behavior:contain;
+}
+#shiftReport[open] { display:flex; flex-direction:column }
+#shiftReport::backdrop { background:#030d17bd; backdrop-filter:blur(5px) }
+#shiftReport * { box-sizing:border-box; min-width:0 }
+#shiftReport :is(header,footer,.srQnx>div,.srClock) { display:flex; justify-content:space-between; gap:10px; align-items:center }
+#shiftReport :is(header,footer) { background:#172632; flex:none; padding:10px 24px }
+#shiftReport header { height:auto; position:static; border-bottom:1px solid var(--edge) }
+#shiftReport header small { font-weight:620; color:var(--mint); font-size:12px; letter-spacing:.02em }
+#shiftReport :is(h2,h3,p) { margin:0; color:inherit; font-family:inherit }
+#shiftReport h2 { font-weight:680; font-size:clamp(22px,3.1vw,30px); line-height:1.2; letter-spacing:-.036em }
+#shiftReport :is(button,summary) { font:inherit; cursor:pointer; touch-action:manipulation; pointer-events:auto }
+#shiftReport button { appearance:none; display:block; padding:8px 14px; min-height:44px; margin:0; background:#1b3442;
+  color:inherit; font-weight:650; border:1px solid #547180; border-radius:7px }
+#shiftReport button:hover { border-color:var(--mint); background:#244154 }
+#shiftReport button.srBack { flex:none; color:#14232c; border-color:transparent; background:var(--apricot) }
+#shiftReport button.srBack:hover { background:#ffdcac }
+#shiftReport :focus-visible { outline:2px solid #fdf2bf; outline-offset:2px }
+#shiftReport .srScroll { padding:15px 24px; overflow:auto; overscroll-behavior:contain; scrollbar-color:#67849b #101c27 }
+#shiftReport .srMetrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px }
+#shiftReport .srMetrics>div { padding-left:16px; border-left:1px solid var(--edge) }
+#shiftReport .srMetrics>div:first-child { padding:0; border:0 }
+#shiftReport .srMetrics span { color:var(--soft); font-size:13px }
+#shiftReport .srMetrics b { display:block; font-size:clamp(19px,3.2vw,32px); font-weight:620; letter-spacing:-.04em; line-height:1.2 }
+#shiftReport .srMetrics>div:nth-child(2) b { color:var(--mint) }
+#shiftReport .srClock { flex-wrap:wrap; padding:14px 0 12px; gap:2px 8px }
+#shiftReport .srClock span { font:12px/1.3 var(--mono); color:#b9cddb }
+#shiftReport .srGrid { display:grid; grid-template-columns:1.55fr 1fr; gap:20px; align-items:start }
+#shiftReport .srLegend { display:flex; flex-wrap:wrap; gap:6px 15px; margin:2px 0 10px; font-size:12px; color:#c2d3e0 }
+#shiftReport .srLegend span:not([hidden]) { display:inline-flex; align-items:center; gap:5px }
+#shiftReport .srLegend span:before { content:""; width:9px; height:9px; background:var(--bar); border-radius:2px }
+#shiftReport :is(.srLegend,.srTrack)>:first-child { --bar:#99b7f1 }
+#shiftReport :is(.srLegend,.srTrack)>:nth-child(2) { --bar:#50cbc4 }
+#shiftReport :is(.srLegend,.srTrack)>:nth-child(3) { --bar:#eaaa66 }
+#shiftReport :is(.srLegend,.srTrack)>:nth-child(4) { --bar:#c8fbb4 }
+#shiftReport .srLegend .srStops, #shiftReport .stop { --bar:#fe8980 }
+#shiftReport .srLegend .srResumes, #shiftReport .resume { --bar:#f4f8fa }
+#shiftReport .srLegend :is(.srStops,.srResumes):before { width:3px; height:11px }
+#shiftReport .srHint { margin:-2px 0 10px; color:#b5c7d5; font-size:12px }
+#shiftReport .srRows { display:grid; gap:7px }
+#shiftReport .srRow { text-align:left; padding:12px 14px 15px; background:#172733; border-color:#354958; scroll-margin-top:8px }
+#shiftReport .srRow[aria-pressed=true] { border-color:var(--mint); background:#19353e; box-shadow:inset 3px 0 var(--mint) }
+#shiftReport .srLine { display:flex; flex-wrap:wrap; gap:2px 10px; align-items:baseline }
+#shiftReport .srLine small { color:#c6d5df; font-size:12px; font-weight:500 }
+#shiftReport .srLine em { font:600 11px/1.25 var(--mono); color:#a3e6e3 }
+#shiftReport .srLine b { margin-left:auto; font-weight:600; color:var(--apricot); font-size:12px }
+#shiftReport :is([data-phase=placed],[data-phase=visit-complete]) b { color:var(--mint) }
+#shiftReport .srTrack { position:relative; display:block; background:repeating-linear-gradient(90deg,#0d1821 0 calc(10% - 1px),#324654 0 10%);
+  border-radius:4px; margin-top:11px; height:8px }
+#shiftReport .srTrack i { position:absolute; top:0; bottom:0; background:var(--bar) }
+#shiftReport .srTrack u { position:absolute; z-index:1; top:-3px; height:14px; width:3px; transform:translateX(-50%); background:var(--bar); border-radius:1px; box-shadow:0 0 0 1px #10232e }
+#shiftReport .srTrack:after { content:""; position:absolute; top:-2px; width:2px; height:12px; background:#fff; left:var(--end); transform:translateX(-50%) }
+#shiftReport .srDetail { padding:16px; background:#0d1821; border:1px solid var(--edge); border-radius:9px }
+#shiftReport .srOver { color:var(--mint); font:600 12px/1.45 var(--mono); margin:0 0 6px }
+#shiftReport h3 { font-size:20px; line-height:1.25; letter-spacing:-.02em; font-weight:650 }
+#shiftReport .srCargo { color:#d0dee6; margin-top:4px; font-size:13px }
+#shiftReport .srEvents { padding:0; margin:10px 0; list-style:none; font-size:13px }
+#shiftReport .srEvents li { display:flex; gap:5px; align-items:center; margin:0; padding:2px 0 }
+#shiftReport .srEvents li:after { content:""; border-bottom:1px dotted #415369; flex:auto }
+#shiftReport .srEvents b { order:2; font:600 13px var(--mono); color:#ecf5ff }
+#shiftReport .srQnx { padding-top:12px; border-top:1px solid var(--edge); font-size:13px }
+#shiftReport .srQnx strong { color:var(--apricot); font-family:var(--mono) }
+#shiftReport .srReason { margin:3px 0 5px; font-size:12px; color:#c1ced8 }
+#shiftReport .srQnx summary { color:var(--mint); padding:6px 0; font-weight:610 }
+#shiftReport .srWire { color:#c8d8e5; font-size:12px }
+#shiftReport .srWire small { font:610 11px var(--mono); color:var(--apricot) }
+#shiftReport pre { font:12px/1.4 var(--mono); margin:2px 0 7px; white-space:pre-wrap; overflow-wrap:anywhere; user-select:text }
+#shiftReport footer { border-top:1px solid var(--edge); padding-block:10px }
+#shiftReport footer span { font-size:12px; color:var(--soft) }
+#shiftReport .srSave { flex:none }
+@media (min-width:761px) and (max-height:800px) {
+  #shiftReport .srRow { padding:8px 12px 10px }
+  #shiftReport .srTrack { margin-top:9px }
+  #shiftReport .srScroll { padding-block:10px }
+}
+@media (max-width:760px) {
+  #shiftReport { width:100%; max-height:98dvh; border-radius:12px }
+  #shiftReport :is(header,footer,.srScroll) { padding:12px }
+  #shiftReport button { font-size:13px; padding:7px 9px }
+  #shiftReport .srGrid { display:block }
+  #shiftReport .srLine { display:grid; grid-template-columns:1fr auto }
+  #shiftReport .srLine small { grid-area:2/1 }
+  #shiftReport .srRow { padding:9px 10px 12px }
+  #shiftReport .srTrack { margin-top:8px; height:6px }
+  #shiftReport .srTrack u { height:12px }
+  #shiftReport .srTrack:after { height:10px }
+  #shiftReport .srLine em { grid-area:2/2; text-align:right; font-size:10px }
+  #shiftReport .srLine b { grid-area:1/2 }
+  #shiftReport .srLegend { gap:6px 8px; font-size:11px }
+  #shiftReport .srMetrics { gap:9px 5px }
+  #shiftReport .srMetrics span { font-size:11px }
+  #shiftReport .srMetrics>div { padding-left:6px }
+  #shiftReport .srDetail { padding:11px }
+  #shiftReport .srQnx summary { min-height:44px; display:list-item; padding-block:12px }
+}
+@media(max-width:355px) {
+  #shiftReport .srMetrics { grid-template-columns:1fr 1fr }
+  #shiftReport .srMetrics>div:nth-child(3) { padding:0; border:none }
+}
+@media(max-height:540px) {
+  #shiftReport { max-height:100dvh }
+  #shiftReport :is(header,footer,.srScroll) { padding:5px 12px }
+  #shiftReport header small { display:none }
+}

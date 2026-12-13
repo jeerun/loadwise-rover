@@ -8,6 +8,20 @@ The launcher loads the signed composer on demand. The presets in `operator_ui/st
 
 Run `node operator_ui/check_fleet_batch.mjs PYTHON` to exercise admission and rollback. After staging below, run `node operator_ui/check_dispatch_composer.mjs PYTHON CHROME build/loadwise-map/site build/loadwise-map/dispatch`. The browser check compares each mapped route to the registered record, cancels the draft, sends five jobs, and checks the monitor. Rebuild changed composer JavaScript with `python -m operator_ui.paired_optics_build --fleet-dispatch --build PATH_TO_ESBUILD_0_25_12`.
 
+### Review the five orders
+
+The public launcher loads the results script and stylesheet after the first order. The monitor retains the last five orders when the fleet stops. **Results** opens the shift history, where each row links an order to its recorded QNX exchange and browser events. A stop marker identifies the operator's request. Braking takes time. Only `placed_at` credits a load or mass. A travel-only arrival earns one visit. Closing the report returns to the same view. Saving reuses the map's shift log.
+
+Use the Playwright setup and loopback URL from [the camera checks](#check-the-five-front-cameras). The test advances the browser simulation clock, inspects the four handoffs and the Scout, checks all five recorded request/reply pairs and verifies the downloaded log. The loopback-only negative test changes one asset per browser context and checks that a retry preserves the orders.
+
+```text
+node operator_ui/check_shift_results.mjs chromium URL build/results-desktop 1440x900 --negative
+node operator_ui/check_shift_results.mjs webkit URL build/results-phone 390x844
+node operator_ui/check_shift_results.mjs firefox URL build/results-firefox 1280x720
+```
+
+For a hosted URL omit `--negative`. Use a fresh output folder. For source changes run `python -m operator_ui.paired_optics_build FLAG --build PATH_TO_ESBUILD_0_25_12` separately for each changed bundle. The flags are `--shift-results` for JavaScript, `--shift-style` for CSS, `--fleet-launcher` for the loader and `--workspace` for the tour. If the workspace changes, refresh the shared presentation with `python -m scripts.stage_judge_site --register-shared-pages`. Repeat the staged browser visits before release.
+
 ## Check the five front cameras
 
 After expanding the map, choose a vehicle image. Use the **Map** thumbnail to return. On short screens the onboard lens and monitor share the screen. Narrow previews use the same IDs as the map. The browser reads the survey once from the signed order page. `export_fleet_orders.py` rejects a mismatch with `sim/factory_square.json`.
