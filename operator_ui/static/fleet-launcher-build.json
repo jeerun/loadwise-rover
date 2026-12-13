@@ -1,0 +1,19 @@
+{
+  "schema": "loadwise-fleet-launcher/1",
+  "compiler": "esbuild 0.25.12",
+  "flags": [
+    "--minify",
+    "--target=es2020",
+    "--charset=utf8",
+    "--legal-comments=none"
+  ],
+  "sources": {
+    "operator_ui/static/fleet_dispatch_launcher.js": "3af8341be606b10fb9ac013d807490cbc4c04314be7a93004c6ba9b384584bae"
+  },
+  "output": {
+    "path": "operator_ui/static/fleet-launcher.min.js",
+    "public_path": "submission/fleet-dispatch-hooks.json",
+    "bytes": 4080,
+    "sha256": "0bb0d4f778173a92862727d403d4f401d186060b15733c9d3ba64be9cc5aa423"
+  }
+}

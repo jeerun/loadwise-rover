@@ -11,12 +11,12 @@ function installShiftTour(desk, tour, launcher, mark) {
   show.before(previous);
   show.after(next);
   const steps = [
-    ["Find a carton", "Find a box shows the shelf, tier and bay of each carton. Open it to inspect a box, then close it to return here.", ["#deliveryFindBox"]],
-    ["Dispatch a vehicle", "Send one delivery with the form. For several destinations, open AI dispatch and describe the jobs in one sentence. Match the numbered routes to their receivers before confirming.", ["#deliverySend", "#deliveryAnother", "#deliveryTo"]],
-    ["Open a front camera", "Open a vehicle camera to follow its route. The map thumbnail returns you to the same shift.", ["#fleetCameraBack", "[data-touch-vehicle-camera]", "#fleetCameraBrowse", "#mapSizeToggle"]],
-    ["Track one truck or the fleet", "In ETA & QNX, choose In transit or a vehicle. The graph shows the browser’s arrival estimate. Each route decision identifies its recorded QNX reply.", ["#motionSource", "#motionMonitor > summary"]],
-    ["Stop and resume", "Stop brakes the selected moving forklift. When it comes to rest, Resume continues its delivery. The map and camera follow the same truck.", ["#fleetCameraTruckStop", "#fleetMapTruckStop"]],
-    ["Inspect the QNX proof", "QNX proof lists the recorded decisions. For a quick comparison, open Off-center pallet at the top. Switch to Both aligned to see which truck changes at the same instant.", ["#controlRoomProof"]]
+    ["Find a carton", "Open Find a box to inspect a carton by rack, tier and bay. Close it to return.", ["#deliveryFindBox"]],
+    ["Dispatch a vehicle", "Choose “Try all 5 robots” and check the numbered stops before you send. For your own request, use AI dispatch.", ["#dispatchConfirm", "#dispatchShift", "#deliverySend"]],
+    ["Open a front camera", "Expand the map for all five cameras. Select a robot, then use the map thumbnail to return.", ["#fleetCameraBack", "[data-touch-vehicle-camera]", "#fleetCameraBrowse", "#mapSizeToggle"]],
+    ["Track one truck or the fleet", "Choose In transit or one robot. The graph estimates arrival. Confirm each handoff to place a load.", ["#motionSource", "#motionMonitor > summary"]],
+    ["Stop and resume", "Stop brakes the selected forklift. Resume after it stops. Watch the other robots on the map.", ["#fleetCameraTruckStop", "#fleetMapTruckStop"]],
+    ["Inspect the QNX proof", "After dispatch, open Results and select a robot to see its reply. Explore other tests in “What QNX controls”.", ["#shiftResults", "#controlRoomProof"]]
   ];
   let index = 0, target = null, pending = 0;
   function visible(selectors) {
@@ -52,9 +52,13 @@ function installShiftTour(desk, tour, launcher, mark) {
     const [title, description, selectors] = steps[index];
     let text = description;
     target = visible(selectors);
+    if (index === 1 && window.fleetTelemetrySnapshot?.().history.length && target?.id !== "dispatchConfirm") {
+      target = visible(["#mapSizeToggle"]);
+      text = "Orders sent. Expand the map to follow the fleet.";
+    }
     if (!target && title === "Stop and resume") {
       target = visible(["#deliverySend", "#deliveryAnother", "#deliveryTo", "#fleetCameraBack"]);
-      text = "Send a pallet delivery and select its moving forklift. Stop and Resume appear on the map and in that truck’s front camera.";
+      text = "Send a pallet and select its moving forklift to use Stop and Resume.";
     }
     if (!target && document.querySelector(".workspace.mapExpanded")) {
       target = visible(["#fleetCameraBack", "#mapSizeToggle"]);
@@ -85,6 +89,7 @@ function installShiftTour(desk, tour, launcher, mark) {
     document.removeEventListener("loadwise:map-expanded", moveWithMap);
     document.removeEventListener("keydown", escape);
     document.removeEventListener("toggle", refresh, true);
+    document.removeEventListener("focusin", refresh);
   }
   function refresh() {
     cancelAnimationFrame(pending);
@@ -125,6 +130,8 @@ function installShiftTour(desk, tour, launcher, mark) {
     document.addEventListener("loadwise:map-expanded", moveWithMap);
     document.addEventListener("keydown", escape);
     document.addEventListener("toggle", refresh, true);
+    // Lazy preview and confirmation focus the next control asynchronously.
+    document.addEventListener("focusin", refresh);
     update();
     heading.focus({preventScroll:true});
   }

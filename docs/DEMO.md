@@ -12,6 +12,10 @@ Use [loadwiserover.com](https://loadwiserover.com/) for the **One Map** presenta
 | 2:08 | Open [Traffic stop](https://loadwiserover.com/submission/Traffic-Stop.html). Here a QNX process exits. Follow the last grant through expiry to host braking in the separate recorded experiment. |
 | 2:38 | Scan the QR or enter **loadwiserover.com** to run a new browser shift. |
 
+### After the QR scan
+
+On the hosted map, send the five orders. Open **Results** from **ETA & QNX** during the run to see which loads are still waiting for unload. Return to the same camera or map and confirm the handoffs. Open **Results** again. The two 33 kg pallets and two 30 kg cases add up to 126 kg only once all four placements finish. The Scout completes a separate visit. Select a row and expand **Host request & QNX reply** to inspect the archived exchange. **Save shift log** keeps the individual orders and browser event times.
+
 ## Five-minute presenter script
 
 Present from the factory control room, `submission/Fleet-Orders.html`, opened from disk in Chrome or Edge. Use only the controls below. They are the same controls the [judge's guide](JUDGES.md#five-minute-path) names, and `node operator_ui/check_judge_path.mjs` presses them on a desktop and a phone. Say "recorded" for every QNX decision on screen. The page replays the decisions; it does not contact a guest.

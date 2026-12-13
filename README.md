@@ -15,6 +15,7 @@ Dispatch four loads and a Scout from one screen. Stop Forklift 01 after it clear
 1. Choose **Try all 5 robots**. Match each number on the map to its destination and recorded QNX reply. Nothing moves until you confirm.
 2. Select **Send 5 orders → Expand map**. Two forklifts carry pallets to Shipping and Packing, two carriers take cases to the conveyor and storage, and the Scout visits Outbound. **ETA & QNX** shows which vehicles have to wait.
 3. Open Forklift 01's camera and stop it. Watch the other vehicles on the map. A stopped truck can block a shared aisle. Resume it to clear the way.
+4. Confirm the four unloads. Open **ETA & QNX → Results**. Select a robot to see when it loaded, stopped or arrived and which recorded route QNX approved. **Save shift log** downloads the orders. The unloaded Scout counts as a visit.
 
 **Try two forklifts** runs just the pallet jobs. To plan your own group, open **AI dispatch** and preview your request before confirming. Both presets work without an AI account. The browser schedules movement and estimates arrival times from recorded QNX route approvals. **QNX proof** opens the underlying evidence.
 

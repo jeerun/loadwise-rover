@@ -690,6 +690,12 @@ def expanded_assets(archive,prefix=""):
                                 "fleet_orders_members.js","fleet_dispatch_launcher.js","fleet_dispatch_language.js",
                                 "fleet_dispatch_paths.js","fleet_dispatch_batch.js","fleet_dispatch_composer.js",
                                 "fleet_dispatch_composer.css","fleet-dispatch.min.js","fleet-dispatch-build.json"))
+                            if b'checked_bundle(bundle="fleet-launcher")' in drive_source:
+                                studio_code+=("operator_ui/check_shift_results.mjs",)
+                                studio_code+=tuple("operator_ui/static/"+file for file in (
+                                    "fleet-launcher.min.js","fleet-launcher-build.json",
+                                    "fleet_shift_results.js","fleet-results.min.js","fleet-results-build.json",
+                                    "fleet_shift_results.css","fleet-results.min.css","fleet-results-style-build.json"))
                             if b"fleet_dispatch_service.json" in drive_source:
                                 studio_code+=("operator_ui/static/fleet_dispatch_service.json","operator_ui/static/fleet_dispatch_api.js",
                                               "operator_ui/check_dispatch_api.mjs","operator_ui/check_dispatch_api_map.mjs",

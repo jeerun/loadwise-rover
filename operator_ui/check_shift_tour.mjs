@@ -64,10 +64,15 @@ for (const [width, height, touch] of [[1440, 900, false], [320, 690, true]]) {
     await press("#shelfClose");
     await recordStep(1, "#deliveryFindBox");
     await press("#tourNext");
-    await recordStep(2, "#deliverySend");
+    await recordStep(2, "#dispatchShift");
     assert.equal(await evaluate("squareFleetInspection().history.length"), 0);
-    await press("#deliverySend");
-    await until(() => evaluate("squareFleetInspection().history.length === 1"), "one explicit delivery");
+    await press("#dispatchShift");
+    await recordStep(2, "#dispatchConfirm");
+    assert.equal(await evaluate("document.querySelectorAll('[data-draft-route]').length"), 5);
+    assert.equal(await evaluate("squareFleetInspection().history.length"), 0);
+    await press("#dispatchConfirm");
+    await until(() => evaluate("squareFleetInspection().history.length === 5"), "one explicit group");
+    await recordStep(2, "#mapSizeToggle");
     await press("#tourNext");
     await recordStep(3, "#fleetCameraBrowse,[data-touch-vehicle-camera]");
     await press("[data-tour-target]");
@@ -82,17 +87,28 @@ for (const [width, height, touch] of [[1440, 900, false], [320, 690, true]]) {
     await press("#tourNext");
     await recordStep(5, "#fleetMapTruckStop,#deliverySend,#deliveryAnother,#deliveryTo");
     await press("#tourNext");
-    await recordStep(6, "#controlRoomProof");
+    await recordStep(6, "#shiftResults");
+    await press("#shiftResults");
+    await until(() => evaluate("document.querySelectorAll('#shiftReport[open] .srRow').length === 5"), "five results");
+    await press(".srBack");
+    await recordStep(6, "#shiftResults");
     await press("#tourNext");
     assert.equal(await evaluate("deliveryTour.hidden && document.activeElement === tourStart && !document.querySelector('[data-tour-target]')"), true);
-    assert.equal(await evaluate("squareFleetInspection().history.length"), 1);
+    assert.equal(await evaluate("squareFleetInspection().history.length"), 5);
+    await press("#fleetReset");
+    await until(() => evaluate("squareFleetInspection().history.length === 0 && shiftResults.hidden"), "cleared results");
     await press("#tourStart");
+    for (let step = 1; step < 6; step++) await press("#tourNext");
+    await recordStep(6, "#controlRoomProof");
+    assert.equal(await evaluate("squareFleetInspection().history.length"), 0);
     if (touch) await press("#tourEnd");
     else {
       await cdp("Input.dispatchKeyEvent", {type:"rawKeyDown", key:"Escape", code:"Escape", windowsVirtualKeyCode:27});
       await cdp("Input.dispatchKeyEvent", {type:"keyUp", key:"Escape", code:"Escape", windowsVirtualKeyCode:27});
     }
     assert.equal(await evaluate("deliveryTour.hidden && !document.querySelector('#tourSpotlight')"), true);
+    await press("#deliverySend");
+    await until(() => evaluate("squareFleetInspection().history.length === 1"), "one explicit delivery");
     assert.deepEqual(exceptions, []);
     const manifest = await evaluate(`(async () => {
       const response = await fetch(${JSON.stringify(new URL("manifest.json",root).href)});
@@ -101,7 +117,7 @@ for (const [width, height, touch] of [[1440, 900, false], [320, 690, true]]) {
         n => n.toString(16).padStart(2,"0")).join("");
     })()`);
     await writeFile(path.join(out, width + ".json"), JSON.stringify({browser:info.product,width,height,touch,
-      source:publicRoot || "loopback stage",manifest_sha256:manifest,steps:rows,orders:1}, null, 2)+"\n");
-    console.log("PASS", width, "six tour steps, cab return, focus, one explicit order");
+      source:publicRoot || "loopback stage",manifest_sha256:manifest,steps:rows,groupOrders:5,unconfirmedOrders:0,orders:1}, null, 2)+"\n");
+    console.log("PASS", width, "six tour steps, group preview and dispatch, cab return, results, no auto-dispatch, one manual order");
   }, ["--stage",stage], "operator_ui/serve_camera_stage.py");
 }
