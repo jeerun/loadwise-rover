@@ -1,0 +1,369 @@
+{
+  "schema": "loadwise-relay-running/1",
+  "url": "https://loadwiserover.com/?relay=F-N2-L3-B5",
+  "engine": "chromium",
+  "version": "158.0.8127.108",
+  "scope": "Browser kinematics on the normal animation clock. No guest or physical validation.",
+  "rate": 1,
+  "started_utc": "2026-12-13T12:34:08.807Z",
+  "errors": [],
+  "manifest": "299f306c520d1bae02d8d8abf65cf044628d565991637e962a8e058f81e0ea4c",
+  "awaiting_release": {
+    "elapsed_ms": 1200.8999999821244,
+    "phase": "check",
+    "owner": "PT1",
+    "sim_time_s": 175.66728383620023,
+    "pt1_station_m": 0,
+    "center_xyz_m": [
+      48.1,
+      3.33,
+      0.615
+    ]
+  },
+  "operator_pause": {
+    "elapsed_ms": 1203.6999999821128,
+    "phase": "transit",
+    "owner": "PT1",
+    "sim_time_s": 187.9964838361961,
+    "pt1_station_m": 10.196279999996278,
+    "center_xyz_m": [
+      56.80879588485208,
+      3.6867309791541327,
+      0.615
+    ]
+  },
+  "motion": {
+    "samples": 36159,
+    "changes": [
+      {
+        "phase": "align",
+        "owner": "F-N2-L3-B5",
+        "elapsed_s": 1.3047999999999957,
+        "unit_id": "F-N2-L3-B5",
+        "mast_m": 0.325,
+        "pt1_m": 0,
+        "on_forks": false,
+        "seated": false,
+        "clear": false,
+        "released": false,
+        "center_xyz_m": [
+          53.089999999999996,
+          7.340000000000001,
+          3.061
+        ]
+      },
+      {
+        "phase": "reach",
+        "owner": "F-N2-L3-B5",
+        "elapsed_s": 32.68950000000069,
+        "unit_id": "F-N2-L3-B5",
+        "mast_m": 0.455,
+        "pt1_m": 0,
+        "on_forks": false,
+        "seated": false,
+        "clear": false,
+        "released": false,
+        "center_xyz_m": [
+          53.089999999999996,
+          7.340000000000001,
+          3.061
+        ]
+      },
+      {
+        "phase": "insert",
+        "owner": "F-N2-L3-B5",
+        "elapsed_s": 45.89690000000129,
+        "unit_id": "F-N2-L3-B5",
+        "mast_m": 2.7,
+        "pt1_m": 0,
+        "on_forks": false,
+        "seated": false,
+        "clear": false,
+        "released": false,
+        "center_xyz_m": [
+          53.089999999999996,
+          7.340000000000001,
+          3.061
+        ]
+      },
+      {
+        "phase": "lift",
+        "owner": "F-RT",
+        "elapsed_s": 65.40310000000169,
+        "unit_id": "F-N2-L3-B5",
+        "mast_m": 2.7360008273937844,
+        "pt1_m": 0,
+        "on_forks": true,
+        "seated": false,
+        "clear": false,
+        "released": false,
+        "center_xyz_m": [
+          53.089999999999996,
+          7.340000000000001,
+          3.0610008273937845
+        ]
+      },
+      {
+        "phase": "extract",
+        "owner": "F-RT",
+        "elapsed_s": 66.6691000000014,
+        "unit_id": "F-N2-L3-B5",
+        "mast_m": 2.825,
+        "pt1_m": 0,
+        "on_forks": true,
+        "seated": false,
+        "clear": false,
+        "released": false,
+        "center_xyz_m": [
+          53.089999999999996,
+          7.3399999791771,
+          3.1500000000000004
+        ]
+      },
+      {
+        "phase": "lower",
+        "owner": "F-RT",
+        "elapsed_s": 85.57929999999779,
+        "unit_id": "F-N2-L3-B5",
+        "mast_m": 2.8249994052928966,
+        "pt1_m": 0,
+        "on_forks": true,
+        "seated": false,
+        "clear": false,
+        "released": false,
+        "center_xyz_m": [
+          53.089999999999996,
+          6.3275,
+          3.149999405292897
+        ]
+      },
+      {
+        "phase": "cross",
+        "owner": "F-RT",
+        "elapsed_s": 97.93309999999585,
+        "unit_id": "F-N2-L3-B5",
+        "mast_m": 0.455,
+        "pt1_m": 0,
+        "on_forks": true,
+        "seated": false,
+        "clear": false,
+        "released": false,
+        "center_xyz_m": [
+          53.089999999999996,
+          6.3275,
+          0.78
+        ]
+      },
+      {
+        "phase": "turn",
+        "owner": "F-RT",
+        "elapsed_s": 127.1157999999927,
+        "unit_id": "F-N2-L3-B5",
+        "mast_m": 0.455,
+        "pt1_m": 0,
+        "on_forks": true,
+        "seated": false,
+        "clear": false,
+        "released": false,
+        "center_xyz_m": [
+          48.985,
+          5.715000000000001,
+          0.78
+        ]
+      },
+      {
+        "phase": "approach",
+        "owner": "F-RT",
+        "elapsed_s": 138.91709999999082,
+        "unit_id": "F-N2-L3-B5",
+        "mast_m": 0.455,
+        "pt1_m": 0,
+        "on_forks": true,
+        "seated": false,
+        "clear": false,
+        "released": false,
+        "center_xyz_m": [
+          49.6,
+          3.33,
+          0.78
+        ]
+      },
+      {
+        "phase": "seat",
+        "owner": "F-RT",
+        "elapsed_s": 146.82129999998966,
+        "unit_id": "F-N2-L3-B5",
+        "mast_m": 0.4549911934803433,
+        "pt1_m": 0,
+        "on_forks": true,
+        "seated": false,
+        "clear": false,
+        "released": false,
+        "center_xyz_m": [
+          48.1,
+          3.33,
+          0.7799911934803433
+        ]
+      },
+      {
+        "phase": "release",
+        "owner": "PT1",
+        "elapsed_s": 148.14649999998946,
+        "unit_id": "F-N2-L3-B5",
+        "mast_m": 0.2899906546238387,
+        "pt1_m": 0,
+        "on_forks": false,
+        "seated": true,
+        "clear": false,
+        "released": false,
+        "center_xyz_m": [
+          48.1,
+          3.33,
+          0.615
+        ]
+      },
+      {
+        "phase": "withdraw",
+        "owner": "PT1",
+        "elapsed_s": 148.7428999999895,
+        "unit_id": "F-N2-L3-B5",
+        "mast_m": 0.254,
+        "pt1_m": 0,
+        "on_forks": false,
+        "seated": true,
+        "clear": false,
+        "released": false,
+        "center_xyz_m": [
+          48.1,
+          3.33,
+          0.615
+        ]
+      },
+      {
+        "phase": "retire",
+        "owner": "PT1",
+        "elapsed_s": 156.06519999998793,
+        "unit_id": "F-N2-L3-B5",
+        "mast_m": 0.254,
+        "pt1_m": 0,
+        "on_forks": false,
+        "seated": true,
+        "clear": true,
+        "released": false,
+        "center_xyz_m": [
+          48.1,
+          3.33,
+          0.615
+        ]
+      },
+      {
+        "phase": "check",
+        "owner": "PT1",
+        "elapsed_s": 175.66728383620023,
+        "unit_id": "F-N2-L3-B5",
+        "mast_m": 0.254,
+        "pt1_m": 0,
+        "on_forks": false,
+        "seated": true,
+        "clear": true,
+        "released": false,
+        "center_xyz_m": [
+          48.1,
+          3.33,
+          0.615
+        ]
+      },
+      {
+        "phase": "transit",
+        "owner": "PT1",
+        "elapsed_s": 175.67378383620022,
+        "unit_id": "F-N2-L3-B5",
+        "mast_m": 0.254,
+        "pt1_m": 0.000009506249999966082,
+        "on_forks": false,
+        "seated": true,
+        "clear": true,
+        "released": true,
+        "center_xyz_m": [
+          48.10000950624824,
+          3.3299988909224383,
+          0.615
+        ]
+      },
+      {
+        "phase": "dock",
+        "owner": "PT1",
+        "elapsed_s": 268.3334838361909,
+        "unit_id": "F-N2-L3-B5",
+        "mast_m": 0.254,
+        "pt1_m": 51.1574895193,
+        "on_forks": false,
+        "seated": true,
+        "clear": true,
+        "released": true,
+        "center_xyz_m": [
+          27.6,
+          10.93501513366386,
+          0.615
+        ]
+      },
+      {
+        "phase": "setdown",
+        "owner": "PT1",
+        "elapsed_s": 273.43018383619545,
+        "unit_id": "F-N2-L3-B5",
+        "mast_m": 0.254,
+        "pt1_m": 51.1574895193,
+        "on_forks": false,
+        "seated": true,
+        "clear": true,
+        "released": true,
+        "center_xyz_m": [
+          27.6,
+          12.34,
+          0.6149992486356217
+        ]
+      },
+      {
+        "phase": "backout",
+        "owner": "West receiving",
+        "elapsed_s": 275.60178383619694,
+        "unit_id": "F-N2-L3-B5",
+        "mast_m": 0.254,
+        "pt1_m": 51.1574895193,
+        "on_forks": false,
+        "seated": true,
+        "clear": true,
+        "released": true,
+        "center_xyz_m": [
+          27.6,
+          12.34,
+          0.495
+        ]
+      },
+      {
+        "phase": "delivered",
+        "owner": "West receiving",
+        "elapsed_s": 280.6954214612581,
+        "unit_id": "F-N2-L3-B5",
+        "mast_m": 0.254,
+        "pt1_m": 51.1574895193,
+        "on_forks": false,
+        "seated": true,
+        "clear": true,
+        "released": true,
+        "center_xyz_m": [
+          27.6,
+          12.34,
+          0.495
+        ]
+      }
+    ],
+    "peak_gap_s": 0.09999999999999432,
+    "max_loaded_turn_m": 0.455,
+    "max_pre_release_station_m": 0
+  },
+  "receipt_sha256": "788fe6e3127175d3f74f17a484425a152efce87c6f6a28f25098ac49e0e6ac4f",
+  "completed_utc": "2026-12-13T12:39:03.994Z",
+  "pass": true
+}

@@ -25,6 +25,62 @@ node operator_ui/check_rack_carrier_desk.mjs webkit http://127.0.0.1:8215/ build
 - **UI** owns the matching `rack_carrier_*` views, moving links and labels. The map, chart and close camera consume the same samples. Keep the two views synchronized when paused or when returning to the fleet.
 - **Integration** owns the staged transforms and checked transport streams. Regenerate affected streams with `python -m scripts.stage_judge_site --register-shared-pages --out build/relay/registered` when an input changes. Review changes under `operator_ui/static/shared_pages` before committing. Rebuild without registration and check the delivered stage.
 
+## Verify the published handoff
+
+[Release observations](../results/endurance-review/factory-square/online/README.md#rack-to-carrier) bind
+the map, camera frames and receipt to the recorded publication. Use a checkout that includes the publication receipts. Run the offline checks first. The live browser commands write to fresh output
+directories. Set `CHROME_PATH` and install Playwright for the browser checks above.
+
+```sh
+python -m scripts.check_public_release --history --require-current
+python -m scripts.check_rack_carrier_release
+node operator_ui/check_rack_carrier_running.mjs https://loadwiserover.com/ build/relay/running 1
+node results/web-sweep/rack-carrier/capture/reorders.cjs https://loadwiserover.com/ build/relay/reorders chromium relay 390
+```
+
+The running check opens the same shortcut as the film companion, switches from Auto to 1×,
+waits through the handoff, pauses during the trip and compares the entire exported record with the
+final state. The 280.695 s on the receipt are active simulated seconds. Operator holds and actual browser
+frame intervals are on a different clock. The reorders check uses fixed animation timestamps and
+tries every bay. Replace `relay` with `rack` to start in **Find a box**.
+
+### Reproduce the transfer cameras
+
+Use the [frozen capture tools](../results/web-sweep/rack-carrier/capture/) and the
+[registered lenses](../results/web-sweep/rack-carrier/optics/) with the application at
+`08959294835c`. The optical capture used an unwrapped local preview at the working revision recorded
+in each manifest. The published loader is different. All five [repeat exports](../results/web-sweep/rack-carrier/optics/comparison.json)
+preserved the recorded inputs, geometry, poses and instances. One 3072 × 320 lane texture differed by
+one intensity step in four color components per scene. The scene files have distinct hashes.
+The original handoff [shutter](../results/web-sweep/rack-carrier/optics/handoff/F.json) captured this
+[4K view](../results/web-sweep/rack-carrier/optics/handoff/F.jpg) at 148.20 s. The headless renderer
+took zero physics steps. Retain the original receipts when rerendering.
+
+From the checkout root in PowerShell, set `$env:ISAAC_PYTHON` to the local Isaac Python launcher
+and `$env:LW_KIT` to its build string. The capture used Isaac Sim 6.2, an RTX GPU, Pillow and NumPy.
+Use empty output paths. The first two exposures warm the renderer.
+
+```powershell
+$proof = "results/web-sweep/rack-carrier"
+$env:LW_REPO = (Get-Location).Path
+python -m operator_ui.rack_carrier_edition --out build/relay/preview
+$env:LW_ASSETS = (Resolve-Path build/relay/preview).Path
+node "$proof/capture/relay-lens.cjs" build/relay/scenes build/relay/preview
+& $env:ISAAC_PYTHON "$proof/capture/relay_photo.py" build/relay/scenes/handoff.json.gz build/relay/new-handoff "$proof/optics/handoff/shots.json"
+```
+
+For the optional silent walkthrough, keep the local stage at `build/relay/site` running on port 8215.
+In the same shell, set `$env:LW_FF` to FFmpeg with `ffprobe.exe` beside it. The capture uses the desktop
+browser controls, auto speed and fixed animation timestamps. The encoder checks the 1,282 original
+frame slots and order of custody. Re-register the captions before editing any cut. Keep the
+43-second clip separate from the One Map film. Use `python -m scripts.check_rack_carrier_release --clip PATH_TO_ORIGINAL_HANDOFF_MP4` to verify a copy of the original file. A newly encoded clip can differ.
+
+```powershell
+$hash = (Get-FileHash build/relay/site/manifest.json).Hash.ToLowerInvariant()
+node "$proof/capture/operator-cut.cjs" http://127.0.0.1:8215/ build/relay/take1 $hash
+python "$proof/capture/cut.py"
+```
+
 ## Check a whole shift
 
 Use **Try all 5 robots → Send 5 orders → Expand map** on the staged or hosted map. **Try two forklifts** selects just the first pair. The unmodified offline archive predates the shortcuts.

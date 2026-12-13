@@ -1,0 +1,223 @@
+{
+ "streams": [
+  {
+   "index": 0,
+   "codec_name": "h264",
+   "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+   "profile": "High",
+   "level": 40,
+   "codec_type": "video",
+   "codec_tag_string": "avc1",
+   "codec_tag": "0x31637661",
+   "mime_codec_string": "avc1.640028",
+   "width": 1920,
+   "height": 1080,
+   "coded_width": 1920,
+   "coded_height": 1080,
+   "has_b_frames": 2,
+   "sample_aspect_ratio": "1:1",
+   "display_aspect_ratio": "16:9",
+   "pix_fmt": "yuv420p",
+   "color_range": "tv",
+   "color_space": "bt709",
+   "chroma_location": "center",
+   "field_order": "progressive",
+   "is_avc": "true",
+   "nal_length_size": "4",
+   "id": "0x1",
+   "r_frame_rate": "30/1",
+   "avg_frame_rate": "30/1",
+   "time_base": "1/15360",
+   "start_pts": 0,
+   "start_time": "0.000000",
+   "duration_ts": 656384,
+   "duration": "42.733333",
+   "bit_rate": "8547017",
+   "bits_per_raw_sample": "8",
+   "nb_frames": "1282",
+   "extradata_size": 51,
+   "disposition": {
+    "default": 1,
+    "dub": 0,
+    "original": 0,
+    "comment": 0,
+    "lyrics": 0,
+    "karaoke": 0,
+    "forced": 0,
+    "hearing_impaired": 0,
+    "visual_impaired": 0,
+    "clean_effects": 0,
+    "attached_pic": 0,
+    "timed_thumbnails": 0,
+    "non_diegetic": 0,
+    "captions": 0,
+    "descriptions": 0,
+    "metadata": 0,
+    "dependent": 0,
+    "still_image": 0,
+    "multilayer": 0
+   },
+   "tags": {
+    "language": "und",
+    "handler_name": "VideoHandler",
+    "encoder": "Lavc63.24.100 libx264"
+   }
+  },
+  {
+   "index": 1,
+   "codec_name": "mov_text",
+   "codec_long_name": "MOV text",
+   "codec_type": "subtitle",
+   "codec_tag_string": "tx3g",
+   "codec_tag": "0x67337874",
+   "id": "0x2",
+   "r_frame_rate": "0/0",
+   "avg_frame_rate": "0/0",
+   "time_base": "1/1000000",
+   "start_pts": 0,
+   "start_time": "0.000000",
+   "duration_ts": 42700000,
+   "duration": "42.700000",
+   "bit_rate": "123",
+   "nb_frames": "26",
+   "extradata_size": 68,
+   "disposition": {
+    "default": 1,
+    "dub": 0,
+    "original": 0,
+    "comment": 0,
+    "lyrics": 0,
+    "karaoke": 0,
+    "forced": 0,
+    "hearing_impaired": 0,
+    "visual_impaired": 0,
+    "clean_effects": 0,
+    "attached_pic": 0,
+    "timed_thumbnails": 0,
+    "non_diegetic": 0,
+    "captions": 0,
+    "descriptions": 0,
+    "metadata": 0,
+    "dependent": 0,
+    "still_image": 0,
+    "multilayer": 0
+   },
+   "tags": {
+    "language": "eng",
+    "handler_name": "SubtitleHandler"
+   }
+  },
+  {
+   "index": 2,
+   "codec_name": "bin_data",
+   "codec_long_name": "binary data",
+   "codec_type": "data",
+   "codec_tag_string": "text",
+   "codec_tag": "0x74786574",
+   "id": "0x3",
+   "r_frame_rate": "0/0",
+   "avg_frame_rate": "0/0",
+   "time_base": "1/3000000",
+   "start_pts": 0,
+   "start_time": "0.000000",
+   "duration_ts": 128200000,
+   "duration": "42.733333",
+   "bit_rate": "35",
+   "nb_frames": "6",
+   "extradata_size": 63,
+   "disposition": {
+    "default": 0,
+    "dub": 0,
+    "original": 0,
+    "comment": 0,
+    "lyrics": 0,
+    "karaoke": 0,
+    "forced": 0,
+    "hearing_impaired": 0,
+    "visual_impaired": 0,
+    "clean_effects": 0,
+    "attached_pic": 0,
+    "timed_thumbnails": 0,
+    "non_diegetic": 0,
+    "captions": 0,
+    "descriptions": 0,
+    "metadata": 0,
+    "dependent": 0,
+    "still_image": 0,
+    "multilayer": 0
+   },
+   "tags": {
+    "language": "eng",
+    "handler_name": "SubtitleHandler"
+   }
+  }
+ ],
+ "chapters": [
+  {
+   "id": 0,
+   "time_base": "1/3000000",
+   "start": 0,
+   "start_time": "0.000000",
+   "end": 13800000,
+   "end_time": "4.600000",
+   "tags": {
+    "title": "Choose a high bay"
+   }
+  },
+  {
+   "id": 1,
+   "time_base": "1/3000000",
+   "start": 13800000,
+   "start_time": "4.600000",
+   "end": 48300000,
+   "end_time": "16.100000",
+   "tags": {
+    "title": "Reach and extract"
+   }
+  },
+  {
+   "id": 2,
+   "time_base": "1/3000000",
+   "start": 48300000,
+   "start_time": "16.100000",
+   "end": 61600000,
+   "end_time": "20.533333",
+   "tags": {
+    "title": "Lower before turning"
+   }
+  },
+  {
+   "id": 3,
+   "time_base": "1/3000000",
+   "start": 61600000,
+   "start_time": "20.533333",
+   "end": 83600000,
+   "end_time": "27.866667",
+   "tags": {
+    "title": "Transfer the load"
+   }
+  },
+  {
+   "id": 4,
+   "time_base": "1/3000000",
+   "start": 83600000,
+   "start_time": "27.866667",
+   "end": 110600000,
+   "end_time": "36.866667",
+   "tags": {
+    "title": "Release the carrier"
+   }
+  },
+  {
+   "id": 5,
+   "time_base": "1/3000000",
+   "start": 110600000,
+   "start_time": "36.866667",
+   "end": 128200000,
+   "end_time": "42.733333",
+   "tags": {
+    "title": "Set down at West"
+   }
+  }
+ ]
+}

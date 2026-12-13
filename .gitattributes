@@ -191,3 +191,7 @@ results/lwfc/** -text
 submission/Factory-Control.html -text
 submission/Mixed-Traffic.html -text
 assets/factory-optics/packing-crossing/*.rgbe -text
+
+# Keep the captured extractor and subtitle digests stable across checkouts.
+results/web-sweep/rack-carrier/capture/*.cjs text eol=lf
+results/web-sweep/rack-carrier/walkthrough/*.vtt text eol=lf

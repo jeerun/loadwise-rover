@@ -1,0 +1,119 @@
+{
+  "schema": "loadwise-browser-relay/1",
+  "ok": true,
+  "from": "F-N2-L3-B5",
+  "unit_id": "F-N2-L3-B5",
+  "contents": "Gear blanks",
+  "net_kg": 12,
+  "rack_kg": 16,
+  "transport_kg": 36,
+  "level": 3,
+  "height_m": 2.706,
+  "top_m": 0.86,
+  "carry_bottom_m": 0.12,
+  "travel_mast_m": 0.455,
+  "prep_s": 0,
+  "ready_s": 175.66728383620023,
+  "delivery_s": 280.6954214612581,
+  "route_m": 51.1574895193,
+  "route_id": "shipping-f-west-pt1-v1",
+  "base_kg": 20,
+  "deck_edge_margin_m": 0.0050000000000000044,
+  "ticket": "WEST-01",
+  "authority": "browser kinematics",
+  "phase": "delivered",
+  "elapsed_s": 280.6954214612581,
+  "eta_s": 0,
+  "owner": "West receiving",
+  "cart": {
+    "phase": "retire",
+    "aligning_wheels": false,
+    "steer_rad": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "roll_rad": [
+      7.625000000000008,
+      7.625000000000008,
+      7.625000000000008,
+      7.625000000000008
+    ],
+    "vehicle_xy_m": [
+      48.76,
+      4.83
+    ],
+    "mast_m": 0.254,
+    "vehicle_heading_rad": 1.5707963267948966,
+    "cargo_center_xyz_m": [
+      27.6,
+      12.34,
+      0.495
+    ],
+    "cargo_yaw_rad": 3.141592653589793,
+    "picked": true,
+    "on_forks": false
+  },
+  "feeder": {
+    "x_m": 27.6,
+    "y_m": 10.584999999999999,
+    "yaw_rad": 1.5707963267948966,
+    "fork_top_m": 0.075,
+    "speed_m_s": 0,
+    "station_m": 51.1574895193,
+    "carrying_id": null
+  },
+  "board_xyz_m": [
+    27.6,
+    12.34,
+    0
+  ],
+  "board_yaw_rad": 0,
+  "seated": true,
+  "clear": true,
+  "released": true,
+  "events": [
+    {
+      "time_s": 0,
+      "event": "Reserve both vehicles"
+    },
+    {
+      "time_s": 65.40042786866012,
+      "event": "F-RT picks up the carton"
+    },
+    {
+      "time_s": 97.92757560575103,
+      "event": "Mast at travel height"
+    },
+    {
+      "time_s": 148.1396642936758,
+      "event": "Pallet seated on PT1"
+    },
+    {
+      "time_s": 156.0578461118576,
+      "event": "F-RT forks clear"
+    },
+    {
+      "time_s": 175.66728383620023,
+      "event": "Ready for release"
+    },
+    {
+      "time_s": 175.66728383620023,
+      "event": "Operator confirmed load and released PT1"
+    },
+    {
+      "time_s": 268.3252825723692,
+      "event": "PT1 arrives at West"
+    },
+    {
+      "time_s": 275.593685350147,
+      "event": "Pallet on the receiving pad"
+    },
+    {
+      "time_s": 280.6954214612581,
+      "event": "PT1 withdrawn"
+    }
+  ],
+  "scope": "Browser kinematics. Active seconds exclude the operator hold. No QNX or contact validation."
+}
