@@ -10,7 +10,7 @@ Open the [factory](https://jeerun.github.io/loadwise-rover/) on a physical phone
 
 Test the [two-truck shortcut](https://jeerun.github.io/loadwise-rover/?pickup=offset) on a physical phone before presenting. Choose **3D replay → Truck B**, switch the alignment, expand the QNX line and return to **Factory map**. Record the phone, browser and any missed taps. The automated phone checks use Chrome touch emulation.
 
-For submission, use the English **2:38** `LoadWise-One-Map.mp4` in the team's local `LoadWise-One-Map` handoff. The first sequence operates five robots on one map. Compare a browser operator stop with loss of the traffic manager in a separate recorded QNX shift. Retain the older `LoadWise-Judge-Cut.mp4` (2:12) for provenance only. Its closing QR resolves to the earlier Pages address.
+For submission, use the English **2:50** `LoadWise-One-Map.mp4` in the team's local `LoadWise-One-Map` handoff. The first sequence operates five robots on one map. Compare a browser operator stop with loss of the traffic manager in a separate recorded QNX shift. Retain the older `LoadWise-Judge-Cut.mp4` (2:12) for provenance only. Its closing QR resolves to the earlier Pages address.
 
 Upload the cut with the matching English SRT to YouTube, set it to **Public**, check playback and links while signed out, then add the watch URL to [Devpost](https://qnx.devpost.com/rules). Open [the map](https://loadwiserover.com/) without a saved session and try **Try all 5 robots → Send 5 orders → Expand map**. The optional tutorial field can point to the [QNX device lab](QNX_STATUS_LAB.md).
 
