@@ -1,0 +1,3793 @@
+{
+  "schema": "loadwise-rack-reactions/1",
+  "model": "shipping-f-all-stock-pallet-reach-v1",
+  "placement_sha256": "7d0b035a5942d27bf921bca02bd0fe3a3c59750b4cc362017a3b7daba56e3172",
+  "scope": "Archived straight Gazebo picks. Complete same-time vertical tire sets only. Phase bounds include both control endpoints.",
+  "retention": "First original packet per distinct nonempty collider-pair set per 10 ms of simulation",
+  "model_empty_n": 823.7586,
+  "model_loaded_n": 980.665,
+  "trials": [
+    {
+      "slot": "F-N1-L1-B1",
+      "mode": "QNX",
+      "run": "matrix-pick-2d767c6bb1fa374e",
+      "trial_sha256": "4aec8aea9ec1934ee860a83401df17cad5ab9981956e0afcbf797ed2e5c8128c",
+      "step_s": 0.001,
+      "contacts_sha256": "01511375033bfa29489106ac98c75ec304c70c12675ed9c7db9a950bc8a63983",
+      "unloaded_last_second": {
+        "window_s": [
+          85.0,
+          86.0
+        ],
+        "complete": 101,
+        "incomplete": 0,
+        "expected_10ms": 101,
+        "occupied_10ms": 101,
+        "max_gap_ms": 10.0,
+        "min_rear_time_ns": 85710000000,
+        "min_rear_n": 446.248612,
+        "at_min_rear_n": {
+          "rl": 223.124306,
+          "rr": 223.124306,
+          "fl": 188.754994,
+          "fr": 188.754994
+        },
+        "mean_rear_n": 446.252596,
+        "mean_front_n": 377.506004,
+        "mean_all_n": 823.7586,
+        "min_wheel_n": {
+          "rl": 223.124306,
+          "rr": 223.124306,
+          "fl": 188.750077,
+          "fr": 188.750077
+        }
+      },
+      "phases": {
+        "RETRACT": {
+          "window_s": [
+            13.56,
+            20.92
+          ],
+          "complete": 737,
+          "incomplete": 0,
+          "expected_10ms": 737,
+          "occupied_10ms": 737,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 13630000000,
+          "min_rear_n": 247.518111,
+          "at_min_rear_n": {
+            "rl": 123.759056,
+            "rr": 123.759056,
+            "fl": 377.079348,
+            "fr": 377.079348
+          },
+          "mean_rear_n": 319.088746,
+          "mean_front_n": 661.452857,
+          "mean_all_n": 980.541603,
+          "min_wheel_n": {
+            "rl": 123.759056,
+            "rr": 123.759056,
+            "fl": 235.568833,
+            "fr": 235.568833
+          }
+        },
+        "TRAVEL_HEIGHT": {
+          "window_s": [
+            20.94,
+            20.94
+          ],
+          "complete": 1,
+          "incomplete": 0,
+          "expected_10ms": 1,
+          "occupied_10ms": 1,
+          "max_gap_ms": 0.0,
+          "min_rear_time_ns": 20940000000,
+          "min_rear_n": 323.734801,
+          "at_min_rear_n": {
+            "rl": 161.8674,
+            "rr": 161.867401,
+            "fl": 328.4651,
+            "fr": 328.465099
+          },
+          "mean_rear_n": 323.734801,
+          "mean_front_n": 656.930199,
+          "mean_all_n": 980.665,
+          "min_wheel_n": {
+            "rl": 161.8674,
+            "rr": 161.867401,
+            "fl": 328.4651,
+            "fr": 328.465099
+          }
+        },
+        "CARRY": {
+          "window_s": [
+            20.96,
+            25.34
+          ],
+          "complete": 439,
+          "incomplete": 0,
+          "expected_10ms": 439,
+          "occupied_10ms": 439,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 20970000000,
+          "min_rear_n": 221.83989,
+          "at_min_rear_n": {
+            "rl": 110.919945,
+            "rr": 110.919945,
+            "fl": 379.412555,
+            "fr": 379.412555
+          },
+          "mean_rear_n": 319.256653,
+          "mean_front_n": 661.408347,
+          "mean_all_n": 980.665,
+          "min_wheel_n": {
+            "rl": 110.919945,
+            "rr": 110.919945,
+            "fl": 319.556433,
+            "fr": 319.556431
+          }
+        }
+      }
+    },
+    {
+      "slot": "F-N1-L1-B2",
+      "mode": "QNX",
+      "run": "matrix-pick-cb60b4730d536947",
+      "trial_sha256": "9d2005db4c72132b3e7f6c73c93fe7345fc7e4dfa7acb4e9df5b0bbc4348e787",
+      "step_s": 0.001,
+      "contacts_sha256": "e74ac21069755d33f18270dcb7d0d5e0532807b6e633b772b605c06fe9087cf2",
+      "unloaded_last_second": {
+        "window_s": [
+          85.0,
+          86.0
+        ],
+        "complete": 101,
+        "incomplete": 0,
+        "expected_10ms": 101,
+        "occupied_10ms": 101,
+        "max_gap_ms": 10.0,
+        "min_rear_time_ns": 85710000000,
+        "min_rear_n": 446.248612,
+        "at_min_rear_n": {
+          "rl": 223.124306,
+          "rr": 223.124306,
+          "fl": 188.754994,
+          "fr": 188.754994
+        },
+        "mean_rear_n": 446.252596,
+        "mean_front_n": 377.506004,
+        "mean_all_n": 823.7586,
+        "min_wheel_n": {
+          "rl": 223.124306,
+          "rr": 223.124306,
+          "fl": 188.750077,
+          "fr": 188.750077
+        }
+      },
+      "phases": {
+        "RETRACT": {
+          "window_s": [
+            13.56,
+            20.92
+          ],
+          "complete": 737,
+          "incomplete": 0,
+          "expected_10ms": 737,
+          "occupied_10ms": 737,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 13630000000,
+          "min_rear_n": 246.889706,
+          "at_min_rear_n": {
+            "rl": 123.444853,
+            "rr": 123.444854,
+            "fl": 377.39355,
+            "fr": 377.393549
+          },
+          "mean_rear_n": 319.085582,
+          "mean_front_n": 661.456021,
+          "mean_all_n": 980.541603,
+          "min_wheel_n": {
+            "rl": 123.444853,
+            "rr": 123.444854,
+            "fl": 235.573015,
+            "fr": 235.573015
+          }
+        },
+        "TRAVEL_HEIGHT": {
+          "window_s": [
+            20.94,
+            20.94
+          ],
+          "complete": 1,
+          "incomplete": 0,
+          "expected_10ms": 1,
+          "occupied_10ms": 1,
+          "max_gap_ms": 0.0,
+          "min_rear_time_ns": 20940000000,
+          "min_rear_n": 323.78289,
+          "at_min_rear_n": {
+            "rl": 161.891445,
+            "rr": 161.891445,
+            "fl": 328.441055,
+            "fr": 328.441055
+          },
+          "mean_rear_n": 323.78289,
+          "mean_front_n": 656.88211,
+          "mean_all_n": 980.665,
+          "min_wheel_n": {
+            "rl": 161.891445,
+            "rr": 161.891445,
+            "fl": 328.441055,
+            "fr": 328.441055
+          }
+        },
+        "CARRY": {
+          "window_s": [
+            20.96,
+            25.34
+          ],
+          "complete": 439,
+          "incomplete": 0,
+          "expected_10ms": 439,
+          "occupied_10ms": 439,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 20970000000,
+          "min_rear_n": 220.783093,
+          "at_min_rear_n": {
+            "rl": 110.391546,
+            "rr": 110.391546,
+            "fl": 379.940953,
+            "fr": 379.940953
+          },
+          "mean_rear_n": 319.256175,
+          "mean_front_n": 661.408825,
+          "mean_all_n": 980.665,
+          "min_wheel_n": {
+            "rl": 110.391546,
+            "rr": 110.391546,
+            "fl": 319.435792,
+            "fr": 319.435793
+          }
+        }
+      }
+    },
+    {
+      "slot": "F-N1-L1-B3",
+      "mode": "QNX",
+      "run": "matrix-pick-fc9fecc564734c33",
+      "trial_sha256": "06b32b68003183825a9f3b6ca6550452492f20762abd300651f96652cc924ddd",
+      "step_s": 0.001,
+      "contacts_sha256": "361b41a6f9299622790ae5f7f2126528c593b5b39af5266a0c7c5dc4f27ebf10",
+      "unloaded_last_second": {
+        "window_s": [
+          85.0,
+          86.0
+        ],
+        "complete": 101,
+        "incomplete": 0,
+        "expected_10ms": 101,
+        "occupied_10ms": 101,
+        "max_gap_ms": 10.0,
+        "min_rear_time_ns": 85710000000,
+        "min_rear_n": 446.248612,
+        "at_min_rear_n": {
+          "rl": 223.124306,
+          "rr": 223.124306,
+          "fl": 188.754994,
+          "fr": 188.754994
+        },
+        "mean_rear_n": 446.252596,
+        "mean_front_n": 377.506004,
+        "mean_all_n": 823.7586,
+        "min_wheel_n": {
+          "rl": 223.124306,
+          "rr": 223.124306,
+          "fl": 188.750077,
+          "fr": 188.750077
+        }
+      },
+      "phases": {
+        "RETRACT": {
+          "window_s": [
+            13.56,
+            20.92
+          ],
+          "complete": 737,
+          "incomplete": 0,
+          "expected_10ms": 737,
+          "occupied_10ms": 737,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 13630000000,
+          "min_rear_n": 247.518111,
+          "at_min_rear_n": {
+            "rl": 123.759056,
+            "rr": 123.759056,
+            "fl": 377.079348,
+            "fr": 377.079348
+          },
+          "mean_rear_n": 319.088746,
+          "mean_front_n": 661.452857,
+          "mean_all_n": 980.541603,
+          "min_wheel_n": {
+            "rl": 123.759056,
+            "rr": 123.759056,
+            "fl": 235.568833,
+            "fr": 235.568833
+          }
+        },
+        "TRAVEL_HEIGHT": {
+          "window_s": [
+            20.94,
+            20.94
+          ],
+          "complete": 1,
+          "incomplete": 0,
+          "expected_10ms": 1,
+          "occupied_10ms": 1,
+          "max_gap_ms": 0.0,
+          "min_rear_time_ns": 20940000000,
+          "min_rear_n": 323.734801,
+          "at_min_rear_n": {
+            "rl": 161.867401,
+            "rr": 161.867401,
+            "fl": 328.465099,
+            "fr": 328.465099
+          },
+          "mean_rear_n": 323.734801,
+          "mean_front_n": 656.930199,
+          "mean_all_n": 980.665,
+          "min_wheel_n": {
+            "rl": 161.867401,
+            "rr": 161.867401,
+            "fl": 328.465099,
+            "fr": 328.465099
+          }
+        },
+        "CARRY": {
+          "window_s": [
+            20.96,
+            25.34
+          ],
+          "complete": 439,
+          "incomplete": 0,
+          "expected_10ms": 439,
+          "occupied_10ms": 439,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 20970000000,
+          "min_rear_n": 221.83989,
+          "at_min_rear_n": {
+            "rl": 110.919945,
+            "rr": 110.919945,
+            "fl": 379.412555,
+            "fr": 379.412555
+          },
+          "mean_rear_n": 319.256653,
+          "mean_front_n": 661.408347,
+          "mean_all_n": 980.665,
+          "min_wheel_n": {
+            "rl": 110.919945,
+            "rr": 110.919945,
+            "fl": 319.556431,
+            "fr": 319.556432
+          }
+        }
+      }
+    },
+    {
+      "slot": "F-N1-L1-B4",
+      "mode": "QNX",
+      "run": "matrix-pick-b13816d978a26d53",
+      "trial_sha256": "0883197c20c44a2c4ab10357ac102e96d1a1b4a2f65091a30cf1e4c0fa44cc2b",
+      "step_s": 0.001,
+      "contacts_sha256": "4a310e78b1113e5782a22f90b22935e56e0ec9fc587262d242058396db3adbc6",
+      "unloaded_last_second": {
+        "window_s": [
+          85.0,
+          86.0
+        ],
+        "complete": 101,
+        "incomplete": 0,
+        "expected_10ms": 101,
+        "occupied_10ms": 101,
+        "max_gap_ms": 10.0,
+        "min_rear_time_ns": 85710000000,
+        "min_rear_n": 446.248612,
+        "at_min_rear_n": {
+          "rl": 223.124306,
+          "rr": 223.124306,
+          "fl": 188.754994,
+          "fr": 188.754994
+        },
+        "mean_rear_n": 446.252596,
+        "mean_front_n": 377.506004,
+        "mean_all_n": 823.7586,
+        "min_wheel_n": {
+          "rl": 223.124306,
+          "rr": 223.124306,
+          "fl": 188.750077,
+          "fr": 188.750077
+        }
+      },
+      "phases": {
+        "RETRACT": {
+          "window_s": [
+            13.56,
+            20.92
+          ],
+          "complete": 737,
+          "incomplete": 0,
+          "expected_10ms": 737,
+          "occupied_10ms": 737,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 13630000000,
+          "min_rear_n": 246.889706,
+          "at_min_rear_n": {
+            "rl": 123.444853,
+            "rr": 123.444853,
+            "fl": 377.393549,
+            "fr": 377.39355
+          },
+          "mean_rear_n": 319.085582,
+          "mean_front_n": 661.456021,
+          "mean_all_n": 980.541603,
+          "min_wheel_n": {
+            "rl": 123.444853,
+            "rr": 123.444853,
+            "fl": 235.573015,
+            "fr": 235.573015
+          }
+        },
+        "TRAVEL_HEIGHT": {
+          "window_s": [
+            20.94,
+            20.94
+          ],
+          "complete": 1,
+          "incomplete": 0,
+          "expected_10ms": 1,
+          "occupied_10ms": 1,
+          "max_gap_ms": 0.0,
+          "min_rear_time_ns": 20940000000,
+          "min_rear_n": 323.78289,
+          "at_min_rear_n": {
+            "rl": 161.891445,
+            "rr": 161.891445,
+            "fl": 328.441055,
+            "fr": 328.441055
+          },
+          "mean_rear_n": 323.78289,
+          "mean_front_n": 656.88211,
+          "mean_all_n": 980.665,
+          "min_wheel_n": {
+            "rl": 161.891445,
+            "rr": 161.891445,
+            "fl": 328.441055,
+            "fr": 328.441055
+          }
+        },
+        "CARRY": {
+          "window_s": [
+            20.96,
+            25.34
+          ],
+          "complete": 439,
+          "incomplete": 0,
+          "expected_10ms": 439,
+          "occupied_10ms": 439,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 20970000000,
+          "min_rear_n": 220.783093,
+          "at_min_rear_n": {
+            "rl": 110.391547,
+            "rr": 110.391546,
+            "fl": 379.940953,
+            "fr": 379.940954
+          },
+          "mean_rear_n": 319.256175,
+          "mean_front_n": 661.408825,
+          "mean_all_n": 980.665,
+          "min_wheel_n": {
+            "rl": 110.391547,
+            "rr": 110.391546,
+            "fl": 319.435793,
+            "fr": 319.435793
+          }
+        }
+      }
+    },
+    {
+      "slot": "F-N1-L1-B5",
+      "mode": "QNX",
+      "run": "matrix-pick-70d0f8c84d2b3dcc",
+      "trial_sha256": "ad75c91d74f8a521648cc30f05ac2b49d5aa3748029f88a374686e358ef9eac5",
+      "step_s": 0.001,
+      "contacts_sha256": "72c2d5f50a1d126ba203c44eede88ed83f9113bf2cd2981cdcefe543a9145c93",
+      "unloaded_last_second": {
+        "window_s": [
+          85.0,
+          86.0
+        ],
+        "complete": 101,
+        "incomplete": 0,
+        "expected_10ms": 101,
+        "occupied_10ms": 101,
+        "max_gap_ms": 10.0,
+        "min_rear_time_ns": 85710000000,
+        "min_rear_n": 446.248612,
+        "at_min_rear_n": {
+          "rl": 223.124306,
+          "rr": 223.124306,
+          "fl": 188.754994,
+          "fr": 188.754994
+        },
+        "mean_rear_n": 446.252596,
+        "mean_front_n": 377.506004,
+        "mean_all_n": 823.7586,
+        "min_wheel_n": {
+          "rl": 223.124306,
+          "rr": 223.124306,
+          "fl": 188.750077,
+          "fr": 188.750077
+        }
+      },
+      "phases": {
+        "RETRACT": {
+          "window_s": [
+            13.56,
+            20.92
+          ],
+          "complete": 737,
+          "incomplete": 0,
+          "expected_10ms": 737,
+          "occupied_10ms": 737,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 13630000000,
+          "min_rear_n": 247.518111,
+          "at_min_rear_n": {
+            "rl": 123.759055,
+            "rr": 123.759056,
+            "fl": 377.079348,
+            "fr": 377.079347
+          },
+          "mean_rear_n": 319.088746,
+          "mean_front_n": 661.452857,
+          "mean_all_n": 980.541603,
+          "min_wheel_n": {
+            "rl": 123.759055,
+            "rr": 123.759056,
+            "fl": 235.568833,
+            "fr": 235.568833
+          }
+        },
+        "TRAVEL_HEIGHT": {
+          "window_s": [
+            20.94,
+            20.94
+          ],
+          "complete": 1,
+          "incomplete": 0,
+          "expected_10ms": 1,
+          "occupied_10ms": 1,
+          "max_gap_ms": 0.0,
+          "min_rear_time_ns": 20940000000,
+          "min_rear_n": 323.734801,
+          "at_min_rear_n": {
+            "rl": 161.867401,
+            "rr": 161.867401,
+            "fl": 328.465099,
+            "fr": 328.465099
+          },
+          "mean_rear_n": 323.734801,
+          "mean_front_n": 656.930199,
+          "mean_all_n": 980.665,
+          "min_wheel_n": {
+            "rl": 161.867401,
+            "rr": 161.867401,
+            "fl": 328.465099,
+            "fr": 328.465099
+          }
+        },
+        "CARRY": {
+          "window_s": [
+            20.96,
+            25.34
+          ],
+          "complete": 439,
+          "incomplete": 0,
+          "expected_10ms": 439,
+          "occupied_10ms": 439,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 20970000000,
+          "min_rear_n": 221.83989,
+          "at_min_rear_n": {
+            "rl": 110.919945,
+            "rr": 110.919945,
+            "fl": 379.412555,
+            "fr": 379.412555
+          },
+          "mean_rear_n": 319.256653,
+          "mean_front_n": 661.408347,
+          "mean_all_n": 980.665,
+          "min_wheel_n": {
+            "rl": 110.919945,
+            "rr": 110.919945,
+            "fl": 319.556431,
+            "fr": 319.556431
+          }
+        }
+      }
+    },
+    {
+      "slot": "F-N1-L2-B1",
+      "mode": "QNX",
+      "run": "matrix-pick-644b908ee613e15d",
+      "trial_sha256": "e868d7f3aac84ff8f7bf66d4de137594b778feca660e90c7ba34585108b4f3ca",
+      "step_s": 0.001,
+      "contacts_sha256": "62e4b4f39cad8b66641defe8c5a8e7f8eefa874fb0dc6163e3a5aa29a267fb1a",
+      "unloaded_last_second": {
+        "window_s": [
+          85.0,
+          86.0
+        ],
+        "complete": 101,
+        "incomplete": 0,
+        "expected_10ms": 101,
+        "occupied_10ms": 101,
+        "max_gap_ms": 10.0,
+        "min_rear_time_ns": 85050000000,
+        "min_rear_n": 446.2448,
+        "at_min_rear_n": {
+          "rl": 223.1224,
+          "rr": 223.1224,
+          "fl": 188.7569,
+          "fr": 188.7569
+        },
+        "mean_rear_n": 446.252124,
+        "mean_front_n": 377.506476,
+        "mean_all_n": 823.7586,
+        "min_wheel_n": {
+          "rl": 223.1224,
+          "rr": 223.1224,
+          "fl": 188.748652,
+          "fr": 188.748652
+        }
+      },
+      "phases": {
+        "RETRACT": {
+          "window_s": [
+            23.1,
+            30.46
+          ],
+          "complete": 737,
+          "incomplete": 0,
+          "expected_10ms": 737,
+          "occupied_10ms": 737,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 23150000000,
+          "min_rear_n": 217.150455,
+          "at_min_rear_n": {
+            "rl": 108.575227,
+            "rr": 108.575227,
+            "fl": 384.808142,
+            "fr": 384.808142
+          },
+          "mean_rear_n": 318.919504,
+          "mean_front_n": 661.622099,
+          "mean_all_n": 980.541603,
+          "min_wheel_n": {
+            "rl": 108.575227,
+            "rr": 108.575227,
+            "fl": 235.767314,
+            "fr": 235.767314
+          }
+        },
+        "TRAVEL_HEIGHT": {
+          "window_s": [
+            30.48,
+            36.34
+          ],
+          "complete": 587,
+          "incomplete": 0,
+          "expected_10ms": 587,
+          "occupied_10ms": 587,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 36330000000,
+          "min_rear_n": 268.073231,
+          "at_min_rear_n": {
+            "rl": 134.036615,
+            "rr": 134.036615,
+            "fl": 395.295885,
+            "fr": 395.295885
+          },
+          "mean_rear_n": 320.01378,
+          "mean_front_n": 660.167404,
+          "mean_all_n": 980.181184,
+          "min_wheel_n": {
+            "rl": 134.036615,
+            "rr": 134.036615,
+            "fl": 198.414385,
+            "fr": 198.414385
+          }
+        },
+        "CARRY": {
+          "window_s": [
+            36.36,
+            40.72
+          ],
+          "complete": 437,
+          "incomplete": 0,
+          "expected_10ms": 437,
+          "occupied_10ms": 437,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 36380000000,
+          "min_rear_n": 173.222421,
+          "at_min_rear_n": {
+            "rl": 86.611211,
+            "rr": 86.611211,
+            "fl": 441.843371,
+            "fr": 441.843371
+          },
+          "mean_rear_n": 318.611776,
+          "mean_front_n": 662.408455,
+          "mean_all_n": 981.020231,
+          "min_wheel_n": {
+            "rl": 86.611211,
+            "rr": 86.611211,
+            "fl": 319.572111,
+            "fr": 319.572111
+          }
+        }
+      }
+    },
+    {
+      "slot": "F-N1-L2-B2",
+      "mode": "QNX",
+      "run": "matrix-pick-97dbf64e06d1f426",
+      "trial_sha256": "1b64a30104ca0d9209daf89818dd58019a4f7e4dcc3cc6ce07625c082707ae53",
+      "step_s": 0.001,
+      "contacts_sha256": "0fa52ac39b909c6e7e9840b294d5787302fada5a6d7ab1690ff367df5ef08016",
+      "unloaded_last_second": {
+        "window_s": [
+          85.0,
+          86.0
+        ],
+        "complete": 101,
+        "incomplete": 0,
+        "expected_10ms": 101,
+        "occupied_10ms": 101,
+        "max_gap_ms": 10.0,
+        "min_rear_time_ns": 85030000000,
+        "min_rear_n": 446.246567,
+        "at_min_rear_n": {
+          "rl": 223.123283,
+          "rr": 223.123283,
+          "fl": 188.756017,
+          "fr": 188.756017
+        },
+        "mean_rear_n": 446.252405,
+        "mean_front_n": 377.506195,
+        "mean_all_n": 823.7586,
+        "min_wheel_n": {
+          "rl": 223.123283,
+          "rr": 223.123283,
+          "fl": 188.750351,
+          "fr": 188.750351
+        }
+      },
+      "phases": {
+        "RETRACT": {
+          "window_s": [
+            23.1,
+            30.46
+          ],
+          "complete": 737,
+          "incomplete": 0,
+          "expected_10ms": 737,
+          "occupied_10ms": 737,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 23150000000,
+          "min_rear_n": 216.42502,
+          "at_min_rear_n": {
+            "rl": 108.21251,
+            "rr": 108.21251,
+            "fl": 385.17086,
+            "fr": 385.17086
+          },
+          "mean_rear_n": 318.916326,
+          "mean_front_n": 661.625277,
+          "mean_all_n": 980.541603,
+          "min_wheel_n": {
+            "rl": 108.21251,
+            "rr": 108.21251,
+            "fl": 235.771546,
+            "fr": 235.771546
+          }
+        },
+        "TRAVEL_HEIGHT": {
+          "window_s": [
+            30.48,
+            36.34
+          ],
+          "complete": 587,
+          "incomplete": 0,
+          "expected_10ms": 587,
+          "occupied_10ms": 587,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 36330000000,
+          "min_rear_n": 268.073148,
+          "at_min_rear_n": {
+            "rl": 134.036574,
+            "rr": 134.036574,
+            "fl": 395.295927,
+            "fr": 395.295927
+          },
+          "mean_rear_n": 320.017009,
+          "mean_front_n": 660.164175,
+          "mean_all_n": 980.181184,
+          "min_wheel_n": {
+            "rl": 134.036574,
+            "rr": 134.036574,
+            "fl": 198.391475,
+            "fr": 198.391475
+          }
+        },
+        "CARRY": {
+          "window_s": [
+            36.36,
+            40.72
+          ],
+          "complete": 437,
+          "incomplete": 0,
+          "expected_10ms": 437,
+          "occupied_10ms": 437,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 36380000000,
+          "min_rear_n": 172.877373,
+          "at_min_rear_n": {
+            "rl": 86.438686,
+            "rr": 86.438686,
+            "fl": 442.015896,
+            "fr": 442.015896
+          },
+          "mean_rear_n": 318.606864,
+          "mean_front_n": 662.413367,
+          "mean_all_n": 981.020231,
+          "min_wheel_n": {
+            "rl": 86.438686,
+            "rr": 86.438686,
+            "fl": 319.451449,
+            "fr": 319.45145
+          }
+        }
+      }
+    },
+    {
+      "slot": "F-N1-L2-B3",
+      "mode": "QNX",
+      "run": "matrix-pick-60951e4133a37063",
+      "trial_sha256": "180ab27491aae4a3a10fb05ee27241eb9d28820aee393698174cd05eb7e8dd8f",
+      "step_s": 0.001,
+      "contacts_sha256": "fdd4fd5d42660014c0ead715489bb52177745be1c694cc74c5a69662d622e1c0",
+      "unloaded_last_second": {
+        "window_s": [
+          85.0,
+          86.0
+        ],
+        "complete": 101,
+        "incomplete": 0,
+        "expected_10ms": 101,
+        "occupied_10ms": 101,
+        "max_gap_ms": 10.0,
+        "min_rear_time_ns": 85050000000,
+        "min_rear_n": 446.2448,
+        "at_min_rear_n": {
+          "rl": 223.1224,
+          "rr": 223.1224,
+          "fl": 188.7569,
+          "fr": 188.7569
+        },
+        "mean_rear_n": 446.252124,
+        "mean_front_n": 377.506476,
+        "mean_all_n": 823.7586,
+        "min_wheel_n": {
+          "rl": 223.1224,
+          "rr": 223.1224,
+          "fl": 188.748652,
+          "fr": 188.748652
+        }
+      },
+      "phases": {
+        "RETRACT": {
+          "window_s": [
+            23.1,
+            30.46
+          ],
+          "complete": 737,
+          "incomplete": 0,
+          "expected_10ms": 737,
+          "occupied_10ms": 737,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 23150000000,
+          "min_rear_n": 217.150455,
+          "at_min_rear_n": {
+            "rl": 108.575228,
+            "rr": 108.575227,
+            "fl": 384.808141,
+            "fr": 384.808142
+          },
+          "mean_rear_n": 318.919504,
+          "mean_front_n": 661.622099,
+          "mean_all_n": 980.541603,
+          "min_wheel_n": {
+            "rl": 108.575228,
+            "rr": 108.575227,
+            "fl": 235.767314,
+            "fr": 235.767314
+          }
+        },
+        "TRAVEL_HEIGHT": {
+          "window_s": [
+            30.48,
+            36.34
+          ],
+          "complete": 587,
+          "incomplete": 0,
+          "expected_10ms": 587,
+          "occupied_10ms": 587,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 36330000000,
+          "min_rear_n": 268.073231,
+          "at_min_rear_n": {
+            "rl": 134.036615,
+            "rr": 134.036615,
+            "fl": 395.295885,
+            "fr": 395.295885
+          },
+          "mean_rear_n": 320.01378,
+          "mean_front_n": 660.167404,
+          "mean_all_n": 980.181184,
+          "min_wheel_n": {
+            "rl": 134.036615,
+            "rr": 134.036615,
+            "fl": 198.414385,
+            "fr": 198.414384
+          }
+        },
+        "CARRY": {
+          "window_s": [
+            36.36,
+            40.72
+          ],
+          "complete": 437,
+          "incomplete": 0,
+          "expected_10ms": 437,
+          "occupied_10ms": 437,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 36380000000,
+          "min_rear_n": 173.222421,
+          "at_min_rear_n": {
+            "rl": 86.611211,
+            "rr": 86.611211,
+            "fl": 441.843371,
+            "fr": 441.843371
+          },
+          "mean_rear_n": 318.611776,
+          "mean_front_n": 662.408455,
+          "mean_all_n": 981.020231,
+          "min_wheel_n": {
+            "rl": 86.611211,
+            "rr": 86.611211,
+            "fl": 319.572112,
+            "fr": 319.572111
+          }
+        }
+      }
+    },
+    {
+      "slot": "F-N1-L2-B4",
+      "mode": "QNX",
+      "run": "matrix-pick-0ee51873c4d2ff06",
+      "trial_sha256": "d2ce9ca6c7c8e1f2478678c3e61a546ee8701ff4137197172c6d3c955357354b",
+      "step_s": 0.001,
+      "contacts_sha256": "0bca7a455bd73e5161d61e7514073d2fad0478093974a7366062c844e44da0e5",
+      "unloaded_last_second": {
+        "window_s": [
+          85.0,
+          86.0
+        ],
+        "complete": 101,
+        "incomplete": 0,
+        "expected_10ms": 101,
+        "occupied_10ms": 101,
+        "max_gap_ms": 10.0,
+        "min_rear_time_ns": 85030000000,
+        "min_rear_n": 446.246567,
+        "at_min_rear_n": {
+          "rl": 223.123283,
+          "rr": 223.123283,
+          "fl": 188.756017,
+          "fr": 188.756017
+        },
+        "mean_rear_n": 446.252405,
+        "mean_front_n": 377.506195,
+        "mean_all_n": 823.7586,
+        "min_wheel_n": {
+          "rl": 223.123283,
+          "rr": 223.123283,
+          "fl": 188.750351,
+          "fr": 188.750351
+        }
+      },
+      "phases": {
+        "RETRACT": {
+          "window_s": [
+            23.1,
+            30.46
+          ],
+          "complete": 737,
+          "incomplete": 0,
+          "expected_10ms": 737,
+          "occupied_10ms": 737,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 23150000000,
+          "min_rear_n": 216.42502,
+          "at_min_rear_n": {
+            "rl": 108.212511,
+            "rr": 108.21251,
+            "fl": 385.170859,
+            "fr": 385.17086
+          },
+          "mean_rear_n": 318.916326,
+          "mean_front_n": 661.625277,
+          "mean_all_n": 980.541603,
+          "min_wheel_n": {
+            "rl": 108.212511,
+            "rr": 108.21251,
+            "fl": 235.771546,
+            "fr": 235.771546
+          }
+        },
+        "TRAVEL_HEIGHT": {
+          "window_s": [
+            30.48,
+            36.34
+          ],
+          "complete": 587,
+          "incomplete": 0,
+          "expected_10ms": 587,
+          "occupied_10ms": 587,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 36330000000,
+          "min_rear_n": 268.073148,
+          "at_min_rear_n": {
+            "rl": 134.036574,
+            "rr": 134.036574,
+            "fl": 395.295927,
+            "fr": 395.295927
+          },
+          "mean_rear_n": 320.017009,
+          "mean_front_n": 660.164175,
+          "mean_all_n": 980.181184,
+          "min_wheel_n": {
+            "rl": 134.036574,
+            "rr": 134.036574,
+            "fl": 198.391475,
+            "fr": 198.391475
+          }
+        },
+        "CARRY": {
+          "window_s": [
+            36.36,
+            40.72
+          ],
+          "complete": 437,
+          "incomplete": 0,
+          "expected_10ms": 437,
+          "occupied_10ms": 437,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 36380000000,
+          "min_rear_n": 172.877373,
+          "at_min_rear_n": {
+            "rl": 86.438686,
+            "rr": 86.438686,
+            "fl": 442.015896,
+            "fr": 442.015896
+          },
+          "mean_rear_n": 318.606864,
+          "mean_front_n": 662.413367,
+          "mean_all_n": 981.020231,
+          "min_wheel_n": {
+            "rl": 86.438686,
+            "rr": 86.438686,
+            "fl": 319.45145,
+            "fr": 319.451449
+          }
+        }
+      }
+    },
+    {
+      "slot": "F-N1-L2-B5",
+      "mode": "QNX",
+      "run": "matrix-pick-a6c26b7b4d092a10",
+      "trial_sha256": "e8cdf068675f189c44077789cf346b88e589b2ef1c1fa13d13f53391e703b6dc",
+      "step_s": 0.001,
+      "contacts_sha256": "f3c8011fa4d81e15e6cc32f2eb45a9bd954639d473cc905c0f4f644cc0b46221",
+      "unloaded_last_second": {
+        "window_s": [
+          85.0,
+          86.0
+        ],
+        "complete": 101,
+        "incomplete": 0,
+        "expected_10ms": 101,
+        "occupied_10ms": 101,
+        "max_gap_ms": 10.0,
+        "min_rear_time_ns": 85050000000,
+        "min_rear_n": 446.2448,
+        "at_min_rear_n": {
+          "rl": 223.1224,
+          "rr": 223.1224,
+          "fl": 188.7569,
+          "fr": 188.7569
+        },
+        "mean_rear_n": 446.252124,
+        "mean_front_n": 377.506476,
+        "mean_all_n": 823.7586,
+        "min_wheel_n": {
+          "rl": 223.1224,
+          "rr": 223.1224,
+          "fl": 188.748652,
+          "fr": 188.748652
+        }
+      },
+      "phases": {
+        "RETRACT": {
+          "window_s": [
+            23.1,
+            30.46
+          ],
+          "complete": 737,
+          "incomplete": 0,
+          "expected_10ms": 737,
+          "occupied_10ms": 737,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 23150000000,
+          "min_rear_n": 217.150455,
+          "at_min_rear_n": {
+            "rl": 108.575227,
+            "rr": 108.575227,
+            "fl": 384.808142,
+            "fr": 384.808142
+          },
+          "mean_rear_n": 318.919504,
+          "mean_front_n": 661.622099,
+          "mean_all_n": 980.541603,
+          "min_wheel_n": {
+            "rl": 108.575227,
+            "rr": 108.575227,
+            "fl": 235.767314,
+            "fr": 235.767314
+          }
+        },
+        "TRAVEL_HEIGHT": {
+          "window_s": [
+            30.48,
+            36.34
+          ],
+          "complete": 587,
+          "incomplete": 0,
+          "expected_10ms": 587,
+          "occupied_10ms": 587,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 36330000000,
+          "min_rear_n": 268.073231,
+          "at_min_rear_n": {
+            "rl": 134.036615,
+            "rr": 134.036615,
+            "fl": 395.295885,
+            "fr": 395.295885
+          },
+          "mean_rear_n": 320.01378,
+          "mean_front_n": 660.167404,
+          "mean_all_n": 980.181184,
+          "min_wheel_n": {
+            "rl": 134.036615,
+            "rr": 134.036615,
+            "fl": 198.414385,
+            "fr": 198.414385
+          }
+        },
+        "CARRY": {
+          "window_s": [
+            36.36,
+            40.72
+          ],
+          "complete": 437,
+          "incomplete": 0,
+          "expected_10ms": 437,
+          "occupied_10ms": 437,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 36380000000,
+          "min_rear_n": 173.222421,
+          "at_min_rear_n": {
+            "rl": 86.611211,
+            "rr": 86.611211,
+            "fl": 441.843371,
+            "fr": 441.843371
+          },
+          "mean_rear_n": 318.611776,
+          "mean_front_n": 662.408455,
+          "mean_all_n": 981.020231,
+          "min_wheel_n": {
+            "rl": 86.611211,
+            "rr": 86.611211,
+            "fl": 319.572111,
+            "fr": 319.572111
+          }
+        }
+      }
+    },
+    {
+      "slot": "F-N1-L3-B1",
+      "mode": "QNX",
+      "run": "matrix-pick-e4433833590734cd",
+      "trial_sha256": "5d4b2f245a2477767e820319211371d57fe988541b2f6ae22ff1e29494f55609",
+      "step_s": 0.001,
+      "contacts_sha256": "9b386a129fc3b52809f1ab680c100972ef5243c73ac42a2874b97b1878d03dbb",
+      "unloaded_last_second": {
+        "window_s": [
+          85.0,
+          86.0
+        ],
+        "complete": 101,
+        "incomplete": 0,
+        "expected_10ms": 101,
+        "occupied_10ms": 101,
+        "max_gap_ms": 10.0,
+        "min_rear_time_ns": 85410000000,
+        "min_rear_n": 446.245569,
+        "at_min_rear_n": {
+          "rl": 223.122784,
+          "rr": 223.122784,
+          "fl": 188.756516,
+          "fr": 188.756516
+        },
+        "mean_rear_n": 446.254055,
+        "mean_front_n": 377.504545,
+        "mean_all_n": 823.7586,
+        "min_wheel_n": {
+          "rl": 223.122784,
+          "rr": 223.122784,
+          "fl": 188.749388,
+          "fr": 188.749388
+        }
+      },
+      "phases": {
+        "RETRACT": {
+          "window_s": [
+            29.1,
+            36.46
+          ],
+          "complete": 737,
+          "incomplete": 0,
+          "expected_10ms": 737,
+          "occupied_10ms": 737,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 29150000000,
+          "min_rear_n": 179.928122,
+          "at_min_rear_n": {
+            "rl": 89.964061,
+            "rr": 89.964061,
+            "fl": 403.419308,
+            "fr": 403.419307
+          },
+          "mean_rear_n": 318.759052,
+          "mean_front_n": 661.782551,
+          "mean_all_n": 980.541603,
+          "min_wheel_n": {
+            "rl": 89.964061,
+            "rr": 89.964061,
+            "fl": 235.965121,
+            "fr": 235.965121
+          }
+        },
+        "TRAVEL_HEIGHT": {
+          "window_s": [
+            36.48,
+            48.34
+          ],
+          "complete": 1187,
+          "incomplete": 0,
+          "expected_10ms": 1187,
+          "occupied_10ms": 1187,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 48340000000,
+          "min_rear_n": 268.069212,
+          "at_min_rear_n": {
+            "rl": 134.034606,
+            "rr": 134.034606,
+            "fl": 395.297895,
+            "fr": 395.297895
+          },
+          "mean_rear_n": 319.697908,
+          "mean_front_n": 660.727834,
+          "mean_all_n": 980.425741,
+          "min_wheel_n": {
+            "rl": 134.034606,
+            "rr": 134.034606,
+            "fl": 197.358038,
+            "fr": 197.358038
+          }
+        },
+        "CARRY": {
+          "window_s": [
+            48.36,
+            52.74
+          ],
+          "complete": 439,
+          "incomplete": 0,
+          "expected_10ms": 439,
+          "occupied_10ms": 439,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 48380000000,
+          "min_rear_n": 196.424461,
+          "at_min_rear_n": {
+            "rl": 98.21223,
+            "rr": 98.21223,
+            "fl": 430.242351,
+            "fr": 430.242351
+          },
+          "mean_rear_n": 318.60337,
+          "mean_front_n": 662.415242,
+          "mean_all_n": 981.018613,
+          "min_wheel_n": {
+            "rl": 98.21223,
+            "rr": 98.21223,
+            "fl": 319.579153,
+            "fr": 319.579153
+          }
+        }
+      }
+    },
+    {
+      "slot": "F-N1-L3-B2",
+      "mode": "QNX",
+      "run": "matrix-pick-d3990b2bfc4b00ae",
+      "trial_sha256": "0bfbd8fdf450a475400f99b52914ad05a1d9b6d32455c72c5eed306d0c676df5",
+      "step_s": 0.001,
+      "contacts_sha256": "4c2b9f8d8f72c0b8a40f2f164b4f0482aed9637ca0ebdd004801bc8affba40e9",
+      "unloaded_last_second": {
+        "window_s": [
+          85.0,
+          86.0
+        ],
+        "complete": 101,
+        "incomplete": 0,
+        "expected_10ms": 101,
+        "occupied_10ms": 101,
+        "max_gap_ms": 10.0,
+        "min_rear_time_ns": 85150000000,
+        "min_rear_n": 446.245476,
+        "at_min_rear_n": {
+          "rl": 223.122738,
+          "rr": 223.122738,
+          "fl": 188.756562,
+          "fr": 188.756562
+        },
+        "mean_rear_n": 446.253547,
+        "mean_front_n": 377.505053,
+        "mean_all_n": 823.7586,
+        "min_wheel_n": {
+          "rl": 223.122738,
+          "rr": 223.122738,
+          "fl": 188.749829,
+          "fr": 188.749829
+        }
+      },
+      "phases": {
+        "RETRACT": {
+          "window_s": [
+            29.12,
+            36.48
+          ],
+          "complete": 737,
+          "incomplete": 0,
+          "expected_10ms": 737,
+          "occupied_10ms": 737,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 29170000000,
+          "min_rear_n": 179.274714,
+          "at_min_rear_n": {
+            "rl": 89.637357,
+            "rr": 89.637357,
+            "fl": 403.746013,
+            "fr": 403.746013
+          },
+          "mean_rear_n": 318.823929,
+          "mean_front_n": 661.717674,
+          "mean_all_n": 980.541603,
+          "min_wheel_n": {
+            "rl": 89.637357,
+            "rr": 89.637357,
+            "fl": 235.915157,
+            "fr": 235.915157
+          }
+        },
+        "TRAVEL_HEIGHT": {
+          "window_s": [
+            36.5,
+            48.36
+          ],
+          "complete": 1187,
+          "incomplete": 0,
+          "expected_10ms": 1187,
+          "occupied_10ms": 1187,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 48350000000,
+          "min_rear_n": 268.149951,
+          "at_min_rear_n": {
+            "rl": 134.074975,
+            "rr": 134.074975,
+            "fl": 395.257526,
+            "fr": 395.257526
+          },
+          "mean_rear_n": 319.763491,
+          "mean_front_n": 660.662251,
+          "mean_all_n": 980.425741,
+          "min_wheel_n": {
+            "rl": 134.074975,
+            "rr": 134.074975,
+            "fl": 197.320716,
+            "fr": 197.320716
+          }
+        },
+        "CARRY": {
+          "window_s": [
+            48.38,
+            52.76
+          ],
+          "complete": 439,
+          "incomplete": 0,
+          "expected_10ms": 439,
+          "occupied_10ms": 439,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 48400000000,
+          "min_rear_n": 196.121688,
+          "at_min_rear_n": {
+            "rl": 98.060844,
+            "rr": 98.060844,
+            "fl": 430.393739,
+            "fr": 430.393739
+          },
+          "mean_rear_n": 318.662306,
+          "mean_front_n": 662.356307,
+          "mean_all_n": 981.018613,
+          "min_wheel_n": {
+            "rl": 98.060844,
+            "rr": 98.060844,
+            "fl": 319.426627,
+            "fr": 319.426626
+          }
+        }
+      }
+    },
+    {
+      "slot": "F-N1-L3-B3",
+      "mode": "QNX",
+      "run": "matrix-pick-f8fbcd203c6ee5dc",
+      "trial_sha256": "5c6d11254b0e478b6e4ad9e2e8d3c0ad41b0790d751f90028441339fee29eb74",
+      "step_s": 0.001,
+      "contacts_sha256": "04a62aa635d3d98e89be91c7e0d6699c5709749ef2088dbe54fa12dd8329fdea",
+      "unloaded_last_second": {
+        "window_s": [
+          85.0,
+          86.0
+        ],
+        "complete": 101,
+        "incomplete": 0,
+        "expected_10ms": 101,
+        "occupied_10ms": 101,
+        "max_gap_ms": 10.0,
+        "min_rear_time_ns": 85410000000,
+        "min_rear_n": 446.245569,
+        "at_min_rear_n": {
+          "rl": 223.122784,
+          "rr": 223.122784,
+          "fl": 188.756516,
+          "fr": 188.756516
+        },
+        "mean_rear_n": 446.254055,
+        "mean_front_n": 377.504545,
+        "mean_all_n": 823.7586,
+        "min_wheel_n": {
+          "rl": 223.122784,
+          "rr": 223.122784,
+          "fl": 188.749388,
+          "fr": 188.749388
+        }
+      },
+      "phases": {
+        "RETRACT": {
+          "window_s": [
+            29.1,
+            36.46
+          ],
+          "complete": 737,
+          "incomplete": 0,
+          "expected_10ms": 737,
+          "occupied_10ms": 737,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 29150000000,
+          "min_rear_n": 179.928122,
+          "at_min_rear_n": {
+            "rl": 89.964061,
+            "rr": 89.964061,
+            "fl": 403.419308,
+            "fr": 403.419308
+          },
+          "mean_rear_n": 318.759052,
+          "mean_front_n": 661.782551,
+          "mean_all_n": 980.541603,
+          "min_wheel_n": {
+            "rl": 89.964061,
+            "rr": 89.964061,
+            "fl": 235.965121,
+            "fr": 235.965121
+          }
+        },
+        "TRAVEL_HEIGHT": {
+          "window_s": [
+            36.48,
+            48.34
+          ],
+          "complete": 1187,
+          "incomplete": 0,
+          "expected_10ms": 1187,
+          "occupied_10ms": 1187,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 48340000000,
+          "min_rear_n": 268.069212,
+          "at_min_rear_n": {
+            "rl": 134.034606,
+            "rr": 134.034606,
+            "fl": 395.297895,
+            "fr": 395.297895
+          },
+          "mean_rear_n": 319.697908,
+          "mean_front_n": 660.727834,
+          "mean_all_n": 980.425741,
+          "min_wheel_n": {
+            "rl": 134.034606,
+            "rr": 134.034606,
+            "fl": 197.358038,
+            "fr": 197.358038
+          }
+        },
+        "CARRY": {
+          "window_s": [
+            48.36,
+            52.74
+          ],
+          "complete": 439,
+          "incomplete": 0,
+          "expected_10ms": 439,
+          "occupied_10ms": 439,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 48380000000,
+          "min_rear_n": 196.424461,
+          "at_min_rear_n": {
+            "rl": 98.21223,
+            "rr": 98.21223,
+            "fl": 430.242351,
+            "fr": 430.242351
+          },
+          "mean_rear_n": 318.60337,
+          "mean_front_n": 662.415242,
+          "mean_all_n": 981.018613,
+          "min_wheel_n": {
+            "rl": 98.21223,
+            "rr": 98.21223,
+            "fl": 319.579151,
+            "fr": 319.579153
+          }
+        }
+      }
+    },
+    {
+      "slot": "F-N1-L3-B4",
+      "mode": "QNX",
+      "run": "matrix-pick-56a6a73ee5bb58bf",
+      "trial_sha256": "7c754f1a307578a380701d7705b8d0e7c355d443a0051df975cd71232ed14cb0",
+      "step_s": 0.001,
+      "contacts_sha256": "3dd5500d00555e8627214876f7023462373e8d34539f4ca194036c44c43ece52",
+      "unloaded_last_second": {
+        "window_s": [
+          85.0,
+          86.0
+        ],
+        "complete": 101,
+        "incomplete": 0,
+        "expected_10ms": 101,
+        "occupied_10ms": 101,
+        "max_gap_ms": 10.0,
+        "min_rear_time_ns": 85150000000,
+        "min_rear_n": 446.245476,
+        "at_min_rear_n": {
+          "rl": 223.122738,
+          "rr": 223.122738,
+          "fl": 188.756562,
+          "fr": 188.756562
+        },
+        "mean_rear_n": 446.253547,
+        "mean_front_n": 377.505053,
+        "mean_all_n": 823.7586,
+        "min_wheel_n": {
+          "rl": 223.122738,
+          "rr": 223.122738,
+          "fl": 188.749829,
+          "fr": 188.749829
+        }
+      },
+      "phases": {
+        "RETRACT": {
+          "window_s": [
+            29.12,
+            36.48
+          ],
+          "complete": 737,
+          "incomplete": 0,
+          "expected_10ms": 737,
+          "occupied_10ms": 737,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 29170000000,
+          "min_rear_n": 179.274714,
+          "at_min_rear_n": {
+            "rl": 89.637357,
+            "rr": 89.637357,
+            "fl": 403.746013,
+            "fr": 403.746013
+          },
+          "mean_rear_n": 318.823929,
+          "mean_front_n": 661.717674,
+          "mean_all_n": 980.541603,
+          "min_wheel_n": {
+            "rl": 89.637357,
+            "rr": 89.637357,
+            "fl": 235.915157,
+            "fr": 235.915157
+          }
+        },
+        "TRAVEL_HEIGHT": {
+          "window_s": [
+            36.5,
+            48.36
+          ],
+          "complete": 1187,
+          "incomplete": 0,
+          "expected_10ms": 1187,
+          "occupied_10ms": 1187,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 48350000000,
+          "min_rear_n": 268.149951,
+          "at_min_rear_n": {
+            "rl": 134.074975,
+            "rr": 134.074975,
+            "fl": 395.257526,
+            "fr": 395.257526
+          },
+          "mean_rear_n": 319.763491,
+          "mean_front_n": 660.662251,
+          "mean_all_n": 980.425741,
+          "min_wheel_n": {
+            "rl": 134.074975,
+            "rr": 134.074975,
+            "fl": 197.320717,
+            "fr": 197.320716
+          }
+        },
+        "CARRY": {
+          "window_s": [
+            48.38,
+            52.76
+          ],
+          "complete": 439,
+          "incomplete": 0,
+          "expected_10ms": 439,
+          "occupied_10ms": 439,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 48400000000,
+          "min_rear_n": 196.121688,
+          "at_min_rear_n": {
+            "rl": 98.060844,
+            "rr": 98.060844,
+            "fl": 430.393739,
+            "fr": 430.393739
+          },
+          "mean_rear_n": 318.662306,
+          "mean_front_n": 662.356307,
+          "mean_all_n": 981.018613,
+          "min_wheel_n": {
+            "rl": 98.060844,
+            "rr": 98.060844,
+            "fl": 319.426626,
+            "fr": 319.426626
+          }
+        }
+      }
+    },
+    {
+      "slot": "F-N1-L3-B5",
+      "mode": "QNX",
+      "run": "matrix-pick-62e2a67ec0d2a463",
+      "trial_sha256": "96db03500b153d5259b3c14aba2dd05e855174366f9fe9867e3b41a23d59b936",
+      "step_s": 0.001,
+      "contacts_sha256": "8be2c6a8bb7373e38d57fc8c43667a63a1cbc1d74ee9e36491bbc6135cc3c90b",
+      "unloaded_last_second": {
+        "window_s": [
+          85.0,
+          86.0
+        ],
+        "complete": 101,
+        "incomplete": 0,
+        "expected_10ms": 101,
+        "occupied_10ms": 101,
+        "max_gap_ms": 10.0,
+        "min_rear_time_ns": 85410000000,
+        "min_rear_n": 446.245569,
+        "at_min_rear_n": {
+          "rl": 223.122784,
+          "rr": 223.122784,
+          "fl": 188.756516,
+          "fr": 188.756516
+        },
+        "mean_rear_n": 446.254055,
+        "mean_front_n": 377.504545,
+        "mean_all_n": 823.7586,
+        "min_wheel_n": {
+          "rl": 223.122784,
+          "rr": 223.122784,
+          "fl": 188.749388,
+          "fr": 188.749388
+        }
+      },
+      "phases": {
+        "RETRACT": {
+          "window_s": [
+            29.1,
+            36.46
+          ],
+          "complete": 737,
+          "incomplete": 0,
+          "expected_10ms": 737,
+          "occupied_10ms": 737,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 29150000000,
+          "min_rear_n": 179.928122,
+          "at_min_rear_n": {
+            "rl": 89.964061,
+            "rr": 89.964061,
+            "fl": 403.419307,
+            "fr": 403.419308
+          },
+          "mean_rear_n": 318.759052,
+          "mean_front_n": 661.782551,
+          "mean_all_n": 980.541603,
+          "min_wheel_n": {
+            "rl": 89.964061,
+            "rr": 89.964061,
+            "fl": 235.965121,
+            "fr": 235.965121
+          }
+        },
+        "TRAVEL_HEIGHT": {
+          "window_s": [
+            36.48,
+            48.34
+          ],
+          "complete": 1187,
+          "incomplete": 0,
+          "expected_10ms": 1187,
+          "occupied_10ms": 1187,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 48340000000,
+          "min_rear_n": 268.069212,
+          "at_min_rear_n": {
+            "rl": 134.034606,
+            "rr": 134.034606,
+            "fl": 395.297895,
+            "fr": 395.297895
+          },
+          "mean_rear_n": 319.697908,
+          "mean_front_n": 660.727834,
+          "mean_all_n": 980.425741,
+          "min_wheel_n": {
+            "rl": 134.034606,
+            "rr": 134.034606,
+            "fl": 197.358038,
+            "fr": 197.358038
+          }
+        },
+        "CARRY": {
+          "window_s": [
+            48.36,
+            52.74
+          ],
+          "complete": 439,
+          "incomplete": 0,
+          "expected_10ms": 439,
+          "occupied_10ms": 439,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 48380000000,
+          "min_rear_n": 196.424461,
+          "at_min_rear_n": {
+            "rl": 98.21223,
+            "rr": 98.21223,
+            "fl": 430.242351,
+            "fr": 430.242351
+          },
+          "mean_rear_n": 318.60337,
+          "mean_front_n": 662.415242,
+          "mean_all_n": 981.018613,
+          "min_wheel_n": {
+            "rl": 98.21223,
+            "rr": 98.21223,
+            "fl": 319.579152,
+            "fr": 319.579151
+          }
+        }
+      }
+    },
+    {
+      "slot": "F-N2-L1-B1",
+      "mode": "QNX",
+      "run": "matrix-pick-7f87afdc98982be1",
+      "trial_sha256": "db7668ecd607d0c4dc4ded71567c7264a16de48d1c2749bf624ea80a66fc130e",
+      "step_s": 0.001,
+      "contacts_sha256": "534c8493861046bce7f0c8a6b83f0defa2eec0fd1b7e1d53339d1489e9af383b",
+      "unloaded_last_second": {
+        "window_s": [
+          85.0,
+          86.0
+        ],
+        "complete": 101,
+        "incomplete": 0,
+        "expected_10ms": 101,
+        "occupied_10ms": 101,
+        "max_gap_ms": 10.0,
+        "min_rear_time_ns": 85710000000,
+        "min_rear_n": 446.248612,
+        "at_min_rear_n": {
+          "rl": 223.124306,
+          "rr": 223.124306,
+          "fl": 188.754994,
+          "fr": 188.754994
+        },
+        "mean_rear_n": 446.252596,
+        "mean_front_n": 377.506004,
+        "mean_all_n": 823.7586,
+        "min_wheel_n": {
+          "rl": 223.124306,
+          "rr": 223.124306,
+          "fl": 188.750077,
+          "fr": 188.750077
+        }
+      },
+      "phases": {
+        "RETRACT": {
+          "window_s": [
+            13.56,
+            20.92
+          ],
+          "complete": 737,
+          "incomplete": 0,
+          "expected_10ms": 737,
+          "occupied_10ms": 737,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 13630000000,
+          "min_rear_n": 247.518111,
+          "at_min_rear_n": {
+            "rl": 123.759055,
+            "rr": 123.759056,
+            "fl": 377.079348,
+            "fr": 377.079347
+          },
+          "mean_rear_n": 319.088746,
+          "mean_front_n": 661.452857,
+          "mean_all_n": 980.541603,
+          "min_wheel_n": {
+            "rl": 123.759055,
+            "rr": 123.759056,
+            "fl": 235.568833,
+            "fr": 235.568833
+          }
+        },
+        "TRAVEL_HEIGHT": {
+          "window_s": [
+            20.94,
+            20.94
+          ],
+          "complete": 1,
+          "incomplete": 0,
+          "expected_10ms": 1,
+          "occupied_10ms": 1,
+          "max_gap_ms": 0.0,
+          "min_rear_time_ns": 20940000000,
+          "min_rear_n": 323.734801,
+          "at_min_rear_n": {
+            "rl": 161.867401,
+            "rr": 161.867401,
+            "fl": 328.465099,
+            "fr": 328.465099
+          },
+          "mean_rear_n": 323.734801,
+          "mean_front_n": 656.930199,
+          "mean_all_n": 980.665,
+          "min_wheel_n": {
+            "rl": 161.867401,
+            "rr": 161.867401,
+            "fl": 328.465099,
+            "fr": 328.465099
+          }
+        },
+        "CARRY": {
+          "window_s": [
+            20.96,
+            25.34
+          ],
+          "complete": 439,
+          "incomplete": 0,
+          "expected_10ms": 439,
+          "occupied_10ms": 439,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 20970000000,
+          "min_rear_n": 221.83989,
+          "at_min_rear_n": {
+            "rl": 110.919945,
+            "rr": 110.919945,
+            "fl": 379.412555,
+            "fr": 379.412555
+          },
+          "mean_rear_n": 319.256653,
+          "mean_front_n": 661.408347,
+          "mean_all_n": 980.665,
+          "min_wheel_n": {
+            "rl": 110.919945,
+            "rr": 110.919945,
+            "fl": 319.556433,
+            "fr": 319.556431
+          }
+        }
+      }
+    },
+    {
+      "slot": "F-N2-L1-B2",
+      "mode": "QNX",
+      "run": "matrix-pick-33b6f5c418e7ea9e",
+      "trial_sha256": "f82a7b1f6cb49ef5abc4cf7680824dc09b9232671bbf08f70147def092f2b17e",
+      "step_s": 0.001,
+      "contacts_sha256": "ea13efa6c0350ce7e877caa23169768343831fa0b8afe18c10ba38862189448c",
+      "unloaded_last_second": {
+        "window_s": [
+          85.0,
+          86.0
+        ],
+        "complete": 101,
+        "incomplete": 0,
+        "expected_10ms": 101,
+        "occupied_10ms": 101,
+        "max_gap_ms": 10.0,
+        "min_rear_time_ns": 85710000000,
+        "min_rear_n": 446.248612,
+        "at_min_rear_n": {
+          "rl": 223.124306,
+          "rr": 223.124306,
+          "fl": 188.754994,
+          "fr": 188.754994
+        },
+        "mean_rear_n": 446.252596,
+        "mean_front_n": 377.506004,
+        "mean_all_n": 823.7586,
+        "min_wheel_n": {
+          "rl": 223.124306,
+          "rr": 223.124306,
+          "fl": 188.750077,
+          "fr": 188.750077
+        }
+      },
+      "phases": {
+        "RETRACT": {
+          "window_s": [
+            13.56,
+            20.92
+          ],
+          "complete": 737,
+          "incomplete": 0,
+          "expected_10ms": 737,
+          "occupied_10ms": 737,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 13630000000,
+          "min_rear_n": 246.889706,
+          "at_min_rear_n": {
+            "rl": 123.444853,
+            "rr": 123.444853,
+            "fl": 377.39355,
+            "fr": 377.393549
+          },
+          "mean_rear_n": 319.085582,
+          "mean_front_n": 661.456021,
+          "mean_all_n": 980.541603,
+          "min_wheel_n": {
+            "rl": 123.444853,
+            "rr": 123.444853,
+            "fl": 235.573015,
+            "fr": 235.573015
+          }
+        },
+        "TRAVEL_HEIGHT": {
+          "window_s": [
+            20.94,
+            20.94
+          ],
+          "complete": 1,
+          "incomplete": 0,
+          "expected_10ms": 1,
+          "occupied_10ms": 1,
+          "max_gap_ms": 0.0,
+          "min_rear_time_ns": 20940000000,
+          "min_rear_n": 323.78289,
+          "at_min_rear_n": {
+            "rl": 161.891445,
+            "rr": 161.891445,
+            "fl": 328.441055,
+            "fr": 328.441055
+          },
+          "mean_rear_n": 323.78289,
+          "mean_front_n": 656.88211,
+          "mean_all_n": 980.665,
+          "min_wheel_n": {
+            "rl": 161.891445,
+            "rr": 161.891445,
+            "fl": 328.441055,
+            "fr": 328.441055
+          }
+        },
+        "CARRY": {
+          "window_s": [
+            20.96,
+            25.34
+          ],
+          "complete": 439,
+          "incomplete": 0,
+          "expected_10ms": 439,
+          "occupied_10ms": 439,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 20970000000,
+          "min_rear_n": 220.783093,
+          "at_min_rear_n": {
+            "rl": 110.391547,
+            "rr": 110.391546,
+            "fl": 379.940953,
+            "fr": 379.940953
+          },
+          "mean_rear_n": 319.256175,
+          "mean_front_n": 661.408825,
+          "mean_all_n": 980.665,
+          "min_wheel_n": {
+            "rl": 110.391547,
+            "rr": 110.391546,
+            "fl": 319.435792,
+            "fr": 319.435793
+          }
+        }
+      }
+    },
+    {
+      "slot": "F-N2-L1-B3",
+      "mode": "QNX",
+      "run": "matrix-pick-d2951c49958f53c1",
+      "trial_sha256": "6d2f770f7f94b4768e7f4fd2ff2361ec1ef83d6290e63c90b507ab16e44632fa",
+      "step_s": 0.001,
+      "contacts_sha256": "6214ddeb11d5265597b40dae4322d30c146211828a178f787a034811784c3511",
+      "unloaded_last_second": {
+        "window_s": [
+          85.0,
+          86.0
+        ],
+        "complete": 101,
+        "incomplete": 0,
+        "expected_10ms": 101,
+        "occupied_10ms": 101,
+        "max_gap_ms": 10.0,
+        "min_rear_time_ns": 85710000000,
+        "min_rear_n": 446.248612,
+        "at_min_rear_n": {
+          "rl": 223.124306,
+          "rr": 223.124306,
+          "fl": 188.754994,
+          "fr": 188.754994
+        },
+        "mean_rear_n": 446.252596,
+        "mean_front_n": 377.506004,
+        "mean_all_n": 823.7586,
+        "min_wheel_n": {
+          "rl": 223.124306,
+          "rr": 223.124306,
+          "fl": 188.750077,
+          "fr": 188.750077
+        }
+      },
+      "phases": {
+        "RETRACT": {
+          "window_s": [
+            13.56,
+            20.92
+          ],
+          "complete": 737,
+          "incomplete": 0,
+          "expected_10ms": 737,
+          "occupied_10ms": 737,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 13630000000,
+          "min_rear_n": 247.518111,
+          "at_min_rear_n": {
+            "rl": 123.759056,
+            "rr": 123.759055,
+            "fl": 377.079347,
+            "fr": 377.079348
+          },
+          "mean_rear_n": 319.088746,
+          "mean_front_n": 661.452857,
+          "mean_all_n": 980.541603,
+          "min_wheel_n": {
+            "rl": 123.759056,
+            "rr": 123.759055,
+            "fl": 235.568833,
+            "fr": 235.568833
+          }
+        },
+        "TRAVEL_HEIGHT": {
+          "window_s": [
+            20.94,
+            20.94
+          ],
+          "complete": 1,
+          "incomplete": 0,
+          "expected_10ms": 1,
+          "occupied_10ms": 1,
+          "max_gap_ms": 0.0,
+          "min_rear_time_ns": 20940000000,
+          "min_rear_n": 323.734801,
+          "at_min_rear_n": {
+            "rl": 161.867401,
+            "rr": 161.867401,
+            "fl": 328.465099,
+            "fr": 328.465099
+          },
+          "mean_rear_n": 323.734801,
+          "mean_front_n": 656.930199,
+          "mean_all_n": 980.665,
+          "min_wheel_n": {
+            "rl": 161.867401,
+            "rr": 161.867401,
+            "fl": 328.465099,
+            "fr": 328.465099
+          }
+        },
+        "CARRY": {
+          "window_s": [
+            20.96,
+            25.34
+          ],
+          "complete": 439,
+          "incomplete": 0,
+          "expected_10ms": 439,
+          "occupied_10ms": 439,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 20970000000,
+          "min_rear_n": 221.83989,
+          "at_min_rear_n": {
+            "rl": 110.919945,
+            "rr": 110.919945,
+            "fl": 379.412555,
+            "fr": 379.412555
+          },
+          "mean_rear_n": 319.256653,
+          "mean_front_n": 661.408347,
+          "mean_all_n": 980.665,
+          "min_wheel_n": {
+            "rl": 110.919944,
+            "rr": 110.919945,
+            "fl": 319.556431,
+            "fr": 319.556431
+          }
+        }
+      }
+    },
+    {
+      "slot": "F-N2-L1-B4",
+      "mode": "QNX",
+      "run": "matrix-pick-6aada443cfa91549",
+      "trial_sha256": "176639ddda1e7912951ac7a698fc1930a6f104a0e2a5d54cc3f398611bfdb5b6",
+      "step_s": 0.001,
+      "contacts_sha256": "9385f3b2d9e80faae6c8341b33b6db46226fb4da7499ef24e010e1e92deb7cd8",
+      "unloaded_last_second": {
+        "window_s": [
+          85.0,
+          86.0
+        ],
+        "complete": 101,
+        "incomplete": 0,
+        "expected_10ms": 101,
+        "occupied_10ms": 101,
+        "max_gap_ms": 10.0,
+        "min_rear_time_ns": 85710000000,
+        "min_rear_n": 446.248612,
+        "at_min_rear_n": {
+          "rl": 223.124306,
+          "rr": 223.124306,
+          "fl": 188.754994,
+          "fr": 188.754994
+        },
+        "mean_rear_n": 446.252596,
+        "mean_front_n": 377.506004,
+        "mean_all_n": 823.7586,
+        "min_wheel_n": {
+          "rl": 223.124306,
+          "rr": 223.124306,
+          "fl": 188.750077,
+          "fr": 188.750077
+        }
+      },
+      "phases": {
+        "RETRACT": {
+          "window_s": [
+            13.56,
+            20.92
+          ],
+          "complete": 737,
+          "incomplete": 0,
+          "expected_10ms": 737,
+          "occupied_10ms": 737,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 13630000000,
+          "min_rear_n": 246.889706,
+          "at_min_rear_n": {
+            "rl": 123.444853,
+            "rr": 123.444853,
+            "fl": 377.39355,
+            "fr": 377.393549
+          },
+          "mean_rear_n": 319.085582,
+          "mean_front_n": 661.456021,
+          "mean_all_n": 980.541603,
+          "min_wheel_n": {
+            "rl": 123.444853,
+            "rr": 123.444853,
+            "fl": 235.573015,
+            "fr": 235.573015
+          }
+        },
+        "TRAVEL_HEIGHT": {
+          "window_s": [
+            20.94,
+            20.94
+          ],
+          "complete": 1,
+          "incomplete": 0,
+          "expected_10ms": 1,
+          "occupied_10ms": 1,
+          "max_gap_ms": 0.0,
+          "min_rear_time_ns": 20940000000,
+          "min_rear_n": 323.78289,
+          "at_min_rear_n": {
+            "rl": 161.891445,
+            "rr": 161.891445,
+            "fl": 328.441055,
+            "fr": 328.441055
+          },
+          "mean_rear_n": 323.78289,
+          "mean_front_n": 656.88211,
+          "mean_all_n": 980.665,
+          "min_wheel_n": {
+            "rl": 161.891445,
+            "rr": 161.891445,
+            "fl": 328.441055,
+            "fr": 328.441055
+          }
+        },
+        "CARRY": {
+          "window_s": [
+            20.96,
+            25.34
+          ],
+          "complete": 439,
+          "incomplete": 0,
+          "expected_10ms": 439,
+          "occupied_10ms": 439,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 20970000000,
+          "min_rear_n": 220.783093,
+          "at_min_rear_n": {
+            "rl": 110.391546,
+            "rr": 110.391546,
+            "fl": 379.940953,
+            "fr": 379.940953
+          },
+          "mean_rear_n": 319.256175,
+          "mean_front_n": 661.408825,
+          "mean_all_n": 980.665,
+          "min_wheel_n": {
+            "rl": 110.391546,
+            "rr": 110.391546,
+            "fl": 319.435793,
+            "fr": 319.435793
+          }
+        }
+      }
+    },
+    {
+      "slot": "F-N2-L1-B5",
+      "mode": "QNX",
+      "run": "matrix-pick-c57e1f48adc99c0c",
+      "trial_sha256": "8351c175388cd67c5b52cb81f99b757733a653135efd7195a03b5d2eaf115c5c",
+      "step_s": 0.001,
+      "contacts_sha256": "ac46e8917438196730c2120d234698096bf012725de9d0481d9b334b86fdbfbf",
+      "unloaded_last_second": {
+        "window_s": [
+          85.0,
+          86.0
+        ],
+        "complete": 101,
+        "incomplete": 0,
+        "expected_10ms": 101,
+        "occupied_10ms": 101,
+        "max_gap_ms": 10.0,
+        "min_rear_time_ns": 85710000000,
+        "min_rear_n": 446.248612,
+        "at_min_rear_n": {
+          "rl": 223.124306,
+          "rr": 223.124306,
+          "fl": 188.754994,
+          "fr": 188.754994
+        },
+        "mean_rear_n": 446.252596,
+        "mean_front_n": 377.506004,
+        "mean_all_n": 823.7586,
+        "min_wheel_n": {
+          "rl": 223.124306,
+          "rr": 223.124306,
+          "fl": 188.750077,
+          "fr": 188.750077
+        }
+      },
+      "phases": {
+        "RETRACT": {
+          "window_s": [
+            13.56,
+            20.92
+          ],
+          "complete": 737,
+          "incomplete": 0,
+          "expected_10ms": 737,
+          "occupied_10ms": 737,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 13630000000,
+          "min_rear_n": 247.518111,
+          "at_min_rear_n": {
+            "rl": 123.759056,
+            "rr": 123.759056,
+            "fl": 377.079348,
+            "fr": 377.079348
+          },
+          "mean_rear_n": 319.088746,
+          "mean_front_n": 661.452857,
+          "mean_all_n": 980.541603,
+          "min_wheel_n": {
+            "rl": 123.759056,
+            "rr": 123.759056,
+            "fl": 235.568833,
+            "fr": 235.568833
+          }
+        },
+        "TRAVEL_HEIGHT": {
+          "window_s": [
+            20.94,
+            20.94
+          ],
+          "complete": 1,
+          "incomplete": 0,
+          "expected_10ms": 1,
+          "occupied_10ms": 1,
+          "max_gap_ms": 0.0,
+          "min_rear_time_ns": 20940000000,
+          "min_rear_n": 323.734801,
+          "at_min_rear_n": {
+            "rl": 161.867401,
+            "rr": 161.867401,
+            "fl": 328.465099,
+            "fr": 328.465099
+          },
+          "mean_rear_n": 323.734801,
+          "mean_front_n": 656.930199,
+          "mean_all_n": 980.665,
+          "min_wheel_n": {
+            "rl": 161.867401,
+            "rr": 161.867401,
+            "fl": 328.465099,
+            "fr": 328.465099
+          }
+        },
+        "CARRY": {
+          "window_s": [
+            20.96,
+            25.34
+          ],
+          "complete": 439,
+          "incomplete": 0,
+          "expected_10ms": 439,
+          "occupied_10ms": 439,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 20970000000,
+          "min_rear_n": 221.83989,
+          "at_min_rear_n": {
+            "rl": 110.919945,
+            "rr": 110.919945,
+            "fl": 379.412555,
+            "fr": 379.412555
+          },
+          "mean_rear_n": 319.256653,
+          "mean_front_n": 661.408347,
+          "mean_all_n": 980.665,
+          "min_wheel_n": {
+            "rl": 110.919945,
+            "rr": 110.919945,
+            "fl": 319.556432,
+            "fr": 319.556432
+          }
+        }
+      }
+    },
+    {
+      "slot": "F-N2-L2-B1",
+      "mode": "QNX",
+      "run": "matrix-pick-e80cabaa9c570a35",
+      "trial_sha256": "d8441b2f747d6fa400a4f0d4a3a8428e2454ae20e963d8f7b4f38bb88d509b89",
+      "step_s": 0.001,
+      "contacts_sha256": "fb34b4d0421894d6a1bf5fabb3f313e190c2bbf2a29c269931c3eb547523586c",
+      "unloaded_last_second": {
+        "window_s": [
+          85.0,
+          86.0
+        ],
+        "complete": 101,
+        "incomplete": 0,
+        "expected_10ms": 101,
+        "occupied_10ms": 101,
+        "max_gap_ms": 10.0,
+        "min_rear_time_ns": 85050000000,
+        "min_rear_n": 446.2448,
+        "at_min_rear_n": {
+          "rl": 223.1224,
+          "rr": 223.1224,
+          "fl": 188.7569,
+          "fr": 188.7569
+        },
+        "mean_rear_n": 446.252124,
+        "mean_front_n": 377.506476,
+        "mean_all_n": 823.7586,
+        "min_wheel_n": {
+          "rl": 223.1224,
+          "rr": 223.1224,
+          "fl": 188.748652,
+          "fr": 188.748652
+        }
+      },
+      "phases": {
+        "RETRACT": {
+          "window_s": [
+            23.1,
+            30.46
+          ],
+          "complete": 737,
+          "incomplete": 0,
+          "expected_10ms": 737,
+          "occupied_10ms": 737,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 23150000000,
+          "min_rear_n": 217.150455,
+          "at_min_rear_n": {
+            "rl": 108.575227,
+            "rr": 108.575227,
+            "fl": 384.808142,
+            "fr": 384.808142
+          },
+          "mean_rear_n": 318.919504,
+          "mean_front_n": 661.622099,
+          "mean_all_n": 980.541603,
+          "min_wheel_n": {
+            "rl": 108.575227,
+            "rr": 108.575227,
+            "fl": 235.767314,
+            "fr": 235.767314
+          }
+        },
+        "TRAVEL_HEIGHT": {
+          "window_s": [
+            30.48,
+            36.34
+          ],
+          "complete": 587,
+          "incomplete": 0,
+          "expected_10ms": 587,
+          "occupied_10ms": 587,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 36330000000,
+          "min_rear_n": 268.073231,
+          "at_min_rear_n": {
+            "rl": 134.036615,
+            "rr": 134.036615,
+            "fl": 395.295885,
+            "fr": 395.295885
+          },
+          "mean_rear_n": 320.01378,
+          "mean_front_n": 660.167404,
+          "mean_all_n": 980.181184,
+          "min_wheel_n": {
+            "rl": 134.036615,
+            "rr": 134.036615,
+            "fl": 198.414385,
+            "fr": 198.414384
+          }
+        },
+        "CARRY": {
+          "window_s": [
+            36.36,
+            40.72
+          ],
+          "complete": 437,
+          "incomplete": 0,
+          "expected_10ms": 437,
+          "occupied_10ms": 437,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 36380000000,
+          "min_rear_n": 173.222421,
+          "at_min_rear_n": {
+            "rl": 86.611211,
+            "rr": 86.611211,
+            "fl": 441.843371,
+            "fr": 441.843371
+          },
+          "mean_rear_n": 318.611776,
+          "mean_front_n": 662.408455,
+          "mean_all_n": 981.020231,
+          "min_wheel_n": {
+            "rl": 86.611211,
+            "rr": 86.611211,
+            "fl": 319.572112,
+            "fr": 319.572111
+          }
+        }
+      }
+    },
+    {
+      "slot": "F-N2-L2-B2",
+      "mode": "QNX",
+      "run": "matrix-pick-8e5e4fddccfb69cd",
+      "trial_sha256": "0a49f935a63f77e1b1333949be82dc500062ff19482251d2862135db4c713435",
+      "step_s": 0.001,
+      "contacts_sha256": "6716f1163a66fa760384d442b929d160893bb17bf07d072b88d95d9835aa7691",
+      "unloaded_last_second": {
+        "window_s": [
+          85.0,
+          86.0
+        ],
+        "complete": 101,
+        "incomplete": 0,
+        "expected_10ms": 101,
+        "occupied_10ms": 101,
+        "max_gap_ms": 10.0,
+        "min_rear_time_ns": 85030000000,
+        "min_rear_n": 446.246567,
+        "at_min_rear_n": {
+          "rl": 223.123283,
+          "rr": 223.123283,
+          "fl": 188.756017,
+          "fr": 188.756017
+        },
+        "mean_rear_n": 446.252405,
+        "mean_front_n": 377.506195,
+        "mean_all_n": 823.7586,
+        "min_wheel_n": {
+          "rl": 223.123283,
+          "rr": 223.123283,
+          "fl": 188.750351,
+          "fr": 188.750351
+        }
+      },
+      "phases": {
+        "RETRACT": {
+          "window_s": [
+            23.1,
+            30.46
+          ],
+          "complete": 737,
+          "incomplete": 0,
+          "expected_10ms": 737,
+          "occupied_10ms": 737,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 23150000000,
+          "min_rear_n": 216.42502,
+          "at_min_rear_n": {
+            "rl": 108.21251,
+            "rr": 108.212511,
+            "fl": 385.17086,
+            "fr": 385.170859
+          },
+          "mean_rear_n": 318.916326,
+          "mean_front_n": 661.625277,
+          "mean_all_n": 980.541603,
+          "min_wheel_n": {
+            "rl": 108.21251,
+            "rr": 108.212511,
+            "fl": 235.771546,
+            "fr": 235.771546
+          }
+        },
+        "TRAVEL_HEIGHT": {
+          "window_s": [
+            30.48,
+            36.34
+          ],
+          "complete": 587,
+          "incomplete": 0,
+          "expected_10ms": 587,
+          "occupied_10ms": 587,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 36330000000,
+          "min_rear_n": 268.073148,
+          "at_min_rear_n": {
+            "rl": 134.036574,
+            "rr": 134.036574,
+            "fl": 395.295927,
+            "fr": 395.295927
+          },
+          "mean_rear_n": 320.017009,
+          "mean_front_n": 660.164175,
+          "mean_all_n": 980.181184,
+          "min_wheel_n": {
+            "rl": 134.036574,
+            "rr": 134.036574,
+            "fl": 198.391474,
+            "fr": 198.391475
+          }
+        },
+        "CARRY": {
+          "window_s": [
+            36.36,
+            40.72
+          ],
+          "complete": 437,
+          "incomplete": 0,
+          "expected_10ms": 437,
+          "occupied_10ms": 437,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 36380000000,
+          "min_rear_n": 172.877373,
+          "at_min_rear_n": {
+            "rl": 86.438687,
+            "rr": 86.438686,
+            "fl": 442.015896,
+            "fr": 442.015896
+          },
+          "mean_rear_n": 318.606864,
+          "mean_front_n": 662.413367,
+          "mean_all_n": 981.020231,
+          "min_wheel_n": {
+            "rl": 86.438687,
+            "rr": 86.438686,
+            "fl": 319.451449,
+            "fr": 319.45145
+          }
+        }
+      }
+    },
+    {
+      "slot": "F-N2-L2-B3",
+      "mode": "QNX",
+      "run": "matrix-pick-70884177f84a7d1c",
+      "trial_sha256": "caa8df138682cc4eab7025970113d90c4df1597b0c155cc507e1250e55fd5273",
+      "step_s": 0.001,
+      "contacts_sha256": "3e91a95aaf51a50a3df74003514e550dbb1f9f88015d09f3dfa43228f56784c4",
+      "unloaded_last_second": {
+        "window_s": [
+          85.0,
+          86.0
+        ],
+        "complete": 101,
+        "incomplete": 0,
+        "expected_10ms": 101,
+        "occupied_10ms": 101,
+        "max_gap_ms": 10.0,
+        "min_rear_time_ns": 85050000000,
+        "min_rear_n": 446.2448,
+        "at_min_rear_n": {
+          "rl": 223.1224,
+          "rr": 223.1224,
+          "fl": 188.7569,
+          "fr": 188.7569
+        },
+        "mean_rear_n": 446.252124,
+        "mean_front_n": 377.506476,
+        "mean_all_n": 823.7586,
+        "min_wheel_n": {
+          "rl": 223.1224,
+          "rr": 223.1224,
+          "fl": 188.748652,
+          "fr": 188.748652
+        }
+      },
+      "phases": {
+        "RETRACT": {
+          "window_s": [
+            23.1,
+            30.46
+          ],
+          "complete": 737,
+          "incomplete": 0,
+          "expected_10ms": 737,
+          "occupied_10ms": 737,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 23150000000,
+          "min_rear_n": 217.150455,
+          "at_min_rear_n": {
+            "rl": 108.575227,
+            "rr": 108.575227,
+            "fl": 384.808142,
+            "fr": 384.808142
+          },
+          "mean_rear_n": 318.919504,
+          "mean_front_n": 661.622099,
+          "mean_all_n": 980.541603,
+          "min_wheel_n": {
+            "rl": 108.575227,
+            "rr": 108.575227,
+            "fl": 235.767314,
+            "fr": 235.767314
+          }
+        },
+        "TRAVEL_HEIGHT": {
+          "window_s": [
+            30.48,
+            36.34
+          ],
+          "complete": 587,
+          "incomplete": 0,
+          "expected_10ms": 587,
+          "occupied_10ms": 587,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 36330000000,
+          "min_rear_n": 268.073231,
+          "at_min_rear_n": {
+            "rl": 134.036615,
+            "rr": 134.036615,
+            "fl": 395.295885,
+            "fr": 395.295885
+          },
+          "mean_rear_n": 320.01378,
+          "mean_front_n": 660.167404,
+          "mean_all_n": 980.181184,
+          "min_wheel_n": {
+            "rl": 134.036615,
+            "rr": 134.036615,
+            "fl": 198.414385,
+            "fr": 198.414384
+          }
+        },
+        "CARRY": {
+          "window_s": [
+            36.36,
+            40.72
+          ],
+          "complete": 437,
+          "incomplete": 0,
+          "expected_10ms": 437,
+          "occupied_10ms": 437,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 36380000000,
+          "min_rear_n": 173.222421,
+          "at_min_rear_n": {
+            "rl": 86.611211,
+            "rr": 86.611211,
+            "fl": 441.843371,
+            "fr": 441.843371
+          },
+          "mean_rear_n": 318.611776,
+          "mean_front_n": 662.408455,
+          "mean_all_n": 981.020231,
+          "min_wheel_n": {
+            "rl": 86.611211,
+            "rr": 86.611211,
+            "fl": 319.572111,
+            "fr": 319.572112
+          }
+        }
+      }
+    },
+    {
+      "slot": "F-N2-L2-B4",
+      "mode": "QNX",
+      "run": "matrix-pick-7c0f9fa6d991eeef",
+      "trial_sha256": "5b89f2b5e71926a8337a2ae49f6f850d7b03bc6c859f91180584e6295167e3d0",
+      "step_s": 0.001,
+      "contacts_sha256": "2c3691f791b077aeb25398b54b850b28bf8f3250239289b513c080471cc52bfd",
+      "unloaded_last_second": {
+        "window_s": [
+          85.0,
+          86.0
+        ],
+        "complete": 101,
+        "incomplete": 0,
+        "expected_10ms": 101,
+        "occupied_10ms": 101,
+        "max_gap_ms": 10.0,
+        "min_rear_time_ns": 85030000000,
+        "min_rear_n": 446.246567,
+        "at_min_rear_n": {
+          "rl": 223.123283,
+          "rr": 223.123283,
+          "fl": 188.756017,
+          "fr": 188.756017
+        },
+        "mean_rear_n": 446.252405,
+        "mean_front_n": 377.506195,
+        "mean_all_n": 823.7586,
+        "min_wheel_n": {
+          "rl": 223.123283,
+          "rr": 223.123283,
+          "fl": 188.750351,
+          "fr": 188.750351
+        }
+      },
+      "phases": {
+        "RETRACT": {
+          "window_s": [
+            23.1,
+            30.46
+          ],
+          "complete": 737,
+          "incomplete": 0,
+          "expected_10ms": 737,
+          "occupied_10ms": 737,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 23150000000,
+          "min_rear_n": 216.42502,
+          "at_min_rear_n": {
+            "rl": 108.21251,
+            "rr": 108.21251,
+            "fl": 385.17086,
+            "fr": 385.17086
+          },
+          "mean_rear_n": 318.916326,
+          "mean_front_n": 661.625277,
+          "mean_all_n": 980.541603,
+          "min_wheel_n": {
+            "rl": 108.21251,
+            "rr": 108.21251,
+            "fl": 235.771546,
+            "fr": 235.771546
+          }
+        },
+        "TRAVEL_HEIGHT": {
+          "window_s": [
+            30.48,
+            36.34
+          ],
+          "complete": 587,
+          "incomplete": 0,
+          "expected_10ms": 587,
+          "occupied_10ms": 587,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 36330000000,
+          "min_rear_n": 268.073148,
+          "at_min_rear_n": {
+            "rl": 134.036574,
+            "rr": 134.036574,
+            "fl": 395.295927,
+            "fr": 395.295927
+          },
+          "mean_rear_n": 320.017009,
+          "mean_front_n": 660.164175,
+          "mean_all_n": 980.181184,
+          "min_wheel_n": {
+            "rl": 134.036574,
+            "rr": 134.036574,
+            "fl": 198.391474,
+            "fr": 198.391475
+          }
+        },
+        "CARRY": {
+          "window_s": [
+            36.36,
+            40.72
+          ],
+          "complete": 437,
+          "incomplete": 0,
+          "expected_10ms": 437,
+          "occupied_10ms": 437,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 36380000000,
+          "min_rear_n": 172.877373,
+          "at_min_rear_n": {
+            "rl": 86.438687,
+            "rr": 86.438686,
+            "fl": 442.015896,
+            "fr": 442.015896
+          },
+          "mean_rear_n": 318.606864,
+          "mean_front_n": 662.413367,
+          "mean_all_n": 981.020231,
+          "min_wheel_n": {
+            "rl": 86.438687,
+            "rr": 86.438686,
+            "fl": 319.451449,
+            "fr": 319.45145
+          }
+        }
+      }
+    },
+    {
+      "slot": "F-N2-L2-B5",
+      "mode": "QNX",
+      "run": "matrix-pick-0ff13a8a99b0c214",
+      "trial_sha256": "1d78ddaf6cdd421a287ad33d669e8fe4d6c4d09911c878cf62b510b574fc78dd",
+      "step_s": 0.001,
+      "contacts_sha256": "f7b419810c32b71d03364b4ce7cfed36f8fdf3a6708482be897e68a362f4ee72",
+      "unloaded_last_second": {
+        "window_s": [
+          85.0,
+          86.0
+        ],
+        "complete": 101,
+        "incomplete": 0,
+        "expected_10ms": 101,
+        "occupied_10ms": 101,
+        "max_gap_ms": 10.0,
+        "min_rear_time_ns": 85050000000,
+        "min_rear_n": 446.2448,
+        "at_min_rear_n": {
+          "rl": 223.1224,
+          "rr": 223.1224,
+          "fl": 188.7569,
+          "fr": 188.7569
+        },
+        "mean_rear_n": 446.252124,
+        "mean_front_n": 377.506476,
+        "mean_all_n": 823.7586,
+        "min_wheel_n": {
+          "rl": 223.1224,
+          "rr": 223.1224,
+          "fl": 188.748652,
+          "fr": 188.748652
+        }
+      },
+      "phases": {
+        "RETRACT": {
+          "window_s": [
+            23.1,
+            30.46
+          ],
+          "complete": 737,
+          "incomplete": 0,
+          "expected_10ms": 737,
+          "occupied_10ms": 737,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 23150000000,
+          "min_rear_n": 217.150455,
+          "at_min_rear_n": {
+            "rl": 108.575227,
+            "rr": 108.575227,
+            "fl": 384.808142,
+            "fr": 384.808142
+          },
+          "mean_rear_n": 318.919504,
+          "mean_front_n": 661.622099,
+          "mean_all_n": 980.541603,
+          "min_wheel_n": {
+            "rl": 108.575227,
+            "rr": 108.575227,
+            "fl": 235.767314,
+            "fr": 235.767314
+          }
+        },
+        "TRAVEL_HEIGHT": {
+          "window_s": [
+            30.48,
+            36.34
+          ],
+          "complete": 587,
+          "incomplete": 0,
+          "expected_10ms": 587,
+          "occupied_10ms": 587,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 36330000000,
+          "min_rear_n": 268.073231,
+          "at_min_rear_n": {
+            "rl": 134.036615,
+            "rr": 134.036615,
+            "fl": 395.295885,
+            "fr": 395.295885
+          },
+          "mean_rear_n": 320.01378,
+          "mean_front_n": 660.167404,
+          "mean_all_n": 980.181184,
+          "min_wheel_n": {
+            "rl": 134.036615,
+            "rr": 134.036615,
+            "fl": 198.414385,
+            "fr": 198.414385
+          }
+        },
+        "CARRY": {
+          "window_s": [
+            36.36,
+            40.72
+          ],
+          "complete": 437,
+          "incomplete": 0,
+          "expected_10ms": 437,
+          "occupied_10ms": 437,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 36380000000,
+          "min_rear_n": 173.222421,
+          "at_min_rear_n": {
+            "rl": 86.611211,
+            "rr": 86.611211,
+            "fl": 441.843371,
+            "fr": 441.843371
+          },
+          "mean_rear_n": 318.611776,
+          "mean_front_n": 662.408455,
+          "mean_all_n": 981.020231,
+          "min_wheel_n": {
+            "rl": 86.611211,
+            "rr": 86.611211,
+            "fl": 319.572113,
+            "fr": 319.572109
+          }
+        }
+      }
+    },
+    {
+      "slot": "F-N2-L3-B1",
+      "mode": "QNX",
+      "run": "matrix-pick-bf87146015f7964e",
+      "trial_sha256": "1e96d7d07cfd6c03a43f48830f0b3255fc611c48bd073aaee453fb38b9850144",
+      "step_s": 0.001,
+      "contacts_sha256": "22593897de5a31adcfec4269f92573d2cd5dac01dffd98b2093ccea6b170b42e",
+      "unloaded_last_second": {
+        "window_s": [
+          85.0,
+          86.0
+        ],
+        "complete": 101,
+        "incomplete": 0,
+        "expected_10ms": 101,
+        "occupied_10ms": 101,
+        "max_gap_ms": 10.0,
+        "min_rear_time_ns": 85410000000,
+        "min_rear_n": 446.245569,
+        "at_min_rear_n": {
+          "rl": 223.122784,
+          "rr": 223.122784,
+          "fl": 188.756516,
+          "fr": 188.756516
+        },
+        "mean_rear_n": 446.254055,
+        "mean_front_n": 377.504545,
+        "mean_all_n": 823.7586,
+        "min_wheel_n": {
+          "rl": 223.122784,
+          "rr": 223.122784,
+          "fl": 188.749388,
+          "fr": 188.749388
+        }
+      },
+      "phases": {
+        "RETRACT": {
+          "window_s": [
+            29.1,
+            36.46
+          ],
+          "complete": 737,
+          "incomplete": 0,
+          "expected_10ms": 737,
+          "occupied_10ms": 737,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 29150000000,
+          "min_rear_n": 179.928122,
+          "at_min_rear_n": {
+            "rl": 89.964061,
+            "rr": 89.964061,
+            "fl": 403.419308,
+            "fr": 403.419308
+          },
+          "mean_rear_n": 318.759052,
+          "mean_front_n": 661.782551,
+          "mean_all_n": 980.541603,
+          "min_wheel_n": {
+            "rl": 89.964061,
+            "rr": 89.964061,
+            "fl": 235.965121,
+            "fr": 235.965121
+          }
+        },
+        "TRAVEL_HEIGHT": {
+          "window_s": [
+            36.48,
+            48.34
+          ],
+          "complete": 1187,
+          "incomplete": 0,
+          "expected_10ms": 1187,
+          "occupied_10ms": 1187,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 48340000000,
+          "min_rear_n": 268.069212,
+          "at_min_rear_n": {
+            "rl": 134.034606,
+            "rr": 134.034606,
+            "fl": 395.297895,
+            "fr": 395.297895
+          },
+          "mean_rear_n": 319.697908,
+          "mean_front_n": 660.727834,
+          "mean_all_n": 980.425741,
+          "min_wheel_n": {
+            "rl": 134.034606,
+            "rr": 134.034606,
+            "fl": 197.358038,
+            "fr": 197.358038
+          }
+        },
+        "CARRY": {
+          "window_s": [
+            48.36,
+            52.74
+          ],
+          "complete": 439,
+          "incomplete": 0,
+          "expected_10ms": 439,
+          "occupied_10ms": 439,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 48380000000,
+          "min_rear_n": 196.424461,
+          "at_min_rear_n": {
+            "rl": 98.21223,
+            "rr": 98.21223,
+            "fl": 430.242351,
+            "fr": 430.242351
+          },
+          "mean_rear_n": 318.60337,
+          "mean_front_n": 662.415242,
+          "mean_all_n": 981.018613,
+          "min_wheel_n": {
+            "rl": 98.21223,
+            "rr": 98.21223,
+            "fl": 319.579151,
+            "fr": 319.579154
+          }
+        }
+      }
+    },
+    {
+      "slot": "F-N2-L3-B2",
+      "mode": "QNX",
+      "run": "matrix-pick-2416cc59562c1a8c",
+      "trial_sha256": "639123f0349b994ad63b994420ddd40d09a26da3c5b30d420dcf256170e48ec0",
+      "step_s": 0.001,
+      "contacts_sha256": "11ca975ad3ef0833ce28ed7916b2c346b9bb738b6a735a4f743871f294d4d42d",
+      "unloaded_last_second": {
+        "window_s": [
+          85.0,
+          86.0
+        ],
+        "complete": 101,
+        "incomplete": 0,
+        "expected_10ms": 101,
+        "occupied_10ms": 101,
+        "max_gap_ms": 10.0,
+        "min_rear_time_ns": 85150000000,
+        "min_rear_n": 446.245476,
+        "at_min_rear_n": {
+          "rl": 223.122738,
+          "rr": 223.122738,
+          "fl": 188.756562,
+          "fr": 188.756562
+        },
+        "mean_rear_n": 446.253547,
+        "mean_front_n": 377.505053,
+        "mean_all_n": 823.7586,
+        "min_wheel_n": {
+          "rl": 223.122738,
+          "rr": 223.122738,
+          "fl": 188.749829,
+          "fr": 188.749829
+        }
+      },
+      "phases": {
+        "RETRACT": {
+          "window_s": [
+            29.12,
+            36.48
+          ],
+          "complete": 737,
+          "incomplete": 0,
+          "expected_10ms": 737,
+          "occupied_10ms": 737,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 29170000000,
+          "min_rear_n": 179.274714,
+          "at_min_rear_n": {
+            "rl": 89.637356,
+            "rr": 89.637358,
+            "fl": 403.746014,
+            "fr": 403.746012
+          },
+          "mean_rear_n": 318.823929,
+          "mean_front_n": 661.717674,
+          "mean_all_n": 980.541603,
+          "min_wheel_n": {
+            "rl": 89.637356,
+            "rr": 89.637358,
+            "fl": 235.915157,
+            "fr": 235.915157
+          }
+        },
+        "TRAVEL_HEIGHT": {
+          "window_s": [
+            36.5,
+            48.36
+          ],
+          "complete": 1187,
+          "incomplete": 0,
+          "expected_10ms": 1187,
+          "occupied_10ms": 1187,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 48350000000,
+          "min_rear_n": 268.149951,
+          "at_min_rear_n": {
+            "rl": 134.074975,
+            "rr": 134.074975,
+            "fl": 395.257526,
+            "fr": 395.257526
+          },
+          "mean_rear_n": 319.763491,
+          "mean_front_n": 660.662251,
+          "mean_all_n": 980.425741,
+          "min_wheel_n": {
+            "rl": 134.074975,
+            "rr": 134.074975,
+            "fl": 197.320717,
+            "fr": 197.320716
+          }
+        },
+        "CARRY": {
+          "window_s": [
+            48.38,
+            52.76
+          ],
+          "complete": 439,
+          "incomplete": 0,
+          "expected_10ms": 439,
+          "occupied_10ms": 439,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 48400000000,
+          "min_rear_n": 196.121688,
+          "at_min_rear_n": {
+            "rl": 98.060844,
+            "rr": 98.060844,
+            "fl": 430.393738,
+            "fr": 430.393739
+          },
+          "mean_rear_n": 318.662306,
+          "mean_front_n": 662.356307,
+          "mean_all_n": 981.018613,
+          "min_wheel_n": {
+            "rl": 98.060844,
+            "rr": 98.060844,
+            "fl": 319.426626,
+            "fr": 319.426627
+          }
+        }
+      }
+    },
+    {
+      "slot": "F-N2-L3-B3",
+      "mode": "QNX",
+      "run": "matrix-pick-aa4c8b345d1bc39d",
+      "trial_sha256": "25537484595ac6247d44b8226aa3b1a7109cd3f64edf4fa27b59654c842ce993",
+      "step_s": 0.001,
+      "contacts_sha256": "0f4c57dc8a3280ea1eb66273a765aec952e98bca409f283a7773438731eae166",
+      "unloaded_last_second": {
+        "window_s": [
+          85.0,
+          86.0
+        ],
+        "complete": 101,
+        "incomplete": 0,
+        "expected_10ms": 101,
+        "occupied_10ms": 101,
+        "max_gap_ms": 10.0,
+        "min_rear_time_ns": 85410000000,
+        "min_rear_n": 446.245569,
+        "at_min_rear_n": {
+          "rl": 223.122784,
+          "rr": 223.122784,
+          "fl": 188.756516,
+          "fr": 188.756516
+        },
+        "mean_rear_n": 446.254055,
+        "mean_front_n": 377.504545,
+        "mean_all_n": 823.7586,
+        "min_wheel_n": {
+          "rl": 223.122784,
+          "rr": 223.122784,
+          "fl": 188.749388,
+          "fr": 188.749388
+        }
+      },
+      "phases": {
+        "RETRACT": {
+          "window_s": [
+            29.1,
+            36.46
+          ],
+          "complete": 737,
+          "incomplete": 0,
+          "expected_10ms": 737,
+          "occupied_10ms": 737,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 29150000000,
+          "min_rear_n": 179.928122,
+          "at_min_rear_n": {
+            "rl": 89.964061,
+            "rr": 89.964061,
+            "fl": 403.419307,
+            "fr": 403.419308
+          },
+          "mean_rear_n": 318.759052,
+          "mean_front_n": 661.782551,
+          "mean_all_n": 980.541603,
+          "min_wheel_n": {
+            "rl": 89.964061,
+            "rr": 89.964061,
+            "fl": 235.965121,
+            "fr": 235.965121
+          }
+        },
+        "TRAVEL_HEIGHT": {
+          "window_s": [
+            36.48,
+            48.34
+          ],
+          "complete": 1187,
+          "incomplete": 0,
+          "expected_10ms": 1187,
+          "occupied_10ms": 1187,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 48340000000,
+          "min_rear_n": 268.069212,
+          "at_min_rear_n": {
+            "rl": 134.034606,
+            "rr": 134.034606,
+            "fl": 395.297895,
+            "fr": 395.297895
+          },
+          "mean_rear_n": 319.697908,
+          "mean_front_n": 660.727834,
+          "mean_all_n": 980.425741,
+          "min_wheel_n": {
+            "rl": 134.034606,
+            "rr": 134.034606,
+            "fl": 197.358038,
+            "fr": 197.358037
+          }
+        },
+        "CARRY": {
+          "window_s": [
+            48.36,
+            52.74
+          ],
+          "complete": 439,
+          "incomplete": 0,
+          "expected_10ms": 439,
+          "occupied_10ms": 439,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 48380000000,
+          "min_rear_n": 196.424461,
+          "at_min_rear_n": {
+            "rl": 98.21223,
+            "rr": 98.21223,
+            "fl": 430.242351,
+            "fr": 430.242351
+          },
+          "mean_rear_n": 318.60337,
+          "mean_front_n": 662.415242,
+          "mean_all_n": 981.018613,
+          "min_wheel_n": {
+            "rl": 98.21223,
+            "rr": 98.21223,
+            "fl": 319.579151,
+            "fr": 319.579152
+          }
+        }
+      }
+    },
+    {
+      "slot": "F-N2-L3-B4",
+      "mode": "QNX",
+      "run": "matrix-pick-110b506549abc422",
+      "trial_sha256": "5f63eb57c0ea360d20e06862e2314dc2dcf6d9edfe3ab5b16c4f04f9312064b7",
+      "step_s": 0.001,
+      "contacts_sha256": "ac40821ff252ca038a369c41ffff2db762993531eb740167b07c79a8bb59d4a0",
+      "unloaded_last_second": {
+        "window_s": [
+          85.0,
+          86.0
+        ],
+        "complete": 101,
+        "incomplete": 0,
+        "expected_10ms": 101,
+        "occupied_10ms": 101,
+        "max_gap_ms": 10.0,
+        "min_rear_time_ns": 85150000000,
+        "min_rear_n": 446.245476,
+        "at_min_rear_n": {
+          "rl": 223.122738,
+          "rr": 223.122738,
+          "fl": 188.756562,
+          "fr": 188.756562
+        },
+        "mean_rear_n": 446.253547,
+        "mean_front_n": 377.505053,
+        "mean_all_n": 823.7586,
+        "min_wheel_n": {
+          "rl": 223.122738,
+          "rr": 223.122738,
+          "fl": 188.749829,
+          "fr": 188.749829
+        }
+      },
+      "phases": {
+        "RETRACT": {
+          "window_s": [
+            29.12,
+            36.48
+          ],
+          "complete": 737,
+          "incomplete": 0,
+          "expected_10ms": 737,
+          "occupied_10ms": 737,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 29170000000,
+          "min_rear_n": 179.274714,
+          "at_min_rear_n": {
+            "rl": 89.637357,
+            "rr": 89.637357,
+            "fl": 403.746013,
+            "fr": 403.746012
+          },
+          "mean_rear_n": 318.823929,
+          "mean_front_n": 661.717674,
+          "mean_all_n": 980.541603,
+          "min_wheel_n": {
+            "rl": 89.637357,
+            "rr": 89.637357,
+            "fl": 235.915157,
+            "fr": 235.915157
+          }
+        },
+        "TRAVEL_HEIGHT": {
+          "window_s": [
+            36.5,
+            48.36
+          ],
+          "complete": 1187,
+          "incomplete": 0,
+          "expected_10ms": 1187,
+          "occupied_10ms": 1187,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 48350000000,
+          "min_rear_n": 268.149951,
+          "at_min_rear_n": {
+            "rl": 134.074975,
+            "rr": 134.074975,
+            "fl": 395.257526,
+            "fr": 395.257526
+          },
+          "mean_rear_n": 319.763491,
+          "mean_front_n": 660.662251,
+          "mean_all_n": 980.425741,
+          "min_wheel_n": {
+            "rl": 134.074975,
+            "rr": 134.074975,
+            "fl": 197.320716,
+            "fr": 197.320717
+          }
+        },
+        "CARRY": {
+          "window_s": [
+            48.38,
+            52.76
+          ],
+          "complete": 439,
+          "incomplete": 0,
+          "expected_10ms": 439,
+          "occupied_10ms": 439,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 48400000000,
+          "min_rear_n": 196.121688,
+          "at_min_rear_n": {
+            "rl": 98.060844,
+            "rr": 98.060844,
+            "fl": 430.393739,
+            "fr": 430.393739
+          },
+          "mean_rear_n": 318.662306,
+          "mean_front_n": 662.356307,
+          "mean_all_n": 981.018613,
+          "min_wheel_n": {
+            "rl": 98.060844,
+            "rr": 98.060844,
+            "fl": 319.426625,
+            "fr": 319.426624
+          }
+        }
+      }
+    },
+    {
+      "slot": "F-N2-L3-B5",
+      "mode": "QNX",
+      "run": "matrix-pick-6b9d0d6f8e5bd174",
+      "trial_sha256": "2162ee6b0c9966fc5cbd6ef8da057c8198ca2d84e9cf80c9db2629b74cbc1cec",
+      "step_s": 0.001,
+      "contacts_sha256": "e766dbdda330f679d9dfe673079bb16f8849a8296fa03d76b11c63afe81a2a85",
+      "unloaded_last_second": {
+        "window_s": [
+          85.0,
+          86.0
+        ],
+        "complete": 101,
+        "incomplete": 0,
+        "expected_10ms": 101,
+        "occupied_10ms": 101,
+        "max_gap_ms": 10.0,
+        "min_rear_time_ns": 85410000000,
+        "min_rear_n": 446.245569,
+        "at_min_rear_n": {
+          "rl": 223.122784,
+          "rr": 223.122784,
+          "fl": 188.756516,
+          "fr": 188.756516
+        },
+        "mean_rear_n": 446.254055,
+        "mean_front_n": 377.504545,
+        "mean_all_n": 823.7586,
+        "min_wheel_n": {
+          "rl": 223.122784,
+          "rr": 223.122784,
+          "fl": 188.749388,
+          "fr": 188.749388
+        }
+      },
+      "phases": {
+        "RETRACT": {
+          "window_s": [
+            29.1,
+            36.46
+          ],
+          "complete": 737,
+          "incomplete": 0,
+          "expected_10ms": 737,
+          "occupied_10ms": 737,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 29150000000,
+          "min_rear_n": 179.928122,
+          "at_min_rear_n": {
+            "rl": 89.964061,
+            "rr": 89.964061,
+            "fl": 403.419308,
+            "fr": 403.419308
+          },
+          "mean_rear_n": 318.759052,
+          "mean_front_n": 661.782551,
+          "mean_all_n": 980.541603,
+          "min_wheel_n": {
+            "rl": 89.964061,
+            "rr": 89.964061,
+            "fl": 235.965121,
+            "fr": 235.965121
+          }
+        },
+        "TRAVEL_HEIGHT": {
+          "window_s": [
+            36.48,
+            48.34
+          ],
+          "complete": 1187,
+          "incomplete": 0,
+          "expected_10ms": 1187,
+          "occupied_10ms": 1187,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 48340000000,
+          "min_rear_n": 268.069212,
+          "at_min_rear_n": {
+            "rl": 134.034606,
+            "rr": 134.034606,
+            "fl": 395.297895,
+            "fr": 395.297895
+          },
+          "mean_rear_n": 319.697908,
+          "mean_front_n": 660.727834,
+          "mean_all_n": 980.425741,
+          "min_wheel_n": {
+            "rl": 134.034606,
+            "rr": 134.034606,
+            "fl": 197.358038,
+            "fr": 197.358038
+          }
+        },
+        "CARRY": {
+          "window_s": [
+            48.36,
+            52.74
+          ],
+          "complete": 439,
+          "incomplete": 0,
+          "expected_10ms": 439,
+          "occupied_10ms": 439,
+          "max_gap_ms": 10.0,
+          "min_rear_time_ns": 48380000000,
+          "min_rear_n": 196.424461,
+          "at_min_rear_n": {
+            "rl": 98.21223,
+            "rr": 98.21223,
+            "fl": 430.242351,
+            "fr": 430.242351
+          },
+          "mean_rear_n": 318.60337,
+          "mean_front_n": 662.415242,
+          "mean_all_n": 981.018613,
+          "min_wheel_n": {
+            "rl": 98.21223,
+            "rr": 98.21223,
+            "fl": 319.579152,
+            "fr": 319.579153
+          }
+        }
+      }
+    }
+  ],
+  "fine": {
+    "slot": "F-N2-L3-B5",
+    "mode": "HOST",
+    "run": "matrix-pick-6f98f9897d4069b5",
+    "trial_sha256": "020ebcb553b6981d707d95117c75e5f74a7ff16c8a10e9f2342d81275b484eb5",
+    "step_s": 0.0005,
+    "contacts_sha256": "77deb785341a5817d6f53a0b5db436dea2888d61d18570ab97b13b5971a71ca8",
+    "unloaded_last_second": {
+      "window_s": [
+        85.0,
+        86.0
+      ],
+      "complete": 101,
+      "incomplete": 0,
+      "expected_10ms": 101,
+      "occupied_10ms": 101,
+      "max_gap_ms": 10.0,
+      "min_rear_time_ns": 85190000000,
+      "min_rear_n": 446.245653,
+      "at_min_rear_n": {
+        "rl": 223.122826,
+        "rr": 223.122826,
+        "fl": 188.756474,
+        "fr": 188.756474
+      },
+      "mean_rear_n": 446.253191,
+      "mean_front_n": 377.505409,
+      "mean_all_n": 823.7586,
+      "min_wheel_n": {
+        "rl": 223.122826,
+        "rr": 223.122826,
+        "fl": 188.749854,
+        "fr": 188.749854
+      }
+    },
+    "phases": {
+      "RETRACT": {
+        "window_s": [
+          29.1,
+          36.46
+        ],
+        "complete": 737,
+        "incomplete": 0,
+        "expected_10ms": 737,
+        "occupied_10ms": 737,
+        "max_gap_ms": 10.0,
+        "min_rear_time_ns": 29150000000,
+        "min_rear_n": 179.949355,
+        "at_min_rear_n": {
+          "rl": 89.974678,
+          "rr": 89.974678,
+          "fl": 403.399938,
+          "fr": 403.399938
+        },
+        "mean_rear_n": 318.758018,
+        "mean_front_n": 661.783978,
+        "mean_all_n": 980.541996,
+        "min_wheel_n": {
+          "rl": 89.974678,
+          "rr": 89.974678,
+          "fl": 235.718594,
+          "fr": 235.718593
+        }
+      },
+      "TRAVEL_HEIGHT": {
+        "window_s": [
+          36.48,
+          48.34
+        ],
+        "complete": 1187,
+        "incomplete": 0,
+        "expected_10ms": 1187,
+        "occupied_10ms": 1187,
+        "max_gap_ms": 10.0,
+        "min_rear_time_ns": 48330000000,
+        "min_rear_n": 268.053526,
+        "at_min_rear_n": {
+          "rl": 134.026763,
+          "rr": 134.026763,
+          "fl": 395.305738,
+          "fr": 395.305738
+        },
+        "mean_rear_n": 319.696292,
+        "mean_front_n": 660.729449,
+        "mean_all_n": 980.425741,
+        "min_wheel_n": {
+          "rl": 134.026763,
+          "rr": 134.026763,
+          "fl": 197.356744,
+          "fr": 197.356744
+        }
+      },
+      "CARRY": {
+        "window_s": [
+          48.36,
+          52.74
+        ],
+        "complete": 439,
+        "incomplete": 0,
+        "expected_10ms": 439,
+        "occupied_10ms": 439,
+        "max_gap_ms": 10.0,
+        "min_rear_time_ns": 48380000000,
+        "min_rear_n": 196.174874,
+        "at_min_rear_n": {
+          "rl": 98.087437,
+          "rr": 98.087438,
+          "fl": 430.556562,
+          "fr": 430.55656
+        },
+        "mean_rear_n": 318.603227,
+        "mean_front_n": 662.414961,
+        "mean_all_n": 981.018189,
+        "min_wheel_n": {
+          "rl": 98.087437,
+          "rr": 98.087438,
+          "fl": 319.576728,
+          "fr": 319.576728
+        }
+      }
+    }
+  }
+}
