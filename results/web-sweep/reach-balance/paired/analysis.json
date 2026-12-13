@@ -1,0 +1,448 @@
+{
+  "schema": "loadwise-reach-balance/1",
+  "model": "shipping-f-all-stock-pallet-reach-v1",
+  "world": "b46f32614964e2a3f1ca0c004045af6aacd0bd2443e4bf4d7eb09fd186a77387",
+  "bundle_sha256": "9203fca84478d67f6c2e51acaffc9ffe3b6316af7639dca5c9d7b86403c01cdc",
+  "scope": "Level, centered longitudinal estimates for the browser inventory. Recorded turns concern the single 12 kg donor only.",
+  "donor": {
+    "id": "F-N2-L3-B5",
+    "run": "matrix-pick-6b9d0d6f8e5bd174",
+    "size": [
+      0.68,
+      0.79,
+      0.49
+    ],
+    "net": 12,
+    "maskCount": 369,
+    "samples": 369,
+    "memory": 0.07
+  },
+  "truck_kg": 84,
+  "ballast_kg": 48,
+  "brake_n": 200,
+  "slots": [
+    {
+      "id": "F-N1-L1-B1",
+      "net_kg": 3,
+      "loaded_kg": 91,
+      "stroke_m": 0.455,
+      "cg_pickup_mm": 530.752747,
+      "cg_travel_mm": 530.752747,
+      "static_margin_mm": 298.115385,
+      "without_ballast_mm": 39.267442,
+      "brake_pickup_mm": 179.166554,
+      "brake_travel_mm": 179.166554
+    },
+    {
+      "id": "F-N1-L1-B2",
+      "net_kg": 7.8,
+      "loaded_kg": 95.8,
+      "stroke_m": 0.455,
+      "cg_pickup_mm": 547.312109,
+      "cg_travel_mm": 547.312109,
+      "static_margin_mm": 255.871608,
+      "without_ballast_mm": -19.403766,
+      "brake_pickup_mm": 139.357405,
+      "brake_travel_mm": 139.357405
+    },
+    {
+      "id": "F-N1-L1-B3",
+      "net_kg": 5.1,
+      "loaded_kg": 93.1,
+      "stroke_m": 0.455,
+      "cg_pickup_mm": 536.374866,
+      "cg_travel_mm": 536.374866,
+      "static_margin_mm": 279.097744,
+      "without_ballast_mm": 12.062084,
+      "brake_pickup_mm": 161.600398,
+      "brake_travel_mm": 161.600398
+    },
+    {
+      "id": "F-N1-L1-B4",
+      "net_kg": 9.4,
+      "loaded_kg": 97.4,
+      "stroke_m": 0.455,
+      "cg_pickup_mm": 551.955852,
+      "cg_travel_mm": 551.955852,
+      "static_margin_mm": 242.715606,
+      "without_ballast_mm": -36.427126,
+      "brake_pickup_mm": 127.143053,
+      "brake_travel_mm": 127.143053
+    },
+    {
+      "id": "F-N1-L1-B5",
+      "net_kg": 4.3,
+      "loaded_kg": 92.3,
+      "stroke_m": 0.455,
+      "cg_pickup_mm": 534.263272,
+      "cg_travel_mm": 534.263272,
+      "static_margin_mm": 286.24052,
+      "without_ballast_mm": 22.121896,
+      "brake_pickup_mm": 168.19135,
+      "brake_travel_mm": 168.19135
+    },
+    {
+      "id": "F-N1-L2-B1",
+      "net_kg": 6.7,
+      "loaded_kg": 94.7,
+      "stroke_m": 1.625,
+      "cg_pickup_mm": 746.816262,
+      "cg_travel_mm": 540.491024,
+      "static_margin_mm": 265.174234,
+      "without_ballast_mm": -7.023555,
+      "brake_pickup_mm": 104.341996,
+      "brake_travel_mm": 148.775616
+    },
+    {
+      "id": "F-N1-L2-B2",
+      "net_kg": 10.2,
+      "loaded_kg": 98.2,
+      "stroke_m": 1.625,
+      "cg_pickup_mm": 794.893075,
+      "cg_travel_mm": 554.220978,
+      "static_margin_mm": 236.298371,
+      "without_ballast_mm": -44.531873,
+      "brake_pickup_mm": 71.213777,
+      "brake_travel_mm": 121.196921
+    },
+    {
+      "id": "F-N1-L2-B3",
+      "net_kg": 3.6,
+      "loaded_kg": 91.6,
+      "stroke_m": 1.625,
+      "cg_pickup_mm": 706.097162,
+      "cg_travel_mm": 532.385371,
+      "static_margin_mm": 292.592795,
+      "without_ballast_mm": 31.227064,
+      "brake_pickup_mm": 135.383466,
+      "brake_travel_mm": 174.059608
+    },
+    {
+      "id": "F-N1-L2-B4",
+      "net_kg": 8.1,
+      "loaded_kg": 96.1,
+      "stroke_m": 1.625,
+      "cg_pickup_mm": 768.558793,
+      "cg_travel_mm": 548.194589,
+      "static_margin_mm": 253.371488,
+      "without_ballast_mm": -22.681913,
+      "brake_pickup_mm": 90.268083,
+      "brake_travel_mm": 137.033734
+    },
+    {
+      "id": "F-N1-L2-B5",
+      "net_kg": 5.8,
+      "loaded_kg": 93.8,
+      "stroke_m": 1.625,
+      "cg_pickup_mm": 735.271855,
+      "cg_travel_mm": 538.192964,
+      "static_margin_mm": 272.947761,
+      "without_ballast_mm": 3.548035,
+      "brake_pickup_mm": 113.082381,
+      "brake_travel_mm": 155.931964
+    },
+    {
+      "id": "F-N1-L3-B1",
+      "net_kg": 7.1,
+      "loaded_kg": 95.1,
+      "stroke_m": 2.825,
+      "cg_pickup_mm": 967.649842,
+      "cg_travel_mm": 541.498423,
+      "static_margin_mm": 261.766562,
+      "without_ballast_mm": -11.592357,
+      "brake_pickup_mm": 54.252738,
+      "brake_travel_mm": 145.641489
+    },
+    {
+      "id": "F-N1-L3-B2",
+      "net_kg": 11.4,
+      "loaded_kg": 99.4,
+      "stroke_m": 2.825,
+      "cg_pickup_mm": 1067.791751,
+      "cg_travel_mm": 557.550302,
+      "static_margin_mm": 226.866197,
+      "without_ballast_mm": -56.215953,
+      "brake_pickup_mm": 7.782785,
+      "brake_travel_mm": 112.471211
+    },
+    {
+      "id": "F-N1-L3-B3",
+      "net_kg": 4.8,
+      "loaded_kg": 92.8,
+      "stroke_m": 2.825,
+      "cg_pickup_mm": 913.561422,
+      "cg_travel_mm": 535.587284,
+      "static_margin_mm": 281.761853,
+      "without_ballast_mm": 15.792411,
+      "brake_pickup_mm": 80.991725,
+      "brake_travel_mm": 164.057751
+    },
+    {
+      "id": "F-N1-L3-B4",
+      "net_kg": 8.7,
+      "loaded_kg": 96.7,
+      "stroke_m": 2.825,
+      "cg_pickup_mm": 1008.257497,
+      "cg_travel_mm": 549.943123,
+      "static_margin_mm": 248.417787,
+      "without_ballast_mm": -29.117043,
+      "brake_pickup_mm": 35.773213,
+      "brake_travel_mm": 132.433109
+    },
+    {
+      "id": "F-N1-L3-B5",
+      "net_kg": 6.2,
+      "loaded_kg": 94.2,
+      "stroke_m": 2.825,
+      "cg_pickup_mm": 946.799363,
+      "cg_travel_mm": 539.219745,
+      "static_margin_mm": 269.474522,
+      "without_ballast_mm": -1.201299,
+      "brake_pickup_mm": 64.492216,
+      "brake_travel_mm": 152.733309
+    },
+    {
+      "id": "F-N2-L1-B1",
+      "net_kg": 5.4,
+      "loaded_kg": 93.4,
+      "stroke_m": 0.455,
+      "cg_pickup_mm": 537.157388,
+      "cg_travel_mm": 537.157388,
+      "static_margin_mm": 276.450749,
+      "without_ballast_mm": 8.381057,
+      "brake_pickup_mm": 159.159936,
+      "brake_travel_mm": 159.159936
+    },
+    {
+      "id": "F-N2-L1-B2",
+      "net_kg": 9.1,
+      "loaded_kg": 97.1,
+      "stroke_m": 0.455,
+      "cg_pickup_mm": 551.096807,
+      "cg_travel_mm": 551.096807,
+      "static_margin_mm": 245.149331,
+      "without_ballast_mm": -33.319756,
+      "brake_pickup_mm": 129.400134,
+      "brake_travel_mm": 129.400134
+    },
+    {
+      "id": "F-N2-L1-B3",
+      "net_kg": 3.9,
+      "loaded_kg": 91.9,
+      "stroke_m": 0.455,
+      "cg_pickup_mm": 533.193689,
+      "cg_travel_mm": 533.193689,
+      "static_margin_mm": 289.858542,
+      "without_ballast_mm": 27.289294,
+      "brake_pickup_mm": 171.532916,
+      "brake_travel_mm": 171.532916
+    },
+    {
+      "id": "F-N2-L1-B4",
+      "net_kg": 7.5,
+      "loaded_kg": 95.5,
+      "stroke_m": 0.455,
+      "cg_pickup_mm": 546.424084,
+      "cg_travel_mm": 546.424084,
+      "static_margin_mm": 258.387435,
+      "without_ballast_mm": -16.084211,
+      "brake_pickup_mm": 141.696859,
+      "brake_travel_mm": 141.696859
+    },
+    {
+      "id": "F-N2-L1-B5",
+      "net_kg": 10.6,
+      "loaded_kg": 98.6,
+      "stroke_m": 0.455,
+      "cg_pickup_mm": 549.964503,
+      "cg_travel_mm": 549.964503,
+      "static_margin_mm": 233.128803,
+      "without_ballast_mm": -48.488142,
+      "brake_pickup_mm": 119.374702,
+      "brake_travel_mm": 119.374702
+    },
+    {
+      "id": "F-N2-L2-B1",
+      "net_kg": 4.5,
+      "loaded_kg": 92.5,
+      "stroke_m": 1.625,
+      "cg_pickup_mm": 718.2,
+      "cg_travel_mm": 534.794595,
+      "static_margin_mm": 284.443243,
+      "without_ballast_mm": 19.573034,
+      "brake_pickup_mm": 126.095095,
+      "brake_travel_mm": 166.532169
+    },
+    {
+      "id": "F-N2-L2-B2",
+      "net_kg": 8.4,
+      "loaded_kg": 96.4,
+      "stroke_m": 1.625,
+      "cg_pickup_mm": 772.391079,
+      "cg_travel_mm": 549.071577,
+      "static_margin_mm": 250.886929,
+      "without_ballast_mm": -25.919421,
+      "brake_pickup_mm": 87.480351,
+      "brake_travel_mm": 134.725687
+    },
+    {
+      "id": "F-N2-L2-B3",
+      "net_kg": 6,
+      "loaded_kg": 94,
+      "stroke_m": 1.625,
+      "cg_pickup_mm": 737.856383,
+      "cg_travel_mm": 538.707447,
+      "static_margin_mm": 271.207447,
+      "without_ballast_mm": 1.163043,
+      "brake_pickup_mm": 111.121465,
+      "brake_travel_mm": 154.328996
+    },
+    {
+      "id": "F-N2-L2-B4",
+      "net_kg": 11,
+      "loaded_kg": 99,
+      "stroke_m": 1.625,
+      "cg_pickup_mm": 804.631313,
+      "cg_travel_mm": 556.449495,
+      "static_margin_mm": 229.984848,
+      "without_ballast_mm": -52.382353,
+      "brake_pickup_mm": 64.228163,
+      "brake_travel_mm": 115.35443
+    },
+    {
+      "id": "F-N2-L2-B5",
+      "net_kg": 5.6,
+      "loaded_kg": 93.6,
+      "stroke_m": 1.625,
+      "cg_pickup_mm": 732.676282,
+      "cg_travel_mm": 537.676282,
+      "static_margin_mm": 274.695513,
+      "without_ballast_mm": 5.953947,
+      "brake_pickup_mm": 115.054085,
+      "brake_travel_mm": 157.54226
+    },
+    {
+      "id": "F-N2-L3-B1",
+      "net_kg": 9.8,
+      "loaded_kg": 97.8,
+      "stroke_m": 2.825,
+      "cg_pickup_mm": 1027.898773,
+      "cg_travel_mm": 548.082822,
+      "static_margin_mm": 239.493865,
+      "without_ballast_mm": -40.512048,
+      "brake_pickup_mm": 25.145185,
+      "brake_travel_mm": 125.201648
+    },
+    {
+      "id": "F-N2-L3-B2",
+      "net_kg": 6.5,
+      "loaded_kg": 94.5,
+      "stroke_m": 2.825,
+      "cg_pickup_mm": 957.232804,
+      "cg_travel_mm": 543.42328,
+      "static_margin_mm": 266.888889,
+      "without_ballast_mm": -4.709677,
+      "brake_pickup_mm": 60.305649,
+      "brake_travel_mm": 149.611105
+    },
+    {
+      "id": "F-N2-L3-B3",
+      "net_kg": 11.7,
+      "loaded_kg": 99.7,
+      "stroke_m": 2.825,
+      "cg_pickup_mm": 1068.34002,
+      "cg_travel_mm": 552.502508,
+      "static_margin_mm": 224.543631,
+      "without_ballast_mm": -59.052224,
+      "brake_pickup_mm": 6.007294,
+      "brake_travel_mm": 111.525423
+    },
+    {
+      "id": "F-N2-L3-B4",
+      "net_kg": 3.3,
+      "loaded_kg": 91.3,
+      "stroke_m": 2.825,
+      "cg_pickup_mm": 878.625411,
+      "cg_travel_mm": 533.37897,
+      "static_margin_mm": 295.345016,
+      "without_ballast_mm": 35.2194,
+      "brake_pickup_mm": 99.080268,
+      "brake_travel_mm": 176.200398
+    },
+    {
+      "id": "F-N2-L3-B5",
+      "net_kg": 12,
+      "loaded_kg": 100,
+      "stroke_m": 2.825,
+      "cg_pickup_mm": 1074.585,
+      "cg_travel_mm": 553.185,
+      "static_margin_mm": 222.235,
+      "without_ballast_mm": -61.855769,
+      "brake_pickup_mm": 3.080651,
+      "brake_travel_mm": 109.416657
+    }
+  ],
+  "recordings": {
+    "direct-high": {
+      "run": "loaded-turn-83de9dc5f08ab020",
+      "world": "71303a6af5872c510d105807064b7bf343fd8f16398389c59dd9c3ad3d1fb927",
+      "files": {
+        "poses.json.gz": "8b3db0267f74e42ba6f5d9eeffdf8f30a25db576ababbafc9e930b00767e055f",
+        "trace.csv": "ff4a85c16879a060efbbaea83082ba00a1d1a6cb4ed865f4c0bbb3cb20685f25"
+      },
+      "samples": 1650,
+      "peak_mm": 2.3060024859797856,
+      "peak_s": 5.78,
+      "peak_seq": 289,
+      "above_reference_samples": 2
+    },
+    "direct-low": {
+      "run": "loaded-turn-f6c610f51eb282d2",
+      "world": "30b08784252c7735d73d93b7adcfd92e2a189ab31f2b78725e8439ec1bb6903a",
+      "files": {
+        "poses.json.gz": "c8055ace7ee70c99f75b858e81199b47b5d5b04d118218f251adaf9ab5f29dee",
+        "trace.csv": "12c88fa96f2752644ff6e69a78dee9516fa6294a4f615dbcc430943749e4facd"
+      },
+      "samples": 1650,
+      "peak_mm": 0.031217025852209312,
+      "peak_s": 5.54,
+      "peak_seq": 277,
+      "above_reference_samples": 0
+    },
+    "native-high": {
+      "run": "loaded-turn-a2db6f00b5d64ac9",
+      "world": "71303a6af5872c510d105807064b7bf343fd8f16398389c59dd9c3ad3d1fb927",
+      "files": {
+        "poses.json.gz": "b308448a61a28cd6ccb980efbd66c4e444d882deaf0c529d7531de023429502d",
+        "trace.csv": "c8c8a7c79cd4cfce0705ca8a9995c3f5ebbd217c53ac8dc3591a2b2af969d80d",
+        "wire.json.gz": "3eb88e0912e6a0c00eba20a5b22b6c1599e069b48bd9c1551e90663497edf325"
+      },
+      "samples": 1650,
+      "peak_mm": 0.0312145843875955,
+      "peak_s": 17.76,
+      "peak_seq": 888,
+      "above_reference_samples": 0
+    },
+    "direct-high-fine": {
+      "run": "loaded-turn-4b0dee5d92a878bf",
+      "world": "52e11fa0d9471b8e73e40d55e5f37c1bafd9a4234ce3afb8e81f29975d9d5da1",
+      "files": {
+        "poses.json.gz": "3e3e23d9bd0f9948838e2d4e978d868d1f0a93fddaeabf3146b5e8c9001e59f3",
+        "trace.csv": "f8b697b4eab3c662ad13f3499260eeb650a6e82198ced6945b116adf7ef943ca"
+      },
+      "samples": 1650,
+      "peak_mm": 2.1029326584195704,
+      "peak_s": 5.78,
+      "peak_seq": 289,
+      "above_reference_samples": 2
+    }
+  },
+  "hold": {
+    "time_s": 1.5,
+    "reply": "LWLT1 C loaded-turn-a2db6f00b5d64ac9 75 SET_TRAVEL_HEIGHT 0 0 0.45500000000000002"
+  },
+  "admit": {
+    "time_s": 13.72,
+    "reply": "LWLT1 C loaded-turn-a2db6f00b5d64ac9 686 ADMIT 0.65000000000000002 0.66666666666666663 0.45500000000000002"
+  }
+}

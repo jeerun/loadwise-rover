@@ -7,14 +7,22 @@ import {createRequire} from "node:module";
 import {readFile, writeFile} from "node:fs/promises";
 import {gunzipSync} from "node:zlib";
 
-const [url, out, engine="chromium", size="1440x900"] = process.argv.slice(2);
+const [url, out, engine="chromium", size="1440x900", verified] = process.argv.slice(2);
 assert.ok(url?.endsWith("/") && out && ["webkit","chromium"].includes(engine));
 const [width,height] = size.split("x").map(Number);
 assert.ok(width>=320 && height>=480);
 const digest = data => createHash("sha256").update(data).digest("hex");
 const folder = "results/web-sweep/reach-balance/";
 const source = await readFile(folder+"delivery/delivery.json.gz");
-const receipt = JSON.parse(await readFile(folder+"production.json","utf8"));
+const receipt = JSON.parse(await readFile(verified ?? folder+"production.json","utf8"));
+assert.equal(receipt.schema,"loadwise-pages-verification/1");
+assert.equal(receipt.status,"PASS");
+assert.deepEqual(receipt.mismatches,[]);
+assert.equal(receipt.served_manifest_sha256,receipt.staged_manifest_sha256);
+assert.match(receipt.served_manifest_sha256,/^[a-f0-9]{64}$/);
+if(["localhost","127.0.0.1"].includes(new URL(url).hostname))
+  assert.ok(receipt.url.startsWith("loopback/"));
+else assert.equal(receipt.url,url);
 const {id,frames,gate} = JSON.parse(gunzipSync(source));
 assert.equal(frames.length,2107);
 const pw = createRequire(import.meta.url)("playwright");

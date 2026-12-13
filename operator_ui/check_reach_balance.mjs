@@ -128,6 +128,17 @@ for(const [key,meta] of Object.entries(historySet.runs)){
     peak_mm:meta.peak,peak_s:mid.t,peak_seq:mid.seq,above_reference_samples:meta.count};
 }
 const high=runs["direct-high"], low=runs["direct-low"], qnx=runs["native-high"];
+const match=vm.runInNewContext(recording+"\nmatchedStops");
+assert.equal(match(high,low),low);
+for(const invalid of [qnx,high,runs["direct-high-fine"],{...low,meta:{...low.meta,id:high.meta.id}},
+  {...low,meta:{...low.meta,stop:low.meta.stop+.02}},{...low,values:low.values.slice(1)}]){
+  assert.throws(()=>match(high,invalid),/request schedule/);
+}
+for(const change of [{t:5.8},{seq:290},{reason:"ADMIT"},{curvature:.78},{request:.65}]){
+  const values=[...low.values];
+  values[288]={...values[288],...change};
+  assert.throws(()=>match(high,{...low,values}),/request schedule/);
+}
 const spike=high.values[high.index(5.78)];
 assert.equal(spike.seq,289);
 near(spike.gap,2.306002,.000001);
@@ -172,7 +183,9 @@ for(const [file,change,reason] of [
 if(output==="--check"){
   const evidence="../results/web-sweep/reach-balance/";
   const read=async file=>JSON.parse(await readFile(new URL(evidence+file,import.meta.url)));
-  assert.deepEqual(report,await read("analysis.json"));
+  assert.deepEqual(report,await read("paired/analysis.json"));
+  const original=await read("analysis.json");
+  assert.deepEqual({...report,bundle_sha256:original.bundle_sha256},original,"Control records or analytic results changed");
   const test=await read("host-controller.json"),host=await read("host-replay.json");
   assert.equal(test.authority.mode,"HOST");
   assert.equal(test.authority.world_sha256,qnx.meta.world);
@@ -188,7 +201,7 @@ if(output==="--check"){
     assert.equal(native.samples,record.samples);
     assert.equal(native.largest_height_difference_m,0);
   }
-  const check=await read("local/manifest-check.json"),delivery=await read("local/delivery.json");
+  const check=await read("paired/manifest-check.json"),delivery=await read("paired/delivery.json");
   assert.equal(check.status,"PASS");
   assert.equal(check.served_manifest_sha256,check.staged_manifest_sha256);
   assert.equal(delivery.unit_id,donor.id);
@@ -196,8 +209,10 @@ if(output==="--check"){
   assert.equal(delivery.withdrawal.model,report.model);
   assert.equal(delivery.withdrawal.loaded_kg,top.loaded_kg);
   near(delivery.withdrawal.front_margin_at_start_m,.210181511);
-  for(const [engine,dim] of [["chromium","1440x900"],["chromium","1366x768"],["webkit","390x844"],["webkit","320x568"]]){
-    const r=await read("local/"+dim+".json");
+  const images={"1440x900":{paired:"two-stops",tires:"rear-tires"},"390x844":{paired:"portrait"},"320x568":{tires:"narrow"}};
+  for(const [engine,dim] of [["chromium","1440x900"],["chromium","1366x768"],["webkit","390x844"],
+                            ["webkit","320x568"],["webkit","844x390"]]){
+    const r=await read("paired/"+dim+".json");
     assert.ok(r.pass && !r.errors.length && r.corrupt_archive_rejected);
     assert.equal(r.engine,engine);assert.equal(r.width+"x"+r.height,dim);
     assert.equal(r.bundle_sha256,config.bundle);assert.equal(r.manifest,check.served_manifest_sha256);
@@ -205,6 +220,27 @@ if(output==="--check"){
     assert.deepEqual(r.events.map(v=>v.owner),["F-RT","PT1","PT1"]);
     assert.deepEqual(r.events.map(v=>v.loaded),[true,false,false]);
     assert.ok(r.poses.length>=10);
+    assert.ok(r.corrupt_pair_rejected && r.stale_pair_cancelled && r.play_to_peak);
+    assert.deepEqual(r.pairs.map(x=>x.seq),[289,289,275,277,289,289,289,289]);
+    for(const [n,{seq,time,states,insets,zoom,points}] of r.pairs.entries()){
+      assert.equal(points,276);
+      assert.equal(zoom,n>=1&&n<=4);
+      assert.equal(insets,zoom||engine==="chromium"?2:0);
+      assert.equal(states.length,2);
+      for(const [j,trial] of [high,low].entries()){
+        const seen=states[j],row=trial.values[seq-1];
+        assert.equal(time,row.t);
+        assert.equal(seen.id,trial.meta.id);assert.equal(seen.links,13);
+        near(seen.gap_mm,row.gap,.000501);
+        near(seen.speed_mps,row.speed,.00501);
+        near(seen.stroke_m,row.stroke,.000501);
+      }
+    }
+    for(const [view,name] of Object.entries(images[dim]||{})){
+      const jpeg=await readFile(new URL(evidence+"paired/"+name+".jpg",import.meta.url));
+      assert.equal(sha(jpeg),r.images[view].sha256);
+      assert.ok(r.images[view].colours>16);
+    }
     for(const snap of r.poses){
       const run=runs[snap.key], original=run.values[snap.seq-1];
       assert.equal(snap.run,run.meta.id);assert.equal(snap.time,original.t);
@@ -212,6 +248,18 @@ if(output==="--check"){
       original.clearance.forEach((v,i)=>near(snap.gaps[i],v,.000501));
       assert.equal(snap.packet,original.wire?.command||"#"+snap.seq+" "+original.reason);
     }
+  }
+  const track=await readFile(new URL(evidence+"delivery/delivery.json.gz",import.meta.url));
+  const frames=JSON.parse(gunzipSync(track)).frames;
+  const commands=frames.filter((f,i)=>!i||f.phase!==frames[i-1].phase).map(({clock,phase,owner})=>({clock,phase,owner}));
+  for(const [name,engine,size] of [["desktop","chromium","1440x900"],["touch","webkit","390x844"]]){
+    const result=await read("paired/relay-"+name+".json");
+    assert.equal(result.source,sha(track));assert.equal(result.manifest,check.served_manifest_sha256);
+    assert.deepEqual(result.commands,commands);assert.deepEqual(result.errors,[]);
+    assert.equal(result.engine,engine);assert.equal(result.width+"x"+result.height,size);
+    assert.equal(result.shutters,2107);assert.equal(result.held_sim_s,10);
+    assert.equal(result.rigid_links,frames.length*12);assert.equal(result.affine_links,frames.length*7);
+    assert.ok(result.peak_world_error<1e-8&&result.peak_instance_error<1e-5);
   }
 }else if(output)await writeFile(output,JSON.stringify(report,null,2)+"\n",{flag:"wx"});
 console.log(JSON.stringify({pass:true,cases:actual.length,configurations:actual.length*16,
