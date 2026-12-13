@@ -57,6 +57,7 @@
     const useKey = byId("dispatchUseKey"), key = byId("dispatchKeyField");
     const settings = byId("dispatchSettings"), settingsToggle = byId("dispatchSettingsToggle");
     const offline = "Online modes are disconnected. Local AI runs in this browser.";
+    let trigger = open;
     let draft = null;
     let pending = null;
     let expiryTimer;
@@ -131,19 +132,40 @@
       panel.hidden = true;
       clearTimeout(expiryTimer);
       desk.removeAttribute("data-composing");
-      open.setAttribute("aria-expanded", "false");
-      if (focus) open.focus();
+      trigger.setAttribute("aria-expanded", "false");
+      if (focus) trigger.focus();
     }
-    window.toggleFleetDispatchComposer = () => {
-      if (!panel.hidden) return close();
+    window.toggleFleetDispatchComposer = (button = open) => {
+      if (!panel.hidden) {
+        close(false);
+        if (trigger === button) return;
+      }
+      trigger = button;
+      trigger.setAttribute("aria-expanded", "true");
+      form.hidden = trigger !== open;
+      panel.setAttribute("aria-labelledby", form.hidden ? trigger.id : "dispatchLabel");
+      byId("dispatchShowMap").hidden = form.hidden;
+      confirm.hidden = false;
       byId("dispatchModeLocal").checked = true;
       key.value = "";
       settings.open = false;
       panel.hidden = false;
       updateMode();
       desk.dataset.composing = "";
-      open.setAttribute("aria-expanded", "true");
-      request.focus();
+      if (!form.hidden) return request.focus();
+
+      // Registered routes only. A preset never parses text or uses an API.
+      const jobs = [["loaded-pallet","shipping"], ["loaded-pallet","packing"]];
+      if (button.id === "dispatchShift") jobs.push(
+        ["parts-case","conveyor"], ["parts-case","storage-low"], ["scout-visit","dispatch"]
+      );
+      const next = batch.preview(jobs.map(([task,destination]) => ({task,destination})));
+      if (!next.ok) return quickError(next);
+      drawPreview(next);
+      say("Recorded QNX routes · Match the numbers on the map.", "preview");
+      confirm.textContent = "Send " + jobs.length + " orders";
+      panel.scrollIntoView({block:"start", behavior:"instant"});
+      confirm.focus({preventScroll:true});
     };
     byId("dispatchClose").addEventListener("click", () => close());
     window.addEventListener("pagehide", () => close(false));
@@ -205,6 +227,13 @@
       say(result.message, "error");
     }
 
+    function quickError(result) {
+      showFailure(result);
+      if (result.code === "unavailable") status.textContent += " Finish active orders or reset the fleet to start again.";
+      actions.hidden = false;
+      confirm.hidden = true;
+      byId("dispatchCancel").focus();
+    }
     function drawPreview(next) {
       draft = next;
       for (const [i, leg] of next.legs.entries()) {
@@ -215,7 +244,9 @@
         const title = document.createElement("strong");
         title.textContent = leg.vehicleName + " → " + leg.destinationName;
         const detail = document.createElement("small");
-        detail.textContent = leg.loadName + " · From " + leg.originName;
+        detail.textContent = form.hidden
+          ? (leg.mass_kg == null ? "Visit" : leg.mass_kg + " kg") + " · #" + leg.seq + " ADMIT"
+          : leg.loadName + " · From " + leg.originName;
         assignment.append(title, detail);
         item.append(badge(i + 1), assignment);
         legsList.append(item);
@@ -307,6 +338,7 @@
       });
     }
     byId("dispatchCancel").addEventListener("click", () => {
+      if (form.hidden) return close();
       clearDraft();
       say("Draft cancelled.");
       request.focus();
@@ -319,8 +351,20 @@
       draft = null;
       clearDraft();
       if (!result.ok) {
+        if (form.hidden) return quickError(result);
         showFailure(result);
         byId("dispatchPreview").focus();
+        return;
+      }
+      if (form.hidden) {
+        close(false);
+        fullFloor();
+        const source = byId("motionSource");
+        byId("motionMonitor").open = true;
+        source.value = "moving";
+        source.dispatchEvent(new Event("change", {bubbles:true}));
+        map.scrollIntoView({block:"center"});
+        source.focus({preventScroll:true});
         return;
       }
       const sent = result.orders.map(order => {

@@ -1,6 +1,6 @@
 # Next executable work
 
-Use [loadwiserover.com](https://loadwiserover.com/) for the judging link. Keep the film QR pointing to the [Pages copy](https://jeerun.github.io/loadwise-rover/). After any new Pages release, [refresh and check the separate domain deployment](TEAM_ONBOARDING.md#publish-the-judge-domain) before distributing links.
+Use [loadwiserover.com](https://loadwiserover.com/) for the judging link. Encode that same root URL in the closing QR. Retain [Pages](https://jeerun.github.io/loadwise-rover/) as a backup for earlier cuts. After any new Pages release, [refresh and check the separate domain deployment](TEAM_ONBOARDING.md#publish-the-judge-domain) before distributing links.
 
 On a physical phone, dispatch two pallets and expand the map. With both camera tiles visible, tap **Cable & ramp**, return and select Forklift 02. Rotate to landscape, stop 02, then resume it. Confirm the order IDs stay the same. The [automated check](TEAM_ONBOARDING.md#check-the-map-with-two-moving-forklifts) covers these map targets using emulated touch and verifies the stop and resume sequence.
 
@@ -10,9 +10,9 @@ Open the [factory](https://jeerun.github.io/loadwise-rover/) on a physical phone
 
 Test the [two-truck shortcut](https://jeerun.github.io/loadwise-rover/?pickup=offset) on a physical phone before presenting. Choose **3D replay → Truck B**, switch the alignment, expand the QNX line and return to **Factory map**. Record the phone, browser and any missed taps. The automated phone checks use Chrome touch emulation.
 
-For submission, use the English **2:12** `LoadWise-Judge-Cut.mp4` in the team's local `LoadWise-Final-Shift-F` handoff. Its SHA-256 is `82e022976eec944de193898c003fc9b9c99d3cff7cb354888f2d161fddba5d5c`. At 1:40 the fixed camera follows the logged CV2 stop. The private evidence kit also preserves the earlier rack and process films.
+For submission, use the English **2:50** `LoadWise-One-Map.mp4` in the team's local `LoadWise-One-Map` handoff. The first sequence operates five robots on one map. Compare a browser operator stop with loss of the traffic manager in a separate recorded QNX shift. Retain the older `LoadWise-Judge-Cut.mp4` (2:12) for provenance only. Its closing QR resolves to the earlier Pages address.
 
-Upload the cut with the matching English SRT to YouTube, set it to **Public**, check playback and links while signed out, then add the watch URL to [Devpost](https://qnx.devpost.com/rules). Open [the map](https://jeerun.github.io/loadwise-rover/) without a saved session and try **AI dispatch → Two pallets → Preview on map → Confirm 2 orders**. The optional tutorial field can point to the [QNX device lab](QNX_STATUS_LAB.md).
+Upload the cut with the matching English SRT to YouTube, set it to **Public**, check playback and links while signed out, then add the watch URL to [Devpost](https://qnx.devpost.com/rules). Open [the map](https://loadwiserover.com/) without a saved session and try **Try all 5 robots → Send 5 orders → Expand map**. The optional tutorial field can point to the [QNX device lab](QNX_STATUS_LAB.md).
 
 After March 12, 2027 at 08:22:09 UTC, verify the [public map](https://jeerun.github.io/loadwise-rover/) offers Local AI and My API key while the Worker returns 410 for team previews. The key owner can then retire the dedicated demo credential. [Worker checks](../dispatch_api/README.md)
 

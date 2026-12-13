@@ -1,6 +1,6 @@
 # Submission handoff
 
-**Submission candidate.** The team’s separate release package contains **Factory Dispatch** (2:12) and its matching English captions. After the owner approves publication, upload that cut to public YouTube and add its URL to Devpost alongside the repository and [factory map](https://jeerun.github.io/loadwise-rover/). The repository retains the earlier [Rack Dispatch (2:16)](LoadWise-Rack-Dispatch.mp4) and [its captions](LoadWise-Rack-Dispatch.srt) for offline review. [Take the tour](https://jeerun.github.io/loadwise-rover/?tour=1)
+**Submission candidate.** Use the team's separate **LoadWise-One-Map** package (2:50) with matching English captions. The on-screen address and closing QR both open [loadwiserover.com](https://loadwiserover.com/). Choose **Try all 5 robots** and confirm the five orders to reproduce the opening. The later fault sequence is a separate recorded QNX run. After the owner approves publication, upload the film to public YouTube and add its URL to Devpost alongside the repository and factory map. The repository retains the earlier [Rack Dispatch (2:16)](LoadWise-Rack-Dispatch.mp4) and [its captions](LoadWise-Rack-Dispatch.srt) for offline review. [Take the tour](https://loadwiserover.com/?tour=1)
 
 ## Supporting factory demonstrations
 

@@ -202,7 +202,57 @@ await withBrowser(python, chrome, async ({origin, cdp, evaluate, info, exception
     assert.deepEqual(await marks(),[]);
     assert.deepEqual(await routes(),[]);
     assert.ok(await evaluate("document.getElementById('dispatchReview').hidden"),"Confirmation clears the draft return button");
-    receipt.views.push({layout,width,height,request,offlinePreview,draft,pins,plannedRoutes,clarification,orders});
+    // Start with an empty map again. The one-click presets must follow the same
+    // review and commit path and never invoke either hosted interpretation mode.
+    await ready();
+    await until(async () => !(await history()).length && await visible("dispatchShift"), "clean preset map");
+    await press("dispatchPair");
+    await until(async () => (await rows()).length === 2, "two-forklift preview");
+    assert.equal(await visible("dispatchRequest"), false);
+    assert.deepEqual((await routes()).map(r => r.seq), [99, 65]);
+    await press("dispatchShift");
+    await until(async () => (await rows()).length === 5, "whole fleet preview");
+    assert.deepEqual(await history(), []);
+    assert.equal(await visible("dispatchKeyField"), false);
+    assert.equal(await visible("dispatchRequest"), false);
+    assert.equal(await text("#dispatchConfirm"), "Send 5 orders");
+    const fleetPlan = await routes();
+    assert.deepEqual(fleetPlan.map(r => r.seq), [99, 65, 43, 11, 147]);
+    const fleetPins = await marks();
+    const labels = await rows();
+    for (const [index, route] of fleetPlan.entries()) {
+      const leg = String(index + 1);
+      const source = corpus.cases.find(c => c.seq === route.seq);
+      assert.ok(source && source.decision === "ADMIT" && source.destination === labels[index].destination);
+      assert.equal(source.vehicle, route.vehicle.replace(/-2$/, ""));
+      assert.equal(route.vehicle, labels[index].vehicle);
+      assert.ok(route.length > 0 && (await text("#dispatchLegs li:nth-child(" + leg + ")")).includes("#" + source.seq + " ADMIT"));
+      assert.ok(fleetPins.some(m => m.visible && m.leg === leg && m.vehicle === route.vehicle));
+      assert.ok(fleetPins.some(m => m.visible && m.leg === leg && m.destination === source.destination));
+    }
+    await capture("shift-preview");
+    await press("dispatchCancel");
+    assert.deepEqual(await routes(), []);
+    assert.deepEqual(await history(), []);
+    assert.ok(await evaluate("document.activeElement.id === 'dispatchShift'"));
+    await press("dispatchShift");
+    await press("dispatchConfirm", false);
+    await until(async () => (await history()).length === 5, "all five routes confirmed");
+    const fleetOrders = await history();
+    for (const [i, order] of fleetOrders.entries()) {
+      const route = fleetPlan[i], source = corpus.cases.find(c => c.seq === route.seq);
+      assert.deepEqual(order, {order:i+1,vehicle:route.vehicle,from:source.origin_station,to:source.destination,
+        seq:route.seq,decision:"ADMIT",mode:"RECORDED_QNX",run_id:corpus.run_id});
+    }
+    assert.equal(await visible("dispatchComposer"), false);
+    await until(() => evaluate("motionMonitor.open && motionSource.value === 'moving' && document.querySelectorAll('.motionFleetRow').length === 5"), "track all five including pickup");
+    assert.deepEqual(await routes(), []);
+    if (!touch) {
+      await press("mapSizeToggle");
+      await until(() => evaluate("document.querySelector('.mapExpanded .motionFleetRows')?.scrollHeight === document.querySelector('.motionFleetRows').clientHeight"), "five visible telemetry rows");
+    }
+    await capture("shift-confirmed");
+    receipt.views.push({layout,width,height,request,offlinePreview,draft,pins,plannedRoutes,clarification,orders,fleetPlan,fleetOrders});
     console.log(layout, "PASS", orders.map(o => o.vehicle+" → "+o.to+" #"+o.seq).join(", "));
   }
   assert.deepEqual(attemptedPreviews,[],"Inspecting deployment options and using Local AI never requests hosted inference");

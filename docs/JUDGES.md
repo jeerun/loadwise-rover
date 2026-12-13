@@ -2,11 +2,17 @@
 
 LoadWise is a factory controller for QNX 8.0. One page, the factory control room, puts the whole floor on one screen: five vehicles, the rack, the conveyor, the freight rail and the shipping door. Every route it plays is a recorded decision of a native QNX 8.0 process. Vehicle motion and scheduling run in your browser. The physical outcomes come from recorded Gazebo/DART or host-model trials. [Open the control room offline](../submission/Fleet-Orders.html) · [Open the QNX proof](../submission/QNX-Coverage.html) · [Replay the registered QNX shift](../submission/Factory-Control.html#incident)
 
+## Dispatch five robots
+
+Open [loadwiserover.com](https://loadwiserover.com/). Choose **Try all 5 robots** and check the five numbered routes. **Send 5 orders** starts the shift. Expand the map to see the cameras and the recorded route approvals. Look for the Scout waiting for Endurance 01. Watch its status change when the shared aisle clears. Arrival with a load aboard is distinct from unloading it.
+
+This browser exercise uses recorded replies from the [square dispatch run](../results/endurance-v2/square-dispatch/). The [traffic manager failure](https://loadwiserover.com/submission/Traffic-Stop.html) is a separate registered QNX run with four orders.
+
 ## Stop one truck. Can the other keep moving?
 
-On the [factory map](https://loadwiserover.com/) or its [Pages backup](https://jeerun.github.io/loadwise-rover/), choose **AI dispatch → Two pallets → Preview on map**. Check both endpoints before selecting **Confirm 2 orders**. The default Local AI works without an account. Forklift 01 heads to Shipping F and Forklift 02 heads to Packing D.
+From a fresh tab on the [factory map](https://loadwiserover.com/) or its [Pages backup](https://jeerun.github.io/loadwise-rover/), choose **Try two forklifts** and verify the two endpoints before selecting **Send 2 orders**. For a custom request, choose **AI dispatch → Two pallets → Preview on map → Confirm 2 orders**. Local AI works without an account. Forklift 01 heads to Shipping F and Forklift 02 heads to Packing D.
 
-1. Close the draft, expand the map and open Forklift 01's camera. Stop it as both vehicles start moving. If it blocks the future approach to Packing D, Forklift 02 brakes and waits. Resume 01 to free the route.
+1. Close the draft if it is still open, expand the map and open Forklift 01's camera. Stop it as both vehicles start moving. If it blocks the future approach to Packing D, Forklift 02 brakes and waits. Resume 01 to free the route.
 2. Repeat from a fresh page. Let 01 clear that approach and turn towards Shipping F before stopping it. Forklift 02 can continue. Check the two camera tiles on the map.
 
 The [browser scheduler](../operator_ui/static/fleet_operator_stop.js) checks the remaining routes against the braking path and stopped position. The exercise uses recorded QNX route approvals. The following two experiments show independent native runs.

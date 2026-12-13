@@ -38,30 +38,53 @@
       .deliveryEdition[data-fleet=true] #fleetLaunch:has(#dispatchOpen){display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);width:100%;gap:3px}
       .deliveryEdition #fleetLaunch:has(#dispatchOpen)>:is(button,details),.deliveryEdition #fleetLaunch #deliveryScenarios>summary{min-width:0;min-height:44px;padding-inline:3px;font-size:12px;line-height:1.15;white-space:normal}
       .deliveryEdition #fleetLaunch #deliveryScenarios .fleetPresets{left:auto;right:0}
-    }`;
+    }
+      .deliveryEdition .fleetMast .fleetIntro .fleetDirections[hidden]{display:none}
+      #dispatchStarts{display:flex;align-items:center;gap:6px;margin:5px 0;flex-wrap:wrap}
+      #dispatchStarts button{min-height:36px;font:650 14px system-ui;padding:4px 10px;background:#172b37;color:#e7f3fa;border:1px solid #507083;border-radius:5px;cursor:pointer}
+      #dispatchStarts #dispatchShift{color:#9bf2df;background:#143439;border-color:#497f7c}
+      #dispatchStarts button:is(:focus-visible,:hover,[aria-expanded=true]){outline:2px solid #91e8d4;outline-offset:1px}
+      @media(max-width:640px),(pointer:coarse){#dispatchStarts button{min-height:44px}}
+    `;
     document.head.append(style);
     const button = document.createElement("button");
     button.id = "dispatchOpen";
     button.type = "button";
     button.textContent = "AI dispatch";
-    button.setAttribute("aria-controls", "dispatchComposer");
-    button.setAttribute("aria-expanded", "false");
-    button.addEventListener("click", async () => {
-      if (button.hasAttribute("aria-busy")) return;
-      button.setAttribute("aria-busy", "true");
-      if (!window.toggleFleetDispatchComposer) button.textContent = "Opening AI dispatch…";
-      try {
-        await Promise.all([load("fleet-dispatch.css", "@DISPATCH_CSS_SRI@", "link"),
-                           load("fleet-dispatch.js", "@DISPATCH_JS_SRI@", "script")]);
-        await ready();
-        button.textContent = "AI dispatch";
-        button.removeAttribute("title");
-        window.toggleFleetDispatchComposer();
-      } catch {
-        button.textContent = "Retry AI dispatch";
-        button.title = "The dispatch tools could not open. Try again.";
-      } finally { button.removeAttribute("aria-busy"); }
-    });
+    const starts = document.createElement("div");
+    starts.id = "dispatchStarts";
+    starts.setAttribute("role", "group");
+    starts.setAttribute("aria-label", "Preview orders before dispatch");
+    starts.innerHTML = '<button type="button" id="dispatchShift">Try all 5 robots</button><button type="button" id="dispatchPair">Try two forklifts</button>';
+    const directions = document.querySelector(".fleetDirections");
+    directions.hidden = true;
+    directions.after(starts);
+    let busy = false;
+    for (const trigger of [button, ...starts.children]) {
+      trigger.setAttribute("aria-controls", "dispatchComposer");
+      trigger.setAttribute("aria-expanded", "false");
+      const label = trigger.textContent;
+      trigger.addEventListener("click", async () => {
+        if (busy) return;
+        busy = true;
+        trigger.setAttribute("aria-busy", "true");
+        if (!window.toggleFleetDispatchComposer) trigger.textContent = "Opening…";
+        try {
+          await Promise.all([load("fleet-dispatch.css", "@DISPATCH_CSS_SRI@", "link"),
+                             load("fleet-dispatch.js", "@DISPATCH_JS_SRI@", "script")]);
+          await ready();
+          trigger.textContent = label;
+          trigger.removeAttribute("title");
+          window.toggleFleetDispatchComposer(trigger);
+        } catch {
+          trigger.textContent = "Retry " + label;
+          trigger.title = "The dispatch tools could not open. Try again.";
+        } finally {
+          trigger.removeAttribute("aria-busy");
+          busy = false;
+        }
+      });
+    }
     launch.append(button);
     return true;
   }

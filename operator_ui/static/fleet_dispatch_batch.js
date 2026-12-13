@@ -140,7 +140,7 @@
       showPaths?.(jobs.map(({vehicle, seq, xy}) => ({vehicle, seq, xy})));
       // Return fresh view objects. Editing the preview cannot change the accepted order.
       return {ok:true, token, legs:jobs.map(({vehicle,vehicleName,origin,originName,destination,destinationName,
-        task,loadName,mass_kg}) => ({vehicle,vehicleName,origin,originName,destination,destinationName,task,loadName,mass_kg}))};
+        task,loadName,mass_kg,seq}) => ({vehicle,vehicleName,origin,originName,destination,destinationName,task,loadName,mass_kg,seq}))};
     }
 
     function confirm(token) {
