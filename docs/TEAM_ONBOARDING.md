@@ -27,6 +27,15 @@ node operator_ui/check_rack_carrier_desk.mjs webkit http://127.0.0.1:8215/ build
 
 ## Verify reach truck balance
 
+After a change to the map inspector, check both galleries against the staged directory **before merging**. The driver edition includes the relay attachment in its identity even when its opening photograph looks the same.
+
+```sh
+node operator_ui/check_judge_gallery.mjs --check --stage build/judge-online/dist
+node operator_ui/check_judge_gallery.mjs --check --driver-gallery --stage build/judge-online/dist
+```
+
+If the change is intentional, compare the staged file list first. Recapture the first visit with `node operator_ui/check_first_visit.mjs PYTHON CHROME http://127.0.0.1:8215/ NEW_FIRST` while serving that stage from the loopback root. Use `node operator_ui/check_judge_gallery.mjs PYTHON CHROME --stage build/judge-online/dist --out NEW_GALLERY` and repeat with `--driver-gallery --out NEW_DRIVER` in place of `--out NEW_GALLERY`. Check the new images and records in `NEW_FIRST`, `NEW_GALLERY` and `NEW_DRIVER` before transferring them to the offline first visit, gallery/browser and driver-gallery/workstation respectively. Run both checks again and commit the captures before [recording a public visit](../results/endurance-review/factory-square/online/README.md#paired-brake-inspection).
+
 The side-by-side brake comparison lives in `operator_ui/static/rack_carrier_{recording,bench,lens}.js` and `rack_carrier_lens.css`. The shared model is in `rack_carrier_balance.js`. The existing 64 KiB limit applies to the complete on-demand script. If you edit the JavaScript, rebuild the registered code with `python -m operator_ui.paired_optics_build --reach-lens --build PATH_TO_ESBUILD_0_25_12`. The source hashes and output are checked on every stage. A CSS or JavaScript change requires refreshing the signed relay attachment as above. A clean checkout needs no compiler for the web stage.
 
 Run these from the project root. The first three commands read existing recordings. The controller replay runs on the host. If the matching host executable is absent, first build with `python -m runtime.shipping_loaded_turn` using a C++17 compiler.

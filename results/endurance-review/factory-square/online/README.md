@@ -102,6 +102,20 @@ the deployed commit checked out, `SITE=https://<owner>.github.io/loadwise-rover/
    `python -m scripts.check_public_release --require-current`, which passes once the newest release serves
    this checkout.
 
+## Paired brake inspection
+
+[Pages deployed the paired view](https://github.com/jeerun/loadwise-rover/actions/runs/49164588498) from
+`6e1e291cf6a4`. The [full check](https://github.com/jeerun/loadwise-rover/actions/runs/49164588472)
+found that the saved gallery still described its predecessor. We repeated both gallery captures and the
+loopback first visit at that revision. The release record names `691343dd3c10`, the commit that
+stores those captures. The application files and staging inputs are identical to the deployed revision.
+
+[All five visits](releases/pages-2026-12-13-map-brake-pair/) use the public Pages origin.
+The [independent download](releases/pages-2026-12-13-map-brake-pair/pages-verification.json)
+matched all 401 listed files and manifest `6357b28601de`. With the manifest the stage is 299,178,472 bytes.
+The [browser comparison](../../../web-sweep/reach-balance/paired/) reads two level-pad recordings at
+the same elapsed time. The separate QNX command track retains its own clock.
+
 ## Reach truck balance
 
 [Pages deployed `895a71cf04a7`](https://github.com/jeerun/loadwise-rover/actions/runs/49141757054).
