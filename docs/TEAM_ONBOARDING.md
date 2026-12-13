@@ -20,6 +20,10 @@ node operator_ui/check_shift_results.mjs webkit URL build/results-phone 390x844
 node operator_ui/check_shift_results.mjs firefox URL build/results-firefox 1280x720
 ```
 
+For the [December 13 records](../results/endurance-review/factory-square/online/README.md#five-robot-shift-results), use `https://loadwiserover.com/` as URL. Each `review.json` records the origin, manifest, screenshot and saved log digests. The test checks a second dispatch after three idle seconds. Two seconds later the clock must read 2.0 s elapsed. Run `python -m scripts.check_one_map` and `python -m unittest scripts.test_check_one_map` to compare the saved downloads with the route archive, including the exact request and reply bytes for each of the five jobs.
+
+To repeat the [running-clock visit](../results/web-sweep/shift-results/running.json), open a new browser tab, leave the rate at 1× and preview all five jobs. Confirm once, expand the map and open Forklift 01. Stop near the Packing exit. Return to the map and observe both trucks for about three seconds after 01 comes to rest. Resume, visit camera 02, return to the map and confirm each handoff as it becomes available. In **Results**, select the Scout and open **Host request & QNX reply**. Save the shift log. Subtract the earliest `requested_s` from the last placement or completed visit. Using the clock reading alone includes time spent before dispatch. The observed values belong to this session.
+
 For a hosted URL omit `--negative`. Use a fresh output folder. For source changes run `python -m operator_ui.paired_optics_build FLAG --build PATH_TO_ESBUILD_0_25_12` separately for each changed bundle. The flags are `--shift-results` for JavaScript, `--shift-style` for CSS, `--fleet-launcher` for the loader and `--workspace` for the tour. If the workspace changes, refresh the shared presentation with `python -m scripts.stage_judge_site --register-shared-pages`. Repeat the staged browser visits before release.
 
 ## Check the five front cameras

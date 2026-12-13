@@ -1,5 +1,6 @@
 """Verify the One Map film handoff against archived QR scans and native route replies."""
 import argparse
+import gzip
 import hashlib
 import json
 import math
@@ -180,6 +181,97 @@ def check_screen_samples(folder, manifest, film):
     require(not samples, "Missing camera sample references")
 
 
+def check_shift_results():
+    """Compare public browser downloads to the recorded wire, independent of the web renderer."""
+    folder = RESULTS / "web-sweep/shift-results"
+    release = next(r for r in read(ONLINE / "release.json")["releases"]
+                   if r["id"] == "pages-2026-12-13-shift-results")
+    manifest = release["manifest_sha256"]
+    for path, url in [(folder / "production.json", SITE), (ONLINE / release["verification"], release["url"])]:
+        record = read(path)
+        require(record["status"] == "PASS" and record["url"] == url and not record["mismatches"] and
+                record["files"] == 396 and record["served_manifest_sha256"] ==
+                record["staged_manifest_sha256"] == manifest, "Incomplete shift deployment")
+    archive = RESULTS / "endurance-v2/square-dispatch"
+    report = read(archive / "report.json")
+    journal = archive / "wire.json.gz"
+    require(report["mode"] == "QNX" and report["status"] == "PASS" and
+            digest(journal) == report["wire_sha256"], "Wrong route archive")
+    messages = {row["case"]: row for row in json.loads(gzip.decompress(journal.read_bytes()))}
+    routes = {row["seq"]: row for row in report["cases"]}
+    expected = read(REVIEW / "domain-session.json")["orders"]
+    hashes = []
+    for index, (_, _, seq, *_) in enumerate(expected, 1):
+        msg = messages[routes[seq]["case"]]
+        hashes.append(dict(order=index, seq=seq, request=hashlib.sha256(msg["request"].encode()).hexdigest(),
+                           reply=hashlib.sha256(msg["command"].encode()).hexdigest()))
+
+    for name, log, pictures in [
+        ("chromium", "shift", {"complete-map": "desktop-complete-map", "results": "desktop-results",
+                              "partial": "desktop-partial"}),
+        ("webkit", "shift", {"results": "phone-results", "visit": "phone-visit"}),
+        ("firefox", "shift", {}),
+        ("running", "running-shift", {"held": "running-held"}),
+    ]:
+        review = read(folder / (name + ".json"))
+        path = folder / (log + ".json")
+        require(review["origin"] == SITE and review["manifest"] == manifest and review["orders"] == expected
+                and not review["errors"] and not review["writes"] and review["log"] == digest(path),
+                "Wrong public shift or download")
+        for key, file in pictures.items():
+            require(review["images" if name == "running" else "views"][key] == digest(folder / (file + ".jpg")),
+                    "Changed shift screenshot")
+        data = read(path)
+        jobs = data["orders"]
+        require(data["clock"] == "browser_simulation_seconds" and
+                [j["manifest"]["mass_kg"] for j in jobs] == [33, 33, 30, 30, None], "Changed cargo")
+        for i, (job, assignment) in enumerate(zip(jobs, expected, strict=True), 1):
+            qnx = job["qnx"]
+            route = routes[qnx["sequence"]]
+            require(job["order"] == i and [job["vehicle"], job["to"], qnx["sequence"], qnx["decision"],
+                    qnx["mode"], qnx["run_id"]] == assignment and job["from"] == route["origin_station"]
+                    and job["to"] == route["destination"] and qnx["run_id"] == report["run_id"]
+                    and qnx["evidence"] == {k: route[k] for k in ("reason", "guest_decision_ns", "host_roundtrip_ns",
+                        "distance_m", "min_clearance_m", "required_margin_m")}, "Route evidence differs")
+            t = job["timeline"]
+            require(t["cancelled_s"] is None and 0 <= t["requested_s"] <= t["arrived_s"] and
+                    (job["phase"] == "placed" and t["arrived_s"] <= t["placement_started_s"] < t["placed_s"]
+                     if i < 5 else job["phase"] == "arrived" and job["manifest"]["cargo_id"] == "travel"
+                     and t["loaded_s"] is t["placement_started_s"] is t["placed_s"] is None), "Wrong handoff")
+        start = min(j["timeline"]["requested_s"] for j in jobs)
+        end = max(j["timeline"]["placed_s"] or j["timeline"]["arrived_s"] for j in jobs)
+        require(end <= data["captured_sim_s"] and review["totals"] ==
+                ["4 / 4", "126 kg", "1 / 1", f"{end - start:.1f} s"], "Wrong elapsed time or totals")
+        if name == "running":
+            require(review["status"] == "PASS" and review["reply"] == hashes[-1]["reply"] and
+                    review["started_s"] == start > 0 and review["finished_s"] == end and
+                    sorted(review["unloads"]) == [1, 2, 3, 4], "Running shift mismatch")
+            check_running_stop(review)
+        else:
+            require(review["commands"] == hashes and review["engine"] == name,
+                    "Displayed request or reply differs from recorded bytes")
+            delayed = review["delayed"]
+            require(start == 0 and math.isclose(delayed["start"], 3) and math.isclose(delayed["end"], 5)
+                    and delayed["elapsed"] == "2.0 s", "Counted idle time before dispatch")
+            events = jobs[0]["browser_motion_events"]
+            require([(e["action"], round(e["time_s"], 6)) for e in events] == [("stop", 14.6), ("resume", 18.8)]
+                    and sum(j["manifest"]["mass_kg"] for j in jobs[:4] if j["timeline"]["placed_s"] <= 49) == 63,
+                    "Wrong operator stop or partial results")
+
+
+def check_running_stop(review):
+    events = {e["label"]: e for e in review["events"]}
+    held, later = events["held-camera"], events["held-map"]
+    snapshots = [{v[0]: v for v in e["vehicles"]} for e in (held, later, events["resumed"])]
+    a, b, resumed = (v["forklift"] for v in snapshots)
+    other = math.dist(snapshots[0]["forklift-2"][1], snapshots[1]["forklift-2"][1])
+    observed = review["duringHold"]
+    require(a[1:4] == b[1:4] == [a[1], "Stopped", "held"] and a[1] != resumed[1] and resumed[2] == "Moving"
+            and ["forklift", held["time"], a[1]] in held["cameras"] and observed["first_m"] == 0
+            and observed["observed_s"] == later["time"] - held["time"] > 0
+            and other > 0 and math.isclose(other, observed["second_m"]), "Running camera and map disagree")
+
+
 def check_rotation(turn):
     stop = read(REVIEW / "operator-session.json")["operator_stop"]
     for sample, timestamp, phase in (("braking", "request_s", "braking"), ("held", "held_from_s", "held"),
@@ -201,8 +293,10 @@ if __name__ == "__main__":
         sha = check_prints(args.movie)
         check_dispatch()
         check_camera_release()
+        check_shift_results()
     except (ValueError, KeyError, OSError, StopIteration) as error:
         parser.error(f"Film handoff mismatch: {error}")
     print("PASS saved QR scans, artwork, captions, five recorded route decisions and four handoffs")
     print("PASS QR destination, five-robot rehearsal and mobile screen checks")
+    print("PASS public shift logs, elapsed time, five recorded request/reply pairs and operator stop")
     print("Verified local master" if args.movie else "Expected master (receipt only)", sha)

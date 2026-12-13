@@ -2,7 +2,7 @@
 
 Use [loadwiserover.com](https://loadwiserover.com/) for the judging link. The [verified closing QR](../results/web-sweep/one-map/mobile/scan-through.json) encodes that same root URL. Retain [Pages](https://jeerun.github.io/loadwise-rover/) as a backup for earlier cuts. After any new Pages release, [refresh and check the separate domain deployment](TEAM_ONBOARDING.md#publish-the-judge-domain) before distributing links.
 
-For a first-time visitor, try the [whole shift](TEAM_ONBOARDING.md#review-the-five-orders). Can the visitor identify the stopped truck and explain why four loads and five orders are both correct? Capture the device and browser with any usability finding.
+The [published five-robot shift](../results/endurance-review/factory-square/online/README.md#five-robot-shift-results) passed the automated browser checks. For a first-time visitor, scan the film QR on a physical phone and try the [whole shift](TEAM_ONBOARDING.md#review-the-five-orders). Can the visitor identify the stopped truck and explain why four loads and five orders are both correct? Capture the device and browser with any usability finding.
 
 On a physical phone, dispatch two pallets and expand the map. With both camera tiles visible, tap **Cable & ramp**, return and select Forklift 02. Rotate to landscape, stop 02, then resume it. Confirm the order IDs stay the same. The [automated check](TEAM_ONBOARDING.md#check-the-map-with-two-moving-forklifts) covers these map targets using emulated touch and verifies the stop and resume sequence.
 

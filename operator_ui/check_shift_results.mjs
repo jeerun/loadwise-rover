@@ -17,7 +17,7 @@ const touch = width < 1080 && engine !== "firefox";
 const runner = createRequire(import.meta.url)("playwright")[engine];
 const baseline = JSON.parse(await readFile(new URL("../results/web-sweep/one-map/domain-session.json", import.meta.url)));
 const sha = data => createHash("sha256").update(data).digest("hex");
-const report = {engine,width,height,touch,clock:"fixed browser simulation",errors:[],writes:[],resources:[],views:{}};
+const report = {origin:root,engine,width,height,touch,clock:"fixed browser simulation",errors:[],writes:[],resources:[],views:{}};
 await mkdir(out,{recursive:true});
 const options = engine==="chromium" ? {executablePath:process.env.CHROME_PATH} : {};
 if (engine==="firefox") options.env = {...process.env,MOZ_HEADLESS_WIDTH:String(width),MOZ_HEADLESS_HEIGHT:String(height)};
@@ -154,7 +154,9 @@ try {
   await capture("complete-map");
 
   await click("#shiftResults");
-  const totals = ["4 / 4","126 kg","1 / 1",last.toFixed(1)+" s"];
+  const first = Math.min(...done.history.map(r=>r.requested_at));
+  assert.equal(first,0);
+  const totals = ["4 / 4","126 kg","1 / 1",(last-first).toFixed(1)+" s"];
   assert.deepEqual(await metrics(),totals);
   assert.equal(await page.locator(".srTrack .stop").count(),1);
   assert.equal(await page.locator(".srTrack .resume").count(),1);
@@ -183,12 +185,15 @@ try {
   assert.equal(download.suggestedFilename(),"loadwise-shift-log.json");
   const path = join(out,"shift.json");
   await download.saveAs(path);
-  const log = JSON.parse(await readFile(path));
+  const bytes = await readFile(path);
+  report.log = sha(bytes);
+  const log = JSON.parse(bytes);
   assert.equal(log.orders.length,5);
   for (const row of done.history) {
     const saved = log.orders.find(r=>r.order===row.order);
     assert.equal(saved.qnx.sequence,row.seq);
     assert.equal(saved.qnx.run_id,row.run_id);
+    assert.equal(saved.timeline.requested_s,row.requested_at);
     assert.equal(saved.timeline.placed_s,row.placed_at??null);
     assert.equal(saved.timeline.arrived_s,row.arrived_at);
     assert.deepEqual(saved.browser_motion_events,row.browser_motion_events);
@@ -206,6 +211,31 @@ try {
   await page.locator("#shiftResults").waitFor({state:"hidden"});
   assert.equal((await state()).history.length,0);
   assert.equal(await page.locator(".srBrief button").count(),0);
+
+  // The browser may have been open for some time before dispatch.
+  // An operator's elapsed time starts at the first order, even after reset.
+  const step = async seconds=>{
+    const end = (await state()).time_s + seconds;
+    await page.evaluate(dt=>{window.opticsClock.target+=dt*1000},seconds);
+    await page.waitForFunction(t=>Math.abs(window.squareFleetInspection().time_s-t)<1e-6,end);
+  };
+  await step(3);
+  await click("#dispatchShift");
+  await click("#dispatchConfirm");
+  await page.waitForFunction(()=>window.squareFleetInspection().history.length===5);
+  const start = (await state()).history[0].requested_at;
+  assert.ok(start>=3-1e-6);
+  await step(2);
+  await click("#shiftResults");
+  const end = (await state()).time_s;
+  assert.ok(Math.abs(end-start-2)<1e-6);
+  assert.deepEqual(await metrics(),["0 / 4","0 kg","0 / 1","2.0 s"]);
+  const clock = await page.locator(".srClock span").textContent();
+  assert.equal(clock,"Browser clock  "+start.toFixed(1)+" s – "+end.toFixed(1)+" s");
+  report.delayed = {start,end,clock,elapsed:(await metrics())[3]};
+  await click(".srBack");
+  await click("#fleetReset");
+  assert.equal((await state()).history.length,0);
   assert.equal(await getManifest(),report.manifest);
   assert.deepEqual(report.errors,[]);
   assert.deepEqual(report.writes,[]);
