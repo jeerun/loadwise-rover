@@ -1,6 +1,8 @@
 # Private reviewer walkthrough
 
-For the current demo, open the [factory map](https://jeerun.github.io/loadwise-rover/) and select **Replay CV2 stop**. At 25.40 s, the host is braking on an expired command. **All 5 vehicles → Stopped** shows which vehicles were moving and when the fleet was first observed at rest. Return to **Factory map** to keep operating the same shift. The [team's submission note](../docs/NEXT_ACTIONS.md) identifies the separate 2:12 upload cut. The films linked below document the individual studies.
+Open the [factory map](https://loadwiserover.com/) and choose **Try all 5 robots**. Review the routes, then **Send 5 orders → Expand map**. Open Forklift 01's camera and stop just that truck. Follow Forklift 02 toward Packing D. This is browser motion with recorded QNX route decisions.
+
+Compare that local stop with **Replay CV2 stop**, a separate recorded shift. At 25.40 s, the host is braking on an expired command. **All 5 vehicles → Stopped** shows which vehicles were moving and when the fleet was first observed at rest. Return to **Factory map** to keep operating the same shift. The [submission note](../docs/NEXT_ACTIONS.md) identifies the 2:38 upload cut. The films linked below document the individual studies.
 
 To follow an individual carton, open **Factory orders → Load cartons on RT1**, assign a Shipping F carton to a deck position and select **Collect and load**. The map traces F-RT, PT1, the West lift and RT1. Choose a restraint test before launch to hold that pallet and run Production B while it waits. The recorded native trial includes the hold, same-order release and independent conveyor receipt. [Receiving cell](Fleet-Orders.html?workcell=receiving) · [QNX journal viewer](West-Transfer.html)
 

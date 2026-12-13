@@ -43,8 +43,10 @@ def stop_edits():
         'No vehicles moving</p>': 'No vehicles in transit</p>',
         'function paintMoving(records)': 'function paintMoving(records, state)',
         'paintMoving(moving);': 'paintMoving(moving, state);',
+        # The route reply is already available as the truck picks up its load.
         'records.filter(({actor}) => actor.state === "Moving")':
-            'records.filter(({actor, row}) => row?.decision === "ADMIT" && (actor.operator_stop || actor.state === "Moving" || actor.state === "Waiting"))',
+            'records.filter(({actor, row}) => row?.decision === "ADMIT" && (actor.operator_stop || '
+            'actor.state === "Moving" || actor.state === "Waiting" || actor.handling?.phase === "pickup"))',
         'moving.length ? "en-route" : "idle"': 'moving.length ? "in-transit" : "idle"',
         'if (entry.trace === trace && entry.last === last) continue;': '''const [phaseKey, phaseLabel] = jobProgress(state, actor, row);
       button.dataset.phase = phaseKey;

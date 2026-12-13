@@ -1,6 +1,6 @@
 # LoadWise Rover
 
-**[Open the factory map](https://jeerun.github.io/loadwise-rover/)** and choose **AI dispatch → Two pallets → Preview on map**. Check the two destinations before selecting **Confirm 2 orders**. The [guided tour](https://jeerun.github.io/loadwise-rover/?tour=1) covers vehicle cameras and recorded QNX decisions. The offline kit includes an earlier film showing dispatch and the separate pickup experiment. [Rack Dispatch (2:16)](LoadWise-Rack-Dispatch.mp4) · [English captions](LoadWise-Rack-Dispatch.srt) · [Film sources](LoadWise-Rack-Dispatch.json)
+**[Open the factory map](https://loadwiserover.com/)** and choose **Try all 5 robots**. Verify the five destinations, then select **Send 5 orders → Expand map**. The [guided tour](https://loadwiserover.com/?tour=1) covers vehicle cameras and recorded QNX decisions. The offline kit includes an earlier film showing dispatch and the separate pickup experiment. [Rack Dispatch (2:16)](LoadWise-Rack-Dispatch.mp4) · [English captions](LoadWise-Rack-Dispatch.srt) · [Film sources](LoadWise-Rack-Dispatch.json)
 
 **Tagline.** A supervised set of QNX 8.0 processes grants every vehicle motion and machine permission in a simulated factory. In the registered runs, the shift's orders still completed after any one of these: a `kill -9` of the door cell, the traffic manager or the gateway; a 2 s SIGSTOP of the traffic manager; a 1 s loss of one vehicle's observations; a door obstruction; or forged frames. The supervisor itself was not killed; its services end when it is gone.
 
@@ -97,7 +97,7 @@ The registered build's core passed 18,322 of 18,322 core checks and 203 of 203 p
 
 *Note added on December 7: since December 2 GitHub Pages serves the site from main, and the release record now lists that site's first release, `pages-2026-12-07`: the deployment of commit `564dc7c`, compared file by file with its stage and visited by the five online browser checks. A later change to a registered page makes that release stale until a new one is recorded ([online receipts](../results/endurance-review/factory-square/online/README.md)).*
 
-[Drive the factory online](https://jeerun.github.io/loadwise-rover/)
+[Drive the factory online](https://loadwiserover.com/)
 
 Judges can assign loads to five simulated factory vehicles, choose receiving stations and inspect what each robot does at the handoff. For heavy freight, follow a 120 kg pallet between two side bays on the factory floor. Select the occupied doorway and inspect the QNX decision, the braking response and the resumed delivery. Each workcell identifies its own recording and physical scope. [Interactive judge entry](Factory-Photographs.html) · [Follow the pallet](Ground-Freight.html)
 

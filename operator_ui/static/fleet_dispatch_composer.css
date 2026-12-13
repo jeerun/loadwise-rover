@@ -212,3 +212,26 @@
   #dispatchComposer #dispatchActions { gap: 4px 8px; }
   #dispatchComposer #dispatchLegs { gap: 4px 12px; }
 }
+
+#dispatchComposer:has(form[hidden]) { scroll-margin-block-start: 8px; padding: 8px 10px; }
+#dispatchComposer form[hidden] ~ #dispatchStatus { margin: 0; }
+#dispatchComposer form[hidden] ~ #dispatchLegs { display: grid; gap: 4px; }
+#dispatchComposer form[hidden] ~ #dispatchLegs li div { flex: 1; display: flex; justify-content: space-between; flex-wrap: wrap; align-items: baseline; gap: 0 6px; }
+#dispatchComposer form[hidden] ~ #dispatchLegs small { color: #9ce4d3; font-variant-numeric: tabular-nums; }
+/* Keep the whole group visible above the wire log on expanded desktops. */
+@media (min-width: 1001px) {
+  .deliveryEdition .mapExpanded #motionMonitor[data-mode=moving] .motionFleetRows { max-height: none; }
+  .deliveryEdition .mapExpanded #motionMonitor .motionFleetRows:has(>button:nth-of-type(3)) .motionFleetRow {
+    grid-template-areas: "unit eta" "reply line";
+    grid-template-columns: minmax(0,1fr) 34%;
+    gap: 2px 8px;
+    border-inline-start: 3px solid #83dfcf;
+  }
+  .deliveryEdition .mapExpanded #motionMonitor .motionFleetRows .motionFleetRow[data-eta=""] {
+    border-inline-start-color: #f6b679;
+  }
+  .deliveryEdition .mapExpanded #motionMonitor .motionFleetRows .motionFleetRow[data-eta=""] .motionFleetPlot { visibility: hidden; }
+  .deliveryEdition .mapExpanded #motionMonitor .motionFleetRows:has(>button:nth-of-type(3)) .motionFleetPlot { height: 20px; }
+  .deliveryEdition .mapExpanded #motionMonitor .motionFleetName { font-size: 13px; }
+  .deliveryEdition .mapExpanded #motionMonitor :is(.motionFleetReply,.motionFleetScale) { font-size: 11px; }
+}

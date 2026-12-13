@@ -6,13 +6,15 @@ In a [registered fault test](results/lwfc/shift-f-traffic-kill-20261201t130124z/
 
 **[Open the factory map](https://loadwiserover.com/)** · [Take the tour](https://loadwiserover.com/?tour=1) · [Backup map](https://jeerun.github.io/loadwise-rover/) · [Technical replay (2:50)](submission/LoadWise-Factory-Control.mp4) · [Registered results](results/lwfc/README.md)
 
-## Dispatch two forklifts
+## Run the fleet from one map
 
-1. Select **AI dispatch → Two pallets → Preview on map**. Match each numbered forklift to its destination, Shipping F or Packing D. Both vehicles stay put until you confirm.
-2. Select **Confirm 2 orders**. Open **Vehicle cameras** to ride along or choose **In transit** in **ETA & QNX** to compare both trips.
-3. Open **QNX proof** to inspect recorded decisions and their source files. The browser simulates movement and estimates arrival times. It reuses recorded QNX route approvals without connecting to a live guest.
+1. Choose **Try all 5 robots**. Match each number on the map to its destination and recorded QNX reply. Nothing moves until you confirm.
+2. Select **Send 5 orders → Expand map**. Two forklifts carry pallets to Shipping and Packing, two carriers take cases to the conveyor and storage, and the Scout visits Outbound. **ETA & QNX** shows which vehicles have to wait.
+3. Open Forklift 01's camera and stop it. Watch the other vehicles on the map. A stopped truck can block a shared aisle. Resume it to clear the way.
 
-**[Which truck keeps working?](https://jeerun.github.io/loadwise-rover/?pickup=offset)** Open **Off-center pallet** on the map, choose **3D replay → Truck B**, then switch to **Both aligned**. At the same 7.20 s instant the two recordings show B holding or carrying, with A still carrying in both. Expand **QNX reply** to see the command. **Factory map** returns to your dispatch. [Source trials](results/endurance-v2/twin-mobile-pick/)
+**Try two forklifts** runs just the pallet jobs. To plan your own group, open **AI dispatch** and preview your request before confirming. Both presets work without an AI account. The browser schedules movement and estimates arrival times from recorded QNX route approvals. **QNX proof** opens the underlying evidence.
+
+**[Which truck keeps working?](https://loadwiserover.com/?pickup=offset)** Open **Off-center pallet** on the map, choose **3D replay → Truck B**, then switch to **Both aligned**. At the same 7.20 s instant the two recordings show B holding or carrying, with A still carrying in both. Expand **QNX reply** to see the command. **Factory map** returns to your dispatch. [Source trials](results/endurance-v2/twin-mobile-pick/)
 
 **Local AI** drafts orders in the browser without a key. Under **AI settings**, **Team API** charges the team during the demo window and **My API key** charges your OpenAI account. Both online options can incur a charge at preview. [Dispatch modes and privacy](dispatch_api/README.md)
 

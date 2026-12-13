@@ -1,8 +1,16 @@
 # Join the LoadWise Rover team
 
+## Check a whole shift
+
+Use **Try all 5 robots → Send 5 orders → Expand map** on the staged or hosted map. **Try two forklifts** selects just the first pair. The unmodified offline archive predates the shortcuts.
+
+The launcher loads the signed composer on demand. The presets in `operator_ui/static/fleet_dispatch_composer.js` send task and receiver pairs through the ordinary batch planner. It finds the closest eligible assignments, checks receiver availability and validates the entire group again on confirmation. No API key or external inference is involved. Keep the browser scheduler, the native route corpus and the separate Shift F outage study distinct.
+
+Run `node operator_ui/check_fleet_batch.mjs PYTHON` to exercise admission and rollback. After staging below, run `node operator_ui/check_dispatch_composer.mjs PYTHON CHROME build/loadwise-map/site build/loadwise-map/dispatch`. The browser check compares each mapped route to the registered record, cancels the draft, sends five jobs, and checks the monitor. Rebuild changed composer JavaScript with `python -m operator_ui.paired_optics_build --fleet-dispatch --build PATH_TO_ESBUILD_0_25_12`.
+
 ## Publish the judge domain
 
-The [factory map](https://loadwiserover.com/) is a snapshot of the public judge stage. GitHub Actions publishes [Pages](https://jeerun.github.io/loadwise-rover/) independently. Keep the Pages URL for the existing film QR. Do not configure a Pages CNAME. Browser sessions and local preferences are specific to each origin.
+The [factory map](https://loadwiserover.com/) is a snapshot of the public judge stage. GitHub Actions publishes [Pages](https://jeerun.github.io/loadwise-rover/) independently. Use https://loadwiserover.com/ for the film, QR code and judge link. Keep Pages available for backups and historical cuts. Do not configure a Pages CNAME. Browser sessions and local preferences are specific to each origin.
 
 From a clean checkout of the intended Pages revision, run the following with Python 3.12+, Node 22+ and Wrangler 4. Use an empty staging directory. Stop on any failure, especially a mismatch with the public Pages release. Check that the two custom domains belong to `loadwise-map` in the team's Cloudflare account before deploying.
 
