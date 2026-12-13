@@ -22,7 +22,7 @@ const read=async f=>readFile(new URL("../"+study+f,import.meta.url));
 const doc=async f=>JSON.parse(gunzipSync(await read(f)));
 const note={schema:"loadwise-reach-lens/1",root,engine,version:browser.version(),width,height,touch,
   scope:"Browser simulation with fixed delivery clock. Three independent Gazebo recordings. Viewport emulation only.",
-  started_utc:new Date().toISOString(),images:{},poses:[],events:[],errors:[]};
+  started_utc:new Date().toISOString(),images:{},poses:[],pairs:[],events:[],errors:[]};
 await mkdir(out,{recursive:true});
 const page=await browser.newPage({viewport:{width,height},isMobile:touch,hasTouch:touch,reducedMotion:"reduce"});
 const request=async f=>{
@@ -55,8 +55,12 @@ const ready=async()=>{
     // Observe the last frame sent to the renderer. Never move a node or
     // replace the simulation's camera or its input history.
     const show=window.renderRackRelay;
+    const {Vector4,Vector2}=window.fleetVehicleCameraScene().T;
     window.renderRackRelay=(gl,cam)=>{
-      const render=gl.render;
+      const render=gl.render,batch=[],insets=[];
+      const scan=()=>[gl.getScissorTest(),...gl.getScissor(new Vector4()).toArray(),
+        ...gl.getViewport(new Vector4()).toArray(),gl.toneMappingExposure];
+      const before=scan();
       gl.render=function(scene,...args){
         const r=render.call(gl,scene,...args);
         if(scene.name==="F-RT balance"&&scene.visible){
@@ -64,10 +68,19 @@ const ready=async()=>{
           for(const node of scene.children)if(node.name&&node.visible)
             values[node.name]=node.position.toArray().concat(node.quaternion.toArray());
           window.lastReachFrame=values;
+          if(gl.getScissorTest())batch.push({values,viewport:gl.getViewport(new Vector4()).toArray(),
+            clip:gl.getScissor(new Vector4()).toArray(),matrix:args[0].projectionMatrix.toArray(),
+            rotation:args[0].quaternion.toArray()});
+        }else if(batch.length&&scene.children.some(n=>n.name==="F-RT/wheel_rl")){
+          const wheel=scene.getObjectByName("F-RT/wheel_rl");
+          insets.push({height:wheel.position.z,rotation:wheel.quaternion.toArray(),span:args[0].top-args[0].bottom});
         }
         return r;
       };
-      try{return show(gl,cam);}finally{gl.render=render;}
+      try{return show(gl,cam);}finally{
+        gl.render=render;
+        window.reachPair=batch.length?{batch,before,after:scan(),insets,size:gl.getSize(new Vector2()).toArray()}:null;
+      }
     };
   });
 };
@@ -116,6 +129,69 @@ async function compare(key,seq){
   if(key==="native-high")assert.equal(packet,(await doc(key+"/wire.json.gz"))[seq-1].command);
   note.poses.push({key,run:source.run_id,seq,time:sample.time_s,links:rover.length+2,gaps,packet});
 }
+const pairSources=await Promise.all(["direct-high","direct-low"].map(async key=>({
+  track:await doc(key+"/poses.json.gz"),trace:(await read(key+"/trace.csv")).toString().trim().split(/\r?\n/).map(s=>s.split(","))
+})));
+const radius=JSON.parse(await read("../shipping-pallet-matrix/plan.json")).wheel_radius_m;
+async function paired(seq,zoom=false){
+  const time=pairSources[0].track.frames[seq-1].time_s;
+  await until("[data-t]",time.toFixed(2)+" s");
+  await page.waitForFunction(({z,zoom})=>window.reachPair?.batch?.length===2&&
+    window.reachPair.batch.every((v,i)=>v.values["F-RT/fork"]?.[2]===z[i])&&
+    (!zoom||window.reachPair.insets.length===2),{z:pairSources.map(s=>s.track.frames[seq-1].poses.rover[s.track.link_order.rover.indexOf("fork")][2]),zoom});
+  const {batch,before,after,insets,size}=await page.evaluate(()=>window.reachPair);
+  assert.deepEqual(after,before,"Viewport, scissor or exposure leaked");
+  assert.equal(batch.length,2);
+  assert.equal(insets.length,zoom?2:await el(".testContact svg:visible").count());
+  const [w,h]=size, split=Math.floor(w/2);
+  const states=[];
+  for(const [i,{track,trace}] of pairSources.entries()){
+    const {values,viewport,clip,rotation,matrix}=batch[i];
+    assert.deepEqual(viewport,i?[split,0,w-split,h]:[0,0,split,h]);
+    assert.deepEqual(clip,viewport);
+    assert.deepEqual(matrix,batch[0].matrix);
+    rotation.forEach((v,j)=>near(v,batch[0].rotation[j]));
+    const {poses,time_s}=track.frames[seq-1],ids=track.link_order.rover;
+    assert.equal(time_s,time);
+    const same=(name,p)=>p.forEach((v,j)=>near(values[name][j],v,1e-10));
+    ids.forEach((name,j)=>same("F-RT/"+name,poses.rover[j]));
+    same(item,poses.selected_carton[0]);same("F-RT rack pallet",poses.pallet[0]);
+    const wheel=poses.rover[ids.indexOf("wheel_rl")];
+    if(insets.length){
+      near(insets[i].height,wheel[2],1e-10);
+      near(insets[i].span,.046);
+      insets[i].rotation.forEach((v,j)=>near(v,wheel[3+j],1e-10));
+    }
+    const field=k=>trace[seq][trace[0].indexOf(k)];
+    const actual={id:track.run_id,links:ids.length+2,
+      gap_mm:parseFloat(await text("[data-gap-"+i+"]")),speed_mps:parseFloat(await text("[data-velocity-"+i+"]")),
+      stroke_m:parseFloat(await text("[data-fork-"+i+"]"))};
+    assert.equal(await text("[data-lift-"+i+"]"),await text("[data-gap-"+i+"]"));
+    assert.equal(await text("[data-level-"+i+"]"),await text("[data-fork-"+i+"]"));
+    near(actual.gap_mm,(wheel[2]-radius)*1000,.000501);
+    near(actual.stroke_m,+field("mast_m"),.000501);
+    near(actual.speed_mps,+field("speed_mps"),.00501);
+    await eq("[data-packet]","Host · #"+seq+" "+field("reason")+" "+(+field("requested_speed_mps")).toFixed(2)+" m/s");
+    states.push(actual);
+  }
+  const chart=await el(".brakePlot").evaluate(svg=>["","low-"].map(prefix=>{
+    const find=id=>svg.querySelector("[data-"+prefix+id+"]");
+    return {x:+find(prefix?"dot":"current-dot").getAttribute("cx"),y:+find(prefix?"dot":"current-dot").getAttribute("cy"),
+      points:find("curve").getAttribute("d").slice(1).split("L").map(p=>p.split(" ").map(Number))};
+  }));
+  const frames=pairSources.map(({track:t})=>t.frames.slice(74,350).map(sample=>
+    (sample.poses.rover[t.link_order.rover.indexOf("wheel_rl")][2]-radius)*1000));
+  const lo=Math.min(0,...frames.flat()),hi=Math.ceil(Math.max(...frames[0])*2)/2;
+  for(const [i,series] of chart.entries()){
+    assert.equal(series.points.length,frames[i].length);
+    series.points.forEach(([x,y],j)=>{
+      near(x,4+292*j/(frames[i].length-1),.00501);
+      near(y,88-80*(frames[i][j]-lo)/(hi-lo),.00501);
+      if(j===seq-75){near(series.x,x,.00501);near(series.y,y,.00501);}
+    });
+  }
+  note.pairs.push({seq,time,states,points:chart[0].points.length,insets:insets.length,zoom});
+}
 const advance=async t=>{
   const end=await page.evaluate(n=>window.opticsClock.target+=Math.round(n*1000),t);
   await page.waitForFunction(x=>window.opticsClock.stamp===x,end,{timeout:90000});
@@ -160,6 +236,31 @@ try{
   assert.deepEqual([...files].sort(),["direct-high/poses.json.gz","direct-high/trace.csv"]);
   await click("[data-study=direct-low]");await compare("direct-low",289);
   await capture("matched");
+  await click("[data-study=compare]");await paired(289);
+  assert.equal(files.size,4);
+  await eq("[data-observed]","0.28 s after brake");
+  await capture("paired");
+  const visible=await el("[data-watch]").evaluate(b=>{
+    const r=b.getBoundingClientRect();
+    return r.y>=0&&r.bottom<=innerHeight&&b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+  });
+  assert.ok(visible,"Slow replay must be within the viewport");
+  await click("[data-tires]");await paired(289,true);
+  await capture("tires");
+  await click("[data-slow]");await paired(275,true);
+  await eq("[data-observed]","Brake request");
+  await el("[data-scrub]").press("ArrowRight");
+  await el("[data-scrub]").press("ArrowRight");
+  await paired(277,true);
+  await eq("[data-gap-1]","0.031 mm");
+  await click("[data-watch]");
+  await page.waitForFunction(()=>document.querySelector("#rackRelay [data-watch]").getAttribute("aria-pressed")==="true"&&
+    parseFloat(document.querySelector("#rackRelay [data-t]").textContent)<5.5);
+  await page.waitForFunction(()=>document.querySelector("#rackRelay [data-watch]").getAttribute("aria-pressed")==="false");
+  await paired(289,true);note.play_to_peak=true;
+  await click("[data-tires]");await click("[data-angle]");await capture("paired-side");
+  await click("[data-angle]");await click("[data-angle]");await paired(289);
+  await click("[data-study=direct-low]");
   await click("[data-jump]");await compare("direct-low",277);
   await click("[data-study=direct-high]");await compare("direct-high",277);
   await click("[data-slow]");
@@ -201,6 +302,9 @@ try{
   await click("[data-trials]");await compare("direct-high",289);
   await advance(.4);assert.deepEqual(await state(),lift,"Recorded turn leaked into factory time");
   await click("[data-model]");await eq("[data-forks]","16 kg");
+  await click("[data-compare]");await paired(289);
+  await click("[data-watch]");await advance(.5);
+  assert.deepEqual(await state(),lift,"Comparing two turns moved F-RT");
   await click("[data-exit]");await eq("[data-pause]","Pause");
   await advance(.3);
   assert.ok((await state()).elapsed_s>lift.elapsed_s);
@@ -230,7 +334,43 @@ try{
     await page.unroute(target);await click("[data-retry]");
     await compare("native-high",75);
     note.corrupt_archive_rejected=true;
+    const bad="**/shipping-loaded-turn/direct-low/poses.json.gz";
+    await page.route(bad,r=>r.fulfill({body:"invalid lower trial",status:200}));
+    await page.goto(link("compare"));await ready();
+    await page.waitForSelector("#reachPanel [data-failed]");
+    assert.equal(await el("[data-observer]").isVisible(),false);
+    assert.equal(await el("[data-halves]").isVisible(),false);
+    assert.equal(await state(),null);
+    note.corrupt_pair_rejected=true;
+    await page.unroute(bad);
+    // Return the authentic bytes late, even after abort. The renderer must
+    // discard a completed stale read as well as a cancelled connection.
+    await page.evaluate(()=>{
+      const original=Response.prototype.arrayBuffer;
+      Response.prototype.arrayBuffer=async function(){
+        const bytes=await original.call(this);
+        if(this.url.endsWith("/direct-low/poses.json.gz")){
+          Response.prototype.arrayBuffer=original;
+          await new Promise(resume=>window.releasePair=resume);
+          window.lateBytes=bytes.byteLength;
+        }
+        return bytes;
+      };
+    });
+    await click("[data-retry]");
+    await page.waitForFunction(()=>typeof window.releasePair==="function");
+    assert.equal(await el("[data-observer]").isVisible(),false);
+    await click("[data-study=direct-high]");
+    await page.waitForSelector("#rackRelay [data-observer]");
+    await page.evaluate(()=>window.releasePair());
+    await page.waitForFunction(n=>window.lateBytes===n,(await read("direct-low/poses.json.gz")).length);
+    await advance(.5);
+    assert.equal(await el("[data-halves]").isVisible(),false);
+    assert.equal(await el("[data-study=direct-high]").getAttribute("aria-pressed"),"true");
+    await eq("[data-observed]","2.306 mm");note.stale_pair_cancelled=true;
   }
+  await page.goto(link("compare"));await ready();await paired(289);
+  assert.equal(await state(),null);
   await page.goto(link("brake"));await ready();await compare("direct-high",289);
   assert.equal(await state(),null);
   await click("[data-exit]");await click("[data-close]");
@@ -239,7 +379,7 @@ try{
   assert.equal(sha(await request("manifest.json")),note.manifest);
   note.pass=true;
   await writeFile(join(out,"lens.json"),JSON.stringify(note,null,2)+"\n");
-  console.log("PASS",engine,size,note.manifest,note.poses.length,"pose comparisons");
+  console.log("PASS",engine,size,note.manifest,note.poses.length,"solo and",note.pairs.length,"paired pose comparisons");
 }catch(error){
   await page.screenshot({path:join(out,"failure.jpg")}).catch(()=>{});
   console.error(note.errors.slice(0,3),note.poses.at(-1)?.key,note.events.at(-1)?.phase,

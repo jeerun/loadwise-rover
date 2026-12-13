@@ -20,7 +20,24 @@ window.installReachLens=function({dialog,scene,pause,getStock,getJob,refresh}){
     <div class="balanceTools">
       <button type="button" data-home>← Relay</button>
       <span data-kind>Model estimate</span>
+      <button type="button" data-watch hidden>
+        <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1L15 8 3 15Z"/><path d="M2 1h4v14H2ZM10 1h4v14h-4Z"/></svg>
+        <span></span><b>0.1×</b>
+      </button>
+      <button type="button" data-tires aria-pressed="false" hidden>Rear tires</button>
       <button type="button" data-angle aria-label="Change inspection angle">Side view</button>
+    </div>
+    <div class="twinInk" data-halves hidden>
+      ${["Raised","Lowered"].map((name,i)=>`<div class="testHalf">
+        <div class="testName"><strong>${name}</strong><b data-level-${i}></b></div>
+        <div class="testSpace"></div>
+        <div class="testContact">
+          <div data-tread-${i}><svg preserveAspectRatio="none" aria-hidden="true">
+            <path data-sphere/><path data-floor/><path data-measure/>
+          </svg></div>
+          <div>Rear left <b data-lift-${i}></b></div>
+        </div>
+      </div>`).join("")}
     </div>
     <svg class="reachLines" aria-hidden="true" width="100%" height="100%">
       <g class="modelInk">
@@ -86,6 +103,7 @@ window.installReachLens=function({dialog,scene,pause,getStock,getJob,refresh}){
         <input id="brakingForce" data-brake type="range" value="0" min="0" max="${rig.brake}" step="1"/>
         <div class="quickBrake"><button type="button" data-zero>At rest</button>
           <button type="button" data-max>Try ${rig.brake} N</button></div>
+        <button type="button" class="stopLink" data-compare>Compare two recorded stops →</button>
         <p data-withdrawal></p>
         <p class="basis">Level floor · Centered load. This estimate changes no vehicle commands.</p>
         <details class="balanceSources"><summary>How the estimate works</summary>
@@ -97,8 +115,9 @@ window.installReachLens=function({dialog,scene,pause,getStock,getJob,refresh}){
         </details>
       </div>
       <div data-tests hidden>
-        <p class="basis">Separate Gazebo trials · ${rig.donor.id}<br>${fmt(rig.donor.net)} carton + ${fmt(rig.pallet)} pallet · Level pad</p>
-        <div class="benchSwitch" role="group" aria-label="Recorded turn">
+        <p class="basis"><span data-method></span> · ${rig.donor.id}<br>${fmt(rig.donor.net)} carton + ${fmt(rig.pallet)} pallet · Level pad</p>
+        <div class="benchSwitch cases" role="group" aria-label="Recorded turn">
+          <button type="button" data-study="compare">Compare</button>
           <button type="button" data-study="direct-high">Raised</button>
           <button type="button" data-study="direct-low">Lowered</button>
           <button type="button" data-study="native-high">QNX</button>
@@ -108,8 +127,12 @@ window.installReachLens=function({dialog,scene,pause,getStock,getJob,refresh}){
           <svg viewBox="0 0 300 94" class="brakePlot" aria-hidden="true">
             <path d="M4 8H296M4 48H296M4 88H296" stroke="#2b4350" />
             <path data-ref-line stroke="#c6d1db" stroke-dasharray="3 4"/>
+            <text data-ref-label x="5" fill="#c6d1db" font-size="11"></text>
             <path data-curve fill="none" stroke-width="2.3" stroke-linejoin="round"/>
+            <path data-low-curve fill="none" stroke-width="2.2" stroke-dasharray="6 3"/>
+            <path data-brake-line stroke="#a9bac8" stroke-dasharray="2 2"/>
             <path data-mark stroke="#fff" stroke-width="1.2"/>
+            <circle data-low-dot r="4.5" stroke="#0a151e" stroke-width="2"/>
             <circle data-current-dot r="4.5" fill="currentColor" stroke="#0a151e" stroke-width="2"/>
           </svg>
           <div class="graphLegend"><span data-tmin></span><span data-reference></span><span data-tmax></span></div>
@@ -118,8 +141,16 @@ window.installReachLens=function({dialog,scene,pause,getStock,getJob,refresh}){
             <button type="button" data-play>Play</button>
             <strong data-t></strong><button type="button" data-jump>Peak gap</button>
           </div>
-          <button type="button" data-slow>Watch the stop · ¼ speed</button>
-          <dl class="benchStats">
+          <button type="button" class="stopLink" data-slow>Watch the stop · ¼ speed</button>
+          <table class="benchPair">
+            <thead><tr><th scope="col">At cursor</th><th scope="col">Raised</th><th scope="col">Lowered</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Rear left</th><td data-gap-0></td><td data-gap-1></td></tr>
+              <tr><th scope="row">Speed</th><td data-velocity-0></td><td data-velocity-1></td></tr>
+              <tr><th scope="row">Fork stroke</th><td data-fork-0></td><td data-fork-1></td></tr>
+            </tbody>
+          </table>
+          <dl class="benchStats" data-solo>
             <div><dt data-speed-label></dt><dd data-speed></dd></div>
             <div><dt data-command-label></dt><dd data-command></dd></div>
             <div><dt data-third-label></dt><dd data-third></dd></div>
@@ -141,8 +172,10 @@ window.installReachLens=function({dialog,scene,pause,getStock,getJob,refresh}){
           <p>In the separate straight rack pickup, all four contact flags were present in ${rig.donor.maskCount}/${rig.donor.samples} withdrawal observations (${rig.donor.memory*1000} ms memory). Those flags do not measure individual wheel loads.</p>
           <code>${rig.donor.run}</code>
           <code data-run-id></code>
+          <code data-low-id hidden></code>
           <a href="Shipping-Turn-Evidence.html" target="_blank" rel="noopener">Full turn evidence ↗</a>
           <a data-journal download>Selected trace ↓</a>
+          <a data-low-journal download hidden>Lowered trace ↓</a>
         </details>
       </div>
     </div>
@@ -157,7 +190,7 @@ window.installReachLens=function({dialog,scene,pause,getStock,getJob,refresh}){
   const roomy=matchMedia("(min-width: 1100px) and (min-height: 620px)");
   const placeTable=()=>(roomy.matches&&!document.getElementById("world").hidden?hud:$("observer")).append(clearances);
   roomy.addEventListener("change",placeTable);
-  const view={angle:0,reading:null,turn:null,row:null,stock:null,message:""};
+  const view={angle:0,reading:null,turn:null,row:null,second:null,tires:false,stock:null,message:""};
   const saved=new Map();
   const settings=Array.from(panel.querySelectorAll("[data-setting]"));
   const cases=Array.from(panel.querySelectorAll("[data-study]"));
@@ -232,8 +265,16 @@ window.installReachLens=function({dialog,scene,pause,getStock,getJob,refresh}){
   $("zero").onclick=()=>{force.value=0;draw();};
   function stop(){
     playing=false;
+    watchLabel();
     set($("play"),"Play");
     $("slow").setAttribute("aria-pressed","false");
+  }
+  function watchLabel(){
+    const btn=$("watch");
+    btn.setAttribute("aria-label",playing?"Pause recorded trials":"Watch both stops to peak at one tenth speed");
+    btn.setAttribute("aria-pressed",String(playing));
+    set(btn.querySelector("span"),playing?"Pause":"Play stop");
+    set(btn.querySelector("b"),playing&&rate===1?"1×":"0.1×");
   }
   function renderSample(i){
     const {turn}=view,{meta,values,native}=turn;
@@ -255,6 +296,24 @@ window.installReachLens=function({dialog,scene,pause,getStock,getJob,refresh}){
       cell.classList.toggle("above",r.clearance[i]>historySet.threshold);
     });
     const speed=n=>(Math.abs(n)<.005?"0.00":n.toFixed(2))+" m/s";
+    if(view.second){
+      const other=view.second.values[i], dt=r.t-meta.stop;
+      $("low-dot").setAttribute("cx",x);
+      $("low-dot").setAttribute("cy",turn.chartY(other));
+      for(const [id,s] of [r,other].entries()){
+        set($("gap-"+id),gapText(s.gap));
+        set($("lift-"+id),gapText(s.gap));
+        set($("velocity-"+id),speed(s.speed));
+        set($("fork-"+id),m(s.stroke));
+        set($("level-"+id),m(s.stroke));
+      }
+      set($("observed"),dt===0?"Brake request":Math.abs(dt).toFixed(2)+" s "+(dt<0?"before":"after")+" brake");
+      set($("kind"),"Host tests · "+sec);
+      frame.setAttribute("aria-valuetext",sec+". Rear left gap. Raised "+gapText(r.gap)+", lowered "+gapText(other.gap));
+      set($("packet"),"Host · #"+r.seq+"   "+r.reason+"   "+speed(r.request));
+      set($("outcome"),"Both runs ended upright. The raised load opened a larger gap under the rear left tire. Select QNX to see the command to lower first.");
+      return;
+    }
     set($("speed"),native?speed(r.request):m(r.stroke));
     set($("command"),native?speed(r.approved):speed(r.request));
     set($("third"),speed(r.speed));
@@ -277,17 +336,24 @@ window.installReachLens=function({dialog,scene,pause,getStock,getJob,refresh}){
   function roll(from,to,speed){
     renderSample(from);
     rate=speed;origin=from;until=to;started=performance.now();playing=true;
-    set($("play"),speed===1?"Pause":"Pause · ¼×");
-    $("slow").setAttribute("aria-pressed",String(speed!==1));
+    watchLabel();
+    set($("play"),speed===1?"Pause":speed===.25?"Pause · ¼×":"Pause · 0.1×");
+    if(!view.second)$("slow").setAttribute("aria-pressed",String(speed!==1));
   }
   $("play").onclick=()=>{
     if(playing){stop();return;}
     const rewind=+frame.value>=+frame.max||$("play").textContent==="Replay";
     roll(rewind?+frame.min:+frame.value,+frame.max,1);
   };
+  $("watch").onclick=()=>{
+    if(playing){stop();return;}
+    const {index,meta}=view.turn;
+    roll(index(meta.stop-.26),index(meta.peakTime),.1);
+  };
   $("slow").onclick=()=>{
     const {index,meta}=view.turn;
-    roll(index(meta.stop-.4),index(meta.stop+1.2),.25);
+    if(view.second){stop();renderSample(index(meta.stop));}
+    else roll(index(meta.stop-.4),index(meta.stop+1.2),.25);
   };
   $("jump").onclick=()=>{
     stop();
@@ -300,22 +366,35 @@ window.installReachLens=function({dialog,scene,pause,getStock,getJob,refresh}){
     frame.min=a;frame.max=b;
     const series=r=>native?r.stroke:r.gap;
     const samples=values.slice(a,b+1);
-    const lo=Math.min(0,...samples.map(series));
+    const paired=view.second, match=paired?.values.slice(a,b+1);
+    const lo=Math.min(0,...samples.map(series),...(match||[]).map(series));
     const hi=native?rig.limit:Math.ceil(high.peak*2)/2;
     const x=turn.chartX=i=>4+292*(i-a)/(b-a);
     const yi=n=>88-80*(n-lo)/(hi-lo);
     const y=turn.chartY=r=>yi(series(r));
     const ref=native?rig.travel:historySet.threshold;
-    $("curve").setAttribute("d",samples.map((r,i)=>(i?"L":"M")+x(a+i).toFixed(2)+" "+y(r).toFixed(2)).join(""));
+    const trace=rows=>rows.map((r,i)=>(i?"L":"M")+x(a+i).toFixed(2)+" "+y(r).toFixed(2)).join("");
+    $("curve").setAttribute("d",trace(samples));
+    if(paired){
+      $("low-curve").setAttribute("d",trace(match));
+      $("brake-line").setAttribute("d","M"+x(index(meta.stop))+" 7V89");
+      $("low-journal").href=turnFiles+paired.key+"/trace.csv";
+      set($("low-id"),"Lowered · "+paired.meta.id);
+    }
     $("ref-line").setAttribute("d","M4 "+yi(ref)+"H296");
-    set($("reference"),native?"Travel · "+m(ref):ref+" mm reference");
+    set($("reference"),native?"Travel · "+m(ref):paired?"Brake at "+meta.stop.toFixed(2)+" s":ref+" mm reference");
+    set($("ref-label"),paired?ref+" mm":"");
+    $("ref-label").setAttribute("y",yi(ref)-5);
     set($("metric"),native?"Fork stroke":"Rear-left gap");
     set($("tmin"),values[a].t.toFixed(2)+" s");set($("tmax"),values[b].t.toFixed(2)+" s");
     set($("speed-label"),native?"Asked":"Fork stroke");
     set($("command-label"),native?"QNX":"Asked");
     set($("third-label"),"Measured");
     set($("jump"),native?"First grant":"Peak gap");
-    set($("run-id"),meta.id);
+    set($("slow"),paired?"Jump to brake request":"Watch the stop · ¼ speed");
+    if(paired)$("slow").removeAttribute("aria-pressed");
+    set($("journal"),paired?"Raised trace ↓":"Selected trace ↓");
+    set($("run-id"),(paired?"Raised · ":"")+meta.id);
     $("journal").href=turnFiles+turn.key+"/trace.csv";
     $("observer").hidden=false;
     renderSample(index(matchedTime??(native?meta.request:meta.peakTime)));
@@ -323,7 +402,13 @@ window.installReachLens=function({dialog,scene,pause,getStock,getJob,refresh}){
   }
   function clearTurn(){
     stop();pending?.abort();pending=null;
-    view.row=null;view.turn=null;view.message="";
+    view.row=view.turn=view.second=null;view.message="";
+    hud.classList.remove("paired","tireZoom");
+    panel.classList.remove("paired");
+    $("halves").hidden=$("watch").hidden=$("tires").hidden=$("low-id").hidden=$("low-journal").hidden=true;
+    $("solo").hidden=false;
+    view.tires=false;set($("tires"),"Rear tires");$("tires").setAttribute("aria-pressed","false");
+    $("angle").hidden=document.getElementById("world").hidden;
   }
   async function study(key){
     const matchedTime=view.row&&!view.turn.native&&key!==chosenRun&&key!=="native-high"?view.row.t:null;
@@ -333,24 +418,36 @@ window.installReachLens=function({dialog,scene,pause,getStock,getJob,refresh}){
     $("failed").hidden=$("observer").hidden=true;
     clearances.hidden=true;
     $("journal").hidden=true;set($("run-id"),"");
-    set($("kind"),"Recorded test");
+    const paired=key==="compare";
+    set($("method"),key==="native-high"?"QNX 8 · Gazebo":"Host control · Gazebo");
+    set($("kind"),paired?"Host tests":"Recorded test");
     set($("scene-note"),"");set($("scene-name"),"");
     view.message="Checking recording…";
     const signal=(pending=new AbortController()).signal;
     try{
-      if(!saved.has(key)){
-        const data=await readBalanceTurn(key,signal);
-        if(signal.aborted)return;
-        saved.set(key,data);
-      }
-      view.turn=saved.get(key);
+      const load=async id=>{
+        if(saved.has(id))return saved.get(id);
+        const turn=await readBalanceTurn(id,signal);
+        if(!signal.aborted)saved.set(id,turn);
+        return turn;
+      };
+      const [turn,other]=await Promise.all(paired?[load("direct-high"),load("direct-low")]:[load(key)]);
+      if(signal.aborted)return;
+      if(paired)view.second=matchedStops(turn,other);
+      view.turn=turn;
+      hud.classList.toggle("paired",paired);
+      panel.classList.toggle("paired",paired);
+      $("tires").hidden=!paired||$("angle").hidden;
+      $("halves").hidden=$("watch").hidden=$("low-id").hidden=$("low-journal").hidden=!paired;
+      $("solo").hidden=paired;
       $("journal").hidden=false;
       view.message="";
       graph(view.turn,matchedTime);
-      clearances.hidden=false;
+      clearances.hidden=paired;
     }catch{
       if(signal.aborted)return;
-      view.row=view.turn=null;view.message="Recording unavailable";
+      clearTurn();$("journal").hidden=true;set($("run-id"),"");
+      view.message="Recording unavailable";
       $("observer").hidden=true;$("failed").hidden=false;
     }
   }
@@ -368,6 +465,17 @@ window.installReachLens=function({dialog,scene,pause,getStock,getJob,refresh}){
   }
   $("model").onclick=()=>changeMode(false);
   $("trials").onclick=()=>changeMode(true);
+  $("compare").onclick=()=>{
+    changeMode(true,"compare");
+    panel.querySelector('[data-study="compare"]').focus({preventScroll:true});
+  };
+  $("tires").onclick=()=>{
+    view.tires=!view.tires;
+    hud.classList.toggle("tireZoom",view.tires);
+    $("tires").setAttribute("aria-pressed",String(view.tires));
+    set($("tires"),view.tires?"Whole trucks":"Rear tires");
+    $("angle").hidden=view.tires;
+  };
   $("angle").onclick=()=>{
     view.angle=(view.angle+1)%3;
     set($("angle"),["Side view","Front ¾","Rear ¾"][view.angle]);
@@ -389,7 +497,7 @@ window.installReachLens=function({dialog,scene,pause,getStock,getJob,refresh}){
     panel.hidden=hud.hidden=false;
     placeTable();
     panel.querySelectorAll("details").forEach(el=>el.open=false);
-    changeMode(tab!=="balance",tab==="qnx"?"native-high":"direct-high");
+    changeMode(tab!=="balance",tab==="qnx"?"native-high":tab==="compare"?"compare":"direct-high");
     const flat=document.getElementById("world").hidden;
     hud.classList.toggle("noPose",flat);
     $("angle").hidden=flat;
@@ -412,7 +520,7 @@ window.installReachLens=function({dialog,scene,pause,getStock,getJob,refresh}){
     if(!initial)return;
     initial=false;
     const p=new URLSearchParams(location.search),tab=p.get("view");
-    if(id&&id===getStock().id&&id===p.get("relay")&&!getJob()&&["balance","brake","qnx"].includes(tab))enter(tab);
+    if(id&&id===getStock().id&&id===p.get("relay")&&!getJob()&&["balance","brake","qnx","compare"].includes(tab))enter(tab);
   }
   return {sync,exit,linked,tick,get open(){return !panel.hidden;},
     camera(w,h){if(mode==="record")tick();return bench.camera(w,h,view);},

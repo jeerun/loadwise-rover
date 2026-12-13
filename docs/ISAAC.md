@@ -1,5 +1,11 @@
 # Isaac Sim · current capture and physical feasibility
 
+## Across the factory with PT1
+
+The [delivery camera guide](../results/web-sweep/reach-balance/delivery/) follows **F-N2-L3-B5** from Shipping F to West. It reuses all 780 exposures below at indices 458 through 1237 and adds the approach, departure, cross-building trip and receiving pad. The truck stays behind after setting the pallet on PT1. Use the [track checks](../isaac_bridge/reach_delivery.py) before lighting. Never combine poses from different orders.
+
+For the 4K pass, pre-roll at the final resolution and switch the lamp bank before judging the first shot. In the initial gallery the first low steering view at index 166 had a mean RGB value of 47.5. With the lamp bank restored the same camera gave 97.7. The discarded take never enters a motion ledger. See the [gallery](../results/web-sweep/reach-balance/delivery/gallery.json) and the [preview poses](../results/web-sweep/reach-balance/delivery/probe.json).
+
 ## F-RT hands one carton to PT1
 
 ![One carton in bay N2, above the aisle, lowered for the turn and supported by PT1](../results/web-sweep/reach-balance/optics/preview.jpg)

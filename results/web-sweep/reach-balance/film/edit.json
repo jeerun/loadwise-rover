@@ -1,0 +1,58 @@
+{
+  "schema": "loadwise-lift-edit/1",
+  "name": "LoadWise Rover | Could it tip?",
+  "target": "https://loadwiserover.com/?relay=F-N2-L3-B5&view=brake",
+  "rate": 30,
+  "frames": 1780,
+  "starts": {
+    "intro": 7,
+    "mass": 189,
+    "missing": 343,
+    "match": 437,
+    "gap": 557,
+    "qnx": 763,
+    "grant": 951,
+    "lower": 1040,
+    "drive": 1175,
+    "relay": 1338,
+    "clear": 1506,
+    "call": 1649
+  },
+  "chapters": [
+    [
+      0,
+      "Could it tip?"
+    ],
+    [
+      185,
+      "What the ballast does"
+    ],
+    [
+      428,
+      "A matched stop"
+    ],
+    [
+      758,
+      "Before QNX grants the turn"
+    ],
+    [
+      1035,
+      "Back at the rack"
+    ],
+    [
+      1346,
+      "Handoff to the carrier"
+    ],
+    [
+      1630,
+      "Try the stop on the map"
+    ]
+  ],
+  "scope": [
+    "00:00 and 00:34.500 onward • Browser job rendered in Isaac Sim at 4×. No physics steps.",
+    "00:06.167 • Static estimate on level ground. Counterfactual removes only the ballast mass.",
+    "00:14.267 • Two host-controlled Gazebo turns at 0.1× with a hold at 5.78 s.",
+    "00:25.267 • Separate Gazebo run with native QNX commands. Holds at replies 75 and 686.",
+    "No hardware tests. Narration and sound design added in post."
+  ]
+}

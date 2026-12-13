@@ -47,7 +47,7 @@ async function readBalanceTurn(key,signal){
     }
     const clearance=idx.map(j=>(poses.rover[j][2]-rig.radius-meta.floor)*1000);
     return {seq,t,poses,reason,wire:wire?.[i],stroke:n("mast_m"),speed:n("speed_mps"),
-      request:n("requested_speed_mps"),approved:n("approved_speed_mps"),
+      request:n("requested_speed_mps"),approved:n("approved_speed_mps"),curvature:n("requested_curvature_inv_m"),
       clearance,gap:clearance[2]};
   });
   const index=seconds=>Math.round(seconds/meta.dt)-1;
@@ -57,4 +57,19 @@ async function readBalanceTurn(key,signal){
     moving.filter(v=>v.gap>historySet.threshold).length===meta.count &&
     (!native || moving.find(v=>v.reason==="ADMIT")?.t===meta.admit));
   return {meta,native,order,values,index,key};
+}
+
+// The two host experiments share a schedule, not a trajectory. Refuse to
+// align by array index if either clock or any steering/speed request differs.
+function matchedStops(a,b){
+  if(a.key!=="direct-high"||b.key!=="direct-low"||a.native||b.native||
+     a.meta.id===b.meta.id||a.meta.step!==b.meta.step||a.meta.dt!==b.meta.dt||
+     a.meta.request!==b.meta.request||a.meta.stop!==b.meta.stop||
+     a.values.length!==b.values.length||a.order.join()!==b.order.join()||
+     !a.values.every((r,i)=>{
+        const other=b.values[i];
+        return r.seq===other.seq&&r.t===other.t&&r.request===other.request&&
+          r.curvature===other.curvature&&r.reason===other.reason;
+     }))throw Error("Recorded stops do not share a request schedule");
+  return b;
 }

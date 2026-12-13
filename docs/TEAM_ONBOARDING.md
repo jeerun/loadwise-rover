@@ -27,6 +27,8 @@ node operator_ui/check_rack_carrier_desk.mjs webkit http://127.0.0.1:8215/ build
 
 ## Verify reach truck balance
 
+The side-by-side brake comparison lives in `operator_ui/static/rack_carrier_{recording,bench,lens}.js` and `rack_carrier_lens.css`. The shared model is in `rack_carrier_balance.js`. The existing 64 KiB limit applies to the complete on-demand script. If you edit the JavaScript, rebuild the registered code with `python -m operator_ui.paired_optics_build --reach-lens --build PATH_TO_ESBUILD_0_25_12`. The source hashes and output are checked on every stage. A CSS or JavaScript change requires refreshing the signed relay attachment as above. A clean checkout needs no compiler for the web stage.
+
 Run these from the project root. The first three commands read existing recordings. The controller replay runs on the host. If the matching host executable is absent, first build with `python -m runtime.shipping_loaded_turn` using a C++17 compiler.
 
 ```sh
@@ -39,16 +41,22 @@ node operator_ui/check_rack_carrier_relay.mjs python
 node operator_ui/check_reach_balance.mjs python --check
 ```
 
-The last test reassembles the [registered estimates](../results/web-sweep/reach-balance/analysis.json), exercises 480 combinations, checks clocks, packets and wheel heights in 6,600 samples and rejects missing or altered files. To keep a new report, replace `--check` with a fresh output path. With the stage above served at the origin root, inspect real UI transitions in Chrome and WebKit.
+The last test reassembles the [registered estimates](../results/web-sweep/reach-balance/paired/analysis.json), exercises 480 combinations, checks clocks, packets and wheel heights in 6,600 samples and rejects missing or altered files. It also compares the estimates and controls to the [earlier version](../results/web-sweep/reach-balance/analysis.json) and verifies the new browser reports. To keep a new report, replace `--check` with a fresh output path. With the stage above served at the origin root, inspect real UI transitions in Chrome and WebKit.
 
 ```sh
 node operator_ui/check_reach_lens.mjs chromium http://127.0.0.1:8215/ build/relay/balance-desktop 1440x900
 node operator_ui/check_reach_lens.mjs chromium http://127.0.0.1:8215/ build/relay/balance-wide 1366x768
 node operator_ui/check_reach_lens.mjs webkit http://127.0.0.1:8215/ build/relay/balance-touch 390x844
 node operator_ui/check_reach_lens.mjs webkit http://127.0.0.1:8215/ build/relay/balance-small 320x568
+node operator_ui/check_reach_lens.mjs webkit http://127.0.0.1:8215/ build/relay/balance-rotated 844x390
+python -m scripts.verify_pages_site --dist build/relay/site --serve-local --receipt build/relay/manifest-check.json
+node operator_ui/check_reach_delivery.mjs http://127.0.0.1:8215/ build/relay/desktop.json chromium 1440x900 build/relay/manifest-check.json
+node operator_ui/check_reach_delivery.mjs http://127.0.0.1:8215/ build/relay/touch.json webkit 390x844 build/relay/manifest-check.json
 ```
 
-The [workstation visits](../results/web-sweep/reach-balance/local/) check all 13 recorded bodies at ten instants per viewport, the empty forks after seating, the operator hold and a deliberately damaged response on loopback. Phone widths use desktop emulation. A browser with WebGL, Web Crypto and gzip decompression on HTTPS or loopback is required for these views. The new module loads on entry to the relay. The recordings load when selected.
+The [new workstation visits](../results/web-sweep/reach-balance/paired/) add eight paired inspections per viewport to the ten single-view checks from the [earlier edition](../results/web-sweep/reach-balance/local/). Each side checks 13 recorded bodies, the chart and camera. The test also checks the empty forks after seating, the operator hold and damaged or late responses on loopback. Phone widths use desktop emulation. Use WebGL, Web Crypto and gzip decompression on HTTPS or loopback. The inspection loads on entry to the relay. The recordings load when selected.
+
+For a hosted delivery check, pass the production URL and the fresh JSON receipt from `scripts.verify_pages_site` for that exact URL. Omitting the last argument checks the original release. Before reproducing the original optical capture, build the source bundle in a separate worktree at `895a71cf04a74cfe2abe9130fb2faf4662129b61` with `python -m operator_ui.rack_carrier_edition --out build/reach/original`. Keep its files together. The paired lens changes the signed browser package, so the new preview cannot stand in for the original capture inputs.
 
 ### How to read the margin
 
@@ -57,6 +65,59 @@ The [specification reader](../operator_ui/reach_balance.py) verifies the donor t
 For level, centered, rigid motion with total mass `M` and forward braking force magnitude `F`, equilibrium requires floor support at `p = x + F z / (M g)`. The front margin is `0.340 m − p`. A nonpositive value leaves no rear support reserve in this approximation. At full pickup and travel strokes of 2.825 m and 0.455 m the 100 kg example has a combined height of 1.074585 m and 0.553185 m respectively. The 200 N slider is a stress case at the model limit. During [actual planned withdrawal](../results/web-sweep/reach-balance/local/delivery.json) the truck starts in reverse at 0.11 m/s² and caps speed at 0.055 m/s. The 11 N estimate leaves 210.2 mm forward at departure and 445.7 mm aft at the stop. The order gate also checks model, force and speed limits.
 
 This screen omits roll, slip, flexibility and cargo shift. The [recorded donor pick](../results/endurance-v2/shipping-pallet-matrix/F-N2-L3-B5/) had all four wheel bits set at 369 of 369 withdrawal samples with 70 ms contact memory. A bit can remain set briefly after separation. The separate pad tests measure clearance from the wheel collision sphere to the floor and inspect actual poses. Their 12 kg result cannot establish ratings for the 30 different browser masses, the stacked handoff or hardware. [Inspect the runs](DEMO.md#can-a-tall-truck-tip)
+
+### Open the offline wheel loads
+
+Open `LoadWise-Wheel-Loads.html` in a recent desktop browser. This optional file is independent of the public map. It contains the existing truck mesh, Three.js license, recorded transforms, control samples and tire reactions for all 30 straight pick trials. Use **Evidence → Show source shapes** to compare the rendered truck with its simple model geometry. A floor, walls, lights, rack details and printed markings are visual context only. The receiver is a stationary stand. [Walkthrough](DEMO.md#what-did-the-tires-actually-carry)
+
+To rebuild from the full checkout, start with unused output paths and Python 3. The export reads original Gazebo contact packets, SDF inertial offsets, traces, poses, actuation and QNX receipts. It needs no GPU or guest. The browser uses WebGL to display the 3D view.
+
+```sh
+python -m scripts.check_reach_projection
+python -m scripts.check_reach_reactions
+python -m scripts.draw_reach_reactions
+python -m unittest scripts.test_check_reach_balance_release
+python -m operator_ui.export_reach_forces --build --cache build/wheels/a --out build/wheels/LoadWise-Wheel-Loads.html
+python -m operator_ui.export_reach_forces --build --cache build/wheels/b --check build/wheels/LoadWise-Wheel-Loads.html
+node operator_ui/check_reach_forces.mjs chromium build/wheels/LoadWise-Wheel-Loads.html build/wheels/desktop 1440x900 all
+node operator_ui/check_reach_forces.mjs webkit build/wheels/LoadWise-Wheel-Loads.html build/wheels/phone 390x844 all
+```
+
+The recorded output was 26,628,973 bytes (SHA-256 `e827521bf813dcb457bb9afa9008b79166fb0fc3d2bf40d31e5a91458b47d576`). Rebuilding twice on this workstation reproduced the exact file. A different gzip implementation can change compressed bytes. The [desktop](../results/web-sweep/reach-balance/forces/desktop/check.json) and [WebKit](../results/web-sweep/reach-balance/forces/phone/check.json) checks each visited every bay, compared the 13 link transforms and reply at 156 selected instants and rejected a corrupted in-memory copy. The chart must return pixel-for-pixel after a one-sample step and reversal. The [320 px](../results/web-sweep/reach-balance/forces/narrow/check.json) and [1,024 px](../results/web-sweep/reach-balance/forces/tablet/check.json) visits used the four-bay `sample` option. All touch visits used desktop emulation.
+
+The [projection](../scripts/check_reach_projection.py) rotates each link's local center of mass into its recorded world pose, mass-weights all 13 centers, then measures the signed distance to each edge between consecutive wheel centers. A positive projection only describes the gravity line. The [force audit](../scripts/check_reach_reactions.py) uses the separate wheel-floor wrenches. It checks equal and opposite force pairs and sums rear left and right only at the same solver nanosecond with both front readings present. The lowest sum can differ from the sum of independent minima.
+
+Use the inclusive first and last control instants of `RETRACT`, `TRAVEL_HEIGHT` and `CARRY` for each address. The archived sensor stream kept the first packet per collider-pair set per 10 ms. It can omit extrema between samples. The reported 53,010 sets exclude the 0.5 ms host repeat. The longer inspector shows lift and set-down as well. Ten tier-one `LIFT` packets (one per bay at 13.063 s) lack rear readings. Gaps have no inferred force. The 70 ms contact flags are a separate signal.
+
+For F-N2-L3-B5, trial `matrix-pick-6b9d0d6f8e5bd174` held a 2.825 m mast target and reached 0.160 m/s in reverse. Its 737 pull-out readings span 29.10–36.46 s. The two rear readings at 29.15 s were each 89.964 N. The mean total vertical reaction over this interval was 980.542 N. For reference, 100 kg at the specified gravity gives 980.665 N, and the last parked second unloaded averaged 823.759 N for the 84 kg truck. The [finer host repeat](../results/endurance-v2/shipping-pallet-matrix/host-fine-F-N2-L3-B5/) is `matrix-pick-6f98f9897d4069b5`. The interactive relay uses a slower 0.055 m/s withdrawal and a separate clock. Do not attach these force values to that motion.
+
+### Compare the six measured stops
+
+The paired replay is an optional local companion. The [public map](https://loadwiserover.com/?relay=F-N2-L3-B5&view=brake) keeps its existing lightweight, one-truck inspection. The companion shows the original 13-body poses and exact tire forces side by side. It uses the same detailed truck from the pallet-rack inspection. **Source shapes** displays each link's archived collisions. The test room and lights give visual context only.
+
+Run from the repository root with a fresh cache and output folders.
+
+```sh
+python -m gazebo_bridge.check_shipping_loaded_turn --check
+python -m operator_ui.export_reach_stop --build --cache build/brakes/data --out build/brakes/Open-Lift-Review.html
+python -m operator_ui.export_reach_stop --cache build/brakes/data --check build/brakes/Open-Lift-Review.html
+node operator_ui/check_reach_stop.mjs chromium build/brakes/Open-Lift-Review.html build/brakes/data build/brakes/desktop 1440x900
+node operator_ui/check_reach_stop.mjs webkit build/brakes/Open-Lift-Review.html build/brakes/data build/brakes/phone 390x844
+python -m scripts.check_reach_stop
+python -m unittest scripts.test_check_reach_stop
+```
+
+The [saved build](../results/web-sweep/reach-balance/stop/desktop.json) was 6,984,254 bytes. To check a copy of that exact file, add `--copy PATH` to `scripts.check_reach_stop`. A different gzip implementation can change compressed bytes. All six cases are inside the HTML. For the optional links, put the wheel-load viewer and the private short films beside the file. The map link needs internet.
+
+The two vehicles have independent clocks. Each plotted range runs from its own first turn approval through 1.50 s after its own stop request. The raised native run also has 611 preceding control samples in **See the QNX hold**. The [case index](../results/web-sweep/reach-balance/stop/cases.json) preserves all six trial IDs and records each observation 0.28 s after brake request. Gaps use wheel center height minus collision radius and floor level. Only retained wrenches with exactly the same solver nanosecond as a displayed sample appear. A dash denotes missing data. Negative gaps show numerical overlap.
+
+Each [desktop](../results/web-sweep/reach-balance/stop/desktop.json), [phone](../results/web-sweep/reach-balance/stop/phone.json), [narrow](../results/web-sweep/reach-balance/stop/narrow.json) and [tablet](../results/web-sweep/reach-balance/stop/tablet.json) check compares 2,267 source poses and 61 pairs of rendered observations. The WebKit visits used desktop emulation. The browser check also corrupts one compressed payload in memory and expects a refusal. [Walkthrough](DEMO.md#compare-two-stops-together)
+
+### Verify the published balance views
+
+Run `python -m scripts.check_reach_balance_release` with the [publication receipts](../results/endurance-review/factory-square/online/README.md#reach-truck-balance) present. It reads the archived poses, native commands, seven browser visits and one running relay without connecting to a controller. It also hashes the photographs referenced by the desktop and touch reports. The [earlier relay](#verify-the-published-handoff) retains its own manifest.
+
+To capture a fresh visit, substitute the current origin with a trailing slash in the `check_reach_lens.mjs` commands above and use **new** output directories. The published visits omit the local-only corrupt-response check. Use the separate `check_rack_carrier_running.mjs` test below to measure the pause and release at 1×. Photographs are browser captures, including WebKit at 390 × 844.
 
 ## Verify the published handoff
 

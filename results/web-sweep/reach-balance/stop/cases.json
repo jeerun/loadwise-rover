@@ -1,0 +1,266 @@
+{
+  "schema": "loadwise-brake-window/1",
+  "plan": "6ade167a014ea199ad90cc8f68087d1b6a2c8c6d1306c6ab55b4985b0b409390",
+  "report": "6cd3173aff4ac214985f0f96d4fca96485624b65cbd7c2852f8d1e3c99769fc5",
+  "slot": "F-N2-L3-B5",
+  "runs": {
+    "direct-high": {
+      "sha": "3244f35c67f1f03ef98c31db660f7c5ca9b77a2732a39d1f27e9d77d8f343e02",
+      "key": "direct-high",
+      "run": "loaded-turn-83de9dc5f08ab020",
+      "trial": "ac8d730283d76e1c49d0d08f9127c1595a37aeabb0cfded6441f1c1b14010eb8",
+      "first": 75,
+      "stop": 275,
+      "last": 350,
+      "displayed": 276,
+      "max_rl_mm": 2.3060024859797856,
+      "peak_seq": 289,
+      "above_2mm": [
+        289,
+        290
+      ],
+      "max_abs_roll_deg": 0.21767011271140527,
+      "marker_s": 5.78,
+      "marker_seq": 289,
+      "marker_gaps_mm": [
+        1.3136033414843928,
+        -0.006028957704212745,
+        2.3060024859797856,
+        0.98637018679118
+      ],
+      "marker_forces_n": [
+        null,
+        944.1119264927227,
+        null,
+        null
+      ],
+      "marker_speed_mps": 0.3403015558959211,
+      "matched_by_wheel": [
+        241,
+        237,
+        238,
+        231
+      ],
+      "all_four": 201,
+      "outcome": {
+        "corner_exercised": true,
+        "stopped": true,
+        "overturned": false,
+        "sustained_wheel_lift": false
+      }
+    },
+    "direct-low": {
+      "sha": "af108970bbca26ebed8443304108f2a30fa2ade6f984cb3127157fbe601e8d3c",
+      "key": "direct-low",
+      "run": "loaded-turn-f6c610f51eb282d2",
+      "trial": "dc1a78bf1e57807d995bced215480b79d297ac230cb2836097d38bcdeb5476f8",
+      "first": 75,
+      "stop": 275,
+      "last": 350,
+      "displayed": 276,
+      "max_rl_mm": 0.031217025852209312,
+      "peak_seq": 277,
+      "above_2mm": [],
+      "max_abs_roll_deg": 0.010302627366606745,
+      "marker_s": 5.78,
+      "marker_seq": 289,
+      "marker_gaps_mm": [
+        -0.00013188894572302434,
+        -0.0008424044032756539,
+        0.00010209879432176994,
+        -0.0006084166632308596
+      ],
+      "marker_forces_n": [
+        491.3996107647063,
+        239.51963256454346,
+        null,
+        249.41581510668237
+      ],
+      "marker_speed_mps": 0.3102701445026258,
+      "matched_by_wheel": [
+        275,
+        275,
+        252,
+        274
+      ],
+      "all_four": 251,
+      "outcome": {
+        "corner_exercised": true,
+        "stopped": true,
+        "overturned": false,
+        "sustained_wheel_lift": false
+      }
+    },
+    "direct-high-fine": {
+      "sha": "2af33a87e90fa6001d969ec7ac13d6a8240d4380ddad3890d5e548bbec19d97d",
+      "key": "direct-high-fine",
+      "run": "loaded-turn-4b0dee5d92a878bf",
+      "trial": "23697d3c3649461d0b40e5ddf58bc57b47b011e96a27b5c4a4b5483813e9cd1a",
+      "first": 75,
+      "stop": 275,
+      "last": 350,
+      "displayed": 276,
+      "max_rl_mm": 2.1029326584195704,
+      "peak_seq": 289,
+      "above_2mm": [
+        289,
+        290
+      ],
+      "max_abs_roll_deg": 0.21983564446093717,
+      "marker_s": 5.78,
+      "marker_seq": 289,
+      "marker_gaps_mm": [
+        1.1183949323356202,
+        -2.9471629137134414e-05,
+        2.1029326584195704,
+        0.9845082544548134
+      ],
+      "marker_forces_n": [
+        null,
+        944.3260021507712,
+        null,
+        null
+      ],
+      "marker_speed_mps": 0.34145366441332625,
+      "matched_by_wheel": [
+        241,
+        236,
+        240,
+        228
+      ],
+      "all_four": 201,
+      "outcome": {
+        "corner_exercised": true,
+        "stopped": true,
+        "overturned": false,
+        "sustained_wheel_lift": false
+      }
+    },
+    "direct-low-fine": {
+      "sha": "4dd8ca062b2112d28de18452d6f6824bdf0d8568288a93948f74c5bca9c31413",
+      "key": "direct-low-fine",
+      "run": "loaded-turn-1eaba52b88696668",
+      "trial": "80bc3661ae8e838358b3a27a01d8fcb9fda2d52e14dfe9b21f43476ec3df52e7",
+      "first": 75,
+      "stop": 275,
+      "last": 350,
+      "displayed": 276,
+      "max_rl_mm": 0.019435289507763187,
+      "peak_seq": 277,
+      "above_2mm": [],
+      "max_abs_roll_deg": 0.010695267775965628,
+      "marker_s": 5.78,
+      "marker_seq": 289,
+      "marker_gaps_mm": [
+        -5.264734315169051e-06,
+        -7.393528039800756e-06,
+        -1.0626252655576707e-07,
+        -2.2350562511874728e-06
+      ],
+      "marker_forces_n": [
+        418.8969944571508,
+        410.00153719378534,
+        81.10460583705469,
+        70.719228526726
+      ],
+      "marker_speed_mps": 0.28388853443597456,
+      "matched_by_wheel": [
+        275,
+        275,
+        265,
+        273
+      ],
+      "all_four": 263,
+      "outcome": {
+        "corner_exercised": true,
+        "stopped": true,
+        "overturned": false,
+        "sustained_wheel_lift": false
+      }
+    },
+    "native-high": {
+      "sha": "d5c5ae56f044f51f7528d0cd3683e97cabb5b9edcee1fb112ea9ff1bc71f57cd",
+      "key": "native-high",
+      "run": "loaded-turn-a2db6f00b5d64ac9",
+      "trial": "8ce99ab6f22333c58fd12ff3ca5d45197b288a1590dea5749ebcf9bbb15df266",
+      "first": 686,
+      "stop": 886,
+      "last": 961,
+      "displayed": 887,
+      "max_rl_mm": 0.0312145843875955,
+      "peak_seq": 888,
+      "above_2mm": [],
+      "max_abs_roll_deg": 0.010303660843367613,
+      "marker_s": 18.0,
+      "marker_seq": 900,
+      "marker_gaps_mm": [
+        -0.00012197320854723248,
+        -0.0008393027645242634,
+        0.00011212216226297311,
+        -0.0006052073937140579
+      ],
+      "marker_forces_n": [
+        491.39753379939293,
+        239.52634568855476,
+        null,
+        249.41201189230182
+      ],
+      "marker_speed_mps": 0.3102704861892574,
+      "matched_by_wheel": [
+        275,
+        275,
+        252,
+        274
+      ],
+      "all_four": 251,
+      "outcome": {
+        "corner_exercised": true,
+        "stopped": true,
+        "overturned": false,
+        "sustained_wheel_lift": false
+      }
+    },
+    "native-low": {
+      "sha": "079fae43a5e20679b72fc02af244f2f59f48f22f7132ebde073a77695c0ce5df",
+      "key": "native-low",
+      "run": "loaded-turn-80015291ad5eb3ab",
+      "trial": "c7c151b507713617611f82c72a4e91f1b57a797544b380dca4321db3a6d2f8e0",
+      "first": 75,
+      "stop": 275,
+      "last": 350,
+      "displayed": 276,
+      "max_rl_mm": 0.031217025852126046,
+      "peak_seq": 277,
+      "above_2mm": [],
+      "max_abs_roll_deg": 0.010302627366669434,
+      "marker_s": 5.78,
+      "marker_seq": 289,
+      "marker_gaps_mm": [
+        -0.00013188894557036868,
+        -0.0008424044031229982,
+        0.0001020987944744256,
+        -0.000608416663078204
+      ],
+      "marker_forces_n": [
+        491.3996107646526,
+        239.51963256462676,
+        null,
+        249.41581510667726
+      ],
+      "marker_speed_mps": 0.3102701445026378,
+      "matched_by_wheel": [
+        275,
+        275,
+        252,
+        274
+      ],
+      "all_four": 251,
+      "outcome": {
+        "corner_exercised": true,
+        "stopped": true,
+        "overturned": false,
+        "sustained_wheel_lift": false
+      }
+    }
+  }
+}

@@ -19,6 +19,10 @@ ENV_SOURCES = tuple("operator_ui/static/" + file for file in (
     "fleet_factory_architecture.js", "fleet_floor_atlas.js", "fleet_environment.js"))
 SITE = "sim/factory_square.json"
 BUNDLES = {
+    "reach-lens": (tuple("operator_ui/static/rack_carrier_" + name + ".js"
+                         for name in ("balance", "recording", "bench", "lens")),
+                   "operator_ui/static/reach-lens.min.js", "inline:relay-balance",
+                   ROOT / "operator_ui/static/reach-lens-build.json", "loadwise-reach-lens-build/1"),
     "factory-equipment": (("operator_ui/static/fleet_factory_finish.js",),
                           "operator_ui/static/factory-equipment.min.js", "submission/factory-equipment.js",
                           ROOT / "operator_ui/static/factory-equipment-build.json", "loadwise-factory-equipment/1"),
@@ -136,7 +140,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--factory-equipment", dest="bundle", action="store_const", const="factory-equipment")
-    for name in ("header-ident", "map-style", "operator-style", "fleet-dispatch", "dock-surfaces",
+    for name in ("header-ident", "map-style", "operator-style", "fleet-dispatch", "dock-surfaces", "reach-lens",
                  "workspace", "workspace-style", "pickup-scene", "fleet-launcher", "shift-results", "shift-style"):
         group.add_argument("--" + name, dest="bundle", action="store_const", const=name)
     group.add_argument("--operator-brake", dest="bundle", action="store_const", const="operator-brake")

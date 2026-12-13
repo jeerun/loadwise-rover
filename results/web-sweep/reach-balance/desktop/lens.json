@@ -1,0 +1,232 @@
+{
+  "schema": "loadwise-reach-lens/1",
+  "root": "https://loadwiserover.com/",
+  "engine": "chromium",
+  "version": "158.0.8127.108",
+  "width": 1440,
+  "height": 900,
+  "touch": false,
+  "scope": "Browser simulation with fixed delivery clock. Three independent Gazebo recordings. Viewport emulation only.",
+  "started_utc": "2026-12-13T17:45:01.324Z",
+  "images": {
+    "balance": {
+      "sha256": "02ccffef79b85078a740444f62a4804e0bd7c1f00c40a6f7774160a6881c4be4",
+      "colours": 130
+    },
+    "ballast": {
+      "sha256": "f9f592affa4201f1831dc91b7ed57a5c75beeab97be2ea34fcbc15fb8a25735d",
+      "colours": 135
+    },
+    "braking": {
+      "sha256": "784fffd65e684110993fe146bdc7fc2c1ad1b336a59c1ce95b0e006380e94919",
+      "colours": 127
+    },
+    "lowered": {
+      "sha256": "4038f4172decbe611fb2eecd0b7463959772aab54d630325df109c414169eebf",
+      "colours": 111
+    },
+    "raised": {
+      "sha256": "c3918c3b4c59a2c93431e90594998187db1d96ad76467cfa7d1b300f755ec677",
+      "colours": 116
+    },
+    "matched": {
+      "sha256": "ef84e58e9d797fbbdc80a4e165ed1997a7c02a2187a31f109461f7960ed231be",
+      "colours": 135
+    },
+    "hold": {
+      "sha256": "d082dba263ebffa9192c16a28dbae031b17ca412904e7cc93984f92f8a2226d2",
+      "colours": 129
+    },
+    "grant": {
+      "sha256": "62fbd284280d5f400718e1e962712300671ecf4392e59497500dc91874709f93",
+      "colours": 139
+    },
+    "extract": {
+      "sha256": "df35a203ab980c199c56dc897fc75003cc782e4ca8d27f7b4019e56bf37b28fe",
+      "colours": 232
+    },
+    "seated": {
+      "sha256": "526125b4a479b86cd32cd2ef3216633e2fbaf0450ef77e4772b115825dda0c2d",
+      "colours": 227
+    },
+    "empty": {
+      "sha256": "f693af66106fe93251b91412e543d0e9e59ea396d44e05e159f113038a4bbd22",
+      "colours": 107
+    }
+  },
+  "poses": [
+    {
+      "key": "direct-high",
+      "run": "loaded-turn-83de9dc5f08ab020",
+      "seq": 289,
+      "time": 5.78,
+      "links": 13,
+      "gaps": [
+        1.314,
+        -0.006,
+        2.306,
+        0.986
+      ],
+      "packet": "#289 HOST_STOP"
+    },
+    {
+      "key": "direct-low",
+      "run": "loaded-turn-f6c610f51eb282d2",
+      "seq": 289,
+      "time": 5.78,
+      "links": 13,
+      "gaps": [
+        0,
+        -0.001,
+        0,
+        -0.001
+      ],
+      "packet": "#289 HOST_STOP"
+    },
+    {
+      "key": "direct-low",
+      "run": "loaded-turn-f6c610f51eb282d2",
+      "seq": 277,
+      "time": 5.54,
+      "links": 13,
+      "gaps": [
+        0.022,
+        -0.004,
+        0.031,
+        0.005
+      ],
+      "packet": "#277 HOST_STOP"
+    },
+    {
+      "key": "direct-high",
+      "run": "loaded-turn-83de9dc5f08ab020",
+      "seq": 277,
+      "time": 5.54,
+      "links": 13,
+      "gaps": [
+        0,
+        0.812,
+        -0.001,
+        0.811
+      ],
+      "packet": "#277 HOST_STOP"
+    },
+    {
+      "key": "direct-high",
+      "run": "loaded-turn-83de9dc5f08ab020",
+      "seq": 290,
+      "time": 5.8,
+      "links": 13,
+      "gaps": [
+        1.568,
+        -0.005,
+        2.278,
+        0.705
+      ],
+      "packet": "#290 HOST_STOP"
+    },
+    {
+      "key": "native-high",
+      "run": "loaded-turn-a2db6f00b5d64ac9",
+      "seq": 75,
+      "time": 1.5,
+      "links": 13,
+      "gaps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "packet": "LWLT1 C loaded-turn-a2db6f00b5d64ac9 75 SET_TRAVEL_HEIGHT 0 0 0.45500000000000002"
+    },
+    {
+      "key": "native-high",
+      "run": "loaded-turn-a2db6f00b5d64ac9",
+      "seq": 686,
+      "time": 13.72,
+      "links": 13,
+      "gaps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "packet": "LWLT1 C loaded-turn-a2db6f00b5d64ac9 686 ADMIT 0.65000000000000002 0.66666666666666663 0.45500000000000002"
+    },
+    {
+      "key": "direct-high",
+      "run": "loaded-turn-83de9dc5f08ab020",
+      "seq": 289,
+      "time": 5.78,
+      "links": 13,
+      "gaps": [
+        1.314,
+        -0.006,
+        2.306,
+        0.986
+      ],
+      "packet": "#289 HOST_STOP"
+    },
+    {
+      "key": "direct-high",
+      "run": "loaded-turn-83de9dc5f08ab020",
+      "seq": 289,
+      "time": 5.78,
+      "links": 13,
+      "gaps": [
+        1.314,
+        -0.006,
+        2.306,
+        0.986
+      ],
+      "packet": "#289 HOST_STOP"
+    }
+  ],
+  "events": [
+    {
+      "phase": "extract",
+      "seconds": 72.99600000000008,
+      "owner": "F-RT",
+      "loaded": true,
+      "stroke": 2.825
+    },
+    {
+      "phase": "release",
+      "seconds": 148.20000000000002,
+      "owner": "PT1",
+      "loaded": false,
+      "stroke": 0.28927192050847145
+    },
+    {
+      "phase": "check",
+      "seconds": 175.66728383620023,
+      "owner": "PT1",
+      "loaded": false,
+      "stroke": 0.254
+    }
+  ],
+  "errors": [],
+  "manifest": "ed1ac93e71d59c1ca25fef5ac8f4452a2d0365b6dd76e5ab7ebf0eb09160dc9d",
+  "bundle_sha256": "c9018401dfccf22ee897230dd8d4705853d5cf082caaff00ebb7ce34ddc984f5",
+  "archives": [
+    "direct-high/poses.json.gz",
+    "direct-high/trace.csv",
+    "direct-low/poses.json.gz",
+    "direct-low/trace.csv",
+    "native-high/poses.json.gz",
+    "native-high/trace.csv",
+    "native-high/wire.json.gz"
+  ],
+  "withdrawal": {
+    "model": "shipping-f-all-stock-pallet-reach-v1",
+    "scope": "Level straight withdrawal, rigid estimate",
+    "speed_cap_mps": 0.055,
+    "acceleration_mps2": 0.11,
+    "drive_estimate_n": 11,
+    "loaded_kg": 100,
+    "cg_height_m": 1.0745849999999206,
+    "front_margin_at_start_m": 0.21018151078604905,
+    "rear_margin_at_stop_m": 0.44571151078604926
+  },
+  "pass": true
+}

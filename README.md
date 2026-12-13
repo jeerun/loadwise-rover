@@ -12,7 +12,7 @@ Dispatch four loads and a Scout from one screen. Stop Forklift 01 after it clear
 
 **[Move one box with two vehicles](https://loadwiserover.com/?relay=F-N2-L3-B5)** · Pick a high bay, watch the reach truck load the carrier and decide when to release it for West. Track the same box across the factory and save its delivery record. [Try the handoff](docs/DEMO.md#handoff-from-a-high-bay) · [Verify the browser model](docs/TEAM_ONBOARDING.md#check-the-rack-to-carrier-relay)
 
-**[Can the little truck tip?](https://loadwiserover.com/?relay=F-N2-L3-B5&view=balance)** Try removing the rear ballast in the model. Then [watch the rear tire](https://loadwiserover.com/?relay=F-N2-L3-B5&view=brake) as a raised load comes to a stop in a recorded Gazebo turn. The truck stayed upright. [Inspect the separate QNX decision](https://loadwiserover.com/?relay=F-N2-L3-B5&view=qnx) that withheld the turn until the load was low.
+**[Can the little truck tip?](https://loadwiserover.com/?relay=F-N2-L3-B5&view=compare)** Choose **Rear tires** and play the two recorded stops at 0.1×. With the same 16 kg on the forks, the rear left tire cleared the floor by up to 2.306 mm raised and 0.031 mm lowered. Both runs ended upright. [Remove the ballast in the model](https://loadwiserover.com/?relay=F-N2-L3-B5&view=balance) or [inspect the separate QNX run](https://loadwiserover.com/?relay=F-N2-L3-B5&view=qnx) that withheld travel until the load was low.
 
 ## Run the fleet from one map
 

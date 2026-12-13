@@ -1,0 +1,448 @@
+{
+  "schema": "loadwise-reach-lens/1",
+  "root": "http://127.0.0.1:49137/",
+  "engine": "webkit",
+  "version": "26.5",
+  "width": 320,
+  "height": 568,
+  "touch": true,
+  "scope": "Browser simulation with fixed delivery clock. Three independent Gazebo recordings. Viewport emulation only.",
+  "started_utc": "2026-12-13T20:53:41.438Z",
+  "images": {
+    "balance": {
+      "sha256": "6172846463bf25821d483643576a506dc4a74f587feee777200ffef98fb5887a",
+      "colours": 202
+    },
+    "ballast": {
+      "sha256": "14adbb1c24631399b273776994ec77a67f9ca39bc2821a6ded2ac126b454072a",
+      "colours": 217
+    },
+    "braking": {
+      "sha256": "6d8bb713809a7413bacfb3601fb8fa93d06b2f1714bb6c44c0bbb29009626d08",
+      "colours": 200
+    },
+    "lowered": {
+      "sha256": "f5077c9bd41e6508d014d7be4202740a3ba47962628b10e5a36c4723f16199e7",
+      "colours": 177
+    },
+    "raised": {
+      "sha256": "01515c4aea36626e73d3d2cfa5909275e813ade65152b8f394cb810979307e2a",
+      "colours": 176
+    },
+    "matched": {
+      "sha256": "f76b1289cbf1626a9d8840933e9a1263213072e99650322fa3650469be88eed4",
+      "colours": 190
+    },
+    "paired": {
+      "sha256": "60897ef6009299dcd6712a4b5bca03eacc76bf65345ab5ea38d783f25b20ca98",
+      "colours": 160
+    },
+    "tires": {
+      "sha256": "467ca006ad05fca034ba9babf60f85b5a264fd47c422b08ead4c48b8eb84f082",
+      "colours": 159
+    },
+    "paired-side": {
+      "sha256": "e84e33bb9c617cd4c1114c16c3b4150314252dc8941e69894f3bcfe7ea77ce8f",
+      "colours": 142
+    },
+    "hold": {
+      "sha256": "f594b805c4c66d10032fab701db6eebaeb09dc52194f89d6f22d3e508c74d666",
+      "colours": 180
+    },
+    "grant": {
+      "sha256": "ad8a9bffe223257c8344ccc54766b8263a47065334d70a0524fab61ca00ff148",
+      "colours": 183
+    },
+    "extract": {
+      "sha256": "52b86ee53aec03fb9f0dca376c910f05a55591f7702edf1c61490470fe02de3e",
+      "colours": 263
+    },
+    "seated": {
+      "sha256": "10dcebcf84d038ce61c602859da566e90ccd7ee0b99295bf75d452c7be3bf23c",
+      "colours": 249
+    },
+    "empty": {
+      "sha256": "08cdb9f2683747a6af81fb9ce9b11551bf8632596ed34fdfb693720b88c42ea1",
+      "colours": 155
+    }
+  },
+  "poses": [
+    {
+      "key": "direct-high",
+      "run": "loaded-turn-83de9dc5f08ab020",
+      "seq": 289,
+      "time": 5.78,
+      "links": 13,
+      "gaps": [
+        1.314,
+        -0.006,
+        2.306,
+        0.986
+      ],
+      "packet": "#289 HOST_STOP"
+    },
+    {
+      "key": "direct-low",
+      "run": "loaded-turn-f6c610f51eb282d2",
+      "seq": 289,
+      "time": 5.78,
+      "links": 13,
+      "gaps": [
+        0,
+        -0.001,
+        0,
+        -0.001
+      ],
+      "packet": "#289 HOST_STOP"
+    },
+    {
+      "key": "direct-low",
+      "run": "loaded-turn-f6c610f51eb282d2",
+      "seq": 277,
+      "time": 5.54,
+      "links": 13,
+      "gaps": [
+        0.022,
+        -0.004,
+        0.031,
+        0.005
+      ],
+      "packet": "#277 HOST_STOP"
+    },
+    {
+      "key": "direct-high",
+      "run": "loaded-turn-83de9dc5f08ab020",
+      "seq": 277,
+      "time": 5.54,
+      "links": 13,
+      "gaps": [
+        0,
+        0.812,
+        -0.001,
+        0.811
+      ],
+      "packet": "#277 HOST_STOP"
+    },
+    {
+      "key": "direct-high",
+      "run": "loaded-turn-83de9dc5f08ab020",
+      "seq": 290,
+      "time": 5.8,
+      "links": 13,
+      "gaps": [
+        1.568,
+        -0.005,
+        2.278,
+        0.705
+      ],
+      "packet": "#290 HOST_STOP"
+    },
+    {
+      "key": "native-high",
+      "run": "loaded-turn-a2db6f00b5d64ac9",
+      "seq": 75,
+      "time": 1.5,
+      "links": 13,
+      "gaps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "packet": "LWLT1 C loaded-turn-a2db6f00b5d64ac9 75 SET_TRAVEL_HEIGHT 0 0 0.45500000000000002"
+    },
+    {
+      "key": "native-high",
+      "run": "loaded-turn-a2db6f00b5d64ac9",
+      "seq": 686,
+      "time": 13.72,
+      "links": 13,
+      "gaps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "packet": "LWLT1 C loaded-turn-a2db6f00b5d64ac9 686 ADMIT 0.65000000000000002 0.66666666666666663 0.45500000000000002"
+    },
+    {
+      "key": "direct-high",
+      "run": "loaded-turn-83de9dc5f08ab020",
+      "seq": 289,
+      "time": 5.78,
+      "links": 13,
+      "gaps": [
+        1.314,
+        -0.006,
+        2.306,
+        0.986
+      ],
+      "packet": "#289 HOST_STOP"
+    },
+    {
+      "key": "native-high",
+      "run": "loaded-turn-a2db6f00b5d64ac9",
+      "seq": 75,
+      "time": 1.5,
+      "links": 13,
+      "gaps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "packet": "LWLT1 C loaded-turn-a2db6f00b5d64ac9 75 SET_TRAVEL_HEIGHT 0 0 0.45500000000000002"
+    },
+    {
+      "key": "direct-high",
+      "run": "loaded-turn-83de9dc5f08ab020",
+      "seq": 289,
+      "time": 5.78,
+      "links": 13,
+      "gaps": [
+        1.314,
+        -0.006,
+        2.306,
+        0.986
+      ],
+      "packet": "#289 HOST_STOP"
+    }
+  ],
+  "pairs": [
+    {
+      "seq": 289,
+      "time": 5.78,
+      "states": [
+        {
+          "id": "loaded-turn-83de9dc5f08ab020",
+          "links": 13,
+          "gap_mm": 2.306,
+          "speed_mps": 0.34,
+          "stroke_m": 2.831
+        },
+        {
+          "id": "loaded-turn-f6c610f51eb282d2",
+          "links": 13,
+          "gap_mm": 0,
+          "speed_mps": 0.31,
+          "stroke_m": 0.455
+        }
+      ],
+      "points": 276,
+      "insets": 0,
+      "zoom": false
+    },
+    {
+      "seq": 289,
+      "time": 5.78,
+      "states": [
+        {
+          "id": "loaded-turn-83de9dc5f08ab020",
+          "links": 13,
+          "gap_mm": 2.306,
+          "speed_mps": 0.34,
+          "stroke_m": 2.831
+        },
+        {
+          "id": "loaded-turn-f6c610f51eb282d2",
+          "links": 13,
+          "gap_mm": 0,
+          "speed_mps": 0.31,
+          "stroke_m": 0.455
+        }
+      ],
+      "points": 276,
+      "insets": 2,
+      "zoom": true
+    },
+    {
+      "seq": 275,
+      "time": 5.5,
+      "states": [
+        {
+          "id": "loaded-turn-83de9dc5f08ab020",
+          "links": 13,
+          "gap_mm": 0,
+          "speed_mps": 0.65,
+          "stroke_m": 2.832
+        },
+        {
+          "id": "loaded-turn-f6c610f51eb282d2",
+          "links": 13,
+          "gap_mm": 0,
+          "speed_mps": 0.65,
+          "stroke_m": 0.455
+        }
+      ],
+      "points": 276,
+      "insets": 2,
+      "zoom": true
+    },
+    {
+      "seq": 277,
+      "time": 5.54,
+      "states": [
+        {
+          "id": "loaded-turn-83de9dc5f08ab020",
+          "links": 13,
+          "gap_mm": -0.001,
+          "speed_mps": 0.62,
+          "stroke_m": 2.831
+        },
+        {
+          "id": "loaded-turn-f6c610f51eb282d2",
+          "links": 13,
+          "gap_mm": 0.031,
+          "speed_mps": 0.59,
+          "stroke_m": 0.455
+        }
+      ],
+      "points": 276,
+      "insets": 2,
+      "zoom": true
+    },
+    {
+      "seq": 289,
+      "time": 5.78,
+      "states": [
+        {
+          "id": "loaded-turn-83de9dc5f08ab020",
+          "links": 13,
+          "gap_mm": 2.306,
+          "speed_mps": 0.34,
+          "stroke_m": 2.831
+        },
+        {
+          "id": "loaded-turn-f6c610f51eb282d2",
+          "links": 13,
+          "gap_mm": 0,
+          "speed_mps": 0.31,
+          "stroke_m": 0.455
+        }
+      ],
+      "points": 276,
+      "insets": 2,
+      "zoom": true
+    },
+    {
+      "seq": 289,
+      "time": 5.78,
+      "states": [
+        {
+          "id": "loaded-turn-83de9dc5f08ab020",
+          "links": 13,
+          "gap_mm": 2.306,
+          "speed_mps": 0.34,
+          "stroke_m": 2.831
+        },
+        {
+          "id": "loaded-turn-f6c610f51eb282d2",
+          "links": 13,
+          "gap_mm": 0,
+          "speed_mps": 0.31,
+          "stroke_m": 0.455
+        }
+      ],
+      "points": 276,
+      "insets": 0,
+      "zoom": false
+    },
+    {
+      "seq": 289,
+      "time": 5.78,
+      "states": [
+        {
+          "id": "loaded-turn-83de9dc5f08ab020",
+          "links": 13,
+          "gap_mm": 2.306,
+          "speed_mps": 0.34,
+          "stroke_m": 2.831
+        },
+        {
+          "id": "loaded-turn-f6c610f51eb282d2",
+          "links": 13,
+          "gap_mm": 0,
+          "speed_mps": 0.31,
+          "stroke_m": 0.455
+        }
+      ],
+      "points": 276,
+      "insets": 0,
+      "zoom": false
+    },
+    {
+      "seq": 289,
+      "time": 5.78,
+      "states": [
+        {
+          "id": "loaded-turn-83de9dc5f08ab020",
+          "links": 13,
+          "gap_mm": 2.306,
+          "speed_mps": 0.34,
+          "stroke_m": 2.831
+        },
+        {
+          "id": "loaded-turn-f6c610f51eb282d2",
+          "links": 13,
+          "gap_mm": 0,
+          "speed_mps": 0.31,
+          "stroke_m": 0.455
+        }
+      ],
+      "points": 276,
+      "insets": 0,
+      "zoom": false
+    }
+  ],
+  "events": [
+    {
+      "phase": "extract",
+      "seconds": 72.99600000000008,
+      "owner": "F-RT",
+      "loaded": true,
+      "stroke": 2.825
+    },
+    {
+      "phase": "release",
+      "seconds": 148.20000000000002,
+      "owner": "PT1",
+      "loaded": false,
+      "stroke": 0.28927192050847145
+    },
+    {
+      "phase": "check",
+      "seconds": 175.66728383620023,
+      "owner": "PT1",
+      "loaded": false,
+      "stroke": 0.254
+    }
+  ],
+  "errors": [],
+  "manifest": "6357b28601dea2d969cab5cc8fe3014845ccafc9e55b6993e47d578b0cba006a",
+  "bundle_sha256": "9203fca84478d67f6c2e51acaffc9ffe3b6316af7639dca5c9d7b86403c01cdc",
+  "play_to_peak": true,
+  "archives": [
+    "direct-high/poses.json.gz",
+    "direct-high/trace.csv",
+    "direct-low/poses.json.gz",
+    "direct-low/trace.csv",
+    "native-high/poses.json.gz",
+    "native-high/trace.csv",
+    "native-high/wire.json.gz"
+  ],
+  "withdrawal": {
+    "model": "shipping-f-all-stock-pallet-reach-v1",
+    "scope": "Level straight withdrawal, rigid estimate",
+    "speed_cap_mps": 0.055,
+    "acceleration_mps2": 0.11,
+    "drive_estimate_n": 11,
+    "loaded_kg": 100,
+    "cg_height_m": 1.0745849999999206,
+    "front_margin_at_start_m": 0.21018151078604905,
+    "rear_margin_at_stop_m": 0.44571151078604926
+  },
+  "corrupt_archive_rejected": true,
+  "corrupt_pair_rejected": true,
+  "stale_pair_cancelled": true,
+  "pass": true
+}

@@ -1,0 +1,22 @@
+{
+  "schema": "loadwise-reach-lens-build/1",
+  "compiler": "esbuild 0.25.12",
+  "flags": [
+    "--minify",
+    "--target=es2020",
+    "--charset=utf8",
+    "--legal-comments=none"
+  ],
+  "sources": {
+    "operator_ui/static/rack_carrier_balance.js": "1004938bf60a5e329b0cdf52e29b8cbb40bafd82eb84e292cca105c91bfdbbdb",
+    "operator_ui/static/rack_carrier_recording.js": "fb3e3ebc3f93bfd0c67e1112e031ffb4baf43d9044a146b2665da44bde30deb3",
+    "operator_ui/static/rack_carrier_bench.js": "52fc798bd6f83b0ec22d1e77416a13aaaa6bb0508427ab26397e2c413e03b203",
+    "operator_ui/static/rack_carrier_lens.js": "0316078bfe59e9f262861c81dd56956b230e09525fb7285bc9b4c6fc3e0b2e2d"
+  },
+  "output": {
+    "path": "operator_ui/static/reach-lens.min.js",
+    "public_path": "inline:relay-balance",
+    "bytes": 41057,
+    "sha256": "7b81a0c1b08b8b37a54c69689130680710a9e737fd7fa2478000eceb669c7f57"
+  }
+}

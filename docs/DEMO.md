@@ -29,6 +29,14 @@ Start on a clear floor. Choose **Rack to carrier** on the map or [start at the t
 
 ### Can a tall truck tip?
 
+[Open both recorded stops on the map](https://loadwiserover.com/?relay=F-N2-L3-B5&view=compare) or use **Rack to carrier → Balance → Compare two recorded stops**. Select **Rear tires**, then press **▶ 0.1×**. The white line marks the gap between the collision profile and floor. The equal-scale close-ups follow the measured wheel positions. In the raised run the gap reaches 2.306 mm at 5.78 s. The lowered run reads 0.000 mm at that same instant. Its own 0.031 mm peak occurred earlier at 5.54 s. Both stopped upright.
+
+**Jump to brake request** moves both to 5.50 s. Each arrow-key step on the slider advances or rewinds 20 ms. On a phone the slow-play button stays above the vehicle. **Whole trucks** restores both vehicles. **QNX** opens the separate native trial at its first request. The direct comparison itself uses two host-controlled runs. [Measurements and controls](../results/web-sweep/reach-balance/paired/)
+
+For the 59.33 s English walkthrough use **Watch film** in the offline paired viewer or open `LoadWise-Could-It-Tip.mp4`. Its [frames, caption sources and decoded QR](../results/web-sweep/reach-balance/film/) cover the fixed rails, rear ballast, a momentary wheel gap and the recorded QNX hold. The film leads back to the [interactive brake test](https://loadwiserover.com/?relay=F-N2-L3-B5&view=brake). Use the direct link when only the web is available.
+
+For a quick visual reference, inspect the actual [balance controls](../results/web-sweep/reach-balance/desktop/balance.jpg), [rear wheel clearance](../results/web-sweep/reach-balance/desktop/raised.jpg) and [permission to turn](../results/web-sweep/reach-balance/desktop/hold.jpg). The [touch layout](../results/web-sweep/reach-balance/phone/raised.jpg) was captured in WebKit at phone width.
+
 Select **Balance** before starting a delivery or during pickup. The job freezes at its current position. **As paused** shows what the forks hold at that instant. Once the box is on PT1 the forks can still be inside the pallet without carrying its weight. **Return to relay** respects a manual pause.
 
 1. [Try the upper bay](https://loadwiserover.com/?relay=F-N2-L3-B5&view=balance). Compare **Pickup** and **Travel** with zero braking. The loaded center of gravity moves down by 521 mm. Its distance behind the front axle stays the same.
@@ -37,6 +45,27 @@ Select **Balance** before starting a delivery or during pickup. The job freezes 
 4. [Open QNX](https://loadwiserover.com/?relay=F-N2-L3-B5&view=qnx). At 1.50 s the controller withheld travel with the carriage raised. Select **First grant**. At 13.72 s it allowed 0.65 m/s. Measured speed was still near zero when permission arrived.
 
 All three turns were separate tests on an open pad with the same 12 kg carton. Choosing a different carton changes the estimate only. The browser handoff and the recorded tests have independent clocks. [Sources and limits](TEAM_ONBOARDING.md#verify-reach-truck-balance)
+
+### Compare two stops together
+
+The optional desktop file `Open-Lift-Review.html` opens on a [side-by-side view](../results/web-sweep/reach-balance/stop/compare.jpg) of two independent trials. Both have an 84 kg truck, including its 48 kg ballast, a 12 kg carton and a 4 kg pallet. The two 3.14 m mast rails stay in place. The carriage, small pallet and carton change height.
+
+1. Choose **Wheel view → Play stop**. The thin circle identifies the selected tire. The section underneath uses the collision sphere and the measured wheel center, with the same scale on both axes. The visible tread, lighting and shadows are decoration.
+2. Click **Peak gap** with rear left selected. At 5.78 s, the [high run](../results/web-sweep/reach-balance/stop/wheel.jpg) still had 0.34 m/s measured speed after a stop request at 5.50 s. The rear-left tire cleared the pad by 2.306 mm. Front right was the only wheel with a retained force at that instant. A blank reading is not zero. Check the other tires by selecting their rows, or open **All tires** on a narrow screen.
+3. Try **Host · 0.5 ms**. The peak was 2.103 mm. Both raised runs exceeded the 2 mm reference at only two consecutive 20 ms samples. Neither met the 100 ms criterion for sustained lift. Both stopped upright.
+4. Choose **QNX · 1 ms → See the QNX hold**. Review [the first grant](../results/web-sweep/reach-balance/stop/admit.jpg). QNX withheld motion for 12.22 s in the raised-start trial. Both turned with low forks. On [the shared slider](../results/web-sweep/reach-balance/stop/qnx.jpg) the same brake offset corresponds to different trial times. The labels show both.
+
+The paired tests used a level pad. Do not infer a permitted height on a slope or a hardware load rating. [Reproduce this replay](TEAM_ONBOARDING.md#compare-the-six-measured-stops)
+
+### What did the tires actually carry?
+
+[Compare the three tiers](../results/web-sweep/reach-balance/rear-reaction.svg) before moving to the open-pad turn. During straight pull-out the observed minimum rear force was about 247 N at the bottom tier and 179–180 N at the top. Each of these 30 recorded picks used the **same** 12 kg carton and 4 kg pallet. The map's variable inventory belongs to the browser estimate.
+
+For questions about an individual wheel, open the [optional offline inspection](TEAM_ONBOARDING.md#open-the-offline-wheel-loads). In **Choose bay**, try N2, tier 3, bay 5. Select **Pull-out minimum → Wheels**. The minimum occurred at 29.15 s. The chart marks it in orange. The truck and **Original command** show the preceding control sample at 29.14 s. Step forward once to see 29.16 s. **Play pick** on a freshly opened bay starts with the tines inside the pallet.
+
+[High lift](../results/web-sweep/reach-balance/forces/desktop/pickup.jpg) · [Wheel camera and original reply](../results/web-sweep/reach-balance/forces/desktop/minimum.jpg) · [All 30 bays](../results/web-sweep/reach-balance/forces/phone/bays.jpg)
+
+The reach truck hands the pallet to a fixed stand in these recordings. Use the [map relay](#handoff-from-a-high-bay) for the separate interactive PT1 handoff.
 
 ## Five-minute presenter script
 

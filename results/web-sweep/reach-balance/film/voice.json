@@ -1,0 +1,174 @@
+{
+  "model": "Kokoro-82M v1.0 / af_heart",
+  "license": "Apache-2.0",
+  "sample_rate": 24000,
+  "source": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-multi-lang-v1_0.tar.bz2",
+  "synthesis": "Offline English narration. Speech only.",
+  "speaker_id": 3,
+  "cues": {
+    "intro": {
+      "speed": 0.82,
+      "seconds": 5.468708,
+      "lines": [
+        {
+          "from": 0.0,
+          "to": 1.608042,
+          "text": "Could this truck tip over?"
+        },
+        {
+          "from": 2.008042,
+          "to": 5.468708,
+          "text": "There are sixteen kilos on the forks, three tiers up."
+        }
+      ],
+      "sha256": "9ccdf3bc37c5117d8cee7a17f6b9d004555108d5dc60d5e839627f420d7ace62"
+    },
+    "mass": {
+      "speed": 0.84,
+      "seconds": 4.879792,
+      "lines": [
+        {
+          "from": 0.0,
+          "to": 4.879792,
+          "text": "Forty eight kilos of ballast keep the center of gravity behind the front axle."
+        }
+      ],
+      "sha256": "fc96e5c5d17036b0fcbb243ecd5fff619562c6cecf04c357e343da17c0f0d492"
+    },
+    "missing": {
+      "speed": 0.87,
+      "seconds": 2.781167,
+      "lines": [
+        {
+          "from": 0.0,
+          "to": 2.781167,
+          "text": "Take it out, and the center moves past that axle."
+        }
+      ],
+      "sha256": "62d86317bbe0e15711e943685ae59deab8213457f63a9f47e82465c489d78001"
+    },
+    "match": {
+      "speed": 0.83,
+      "seconds": 3.219792,
+      "lines": [
+        {
+          "from": 0.0,
+          "to": 3.219792,
+          "text": "Watch the left rear wheel in two simulated stops."
+        }
+      ],
+      "sha256": "4ba6c066ca377c7c20f0baaecbb45cf8a31bee6fed2c294a6e755e642362a380"
+    },
+    "gap": {
+      "speed": 0.86,
+      "seconds": 5.549833,
+      "lines": [
+        {
+          "from": 0.0,
+          "to": 3.802333,
+          "text": "When we brake with the load up, that wheel lifts over two millimeters."
+        },
+        {
+          "from": 4.042333,
+          "to": 5.549833,
+          "text": "The truck stays upright."
+        }
+      ],
+      "sha256": "2b16ac78fee8a5380a7212d3a6a15ee0b55a5c9456ef0bb408f75d8fe1cd6c27"
+    },
+    "qnx": {
+      "speed": 0.84,
+      "seconds": 5.968375,
+      "lines": [
+        {
+          "from": 0.0,
+          "to": 1.455667,
+          "text": "Now watch QNX."
+        },
+        {
+          "from": 1.695667,
+          "to": 5.968375,
+          "text": "It holds the speed command at zero until the load reaches travel height."
+        }
+      ],
+      "sha256": "9cc552d28cc2d40a0a6d8fb4b4fbfc2e9fa5d84c3e4ba0c7d2a22d6650a64510"
+    },
+    "grant": {
+      "speed": 0.86,
+      "seconds": 1.680375,
+      "lines": [
+        {
+          "from": 0.0,
+          "to": 1.680375,
+          "text": "Then it lets the truck turn."
+        }
+      ],
+      "sha256": "a55a3d7faa7876a6eaaabb30160fb3f3460fd830bb85ff9ff8c605256e6bd270"
+    },
+    "lower": {
+      "speed": 0.82,
+      "seconds": 3.512417,
+      "lines": [
+        {
+          "from": 0.0,
+          "to": 3.512417,
+          "text": "Back at the rack, the truck lowers the load before it turns."
+        }
+      ],
+      "sha256": "09f2ba5c073719dc5656b8c4ab11c23adb2a84f8262b72b8d45f3bde9af27b81"
+    },
+    "drive": {
+      "speed": 0.82,
+      "seconds": 2.60825,
+      "lines": [
+        {
+          "from": 0.0,
+          "to": 2.60825,
+          "text": "This carton is bound for West receiving."
+        }
+      ],
+      "sha256": "0bf213133613ff03aa465a4a95a91942920e6485fe423ad617b3706ba69de99f"
+    },
+    "relay": {
+      "speed": 0.82,
+      "seconds": 3.903167,
+      "lines": [
+        {
+          "from": 0.0,
+          "to": 1.9865,
+          "text": "The reach truck stays at Shipping."
+        },
+        {
+          "from": 2.2265,
+          "to": 3.903167,
+          "text": "The carrier takes it from here."
+        }
+      ],
+      "sha256": "30de455eea16fb98418262efe486f44da0b1c04ae3701ccb44bfd163dac26343"
+    },
+    "clear": {
+      "speed": 0.84,
+      "seconds": 3.656292,
+      "lines": [
+        {
+          "from": 0.0,
+          "to": 3.656292,
+          "text": "The carrier waits for the forks to clear, and for your go ahead."
+        }
+      ],
+      "sha256": "fa35e5b1ed252aeea18a00977e693d67bc24b2b4271abce8ed9c21298c716804"
+    },
+    "call": {
+      "speed": 0.83,
+      "seconds": 2.237792,
+      "lines": [
+        {
+          "from": 0.0,
+          "to": 2.237792,
+          "text": "Try it yourself, on the factory map."
+        }
+      ],
+      "sha256": "95e867cfd7e4e4f17801881c5ed227fee63b9ab31d9da99735dd40973e7b4793"
+    }
+  }
+}

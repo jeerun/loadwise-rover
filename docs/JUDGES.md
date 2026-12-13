@@ -1,6 +1,8 @@
 # Judge’s guide · Robotics & Medical
 
-LoadWise is a factory controller for QNX 8.0. One page, the factory control room, puts the whole floor on one screen: five vehicles, the rack, the conveyor, the freight rail and the shipping door. Every route it plays is a recorded decision of a native QNX 8.0 process. Vehicle motion and scheduling run in your browser. The physical outcomes come from recorded Gazebo/DART or host-model trials. [Open the control room offline](../submission/Fleet-Orders.html) · [Open the QNX proof](../submission/QNX-Coverage.html) · [Replay the registered QNX shift](../submission/Factory-Control.html#incident)
+LoadWise puts five vehicles, the rack, the conveyor, the freight line and the shipping door on one map. The five-robot shift uses route decisions recorded on QNX 8.0. The browser schedules jobs and animates movement. The separate rack-to-carrier relay runs entirely in the browser. Physical results come from the named Gazebo/DART or host-model trials. [Open the control room offline](../submission/Fleet-Orders.html) · [Open the QNX proof](../submission/QNX-Coverage.html) · [Replay the registered QNX shift](../submission/Factory-Control.html#incident)
+
+**[Why lower before a turn?](https://loadwiserover.com/?relay=F-N2-L3-B5&view=compare)** Select **Rear tires** and press **▶ 0.1×**. The raised load produced a brief gap under the rear left tire. Both host-controlled tests stopped upright. Now choose **QNX** and then **First grant** to compare the native controller's reply before and after lowering in a third recording.
 
 ## Dispatch five robots
 
