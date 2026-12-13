@@ -1,5 +1,30 @@
 # Join the LoadWise Rover team
 
+## Check the rack-to-carrier relay
+
+Run from the repository root with the normal judge-site environment, Node 22+, Playwright and its browsers. Serve the stage at the origin root so the new map resources load on demand. Use the first terminal for the build and server.
+
+```sh
+node operator_ui/check_rack_carrier_relay.mjs python
+python -m scripts.stage_judge_site --out build/relay/site
+python -m scripts.stage_judge_site --out build/relay/site --check
+python -m scripts.verify_pages_site --dist build/relay/site
+python -m http.server 8215 --bind 127.0.0.1 --directory build/relay/site
+```
+
+Use a second terminal for the operator checks. Set `CHROME_PATH` to a local Chrome executable when needed. Each check writes screenshots, a browser receipt and the exported job log. The smaller run emulates a phone viewport.
+
+```sh
+node operator_ui/check_rack_carrier_desk.mjs chromium http://127.0.0.1:8215/ build/relay/computer 1440x900
+node operator_ui/check_rack_carrier_desk.mjs webkit http://127.0.0.1:8215/ build/relay/touch 390x844
+```
+
+- **Mechanics** owns the registered Shipping F rack, F-RT geometry and PT1 route. `operator_ui/rack_carrier_edition.py` reads the original tine dimensions, steering stops and turn samples. Leave the archived world and filmed HTML intact.
+- **Controls** owns the separate [loaded-turn trials](../results/endurance-v2/shipping-loaded-turn/). The QNX panel reads the native-high request, reply and speed from each selected sequence. The direct job is browser kinematics.
+- **Simulation** owns `operator_ui/static/rack_carrier_relay.js`, inventory reservations and road sampling. All 30 starting bays share the same custody checks. The empty stand area is cleared for this job. Box and small pallet are assumed secured and centered on the transport pallet. The modeled end margin is only 5 mm on each side. There is no contact, tie-down or tipping test of this stack.
+- **UI** owns the matching `rack_carrier_*` views, moving links and labels. The map, chart and close camera consume the same samples. Keep the two views synchronized when paused or when returning to the fleet.
+- **Integration** owns the staged transforms and checked transport streams. Regenerate affected streams with `python -m scripts.stage_judge_site --register-shared-pages --out build/relay/registered` when an input changes. Review changes under `operator_ui/static/shared_pages` before committing. Rebuild without registration and check the delivered stage.
+
 ## Check a whole shift
 
 Use **Try all 5 robots → Send 5 orders → Expand map** on the staged or hosted map. **Try two forklifts** selects just the first pair. The unmodified offline archive predates the shortcuts.

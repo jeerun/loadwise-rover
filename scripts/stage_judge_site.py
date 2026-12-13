@@ -477,7 +477,20 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
             forklift_drive_hash, forklift_drive_bytes = register_forklift_drive(files, orders_app, orders_page, register_transport=register_shared_pages)
             # Count precisely the optional stop/resume edits present in the signed patch.
             # Each serialized pair adds one comma to the nonempty list of driving edits.
-            registered = dict(decoded_edits(json.loads(files[EDITS])))
+            packet = json.loads(files[EDITS])
+            registered = dict(decoded_edits(packet))
+            # Keep the existing drive budget intact. Charge the new compressed
+            # member separately and verify every lazy resource against its pin.
+            relay_member = len(packet["relay_gzip"]) + len(',"relay_gzip":""')
+            need(0 < relay_member <= 8 * 1024, "Oversized shelf relay map bindings")
+            forklift_drive_bytes -= relay_member
+            from operator_ui.rack_carrier_edition import RELAY, OPTICS, CELL
+            for name in (RELAY, OPTICS, CELL):
+                resource = files[name]
+                sri = "sha256-" + base64.b64encode(hashlib.sha256(resource).digest()).decode()
+                need(0 < len(resource) <= 64 * 1024 and any(sri in v for v in registered.values())
+                     and any(f'await script("{Path(name).name}")' in v for v in registered.values()),
+                     "Missing or oversized on-demand rack asset " + name)
             # Only the enhanced map installs the signed dispatch button. Loading
             # its language model, scheduler adapter and form requires a click.
             hook = files["submission/fleet-dispatch-hooks.json"]
@@ -683,6 +696,14 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
         files.update(optics_assets)
         scan_text(optics_assets["results/endurance-review/factory-square/onboard-optics/optics.json"])
     check_links(files)
+    shared_pages = {}
+    if turn_evidence and "submission/Freight-Loading.html" in files:
+        # Charge the actual Loading transport (wrapper, loader and full
+        # standalone payload) to the core before calculating either budget.
+        from scripts.judge_shared_pages import STANDALONE, compact_shared_pages, register_files
+        if register_shared_pages:
+            register_files(files, names=STANDALONE)
+        shared_pages.update(compact_shared_pages(files, names=STANDALONE))
     core_bytes=sum(len(v) for k,v in files.items() if k != first_delivery_movie and k not in ground_media and k not in pick_media and k not in forklift_media and k not in pallet_media and k not in turn_evidence)
     if turn_evidence:
         need(sum(map(len, turn_evidence.values())) < 35*1024*1024, "Unexpected evidence payload for nine turn trials")
@@ -694,6 +715,9 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
         orders_bytes = len(files[orders_page]) + order_member_bytes
         need(orders_bytes<=192*1024,"Unexpected public delivery extension size")
         core_bytes-=orders_bytes
+    if "submission/factory-relay.js" in files:
+        # No relay workcell code or textures are requested on the initial map.
+        core_bytes -= sum(len(files[k]) for k in (RELAY, OPTICS, CELL))
     if "submission/factory-freight.js" in files:
         # The operator loads the cell from a button. The native replay is a
         # separate document opened from its evidence link, like the picking film.
@@ -787,12 +811,11 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
     need(core_bytes <= 40*1024*1024, f"Factory core exceeds 40 MiB: {core_bytes:,} bytes")
     ground_bytes = sum(map(len,ground_media.values()))
     need(ground_bytes <= 32*1024*1024, f"Ground media exceeds 32 MiB: {ground_bytes:,} bytes")
-    shared_pages = {}
     if turn_evidence:
         from scripts.judge_shared_pages import compact_shared_pages, register_files
         if register_shared_pages:
             register_files(files)
-        shared_pages = compact_shared_pages(files)
+        shared_pages.update(compact_shared_pages(files))
         if control_page:
             # The self-contained Shift F viewer is fetched only on demand. Pay
             # for every byte from the newly compressed turn study, including

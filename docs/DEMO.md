@@ -16,6 +16,17 @@ Use [loadwiserover.com](https://loadwiserover.com/) for the **One Map** presenta
 
 On the hosted map, send the five orders. Open **Results** from **ETA & QNX** during the run to see which loads are still waiting for unload. Return to the same camera or map and confirm the handoffs. Open **Results** again. The two 33 kg pallets and two 30 kg cases add up to 126 kg only once all four placements finish. The Scout completes a separate visit. Select a row and expand **Host request & QNX reply** to inspect the archived exchange. **Save shift log** keeps the individual orders and browser event times.
 
+## Handoff from a high bay
+
+Start on a clear floor. Choose **Rack to carrier** on the map or [start at the top right of N2](https://loadwiserover.com/?relay=F-N2-L3-B5). The film shows the fleet shift. This is a separate interactive job.
+
+1. Choose **N2**, row **L3**, bay **5**. The 12 kg gear blanks are 2.706 m up. Select **Start relay**. F-RT backs straight out and lowers the load before turning. Look for the mast trace and the empty shelf.
+2. Watch the small pallet settle onto PT1's larger one. F-RT releases the weight, withdraws both forks and clears the lane. PT1 waits for the operator. The two pallets bring the carrier's load to 36 kg.
+3. Press **Send PT1 to West**. Switch between **Whole map** and **Follow box**. F-RT stays in Shipping F. PT1 travels about 51 m, sets the stack on the receiving pad and backs out.
+4. **Save delivery record** before **Confirm receipt**. West can now accept another stack. Pick a different bay to see PT1 come back empty. The session resets on reload.
+
+**Why lower first? · QNX test** opens a separate recorded experiment on an open pad. At 1.50 s the controller withheld travel with the mast high. At 13.72 s it allowed 0.65 m/s. The speed sample at approval still reads zero. The handoff itself uses browser geometry and one browser clock. The operator pause has no preset length.
+
 ## Five-minute presenter script
 
 Present from the factory control room, `submission/Fleet-Orders.html`, opened from disk in Chrome or Edge. Use only the controls below. They are the same controls the [judge's guide](JUDGES.md#five-minute-path) names, and `node operator_ui/check_judge_path.mjs` presses them on a desktop and a phone. Say "recorded" for every QNX decision on screen. The page replays the decisions; it does not contact a guest.

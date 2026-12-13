@@ -1,5 +1,7 @@
 # Next executable work
 
+Before using the [rack-to-carrier job](DEMO.md#handoff-from-a-high-bay) for a physical handling claim, measure pallet registration and retention under braking, including an off-center placement. The nominal centered stack has 5 mm of end clearance. Record contacts, wheel loads, a missed transfer and an inhibited departure under a new run identity. Retain the existing pick and open-pad trials with their own scopes.
+
 Use [loadwiserover.com](https://loadwiserover.com/) for the judging link. The [verified closing QR](../results/web-sweep/one-map/mobile/scan-through.json) encodes that same root URL. Retain [Pages](https://jeerun.github.io/loadwise-rover/) as a backup for earlier cuts. After any new Pages release, [refresh and check the separate domain deployment](TEAM_ONBOARDING.md#publish-the-judge-domain) before distributing links.
 
 The [published five-robot shift](../results/endurance-review/factory-square/online/README.md#five-robot-shift-results) passed the automated browser checks. For a first-time visitor, scan the film QR on a physical phone and try the [whole shift](TEAM_ONBOARDING.md#review-the-five-orders). Can the visitor identify the stopped truck and explain why four loads and five orders are both correct? Capture the device and browser with any usability finding.

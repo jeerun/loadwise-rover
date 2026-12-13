@@ -65,8 +65,9 @@ def map_camera_assets(files):
 def decoded_edits(packet):
     """Read the original plain or current compact driving edition."""
     rows = packet["edits"]
-    if "presentation_gzip" in packet:
-        rows = rows + json.loads(gzip.decompress(base64.b64decode(packet["presentation_gzip"], validate=True)))
+    for key in ("presentation_gzip", "relay_gzip"):
+        if key in packet:
+            rows = rows + json.loads(gzip.decompress(base64.b64decode(packet[key], validate=True)))
     return rows
 
 
@@ -329,8 +330,10 @@ def register(files, application, loader_name, *, register_transport=False):
     html_start = application.decode().split("<html", 1)[1].split(">", 1)[0]
     html_tag = "<html" + html_start + ">"
     edits[html_tag] = html_tag[:-1] + ' data-drive-edition="' + MODEL + '">'
+    from operator_ui import rack_carrier_edition
+    direct = rack_carrier_edition.register(files)
     enhanced = application.decode()
-    for before, after in (*edits.items(), *dispatch_bindings.items()):
+    for before, after in (*edits.items(), *direct.items(), *dispatch_bindings.items()):
         if enhanced.count(before) != 1:
             raise ValueError(f"Forklift drive attachment did not match one location: {before[:90]!r}")
         enhanced = enhanced.replace(before, after, 1)
@@ -343,7 +346,10 @@ def register(files, application, loader_name, *, register_transport=False):
     visual = json.dumps(rows[split:], separators=(",", ":"), ensure_ascii=False).encode()
     encode = register_extension if register_transport else registered_extension
     packed = encode(visual, path=static / "shared_pages" / "Fleet-Drive-presentation.bin")
+    relay = json.dumps(list(direct.items()), separators=(",", ":"), ensure_ascii=False).encode()
+    attached = encode(relay, path=static / "shared_pages" / "Fleet-Rack-relay.bin")
     patch = json.dumps(dict(model=MODEL, base=sha256(application).hexdigest(), result=target,
+                            relay_gzip=base64.b64encode(attached).decode(),
                             edits=rows[:split], presentation_gzip=base64.b64encode(packed).decode()),
                        separators=(",", ":"), ensure_ascii=False).encode()
     files[DRIVE_PUBLIC] = script
@@ -370,9 +376,13 @@ def register(files, application, loader_name, *, register_transport=False):
       if (await digest(hooksBytes) !== "@HOOKS_SHA@") throw Error("Dispatch registration mismatch");
       const edition = JSON.parse(decoder.decode(bytes));
       if (edition.base !== hashes.offlineSha256) throw Error("Drive base mismatch");
-      const member = Uint8Array.from(atob(edition.presentation_gzip), c => c.charCodeAt(0));
-      const data = new Blob([member]).stream().pipeThrough(new DecompressionStream("gzip"));
-      for (const [before, after] of edition.edits.concat(await new Response(data).json(),JSON.parse(decoder.decode(hooksBytes)))) {
+      async function bindings(payload) {
+        const member = Uint8Array.from(atob(payload), c => c.charCodeAt(0));
+        const data = new Blob([member]).stream().pipeThrough(new DecompressionStream("gzip"));
+        return new Response(data).json();
+      }
+      const [visual, relay] = await Promise.all([bindings(edition.presentation_gzip),bindings(edition.relay_gzip)]);
+      for (const [before, after] of edition.edits.concat(visual,relay,JSON.parse(decoder.decode(hooksBytes)))) {
         const at = application.indexOf(before);
         if (at < 0 || at !== application.lastIndexOf(before)) throw Error("Drive attachment mismatch");
         application = application.replace(before, () => after);

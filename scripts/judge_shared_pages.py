@@ -12,6 +12,7 @@ import re
 BASE = "submission/Pallet-Fleet.html"
 PAGES = ("Factory-Square", "Mixed-Floor-3D", "Shipping-F", "Ground-Freight", "Shipping-Forklift",
          "Shipping-Turn-Evidence")
+STANDALONE = ("Freight-Loading",)
 REGISTERED = Path(__file__).resolve().parents[1] / "operator_ui/static/shared_pages"
 SCRIPTS = re.compile(rb"<script\b[^>]*>(.*?)</script\s*>", re.I | re.S)
 LARGE_TOKEN = re.compile(rb"[A-Za-z0-9+/]{2048,}={0,2}")
@@ -111,19 +112,21 @@ RESTORE = """
 """
 
 
-def compact_shared_pages(files):
+def compact_shared_pages(files, *, names=PAGES):
     """Replace secondary stage entries, add gzip streams and return logical application digests."""
     base = files[BASE]
     ranges = base_ranges(base)
     logical = {}
     loader = "\n".join(line.strip() for line in RESTORE.strip().splitlines()).encode()
     pin = "sha256-" + base64.b64encode(hashlib.sha256(loader).digest()).decode()
-    for name in PAGES:
+    for name in names:
         path = "submission/" + name + ".html"
         if path not in files:
             continue
         app = files[path]
-        literal, spans = split(app, ranges)
+        # Loading is a small separate replay. Keep its Three.js inside the
+        # gzip member so opening it directly never fetches the full map.
+        literal, spans = split(app, () if name in STANDALONE else ranges)
         zipped = (REGISTERED / (name + ".bin")).read_bytes()
         if gzip.decompress(zipped) != literal or restore(base, literal, spans) != app:
             raise ValueError(f"Refresh {name} with python -m scripts.judge_shared_pages --register CANONICAL_STAGE")
@@ -142,15 +145,15 @@ def compact_shared_pages(files):
     return logical
 
 
-def register_files(files):
+def register_files(files, *, names=PAGES):
     """Refresh transport streams from the stage's checked, unwrapped apps after an app changes."""
     ranges = base_ranges(files[BASE])
     streams = {}
-    for name in PAGES:
+    for name in names:
         page = files["submission/" + name + ".html"]
         if b"data-offline-sha256=" in page[:512]:
             raise ValueError(f"Registration requires the complete unwrapped {name} page")
-        literal, _ = split(page, ranges)
+        literal, _ = split(page, () if name in STANDALONE else ranges)
         stored = REGISTERED / (name + ".bin")
         if stored.is_file() and gzip.decompress(stored.read_bytes()) == literal:
             continue
@@ -167,5 +170,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--register", type=Path, required=True, metavar="CANONICAL_STAGE")
     stage = parser.parse_args().register
-    paths = [BASE, *("submission/" + name + ".html" for name in PAGES)]
-    register_files({path: (stage / path).read_bytes() for path in paths})
+    paths = [BASE, *("submission/" + name + ".html" for name in PAGES + STANDALONE)]
+    register_files({path: (stage / path).read_bytes() for path in paths}, names=PAGES + STANDALONE)

@@ -34,6 +34,7 @@ if (args[0] === "--port") {
     "Factory-Square":"typeof squareInspection === 'function'",
     "Mixed-Floor-3D":"typeof floorInspection === 'function'",
     "Shipping-F":"typeof shippingDoorInspection === 'function'",
+    "Freight-Loading":"!!document.querySelector('#scrub[type=range]') && !!document.querySelector('#record')",
     "Ground-Freight":"typeof groundFreightInspection === 'function'",
     "Shipping-Forklift":"!!document.querySelector('#desk[data-index]')",
     "Shipping-Turn-Evidence":"document.querySelector('#plot .axisTitle')?.textContent==='Inside pair (N)'"
