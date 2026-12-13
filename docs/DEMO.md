@@ -40,6 +40,17 @@ Select **Balance** before starting a delivery or during pickup. The job freezes 
 
 All three turns were separate tests on an open pad with the same 12 kg carton. Choosing a different carton changes the estimate only. The browser handoff and the recorded tests have independent clocks. [Sources and limits](TEAM_ONBOARDING.md#verify-reach-truck-balance)
 
+### Compare two stops together
+
+The optional desktop file `Open-Lift-Review.html` opens on a [side-by-side view](../results/web-sweep/reach-balance/stop/compare.jpg) of two independent trials. Both have an 84 kg truck, including its 48 kg ballast, a 12 kg carton and a 4 kg pallet. The two 3.14 m mast rails stay in place. The carriage, small pallet and carton change height.
+
+1. Choose **Wheel view → Play stop**. The thin circle identifies the selected tire. The section underneath uses the collision sphere and the measured wheel center, with the same scale on both axes. The visible tread, lighting and shadows are decoration.
+2. Click **Peak gap** with rear left selected. At 5.78 s, the [high run](../results/web-sweep/reach-balance/stop/wheel.jpg) still had 0.34 m/s measured speed after a stop request at 5.50 s. The rear-left tire cleared the pad by 2.306 mm. Front right was the only wheel with a retained force at that instant. A blank reading is not zero. Check the other tires by selecting their rows, or open **All tires** on a narrow screen.
+3. Try **Host · 0.5 ms**. The peak was 2.103 mm. Both raised runs exceeded the 2 mm reference at only two consecutive 20 ms samples. Neither met the 100 ms criterion for sustained lift. Both stopped upright.
+4. Choose **QNX · 1 ms → See the QNX hold**. Review [the first grant](../results/web-sweep/reach-balance/stop/admit.jpg). QNX withheld motion for 12.22 s in the raised-start trial. Both turned with low forks. On [the shared slider](../results/web-sweep/reach-balance/stop/qnx.jpg) the same brake offset corresponds to different trial times. The labels show both.
+
+The paired tests used a level pad. Do not infer a permitted height on a slope or a hardware load rating. [Reproduce this replay](TEAM_ONBOARDING.md#compare-the-six-measured-stops)
+
 ### What did the tires actually carry?
 
 [Compare the three tiers](../results/web-sweep/reach-balance/rear-reaction.svg) before moving to the open-pad turn. During straight pull-out the observed minimum rear force was about 247 N at the bottom tier and 179–180 N at the top. Each of these 30 recorded picks used the **same** 12 kg carton and 4 kg pallet. The map's variable inventory belongs to the browser estimate.

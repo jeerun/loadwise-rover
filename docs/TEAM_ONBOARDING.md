@@ -83,6 +83,28 @@ Use the inclusive first and last control instants of `RETRACT`, `TRAVEL_HEIGHT` 
 
 For F-N2-L3-B5, trial `matrix-pick-6b9d0d6f8e5bd174` held a 2.825 m mast target and reached 0.160 m/s in reverse. Its 737 pull-out readings span 29.10–36.46 s. The two rear readings at 29.15 s were each 89.964 N. The mean total vertical reaction over this interval was 980.542 N. For reference, 100 kg at the specified gravity gives 980.665 N, and the last parked second unloaded averaged 823.759 N for the 84 kg truck. The [finer host repeat](../results/endurance-v2/shipping-pallet-matrix/host-fine-F-N2-L3-B5/) is `matrix-pick-6f98f9897d4069b5`. The interactive relay uses a slower 0.055 m/s withdrawal and a separate clock. Do not attach these force values to that motion.
 
+### Compare the six measured stops
+
+The paired replay is an optional local companion. The [public map](https://loadwiserover.com/?relay=F-N2-L3-B5&view=brake) keeps its existing lightweight, one-truck inspection. The companion shows the original 13-body poses and exact tire forces side by side. It uses the same detailed truck from the pallet-rack inspection. **Source shapes** displays each link's archived collisions. The test room and lights give visual context only.
+
+Run from the repository root with a fresh cache and output folders.
+
+```sh
+python -m gazebo_bridge.check_shipping_loaded_turn --check
+python -m operator_ui.export_reach_stop --build --cache build/brakes/data --out build/brakes/Open-Lift-Review.html
+python -m operator_ui.export_reach_stop --cache build/brakes/data --check build/brakes/Open-Lift-Review.html
+node operator_ui/check_reach_stop.mjs chromium build/brakes/Open-Lift-Review.html build/brakes/data build/brakes/desktop 1440x900
+node operator_ui/check_reach_stop.mjs webkit build/brakes/Open-Lift-Review.html build/brakes/data build/brakes/phone 390x844
+python -m scripts.check_reach_stop
+python -m unittest scripts.test_check_reach_stop
+```
+
+The [saved build](../results/web-sweep/reach-balance/stop/desktop.json) was 6,984,254 bytes. To check a copy of that exact file, add `--copy PATH` to `scripts.check_reach_stop`. A different gzip implementation can change compressed bytes. All six cases are inside the HTML. For the optional links, put the wheel-load viewer and the private short films beside the file. The map link needs internet.
+
+The two vehicles have independent clocks. Each plotted range runs from its own first turn approval through 1.50 s after its own stop request. The raised native run also has 611 preceding control samples in **See the QNX hold**. The [case index](../results/web-sweep/reach-balance/stop/cases.json) preserves all six trial IDs and records each observation 0.28 s after brake request. Gaps use wheel center height minus collision radius and floor level. Only retained wrenches with exactly the same solver nanosecond as a displayed sample appear. A dash denotes missing data. Negative gaps show numerical overlap.
+
+Each [desktop](../results/web-sweep/reach-balance/stop/desktop.json), [phone](../results/web-sweep/reach-balance/stop/phone.json), [narrow](../results/web-sweep/reach-balance/stop/narrow.json) and [tablet](../results/web-sweep/reach-balance/stop/tablet.json) check compares 2,267 source poses and 61 pairs of rendered observations. The WebKit visits used desktop emulation. The browser check also corrupts one compressed payload in memory and expects a refusal. [Walkthrough](DEMO.md#compare-two-stops-together)
+
 ### Verify the published balance views
 
 Run `python -m scripts.check_reach_balance_release` with the [publication receipts](../results/endurance-review/factory-square/online/README.md#reach-truck-balance) present. It reads the archived poses, native commands, seven browser visits and one running relay without connecting to a controller. It also hashes the photographs referenced by the desktop and touch reports. The [earlier relay](#verify-the-published-handoff) retains its own manifest.

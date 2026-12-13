@@ -1,5 +1,7 @@
 # Next executable work
 
+For the high-bay question, open the [paired viewer](DEMO.md#compare-two-stops-together). Compare the two host timesteps and the native turn admission before discussing the next experiment. Check a physical phone separately. The saved touch layouts are browser emulations.
+
 The [straight pickup audit](DEMO.md#what-did-the-tires-actually-carry) covers the recorded 16 kg load through carry to a stand. In the next authorized physical study, measure the departure turn and transfer onto PT1 with the actual receiver geometry. Keep all tire reactions at each solver step, especially around the early lift and travel transitions. The tier-one archives contain one partial set per bay at 13.063 s. Capture that transient again before drawing any conclusion from a missing wrench. Reproduce the observed brief [open-pad wheel clearance](DEMO.md#can-a-tall-truck-tip) at both step sizes before varying the load. Separate sustained lift, slip and rollover.
 
 Try [the published relay](https://loadwiserover.com/?relay=F-N2-L3-B5) on a physical phone. Ask a first-time operator to identify which vehicle owns the box during withdrawal, release PT1, confirm receipt and pick a different box. The [recorded visits](TEAM_ONBOARDING.md#verify-the-published-handoff) cover desktop browser engines and emulated touch.

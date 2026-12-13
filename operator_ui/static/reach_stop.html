@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src 'self' file: data:; base-uri 'none'; form-action 'none'">
+<title>LoadWise Rover · Brake comparison</title>
+<style>@@CSS@@</style>
+</head>
+<body>
+<header>
+ <a class="brand" href="https://loadwiserover.com/" target="_blank" rel="noopener">
+  <svg width="35" viewBox="0 0 48 28" aria-hidden="true"><path fill="currentColor" d="M8 0h40l-8 28H0Z"/><path stroke="#101819" stroke-width="3" d="m12 22 8-16m0 16 8-16m0 16 8-16"/></svg>
+  <span>LoadWise <b>Rover</b></span>
+ </a>
+ <nav aria-label="Review">
+  <button id="watch" aria-haspopup="dialog"><span aria-hidden="true">▶</span> Watch film</button>
+  <a class="pickup" href="LoadWise-Wheel-Loads.html">Rack pickup</a>
+  <a href="https://loadwiserover.com/?relay=F-N2-L3-B5&amp;view=brake" target="_blank" rel="noopener">Factory map ↗</a>
+ </nav>
+</header>
+<main id="app" aria-busy="true">
+ <div id="title">
+  <div><div class="eyebrow">F-RT / Recorded Gazebo tests</div>
+   <h1>Could it tip?</h1></div>
+  <div id="cases" role="group" aria-label="Test pairs">
+   <button data-set="0" aria-pressed="true">Host · 1 ms</button>
+   <button data-set="1" aria-pressed="false">Host · 0.5 ms</button>
+   <button data-set="2" aria-pressed="false">QNX · 1 ms</button>
+  </div>
+  <button id="info" aria-haspopup="dialog">Evidence</button>
+ </div>
+ <div id="setup">
+  <span id="note">Checking the six recorded tests…</span>
+  <button id="hold" hidden aria-haspopup="dialog">See the QNX hold ↗</button>
+ </div>
+ <div id="toolbar">
+   <span>Truck <b>84 kg</b> <i></i> Box <b>12 kg</b> <i></i> Pallet <b>4 kg</b></span>
+   <div role="group" aria-label="Camera controls">
+    <button id="allTires" aria-expanded="false">All tires</button>
+    <button id="tires" aria-pressed="false">Wheel view</button>
+    <button id="simple" aria-pressed="false">Source shapes</button>
+    <button id="reset" title="Reset linked cameras">Reset</button>
+   </div>
+ </div>
+ <section id="comparison" aria-label="Two recorded turn tests">
+  <canvas id="world" aria-label="Linked 3D playback of the two trials"></canvas>
+  <div id="noweb" hidden>3D needs WebGL 2. The recorded readings and tire profiles remain available.</div>
+ </section>
+ <template id="trial">
+  <article>
+   <div class="head">
+    <h2 data-id="name"></h2>
+    <span class="time">Trial <b data-id="time"></b></span>
+   </div>
+   <div class="scene" aria-label="Drag to rotate both cameras">
+    <div class="kinetics">
+     <strong data-id="mast"></strong><span>Fork stroke</span>
+     <strong data-id="speed"></strong><span>Speed</span>
+    </div>
+    <div class="phase"><span data-id="mode"></span> <b data-id="phase"></b></div>
+    <span class="drag">Drag to orbit</span>
+   </div>
+   <div class="data">
+    <div class="profile">
+     <span class="caption" data-id="label"></span>
+     <strong class="gap" data-id="gap"></strong>
+     <canvas data-id="profile" aria-label="Measured spherical tire profile and floor"></canvas>
+    </div>
+    <div class="readout">
+     <div class="th"><span>Tire</span><span>Gap <small>mm</small></span><span>Load <small>N</small></span></div>
+     <div data-id="tires" role="group" aria-label="Inspect a tire"></div>
+    </div>
+   </div>
+  </article>
+ </template>
+ <section class="review" aria-label="Brake timeline">
+  <div class="plotHead">
+   <div><b id="metric">Rear left</b> gap <span>· mm</span></div>
+   <div class="legend"><span id="pk-high"></span><span id="pk-low"></span></div>
+   <output id="offset" for="seek"></output>
+  </div>
+  <div id="graph">
+   <canvas id="plot" aria-hidden="true"></canvas>
+   <input id="seek" type="range" aria-label="Time from the brake request, 20 millisecond steps" min="-200" max="75" value="14" step="1">
+  </div>
+  <div id="buttons">
+   <button id="play" disabled>Play stop</button>
+   <button id="turn">Full turn</button>
+   <button id="minus" aria-label="Previous sample">‹</button>
+   <button id="plus" aria-label="Next sample">›</button>
+   <button id="brake">Brake request</button>
+   <button id="peak">Peak gap</button>
+   <select id="rate" aria-label="Replay speed">
+    <option value=".1" selected>0.1×</option><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1">1×</option>
+   </select>
+  </div>
+ </section>
+ <footer>
+  <span>A dash means no retained force reading at this instant. A negative gap shows numerical overlap.</span>
+  <span>Series aligned at the stop request · 50 Hz</span>
+ </footer>
+</main>
+<dialog id="detail" aria-labelledby="heading">
+ <div class="top"><h2 id="heading">Trial evidence</h2><button id="close" autofocus>Close ×</button></div>
+ <div id="body"></div>
+</dialog>
+<template id="movie">
+ <video controls playsinline preload="none" aria-label="Could it tip? English short" src="LoadWise-Could-It-Tip.mp4">
+   <track kind="subtitles" srclang="en" label="English" src="data:text/vtt;base64,@@CAPTIONS@@">
+ </video>
+ <p>English narration and subtitles · 59 seconds. The rack transfer uses browser motion rendered in Isaac Sim. The stops are separate recorded Gazebo tests.</p>
+ <div class="links"><a href="LoadWise-Could-It-Tip.mp4">Open 1080p</a><a href="LoadWise-Could-It-Tip-4K.mp4">Open 4K</a><a href="LoadWise-Rack-to-Carrier-4K.mp4">Clean 4K transfer</a></div>
+</template>
+<div id="error" role="alert" hidden></div>
+<noscript>Enable JavaScript to inspect these recorded trials.</noscript>
+<script id="book" type="application/json">@@INDEX@@</script>
+@@DATA@@
+<!-- @@LICENSE@@ -->
+<script>@@THREE@@</script>
+<script>@@STAGE@@</script>
+<script>@@APP@@</script>
+<script>@@TRUCK@@</script>
+</body>
+</html>
