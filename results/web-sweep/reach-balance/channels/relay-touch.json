@@ -1,0 +1,117 @@
+{
+  "schema": "loadwise-pt1-orbit-visit/1",
+  "url": "http://127.0.0.1:49332/?relay=F-N2-L3-B5",
+  "source": "11e007771374f9014e744afc3dc8f7fab862eb9fffea2fadc893fa5f22bb36e0",
+  "scope": "Controlled browser clock. World draw transforms. No solver or live controller.",
+  "manifest": "c7e8230828badbef36c3ecab9b543c836350ac1bbd4e79b80dfce937fcf9eae1",
+  "engine": "webkit",
+  "width": 390,
+  "height": 844,
+  "version": "26.5",
+  "held_sim_s": 10,
+  "shutters": 2107,
+  "rigid_links": 25284,
+  "affine_links": 14749,
+  "peak_world_error": 7.771561172376096e-15,
+  "peak_instance_error": 0.000001902918484120164,
+  "commands": [
+    {
+      "clock": 0,
+      "phase": "align",
+      "owner": "F-N2-L3-B5"
+    },
+    {
+      "clock": 32.733333333333334,
+      "phase": "reach",
+      "owner": "F-N2-L3-B5"
+    },
+    {
+      "clock": 45.93333333333334,
+      "phase": "insert",
+      "owner": "F-N2-L3-B5"
+    },
+    {
+      "clock": 65.53333333333333,
+      "phase": "lift",
+      "owner": "F-RT"
+    },
+    {
+      "clock": 66.73333333333333,
+      "phase": "extract",
+      "owner": "F-RT"
+    },
+    {
+      "clock": 85.66666666666667,
+      "phase": "lower",
+      "owner": "F-RT"
+    },
+    {
+      "clock": 97.93333333333334,
+      "phase": "cross",
+      "owner": "F-RT"
+    },
+    {
+      "clock": 127.13333333333334,
+      "phase": "turn",
+      "owner": "F-RT"
+    },
+    {
+      "clock": 139,
+      "phase": "approach",
+      "owner": "F-RT"
+    },
+    {
+      "clock": 146.86666666666667,
+      "phase": "seat",
+      "owner": "F-RT"
+    },
+    {
+      "clock": 148.2,
+      "phase": "release",
+      "owner": "PT1"
+    },
+    {
+      "clock": 148.86666666666667,
+      "phase": "withdraw",
+      "owner": "PT1"
+    },
+    {
+      "clock": 156.06666666666666,
+      "phase": "retire",
+      "owner": "PT1"
+    },
+    {
+      "clock": 175.66728383620023,
+      "phase": "check",
+      "owner": "PT1"
+    },
+    {
+      "clock": 175.8,
+      "phase": "transit",
+      "owner": "PT1"
+    },
+    {
+      "clock": 268.33333333333337,
+      "phase": "dock",
+      "owner": "PT1"
+    },
+    {
+      "clock": 273.5333333333333,
+      "phase": "setdown",
+      "owner": "PT1"
+    },
+    {
+      "clock": 275.66666666666663,
+      "phase": "backout",
+      "owner": "West receiving"
+    },
+    {
+      "clock": 280.6954214612581,
+      "phase": "delivered",
+      "owner": "West receiving"
+    }
+  ],
+  "first_gate_time": 175.66728383620023,
+  "delivery_time": 280.6954214612581,
+  "errors": []
+}

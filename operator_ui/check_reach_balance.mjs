@@ -130,6 +130,26 @@ for(const [key,meta] of Object.entries(historySet.runs)){
 const high=runs["direct-high"], low=runs["direct-low"], qnx=runs["native-high"];
 const match=vm.runInNewContext(recording+"\nmatchedStops");
 assert.equal(match(high,low),low);
+// A rigid assembly moving through the world must have zero apparent slip.
+const local=vm.runInNewContext(recording+"\nrelativeLoad");
+for(const [x,y,z,theta] of [[12,-5,.41,.7],[-.15,9,2.25,-2.8]]){
+  const coords=local([x,y,z,0,0,Math.sin(theta/2),Math.cos(theta/2)],
+    [x+.4*Math.cos(theta)-.02*Math.sin(theta),y+.4*Math.sin(theta)+.02*Math.cos(theta),z+.6]);
+  near(coords[0],.4,1e-10);near(coords[1],.02,1e-10);
+}
+const channels={};
+for(const [key,seq] of [["pallet",278],["box",317],["roll",291]]){
+  const samples=[high,low].map(run=>run.values.slice(run.index(1.5),run.index(7)+1).map(row=>row[key]));
+  const maximum=Math.max(...samples.flat());
+  const format=n=>n.toFixed(3)+(key==="roll"?"°":" mm");
+  assert.equal(75+samples[0].findIndex((v,j)=>Math.max(v,samples[1][j])===maximum),seq);
+  if(key!=="roll") for(const values of samples)assert.equal(values[0],0);
+  channels[key]={peak:seq,maximum:format(maximum),points_per_run:samples[0].length,
+    at_peak:samples.map(v=>format(v[seq-75])),at_change:samples.map(v=>format(v[289-75]))};
+}
+assert.equal(channels.pallet.maximum,"4.540 mm");
+assert.equal(channels.box.maximum,"0.115 mm");
+assert.equal(channels.roll.maximum,"0.218°");
 for(const invalid of [qnx,high,runs["direct-high-fine"],{...low,meta:{...low.meta,id:high.meta.id}},
   {...low,meta:{...low.meta,stop:low.meta.stop+.02}},{...low,values:low.values.slice(1)}]){
   assert.throws(()=>match(high,invalid),/request schedule/);
@@ -183,7 +203,9 @@ for(const [file,change,reason] of [
 if(output==="--check"){
   const evidence="../results/web-sweep/reach-balance/";
   const read=async file=>JSON.parse(await readFile(new URL(evidence+file,import.meta.url)));
-  assert.deepEqual(report,await read("paired/analysis.json"));
+  assert.deepEqual(report,await read("channels/analysis.json"));
+  const previous="9203fca84478d67f6c2e51acaffc9ffe3b6316af7639dca5c9d7b86403c01cdc";
+  assert.deepEqual({...report,bundle_sha256:previous},await read("paired/analysis.json"));
   const original=await read("analysis.json");
   assert.deepEqual({...report,bundle_sha256:original.bundle_sha256},original,"Control records or analytic results changed");
   const test=await read("host-controller.json"),host=await read("host-replay.json");
@@ -201,65 +223,80 @@ if(output==="--check"){
     assert.equal(native.samples,record.samples);
     assert.equal(native.largest_height_difference_m,0);
   }
-  const check=await read("paired/manifest-check.json"),delivery=await read("paired/delivery.json");
-  assert.equal(check.status,"PASS");
-  assert.equal(check.served_manifest_sha256,check.staged_manifest_sha256);
-  assert.equal(delivery.unit_id,donor.id);
-  assert.equal(delivery.owner,"West receiving");
-  assert.equal(delivery.withdrawal.model,report.model);
-  assert.equal(delivery.withdrawal.loaded_kg,top.loaded_kg);
-  near(delivery.withdrawal.front_margin_at_start_m,.210181511);
-  const images={"1440x900":{paired:"two-stops",tires:"rear-tires"},"390x844":{paired:"portrait"},"320x568":{tires:"narrow"}};
-  for(const [engine,dim] of [["chromium","1440x900"],["chromium","1366x768"],["webkit","390x844"],
-                            ["webkit","320x568"],["webkit","844x390"]]){
-    const r=await read("paired/"+dim+".json");
-    assert.ok(r.pass && !r.errors.length && r.corrupt_archive_rejected);
-    assert.equal(r.engine,engine);assert.equal(r.width+"x"+r.height,dim);
-    assert.equal(r.bundle_sha256,config.bundle);assert.equal(r.manifest,check.served_manifest_sha256);
-    assert.deepEqual(r.withdrawal,delivery.withdrawal);
-    assert.deepEqual(r.events.map(v=>v.owner),["F-RT","PT1","PT1"]);
-    assert.deepEqual(r.events.map(v=>v.loaded),[true,false,false]);
-    assert.ok(r.poses.length>=10);
-    assert.ok(r.corrupt_pair_rejected && r.stale_pair_cancelled && r.play_to_peak);
-    assert.deepEqual(r.pairs.map(x=>x.seq),[289,289,275,277,289,289,289,289]);
-    for(const [n,{seq,time,states,insets,zoom,points}] of r.pairs.entries()){
-      assert.equal(points,276);
-      assert.equal(zoom,n>=1&&n<=4);
-      assert.equal(insets,zoom||engine==="chromium"?2:0);
-      assert.equal(states.length,2);
-      for(const [j,trial] of [high,low].entries()){
-        const seen=states[j],row=trial.values[seq-1];
-        assert.equal(time,row.t);
-        assert.equal(seen.id,trial.meta.id);assert.equal(seen.links,13);
-        near(seen.gap_mm,row.gap,.000501);
-        near(seen.speed_mps,row.speed,.00501);
-        near(seen.stroke_m,row.stroke,.000501);
+  await visit("paired",previous);
+  await visit("channels",config.bundle);
+  async function visit(folder,bundle){
+    const current=folder==="channels";
+    const from=path=>read(folder+"/"+path);
+    const check=await from("manifest-check.json"),delivery=await from("delivery.json");
+    assert.equal(check.status,"PASS");
+    assert.equal(check.served_manifest_sha256,check.staged_manifest_sha256);
+    assert.equal(delivery.unit_id,donor.id);
+    assert.equal(delivery.owner,"West receiving");
+    assert.equal(delivery.withdrawal.model,report.model);
+    assert.equal(delivery.withdrawal.loaded_kg,top.loaded_kg);
+    near(delivery.withdrawal.front_margin_at_start_m,.210181511);
+    const images={"1440x900":{paired:"two-stops",tires:"rear-tires"},"390x844":{paired:"portrait"},"320x568":{tires:"narrow"}};
+    if(current){
+      Object.assign(images["1440x900"],{pallet:"pallet",box:"carton",roll:"roll"});
+      images["390x844"].pallet="pallet-phone";
+      images["320x568"].pallet="narrow-pallet";
+      images["844x390"]={roll:"rotated-roll"};
+    }
+    for(const [engine,dim] of [["chromium","1440x900"],["chromium","1366x768"],["webkit","390x844"],
+                              ["webkit","320x568"],["webkit","844x390"]]){
+      const r=await from(dim+".json");
+      assert.ok(r.pass && !r.errors.length && r.corrupt_archive_rejected);
+      assert.equal(r.engine,engine);assert.equal(r.width+"x"+r.height,dim);
+      assert.equal(r.bundle_sha256,bundle);assert.equal(r.manifest,check.served_manifest_sha256);
+      if(current)assert.deepEqual(r.channels,channels);
+      if(current&&["1440x900","390x844"].includes(dim))
+        assert.deepEqual(r.held_channels,{phase:"extract",owner:"F-RT",stamp:r.events[0].seconds});
+      assert.deepEqual(r.withdrawal,delivery.withdrawal);
+      assert.deepEqual(r.events.map(v=>v.owner),["F-RT","PT1","PT1"]);
+      assert.deepEqual(r.events.map(v=>v.loaded),[true,false,false]);
+      assert.ok(r.poses.length>=10);
+      assert.ok(r.corrupt_pair_rejected && r.stale_pair_cancelled && r.play_to_peak);
+      assert.deepEqual(r.pairs.map(x=>x.seq),[289,289,275,277,289,289,289,289]);
+      for(const [n,{seq,time,states,insets,zoom,points}] of r.pairs.entries()){
+        assert.equal(points,276);
+        assert.equal(zoom,n>=1&&n<=4);
+        assert.equal(insets,zoom||engine==="chromium"?2:0);
+        assert.equal(states.length,2);
+        for(const [j,trial] of [high,low].entries()){
+          const seen=states[j],row=trial.values[seq-1];
+          assert.equal(time,row.t);
+          assert.equal(seen.id,trial.meta.id);assert.equal(seen.links,13);
+          near(seen.gap_mm,row.gap,.000501);
+          near(seen.speed_mps,row.speed,.00501);
+          near(seen.stroke_m,row.stroke,.000501);
+        }
+      }
+      for(const [view,name] of Object.entries(images[dim]||{})){
+        const jpeg=await readFile(new URL(evidence+folder+"/"+name+".jpg",import.meta.url));
+        assert.equal(sha(jpeg),r.images[view].sha256);
+        assert.ok(r.images[view].colours>16);
+      }
+      for(const snap of r.poses){
+        const run=runs[snap.key], original=run.values[snap.seq-1];
+        assert.equal(snap.run,run.meta.id);assert.equal(snap.time,original.t);
+        assert.equal(snap.links,run.order.length+2);
+        original.clearance.forEach((v,i)=>near(snap.gaps[i],v,.000501));
+        assert.equal(snap.packet,original.wire?.command||"#"+snap.seq+" "+original.reason);
       }
     }
-    for(const [view,name] of Object.entries(images[dim]||{})){
-      const jpeg=await readFile(new URL(evidence+"paired/"+name+".jpg",import.meta.url));
-      assert.equal(sha(jpeg),r.images[view].sha256);
-      assert.ok(r.images[view].colours>16);
+    const track=await readFile(new URL(evidence+"delivery/delivery.json.gz",import.meta.url));
+    const frames=JSON.parse(gunzipSync(track)).frames;
+    const commands=frames.filter((f,i)=>!i||f.phase!==frames[i-1].phase).map(({clock,phase,owner})=>({clock,phase,owner}));
+    for(const [name,engine,size] of [["desktop","chromium","1440x900"],["touch","webkit","390x844"]]){
+      const result=await from("relay-"+name+".json");
+      assert.equal(result.source,sha(track));assert.equal(result.manifest,check.served_manifest_sha256);
+      assert.deepEqual(result.commands,commands);assert.deepEqual(result.errors,[]);
+      assert.equal(result.engine,engine);assert.equal(result.width+"x"+result.height,size);
+      assert.equal(result.shutters,2107);assert.equal(result.held_sim_s,10);
+      assert.equal(result.rigid_links,frames.length*12);assert.equal(result.affine_links,frames.length*7);
+      assert.ok(result.peak_world_error<1e-8&&result.peak_instance_error<1e-5);
     }
-    for(const snap of r.poses){
-      const run=runs[snap.key], original=run.values[snap.seq-1];
-      assert.equal(snap.run,run.meta.id);assert.equal(snap.time,original.t);
-      assert.equal(snap.links,run.order.length+2);
-      original.clearance.forEach((v,i)=>near(snap.gaps[i],v,.000501));
-      assert.equal(snap.packet,original.wire?.command||"#"+snap.seq+" "+original.reason);
-    }
-  }
-  const track=await readFile(new URL(evidence+"delivery/delivery.json.gz",import.meta.url));
-  const frames=JSON.parse(gunzipSync(track)).frames;
-  const commands=frames.filter((f,i)=>!i||f.phase!==frames[i-1].phase).map(({clock,phase,owner})=>({clock,phase,owner}));
-  for(const [name,engine,size] of [["desktop","chromium","1440x900"],["touch","webkit","390x844"]]){
-    const result=await read("paired/relay-"+name+".json");
-    assert.equal(result.source,sha(track));assert.equal(result.manifest,check.served_manifest_sha256);
-    assert.deepEqual(result.commands,commands);assert.deepEqual(result.errors,[]);
-    assert.equal(result.engine,engine);assert.equal(result.width+"x"+result.height,size);
-    assert.equal(result.shutters,2107);assert.equal(result.held_sim_s,10);
-    assert.equal(result.rigid_links,frames.length*12);assert.equal(result.affine_links,frames.length*7);
-    assert.ok(result.peak_world_error<1e-8&&result.peak_instance_error<1e-5);
   }
 }else if(output)await writeFile(output,JSON.stringify(report,null,2)+"\n",{flag:"wx"});
 console.log(JSON.stringify({pass:true,cases:actual.length,configurations:actual.length*16,

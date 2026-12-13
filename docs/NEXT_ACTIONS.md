@@ -1,5 +1,7 @@
 # Next executable work
 
+On a physical phone, start at [Pallet shift](https://loadwiserover.com/?relay=F-N2-L3-B5&view=compare&metric=pallet). Switch to **Rear-left gap** and check that the time stays at 5.56 s. Tap **Peak gap** and check 5.78 s. Ask the viewer which truck lifted a wheel and which showed more pallet movement. The [browser checks](../results/web-sweep/reach-balance/channels/) cover the readings on five layouts.
+
 For the high-bay question, [compare both stops on the map](https://loadwiserover.com/?relay=F-N2-L3-B5&view=compare). Choose **Rear tires**, play to peak, then select **QNX**. The [offline viewer](DEMO.md#compare-two-stops-together) also includes the finer timestep and a second native trial. Check a physical phone separately. The saved touch layouts are browser emulations.
 
 The [straight pickup audit](DEMO.md#what-did-the-tires-actually-carry) covers the recorded 16 kg load through carry to a stand. In the next authorized physical study, measure the departure turn and transfer onto PT1 with the actual receiver geometry. Keep all tire reactions at each solver step, especially around the early lift and travel transitions. The tier-one archives contain one partial set per bay at 13.063 s. Capture that transient again before drawing any conclusion from a missing wrench. Reproduce the observed brief [open-pad wheel clearance](DEMO.md#can-a-tall-truck-tip) at both step sizes before varying the load. Separate sustained lift, slip and rollover.

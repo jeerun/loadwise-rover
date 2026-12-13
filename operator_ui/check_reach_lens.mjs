@@ -133,6 +133,11 @@ const pairSources=await Promise.all(["direct-high","direct-low"].map(async key=>
   track:await doc(key+"/poses.json.gz"),trace:(await read(key+"/trace.csv")).toString().trim().split(/\r?\n/).map(s=>s.split(","))
 })));
 const radius=JSON.parse(await read("../shipping-pallet-matrix/plan.json")).wheel_radius_m;
+const graphPaths=()=>el(".brakePlot").evaluate(svg=>["","low-"].map(prefix=>{
+  const find=id=>svg.querySelector("[data-"+prefix+id+"]");
+  return {x:+find(prefix?"dot":"current-dot").getAttribute("cx"),y:+find(prefix?"dot":"current-dot").getAttribute("cy"),
+    points:find("curve").getAttribute("d").slice(1).split("L").map(p=>p.split(" ").map(Number))};
+}));
 async function paired(seq,zoom=false){
   const time=pairSources[0].track.frames[seq-1].time_s;
   await until("[data-t]",time.toFixed(2)+" s");
@@ -174,11 +179,7 @@ async function paired(seq,zoom=false){
     await eq("[data-packet]","Host · #"+seq+" "+field("reason")+" "+(+field("requested_speed_mps")).toFixed(2)+" m/s");
     states.push(actual);
   }
-  const chart=await el(".brakePlot").evaluate(svg=>["","low-"].map(prefix=>{
-    const find=id=>svg.querySelector("[data-"+prefix+id+"]");
-    return {x:+find(prefix?"dot":"current-dot").getAttribute("cx"),y:+find(prefix?"dot":"current-dot").getAttribute("cy"),
-      points:find("curve").getAttribute("d").slice(1).split("L").map(p=>p.split(" ").map(Number))};
-  }));
+  const chart=await graphPaths();
   const frames=pairSources.map(({track:t})=>t.frames.slice(74,350).map(sample=>
     (sample.poses.rover[t.link_order.rover.indexOf("wheel_rl")][2]-radius)*1000));
   const lo=Math.min(0,...frames.flat()),hi=Math.ceil(Math.max(...frames[0])*2)/2;
@@ -191,6 +192,66 @@ async function paired(seq,zoom=false){
     });
   }
   note.pairs.push({seq,time,states,points:chart[0].points.length,insets:insets.length,zoom});
+}
+// Independent check using the two support basis vectors in world space.
+// The roll channel comes directly from the simulator trace.
+function measured(key,{track,trace}){
+  const roll=trace[0].indexOf("roll_rad");
+  const samples=track.frames.slice(74,350);
+  if(key==="roll")return samples.map(({seq})=>Math.abs(Number(trace[seq][roll]))*180/Math.PI);
+  const local=({poses:p})=>{
+    const [base,load]=key==="pallet"?[p.rover[track.link_order.rover.indexOf("fork")],p.pallet[0]]:
+      [p.pallet[0],p.selected_carton[0]];
+    const [, , ,x,y,z,w]=base;
+    const axes=[[1-2*(y*y+z*z),2*(x*y+w*z),2*(x*z-w*y)],[2*(x*y-w*z),1-2*(x*x+z*z),2*(y*z+w*x)]];
+    return axes.map(axis=>axis.reduce((s,v,i)=>s+v*(load[i]-base[i]),0));
+  };
+  const [x,y]=local(samples[0]);
+  return samples.map(frame=>{const [a,b]=local(frame);return 1000*Math.hypot(a-x,b-y);});
+}
+async function checkChannel(key,from=289){
+  const records=pairSources.map(source=>measured(key,source)),high=Math.max(...records.flat());
+  const peak=75+records[0].findIndex((v,i)=>Math.max(v,records[1][i])===high);
+  const label=n=>n.toFixed(3)+(key==="roll"?"°":" mm");
+  const checkCursor=async seq=>{
+    const time=(seq*.02).toFixed(2)+" s";
+    await until("[data-t]",time);
+    const paths=await graphPaths();
+    const info=await el("[data-scrub]").getAttribute("aria-valuetext");
+    assert.ok(info.startsWith(time));
+    for(const [i,channel] of paths.entries()){
+      const value=label(records[i][seq-75]);
+      await eq("[data-value-"+i+"]",value);
+      assert.ok(info.includes(value));
+      assert.equal(channel.points.length,276);
+      channel.points.forEach(([x,y],j)=>{
+        near(x,4+292*j/275,.00501);
+        near(y,88-80*records[i][j]/(1.14*high),.00501);
+        if(j===seq-75){near(channel.x,x,.00501);near(channel.y,y,.00501);}
+      });
+    }
+  };
+  await el("[data-trace]").selectOption(key);
+  await checkCursor(from);
+  assert.equal(await el("[data-ref-label]").textContent(),label(high));
+  await eq("[data-jump]","Peak in view");
+  await click("[data-jump]");
+  await checkCursor(peak);
+  await page.waitForFunction(()=>{
+    const view=document.querySelector("#reachPanel .balanceBody").getBoundingClientRect();
+    return ["trace","value-0","value-1","t","jump"].every(key=>{
+      const r=document.querySelector("#reachPanel [data-"+key+"]").getBoundingClientRect();
+      return r.width>0&&r.height>0&&r.top>=view.top&&r.bottom<=view.bottom;
+    });
+  });
+  await capture(key);
+  note.channels??={};
+  note.channels[key]={peak,maximum:label(high),points_per_run:records[0].length,
+    at_peak:records.map(r=>label(r[peak-75])),at_change:records.map(r=>label(r[from-75]))};
+  await el("[data-trace]").selectOption("gap");
+  await eq("[data-t]",(peak*.02).toFixed(2)+" s");
+  await click("[data-jump]");
+  await eq("[data-t]","5.78 s");
 }
 const advance=async t=>{
   const end=await page.evaluate(n=>window.opticsClock.target+=Math.round(n*1000),t);
@@ -303,6 +364,19 @@ try{
   await advance(.4);assert.deepEqual(await state(),lift,"Recorded turn leaked into factory time");
   await click("[data-model]");await eq("[data-forks]","16 kg");
   await click("[data-compare]");await paired(289);
+  if(["1440x900","390x844"].includes(size)){
+    await el("[data-trace]").selectOption("pallet");
+    await eq("[data-t]","5.78 s");
+    await eq("[data-value-0]","0.474 mm");
+    await eq("[data-value-1]","4.059 mm");
+    await click("[data-jump]");
+    await eq("[data-t]","5.56 s");
+    await el("[data-trace]").selectOption("box");
+    await advance(.3);
+    assert.deepEqual(await state(),lift,"Changing the measured body advanced the carrier order");
+    note.held_channels={phase:lift.phase,owner:lift.owner,stamp:lift.elapsed_s};
+    await el("[data-trace]").selectOption("gap");
+  }
   await click("[data-watch]");await advance(.5);
   assert.deepEqual(await state(),lift,"Comparing two turns moved F-RT");
   await click("[data-exit]");await eq("[data-pause]","Pause");
@@ -370,6 +444,19 @@ try{
     await eq("[data-observed]","2.306 mm");note.stale_pair_cancelled=true;
   }
   await page.goto(link("compare"));await ready();await paired(289);
+  for(const key of ["pallet","box","roll"])await checkChannel(key);
+  assert.equal(await state(),null);
+  await page.goto(link("compare")+"&metric=pallet");await ready();
+  await until("[data-t]","5.56 s");
+  assert.equal(await el("[data-trace]").inputValue(),"pallet");
+  await eq("[data-value-1]","4.540 mm");
+  await click("[data-watch]");
+  await page.waitForFunction(()=>document.querySelector("#rackRelay [data-watch]").getAttribute("aria-pressed")==="false");
+  await eq("[data-t]","5.56 s");
+  await eq("[data-value-1]","4.540 mm");
+  await page.goto(link("compare")+"&metric=constructor");await ready();
+  await until("[data-t]","5.78 s");
+  assert.equal(await el("[data-trace]").inputValue(),"gap");
   assert.equal(await state(),null);
   await page.goto(link("brake"));await ready();await compare("direct-high",289);
   assert.equal(await state(),null);

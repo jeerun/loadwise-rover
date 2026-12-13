@@ -59,6 +59,26 @@ async function readBalanceTurn(key,signal){
   return {meta,native,order,values,index,key};
 }
 
+// Express each free body in the rotating frame directly beneath it. Use the
+// inverse quaternion of the support so driving the truck adds no cargo shift.
+function relativeLoad([x,y,z,a,b,c,d],[px,py,pz]){
+  const u=px-x,v=py-y,w=pz-z;
+  const i=2*(c*v-b*w),j=2*(a*w-c*u),k=2*(b*u-a*v);
+  return [u+d*i-b*k+c*j,v+d*j-c*i+a*k];
+}
+function traceLoad(turn){
+  const origin=turn.index(turn.meta.request),fork=turn.order.indexOf("fork");
+  const relative=p=>[relativeLoad(p.rover[fork],p.pallet[0]),relativeLoad(p.pallet[0],p.selected_carton[0])];
+  const ref=relative(turn.values[origin].poses);
+  for(let i=origin;i<turn.values.length;i++){
+    const row=turn.values[i],pose=row.poses;
+    const [pallet,box]=relative(pose).map(([x,y],n)=>1000*Math.hypot(x-ref[n][0],y-ref[n][1]));
+    const [,,,a,b,c,d]=pose.rover[0];
+    row.pallet=pallet;row.box=box;
+    row.roll=Math.abs(Math.atan2(2*(d*a+b*c),1-2*(a*a+b*b)))*180/Math.PI;
+  }
+}
+
 // The two host experiments share a schedule, not a trajectory. Refuse to
 // align by array index if either clock or any steering/speed request differs.
 function matchedStops(a,b){
@@ -71,5 +91,6 @@ function matchedStops(a,b){
         return r.seq===other.seq&&r.t===other.t&&r.request===other.request&&
           r.curvature===other.curvature&&r.reason===other.reason;
      }))throw Error("Recorded stops do not share a request schedule");
+  traceLoad(a);traceLoad(b);
   return b;
 }
