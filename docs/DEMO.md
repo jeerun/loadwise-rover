@@ -27,7 +27,16 @@ Start on a clear floor. Choose **Rack to carrier** on the map or [start at the t
 
 [Handoff on the map](../results/web-sweep/rack-carrier/desktop/handoff.jpg) · [Ready to release on a narrow screen](../results/web-sweep/rack-carrier/phone/release.jpg) · [4K render at the same handoff](../results/web-sweep/rack-carrier/optics/handoff/F.jpg) · [Check the active times](../results/web-sweep/rack-carrier/desktop/receipt.json)
 
-**Why lower first? · QNX test** opens a separate recorded experiment on an open pad. At 1.50 s the controller withheld travel with the mast high. At 13.72 s it allowed 0.65 m/s. The speed sample at approval still reads zero. The handoff itself uses browser geometry and one browser clock. The operator pause has no preset length.
+### Can a tall truck tip?
+
+Select **Balance** before starting a delivery or during pickup. The job freezes at its current position. **As paused** shows what the forks hold at that instant. Once the box is on PT1 the forks can still be inside the pallet without carrying its weight. **Return to relay** respects a manual pause.
+
+1. [Try the upper bay](https://loadwiserover.com/?relay=F-N2-L3-B5&view=balance). Compare **Pickup** and **Travel** with zero braking. The loaded center of gravity moves down by 521 mm. Its distance behind the front axle stays the same.
+2. At **Pickup**, switch off **Rear ballast**. The estimated center passes the front axle. Restore the ballast and select **Try 200 N**. With the same hypothetical forward stop the estimated support point is 3.1 mm behind the axle high and 109.4 mm behind it low. The slow reverse at the rack uses much less force.
+3. [Watch the stop](https://loadwiserover.com/?relay=F-N2-L3-B5&view=brake). Try **Watch the stop · ¼ speed**. The chart, close-up and wheel table use the same sample. Toggle **Raised** and **Lowered** without moving the time slider. **Peak gap** jumps to each run's own maximum. A brief loss of contact did not topple the truck.
+4. [Open QNX](https://loadwiserover.com/?relay=F-N2-L3-B5&view=qnx). At 1.50 s the controller withheld travel with the carriage raised. Select **First grant**. At 13.72 s it allowed 0.65 m/s. Measured speed was still near zero when permission arrived.
+
+All three turns were separate tests on an open pad with the same 12 kg carton. Choosing a different carton changes the estimate only. The browser handoff and the recorded tests have independent clocks. [Sources and limits](TEAM_ONBOARDING.md#verify-reach-truck-balance)
 
 ## Five-minute presenter script
 
