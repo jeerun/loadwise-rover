@@ -91,6 +91,9 @@ def registration(raw, inputs, bundle):
 
 
 def compiler_flags(bundle):
+    if bundle == "operator-style":
+        # Keep the shared map selectors nested for the modern browser desk.
+        return [*FLAGS, "--loader=css", "--supported:nesting=true"]
     return [*FLAGS, "--loader=css"] if BUNDLES[bundle][1].endswith(".css") else FLAGS
 
 
@@ -112,16 +115,8 @@ def build(executable, bundle):
         raise ValueError(f"Expected esbuild {VERSION}, found {version}")
     inputs = sources(bundle)
     script = b"\n".join(value for name, value in inputs.items() if name != SITE)
-    if bundle == "environment":
-        site = json.loads(inputs[SITE])
-        fields = ("bounds_xy_m", "court_bounds_xy_m", "departments", "banks", "stations", "portals", "nodes", "fixtures", "vehicles")
-        layout = {key: site[key] for key in fields}
-        # Mark the actual six receiving points. The full route graph is already in the map.
-        stops = {station["node"] for station in site["stations"]}
-        layout["nodes"] = [node for node in site["nodes"] if node["id"] in stops]
-        layout["departments"] = [{key: d[key] for key in ("id", "name", "anchor_xy_m")}
-                                 for d in site["departments"]]
-        script += b"\nstartFactoryEnvironment(" + json.dumps(layout, separators=(",", ":")).encode() + b");"
+    # The verified driving page already contains the same survey. Keep its
+    # hash in the build receipt, without embedding another copy in the JS.
     raw = subprocess.run([command, *compiler_flags(bundle)], check=True, input=script, stdout=subprocess.PIPE).stdout
     _, output, _, receipt, _ = BUNDLES[bundle]
     (ROOT / output).write_bytes(raw)

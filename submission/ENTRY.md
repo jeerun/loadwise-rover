@@ -1,6 +1,10 @@
 # LoadWise Rover
 
-**[Open the factory map](https://loadwiserover.com/)** and choose **Try all 5 robots**. Verify the five destinations, then select **Send 5 orders → Expand map**. The [guided tour](https://loadwiserover.com/?tour=1) covers vehicle cameras and recorded QNX decisions. The offline kit includes an earlier film showing dispatch and the separate pickup experiment. [Rack Dispatch (2:16)](LoadWise-Rack-Dispatch.mp4) · [English captions](LoadWise-Rack-Dispatch.srt) · [Film sources](LoadWise-Rack-Dispatch.json)
+**[Open the factory map](https://loadwiserover.com/)** and choose **Try all 5 robots**. Verify the five destinations, then select **Send 5 orders → Expand map**. The [guided tour](https://loadwiserover.com/?tour=1) covers vehicle cameras and recorded QNX decisions.
+
+**Submission video** · Use the separate 1080p `LoadWise-One-Map.mp4` (2:50). The [opening shift](../results/web-sweep/one-map/Map.jpg) follows five robots through four deliveries and a Scout visit. The [closing QR](../results/web-sweep/one-map/TryIt.jpg) opens the factory map. [English captions](../results/web-sweep/one-map/LoadWise-One-Map.srt) · [Upload file check](../results/web-sweep/one-map/master.json)
+
+The offline kit includes an earlier film showing dispatch and the separate pickup experiment. [Rack Dispatch (2:16)](LoadWise-Rack-Dispatch.mp4) · [English captions](LoadWise-Rack-Dispatch.srt) · [Film sources](LoadWise-Rack-Dispatch.json)
 
 **Tagline.** A supervised set of QNX 8.0 processes grants every vehicle motion and machine permission in a simulated factory. In the registered runs, the shift's orders still completed after any one of these: a `kill -9` of the door cell, the traffic manager or the gateway; a 2 s SIGSTOP of the traffic manager; a 1 s loss of one vehicle's observations; a door obstruction; or forged frames. The supervisor itself was not killed; its services end when it is gone.
 

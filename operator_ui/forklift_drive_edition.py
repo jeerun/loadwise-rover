@@ -73,6 +73,8 @@ def decoded_edits(packet):
 def map_projection_edits():
     """Use one size for the pins in a draw. Input handlers still measure on demand."""
     return {
+        "T, world, reg, stage, rigs, trails, actors: model.actors,":
+            "T, world, reg, site, stage, rigs, trails, actors: model.actors,",
         "function project(x,y,z=0){": "function project(x,y,z=0,width,height){",
         "[(p.x+1)*area.clientWidth/2,(1-p.y)*area.clientHeight/2]":
             "[(p.x+1)*(width??area.clientWidth)/2,(1-p.y)*(height??area.clientHeight)/2]",
@@ -97,6 +99,9 @@ def map_projection_edits():
         # RT1 chooses its own offset after the fleet labels. Include the floor marker and camera dock
         # in that search so its final position cannot steal their taps.
         '#fleetEditMapOrder"': '#fleetEditMapOrder,#packingFloorPin,"+fleetMapObstacles',
+        "const slot=offsets.find(([dx,dy])=>{": "let slot=offsets.find(([dx,dy])=>{",
+        "if(!slot){pin.hidden=true;return;}":
+            "slot??=window.freeRailSlot?.(p,w,h,bounds,other);if(!slot){pin.hidden=true;return;}",
         "const a=project(...mid),b=project(mid[0]+1,mid[1]),px=":
             "const a=projectPin(...mid),b=projectPin(mid[0]+1,mid[1]),px=",
         'if(perspective)$("scaleLabel").textContent=': "let scaleText;\n    if(perspective)scaleText=",
@@ -108,10 +113,10 @@ def map_projection_edits():
 
 def camera_locator_edits():
     return {
-        "  let mapSurface;": "  let mapSurface, mapLocator;",
+        "  let mapSurface;": "  let mapSurface, mapLocator;\n  const present = window.makeMapPresenter?.();",
         "window.observeFleetMapCanvas = source => {\n    mapSurface = source;":
             "window.observeFleetMapCanvas = (source, vehicle, project, w, h) => {\n"
-            "    mapSurface = source;\n    mapLocator = vehicle ? captureCameraLocator(vehicle, project, w, h) : null;",
+            "    mapSurface = source;\n    present?.(source);\n    mapLocator = vehicle ? captureCameraLocator(vehicle, project, w, h) : null;",
         "window.renderFleetMapThumbnail = canvas => {": "window.renderFleetMapThumbnail = (canvas, vehicle, name) => {",
         "    ctx.drawImage(source, x, y, w, h);":
             """    ctx.drawImage(source, x, y, w, h);

@@ -21,102 +21,110 @@ body:has(> #pairFloor) > header {
   box-shadow: inset 0 1px 0 #34434c;
 }
 .deliveryEdition > header .sectionName { color: var(--lw-muted); border-color: #596a73; }
-.deliveryEdition #controlRoom {
-  color: var(--lw-muted);
-  background: #172129;
-  border-color: #374853;
-  border-inline-start-color: var(--lw-accent);
-  border-radius: 3px;
-}
-.deliveryEdition #controlRoom .crProduct b:last-child { color: var(--lw-accent); }
-.deliveryEdition .fleetMast h1 { font-weight: 650; color: var(--lw-type); }
-.deliveryEdition .fleetMast .fleetDirections { color: var(--lw-muted); }
-.deliveryEdition #deliveryForm label { color: #ccd6d9; }
-.deliveryEdition #deliveryForm select { background: #1b2831; color: #f2f5f3; border-color: #586c76; }
-.deliveryEdition #deliverySend:not(:disabled) {
-  color: #25180f; border-color: var(--lw-accent); background: var(--lw-accent);
-  box-shadow: inset 0 -2px 0 #bb7841;
-}
-.deliveryEdition #deliverySend:not(:disabled):hover { background: #ffca9c; }
-.deliveryEdition #deliveryDesk, .deliveryEdition #fleetPanel, .deliveryEdition > main .workspace {
-  background: var(--lw-panel); border-color: var(--lw-rule);
-}
-.deliveryEdition[data-fleet=true] #drawing { background: #19242d; }
-.deliveryEdition .fleetTools, .deliveryEdition[data-fleet=true] #drawing > .fleetSectionBar {
-  background: #1b2730; color: var(--lw-type); border-color: var(--lw-rule);
-}
-.deliveryEdition .fleetTools .modes { background: #111a21; border-color: #536570; }
-.deliveryEdition .fleetTools .modes [aria-pressed=true] {
-  background: #284048; color: #d7ffff; box-shadow: inset 0 -2px 0 var(--lw-map-accent);
-}
-.deliveryEdition #deliveryTotals dd, .deliveryEdition #motionMonitor :is(.motionReadout,.motionEventTime,.motionFleetEta) {
-  font-variant-numeric: tabular-nums;
-}
-.deliveryEdition #deliveryTotals dt { color: #c0cbd0; }
-.deliveryEdition #fleetRoster button[aria-pressed=true] {
-  background: #263c44; border-color: #739da3; box-shadow: inset 3px 0 var(--lw-map-accent);
-}
-.deliveryEdition #fleetPanel .fleetHeading h2 { letter-spacing: -.035em; color: var(--lw-type); }
-.deliveryEdition[data-fleet=true]:not([data-photo=true]) #motionMonitor {
-  color: var(--lw-type); background: #152029; border-color: #617984;
-}
-.deliveryEdition #motionMonitor > summary, .deliveryEdition .mapExpanded #motionMonitor > summary,
-.deliveryEdition #fleetCameraMonitor #motionMonitor > summary {
-  color: var(--lw-type); background: #25333d; box-shadow: inset 3px 0 0 var(--lw-map-accent);
-}
-.deliveryEdition #motionMonitor > summary:hover { color: #b5f3ee; background: #30424c; }
-.deliveryEdition #motionMonitor :is(.motionChart,.motionFleetPlot) { background-color: #101a21; }
-.deliveryEdition #motionMonitor :is(.motionPlot,.motionFleetPlot) polyline {
-  stroke: var(--lw-map-accent);
-}
-.deliveryEdition #motionMonitor .motionGrid { stroke: #485b67; }
-.deliveryEdition #motionMonitor .motionAxis { stroke: #71838f; }
-.deliveryEdition #motionMonitor :is(.motionReadout,.motionFleetEta) { color: #a3ece5; }
-.deliveryEdition #motionMonitor .motionFleetRow {
-  background: #1d2c35; border-color: #435863; border-inline-start-color: #729c9d;
-}
-.deliveryEdition #motionMonitor .motionFleetRow:hover { background: #283c45; border-color: var(--lw-map-accent); }
-.deliveryEdition #fleetWireConsole .wireEntry { background: #0f1920; border-color: #3e5261; }
-.deliveryEdition #fleetWireConsole .wireDirection { color: var(--lw-map-accent); }
-.deliveryEdition #fleetWireConsole .wireLine:has([data-wire=reply]) .wireDirection { color: var(--lw-accent); }
-.deliveryEdition #fleetMapHandoffs { background: #302a25; border-color: #786048; }
-.deliveryEdition #fleetMapHandoffs > summary { color: #ffcea2; }
-.deliveryEdition #fleetCameras #fleetCameraBrowse, .deliveryEdition #fleetCameraPreviews > button {
-  border-color: #73909c; background: #17242deF;
-}
-.deliveryEdition #fleetCameras .cameraTileName {
-  color: #e5eff0; background: #1b2a34; border-bottom: 2px solid #54767e;
-}
-.deliveryEdition #fleetCameras #fleetCameraPreviews:not(:empty) {
-  --tile-width: clamp(148px, 11vw, 192px);
-  display: grid; direction: rtl; justify-content: start; align-items: start;
-  grid-auto-columns: var(--tile-width);
-  grid-auto-rows: calc(var(--tile-width) * .5625 + 26px);
-}
-.deliveryEdition #fleetCameras #fleetCameraPreviews > button { width: 100%; direction: ltr; }
-@media (min-width: 1080px) and (any-hover: hover) {
-  .deliveryEdition #fleetCameras #fleetCameraPreviews > button:is(:hover,:focus-visible) .cameraTileName {
-    color: #fff; border-bottom-color: var(--lw-map-accent);
+.deliveryEdition {
+  & #controlRoom {
+    color: var(--lw-muted);
+    background: #172129;
+    border-color: #374853;
+    border-inline-start-color: var(--lw-accent);
+    border-radius: 3px;
+  }
+  & #controlRoom .crProduct b:last-child { color: var(--lw-accent); }
+  & .fleetMast h1 { font-weight: 650; color: var(--lw-type); }
+  & .fleetMast .fleetDirections { color: var(--lw-muted); }
+  & #deliveryForm label { color: #ccd6d9; }
+  & #deliveryForm select { background: #1b2831; color: #f2f5f3; border-color: #586c76; }
+  & #deliverySend:not(:disabled) {
+    color: #25180f; border-color: var(--lw-accent); background: var(--lw-accent);
+    box-shadow: inset 0 -2px 0 #bb7841;
+  }
+  & #deliverySend:not(:disabled):hover { background: #ffca9c; }
+  & #deliveryDesk, & #fleetPanel, & > main .workspace {
+    background: var(--lw-panel); border-color: var(--lw-rule);
+  }
+  &[data-fleet=true] #drawing { background: #19242d; }
+  & .fleetTools, &[data-fleet=true] #drawing > .fleetSectionBar {
+    background: #1b2730; color: var(--lw-type); border-color: var(--lw-rule);
+  }
+  & .fleetTools .modes { background: #111a21; border-color: #536570; }
+  & .fleetTools .modes [aria-pressed=true] {
+    background: #284048; color: #d7ffff; box-shadow: inset 0 -2px 0 var(--lw-map-accent);
+  }
+  & #deliveryTotals dd, & #motionMonitor :is(.motionReadout,.motionEventTime,.motionFleetEta) {
+    font-variant-numeric: tabular-nums;
+  }
+  & #deliveryTotals dt { color: #c0cbd0; }
+  & #fleetRoster button[aria-pressed=true] {
+    background: #263c44; border-color: #739da3; box-shadow: inset 3px 0 var(--lw-map-accent);
+  }
+  & #fleetPanel .fleetHeading h2 { letter-spacing: -.035em; color: var(--lw-type); }
+  &[data-fleet=true]:not([data-photo=true]) #motionMonitor {
+    color: var(--lw-type); background: #152029; border-color: #617984;
+  }
+  & #motionMonitor > summary, & .mapExpanded #motionMonitor > summary,
+  & #fleetCameraMonitor #motionMonitor > summary {
+    color: var(--lw-type); background: #25333d; box-shadow: inset 3px 0 0 var(--lw-map-accent);
+  }
+  & #motionMonitor > summary:hover { color: #b5f3ee; background: #30424c; }
+  & #motionMonitor {
+    & :is(.motionChart,.motionFleetPlot) { background-color: #101a21; }
+    & :is(.motionPlot,.motionFleetPlot) polyline {
+      stroke: var(--lw-map-accent);
+    }
+    & .motionGrid { stroke: #485b67; }
+    & .motionAxis { stroke: #71838f; }
+    & :is(.motionReadout,.motionFleetEta) { color: #a3ece5; }
+    & .motionFleetRow {
+      background: #1d2c35; border-color: #435863; border-inline-start-color: #729c9d;
+    }
+    & .motionFleetRow:hover { background: #283c45; border-color: var(--lw-map-accent); }
+    & #fleetWireConsole .wireEntry { background: #0f1920; border-color: #3e5261; }
+    & #fleetWireConsole .wireDirection { color: var(--lw-map-accent); }
+    & #fleetWireConsole .wireLine:has([data-wire=reply]) .wireDirection { color: var(--lw-accent); }
+  }
+  & #fleetMapHandoffs { background: #302a25; border-color: #786048; }
+  & #fleetMapHandoffs > summary { color: #ffcea2; }
+  & #fleetCameras #fleetCameraBrowse, & #fleetCameraPreviews > button {
+    border-color: #73909c; background: #17242deF;
+  }
+  & #fleetCameras .cameraTileName {
+    color: #e5eff0; background: #1b2a34; border-bottom: 2px solid #54767e;
+  }
+  & #fleetCameras #fleetCameraPreviews:not(:empty) {
+    /* The embedded map is at least 384px high, then 100svh - 273px.
+       Fit three rows at 16:9 plus their labels above the operator brake. */
+    --tile-width: clamp(84px, 59svh - 308px, clamp(148px,11vw,192px));
+    display: grid; direction: rtl; justify-content: start; align-items: start;
+    grid-auto-columns: var(--tile-width);
+    grid-auto-rows: calc(var(--tile-width) * .5625 + 26px);
+  }
+  & #fleetCameras #fleetCameraPreviews > button { width: 100%; direction: ltr; }
+  @media (min-width: 1080px) and (any-hover: hover) {
+    & #fleetCameras #fleetCameraPreviews > button:is(:hover,:focus-visible) .cameraTileName {
+      color: #fff; border-bottom-color: var(--lw-map-accent);
+    }
+  }
+  & #fleetCameras :is(.cameraViewHead,.cameraViewBar) { background: #1b2730; border-color: var(--lw-rule); }
+  & #fleetCameraVehicles button[aria-pressed=true] {
+    background: #264047; border-color: #7fa5a6; box-shadow: inset 0 -2px 0 var(--lw-map-accent);
   }
 }
-.deliveryEdition #fleetCameras :is(.cameraViewHead,.cameraViewBar) { background: #1b2730; border-color: var(--lw-rule); }
-.deliveryEdition #fleetCameraVehicles button[aria-pressed=true] {
-  background: #264047; border-color: #7fa5a6; box-shadow: inset 0 -2px 0 var(--lw-map-accent);
+body:has(> #pairFloor) {
+  & header strong { border-color: var(--lw-accent); letter-spacing: -.02em; }
+  & header button {
+    color: var(--lw-type); background: #22313b; border-color: #586c77;
+  }
+  & header button[aria-expanded=true] {
+    color: #0e2628; background: var(--lw-map-accent); border-color: var(--lw-map-accent);
+  }
+  & header a { color: #ffcca2; }
+  & #pairStatus { color: var(--lw-muted); }
+  & :is(#pairLenses figcaption,.trackingInfo) {
+    background: #101c24ed; border-left-color: var(--lw-accent); color: var(--lw-type);
+  }
+  & #pairLenses figure + figure figcaption { border-color: var(--lw-map-accent); }
+  & #turnReadout { color: #ffcca2; font-family: var(--operator-mono); }
 }
-body:has(> #pairFloor) header strong { border-color: var(--lw-accent); letter-spacing: -.02em; }
-body:has(> #pairFloor) header button {
-  color: var(--lw-type); background: #22313b; border-color: #586c77;
-}
-body:has(> #pairFloor) header button[aria-expanded=true] {
-  color: #0e2628; background: var(--lw-map-accent); border-color: var(--lw-map-accent);
-}
-body:has(> #pairFloor) header a { color: #ffcca2; }
-body:has(> #pairFloor) #pairStatus { color: var(--lw-muted); }
-body:has(> #pairFloor) :is(#pairLenses figcaption,.trackingInfo) {
-  background: #101c24ed; border-left-color: var(--lw-accent); color: var(--lw-type);
-}
-body:has(> #pairFloor) #pairLenses figure + figure figcaption { border-color: var(--lw-map-accent); }
-body:has(> #pairFloor) #turnReadout { color: #ffcca2; font-family: var(--operator-mono); }
 @media (pointer: coarse) {
   .deliveryEdition .fleetTools .modes [data-mode], .deliveryEdition #mapNavigation button,
   body:has(> #pairFloor) header button, body:has(> #pairFloor) #trackExpand { min-height: 44px; }
@@ -136,15 +144,17 @@ body:has(> #pairFloor) #turnReadout { color: #ffcca2; font-family: var(--operato
   #map #fleetLayer [data-trip-stop]:not(:focus-visible)::before {content:none}
   .deliveryEdition[data-fleet=true]:not([data-photo=true]) #fleetCameras {display:none}
   .deliveryEdition[data-fleet=true]:not([data-photo=true]) .mapExpanded #fleetCameras {display:block}
-  .mapExpanded #fleetCameras[data-view=map] {top:8px;right:8px;max-width:min(60%,220px)}
-  .mapExpanded #fleetCameraView {grid-template-columns:minmax(0,1fr);min-width:0}
-  .mapExpanded #fleetCameras .cameraViewHead {min-width:0;flex-wrap:wrap}
-  .mapExpanded #fleetCameras #fleetCameraBrowse {min-height:44px}
-  .deliveryEdition .mapExpanded #fleetCameras #fleetCameraPreviews:not(:empty) {--tile-width:min(95px,28vw)}
-  .mapExpanded #fleetCameras #fleetCameraPreviews > button {min-height:44px}
-  .mapExpanded #fleetCameras .cameraViewBody:has(#motionMonitor[open]) {grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(0,27%)}
-  .mapExpanded #fleetCameras #fleetCameraVehicles {display:flex;overflow-x:auto;scroll-snap-type:x proximity}
-  .mapExpanded #fleetCameraVehicles button {flex:0 0 89px;scroll-snap-align:start}
+  .mapExpanded {
+    & #fleetCameras[data-view=map] {top:8px;right:8px;max-width:min(60%,220px)}
+    & #fleetCameraView {grid-template-columns:minmax(0,1fr);min-width:0}
+    & #fleetCameras .cameraViewHead {min-width:0;flex-wrap:wrap}
+    & #fleetCameras #fleetCameraBrowse {min-height:44px}
+    .deliveryEdition & #fleetCameras #fleetCameraPreviews:not(:empty) {--tile-width:min(95px,28vw)}
+    & #fleetCameras #fleetCameraPreviews > button {min-height:44px}
+    & #fleetCameras .cameraViewBody:has(#motionMonitor[open]) {grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(0,27%)}
+    & #fleetCameras #fleetCameraVehicles {display:flex;overflow-x:auto;scroll-snap-type:x proximity}
+    & #fleetCameraVehicles button {flex:0 0 89px;scroll-snap-align:start}
+  }
   #fleetCameras:not(:has([data-locate-vehicle])) #fleetCameraRestore {display:none}
   .mapExpanded #fleetCameraBack {flex-basis:75px}
 }
@@ -181,5 +191,80 @@ body:has(> #pairFloor) #turnReadout { color: #ffcca2; font-family: var(--operato
 @media (max-width:640px) and (orientation:portrait) {
   .mapExpanded #fleetCameras .cameraViewBody:has(#motionMonitor[open][data-mode=moving]) {
     grid-template-rows: minmax(0,1fr) clamp(9.5rem,28%,12rem);
+  }
+}
+
+
+/* Keep a fleet camera in its slot when another order finishes. Compact
+   screens get one row, with the same vehicle IDs as the map pins. */
+#fleetCameraPreviews > button { grid-column: var(--column); grid-row: var(--row); }
+@media (max-width:1079px), (any-hover:none), (max-height:540px) {
+  .mapExpanded #map #fleetCameras[data-view=map]:has([data-extra-feed]) {
+    inset: 6px 6px auto auto;
+    width: min(438px,calc(100% - 12px));
+    max-width: none;
+    @media (min-width:641px) {
+      right: 228px; width: min(438px,calc(100% - 235px));
+    }
+    @media (min-width:500px) and (max-height:540px) {
+      position: fixed; inset: auto 6px 28px auto;
+      width: min(494px,calc(100vw - min(31vw,251px)));
+    }
+    & .cameraDockStrip:not([hidden]) {
+      display: grid; grid-template-columns: 44px minmax(0,1fr); align-items: center; gap: 3px;
+    }
+    & #fleetCameraBrowse { font-size: 0; padding: 0; justify-content: center; gap: 0; min-height: 44px; }
+    & #fleetCameraPreviews {
+      direction: ltr; grid-template-columns: repeat(5,minmax(0,1fr)); grid-auto-rows: auto; gap: 3px; width: 100%;
+      & > button { grid-column: var(--slot); grid-row: 1; min-height: 46px; }
+    }
+    & .cameraTileName {
+      font-size: 0; padding: 1px 0; text-align: center;
+      &::after { content: attr(data-code); font: 700 11px/15px system-ui; }
+    }
+  }
+}
+/* In the compact lens, use the map thumbnail to return to the floor.
+   The camera header, brake, monitor and vehicle switcher stay available. */
+@media (max-height:540px), (max-width:640px) {
+  /* The tour may also be inside #drawing while the camera is open. */
+  .mapExpanded #drawing:has(#fleetCameras[data-view=camera]) > :is(.fleetTools,.fleetSectionBar,.mapLegend) { display: none; }
+}
+@media (max-width:640px) and (orientation:portrait) {
+  #fleetCameras .cameraViewHead > div:first-child { flex-basis: 100%; justify-content: space-between; }
+  #fleetCameras #fleetCameraRestore { min-height: 44px; }
+  #fleetCameraTruckStop[data-command=stop]:enabled:not([aria-disabled]) + small { display: none; }
+}
+@media (max-height:540px) and (min-width:500px) {
+  #fleetCameras {
+    & .cameraViewHead > div:first-child { flex-direction: column; }
+    & .cameraViewHead, & .cameraViewBar { padding: 3px 6px; gap: 4px; }
+    & #fleetCameraView .cameraViewBody:has(#motionMonitor[open]) {
+      grid-template: minmax(0,1fr) / minmax(0,1fr) clamp(180px,31vw,255px);
+    }
+  }
+  .deliveryEdition .mapExpanded #drawing:has(#fleetCameras[data-view=map] [data-extra-feed]) > .mapLegend {
+    min-height: 100px; padding: 0 8px 4px; align-items: end; align-content: end;
+  }
+  @media (max-width:768px) {
+    .deliveryEdition[data-fleet=true] .mapExpanded #drawing {
+      &:has(> #motionMonitor):has(> #map) {
+        grid-template: "toolbar toolbar" auto "instruments projection" minmax(0,1fr)
+          "inventory inventory" auto "focus legend" auto / 30vw minmax(0,1fr);
+      }
+      & > .fleetSectionBar {
+        grid-area: toolbar; justify-self: end; width: calc(100% - 322px);
+        min-width: 0; margin: 0; display: flex; overflow-x: auto; flex-wrap: nowrap; gap: 4px;
+        & > :is(button,select,a) { flex: 0 0 auto; }
+        & label { display: none; }
+        & select { max-width: 128px; padding-block: 0; }
+        @media (max-width:640px) { scroll-snap-type: x proximity; & > * { scroll-snap-align: start; } }
+      }
+      & > .fleetTools { width: 322px; flex-wrap: nowrap; padding-inline: 4px; gap: 3px; }
+      & #fleetMapFocus .fleetMapReadout { display: none; }
+      & > #motionMonitor { max-height: none; }
+      & #mapNavigation { flex-shrink: 0; }
+      & #map > .truckMotionControl button[data-command=stop]:not([aria-disabled]) + small { display: none; }
+    }
   }
 }

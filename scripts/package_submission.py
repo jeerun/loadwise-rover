@@ -29,6 +29,7 @@ from scripts.judge_ground_media import registered as registered_ground_media
 from scripts.judge_fleet_edition import verify as verify_fleet_edition
 
 MOVIE = "submission/LoadWise-Rover.mp4"
+ONE_MAP = "results/web-sweep/one-map/"
 FACTORY_MOVIE = "submission/Factory-Transfer.mp4"
 FACTORY_PAGE = "submission/index.html"
 SHIPPING_PAGE = "submission/Shipping-F.html"
@@ -791,6 +792,8 @@ def expanded_assets(archive,prefix=""):
                             if b"loadwise-packing-floor-pin-browser/4" in archive.read(prefix+"operator_ui/check_packing_floor_pins.mjs"):
                                 studio_code+=tuple("results/endurance-review/packing-map/map-camera-motion/"+name for name in
                                                    ("map-cameras-build.json","map-cameras.min.js","fleet_map_motion.js"))
+                            if b"archivedTiles" in archive.read(prefix+"operator_ui/check_packing_floor_pins.mjs"):
+                                studio_code+=("results/endurance-review/packing-map/map-camera-touch-entry/fleet_camera_tiles.js",)
                             camera_editions=["map-camera"]
                             if b'checked_bundle(bundle="map-cameras")' in archive.read(prefix+"operator_ui/forklift_drive_edition.py"):
                                 camera_editions.append("map-camera-touch-entry")
@@ -817,6 +820,10 @@ def expanded_assets(archive,prefix=""):
                                           "operator_ui/check_factory_environment.mjs","operator_ui/check_factory_environment_film.mjs",
                                           "operator_ui/fleet_review_clock.mjs")
                             scenery="results/endurance-review/twin-mobile-pick/factory-environment/"
+                            if b"factory_environment_source.mjs" in archive.read(prefix+"operator_ui/check_factory_environment.mjs"):
+                                studio_code+=("operator_ui/factory_environment_source.mjs",
+                                              scenery+"source-6c4db542/factory-environment-build.json",
+                                              scenery+"source-6c4db542/factory-environment.min.js")
                             studio_code+=tuple(scenery+name for name in ("baseline.json","candidate.json",
                                 "factory-run-capture.json","factory-run-poster.jpg","LoadWise-factory-floor.mp4"))
                             studio_code+=tuple(scenery+version+"-"+view+".jpg" for version in ("baseline","candidate")
@@ -983,6 +990,9 @@ def expanded_assets(archive,prefix=""):
         studio_code += ("docs/QNX_RUNTIME.c3d7676.md",)
     if prefix+"results/endurance-review/mixed-floor/tour/receipt.json" in archive.namelist():
         studio_code += ("operator_ui/capture_dispatch_tour.mjs",)
+    if prefix+ONE_MAP+"master.json" in archive.namelist():
+        studio_code += tuple(ONE_MAP+name for name in ("master.json", "qr-artwork.json", "LoadWise-Rover.png",
+                                                       "LoadWise-One-Map.srt", "Map.jpg", "TryIt.jpg"))
     grip_code = ()
     if prefix+"results/scout-grip-review/physics.json" in archive.namelist():
         grip_code = ("submission/Scout-Grip.html","operator_ui/export_scout_grip.py","operator_ui/scout_grip_record.py",
@@ -1423,6 +1433,30 @@ def factory_control_evidence(archive, files, provenance=None):
 
 def recommended_film(files):
     return "submission/LoadWise-Rack-Dispatch.mp4" if "submission/LoadWise-Rack-Dispatch.mp4" in files else FACTORY_MOVIE
+
+
+def film_selection(archive, files, film, seconds, prefix=""):
+    """Keep the offline study playable and name the separately distributed upload exactly."""
+    offline = dict(path=film, seconds=seconds)
+    if ONE_MAP+"master.json" not in files:
+        return dict(recommended_film=offline)
+    master = json.loads(archive.read(prefix+ONE_MAP+"master.json"))
+    art = json.loads(archive.read(prefix+ONE_MAP+"qr-artwork.json"))
+    qr = ONE_MAP+"LoadWise-Rover.png"
+    captions = ONE_MAP+"LoadWise-One-Map.srt"
+    url = "https://loadwiserover.com/"
+    scan = master["qr_decoding"][0]
+    check(master["file"] == "LoadWise-One-Map.mp4" and master["video"][:2] == [1920,1080]
+          and re.fullmatch(r"[0-9a-f]{64}", master["sha256"]) and 0 < master["seconds"] < 180
+          and scan["frames_scanned"] == master["frames"] and scan["qr_frames_decoded"] == 300
+          and scan["unexpected_codes"] == 0 and scan["links"] == [url]
+          and any(a["asset"] == "LoadWise-Rover.png" and a["payload"] == url
+                  and a["sha256"] == files[qr]["sha256"] for a in art)
+          and b"loadwiserover.com" in archive.read(prefix+captions), "Wrong One Map film or QR")
+    offline["use"] = "offline study only"
+    upload = {key:master[key] for key in ("file","seconds","bytes","sha256")}
+    upload.update(location="separate team handoff", url=url, qr=qr, captions=captions)
+    return dict(recommended_film=offline, upload_master=upload)
 
 
 def published_releases(archive, folder):
@@ -3545,8 +3579,10 @@ def verify(path, current_release=False, *, require_lwfc_originals=False, lwfc_or
         entry = factory_entry(files)
         film=recommended_film(files)
         length=factory_duration if film==FACTORY_MOVIE else video_duration(outer.read(film))
-        check(manifest["recommended_film"] == dict(path=film,seconds=length)
-              and manifest["entry"]==entry, "Recommended factory film or dispatch entry differs")
+        selection = film_selection(outer, files, film, length)
+        check(manifest["recommended_film"] == selection["recommended_film"]
+              and manifest.get("upload_master") == selection.get("upload_master")
+              and manifest["entry"]==entry, "Factory films or dispatch entry differ")
         driving = json.loads(outer.read("submission/Drive-Practice.json"))
         game = "submission/Drive-3D.html"
         clip = "submission/Drive-Practice.mp4"
@@ -3667,7 +3703,7 @@ def verify(path, current_release=False, *, require_lwfc_originals=False, lwfc_or
         if current_release:
             require_current(outer)
         with path.open("rb") as kit:
-            report = dict(private_source_revision=revision, film_seconds=seconds, recommended_film=manifest["recommended_film"], source_files=len(contents),
+            report = dict(private_source_revision=revision, film_seconds=seconds, **selection, source_files=len(contents),
                         kit_files=len(entries), bytes=path.stat().st_size, sha256=package_source.stream_sha256(kit))
         if lwfc_provenance:
             report["lwfc_evidence"] = lwfc_provenance.report()
@@ -3720,8 +3756,8 @@ def package(destination, current_release=False, *, require_lwfc_originals=False,
                 film=recommended_film(files)
                 manifest = dict(schema="loadwise-submission-kit/1",private_source_revision=revision,
                                 source_file_count=facts["files"],film_seconds=video_duration(source.read("loadwise-rover/"+MOVIE)),
-                                entry=factory_entry(files), recommended_film=dict(path=film,
-                                    seconds=video_duration(source.read("loadwise-rover/"+film))),
+                                entry=factory_entry(files), **film_selection(source, files, film,
+                                    video_duration(source.read("loadwise-rover/"+film)), "loadwise-rover/"),
                                 files=files)
                 outer.writestr(kit_member(MANIFEST,date),(json.dumps(manifest,indent=2,sort_keys=True)+"\n").encode())
                 outer.comment = revision.encode("ascii")

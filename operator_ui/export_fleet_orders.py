@@ -122,6 +122,10 @@ def render():
     if embedded is None:
         raise ValueError("The pallet map is missing its registered route records")
     data = json.loads(gzip.decompress(base64.b64decode(embedded[1], validate=True)))
+    # The hosted cameras consume this exact map. Refuse a mixed survey
+    # before signing any geometry, routes or operator views.
+    if data["site"] != json.loads((ROOT / "sim/factory_square.json").read_bytes()):
+        raise ValueError("The recorded fleet map and the factory survey differ")
     catalog = data["shipping"]["fleetCargo"]
     choices = {
         "departments": data["site"]["departments"],

@@ -1,0 +1,312 @@
+{
+  "route_run": "square-dispatch-4f26b7cb870805aa",
+  "views": [
+    {
+      "layout": "desktop",
+      "width": 1440,
+      "height": 900,
+      "request": "Send a 33 kg pallet to Shipping F and another to Packing D",
+      "offlinePreview": true,
+      "draft": [
+        {
+          "vehicle": "forklift",
+          "destination": "shipping"
+        },
+        {
+          "vehicle": "forklift-2",
+          "destination": "packing"
+        }
+      ],
+      "pins": [
+        {
+          "leg": "1",
+          "vehicle": "forklift",
+          "visible": true
+        },
+        {
+          "leg": "2",
+          "vehicle": "forklift-2",
+          "visible": true
+        },
+        {
+          "leg": "2",
+          "destination": "packing",
+          "visible": true
+        },
+        {
+          "leg": "1",
+          "destination": "shipping",
+          "visible": true
+        }
+      ],
+      "plannedRoutes": [
+        {
+          "vehicle": "forklift",
+          "seq": 99,
+          "length": 472.70196533203125
+        },
+        {
+          "vehicle": "forklift-2",
+          "seq": 65,
+          "length": 256.4222412109375
+        }
+      ],
+      "clarification": "I could not match part of the request. Use the vehicle and destination names on the map.",
+      "orders": [
+        {
+          "order": 1,
+          "vehicle": "forklift",
+          "from": "packing",
+          "to": "shipping",
+          "seq": 99,
+          "decision": "ADMIT",
+          "mode": "RECORDED_QNX",
+          "run_id": "square-dispatch-4f26b7cb870805aa"
+        },
+        {
+          "order": 2,
+          "vehicle": "forklift-2",
+          "from": "storage",
+          "to": "packing",
+          "seq": 65,
+          "decision": "ADMIT",
+          "mode": "RECORDED_QNX",
+          "run_id": "square-dispatch-4f26b7cb870805aa"
+        }
+      ],
+      "fleetPlan": [
+        {
+          "vehicle": "forklift",
+          "seq": 99,
+          "length": 472.70196533203125
+        },
+        {
+          "vehicle": "forklift-2",
+          "seq": 65,
+          "length": 256.4222412109375
+        },
+        {
+          "vehicle": "carrier",
+          "seq": 43,
+          "length": 352.9539794921875
+        },
+        {
+          "vehicle": "carrier-2",
+          "seq": 11,
+          "length": 135.18756103515625
+        },
+        {
+          "vehicle": "scout",
+          "seq": 147,
+          "length": 415.713134765625
+        }
+      ],
+      "fleetOrders": [
+        {
+          "order": 1,
+          "vehicle": "forklift",
+          "from": "packing",
+          "to": "shipping",
+          "seq": 99,
+          "decision": "ADMIT",
+          "mode": "RECORDED_QNX",
+          "run_id": "square-dispatch-4f26b7cb870805aa"
+        },
+        {
+          "order": 2,
+          "vehicle": "forklift-2",
+          "from": "storage",
+          "to": "packing",
+          "seq": 65,
+          "decision": "ADMIT",
+          "mode": "RECORDED_QNX",
+          "run_id": "square-dispatch-4f26b7cb870805aa"
+        },
+        {
+          "order": 3,
+          "vehicle": "carrier",
+          "from": "dispatch",
+          "to": "conveyor",
+          "seq": 43,
+          "decision": "ADMIT",
+          "mode": "RECORDED_QNX",
+          "run_id": "square-dispatch-4f26b7cb870805aa"
+        },
+        {
+          "order": 4,
+          "vehicle": "carrier-2",
+          "from": "conveyor",
+          "to": "storage",
+          "seq": 11,
+          "decision": "ADMIT",
+          "mode": "RECORDED_QNX",
+          "run_id": "square-dispatch-4f26b7cb870805aa"
+        },
+        {
+          "order": 5,
+          "vehicle": "scout",
+          "from": "service",
+          "to": "dispatch",
+          "seq": 147,
+          "decision": "ADMIT",
+          "mode": "RECORDED_QNX",
+          "run_id": "square-dispatch-4f26b7cb870805aa"
+        }
+      ]
+    },
+    {
+      "layout": "phone",
+      "width": 390,
+      "height": 844,
+      "request": "Send forklifts one and two to Shipping F and Packing D respectively",
+      "offlinePreview": false,
+      "draft": [
+        {
+          "vehicle": "forklift",
+          "destination": "shipping"
+        },
+        {
+          "vehicle": "forklift-2",
+          "destination": "packing"
+        }
+      ],
+      "pins": [
+        {
+          "leg": "1",
+          "vehicle": "forklift",
+          "visible": true
+        },
+        {
+          "leg": "2",
+          "vehicle": "forklift-2",
+          "visible": true
+        },
+        {
+          "leg": "2",
+          "destination": "packing",
+          "visible": true
+        },
+        {
+          "leg": "1",
+          "destination": "shipping",
+          "visible": true
+        }
+      ],
+      "plannedRoutes": [
+        {
+          "vehicle": "forklift",
+          "seq": 99,
+          "length": 217.11154174804688
+        },
+        {
+          "vehicle": "forklift-2",
+          "seq": 65,
+          "length": 114.53217315673828
+        }
+      ],
+      "clarification": "I could not match part of the request. Use the vehicle and destination names on the map.",
+      "orders": [
+        {
+          "order": 1,
+          "vehicle": "forklift",
+          "from": "packing",
+          "to": "shipping",
+          "seq": 99,
+          "decision": "ADMIT",
+          "mode": "RECORDED_QNX",
+          "run_id": "square-dispatch-4f26b7cb870805aa"
+        },
+        {
+          "order": 2,
+          "vehicle": "forklift-2",
+          "from": "storage",
+          "to": "packing",
+          "seq": 65,
+          "decision": "ADMIT",
+          "mode": "RECORDED_QNX",
+          "run_id": "square-dispatch-4f26b7cb870805aa"
+        }
+      ],
+      "fleetPlan": [
+        {
+          "vehicle": "forklift",
+          "seq": 99,
+          "length": 217.11154174804688
+        },
+        {
+          "vehicle": "forklift-2",
+          "seq": 65,
+          "length": 114.53217315673828
+        },
+        {
+          "vehicle": "carrier",
+          "seq": 43,
+          "length": 165.87814331054688
+        },
+        {
+          "vehicle": "carrier-2",
+          "seq": 11,
+          "length": 62.52323532104492
+        },
+        {
+          "vehicle": "scout",
+          "seq": 147,
+          "length": 192.86773681640625
+        }
+      ],
+      "fleetOrders": [
+        {
+          "order": 1,
+          "vehicle": "forklift",
+          "from": "packing",
+          "to": "shipping",
+          "seq": 99,
+          "decision": "ADMIT",
+          "mode": "RECORDED_QNX",
+          "run_id": "square-dispatch-4f26b7cb870805aa"
+        },
+        {
+          "order": 2,
+          "vehicle": "forklift-2",
+          "from": "storage",
+          "to": "packing",
+          "seq": 65,
+          "decision": "ADMIT",
+          "mode": "RECORDED_QNX",
+          "run_id": "square-dispatch-4f26b7cb870805aa"
+        },
+        {
+          "order": 3,
+          "vehicle": "carrier",
+          "from": "dispatch",
+          "to": "conveyor",
+          "seq": 43,
+          "decision": "ADMIT",
+          "mode": "RECORDED_QNX",
+          "run_id": "square-dispatch-4f26b7cb870805aa"
+        },
+        {
+          "order": 4,
+          "vehicle": "carrier-2",
+          "from": "conveyor",
+          "to": "storage",
+          "seq": 11,
+          "decision": "ADMIT",
+          "mode": "RECORDED_QNX",
+          "run_id": "square-dispatch-4f26b7cb870805aa"
+        },
+        {
+          "order": 5,
+          "vehicle": "scout",
+          "from": "service",
+          "to": "dispatch",
+          "seq": 147,
+          "decision": "ADMIT",
+          "mode": "RECORDED_QNX",
+          "run_id": "square-dispatch-4f26b7cb870805aa"
+        }
+      ]
+    }
+  ],
+  "browser": "Chrome/158.0.8127.108"
+}

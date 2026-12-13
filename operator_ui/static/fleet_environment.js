@@ -202,7 +202,7 @@ function installYardSetting({T, world}, site) {
   }};
 }
 
-function startFactoryEnvironment(site) {
+function startFactoryEnvironment() {
   const version="industrial-floor/1";
   let timer,components,pending=false,closed=false;
   const fittings=document.currentScript?.dataset.fittings;
@@ -214,6 +214,7 @@ function startFactoryEnvironment(site) {
       timer=setTimeout(attach,180);
       return;
     }
+    const {site}=scene;
     pending=true;
     try {
       // Use the same dock buildings in an ordinary shift and the two-truck camera desk.
@@ -255,3 +256,4 @@ function startFactoryEnvironment(site) {
   },{once:true});
   attach();
 }
+startFactoryEnvironment();

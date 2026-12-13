@@ -102,6 +102,16 @@ the deployed commit checked out, `SITE=https://<owner>.github.io/loadwise-rover/
    `python -m scripts.check_public_release --require-current`, which passes once the newest release serves
    this checkout.
 
+## One Map release
+
+[Pages deployed `7de55baca2ea`](https://github.com/jeerun/loadwise-rover/actions/runs/49059048165).
+On December 12 in Vancouver (December 13 UTC), [Pages](releases/pages-2026-12-12-one-map/pages-verification.json)
+and [the film destination](../../../web-sweep/one-map/production.json) matched all 394 published assets and
+manifest `ae39767ed0ae`. [The Chrome visit](releases/pages-2026-12-12-one-map/first-visit/browser.json)
+and the four other hosted checks reference this release. The production [dispatch check](../../../web-sweep/one-map/domain-dispatch-check.json)
+compares the five numbered routes before and after confirmation. The [film handoff](../../../../docs/TEAM_ONBOARDING.md#verify-the-one-map-film)
+ties the browser orders to their recorded QNX decisions.
+
 ## December 12 touch map release
 
 [Pages deployed `7d797db534ea`](https://github.com/jeerun/loadwise-rover/actions/runs/49021792203).

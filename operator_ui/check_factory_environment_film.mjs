@@ -5,6 +5,7 @@ import {readFile} from "node:fs/promises";
 import {join} from "node:path";
 import {gunzipSync} from "node:zlib";
 import {until} from "./chromium.mjs";
+import {environmentSource} from "./factory_environment_source.mjs";
 
 export async function inspectEnvironmentFilm(evaluate){
   return evaluate(`(()=>{
@@ -71,8 +72,7 @@ async function verify(folder){
   assert.equal(movie.environment_sha256,receipt.environment_sha256);
   assert.equal(movie.drive_application_sha256,receipt.application);
   assert.equal(movie.native_run,receipt.native_run);
-  const reg=await read("operator_ui/static/factory-environment-build.json");
-  assert.equal(reg.output.sha256,movie.environment_sha256);
+  assert.equal(await environmentSource(await readFile(join(folder,"factory-run-capture.json"))),movie.environment_sha256);
   const site=await read("sim/factory_square.json"), journal="results/endurance-v2/square-dispatch/wire.json.gz";
   const archived=await readFile(journal), rows=JSON.parse(gunzipSync(archived));
   assert.equal(movie.route_evidence.path,journal);assert.equal(movie.route_evidence.sha256,sha(archived));

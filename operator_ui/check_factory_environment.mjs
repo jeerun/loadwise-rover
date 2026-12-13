@@ -7,6 +7,7 @@ import {join} from "node:path";
 import {deflateSync,inflateSync} from "node:zlib";
 import {until,withBrowser} from "./chromium.mjs";
 import {testClock} from "./fleet_review_clock.mjs";
+import {environmentSource} from "./factory_environment_source.mjs";
 
 const [python,chrome,url,edition,output]=process.argv.slice(2);
 const folder=(python==="--check"?chrome:output)||"results/endurance-review/twin-mobile-pick/factory-environment";
@@ -209,7 +210,7 @@ async function capture(){
   await writeFile(join(folder,edition+".json"),JSON.stringify(r,null,2)+"\n");
   console.log("PASS",edition,r.manifest_sha256,r.cadence,r.comparison?.image_delta);
 }
-async function verify(r){
+async function verify(r,receipt){
   assert.equal(r.schema,"loadwise-factory-environment/1");assert.equal(r.native_run,routes.run_id);
   assert.deepEqual(r.errors,[]);assert.equal(r.solver.rate,1);close(r.solver.time,time);
   assert.deepEqual(r.solver.orders.map(v=>v.seq),seq);assert.deepEqual(r.solver.trucks.map(v=>v.id),ids);
@@ -229,7 +230,7 @@ async function verify(r){
   for(const key of views){const p=r.photos[key];assert.equal(p.sha256,sha(await readFile(join(folder,p.file))));assert.equal(inflateSync(Buffer.from(p.rgb,"base64")).length,96*64*3);}
   if(r.edition==="baseline"){assert.equal(r.manifest_sha256,baseManifest);assert.equal(r.environment_sha256,null);assert.equal(r.environment,null);}
   else {
-    assert.equal(r.environment_sha256,sha(await readFile("operator_ui/static/factory-environment.min.js")));
+    assert.equal(r.environment_sha256,await environmentSource(receipt));
     assert.equal(r.environment?.version,"industrial-floor/1");
     assert.ok(Object.values(r.map).every(v=>v.model.environment===r.environment.version));
     for(const v of Object.values(r.map)){
@@ -273,6 +274,7 @@ function compare(a,b){
   return {image_delta,additional_portal_intersections:extra,p95_change_ms:b.cadence.p95_ms-a.cadence.p95_ms};
 }
 if(python==="--check"){
-  const a=await read(join(folder,"baseline.json")),b=await read(join(folder,"candidate.json"));
-  await verify(a);await verify(b);assert.deepEqual(b.comparison,compare(a,b));console.log("PASS stored, surveyed factory environment and matched real cameras.");
+  const bytes=await readFile(join(folder,"candidate.json"));
+  const a=await read(join(folder,"baseline.json")),b=JSON.parse(bytes);
+  await verify(a);await verify(b,bytes);assert.deepEqual(b.comparison,compare(a,b));console.log("PASS stored, surveyed factory environment and matched real cameras.");
 }else await capture();

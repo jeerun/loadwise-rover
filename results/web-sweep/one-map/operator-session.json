@@ -1,0 +1,366 @@
+{
+  "source": "Recorded browser simulation with fixed operator clock and archived QNX route decisions. The browser performs motion, manual stop, pickup and unloading.",
+  "host_commit": "b818b28bc0bd39f45630414bba35e4dacd8a554d",
+  "manifest_sha256": "ae39767ed0aec83584914a0ad76b76ce29299f726414ffc65684a5902894d3e7",
+  "chrome": "158.0.8127.108",
+  "registered_route_run": "square-dispatch-4f26b7cb870805aa",
+  "passes": [
+    {
+      "pass_id": "orbit",
+      "source_sha256": "7b024b5a506b9318f1a6e79ead8ffc9e7e99fa2bc08803b6fca923fc73565cfe",
+      "frames": 160,
+      "source_size": [
+        3840,
+        2160
+      ],
+      "speed": 2,
+      "sampled_s": [
+        12,
+        24.72
+      ],
+      "cameras": {
+        "scout": 160,
+        "carrier": 160,
+        "carrier-2": 160,
+        "forklift": 160,
+        "forklift-2": 160
+      },
+      "max_error_m": 0.0,
+      "max_error_s": 0.0
+    },
+    {
+      "pass_id": "floor",
+      "source_sha256": "d1a3883a4c4ba844477916fe491b142b7a35fbba5a91e054cfa847c983c9ec61",
+      "frames": 588,
+      "source_size": [
+        3840,
+        2160
+      ],
+      "speed": 1,
+      "sampled_s": [
+        0,
+        23.48
+      ],
+      "cameras": {
+        "scout": 392,
+        "carrier": 312,
+        "carrier-2": 312,
+        "forklift": 398,
+        "forklift-2": 382
+      },
+      "max_error_m": 0.0,
+      "max_error_s": 0.0
+    },
+    {
+      "pass_id": "placed",
+      "source_sha256": "dafc95d9c965271b0a494a89914a779a67b803149b35fbb4716375a70b911db0",
+      "frames": 300,
+      "source_size": [
+        3840,
+        2160
+      ],
+      "speed": 4,
+      "sampled_s": [
+        23.52,
+        71.36
+      ],
+      "cameras": {
+        "scout": 239,
+        "carrier": 152,
+        "carrier-2": 12,
+        "forklift": 155,
+        "forklift-2": 25
+      },
+      "max_error_m": 0.0,
+      "max_error_s": 0.0
+    },
+    {
+      "pass_id": "close",
+      "source_sha256": "1d24eec232b8762d713cbc288acf6c2bde7d5d329752c725548339a901177c0c",
+      "frames": 300,
+      "source_size": [
+        3840,
+        2160
+      ],
+      "speed": 2,
+      "sampled_s": [
+        41,
+        64.92
+      ],
+      "cameras": {
+        "scout": 259,
+        "carrier": 84,
+        "forklift": 37
+      },
+      "max_error_m": 0.0,
+      "max_error_s": 0.0
+    }
+  ],
+  "opening_and_end": "Separate editorial title passes in the same stage, sampled at 2x.",
+  "operator_stop": {
+    "request_s": 14.68,
+    "held_from_s": 15.84,
+    "held_through_s": 18.76,
+    "resume_s": 18.8,
+    "sampled_duration_s": 2.92,
+    "travel_m": {
+      "forklift": 0.0,
+      "forklift-2": 2.7156
+    }
+  },
+  "handoff": "The first 588 frames and vehicle states were reproduced before capturing the 4x continuation. Operator confirms the handoffs through the browser queue. The Scout visits without cargo.",
+  "confirmations": [
+    {
+      "operator": "confirm-unload",
+      "order": 4,
+      "f": 20,
+      "at": 26.71999999999968
+    },
+    {
+      "operator": "confirm-unload",
+      "order": 2,
+      "f": 33,
+      "at": 28.79999999999968
+    },
+    {
+      "operator": "confirm-unload",
+      "order": 3,
+      "f": 160,
+      "at": 49.120000000000076
+    },
+    {
+      "operator": "confirm-unload",
+      "order": 1,
+      "f": 163,
+      "at": 49.60000000000009
+    }
+  ],
+  "orders": [
+    {
+      "order": 1,
+      "vehicle": "forklift",
+      "from": "packing",
+      "to": "shipping",
+      "route_evidence": {
+        "reason": "ADMITTED",
+        "required_margin_m": 0.16,
+        "guest_decision_ns": 4174,
+        "host_roundtrip_ns": 954800,
+        "distance_m": 33.42,
+        "min_clearance_m": 0.37
+      },
+      "seq": 99,
+      "decision": "ADMIT",
+      "mode": "RECORDED_QNX",
+      "run_id": "square-dispatch-4f26b7cb870805aa",
+      "manifest": {
+        "ok": true,
+        "cargo_id": "loaded-pallet",
+        "cargo_label": "Loaded pallet",
+        "mass_kg": 33,
+        "reference": "",
+        "vehicle_id": "forklift",
+        "vehicle_kind": "forklift",
+        "station_id": "shipping",
+        "shelf_level": null,
+        "height_m": null,
+        "target_label": "Shipping gate exit",
+        "target_kind": "approach",
+        "source_run_id": "mixed-d6a58c1a61c2bafb",
+        "source_sha256": "e8c1d275a72bd1aafafcbb75e6d8bf328df2142857f054042b568a8fbc7b0a97",
+        "source_href": "Forklift-Replay.html",
+        "completion_event": "station_arrival"
+      },
+      "requested_at": 0,
+      "loaded_at": 4,
+      "browser_motion_events": [
+        {
+          "time_s": 14.639999999999864,
+          "action": "stop",
+          "source": "browser operator",
+          "xy_m": [
+            52.580977375081396,
+            10.85
+          ]
+        },
+        {
+          "time_s": 18.759999999999778,
+          "action": "resume",
+          "source": "browser operator",
+          "xy_m": [
+            53.13540045200447,
+            10.85
+          ]
+        }
+      ],
+      "arrived_at": 48.23512303922526,
+      "placement_started_at": 49.60000000000009,
+      "placed_at": 53.20000000000009,
+      "placed_height_m": 0
+    },
+    {
+      "order": 2,
+      "vehicle": "forklift-2",
+      "from": "storage",
+      "to": "packing",
+      "route_evidence": {
+        "reason": "ADMITTED",
+        "required_margin_m": 0.16,
+        "guest_decision_ns": 2663,
+        "host_roundtrip_ns": 923800,
+        "distance_m": 17.54,
+        "min_clearance_m": 0.27
+      },
+      "seq": 65,
+      "decision": "ADMIT",
+      "mode": "RECORDED_QNX",
+      "run_id": "square-dispatch-4f26b7cb870805aa",
+      "manifest": {
+        "ok": true,
+        "cargo_id": "loaded-pallet",
+        "cargo_label": "Loaded pallet",
+        "mass_kg": 33,
+        "reference": "",
+        "vehicle_id": "forklift-2",
+        "vehicle_kind": "forklift",
+        "station_id": "packing",
+        "shelf_level": null,
+        "height_m": null,
+        "target_label": "Packing handoff",
+        "target_kind": "approach",
+        "source_run_id": "mixed-d6a58c1a61c2bafb",
+        "source_sha256": "e8c1d275a72bd1aafafcbb75e6d8bf328df2142857f054042b568a8fbc7b0a97",
+        "source_href": "Forklift-Replay.html",
+        "completion_event": "station_arrival"
+      },
+      "requested_at": 0,
+      "loaded_at": 4,
+      "arrived_at": 27.36802501308112,
+      "placement_started_at": 28.79999999999968,
+      "placed_at": 32.39999999999968,
+      "placed_height_m": 0
+    },
+    {
+      "order": 3,
+      "vehicle": "carrier",
+      "from": "dispatch",
+      "to": "conveyor",
+      "route_evidence": {
+        "reason": "ADMITTED",
+        "required_margin_m": 0.12,
+        "guest_decision_ns": 3396,
+        "host_roundtrip_ns": 835800,
+        "distance_m": 25.62,
+        "min_clearance_m": 0.37500000000000006
+      },
+      "seq": 43,
+      "decision": "ADMIT",
+      "mode": "RECORDED_QNX",
+      "run_id": "square-dispatch-4f26b7cb870805aa",
+      "manifest": {
+        "ok": true,
+        "cargo_id": "parts-case",
+        "cargo_label": "Parts case",
+        "mass_kg": 30,
+        "reference": "",
+        "vehicle_id": "carrier",
+        "vehicle_kind": "carrier",
+        "station_id": "conveyor",
+        "shelf_level": null,
+        "height_m": 0.259,
+        "target_label": "Conveyor infeed · 259 mm",
+        "target_kind": "conveyor",
+        "source_run_id": "handoff-cell-b-a86c894ab18f4370",
+        "source_sha256": "6d3cc78276b5b63b915e2a481fcfe121a6d29faf4f918e7e831fa0d9da7bde74",
+        "source_href": "index.html#conveyor",
+        "completion_event": "station_arrival"
+      },
+      "requested_at": 0,
+      "loaded_at": 3.2,
+      "arrived_at": 47.71826086956489,
+      "placement_started_at": 49.120000000000076,
+      "placed_at": 53.520000000000074,
+      "placed_height_m": 0.259
+    },
+    {
+      "order": 4,
+      "vehicle": "carrier-2",
+      "from": "conveyor",
+      "to": "storage",
+      "route_evidence": {
+        "reason": "ADMITTED",
+        "required_margin_m": 0.12,
+        "guest_decision_ns": 1249,
+        "host_roundtrip_ns": 730300,
+        "distance_m": 9.64,
+        "min_clearance_m": 0.6000000000000001
+      },
+      "seq": 11,
+      "decision": "ADMIT",
+      "mode": "RECORDED_QNX",
+      "run_id": "square-dispatch-4f26b7cb870805aa",
+      "manifest": {
+        "ok": true,
+        "cargo_id": "parts-case",
+        "cargo_label": "Parts case",
+        "mass_kg": 30,
+        "reference": "",
+        "vehicle_id": "carrier-2",
+        "vehicle_kind": "carrier",
+        "station_id": "storage",
+        "shelf_level": "low",
+        "height_m": 0.259,
+        "target_label": "Low shelf · 259 mm",
+        "target_kind": "shelf",
+        "source_run_id": "handoff-cell-a-f2eca1c706c59aaa",
+        "source_sha256": "ab039f9967fb81a27776c7d9842408b4d8ab39cf040976cf803a726bc652e33f",
+        "source_href": "index.html#shelftransfer",
+        "completion_event": "station_arrival"
+      },
+      "requested_at": 0,
+      "loaded_at": 3.2,
+      "arrived_at": 25.38260869565199,
+      "placement_started_at": 26.71999999999968,
+      "placed_at": 31.119999999999678,
+      "placed_height_m": 0.259
+    },
+    {
+      "order": 5,
+      "vehicle": "scout",
+      "from": "service",
+      "to": "dispatch",
+      "route_evidence": {
+        "reason": "ADMITTED",
+        "required_margin_m": 0.1,
+        "guest_decision_ns": 2578,
+        "host_roundtrip_ns": 778300,
+        "distance_m": 29.720000000000006,
+        "min_clearance_m": 0.23000000000000004
+      },
+      "seq": 147,
+      "decision": "ADMIT",
+      "mode": "RECORDED_QNX",
+      "run_id": "square-dispatch-4f26b7cb870805aa",
+      "manifest": {
+        "ok": true,
+        "cargo_id": "travel",
+        "cargo_label": "Travel only",
+        "mass_kg": null,
+        "reference": "",
+        "vehicle_id": "scout",
+        "vehicle_kind": "scout",
+        "station_id": "dispatch",
+        "shelf_level": null,
+        "height_m": null,
+        "target_label": "Outbound dispatch",
+        "target_kind": "approach",
+        "source_run_id": null,
+        "source_sha256": null,
+        "source_href": null,
+        "completion_event": "station_arrival"
+      },
+      "requested_at": 0,
+      "arrived_at": 61.74476190476159
+    }
+  ]
+}

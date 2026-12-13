@@ -103,3 +103,31 @@ window.installFleetMapMotion = function installFleetMapMotion({layer, project}) 
   }
   return {sample, draw};
 };
+
+// A full dock can cover all the fixed offsets. Try the remaining corners
+// of free space and keep the leader attached to the projected rail car.
+window.freeRailSlot = function ([x,y], width, height, bounds, others) {
+  const left = 2, right = bounds.width - width - 2;
+  const top = 2, bottom = bounds.height - height - 2;
+  const xs = [left, right], ys = [top, bottom];
+  for (const b of others) {
+    xs.push(b.left - bounds.left - width - 5, b.right - bounds.left + 5);
+    ys.push(b.top - bounds.top - height - 5, b.bottom - bounds.top + 5);
+  }
+  let best, distance = Infinity;
+  for (const u of xs) {
+    if (u < left || u > right) continue;
+    for (const v of ys) {
+      if (v < top || v > bottom) continue;
+      const dx = u + width / 2 - x, dy = v + 1.05 * height - y;
+      const d = dx*dx + dy*dy;
+      if (d >= distance) continue;
+      const a = u + bounds.left, b = v + bounds.top;
+      if (others.some(r => a + width + 4 >= r.left && a - 4 <= r.right &&
+          b + height + 4 >= r.top && b - 4 <= r.bottom)) continue;
+      best = [dx,dy];
+      distance = d;
+    }
+  }
+  return best;
+};

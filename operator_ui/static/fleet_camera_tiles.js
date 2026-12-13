@@ -13,3 +13,35 @@ window.sizeFleetCameraTiles = function (views) {
     canvas.dataset.frozen = "false";
   }
 };
+
+// Windows WebKit can continue rendering to a resized WebGL buffer while its
+// compositor shows only the background. Present that same buffer as a bitmap
+// on this port after its first resize. Keep #world as the input and lens source.
+window.makeMapPresenter = function makeMapPresenter() {
+  if (navigator.platform !== "Win32" || navigator.vendor !== "Apple Computer, Inc.") return null;
+  let initialWidth, initialHeight, copy;
+  return source => {
+    const orbit = source.id === "world";
+    if (copy) copy.canvas.hidden = !orbit;
+    if (!orbit) return;
+    const {width, height} = source;
+    if (!initialWidth) {
+      initialWidth = width;
+      initialHeight = height;
+    }
+    if (!copy) {
+      if (initialWidth === width && initialHeight === height) return;
+      const surface = document.createElement("canvas");
+      surface.setAttribute("aria-hidden", "true");
+      surface.dataset.mapBitmap = "";
+      surface.style.cssText = "position:absolute;inset:0;width:100%;height:100%;pointer-events:none;";
+      copy = surface.getContext("2d");
+      if (!copy) return;
+      source.after(surface);
+    }
+    if (copy.canvas.width !== width) copy.canvas.width = width;
+    if (copy.canvas.height !== height) copy.canvas.height = height;
+    copy.globalCompositeOperation = "copy";
+    copy.drawImage(source, 0, 0);
+  };
+};

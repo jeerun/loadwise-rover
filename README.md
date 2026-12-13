@@ -1,10 +1,14 @@
 # LoadWise Rover
 
-**Can a factory finish its orders if the traffic manager crashes mid-delivery?**
+**One map. Five robots. What happens when you stop one?**
 
-In a [registered fault test](results/lwfc/shift-f-traffic-kill-20261201t130124z/), we terminated the traffic manager on a QNX 8.0 virtual machine. When permission to move expired, the host braked the simulated fleet to rest within **1.09 seconds** of the kill request. The QNX supervisor restarted the manager, which recovered 2,539 journal entries. The fleet resumed and completed **all four orders**.
+[Open the factory map](https://loadwiserover.com/) · [Take the tour](https://loadwiserover.com/?tour=1) · [Scan the map QR](results/web-sweep/one-map/LoadWise-Rover.png) · [Backup map](https://jeerun.github.io/loadwise-rover/)
 
-**[Open the factory map](https://loadwiserover.com/)** · [Take the tour](https://loadwiserover.com/?tour=1) · [Backup map](https://jeerun.github.io/loadwise-rover/) · [Technical replay (2:50)](submission/LoadWise-Factory-Control.mp4) · [Registered results](results/lwfc/README.md)
+Dispatch four loads and a Scout from one screen. Stop Forklift 01 after it clears the approach to Packing. Switch to the camera on Forklift 02 and follow the second pallet. The browser simulates motion along routes admitted in recorded QNX 8.0 trials.
+
+[![A frame from One Map showing the five destinations and two of four handoffs confirmed](results/web-sweep/one-map/Map.jpg)](https://loadwiserover.com/)
+
+[Film captions](results/web-sweep/one-map/LoadWise-One-Map.srt) · [Closing QR frame](results/web-sweep/one-map/TryIt.jpg) · [Check the 2:50 film](docs/TEAM_ONBOARDING.md#verify-the-one-map-film)
 
 ## Run the fleet from one map
 
@@ -20,7 +24,11 @@ In a [registered fault test](results/lwfc/shift-f-traffic-kill-20261201t130124z/
 
 ![Loaded carrier crossing the Shipping F gate](results/endurance-review/factory-square/isaac/carrier.jpg)
 
-## The problem
+## What if the traffic manager stops?
+
+In a [registered fault test](results/lwfc/shift-f-traffic-kill-20261201t130124z/), we terminated the traffic manager on a QNX 8.0 virtual machine. When permission to move expired, the host braked the simulated fleet to rest within **1.09 seconds** of the kill request. The QNX supervisor restarted the manager, which recovered 2,539 journal entries. The fleet resumed and completed **all four orders**.
+
+[Registered results](results/lwfc/README.md) · [Earlier technical replay](submission/LoadWise-Factory-Control.mp4)
 
 Forklifts and carriers share aisles, doors and lifts. A delayed command can outlast the conditions that made it valid. In the registered factory study, QNX issues short-lived permissions called **leases**. The host independently enforces expiry, even when the process that issued a lease can no longer respond.
 

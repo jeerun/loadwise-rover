@@ -10,8 +10,11 @@ def preview_edits():
     let slot = 0;
     while (previews.querySelector('[data-camera-slot="' + slot + '"]')) slot++;
     button.dataset.cameraSlot = slot;
-    button.style.gridColumnStart = slot % 2 + 1;
-    button.style.gridRowStart = Math.floor(slot / 2) + 1;
+    button.style.setProperty("--column", slot % 2 + 1);
+    button.style.setProperty("--row", Math.floor(slot / 2) + 1);
+    button.style.setProperty("--slot", slot + 1);
+    if (slot >= 2) button.dataset.extraFeed = "";
+    button.lastElementChild.dataset.code = actor.code;
     """ + append,
             # Expanded maps also expose the dock to compact-screen keyboard users.
             "&& desktop.matches ? opener : desktop.matches ? browse":
