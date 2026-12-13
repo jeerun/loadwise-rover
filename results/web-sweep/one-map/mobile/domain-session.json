@@ -1,0 +1,1830 @@
+{
+ "chrome": "158.0.8127.108",
+ "manifest": "0b414c6243c710419d9cf4ec11ef39ea3e0a9e5ca5229bd92f61b438428a0b5c",
+ "width": 1920,
+ "height": 1080,
+ "ds": 1,
+ "shots": {
+  "home": {
+   "rect": {
+    "#dispatchShift": [
+     78,
+     198.078125,
+     120.875,
+     36
+    ],
+    "#dispatchComposer": null,
+    "#dispatchConfirm": null,
+    "#map": [
+     79,
+     350.078125,
+     1436,
+     807
+    ],
+    "#dispatchLegs": null,
+    "#mapSizeToggle": [
+     1392.3125,
+     359.078125,
+     113.6875,
+     40
+    ],
+    "#motionMonitor": [
+     89,
+     360.078125,
+     194,
+     202.1875
+    ]
+   },
+   "file": "e010f68f29cf358a74b679a83bb241b6c69265829d78e64220c9e887d9cab974"
+  },
+  "preview": {
+   "rect": {
+    "#dispatchShift": [
+     78,
+     113.953125,
+     120.875,
+     36
+    ],
+    "#dispatchComposer": [
+     863.078125,
+     8,
+     978.921875,
+     239.84375
+    ],
+    "#dispatchConfirm": [
+     1726.984375,
+     204.84375,
+     104.015625,
+     34
+    ],
+    "#map": [
+     79,
+     312.84375,
+     1436,
+     807
+    ],
+    "#dispatchLegs": [
+     876.078125,
+     41.84375,
+     954.921875,
+     157
+    ],
+    "#mapSizeToggle": [
+     1392.3125,
+     321.84375,
+     113.6875,
+     40
+    ],
+    "#motionMonitor": [
+     89,
+     322.84375,
+     194,
+     202.1875
+    ]
+   },
+   "file": "8474772b189a6480d63c1dc895f0f4a75471c1a594347885a41401f485467705"
+  },
+  "sent": {
+   "rect": {
+    "#dispatchShift": [
+     78,
+     -15.921875,
+     120.875,
+     36
+    ],
+    "#dispatchComposer": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "#dispatchConfirm": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "#map": [
+     79,
+     136.078125,
+     1436,
+     807
+    ],
+    "#dispatchLegs": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "#mapSizeToggle": [
+     1392.3125,
+     145.078125,
+     113.6875,
+     40
+    ],
+    "#motionMonitor": [
+     89,
+     146.078125,
+     194,
+     391.5
+    ]
+   },
+   "file": "fcf35939c97977945d36dfb0535beefe1ac33caa2c0d7c82f35e1c3419e56d92"
+  }
+ },
+ "frames": [],
+ "url": "https://loadwiserover.com/submission/Fleet-Orders.html?drive=curves",
+ "pointer": true,
+ "preview": [
+  [
+   "forklift",
+   99,
+   635.1416015625
+  ],
+  [
+   "forklift-2",
+   65,
+   345.4462585449219
+  ],
+  [
+   "carrier",
+   43,
+   473.39288330078125
+  ],
+  [
+   "carrier-2",
+   11,
+   181.570556640625
+  ],
+  [
+   "scout",
+   147,
+   558.3657836914062
+  ]
+ ],
+ "orders": [
+  [
+   "forklift",
+   "shipping",
+   99,
+   "ADMIT",
+   "RECORDED_QNX",
+   "square-dispatch-4f26b7cb870805aa"
+  ],
+  [
+   "forklift-2",
+   "packing",
+   65,
+   "ADMIT",
+   "RECORDED_QNX",
+   "square-dispatch-4f26b7cb870805aa"
+  ],
+  [
+   "carrier",
+   "conveyor",
+   43,
+   "ADMIT",
+   "RECORDED_QNX",
+   "square-dispatch-4f26b7cb870805aa"
+  ],
+  [
+   "carrier-2",
+   "storage",
+   11,
+   "ADMIT",
+   "RECORDED_QNX",
+   "square-dispatch-4f26b7cb870805aa"
+  ],
+  [
+   "scout",
+   "dispatch",
+   147,
+   "ADMIT",
+   "RECORDED_QNX",
+   "square-dispatch-4f26b7cb870805aa"
+  ]
+ ],
+ "match": {
+  "sha": "d1a3883a4c4ba844477916fe491b142b7a35fbba5a91e054cfa847c983c9ec61",
+  "frames": 588,
+  "vehicles": 5,
+  "xy_tolerance_m": 0.000001
+ },
+ "events": [
+  {
+   "f": 0,
+   "at": 23.519999999999676,
+   "orders": [
+    [
+     1,
+     "forklift",
+     "shipping",
+     null,
+     null,
+     null
+    ],
+    [
+     2,
+     "forklift-2",
+     "packing",
+     null,
+     null,
+     null
+    ],
+    [
+     3,
+     "carrier",
+     "conveyor",
+     null,
+     null,
+     null
+    ],
+    [
+     4,
+     "carrier-2",
+     "storage",
+     null,
+     null,
+     null
+    ],
+    [
+     5,
+     "scout",
+     "dispatch",
+     null,
+     null,
+     null
+    ]
+   ],
+   "buttons": [],
+   "states": [
+    [
+     "carrier",
+     "Waiting",
+     "dispatch",
+     30
+    ],
+    [
+     "forklift",
+     "Moving",
+     "packing",
+     33
+    ],
+    [
+     "scout",
+     "Waiting",
+     "service",
+     null
+    ],
+    [
+     "forklift-2",
+     "Moving",
+     "storage",
+     33
+    ],
+    [
+     "carrier-2",
+     "Moving",
+     "conveyor",
+     30
+    ]
+   ]
+  },
+  {
+   "f": 12,
+   "at": 25.439999999999678,
+   "orders": [
+    [
+     1,
+     "forklift",
+     "shipping",
+     null,
+     null,
+     null
+    ],
+    [
+     2,
+     "forklift-2",
+     "packing",
+     null,
+     null,
+     null
+    ],
+    [
+     3,
+     "carrier",
+     "conveyor",
+     null,
+     null,
+     null
+    ],
+    [
+     4,
+     "carrier-2",
+     "storage",
+     25.38260869565199,
+     null,
+     null
+    ],
+    [
+     5,
+     "scout",
+     "dispatch",
+     null,
+     null,
+     null
+    ]
+   ],
+   "buttons": [
+    [
+     4,
+     false,
+     "Place on shelf",
+     1
+    ]
+   ],
+   "states": [
+    [
+     "carrier",
+     "Moving",
+     "dispatch",
+     30
+    ],
+    [
+     "forklift",
+     "Moving",
+     "packing",
+     33
+    ],
+    [
+     "scout",
+     "Waiting",
+     "service",
+     null
+    ],
+    [
+     "forklift-2",
+     "Moving",
+     "storage",
+     33
+    ],
+    [
+     "carrier-2",
+     "Arrived",
+     "storage",
+     30
+    ]
+   ]
+  },
+  {
+   "operator": "confirm-unload",
+   "order": 4,
+   "f": 20,
+   "at": 26.71999999999968
+  },
+  {
+   "f": 21,
+   "at": 26.87999999999968,
+   "orders": [
+    [
+     1,
+     "forklift",
+     "shipping",
+     null,
+     null,
+     null
+    ],
+    [
+     2,
+     "forklift-2",
+     "packing",
+     null,
+     null,
+     null
+    ],
+    [
+     3,
+     "carrier",
+     "conveyor",
+     null,
+     null,
+     null
+    ],
+    [
+     4,
+     "carrier-2",
+     "storage",
+     25.38260869565199,
+     26.71999999999968,
+     null
+    ],
+    [
+     5,
+     "scout",
+     "dispatch",
+     null,
+     null,
+     null
+    ]
+   ],
+   "buttons": [
+    [
+     4,
+     true,
+     "Handing off",
+     1
+    ]
+   ],
+   "states": [
+    [
+     "carrier",
+     "Moving",
+     "dispatch",
+     30
+    ],
+    [
+     "forklift",
+     "Moving",
+     "packing",
+     33
+    ],
+    [
+     "scout",
+     "Waiting",
+     "service",
+     null
+    ],
+    [
+     "forklift-2",
+     "Moving",
+     "storage",
+     33
+    ],
+    [
+     "carrier-2",
+     "Handing off",
+     "storage",
+     30
+    ]
+   ]
+  },
+  {
+   "f": 25,
+   "at": 27.51999999999968,
+   "orders": [
+    [
+     1,
+     "forklift",
+     "shipping",
+     null,
+     null,
+     null
+    ],
+    [
+     2,
+     "forklift-2",
+     "packing",
+     27.36802501308112,
+     null,
+     null
+    ],
+    [
+     3,
+     "carrier",
+     "conveyor",
+     null,
+     null,
+     null
+    ],
+    [
+     4,
+     "carrier-2",
+     "storage",
+     25.38260869565199,
+     26.71999999999968,
+     null
+    ],
+    [
+     5,
+     "scout",
+     "dispatch",
+     null,
+     null,
+     null
+    ]
+   ],
+   "buttons": [
+    [
+     4,
+     true,
+     "Handing off",
+     1
+    ],
+    [
+     2,
+     false,
+     "Place pallet",
+     1
+    ]
+   ],
+   "states": [
+    [
+     "carrier",
+     "Moving",
+     "dispatch",
+     30
+    ],
+    [
+     "forklift",
+     "Moving",
+     "packing",
+     33
+    ],
+    [
+     "scout",
+     "Waiting",
+     "service",
+     null
+    ],
+    [
+     "forklift-2",
+     "Arrived",
+     "packing",
+     33
+    ],
+    [
+     "carrier-2",
+     "Handing off",
+     "storage",
+     30
+    ]
+   ]
+  },
+  {
+   "operator": "confirm-unload",
+   "order": 2,
+   "f": 33,
+   "at": 28.79999999999968
+  },
+  {
+   "f": 34,
+   "at": 28.95999999999968,
+   "orders": [
+    [
+     1,
+     "forklift",
+     "shipping",
+     null,
+     null,
+     null
+    ],
+    [
+     2,
+     "forklift-2",
+     "packing",
+     27.36802501308112,
+     28.79999999999968,
+     null
+    ],
+    [
+     3,
+     "carrier",
+     "conveyor",
+     null,
+     null,
+     null
+    ],
+    [
+     4,
+     "carrier-2",
+     "storage",
+     25.38260869565199,
+     26.71999999999968,
+     null
+    ],
+    [
+     5,
+     "scout",
+     "dispatch",
+     null,
+     null,
+     null
+    ]
+   ],
+   "buttons": [
+    [
+     4,
+     true,
+     "Handing off",
+     1
+    ],
+    [
+     2,
+     true,
+     "Placing",
+     1
+    ]
+   ],
+   "states": [
+    [
+     "carrier",
+     "Moving",
+     "dispatch",
+     30
+    ],
+    [
+     "forklift",
+     "Moving",
+     "packing",
+     33
+    ],
+    [
+     "scout",
+     "Waiting",
+     "service",
+     null
+    ],
+    [
+     "forklift-2",
+     "Placing",
+     "packing",
+     33
+    ],
+    [
+     "carrier-2",
+     "Handing off",
+     "storage",
+     30
+    ]
+   ]
+  },
+  {
+   "f": 48,
+   "at": 31.199999999999683,
+   "orders": [
+    [
+     1,
+     "forklift",
+     "shipping",
+     null,
+     null,
+     null
+    ],
+    [
+     2,
+     "forklift-2",
+     "packing",
+     27.36802501308112,
+     28.79999999999968,
+     null
+    ],
+    [
+     3,
+     "carrier",
+     "conveyor",
+     null,
+     null,
+     null
+    ],
+    [
+     4,
+     "carrier-2",
+     "storage",
+     25.38260869565199,
+     26.71999999999968,
+     31.119999999999678
+    ],
+    [
+     5,
+     "scout",
+     "dispatch",
+     null,
+     null,
+     null
+    ]
+   ],
+   "buttons": [
+    [
+     2,
+     true,
+     "Placing",
+     1
+    ]
+   ],
+   "states": [
+    [
+     "carrier",
+     "Moving",
+     "dispatch",
+     30
+    ],
+    [
+     "forklift",
+     "Moving",
+     "packing",
+     33
+    ],
+    [
+     "scout",
+     "Waiting",
+     "service",
+     null
+    ],
+    [
+     "forklift-2",
+     "Placing",
+     "packing",
+     33
+    ],
+    [
+     "carrier-2",
+     "Placed",
+     "storage",
+     null
+    ]
+   ]
+  },
+  {
+   "f": 56,
+   "at": 32.47999999999969,
+   "orders": [
+    [
+     1,
+     "forklift",
+     "shipping",
+     null,
+     null,
+     null
+    ],
+    [
+     2,
+     "forklift-2",
+     "packing",
+     27.36802501308112,
+     28.79999999999968,
+     32.39999999999968
+    ],
+    [
+     3,
+     "carrier",
+     "conveyor",
+     null,
+     null,
+     null
+    ],
+    [
+     4,
+     "carrier-2",
+     "storage",
+     25.38260869565199,
+     26.71999999999968,
+     31.119999999999678
+    ],
+    [
+     5,
+     "scout",
+     "dispatch",
+     null,
+     null,
+     null
+    ]
+   ],
+   "buttons": [],
+   "states": [
+    [
+     "carrier",
+     "Moving",
+     "dispatch",
+     30
+    ],
+    [
+     "forklift",
+     "Moving",
+     "packing",
+     33
+    ],
+    [
+     "scout",
+     "Waiting",
+     "service",
+     null
+    ],
+    [
+     "forklift-2",
+     "Placed",
+     "packing",
+     null
+    ],
+    [
+     "carrier-2",
+     "Placed",
+     "storage",
+     null
+    ]
+   ]
+  },
+  {
+   "f": 62,
+   "at": 33.43999999999971,
+   "orders": [
+    [
+     1,
+     "forklift",
+     "shipping",
+     null,
+     null,
+     null
+    ],
+    [
+     2,
+     "forklift-2",
+     "packing",
+     27.36802501308112,
+     28.79999999999968,
+     32.39999999999968
+    ],
+    [
+     3,
+     "carrier",
+     "conveyor",
+     null,
+     null,
+     null
+    ],
+    [
+     4,
+     "carrier-2",
+     "storage",
+     25.38260869565199,
+     26.71999999999968,
+     31.119999999999678
+    ],
+    [
+     5,
+     "scout",
+     "dispatch",
+     null,
+     null,
+     null
+    ]
+   ],
+   "buttons": [],
+   "states": [
+    [
+     "carrier",
+     "Moving",
+     "dispatch",
+     30
+    ],
+    [
+     "forklift",
+     "Moving",
+     "packing",
+     33
+    ],
+    [
+     "scout",
+     "Moving",
+     "service",
+     null
+    ],
+    [
+     "forklift-2",
+     "Placed",
+     "packing",
+     null
+    ],
+    [
+     "carrier-2",
+     "Placed",
+     "storage",
+     null
+    ]
+   ]
+  },
+  {
+   "f": 152,
+   "at": 47.840000000000046,
+   "orders": [
+    [
+     1,
+     "forklift",
+     "shipping",
+     null,
+     null,
+     null
+    ],
+    [
+     2,
+     "forklift-2",
+     "packing",
+     27.36802501308112,
+     28.79999999999968,
+     32.39999999999968
+    ],
+    [
+     3,
+     "carrier",
+     "conveyor",
+     47.71826086956489,
+     null,
+     null
+    ],
+    [
+     4,
+     "carrier-2",
+     "storage",
+     25.38260869565199,
+     26.71999999999968,
+     31.119999999999678
+    ],
+    [
+     5,
+     "scout",
+     "dispatch",
+     null,
+     null,
+     null
+    ]
+   ],
+   "buttons": [
+    [
+     3,
+     false,
+     "Hand off to belt",
+     1
+    ]
+   ],
+   "states": [
+    [
+     "carrier",
+     "Arrived",
+     "conveyor",
+     30
+    ],
+    [
+     "forklift",
+     "Moving",
+     "packing",
+     33
+    ],
+    [
+     "scout",
+     "Moving",
+     "service",
+     null
+    ],
+    [
+     "forklift-2",
+     "Placed",
+     "packing",
+     null
+    ],
+    [
+     "carrier-2",
+     "Placed",
+     "storage",
+     null
+    ]
+   ]
+  },
+  {
+   "f": 155,
+   "at": 48.32000000000006,
+   "orders": [
+    [
+     1,
+     "forklift",
+     "shipping",
+     48.23512303922526,
+     null,
+     null
+    ],
+    [
+     2,
+     "forklift-2",
+     "packing",
+     27.36802501308112,
+     28.79999999999968,
+     32.39999999999968
+    ],
+    [
+     3,
+     "carrier",
+     "conveyor",
+     47.71826086956489,
+     null,
+     null
+    ],
+    [
+     4,
+     "carrier-2",
+     "storage",
+     25.38260869565199,
+     26.71999999999968,
+     31.119999999999678
+    ],
+    [
+     5,
+     "scout",
+     "dispatch",
+     null,
+     null,
+     null
+    ]
+   ],
+   "buttons": [
+    [
+     3,
+     false,
+     "Hand off to belt",
+     1
+    ],
+    [
+     1,
+     false,
+     "Place pallet",
+     1
+    ]
+   ],
+   "states": [
+    [
+     "carrier",
+     "Arrived",
+     "conveyor",
+     30
+    ],
+    [
+     "forklift",
+     "Arrived",
+     "shipping",
+     33
+    ],
+    [
+     "scout",
+     "Moving",
+     "service",
+     null
+    ],
+    [
+     "forklift-2",
+     "Placed",
+     "packing",
+     null
+    ],
+    [
+     "carrier-2",
+     "Placed",
+     "storage",
+     null
+    ]
+   ]
+  },
+  {
+   "operator": "confirm-unload",
+   "order": 3,
+   "f": 160,
+   "at": 49.120000000000076
+  },
+  {
+   "f": 161,
+   "at": 49.28000000000008,
+   "orders": [
+    [
+     1,
+     "forklift",
+     "shipping",
+     48.23512303922526,
+     null,
+     null
+    ],
+    [
+     2,
+     "forklift-2",
+     "packing",
+     27.36802501308112,
+     28.79999999999968,
+     32.39999999999968
+    ],
+    [
+     3,
+     "carrier",
+     "conveyor",
+     47.71826086956489,
+     49.120000000000076,
+     null
+    ],
+    [
+     4,
+     "carrier-2",
+     "storage",
+     25.38260869565199,
+     26.71999999999968,
+     31.119999999999678
+    ],
+    [
+     5,
+     "scout",
+     "dispatch",
+     null,
+     null,
+     null
+    ]
+   ],
+   "buttons": [
+    [
+     3,
+     true,
+     "Handing off",
+     1
+    ],
+    [
+     1,
+     false,
+     "Place pallet",
+     1
+    ]
+   ],
+   "states": [
+    [
+     "carrier",
+     "Handing off",
+     "conveyor",
+     30
+    ],
+    [
+     "forklift",
+     "Arrived",
+     "shipping",
+     33
+    ],
+    [
+     "scout",
+     "Moving",
+     "service",
+     null
+    ],
+    [
+     "forklift-2",
+     "Placed",
+     "packing",
+     null
+    ],
+    [
+     "carrier-2",
+     "Placed",
+     "storage",
+     null
+    ]
+   ]
+  },
+  {
+   "operator": "confirm-unload",
+   "order": 1,
+   "f": 163,
+   "at": 49.60000000000009
+  },
+  {
+   "f": 164,
+   "at": 49.76000000000009,
+   "orders": [
+    [
+     1,
+     "forklift",
+     "shipping",
+     48.23512303922526,
+     49.60000000000009,
+     null
+    ],
+    [
+     2,
+     "forklift-2",
+     "packing",
+     27.36802501308112,
+     28.79999999999968,
+     32.39999999999968
+    ],
+    [
+     3,
+     "carrier",
+     "conveyor",
+     47.71826086956489,
+     49.120000000000076,
+     null
+    ],
+    [
+     4,
+     "carrier-2",
+     "storage",
+     25.38260869565199,
+     26.71999999999968,
+     31.119999999999678
+    ],
+    [
+     5,
+     "scout",
+     "dispatch",
+     null,
+     null,
+     null
+    ]
+   ],
+   "buttons": [
+    [
+     3,
+     true,
+     "Handing off",
+     1
+    ],
+    [
+     1,
+     true,
+     "Placing",
+     1
+    ]
+   ],
+   "states": [
+    [
+     "carrier",
+     "Handing off",
+     "conveyor",
+     30
+    ],
+    [
+     "forklift",
+     "Placing",
+     "shipping",
+     33
+    ],
+    [
+     "scout",
+     "Moving",
+     "service",
+     null
+    ],
+    [
+     "forklift-2",
+     "Placed",
+     "packing",
+     null
+    ],
+    [
+     "carrier-2",
+     "Placed",
+     "storage",
+     null
+    ]
+   ]
+  },
+  {
+   "f": 186,
+   "at": 53.28000000000017,
+   "orders": [
+    [
+     1,
+     "forklift",
+     "shipping",
+     48.23512303922526,
+     49.60000000000009,
+     53.20000000000009
+    ],
+    [
+     2,
+     "forklift-2",
+     "packing",
+     27.36802501308112,
+     28.79999999999968,
+     32.39999999999968
+    ],
+    [
+     3,
+     "carrier",
+     "conveyor",
+     47.71826086956489,
+     49.120000000000076,
+     null
+    ],
+    [
+     4,
+     "carrier-2",
+     "storage",
+     25.38260869565199,
+     26.71999999999968,
+     31.119999999999678
+    ],
+    [
+     5,
+     "scout",
+     "dispatch",
+     null,
+     null,
+     null
+    ]
+   ],
+   "buttons": [
+    [
+     3,
+     true,
+     "Handing off",
+     1
+    ]
+   ],
+   "states": [
+    [
+     "carrier",
+     "Handing off",
+     "conveyor",
+     30
+    ],
+    [
+     "forklift",
+     "Placed",
+     "shipping",
+     null
+    ],
+    [
+     "scout",
+     "Moving",
+     "service",
+     null
+    ],
+    [
+     "forklift-2",
+     "Placed",
+     "packing",
+     null
+    ],
+    [
+     "carrier-2",
+     "Placed",
+     "storage",
+     null
+    ]
+   ]
+  },
+  {
+   "f": 188,
+   "at": 53.60000000000018,
+   "orders": [
+    [
+     1,
+     "forklift",
+     "shipping",
+     48.23512303922526,
+     49.60000000000009,
+     53.20000000000009
+    ],
+    [
+     2,
+     "forklift-2",
+     "packing",
+     27.36802501308112,
+     28.79999999999968,
+     32.39999999999968
+    ],
+    [
+     3,
+     "carrier",
+     "conveyor",
+     47.71826086956489,
+     49.120000000000076,
+     53.520000000000074
+    ],
+    [
+     4,
+     "carrier-2",
+     "storage",
+     25.38260869565199,
+     26.71999999999968,
+     31.119999999999678
+    ],
+    [
+     5,
+     "scout",
+     "dispatch",
+     null,
+     null,
+     null
+    ]
+   ],
+   "buttons": [],
+   "states": [
+    [
+     "carrier",
+     "Placed",
+     "conveyor",
+     null
+    ],
+    [
+     "forklift",
+     "Placed",
+     "shipping",
+     null
+    ],
+    [
+     "scout",
+     "Moving",
+     "service",
+     null
+    ],
+    [
+     "forklift-2",
+     "Placed",
+     "packing",
+     null
+    ],
+    [
+     "carrier-2",
+     "Placed",
+     "storage",
+     null
+    ]
+   ]
+  },
+  {
+   "f": 239,
+   "at": 61.76000000000037,
+   "orders": [
+    [
+     1,
+     "forklift",
+     "shipping",
+     48.23512303922526,
+     49.60000000000009,
+     53.20000000000009
+    ],
+    [
+     2,
+     "forklift-2",
+     "packing",
+     27.36802501308112,
+     28.79999999999968,
+     32.39999999999968
+    ],
+    [
+     3,
+     "carrier",
+     "conveyor",
+     47.71826086956489,
+     49.120000000000076,
+     53.520000000000074
+    ],
+    [
+     4,
+     "carrier-2",
+     "storage",
+     25.38260869565199,
+     26.71999999999968,
+     31.119999999999678
+    ],
+    [
+     5,
+     "scout",
+     "dispatch",
+     61.74476190476159,
+     null,
+     null
+    ]
+   ],
+   "buttons": [],
+   "states": [
+    [
+     "carrier",
+     "Placed",
+     "conveyor",
+     null
+    ],
+    [
+     "forklift",
+     "Placed",
+     "shipping",
+     null
+    ],
+    [
+     "scout",
+     "Arrived",
+     "dispatch",
+     null
+    ],
+    [
+     "forklift-2",
+     "Placed",
+     "packing",
+     null
+    ],
+    [
+     "carrier-2",
+     "Placed",
+     "storage",
+     null
+    ]
+   ]
+  }
+ ],
+ "end": {
+  "at": 71.36000000000026,
+  "orders": [
+   [
+    1,
+    "forklift",
+    "shipping",
+    48.23512303922526,
+    49.60000000000009,
+    53.20000000000009
+   ],
+   [
+    2,
+    "forklift-2",
+    "packing",
+    27.36802501308112,
+    28.79999999999968,
+    32.39999999999968
+   ],
+   [
+    3,
+    "carrier",
+    "conveyor",
+    47.71826086956489,
+    49.120000000000076,
+    53.520000000000074
+   ],
+   [
+    4,
+    "carrier-2",
+    "storage",
+    25.38260869565199,
+    26.71999999999968,
+    31.119999999999678
+   ],
+   [
+    5,
+    "scout",
+    "dispatch",
+    61.74476190476159,
+    null,
+    null
+   ]
+  ],
+  "buttons": [],
+  "states": [
+   [
+    "carrier",
+    "Placed",
+    "conveyor",
+    null
+   ],
+   [
+    "forklift",
+    "Placed",
+    "shipping",
+    null
+   ],
+   [
+    "scout",
+    "Arrived",
+    "dispatch",
+    null
+   ],
+   [
+    "forklift-2",
+    "Placed",
+    "packing",
+    null
+   ],
+   [
+    "carrier-2",
+    "Placed",
+    "storage",
+    null
+   ]
+  ]
+ },
+ "summary": [
+  {
+   "order": 1,
+   "vehicle": "forklift",
+   "from": "packing",
+   "to": "shipping",
+   "route_evidence": {
+    "reason": "ADMITTED",
+    "required_margin_m": 0.16,
+    "guest_decision_ns": 4174,
+    "host_roundtrip_ns": 954800,
+    "distance_m": 33.42,
+    "min_clearance_m": 0.37
+   },
+   "seq": 99,
+   "decision": "ADMIT",
+   "mode": "RECORDED_QNX",
+   "run_id": "square-dispatch-4f26b7cb870805aa",
+   "manifest": {
+    "ok": true,
+    "cargo_id": "loaded-pallet",
+    "cargo_label": "Loaded pallet",
+    "mass_kg": 33,
+    "reference": "",
+    "vehicle_id": "forklift",
+    "vehicle_kind": "forklift",
+    "station_id": "shipping",
+    "shelf_level": null,
+    "height_m": null,
+    "target_label": "Shipping gate exit",
+    "target_kind": "approach",
+    "source_run_id": "mixed-d6a58c1a61c2bafb",
+    "source_sha256": "e8c1d275a72bd1aafafcbb75e6d8bf328df2142857f054042b568a8fbc7b0a97",
+    "source_href": "Forklift-Replay.html",
+    "completion_event": "station_arrival"
+   },
+   "requested_at": 0,
+   "loaded_at": 4,
+   "browser_motion_events": [
+    {
+     "time_s": 14.639999999999864,
+     "action": "stop",
+     "source": "browser operator",
+     "xy_m": [
+      52.580977375081396,
+      10.85
+     ]
+    },
+    {
+     "time_s": 18.759999999999778,
+     "action": "resume",
+     "source": "browser operator",
+     "xy_m": [
+      53.13540045200447,
+      10.85
+     ]
+    }
+   ],
+   "arrived_at": 48.23512303922526,
+   "placement_started_at": 49.60000000000009,
+   "placed_at": 53.20000000000009,
+   "placed_height_m": 0
+  },
+  {
+   "order": 2,
+   "vehicle": "forklift-2",
+   "from": "storage",
+   "to": "packing",
+   "route_evidence": {
+    "reason": "ADMITTED",
+    "required_margin_m": 0.16,
+    "guest_decision_ns": 2663,
+    "host_roundtrip_ns": 923800,
+    "distance_m": 17.54,
+    "min_clearance_m": 0.27
+   },
+   "seq": 65,
+   "decision": "ADMIT",
+   "mode": "RECORDED_QNX",
+   "run_id": "square-dispatch-4f26b7cb870805aa",
+   "manifest": {
+    "ok": true,
+    "cargo_id": "loaded-pallet",
+    "cargo_label": "Loaded pallet",
+    "mass_kg": 33,
+    "reference": "",
+    "vehicle_id": "forklift-2",
+    "vehicle_kind": "forklift",
+    "station_id": "packing",
+    "shelf_level": null,
+    "height_m": null,
+    "target_label": "Packing handoff",
+    "target_kind": "approach",
+    "source_run_id": "mixed-d6a58c1a61c2bafb",
+    "source_sha256": "e8c1d275a72bd1aafafcbb75e6d8bf328df2142857f054042b568a8fbc7b0a97",
+    "source_href": "Forklift-Replay.html",
+    "completion_event": "station_arrival"
+   },
+   "requested_at": 0,
+   "loaded_at": 4,
+   "arrived_at": 27.36802501308112,
+   "placement_started_at": 28.79999999999968,
+   "placed_at": 32.39999999999968,
+   "placed_height_m": 0
+  },
+  {
+   "order": 3,
+   "vehicle": "carrier",
+   "from": "dispatch",
+   "to": "conveyor",
+   "route_evidence": {
+    "reason": "ADMITTED",
+    "required_margin_m": 0.12,
+    "guest_decision_ns": 3396,
+    "host_roundtrip_ns": 835800,
+    "distance_m": 25.62,
+    "min_clearance_m": 0.37500000000000006
+   },
+   "seq": 43,
+   "decision": "ADMIT",
+   "mode": "RECORDED_QNX",
+   "run_id": "square-dispatch-4f26b7cb870805aa",
+   "manifest": {
+    "ok": true,
+    "cargo_id": "parts-case",
+    "cargo_label": "Parts case",
+    "mass_kg": 30,
+    "reference": "",
+    "vehicle_id": "carrier",
+    "vehicle_kind": "carrier",
+    "station_id": "conveyor",
+    "shelf_level": null,
+    "height_m": 0.259,
+    "target_label": "Conveyor infeed · 259 mm",
+    "target_kind": "conveyor",
+    "source_run_id": "handoff-cell-b-a86c894ab18f4370",
+    "source_sha256": "6d3cc78276b5b63b915e2a481fcfe121a6d29faf4f918e7e831fa0d9da7bde74",
+    "source_href": "index.html#conveyor",
+    "completion_event": "station_arrival"
+   },
+   "requested_at": 0,
+   "loaded_at": 3.2,
+   "arrived_at": 47.71826086956489,
+   "placement_started_at": 49.120000000000076,
+   "placed_at": 53.520000000000074,
+   "placed_height_m": 0.259
+  },
+  {
+   "order": 4,
+   "vehicle": "carrier-2",
+   "from": "conveyor",
+   "to": "storage",
+   "route_evidence": {
+    "reason": "ADMITTED",
+    "required_margin_m": 0.12,
+    "guest_decision_ns": 1249,
+    "host_roundtrip_ns": 730300,
+    "distance_m": 9.64,
+    "min_clearance_m": 0.6000000000000001
+   },
+   "seq": 11,
+   "decision": "ADMIT",
+   "mode": "RECORDED_QNX",
+   "run_id": "square-dispatch-4f26b7cb870805aa",
+   "manifest": {
+    "ok": true,
+    "cargo_id": "parts-case",
+    "cargo_label": "Parts case",
+    "mass_kg": 30,
+    "reference": "",
+    "vehicle_id": "carrier-2",
+    "vehicle_kind": "carrier",
+    "station_id": "storage",
+    "shelf_level": "low",
+    "height_m": 0.259,
+    "target_label": "Low shelf · 259 mm",
+    "target_kind": "shelf",
+    "source_run_id": "handoff-cell-a-f2eca1c706c59aaa",
+    "source_sha256": "ab039f9967fb81a27776c7d9842408b4d8ab39cf040976cf803a726bc652e33f",
+    "source_href": "index.html#shelftransfer",
+    "completion_event": "station_arrival"
+   },
+   "requested_at": 0,
+   "loaded_at": 3.2,
+   "arrived_at": 25.38260869565199,
+   "placement_started_at": 26.71999999999968,
+   "placed_at": 31.119999999999678,
+   "placed_height_m": 0.259
+  },
+  {
+   "order": 5,
+   "vehicle": "scout",
+   "from": "service",
+   "to": "dispatch",
+   "route_evidence": {
+    "reason": "ADMITTED",
+    "required_margin_m": 0.1,
+    "guest_decision_ns": 2578,
+    "host_roundtrip_ns": 778300,
+    "distance_m": 29.720000000000006,
+    "min_clearance_m": 0.23000000000000004
+   },
+   "seq": 147,
+   "decision": "ADMIT",
+   "mode": "RECORDED_QNX",
+   "run_id": "square-dispatch-4f26b7cb870805aa",
+   "manifest": {
+    "ok": true,
+    "cargo_id": "travel",
+    "cargo_label": "Travel only",
+    "mass_kg": null,
+    "reference": "",
+    "vehicle_id": "scout",
+    "vehicle_kind": "scout",
+    "station_id": "dispatch",
+    "shelf_level": null,
+    "height_m": null,
+    "target_label": "Outbound dispatch",
+    "target_kind": "approach",
+    "source_run_id": null,
+    "source_sha256": null,
+    "source_href": null,
+    "completion_event": "station_arrival"
+   },
+   "requested_at": 0,
+   "arrived_at": 61.74476190476159
+  }
+ ]
+}

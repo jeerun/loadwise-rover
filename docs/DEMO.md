@@ -1,5 +1,17 @@
 # Demonstrate a factory transfer
 
+## Open with the whole factory
+
+Use [loadwiserover.com](https://loadwiserover.com/) for the **One Map** presentation. The current English film is `LoadWise-One-Map.mp4` (2:50.20) in the private handoff. [Check its digest and captions](TEAM_ONBOARDING.md#verify-the-one-map-film) before upload. The studies linked below have different footage and QR codes.
+
+| Film | What to try |
+| --- | --- |
+| 0:00 | Choose **Try all 5 robots**. Match each numbered route to its destination. Select **Send 5 orders → Expand map**. |
+| 0:26 | Open Forklift 01. Wait for the turn towards Shipping F, press **Stop** and return to the map. Follow Forklift 02 towards Packing. Resume 01. |
+| 0:38 | Confirm the four unloads as the trucks arrive. Check that the Scout visits Outbound empty. |
+| 2:08 | Open [Traffic stop](https://loadwiserover.com/submission/Traffic-Stop.html). Here a QNX process exits. Follow the last grant through expiry to host braking in the separate recorded experiment. |
+| 2:38 | Scan the QR or enter **loadwiserover.com** to run a new browser shift. |
+
 ## Five-minute presenter script
 
 Present from the factory control room, `submission/Fleet-Orders.html`, opened from disk in Chrome or Edge. Use only the controls below. They are the same controls the [judge's guide](JUDGES.md#five-minute-path) names, and `node operator_ui/check_judge_path.mjs` presses them on a desktop and a phone. Say "recorded" for every QNX decision on screen. The page replays the decisions; it does not contact a guest.
@@ -18,7 +30,7 @@ Close with the limits: one VirtualBox guest, simulation only, no hardware and no
 
 Open the map and send the prepared 33 kg pallet to Shipping F with **Send delivery**. Follow the assigned vehicle. For a custom job, choose **Parts case · 30 kg** and a receiving shelf. To inspect the warehouse machinery, press **Pickup records** and choose a carton by rack, shelf and bay. **Replay pallet pickup** opens the workcell on its own recorded clock. Return to the map to continue the shift. [Factory control room](../submission/Fleet-Orders.html) · [Recorded stock workcell](../submission/Pallet-Rack.html)
 
-The candidate film shows actual operator input followed by separately identified physical experiments. The extended edition provides a longer look at the freight route, rail bend, conveyors and two-wheel recovery. Both carry English narration, selectable captions and chapter markers. [Candidate film](../submission/LoadWise-Rack-Dispatch.mp4) · [Extended tour](../submission/LoadWise-Factory-Tour.mp4) · [24.8-second trailer](../submission/LoadWise-First-Look.mp4)
+The earlier Rack Dispatch film shows actual operator input followed by separately identified physical experiments. The extended edition provides a longer look at the freight route, rail bend, conveyors and two-wheel recovery. Both carry English narration, selectable captions and chapter markers. [Rack Dispatch](../submission/LoadWise-Rack-Dispatch.mp4) · [Extended tour](../submission/LoadWise-Factory-Tour.mp4) · [24.8-second trailer](../submission/LoadWise-First-Look.mp4)
 
 For the third-tier lift, read the height, signed speed and wheel contact against the same clock. The highlighted interval is the loaded retreat from the shelf. The vertical line marks the displayed photograph's exposure. Rebuild the plot with the workstation's Isaac Python using `-m operator_ui.plot_pallet_stability`. [High-bay stability trace](../results/endurance-review/pallet-rack/slots/F-N2-L3-B5/stability.png)
 
@@ -84,7 +96,7 @@ For the moving deck, select **4-wheel Cargo Rover → Warehouse → Lift & compa
 
 Open the downloaded `submission/LoadWise-Rover.html` in Chrome or Edge. **Warehouse → Turn** frames the raised-offset chassis and its 30 kg cargo at 3.80 simulation seconds. Read the large **QNX approved** speed of 0.990 m/s beside the 3.150 m/s request and 0.993 m/s measured in Gazebo. Expand **Command & payload details** for state 189 and command 235. Switch to **Overhead** to show the same moment on the route. **Guest terminal** identifies the binary and guest. **Controller loss** opens a separate experiment. [Opening view](../submission/LoadWise-Rover.html#cargo/warehouse) · [Turn camera and native sample](../results/rack-cassette/README.md) · [Target transcript](../submission/LoadWise-Rover.html#qnx-results/guest-terminal) · [Fault evidence](../submission/LoadWise-Rover.html#qnx-results/controller-loss)
 
-**Judging film, 2 min 46 s.** The four-wheel cut follows measured cargo motion, the native target, three independent pairs per rack, genuine producer loss, and GuardianLab's reduction and replay. The gallery pairs each chapter with its run or source footage. [Film](../submission/Core-Trials.mp4) · [English captions](../submission/Core-Trials.srt) · [Narration and capture provenance](../results/core-film/README.md)
+**Earlier four-wheel study, 2 min 46 s.** The four-wheel cut follows measured cargo motion, the native target, three independent pairs per rack, genuine producer loss, and GuardianLab's reduction and replay. The gallery pairs each chapter with its run or source footage. [Film](../submission/Core-Trials.mp4) · [English captions](../submission/Core-Trials.srt) · [Narration and capture provenance](../results/core-film/README.md)
 
 In **Controller loss**, inspect run `curve-d847885d775d4eed`. The vehicle was already slowing when the target supervisor requested termination at 2.747 m/s. The host took over 74.8 host milliseconds later and the vehicle reached 0.00249 m/s at 3.12 simulation seconds. Read the two plots on their own time axes. The thread CPU traces include a separate receiver hold before the first route traffic. [Raw thread samples and Gazebo speed](../results/qnx-route-observer/README.md)
 
@@ -122,12 +134,12 @@ For the operator decision, open [Rack Decision](../submission/Rack-Decision.html
 
 Open [Takeover-Replay.html](../submission/Takeover-Replay.html) locally, select a prediction, then reveal the drives. Scrub from a common simulation clock. Click **2.06 s** to switch the right vehicle to the intervening measured trial. The left and right starting conditions match through the first controller switch. Each vehicle holds its own last physics sample when its trial ends.
 
-The 2:53 English judging film opens with the same question, then shows the live QNX terminal, the standard networked delivery and a comparison across three racks. The gap between the early docking and late rollover is 40 ms of *switch timing*. The intermediate result changes when we halve the physics step. [Film](../submission/LoadWise-Rover.mp4) · [Inputs and sensitivity](../submission/ENTRY.md#try-the-decision-yourself) · [Media receipt](../submission/LoadWise-Rover.json)
+The earlier 2:53 English film opens with the same question, then shows the live QNX terminal, the standard networked delivery and a comparison across three racks. The gap between the early docking and late rollover is 40 ms of *switch timing*. The intermediate result changes when we halve the physics step. [Film](../submission/LoadWise-Rover.mp4) · [Inputs and sensitivity](../submission/ENTRY.md#try-the-decision-yourself) · [Media receipt](../submission/LoadWise-Rover.json)
 
 
 ## Shot list for the three-minute film
 
-The table below is an earlier rehearsal plan for a two-vehicle cut. The selected English judging film runs 166 seconds. Its 17 shot records identify the actual source footage and captions. The QNX shell appears at 0:30, the blocked IPC experiment at 1:22, and the independent host brake at 1:30. [Selected film and capture record](../results/core-film/README.md) · [Reviewer guide](../submission/REVIEW.md)
+The table below is an earlier rehearsal plan for a two-vehicle cut. The archived four-wheel film runs 166 seconds. Its 17 shot records identify the actual source footage and captions. The QNX shell appears at 0:30, the blocked IPC experiment at 1:22, and the independent host brake at 1:30. [Four-wheel film and capture record](../results/core-film/README.md) · [Reviewer guide](../submission/REVIEW.md)
 
 | Time | On screen | Say | Source |
 |---|---|---|---|
@@ -174,8 +186,8 @@ Every load comparison in this cut comes from the same deployed QNX route governo
 | Project description and category | Draft targets Robotics & Medical. Review the measured claims with the complete machine-readable runs. [Description](JUDGES.md) |
 | Reproducible source and license | Public repository since December 2, on the owner's instruction, with the project MIT license and third-party dependency records. *Earlier text:* "Private repository, project MIT license and third-party dependency records. Owner reviews the release commit and grants public-visibility instruction." [Attribution](ASSETS.md) |
 | Native QNX evidence | QNX 8.0.0 x86_64 guest, GCC 12.2.0 cross-build, guest binary verification, IPC timeout and physically correlated LW1/LW2 loops. [Guest proof](../results/qnx_native/trial04/proof.json) · [Native curved campaign](../results/qnx_curved/report.md) |
-| Video | English paired-takeover candidate. Full video/audio decode verified and browser frames reviewed. Owner reviews editorial content and rights, checks the final cut on a second device, and authorizes any public upload. [Submission media receipt](../submission/LoadWise-Rover.json) |
-| Schedule | Proposed owner review by December 10 and release-candidate freeze by December 12 at 19:00 UTC, leaving a 72-hour buffer. The official deadline verified on November 23 is December 15, 2026 at 19:00 UTC (14:00 EST, 12:00 MST), or December 16 at 02:00 in Thailand. |
+| Video | [One Map master](../results/web-sweep/one-map/master.json) and [English captions](../results/web-sweep/one-map/LoadWise-One-Map.srt). Check the upload on a second device and scan the last 12 seconds after transcoding. Only the owner approves public release. |
+| Schedule | The [official deadline](https://qnx.devpost.com/rules) is December 15, 2026 at 19:00 UTC (14:00 EST, 12:00 MST), or December 16 at 02:00 in Thailand. |
 
 The organizer requests a public repository with a detectable open-source license, complete build/run instructions, the target and toolchain details, a description, evidence of QNX use and a public YouTube demonstration under three minutes. A team representative submits on behalf of the team. The project owner controls the public repository, upload and final submission. [Event submission requirements](https://qnx.devpost.com/) · [Official rules](https://qnx.devpost.com/rules)
 

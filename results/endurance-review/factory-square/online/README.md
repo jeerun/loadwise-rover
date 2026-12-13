@@ -102,6 +102,19 @@ the deployed commit checked out, `SITE=https://<owner>.github.io/loadwise-rover/
    `python -m scripts.check_public_release --require-current`, which passes once the newest release serves
    this checkout.
 
+## Mobile camera release
+
+[Pages deployed `8a45a5167543`](https://github.com/jeerun/loadwise-rover/actions/runs/49066667180).
+On December 12 in Vancouver (December 13 UTC), [Pages](releases/pages-2026-12-12-mobile-shift/pages-verification.json)
+and [loadwiserover.com](../../../web-sweep/one-map/mobile/production.json) matched 394 files and
+manifest `0b414c6243c7`. The full stage was 299,485,335 bytes including the manifest.
+[Chrome first visits](releases/pages-2026-12-12-mobile-shift/first-visit/browser.json) and the four other hosted
+checks reference this release.
+
+The [closing QR](../../../web-sweep/one-map/mobile/scan-through.json) opens the same map. A [five-robot rehearsal](../../../web-sweep/one-map/mobile/domain-session.json)
+checked the 588 times sampled during filming and the four unloads. Test the [small-screen controls](../../../../docs/TEAM_ONBOARDING.md#check-the-five-front-cameras)
+and [verify the upload](../../../../docs/TEAM_ONBOARDING.md#verify-the-one-map-film) separately.
+
 ## One Map release
 
 [Pages deployed `7de55baca2ea`](https://github.com/jeerun/loadwise-rover/actions/runs/49059048165).

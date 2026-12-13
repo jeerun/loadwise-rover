@@ -1,0 +1,239 @@
+{
+  "browser": "webkit",
+  "views": [
+    {
+      "width": 390,
+      "height": 844,
+      "touch": true,
+      "pictures": {
+        "390x844-floor": {
+          "width": 390,
+          "height": 488.4375,
+          "count": 2649,
+          "light": 779,
+          "jpg_sha256": "0a0396e92c94ca7178b717d3901250eebc2cd811bbb1baadbaa6ca60c278bdf6"
+        },
+        "390x844-forklift": {
+          "width": 390,
+          "height": 486.515625,
+          "count": 3795,
+          "light": 2250,
+          "jpg_sha256": "a88d0645fa82fd877b28df68b7516afe8a8037a9e3a501b3b3813ee1c7ddd9aa"
+        },
+        "390x844-return": {
+          "width": 390,
+          "height": 488.4375,
+          "count": 2649,
+          "light": 780,
+          "jpg_sha256": "2e6aa2a4e2e55569b4392faecebdb8172b2bc9569d961a4de4bff7363aafe958"
+        },
+        "390x844-stopped": {
+          "width": 589,
+          "height": 266.515625,
+          "count": 3071,
+          "light": 2121,
+          "jpg_sha256": "391aa4b8e28a5a192e697434f10c556b76884489d1774cb3efbfbd8cd6b9b590"
+        },
+        "390x844-held": {
+          "width": 390,
+          "height": 488.4375,
+          "count": 2628,
+          "light": 768,
+          "jpg_sha256": "0aae2edb756337859d85b17442fe077527a22c02952031e1f1f130baf0a57f68"
+        }
+      },
+      "views": [
+        {
+          "id": "forklift",
+          "box": {
+            "x": 0,
+            "y": 97.796875,
+            "width": 390,
+            "height": 486.515625
+          },
+          "time": 8.000000000000005,
+          "eye": [
+            49.5,
+            12.865603448275861,
+            0.916
+          ]
+        },
+        {
+          "id": "forklift-2",
+          "box": {
+            "x": 0,
+            "y": 97.796875,
+            "width": 390,
+            "height": 486.515625
+          },
+          "time": 8.000000000000005,
+          "eye": [
+            36.88516721088266,
+            13.70992276853511,
+            0.916
+          ]
+        },
+        {
+          "id": "carrier",
+          "box": {
+            "x": 0,
+            "y": 97.796875,
+            "width": 390,
+            "height": 486.515625
+          },
+          "time": 8.000000000000005,
+          "eye": [
+            40.1308,
+            1.516,
+            0.152
+          ]
+        },
+        {
+          "id": "carrier-2",
+          "box": {
+            "x": 0,
+            "y": 97.796875,
+            "width": 390,
+            "height": 486.515625
+          },
+          "time": 8.000000000000005,
+          "eye": [
+            42.1308,
+            16.136,
+            0.152
+          ]
+        },
+        {
+          "id": "scout",
+          "box": {
+            "x": 0,
+            "y": 97.796875,
+            "width": 390,
+            "height": 486.515625
+          },
+          "time": 8.000000000000005,
+          "eye": [
+            27.55,
+            16.12,
+            0.498
+          ]
+        }
+      ],
+      "orders": [
+        [
+          "forklift",
+          "shipping",
+          99,
+          "ADMIT",
+          "RECORDED_QNX",
+          "square-dispatch-4f26b7cb870805aa"
+        ],
+        [
+          "forklift-2",
+          "packing",
+          65,
+          "ADMIT",
+          "RECORDED_QNX",
+          "square-dispatch-4f26b7cb870805aa"
+        ],
+        [
+          "carrier",
+          "conveyor",
+          43,
+          "ADMIT",
+          "RECORDED_QNX",
+          "square-dispatch-4f26b7cb870805aa"
+        ],
+        [
+          "carrier-2",
+          "storage",
+          11,
+          "ADMIT",
+          "RECORDED_QNX",
+          "square-dispatch-4f26b7cb870805aa"
+        ],
+        [
+          "scout",
+          "dispatch",
+          147,
+          "ADMIT",
+          "RECORDED_QNX",
+          "square-dispatch-4f26b7cb870805aa"
+        ]
+      ],
+      "targets": [
+        "packingFloorPin",
+        "carrier",
+        "forklift",
+        "scout",
+        "forklift-2",
+        "carrier-2",
+        "storage",
+        "conveyor",
+        "service",
+        "packing",
+        "dispatch",
+        "shipping",
+        "rackFloorPin",
+        "railPin",
+        "fleetMapTruckStop",
+        "fleetCameraBrowse",
+        "cam-scout",
+        "cam-carrier",
+        "cam-carrier-2",
+        "cam-forklift",
+        "cam-forklift-2"
+      ],
+      "rotation": {
+        "braking": {
+          "phase": "braking",
+          "state": "Moving",
+          "time": 14.679999999999863,
+          "xy": [
+            52.61755337508139,
+            10.85
+          ],
+          "peer": [
+            42.020678183240754,
+            13.8
+          ]
+        },
+        "held": {
+          "phase": "held",
+          "state": "Stopped",
+          "time": 15.839999999999838,
+          "xy": [
+            53.13540045200447,
+            10.85
+          ],
+          "peer": [
+            43.099478183240734,
+            13.8
+          ]
+        },
+        "later": {
+          "phase": "held",
+          "state": "Stopped",
+          "time": 18.759999999999778,
+          "xy": [
+            53.13540045200447,
+            10.85
+          ],
+          "peer": [
+            45.81507818324068,
+            13.8
+          ]
+        },
+        "peerTravel": 2.715599999999945,
+        "resumed": [
+          53.13586445200447,
+          10.85
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "writes": [],
+  "manifest_sha256": "0b414c6243c710419d9cf4ec11ef39ea3e0a9e5ca5229bd92f61b438428a0b5c",
+  "version": "26.5"
+}
