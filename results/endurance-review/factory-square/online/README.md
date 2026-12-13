@@ -102,6 +102,22 @@ the deployed commit checked out, `SITE=https://<owner>.github.io/loadwise-rover/
    `python -m scripts.check_public_release --require-current`, which passes once the newest release serves
    this checkout.
 
+## Five-robot shift results
+
+[Pages deployed `9db0d2b60adc`](https://github.com/jeerun/loadwise-rover/actions/runs/49086316738) on December 13.
+The first [Pages check](../../../web-sweep/shift-results/pages-initial.json) received HTTP 503 on one rack replay.
+The [full retry](releases/pages-2026-12-13-shift-results/pages-verification.json) at 08:25 UTC and
+[loadwiserover.com](../../../web-sweep/shift-results/production.json) at 08:26 UTC both matched 396 files
+and manifest `2a19527338fa`. The stage totals 299,506,714 bytes including the manifest.
+All five hosted recorders visited this release, including [the first visit](releases/pages-2026-12-13-shift-results/first-visit/browser.json).
+
+The [desktop report](../../../web-sweep/shift-results/desktop-results.jpg) and
+[phone layout](../../../web-sweep/shift-results/phone-results.jpg) separate four placements from the empty Scout visit.
+[Chromium](../../../web-sweep/shift-results/chromium.json), [WebKit](../../../web-sweep/shift-results/webkit.json)
+and [Firefox](../../../web-sweep/shift-results/firefox.json) saved identical [order logs](../../../web-sweep/shift-results/shift.json)
+under the same scripted inputs. The [running browser](../../../web-sweep/shift-results/running.json) used a separate
+clock and handoff times. [Repeat the checks](../../../../docs/TEAM_ONBOARDING.md#review-the-five-orders).
+
 ## Mobile camera release
 
 [Pages deployed `8a45a5167543`](https://github.com/jeerun/loadwise-rover/actions/runs/49066667180).

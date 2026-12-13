@@ -11,6 +11,31 @@ class FilmChecks(TestCase):
         film.check_dispatch()
         film.check_camera_release()
 
+    def test_public_shift(self):
+        film.check_shift_results()
+
+    def test_changed_shift_rejected(self):
+        folder = film.RESULTS / "web-sweep/shift-results"
+        tests = [
+            ("production", lambda d: d.update(files=395), "deployment"),
+            ("chromium", lambda d: d["commands"].reverse(), "recorded bytes"),
+            ("webkit", lambda d: d.update(log="0" * 64), "download"),
+            ("firefox", lambda d: d["delayed"].update(elapsed="5.0 s"), "idle time"),
+            ("shift", lambda d: d["orders"][2]["qnx"]["evidence"].update(guest_decision_ns=1), "Route evidence"),
+            ("shift", lambda d: d["orders"][4]["manifest"].update(mass_kg=30), "cargo"),
+            ("running", lambda d: d["totals"].__setitem__(3, "63.2 s"), "elapsed time"),
+            ("running", lambda d: d["duringHold"].update(second_m=0), "camera and map"),
+        ]
+        read = film.read
+        for name, change, reason in tests:
+            path = folder / (name + ".json")
+            data = read(path)
+            change(data)
+            with self.subTest(name=name, expected=reason), patch.object(
+                film, "read", side_effect=lambda p: data if p == path else read(p)
+            ), self.assertRaisesRegex(ValueError, reason):
+                film.check_shift_results()
+
     def test_wrong_movie_rejected(self):
         with self.assertRaisesRegex(ValueError, "Wrong upload"):
             film.check_prints(film.REVIEW / "LoadWise-One-Map.srt")
