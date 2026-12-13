@@ -21,7 +21,8 @@ function compactFleetPins(layer, pins) {
     moved.delete(pin);
   }
   return function place(width) {
-    if (width > 768 || layer.hidden) {
+    // The rack, monitor and camera dock can cover stops at desktop widths too.
+    if (layer.hidden) {
       for (const pin of moved.keys()) reset(pin);
       return;
     }

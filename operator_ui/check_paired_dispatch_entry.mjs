@@ -5,6 +5,7 @@ import {readFile, mkdir, writeFile} from "node:fs/promises";
 import {join, resolve} from "node:path";
 import {gunzipSync} from "node:zlib";
 import {withBrowser, until} from "./chromium.mjs";
+import {environmentSource} from "./factory_environment_source.mjs";
 
 const [python, chrome, url, dest] = process.argv.slice(2);
 const original = "results/endurance-review/twin-mobile-pick/paired-entry";
@@ -91,7 +92,7 @@ async function verify(r, jpg, splitJpg, phoneJpg, expectedSources=sourceHashes) 
   assert.deepEqual(r.served,expectedSources);
   assert.equal(r.map_application_sha256,mapDigest);
   assert.match(r.driving_application_sha256,/^[0-9a-f]{64}$/);
-  assert.equal(r.environment_sha256,sourceHashes["submission/factory-environment.min.js"]);
+  assert.equal(r.environment_sha256,expectedSources["submission/factory-environment.min.js"]);
   assert.equal(r.native_run,routes.run_id);
   assert.equal(r.native_wire_sha256,sha(await readFile(native+"wire.json.gz")));
   assert.deepEqual(r.viewport,[1440,900]);
@@ -141,6 +142,7 @@ async function verify(r, jpg, splitJpg, phoneJpg, expectedSources=sourceHashes) 
 if (python==="--check") {
   const receipt=await readFile(join(directory,"receipt.json"));
   const expectedSources={...sourceHashes};
+  expectedSources["submission/factory-environment.min.js"]=await environmentSource(receipt);
   if(sha(receipt)==="0b58637401af1e3bea3a7cdd9bdcf2eebeb626e2db9c4376a679f1df4736c60d"){
     const archived="results/endurance-review/twin-mobile-pick/curved-travel/source-f41c5c19/forklift-drive.min.js";
     expectedSources["submission/forklift-drive.min.js"]=sha(await readFile(archived));

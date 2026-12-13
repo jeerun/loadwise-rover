@@ -6,15 +6,16 @@
     "--target=es2020",
     "--charset=utf8",
     "--legal-comments=none",
-    "--loader=css"
+    "--loader=css",
+    "--supported:nesting=true"
   ],
   "sources": {
-    "operator_ui/static/fleet_operator_finish.css": "8b0c7ccf276a24980cab1fa0c2cf79e8b70cc9c723a07814a901cd44d7e477b5"
+    "operator_ui/static/fleet_operator_finish.css": "a15b7e1f4f35df0f325497e702e3d1733222b5368e19ab98d312b0d4fe0eb3d4"
   },
   "output": {
     "path": "operator_ui/static/fleet-operator.min.css",
     "public_path": "submission/fleet-operator.css",
-    "bytes": 9951,
-    "sha256": "34821d282f3e708c08911fe6c86d9c8f682e20f634db0483ad2ffd25331210a3"
+    "bytes": 11642,
+    "sha256": "10b5f0bc84f788e355233e12ca45e8a4a183be60a3c4b8d3332a00f60f2708e3"
   }
 }

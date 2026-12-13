@@ -815,9 +815,11 @@ def expanded_assets(archive,prefix=""):
                                           "operator_ui/static/fleet_floor_atlas.js","operator_ui/static/fleet_environment.js",
                                           "operator_ui/static/factory-environment.min.js","operator_ui/static/factory-environment-build.json",
                                           "operator_ui/check_factory_environment.mjs","operator_ui/check_factory_environment_film.mjs",
+                                          "operator_ui/factory_environment_source.mjs",
                                           "operator_ui/fleet_review_clock.mjs")
                             scenery="results/endurance-review/twin-mobile-pick/factory-environment/"
                             studio_code+=tuple(scenery+name for name in ("baseline.json","candidate.json",
+                                "source-6c4db542/factory-environment-build.json","source-6c4db542/factory-environment.min.js",
                                 "factory-run-capture.json","factory-run-poster.jpg","LoadWise-factory-floor.mp4"))
                             studio_code+=tuple(scenery+version+"-"+view+".jpg" for version in ("baseline","candidate")
                                                for view in ("map-desktop","map-touch","fronts","tracking"))
