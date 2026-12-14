@@ -1,5 +1,5 @@
 {
-  "schema": "loadwise-map-first-visit/8",
+  "schema": "loadwise-map-first-visit/9",
   "scope": "Cold visits to the dispatch map and a separate visit to the recorded freight crossing. Chrome uses desktop input or touch emulation on a workstation. Shutters and QNX replies are checked against the archived camera and native journal. Timings use the browser clock.",
   "source": "loopback staged release",
   "root_path": "/",
@@ -12,7 +12,7 @@
         900
       ],
       "input": "keyboard",
-      "home_to_entry_ms": 5843,
+      "home_to_entry_ms": 5688,
       "arrival": {
         "root_path": "/",
         "storage_keys_before_app": {
@@ -20,7 +20,7 @@
           "local": 0
         },
         "root_intro_seen": false,
-        "map_requested_ms": 21,
+        "map_requested_ms": 13,
         "map_query": "?drive=curves",
         "requests": [
           "/",
@@ -56,7 +56,7 @@
       "drive": {
         "requested": "curves",
         "model": "forklift-corner/1",
-        "document_sha256": "752e580b9e766b9dd70e2ed2bb445b76886e3a426c43c9c799a1dca6af7de1c4",
+        "document_sha256": "c0a0bf5e6bfcd5c4b2ca35124efcf6a72061d0870fc8ba9405fff1b73d6c5223",
         "driver_integrity": "sha256-F3Ms/DBnMmD8KUnlQSIhW9H5eml6+HiOP8hH4sk1t2A="
       },
       "environment": {
@@ -67,6 +67,7 @@
       "home_fits": true,
       "saw_first_visit_logo": false,
       "saw_opening_hero": false,
+      "optional_media_requests_before_action": [],
       "send": {
         "text": "Send delivery",
         "href": null,
@@ -77,7 +78,6 @@
         "visible": true,
         "hit": true
       },
-      "optional_media_requests_before_action": [],
       "order": {
         "order": 1,
         "vehicle": "forklift",
@@ -113,7 +113,7 @@
           "source_href": "Forklift-Replay.html",
           "completion_event": "station_arrival"
         },
-        "requested_at": 0.8489000000000001
+        "requested_at": 1.3143999999999973
       },
       "optional_media_requests_after_dispatch": [],
       "entry_keyboard": [
@@ -136,7 +136,7 @@
         "visible": true,
         "hit": true
       },
-      "activation_to_answer_ms": 272,
+      "activation_to_answer_ms": 264,
       "offset": {
         "run": "twin-mobile-62a9b5eb41209fd4",
         "seq": 720,
@@ -245,7 +245,7 @@
         844
       ],
       "input": "emulated touch",
-      "home_to_entry_ms": 3169,
+      "home_to_entry_ms": 3124,
       "arrival": {
         "root_path": "/",
         "storage_keys_before_app": {
@@ -281,7 +281,7 @@
       "map": {
         "width": 376,
         "height": 405.109375,
-        "visible_height": 229.25,
+        "visible_height": 405.109375,
         "drawn": true
       },
       "operator_path": "/submission/Fleet-Orders.html",
@@ -289,7 +289,7 @@
       "drive": {
         "requested": "curves",
         "model": "forklift-corner/1",
-        "document_sha256": "752e580b9e766b9dd70e2ed2bb445b76886e3a426c43c9c799a1dca6af7de1c4",
+        "document_sha256": "c0a0bf5e6bfcd5c4b2ca35124efcf6a72061d0870fc8ba9405fff1b73d6c5223",
         "driver_integrity": "sha256-F3Ms/DBnMmD8KUnlQSIhW9H5eml6+HiOP8hH4sk1t2A="
       },
       "environment": {
@@ -300,17 +300,28 @@
       "home_fits": true,
       "saw_first_visit_logo": false,
       "saw_opening_hero": false,
-      "send": {
-        "text": "Send delivery",
+      "optional_media_requests_before_action": [],
+      "single": {
+        "text": "One delivery ↓",
         "href": null,
         "enabled": true,
-        "x": 277.75,
-        "y": 347.375,
+        "x": 67,
+        "y": 169,
         "height": 44,
         "visible": true,
         "hit": true
       },
-      "optional_media_requests_before_action": [],
+      "pending_orders": 0,
+      "send": {
+        "text": "Send delivery",
+        "href": null,
+        "enabled": true,
+        "x": 195,
+        "y": 445.671875,
+        "height": 44,
+        "visible": true,
+        "hit": true
+      },
       "order": {
         "order": 1,
         "vehicle": "forklift",
@@ -346,8 +357,9 @@
           "source_href": "Forklift-Replay.html",
           "completion_event": "station_arrival"
         },
-        "requested_at": 3.3258999999999994
+        "requested_at": 3.589099999999999
       },
+      "tracking": "forklift",
       "optional_media_requests_after_dispatch": [],
       "entry": {
         "text": "Compare two forklift pickups",
@@ -360,7 +372,7 @@
         "visible": true,
         "hit": true
       },
-      "activation_to_answer_ms": 315,
+      "activation_to_answer_ms": 326,
       "offset": {
         "run": "twin-mobile-62a9b5eb41209fd4",
         "seq": 720,
@@ -413,6 +425,16 @@
         "source_attached": false
       },
       "inputs": [
+        {
+          "id": "singleOrder",
+          "type": "touchstart",
+          "trusted": true
+        },
+        {
+          "id": "singleOrder",
+          "type": "click",
+          "trusted": true
+        },
         {
           "id": "deliverySend",
           "type": "touchstart",
@@ -452,7 +474,7 @@
         700
       ],
       "input": "emulated touch",
-      "home_to_entry_ms": 3152,
+      "home_to_entry_ms": 3286,
       "arrival": {
         "root_path": "/",
         "storage_keys_before_app": {
@@ -460,7 +482,7 @@
           "local": 0
         },
         "root_intro_seen": false,
-        "map_requested_ms": 12,
+        "map_requested_ms": 13,
         "map_query": "?drive=curves",
         "requests": [
           "/",
@@ -486,9 +508,9 @@
         "back_to_previous_page": true
       },
       "map": {
-        "width": 306,
+        "width": 305.984375,
         "height": 336,
-        "visible_height": 67.875,
+        "visible_height": 336,
         "drawn": true
       },
       "operator_path": "/submission/Fleet-Orders.html",
@@ -496,7 +518,7 @@
       "drive": {
         "requested": "curves",
         "model": "forklift-corner/1",
-        "document_sha256": "752e580b9e766b9dd70e2ed2bb445b76886e3a426c43c9c799a1dca6af7de1c4",
+        "document_sha256": "c0a0bf5e6bfcd5c4b2ca35124efcf6a72061d0870fc8ba9405fff1b73d6c5223",
         "driver_integrity": "sha256-F3Ms/DBnMmD8KUnlQSIhW9H5eml6+HiOP8hH4sk1t2A="
       },
       "environment": {
@@ -507,17 +529,28 @@
       "home_fits": true,
       "saw_first_visit_logo": false,
       "saw_opening_hero": false,
-      "send": {
-        "text": "Send delivery",
+      "optional_media_requests_before_action": [],
+      "single": {
+        "text": "One delivery ↓",
         "href": null,
         "enabled": true,
-        "x": 227,
-        "y": 347.375,
+        "x": 55.328125,
+        "y": 169,
         "height": 44,
         "visible": true,
         "hit": true
       },
-      "optional_media_requests_before_action": [],
+      "pending_orders": 0,
+      "send": {
+        "text": "Send delivery",
+        "href": null,
+        "enabled": true,
+        "x": 159.9921875,
+        "y": 364.5625,
+        "height": 44,
+        "visible": true,
+        "hit": true
+      },
       "order": {
         "order": 1,
         "vehicle": "forklift",
@@ -553,8 +586,9 @@
           "source_href": "Forklift-Replay.html",
           "completion_event": "station_arrival"
         },
-        "requested_at": 3.462399999999999
+        "requested_at": 4.307599999999998
       },
+      "tracking": "forklift",
       "optional_media_requests_after_dispatch": [],
       "entry": {
         "text": "Compare two forklift pickups",
@@ -567,7 +601,7 @@
         "visible": true,
         "hit": true
       },
-      "activation_to_answer_ms": 310,
+      "activation_to_answer_ms": 317,
       "offset": {
         "run": "twin-mobile-62a9b5eb41209fd4",
         "seq": 720,
@@ -621,6 +655,16 @@
       },
       "inputs": [
         {
+          "id": "singleOrder",
+          "type": "touchstart",
+          "trusted": true
+        },
+        {
+          "id": "singleOrder",
+          "type": "click",
+          "trusted": true
+        },
+        {
           "id": "deliverySend",
           "type": "touchstart",
           "trusted": true
@@ -628,6 +672,11 @@
         {
           "id": "deliverySend",
           "type": "click",
+          "trusted": true
+        },
+        {
+          "id": "singleOrder",
+          "type": "touchstart",
           "trusted": true
         },
         {
@@ -655,23 +704,25 @@
     }
   },
   "screenshots": {
-    "desktop-home.jpg": "3870ffd05515bc3435f033ddca982c19e2a91c563b017dca2c9f02e2dc6fbe50",
-    "desktop-dispatched.jpg": "0b72db46a085c4427c413e24c4ac387ee6c9c442f4ca14a94ae7c097c5a5bd86",
+    "desktop-home.jpg": "5585adea155c53ae898e9fe73c2134702efa1514d6a49822b3bea83ddabff8c7",
+    "desktop-dispatched.jpg": "21ca3743a5bed8e14f481d6bd6ca83dcc21e25bd7e0d602fee348e8615636a95",
     "desktop-offset.jpg": "1f714eb4102ac8bf5d17ce299c6c886af530a5cd367fc1a8bbda3df2d2105924",
-    "desktop-aligned.jpg": "f3deacb5271e78156874e7445a5fd274c011d6c41afc3b3ed359958c671ce3f5",
-    "phone-home.jpg": "bb1fbf788a2a9ca34f1c449b93f909eb4d664f83153d1bdff33e2e022de901a1",
-    "phone-dispatched.jpg": "315c07eab8882284aa5d6c9e351ee1cb26d5e100fbdb111fc25e2a0081cb213e",
+    "desktop-aligned.jpg": "8b50bdf4c89cf1cd5125da4cb130044a84afa88f825bcaf471e65f8bc29eb6b1",
+    "phone-home.jpg": "a6311a953cd9baaec5d296a6b80929fb1d83dfe0365bdd917317a3175e50e3ff",
+    "phone-order.jpg": "121d892c0856f835a10f3c4d8486fbe4bce65f1bbd968362d2f1360c16de4857",
+    "phone-dispatched.jpg": "e1f06d7d456b4ac0806f98beeb1768fe68b4a276a68035cae98d9d30085af4a2",
     "phone-offset.jpg": "55605ddbd14d67f70ce21100d15544f7aa2e70e916fb6faf2d9ed05a1a9fe1b5",
     "phone-aligned.jpg": "283cb1e53e4446eb80333e5dcacd3a755cf516e882708f17c2d372ba19564d41",
-    "narrow-home.jpg": "ca1cd9294ef3f67351d54b1abaa066a9d91a39c82120517fba504fee3b02d3f6",
-    "narrow-dispatched.jpg": "71f727cac7e42b3478461a7dff4cf1caad372e1165e97eae6094b6a48f0116ca",
+    "narrow-home.jpg": "8d4092784c8ca062d6ce043f53b1c70bd0765d5e932deb8eafba5fc5d23cd79a",
+    "narrow-order.jpg": "d7cae0bf8ea1337448aa92bcd45a1133d638a6fbca30a4679f08ea66ad3a9f29",
+    "narrow-dispatched.jpg": "48919abca2b4f3fc674250c1b6f195386b0c7af972834db758f728451ad06601",
     "narrow-offset.jpg": "0d15a18fb2afbc0b7d364cc9529c88c76bdc83f6f8ef02e7eef2c0810e632d59",
-    "narrow-aligned.jpg": "6f56fb657405060fdb9c7a59bf2f13c7aabde1299fcd81d4d0718f9bee38e9d0",
-    "desktop-motion.jpg": "46fce91033ed7fd9bc799e3b01e6f4c4605e6d5a09e39ff46321288756ba94f0",
-    "phone-motion.jpg": "ffd0516d28ba0f7dc264ca0151a153f905cc6437f97b4f757b6d4a90a8e6309b"
+    "narrow-aligned.jpg": "cd33a6c2aede3f6c0ca9f374831ee72f17a8d624d5ca6080626522a43cde375c",
+    "desktop-motion.jpg": "6d4f5b01aa3545fe395c36d96f68733c54d3b1a4322ebc5066047bd8d35e597e",
+    "phone-motion.jpg": "ff8dfcfac8749c6036636ff156eeed17b3701d65801fc02aa9c9711bea0f53fd"
   },
   "browser": "Chrome/158.0.8127.108",
-  "driving_application_sha256": "752e580b9e766b9dd70e2ed2bb445b76886e3a426c43c9c799a1dca6af7de1c4",
+  "driving_application_sha256": "c0a0bf5e6bfcd5c4b2ca35124efcf6a72061d0870fc8ba9405fff1b73d6c5223",
   "drive_bundle_sha256": "17732cfc30673260fc2949e54122215bd1f97a697af8788e3fc847e2c935b760",
   "environment_sha256": "fda913028cb32fa85f2f030cace76961c8147b5262251ddb8b221843bf6981dd",
   "manifest_landing_sha256": "8d459f2446f4c525fe1361aaf5fc187cc269a9f6dc14ffb18371c796fbba4d7f",
@@ -693,7 +744,7 @@
   "film": {
     "file": "submission/Paired-Pickup.mp4",
     "duration_s": 20,
-    "played_s": 0.1133,
+    "played_s": 0.1473,
     "paused": true,
     "controls": true,
     "plays_inline": true,
@@ -739,7 +790,7 @@
             "presented_media_s": 16.72,
             "video_time_s": 16.724799,
             "video_paused": true,
-            "video_source": "http://127.0.0.1:49344/0be974c9-da53-48b7-9ba9-78d8b893dae9",
+            "video_source": "http://127.0.0.1:51265/6e48b80e-a7ce-4926-b144-7459965b5bd5",
             "poster_ready": true,
             "chart_sha256": [
               "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
@@ -773,7 +824,7 @@
             "presented_media_s": 17.92,
             "video_time_s": 17.9248,
             "video_paused": true,
-            "video_source": "http://127.0.0.1:49344/0be974c9-da53-48b7-9ba9-78d8b893dae9",
+            "video_source": "http://127.0.0.1:51265/6e48b80e-a7ce-4926-b144-7459965b5bd5",
             "poster_ready": true,
             "chart_sha256": [
               "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
@@ -807,7 +858,7 @@
             "presented_media_s": 19.72,
             "video_time_s": 19.7248,
             "video_paused": true,
-            "video_source": "http://127.0.0.1:49344/0be974c9-da53-48b7-9ba9-78d8b893dae9",
+            "video_source": "http://127.0.0.1:51265/6e48b80e-a7ce-4926-b144-7459965b5bd5",
             "poster_ready": true,
             "chart_sha256": [
               "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
@@ -841,7 +892,7 @@
             "presented_media_s": 33.36,
             "video_time_s": 33.3648,
             "video_paused": true,
-            "video_source": "http://127.0.0.1:49344/0be974c9-da53-48b7-9ba9-78d8b893dae9",
+            "video_source": "http://127.0.0.1:51265/6e48b80e-a7ce-4926-b144-7459965b5bd5",
             "poster_ready": true,
             "chart_sha256": [
               "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
@@ -892,6 +943,857 @@
         "played": {
           "mode": "replay",
           "presented": "movie",
+          "frame": 496,
+          "first": 0,
+          "last": 844,
+          "clock": "19.84 s",
+          "command": "0.90 m/s",
+          "speed": "0.05 m/s",
+          "sequence": "#993",
+          "reason": "TRAVEL",
+          "wire": "LWFRT1 C ground-freight-ce2f0dd17c897d11-occupied 993 TRAVEL 900 0 0 190",
+          "request": "LWFRT1 ground-freight-ce2f0dd17c897d11-occupied 00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a 993 MOVE 14313 54 0 0 1 1 1 120",
+          "cursor": [
+            496,
+            496
+          ],
+          "width": 265.71875,
+          "height": 117,
+          "overflow": false,
+          "presented_media_s": 19.84,
+          "video_time_s": 19.8726,
+          "video_paused": false,
+          "video_source": "http://127.0.0.1:51265/6e48b80e-a7ce-4926-b144-7459965b5bd5",
+          "poster_ready": true,
+          "chart_sha256": [
+            "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
+            "a4cde9e9e98ddbb5a063f058c4419058e4aa9d035085bbd522ce20bcd010f2a6"
+          ],
+          "svg_error_m_s": [
+            5.91278076500501e-8,
+            7.820129399593867e-8
+          ]
+        },
+        "paused": {
+          "mode": "replay",
+          "presented": "movie",
+          "frame": 496,
+          "first": 0,
+          "last": 844,
+          "clock": "19.84 s",
+          "command": "0.90 m/s",
+          "speed": "0.05 m/s",
+          "sequence": "#993",
+          "reason": "TRAVEL",
+          "wire": "LWFRT1 C ground-freight-ce2f0dd17c897d11-occupied 993 TRAVEL 900 0 0 190",
+          "request": "LWFRT1 ground-freight-ce2f0dd17c897d11-occupied 00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a 993 MOVE 14313 54 0 0 1 1 1 120",
+          "cursor": [
+            496,
+            496
+          ],
+          "width": 265.71875,
+          "height": 117,
+          "overflow": false,
+          "presented_media_s": 19.84,
+          "video_time_s": 19.8765,
+          "video_paused": true,
+          "video_source": "http://127.0.0.1:51265/6e48b80e-a7ce-4926-b144-7459965b5bd5",
+          "poster_ready": true,
+          "chart_sha256": [
+            "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
+            "a4cde9e9e98ddbb5a063f058c4419058e4aa9d035085bbd522ce20bcd010f2a6"
+          ],
+          "svg_error_m_s": [
+            5.91278076500501e-8,
+            7.820129399593867e-8
+          ]
+        },
+        "playback": {
+          "shutters": [
+            [
+              419,
+              "#839",
+              "CROSSING_OCCUPIED",
+              "0.87 m/s",
+              "0.00 m/s"
+            ],
+            [
+              420,
+              "#841",
+              "CROSSING_OCCUPIED",
+              "0.84 m/s",
+              "0.00 m/s"
+            ],
+            [
+              421,
+              "#843",
+              "CROSSING_OCCUPIED",
+              "0.81 m/s",
+              "0.00 m/s"
+            ],
+            [
+              422,
+              "#845",
+              "CROSSING_OCCUPIED",
+              "0.78 m/s",
+              "0.00 m/s"
+            ],
+            [
+              423,
+              "#847",
+              "CROSSING_OCCUPIED",
+              "0.75 m/s",
+              "0.00 m/s"
+            ],
+            [
+              424,
+              "#849",
+              "CROSSING_OCCUPIED",
+              "0.72 m/s",
+              "0.00 m/s"
+            ],
+            [
+              425,
+              "#851",
+              "CROSSING_OCCUPIED",
+              "0.69 m/s",
+              "0.00 m/s"
+            ],
+            [
+              426,
+              "#853",
+              "CROSSING_OCCUPIED",
+              "0.66 m/s",
+              "0.00 m/s"
+            ],
+            [
+              427,
+              "#855",
+              "CROSSING_OCCUPIED",
+              "0.63 m/s",
+              "0.00 m/s"
+            ],
+            [
+              428,
+              "#857",
+              "CROSSING_OCCUPIED",
+              "0.60 m/s",
+              "0.00 m/s"
+            ],
+            [
+              429,
+              "#859",
+              "CROSSING_OCCUPIED",
+              "0.57 m/s",
+              "0.00 m/s"
+            ],
+            [
+              430,
+              "#861",
+              "CROSSING_OCCUPIED",
+              "0.54 m/s",
+              "0.00 m/s"
+            ],
+            [
+              431,
+              "#863",
+              "CROSSING_OCCUPIED",
+              "0.51 m/s",
+              "0.00 m/s"
+            ],
+            [
+              432,
+              "#865",
+              "CROSSING_OCCUPIED",
+              "0.48 m/s",
+              "0.00 m/s"
+            ],
+            [
+              433,
+              "#867",
+              "CROSSING_OCCUPIED",
+              "0.45 m/s",
+              "0.00 m/s"
+            ],
+            [
+              434,
+              "#869",
+              "CROSSING_OCCUPIED",
+              "0.42 m/s",
+              "0.00 m/s"
+            ],
+            [
+              435,
+              "#871",
+              "CROSSING_OCCUPIED",
+              "0.39 m/s",
+              "0.00 m/s"
+            ],
+            [
+              436,
+              "#873",
+              "CROSSING_OCCUPIED",
+              "0.36 m/s",
+              "0.00 m/s"
+            ],
+            [
+              437,
+              "#875",
+              "CROSSING_OCCUPIED",
+              "0.33 m/s",
+              "0.00 m/s"
+            ],
+            [
+              438,
+              "#877",
+              "CROSSING_OCCUPIED",
+              "0.30 m/s",
+              "0.00 m/s"
+            ],
+            [
+              439,
+              "#879",
+              "CROSSING_OCCUPIED",
+              "0.27 m/s",
+              "0.00 m/s"
+            ],
+            [
+              440,
+              "#881",
+              "CROSSING_OCCUPIED",
+              "0.24 m/s",
+              "0.00 m/s"
+            ],
+            [
+              441,
+              "#883",
+              "CROSSING_OCCUPIED",
+              "0.21 m/s",
+              "0.00 m/s"
+            ],
+            [
+              442,
+              "#885",
+              "CROSSING_OCCUPIED",
+              "0.18 m/s",
+              "0.00 m/s"
+            ],
+            [
+              443,
+              "#887",
+              "CROSSING_OCCUPIED",
+              "0.15 m/s",
+              "0.00 m/s"
+            ],
+            [
+              444,
+              "#889",
+              "CROSSING_OCCUPIED",
+              "0.12 m/s",
+              "0.00 m/s"
+            ],
+            [
+              445,
+              "#891",
+              "CROSSING_OCCUPIED",
+              "0.09 m/s",
+              "0.00 m/s"
+            ],
+            [
+              446,
+              "#893",
+              "CROSSING_OCCUPIED",
+              "0.06 m/s",
+              "0.00 m/s"
+            ],
+            [
+              447,
+              "#895",
+              "CROSSING_OCCUPIED",
+              "0.03 m/s",
+              "0.00 m/s"
+            ],
+            [
+              448,
+              "#897",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              449,
+              "#899",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              450,
+              "#901",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              451,
+              "#903",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              452,
+              "#905",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              453,
+              "#907",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              454,
+              "#909",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              455,
+              "#911",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              456,
+              "#913",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              457,
+              "#915",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              458,
+              "#917",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              459,
+              "#919",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              460,
+              "#921",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              461,
+              "#923",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              462,
+              "#925",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              463,
+              "#927",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              464,
+              "#929",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              465,
+              "#931",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              466,
+              "#933",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              467,
+              "#935",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              468,
+              "#937",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              469,
+              "#939",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              470,
+              "#941",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              471,
+              "#943",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              472,
+              "#945",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              473,
+              "#947",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              474,
+              "#949",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              475,
+              "#951",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              476,
+              "#953",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              477,
+              "#955",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              478,
+              "#957",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              479,
+              "#959",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              480,
+              "#961",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              481,
+              "#963",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              482,
+              "#965",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              483,
+              "#967",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              484,
+              "#969",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              485,
+              "#971",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              486,
+              "#973",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              487,
+              "#975",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              488,
+              "#977",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              489,
+              "#979",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              490,
+              "#981",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              491,
+              "#983",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              492,
+              "#985",
+              "CROSSING_OCCUPIED",
+              "0.00 m/s",
+              "0.00 m/s"
+            ],
+            [
+              493,
+              "#987",
+              "TRAVEL",
+              "0.00 m/s",
+              "0.90 m/s"
+            ],
+            [
+              494,
+              "#989",
+              "TRAVEL",
+              "0.02 m/s",
+              "0.90 m/s"
+            ],
+            [
+              495,
+              "#991",
+              "TRAVEL",
+              "0.04 m/s",
+              "0.90 m/s"
+            ],
+            [
+              496,
+              "#993",
+              "TRAVEL",
+              "0.05 m/s",
+              "0.90 m/s"
+            ]
+          ],
+          "dropped": 0,
+          "displayed": 78
+        },
+        "seek_input_frame": 833,
+        "scrubbed": {
+          "mode": "replay",
+          "presented": "movie",
+          "frame": 833,
+          "first": 0,
+          "last": 844,
+          "clock": "33.32 s",
+          "command": "0.00 m/s",
+          "speed": "0.01 m/s",
+          "sequence": "#1667",
+          "reason": "APPROACH",
+          "wire": "LWFRT1 C ground-freight-ce2f0dd17c897d11-occupied 1667 APPROACH 0 0 0 213",
+          "request": "LWFRT1 ground-freight-ce2f0dd17c897d11-occupied 00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a 1667 MOVE 25127 15 0 0 1 1 1 120",
+          "cursor": [
+            833,
+            833
+          ],
+          "width": 265.71875,
+          "height": 117,
+          "overflow": false,
+          "presented_media_s": 33.32,
+          "video_time_s": 33.3248,
+          "video_paused": true,
+          "video_source": "http://127.0.0.1:51265/6e48b80e-a7ce-4926-b144-7459965b5bd5",
+          "poster_ready": true,
+          "chart_sha256": [
+            "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
+            "a4cde9e9e98ddbb5a063f058c4419058e4aa9d035085bbd522ce20bcd010f2a6"
+          ],
+          "svg_error_m_s": [
+            5.91278076500501e-8,
+            7.820129399593867e-8
+          ]
+        },
+        "actions": [
+          "click:brake",
+          "click:motionPlay",
+          "click:motionPlay",
+          "click:stop",
+          "click:restart",
+          "click:delivery",
+          "input:motionSeek"
+        ],
+        "disclosed": true,
+        "movies": [
+          "results/endurance-review/factory-square/ground-optics/passage.mp4"
+        ],
+        "returned": true
+      },
+      "phone": {
+        "viewport": [
+          390,
+          844
+        ],
+        "input": "touch emulation",
+        "preview_opt_in": null,
+        "events": {
+          "brake": {
+            "mode": "replay",
+            "presented": "movie",
+            "frame": 418,
+            "first": 0,
+            "last": 844,
+            "clock": "16.72 s",
+            "command": "0.00 m/s",
+            "speed": "0.90 m/s",
+            "sequence": "#837",
+            "reason": "CROSSING_OCCUPIED",
+            "wire": "LWFRT1 C ground-freight-ce2f0dd17c897d11-occupied 837 CROSSING_OCCUPIED 0 0 0 132",
+            "request": "LWFRT1 ground-freight-ce2f0dd17c897d11-occupied 00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a 837 MOVE 13770 900 0 1 1 1 1 120",
+            "cursor": [
+              418,
+              418
+            ],
+            "width": 296.8125,
+            "height": 84.390625,
+            "overflow": false,
+            "presented_media_s": 16.72,
+            "video_time_s": 16.724799,
+            "video_paused": true,
+            "video_source": "http://127.0.0.1:51265/db625e56-927f-49aa-bd25-4b1ae7faaee8",
+            "poster_ready": true,
+            "chart_sha256": [
+              "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
+              "a4cde9e9e98ddbb5a063f058c4419058e4aa9d035085bbd522ce20bcd010f2a6"
+            ],
+            "svg_error_m_s": [
+              5.91278076500501e-8,
+              7.820129399593867e-8
+            ]
+          },
+          "stop": {
+            "mode": "replay",
+            "presented": "movie",
+            "frame": 448,
+            "first": 0,
+            "last": 844,
+            "clock": "17.92 s",
+            "command": "0.00 m/s",
+            "speed": "0.00 m/s",
+            "sequence": "#897",
+            "reason": "CROSSING_OCCUPIED",
+            "wire": "LWFRT1 C ground-freight-ce2f0dd17c897d11-occupied 897 CROSSING_OCCUPIED 0 0 0 140",
+            "request": "LWFRT1 ground-freight-ce2f0dd17c897d11-occupied 00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a 897 MOVE 14310 0 0 1 1 1 1 120",
+            "cursor": [
+              448,
+              448
+            ],
+            "width": 296.8125,
+            "height": 84.390625,
+            "overflow": false,
+            "presented_media_s": 17.92,
+            "video_time_s": 17.9248,
+            "video_paused": true,
+            "video_source": "http://127.0.0.1:51265/db625e56-927f-49aa-bd25-4b1ae7faaee8",
+            "poster_ready": true,
+            "chart_sha256": [
+              "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
+              "a4cde9e9e98ddbb5a063f058c4419058e4aa9d035085bbd522ce20bcd010f2a6"
+            ],
+            "svg_error_m_s": [
+              5.91278076500501e-8,
+              7.820129399593867e-8
+            ]
+          },
+          "restart": {
+            "mode": "replay",
+            "presented": "movie",
+            "frame": 493,
+            "first": 0,
+            "last": 844,
+            "clock": "19.72 s",
+            "command": "0.90 m/s",
+            "speed": "0.00 m/s",
+            "sequence": "#987",
+            "reason": "TRAVEL",
+            "wire": "LWFRT1 C ground-freight-ce2f0dd17c897d11-occupied 987 TRAVEL 900 0 0 500",
+            "request": "LWFRT1 ground-freight-ce2f0dd17c897d11-occupied 00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a 987 MOVE 14310 0 0 0 1 1 1 120",
+            "cursor": [
+              493,
+              493
+            ],
+            "width": 296.8125,
+            "height": 84.390625,
+            "overflow": false,
+            "presented_media_s": 19.72,
+            "video_time_s": 19.7248,
+            "video_paused": true,
+            "video_source": "http://127.0.0.1:51265/db625e56-927f-49aa-bd25-4b1ae7faaee8",
+            "poster_ready": true,
+            "chart_sha256": [
+              "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
+              "a4cde9e9e98ddbb5a063f058c4419058e4aa9d035085bbd522ce20bcd010f2a6"
+            ],
+            "svg_error_m_s": [
+              5.91278076500501e-8,
+              7.820129399593867e-8
+            ]
+          },
+          "delivery": {
+            "mode": "replay",
+            "presented": "movie",
+            "frame": 834,
+            "first": 0,
+            "last": 844,
+            "clock": "33.36 s",
+            "command": "0.00 m/s",
+            "speed": "0.00 m/s",
+            "sequence": "#1669",
+            "reason": "ARRIVED",
+            "wire": "LWFRT1 C ground-freight-ce2f0dd17c897d11-occupied 1669 ARRIVED 0 0 1 134",
+            "request": "LWFRT1 ground-freight-ce2f0dd17c897d11-occupied 00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a 1669 MOVE 25128 0 0 0 1 1 1 120",
+            "cursor": [
+              834,
+              834
+            ],
+            "width": 296.8125,
+            "height": 84.390625,
+            "overflow": false,
+            "presented_media_s": 33.36,
+            "video_time_s": 33.3648,
+            "video_paused": true,
+            "video_source": "http://127.0.0.1:51265/db625e56-927f-49aa-bd25-4b1ae7faaee8",
+            "poster_ready": true,
+            "chart_sha256": [
+              "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
+              "a4cde9e9e98ddbb5a063f058c4419058e4aa9d035085bbd522ce20bcd010f2a6"
+            ],
+            "svg_error_m_s": [
+              5.91278076500501e-8,
+              7.820129399593867e-8
+            ]
+          }
+        },
+        "full_opt_in": "motion",
+        "opening": {
+          "mode": "replay",
+          "presented": "poster",
+          "frame": 380,
+          "first": 0,
+          "last": 844,
+          "clock": "15.20 s",
+          "command": "0.90 m/s",
+          "speed": "0.90 m/s",
+          "sequence": "#761",
+          "reason": "TRAVEL",
+          "wire": "LWFRT1 C ground-freight-ce2f0dd17c897d11-occupied 761 TRAVEL 900 0 0 203",
+          "request": "LWFRT1 ground-freight-ce2f0dd17c897d11-occupied 00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a 761 MOVE 12402 900 0 0 1 1 1 120",
+          "cursor": [
+            380,
+            380
+          ],
+          "width": 296.8125,
+          "height": 84.390625,
+          "overflow": false,
+          "presented_media_s": null,
+          "video_time_s": 0,
+          "video_paused": true,
+          "video_source": null,
+          "poster_ready": true,
+          "chart_sha256": [
+            "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
+            "a4cde9e9e98ddbb5a063f058c4419058e4aa9d035085bbd522ce20bcd010f2a6"
+          ],
+          "svg_error_m_s": [
+            5.91278076500501e-8,
+            7.820129399593867e-8
+          ]
+        },
+        "initial_movies": [],
+        "played": {
+          "mode": "replay",
+          "presented": "movie",
           "frame": 498,
           "first": 0,
           "last": 844,
@@ -906,13 +1808,13 @@
             498,
             498
           ],
-          "width": 265.71875,
-          "height": 117,
+          "width": 296.8125,
+          "height": 84.390625,
           "overflow": false,
           "presented_media_s": 19.92,
-          "video_time_s": 19.9424,
+          "video_time_s": 19.9569,
           "video_paused": false,
-          "video_source": "http://127.0.0.1:49344/0be974c9-da53-48b7-9ba9-78d8b893dae9",
+          "video_source": "http://127.0.0.1:51265/db625e56-927f-49aa-bd25-4b1ae7faaee8",
           "poster_ready": true,
           "chart_sha256": [
             "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
@@ -940,13 +1842,13 @@
             498,
             498
           ],
-          "width": 265.71875,
-          "height": 117,
+          "width": 296.8125,
+          "height": 84.390625,
           "overflow": false,
           "presented_media_s": 19.92,
-          "video_time_s": 19.9572,
+          "video_time_s": 19.9675,
           "video_paused": true,
-          "video_source": "http://127.0.0.1:49344/0be974c9-da53-48b7-9ba9-78d8b893dae9",
+          "video_source": "http://127.0.0.1:51265/db625e56-927f-49aa-bd25-4b1ae7faaee8",
           "poster_ready": true,
           "chart_sha256": [
             "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
@@ -1523,857 +2425,6 @@
           "dropped": 0,
           "displayed": 80
         },
-        "seek_input_frame": 833,
-        "scrubbed": {
-          "mode": "replay",
-          "presented": "movie",
-          "frame": 833,
-          "first": 0,
-          "last": 844,
-          "clock": "33.32 s",
-          "command": "0.00 m/s",
-          "speed": "0.01 m/s",
-          "sequence": "#1667",
-          "reason": "APPROACH",
-          "wire": "LWFRT1 C ground-freight-ce2f0dd17c897d11-occupied 1667 APPROACH 0 0 0 213",
-          "request": "LWFRT1 ground-freight-ce2f0dd17c897d11-occupied 00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a 1667 MOVE 25127 15 0 0 1 1 1 120",
-          "cursor": [
-            833,
-            833
-          ],
-          "width": 265.71875,
-          "height": 117,
-          "overflow": false,
-          "presented_media_s": 33.32,
-          "video_time_s": 33.3248,
-          "video_paused": true,
-          "video_source": "http://127.0.0.1:49344/0be974c9-da53-48b7-9ba9-78d8b893dae9",
-          "poster_ready": true,
-          "chart_sha256": [
-            "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
-            "a4cde9e9e98ddbb5a063f058c4419058e4aa9d035085bbd522ce20bcd010f2a6"
-          ],
-          "svg_error_m_s": [
-            5.91278076500501e-8,
-            7.820129399593867e-8
-          ]
-        },
-        "actions": [
-          "click:brake",
-          "click:motionPlay",
-          "click:motionPlay",
-          "click:stop",
-          "click:restart",
-          "click:delivery",
-          "input:motionSeek"
-        ],
-        "disclosed": true,
-        "movies": [
-          "results/endurance-review/factory-square/ground-optics/passage.mp4"
-        ],
-        "returned": true
-      },
-      "phone": {
-        "viewport": [
-          390,
-          844
-        ],
-        "input": "touch emulation",
-        "preview_opt_in": null,
-        "events": {
-          "brake": {
-            "mode": "replay",
-            "presented": "movie",
-            "frame": 418,
-            "first": 0,
-            "last": 844,
-            "clock": "16.72 s",
-            "command": "0.00 m/s",
-            "speed": "0.90 m/s",
-            "sequence": "#837",
-            "reason": "CROSSING_OCCUPIED",
-            "wire": "LWFRT1 C ground-freight-ce2f0dd17c897d11-occupied 837 CROSSING_OCCUPIED 0 0 0 132",
-            "request": "LWFRT1 ground-freight-ce2f0dd17c897d11-occupied 00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a 837 MOVE 13770 900 0 1 1 1 1 120",
-            "cursor": [
-              418,
-              418
-            ],
-            "width": 296.8125,
-            "height": 84.390625,
-            "overflow": false,
-            "presented_media_s": 16.72,
-            "video_time_s": 16.724799,
-            "video_paused": true,
-            "video_source": "http://127.0.0.1:49344/6a9ef38c-11e6-4764-857b-5616b7a072a2",
-            "poster_ready": true,
-            "chart_sha256": [
-              "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
-              "a4cde9e9e98ddbb5a063f058c4419058e4aa9d035085bbd522ce20bcd010f2a6"
-            ],
-            "svg_error_m_s": [
-              5.91278076500501e-8,
-              7.820129399593867e-8
-            ]
-          },
-          "stop": {
-            "mode": "replay",
-            "presented": "movie",
-            "frame": 448,
-            "first": 0,
-            "last": 844,
-            "clock": "17.92 s",
-            "command": "0.00 m/s",
-            "speed": "0.00 m/s",
-            "sequence": "#897",
-            "reason": "CROSSING_OCCUPIED",
-            "wire": "LWFRT1 C ground-freight-ce2f0dd17c897d11-occupied 897 CROSSING_OCCUPIED 0 0 0 140",
-            "request": "LWFRT1 ground-freight-ce2f0dd17c897d11-occupied 00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a 897 MOVE 14310 0 0 1 1 1 1 120",
-            "cursor": [
-              448,
-              448
-            ],
-            "width": 296.8125,
-            "height": 84.390625,
-            "overflow": false,
-            "presented_media_s": 17.92,
-            "video_time_s": 17.9248,
-            "video_paused": true,
-            "video_source": "http://127.0.0.1:49344/6a9ef38c-11e6-4764-857b-5616b7a072a2",
-            "poster_ready": true,
-            "chart_sha256": [
-              "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
-              "a4cde9e9e98ddbb5a063f058c4419058e4aa9d035085bbd522ce20bcd010f2a6"
-            ],
-            "svg_error_m_s": [
-              5.91278076500501e-8,
-              7.820129399593867e-8
-            ]
-          },
-          "restart": {
-            "mode": "replay",
-            "presented": "movie",
-            "frame": 493,
-            "first": 0,
-            "last": 844,
-            "clock": "19.72 s",
-            "command": "0.90 m/s",
-            "speed": "0.00 m/s",
-            "sequence": "#987",
-            "reason": "TRAVEL",
-            "wire": "LWFRT1 C ground-freight-ce2f0dd17c897d11-occupied 987 TRAVEL 900 0 0 500",
-            "request": "LWFRT1 ground-freight-ce2f0dd17c897d11-occupied 00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a 987 MOVE 14310 0 0 0 1 1 1 120",
-            "cursor": [
-              493,
-              493
-            ],
-            "width": 296.8125,
-            "height": 84.390625,
-            "overflow": false,
-            "presented_media_s": 19.72,
-            "video_time_s": 19.7248,
-            "video_paused": true,
-            "video_source": "http://127.0.0.1:49344/6a9ef38c-11e6-4764-857b-5616b7a072a2",
-            "poster_ready": true,
-            "chart_sha256": [
-              "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
-              "a4cde9e9e98ddbb5a063f058c4419058e4aa9d035085bbd522ce20bcd010f2a6"
-            ],
-            "svg_error_m_s": [
-              5.91278076500501e-8,
-              7.820129399593867e-8
-            ]
-          },
-          "delivery": {
-            "mode": "replay",
-            "presented": "movie",
-            "frame": 834,
-            "first": 0,
-            "last": 844,
-            "clock": "33.36 s",
-            "command": "0.00 m/s",
-            "speed": "0.00 m/s",
-            "sequence": "#1669",
-            "reason": "ARRIVED",
-            "wire": "LWFRT1 C ground-freight-ce2f0dd17c897d11-occupied 1669 ARRIVED 0 0 1 134",
-            "request": "LWFRT1 ground-freight-ce2f0dd17c897d11-occupied 00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a 1669 MOVE 25128 0 0 0 1 1 1 120",
-            "cursor": [
-              834,
-              834
-            ],
-            "width": 296.8125,
-            "height": 84.390625,
-            "overflow": false,
-            "presented_media_s": 33.36,
-            "video_time_s": 33.3648,
-            "video_paused": true,
-            "video_source": "http://127.0.0.1:49344/6a9ef38c-11e6-4764-857b-5616b7a072a2",
-            "poster_ready": true,
-            "chart_sha256": [
-              "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
-              "a4cde9e9e98ddbb5a063f058c4419058e4aa9d035085bbd522ce20bcd010f2a6"
-            ],
-            "svg_error_m_s": [
-              5.91278076500501e-8,
-              7.820129399593867e-8
-            ]
-          }
-        },
-        "full_opt_in": "motion",
-        "opening": {
-          "mode": "replay",
-          "presented": "poster",
-          "frame": 380,
-          "first": 0,
-          "last": 844,
-          "clock": "15.20 s",
-          "command": "0.90 m/s",
-          "speed": "0.90 m/s",
-          "sequence": "#761",
-          "reason": "TRAVEL",
-          "wire": "LWFRT1 C ground-freight-ce2f0dd17c897d11-occupied 761 TRAVEL 900 0 0 203",
-          "request": "LWFRT1 ground-freight-ce2f0dd17c897d11-occupied 00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a 761 MOVE 12402 900 0 0 1 1 1 120",
-          "cursor": [
-            380,
-            380
-          ],
-          "width": 296.8125,
-          "height": 84.390625,
-          "overflow": false,
-          "presented_media_s": null,
-          "video_time_s": 0,
-          "video_paused": true,
-          "video_source": null,
-          "poster_ready": true,
-          "chart_sha256": [
-            "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
-            "a4cde9e9e98ddbb5a063f058c4419058e4aa9d035085bbd522ce20bcd010f2a6"
-          ],
-          "svg_error_m_s": [
-            5.91278076500501e-8,
-            7.820129399593867e-8
-          ]
-        },
-        "initial_movies": [],
-        "played": {
-          "mode": "replay",
-          "presented": "movie",
-          "frame": 496,
-          "first": 0,
-          "last": 844,
-          "clock": "19.84 s",
-          "command": "0.90 m/s",
-          "speed": "0.05 m/s",
-          "sequence": "#993",
-          "reason": "TRAVEL",
-          "wire": "LWFRT1 C ground-freight-ce2f0dd17c897d11-occupied 993 TRAVEL 900 0 0 190",
-          "request": "LWFRT1 ground-freight-ce2f0dd17c897d11-occupied 00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a 993 MOVE 14313 54 0 0 1 1 1 120",
-          "cursor": [
-            496,
-            496
-          ],
-          "width": 296.8125,
-          "height": 84.390625,
-          "overflow": false,
-          "presented_media_s": 19.84,
-          "video_time_s": 19.8633,
-          "video_paused": false,
-          "video_source": "http://127.0.0.1:49344/6a9ef38c-11e6-4764-857b-5616b7a072a2",
-          "poster_ready": true,
-          "chart_sha256": [
-            "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
-            "a4cde9e9e98ddbb5a063f058c4419058e4aa9d035085bbd522ce20bcd010f2a6"
-          ],
-          "svg_error_m_s": [
-            5.91278076500501e-8,
-            7.820129399593867e-8
-          ]
-        },
-        "paused": {
-          "mode": "replay",
-          "presented": "movie",
-          "frame": 496,
-          "first": 0,
-          "last": 844,
-          "clock": "19.84 s",
-          "command": "0.90 m/s",
-          "speed": "0.05 m/s",
-          "sequence": "#993",
-          "reason": "TRAVEL",
-          "wire": "LWFRT1 C ground-freight-ce2f0dd17c897d11-occupied 993 TRAVEL 900 0 0 190",
-          "request": "LWFRT1 ground-freight-ce2f0dd17c897d11-occupied 00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a 993 MOVE 14313 54 0 0 1 1 1 120",
-          "cursor": [
-            496,
-            496
-          ],
-          "width": 296.8125,
-          "height": 84.390625,
-          "overflow": false,
-          "presented_media_s": 19.84,
-          "video_time_s": 19.8752,
-          "video_paused": true,
-          "video_source": "http://127.0.0.1:49344/6a9ef38c-11e6-4764-857b-5616b7a072a2",
-          "poster_ready": true,
-          "chart_sha256": [
-            "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
-            "a4cde9e9e98ddbb5a063f058c4419058e4aa9d035085bbd522ce20bcd010f2a6"
-          ],
-          "svg_error_m_s": [
-            5.91278076500501e-8,
-            7.820129399593867e-8
-          ]
-        },
-        "playback": {
-          "shutters": [
-            [
-              419,
-              "#839",
-              "CROSSING_OCCUPIED",
-              "0.87 m/s",
-              "0.00 m/s"
-            ],
-            [
-              420,
-              "#841",
-              "CROSSING_OCCUPIED",
-              "0.84 m/s",
-              "0.00 m/s"
-            ],
-            [
-              421,
-              "#843",
-              "CROSSING_OCCUPIED",
-              "0.81 m/s",
-              "0.00 m/s"
-            ],
-            [
-              422,
-              "#845",
-              "CROSSING_OCCUPIED",
-              "0.78 m/s",
-              "0.00 m/s"
-            ],
-            [
-              423,
-              "#847",
-              "CROSSING_OCCUPIED",
-              "0.75 m/s",
-              "0.00 m/s"
-            ],
-            [
-              424,
-              "#849",
-              "CROSSING_OCCUPIED",
-              "0.72 m/s",
-              "0.00 m/s"
-            ],
-            [
-              425,
-              "#851",
-              "CROSSING_OCCUPIED",
-              "0.69 m/s",
-              "0.00 m/s"
-            ],
-            [
-              426,
-              "#853",
-              "CROSSING_OCCUPIED",
-              "0.66 m/s",
-              "0.00 m/s"
-            ],
-            [
-              427,
-              "#855",
-              "CROSSING_OCCUPIED",
-              "0.63 m/s",
-              "0.00 m/s"
-            ],
-            [
-              428,
-              "#857",
-              "CROSSING_OCCUPIED",
-              "0.60 m/s",
-              "0.00 m/s"
-            ],
-            [
-              429,
-              "#859",
-              "CROSSING_OCCUPIED",
-              "0.57 m/s",
-              "0.00 m/s"
-            ],
-            [
-              430,
-              "#861",
-              "CROSSING_OCCUPIED",
-              "0.54 m/s",
-              "0.00 m/s"
-            ],
-            [
-              431,
-              "#863",
-              "CROSSING_OCCUPIED",
-              "0.51 m/s",
-              "0.00 m/s"
-            ],
-            [
-              432,
-              "#865",
-              "CROSSING_OCCUPIED",
-              "0.48 m/s",
-              "0.00 m/s"
-            ],
-            [
-              433,
-              "#867",
-              "CROSSING_OCCUPIED",
-              "0.45 m/s",
-              "0.00 m/s"
-            ],
-            [
-              434,
-              "#869",
-              "CROSSING_OCCUPIED",
-              "0.42 m/s",
-              "0.00 m/s"
-            ],
-            [
-              435,
-              "#871",
-              "CROSSING_OCCUPIED",
-              "0.39 m/s",
-              "0.00 m/s"
-            ],
-            [
-              436,
-              "#873",
-              "CROSSING_OCCUPIED",
-              "0.36 m/s",
-              "0.00 m/s"
-            ],
-            [
-              437,
-              "#875",
-              "CROSSING_OCCUPIED",
-              "0.33 m/s",
-              "0.00 m/s"
-            ],
-            [
-              438,
-              "#877",
-              "CROSSING_OCCUPIED",
-              "0.30 m/s",
-              "0.00 m/s"
-            ],
-            [
-              439,
-              "#879",
-              "CROSSING_OCCUPIED",
-              "0.27 m/s",
-              "0.00 m/s"
-            ],
-            [
-              440,
-              "#881",
-              "CROSSING_OCCUPIED",
-              "0.24 m/s",
-              "0.00 m/s"
-            ],
-            [
-              441,
-              "#883",
-              "CROSSING_OCCUPIED",
-              "0.21 m/s",
-              "0.00 m/s"
-            ],
-            [
-              442,
-              "#885",
-              "CROSSING_OCCUPIED",
-              "0.18 m/s",
-              "0.00 m/s"
-            ],
-            [
-              443,
-              "#887",
-              "CROSSING_OCCUPIED",
-              "0.15 m/s",
-              "0.00 m/s"
-            ],
-            [
-              444,
-              "#889",
-              "CROSSING_OCCUPIED",
-              "0.12 m/s",
-              "0.00 m/s"
-            ],
-            [
-              445,
-              "#891",
-              "CROSSING_OCCUPIED",
-              "0.09 m/s",
-              "0.00 m/s"
-            ],
-            [
-              446,
-              "#893",
-              "CROSSING_OCCUPIED",
-              "0.06 m/s",
-              "0.00 m/s"
-            ],
-            [
-              447,
-              "#895",
-              "CROSSING_OCCUPIED",
-              "0.03 m/s",
-              "0.00 m/s"
-            ],
-            [
-              448,
-              "#897",
-              "CROSSING_OCCUPIED",
-              "0.00 m/s",
-              "0.00 m/s"
-            ],
-            [
-              449,
-              "#899",
-              "CROSSING_OCCUPIED",
-              "0.00 m/s",
-              "0.00 m/s"
-            ],
-            [
-              450,
-              "#901",
-              "CROSSING_OCCUPIED",
-              "0.00 m/s",
-              "0.00 m/s"
-            ],
-            [
-              451,
-              "#903",
-              "CROSSING_OCCUPIED",
-              "0.00 m/s",
-              "0.00 m/s"
-            ],
-            [
-              452,
-              "#905",
-              "CROSSING_OCCUPIED",
-              "0.00 m/s",
-              "0.00 m/s"
-            ],
-            [
-              453,
-              "#907",
-              "CROSSING_OCCUPIED",
-              "0.00 m/s",
-              "0.00 m/s"
-            ],
-            [
-              454,
-              "#909",
-              "CROSSING_OCCUPIED",
-              "0.00 m/s",
-              "0.00 m/s"
-            ],
-            [
-              455,
-              "#911",
-              "CROSSING_OCCUPIED",
-              "0.00 m/s",
-              "0.00 m/s"
-            ],
-            [
-              456,
-              "#913",
-              "CROSSING_OCCUPIED",
-              "0.00 m/s",
-              "0.00 m/s"
-            ],
-            [
-              457,
-              "#915",
-              "CROSSING_OCCUPIED",
-              "0.00 m/s",
-              "0.00 m/s"
-            ],
-            [
-              458,
-              "#917",
-              "CROSSING_OCCUPIED",
-              "0.00 m/s",
-              "0.00 m/s"
-            ],
-            [
-              459,
-              "#919",
-              "CROSSING_OCCUPIED",
-              "0.00 m/s",
-              "0.00 m/s"
-            ],
-            [
-              460,
-              "#921",
-              "CROSSING_OCCUPIED",
-              "0.00 m/s",
-              "0.00 m/s"
-            ],
-            [
-              461,
-              "#923",
-              "CROSSING_OCCUPIED",
-              "0.00 m/s",
-              "0.00 m/s"
-            ],
-            [
-              462,
-              "#925",
-              "CROSSING_OCCUPIED",
-              "0.00 m/s",
-              "0.00 m/s"
-            ],
-            [
-              463,
-              "#927",
-              "CROSSING_OCCUPIED",
-              "0.00 m/s",
-              "0.00 m/s"
-            ],
-            [
-              464,
-              "#929",
-              "CROSSING_OCCUPIED",
-              "0.00 m/s",
-              "0.00 m/s"
-            ],
-            [
-              465,
-              "#931",
-              "CROSSING_OCCUPIED",
-              "0.00 m/s",
-              "0.00 m/s"
-            ],
-            [
-              466,
-              "#933",
-              "CROSSING_OCCUPIED",
-              "0.00 m/s",
-              "0.00 m/s"
-            ],
-            [
-              467,
-              "#935",
-              "CROSSING_OCCUPIED",
-              "0.00 m/s",
-              "0.00 m/s"
-            ],
-            [
-              468,
-              "#937",
-              "CROSSING_OCCUPIED",
-              "0.00 m/s",
-              "0.00 m/s"
-            ],
-            [
-              469,
-              "#939",
-              "CROSSING_OCCUPIED",
-              "0.00 m/s",
-              "0.00 m/s"
-            ],
-            [
-              470,
-              "#941",
-              "CROSSING_OCCUPIED",
-              "0.00 m/s",
-              "0.00 m/s"
-            ],
-            [
-              471,
-              "#943",
-              "CROSSING_OCCUPIED",
-              "0.00 m/s",
-              "0.00 m/s"
-            ],
-            [
-              472,
-              "#945",
-              "CROSSING_OCCUPIED",
-              "0.00 m/s",
-              "0.00 m/s"
-            ],
-            [
-              473,
-              "#947",
-              "CROSSING_OCCUPIED",
-              "0.00 m/s",
-              "0.00 m/s"
-            ],
-            [
-              474,
-              "#949",
-              "CROSSING_OCCUPIED",
-              "0.00 m/s",
-              "0.00 m/s"
-            ],
-            [
-              475,
-              "#951",
-              "CROSSING_OCCUPIED",
-              "0.00 m/s",
-              "0.00 m/s"
-            ],
-            [
-              476,
-              "#953",
-              "CROSSING_OCCUPIED",
-              "0.00 m/s",
-              "0.00 m/s"
-            ],
-            [
-              477,
-              "#955",
-              "CROSSING_OCCUPIED",
-              "0.00 m/s",
-              "0.00 m/s"
-            ],
-            [
-              478,
-              "#957",
-              "CROSSING_OCCUPIED",
-              "0.00 m/s",
-              "0.00 m/s"
-            ],
-            [
-              479,
-              "#959",
-              "CROSSING_OCCUPIED",
-              "0.00 m/s",
-              "0.00 m/s"
-            ],
-            [
-              480,
-              "#961",
-              "CROSSING_OCCUPIED",
-              "0.00 m/s",
-              "0.00 m/s"
-            ],
-            [
-              481,
-              "#963",
-              "CROSSING_OCCUPIED",
-              "0.00 m/s",
-              "0.00 m/s"
-            ],
-            [
-              482,
-              "#965",
-              "CROSSING_OCCUPIED",
-              "0.00 m/s",
-              "0.00 m/s"
-            ],
-            [
-              483,
-              "#967",
-              "CROSSING_OCCUPIED",
-              "0.00 m/s",
-              "0.00 m/s"
-            ],
-            [
-              484,
-              "#969",
-              "CROSSING_OCCUPIED",
-              "0.00 m/s",
-              "0.00 m/s"
-            ],
-            [
-              485,
-              "#971",
-              "CROSSING_OCCUPIED",
-              "0.00 m/s",
-              "0.00 m/s"
-            ],
-            [
-              486,
-              "#973",
-              "CROSSING_OCCUPIED",
-              "0.00 m/s",
-              "0.00 m/s"
-            ],
-            [
-              487,
-              "#975",
-              "CROSSING_OCCUPIED",
-              "0.00 m/s",
-              "0.00 m/s"
-            ],
-            [
-              488,
-              "#977",
-              "CROSSING_OCCUPIED",
-              "0.00 m/s",
-              "0.00 m/s"
-            ],
-            [
-              489,
-              "#979",
-              "CROSSING_OCCUPIED",
-              "0.00 m/s",
-              "0.00 m/s"
-            ],
-            [
-              490,
-              "#981",
-              "CROSSING_OCCUPIED",
-              "0.00 m/s",
-              "0.00 m/s"
-            ],
-            [
-              491,
-              "#983",
-              "CROSSING_OCCUPIED",
-              "0.00 m/s",
-              "0.00 m/s"
-            ],
-            [
-              492,
-              "#985",
-              "CROSSING_OCCUPIED",
-              "0.00 m/s",
-              "0.00 m/s"
-            ],
-            [
-              493,
-              "#987",
-              "TRAVEL",
-              "0.00 m/s",
-              "0.90 m/s"
-            ],
-            [
-              494,
-              "#989",
-              "TRAVEL",
-              "0.02 m/s",
-              "0.90 m/s"
-            ],
-            [
-              495,
-              "#991",
-              "TRAVEL",
-              "0.04 m/s",
-              "0.90 m/s"
-            ],
-            [
-              496,
-              "#993",
-              "TRAVEL",
-              "0.05 m/s",
-              "0.90 m/s"
-            ]
-          ],
-          "dropped": 0,
-          "displayed": 78
-        },
         "seek_input_frame": 422,
         "scrubbed": {
           "mode": "replay",
@@ -2398,7 +2449,7 @@
           "presented_media_s": 16.88,
           "video_time_s": 16.8848,
           "video_paused": true,
-          "video_source": "http://127.0.0.1:49344/6a9ef38c-11e6-4764-857b-5616b7a072a2",
+          "video_source": "http://127.0.0.1:51265/db625e56-927f-49aa-bd25-4b1ae7faaee8",
           "poster_ready": true,
           "chart_sha256": [
             "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
@@ -2425,7 +2476,7 @@
         "returned": true
       }
     },
-    "manifest_sha256": "b86c7a3a0f930299a730722748ec29a3d8b2ce773e006c8db0502b21369142d3",
+    "manifest_sha256": "7291084e7f8406fcb0b2593eb110a00e10d5f34ce1e9b4d4c71d3c6b0f73dfb6",
     "served": {
       "index.html": {
         "bytes": 8755,

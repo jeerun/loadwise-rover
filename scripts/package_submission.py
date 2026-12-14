@@ -2232,7 +2232,9 @@ def first_visit_evidence(archive, files, manifest):
     document = PublicHTML()
     document.feed(entry.decode("utf-8"))
     eager_player = any(posixpath.normpath(link) == "entry-motion.js" for link in document.links)
-    if first["schema"] != "loadwise-map-first-visit/8":
+    mobile_form = "operator_ui/static/fleet_map_shortcuts.css" in files
+    direct_schema = "loadwise-map-first-visit/9" if mobile_form else "loadwise-map-first-visit/8"
+    if first["schema"] != direct_schema:
         # A historical cinematic visit is evidence for its original eager-loading page.
         check(eager_player and first["schema"] in {
             "loadwise-map-first-visit/5", "loadwise-map-first-visit/6", "loadwise-map-first-visit/7"},
@@ -2250,6 +2252,18 @@ def first_visit_evidence(archive, files, manifest):
     screens = {size + "-" + state + ".jpg" for size in first["views"]
                for state in ("home", "dispatched", "offset", "aligned")}
     screens.update(("desktop-motion.jpg", "phone-motion.jpg"))
+    if mobile_form:
+        for name in ("phone", "narrow"):
+            screens.add(name + "-order.jpg")
+            view = first["views"][name]
+            touches = [event["id"] for event in view["inputs"]
+                       if event["type"] == "click" and event["trusted"]
+                       and event["id"] in {"singleOrder", "deliverySend"}]
+            check(view["single"]["visible"] and view["single"]["hit"] and view["single"]["enabled"]
+                  and view["single"]["height"] >= 44 and view["pending_orders"] == view["before_orders"] == 0
+                  and view["map"]["visible_height"] >= view["map"]["height"] - 1
+                  and touches == ["singleOrder", "deliverySend"] and view["tracking"] == view["order"]["vehicle"],
+                  "A phone must open the form, send once and return to its assigned vehicle")
     check(set(first["screenshots"]) == screens
           and all(files.get(folder + name, {}).get("sha256") == first["screenshots"][name] for name in screens),
           "Direct-map first-visit screenshot set or contents differ from the browser receipt")

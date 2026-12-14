@@ -31,7 +31,9 @@ const pairHash = sha(await readFile(pairFile));
 // environment script and the scene version actually installed after the verified document write. (/3, recorded
 // only at 134832c on December 2, left the logo to the map once per tab; no /3 receipt is kept.)
 // /8 opens the dispatch map directly. Only an explicit replay visit loads freight media.
-const schema = "loadwise-map-first-visit/8";
+// /9 records a trusted tap to open One delivery before sending on small screens.
+const schema = "loadwise-map-first-visit/9";
+const directSchema = "loadwise-map-first-visit/8";
 const environmentSchema = "loadwise-map-first-visit/7";
 const drivingSchema = "loadwise-map-first-visit/6";
 const shutterSchema = "loadwise-map-first-visit/5";
@@ -107,8 +109,15 @@ function observe(observed) {
     film:release.application(filmFile)};
 }
 async function verify(r) {
-  assert.ok(r.schema === schema || (published && [earlierSchema,logoSchema,shutterSchema,drivingSchema,environmentSchema].includes(r.schema)), "Unexpected first-visit schema " + r.schema);
-  const directMap = r.schema === schema;
+  assert.ok(r.schema === schema || (published && [earlierSchema,logoSchema,shutterSchema,drivingSchema,environmentSchema,directSchema].includes(r.schema)), "Unexpected first-visit schema " + r.schema);
+  const singleOrder = r.schema === schema;
+  const directMap = singleOrder || r.schema === directSchema;
+  if(release){
+    const boundary=published.releases.findIndex(entry=>entry.id==="pages-2026-12-14-wheel-reactions");
+    const index=published.releases.findIndex(entry=>entry.id===release.id);
+    assert.ok(index>=0 && boundary>=0);
+    assert.equal(singleOrder,index>boundary,"The touch workflow must match the published map edition");
+  }
   const entrance = !directMap && r.schema !== earlierSchema;
   const environment = directMap || r.schema === environmentSchema;
   const driving = environment || r.schema === drivingSchema;
@@ -190,6 +199,14 @@ async function verify(r) {
     assert.equal(v.saw_opening_hero,false);
     assert.ok(v.home_fits && v.send.visible && v.send.hit && v.send.enabled);
     assert.equal(v.before_orders,0);
+    if(singleOrder && name!=="desktop"){
+      assert.ok(v.single.visible && v.single.enabled && v.single.hit && v.single.height>=44);
+      assert.ok(v.map.visible_height>=v.map.height-1,"The entire map fits before opening One delivery");
+      assert.equal(v.pending_orders,0,"Opening the form must not send an order");
+      assert.deepEqual(v.inputs.filter(e=>["singleOrder","deliverySend"].includes(e.id) && e.type==="click" && e.trusted)
+        .map(e=>e.id),["singleOrder","deliverySend"]);
+      assert.equal(v.tracking,v.order.vehicle,"Sending must return focus to the assigned vehicle");
+    }
     if(driving){
       assert.deepEqual(v.drive,{requested:"curves",model:drivingModel,document_sha256:r.driving_application_sha256,
         driver_integrity:"sha256-"+Buffer.from(r.drive_bundle_sha256,"hex").toString("base64")});
@@ -218,7 +235,7 @@ async function verify(r) {
     }
     verifySample(v.offset,"offset");
     verifySample(v.aligned,"aligned");
-    for(const state of [...(entrance?["logo"]:[]),"home","dispatched","offset","aligned"]){
+    for(const state of [...(entrance?["logo"]:[]),"home",...(singleOrder && name!=="desktop"?["order"]:[]),"dispatched","offset","aligned"]){
       const file=name+"-"+state+".jpg";
       assert.equal(sha(await readFile(join(out,file))),r.screenshots[file]);
     }
@@ -437,16 +454,24 @@ await withBrowser(python, chrome, async ({cdp:mainCDP,evaluate:mainEvaluate,info
         saw_first_visit_logo:firstVisitLogoSeen,saw_opening_hero:firstVisitHeroSeen};})()`);
     Object.assign(v,initial);
     assert.match(v.operator_path,/\/submission\/Fleet-Orders(?:\.html)?\/?$/i);
-    v.send=await box("deliverySend");
-    assert.ok(v.send.visible && v.send.hit && v.send.enabled,"Visible enabled dispatch on "+name);
     await screenshot(name+"-home.jpg");
     v.arrival.requests=[...requests].sort();
     v.optional_media_requests_before_action=[...optional];
     await evaluate(`window.visitInputs=[];for(const type of ["click","keydown","touchstart"])document.addEventListener(type,e=>{
-      const id=e.target.closest("a,button")?.id;if(["mapPickupReplay","mapFreightReplay","deliverySend"].includes(id))window.visitInputs.push({id,type,trusted:e.isTrusted})},{capture:true,passive:true});`);
+      const id=e.target.closest("a,button")?.id;if(["mapPickupReplay","mapFreightReplay","singleOrder","deliverySend"].includes(id))window.visitInputs.push({id,type,trusted:e.isTrusted})},{capture:true,passive:true});`);
+    if(touch){
+      v.single=await box("singleOrder");
+      await activate("singleOrder",true);
+      await until(()=>evaluate("document.activeElement.id==='deliveryDesk'"),"open one delivery");
+      v.pending_orders=await evaluate("squareFleetInspection().history.length");
+      await screenshot(name+"-order.jpg");
+    }
+    v.send=await box("deliverySend");
+    assert.ok(v.send.visible && v.send.hit && v.send.enabled,"Visible enabled dispatch on "+name);
     if(!touch)await tabTo("deliverySend");
     await activate("deliverySend",touch);
     v.order=await until(()=>evaluate("squareFleetInspection().history[0]"),"first assigned order",20000);
+    if(touch)v.tracking=await until(()=>evaluate("document.activeElement.dataset.fleetActor"),"assigned vehicle focus");
     v.optional_media_requests_after_dispatch=[...optional];
     await screenshot(name+"-dispatched.jpg");
     if(!touch){
@@ -462,6 +487,15 @@ await withBrowser(python, chrome, async ({cdp:mainCDP,evaluate:mainEvaluate,info
   const identity=await evaluate("(async()=>{const b=await(await fetch('../',{cache:'reload'})).arrayBuffer();return await ("+publicSquareIdentity+")(b)})()");
       report.landing_application_sha256=identity.application_html_sha256;
       await tabTo("evidenceMenu",true);
+    }else if(!(await box("evidenceMenu")).visible){
+      // Following the vehicle can move the header above the fold. Swipe down outside the draggable map.
+      const {x,y}=await box("singleOrder");
+      await cdp("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[{x,y}]});
+      for(let i=1;i<=8;i++){
+        await cdp("Input.dispatchTouchEvent",{type:"touchMove",touchPoints:[{x,y:y+i*18}]});
+      }
+      await cdp("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});
+      await until(async()=>(await box("evidenceMenu")).visible,"return to the header",5000);
     }
     await activate("evidenceMenu",touch);
     await until(()=>evaluate("document.getElementById('deliveryEvidence').open"),"open map evidence");
