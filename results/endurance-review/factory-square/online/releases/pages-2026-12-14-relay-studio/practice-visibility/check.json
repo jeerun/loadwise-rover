@@ -1,0 +1,3893 @@
+{
+  "schema": "loadwise-aisle-body-visibility/1",
+  "page_sha256": "9c05b1c744a25503022dee9ff244c2a3d975e270ab3fe7b74ee8bd1ee7a4ea55",
+  "source": "https://jeerun.github.io/loadwise-rover/submission/Fleet-Orders.html",
+  "views": {
+    "desktop": {
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "frames": {
+        "departure": {
+          "body_pixels": 168861,
+          "unstable_pixels": 0,
+          "outside_mesh_pixels": 0,
+          "central_body_pixels": 62065,
+          "scene_color_bins": 237,
+          "unobstructed_samples": 2633,
+          "bbox": [
+            367,
+            149,
+            1037,
+            815
+          ],
+          "redraw_attempts": 1,
+          "visible_links": 9,
+          "link_count": 9,
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "depth_writes": true,
+          "pose": {
+            "stickPresent": "true",
+            "stickButtons": "false",
+            "x": "39.600",
+            "y": "1.500",
+            "speed": "0.000",
+            "steering": "0.0000",
+            "heading": "0.0000",
+            "complete": "false",
+            "blocked": "false",
+            "mission": "ready",
+            "route": "",
+            "routeSeq": "0",
+            "routeAuthority": "",
+            "routeRun": "",
+            "camera": "start",
+            "reversing": "false",
+            "cinemaFrames": "13",
+            "onboardOptics": "false",
+            "onboardStations": "",
+            "sceneDepth": "true",
+            "shopLighting": "true",
+            "subjectSurface": "true"
+          },
+          "follow": {
+            "mode": "floor"
+          },
+          "camera": {
+            "eye": [
+              41.91,
+              0.29,
+              0.66
+            ],
+            "axis": [
+              -0.8826089223153369,
+              0.4601636261644072,
+              -0.09618174153436398
+            ],
+            "vertical_fov_deg": 28.754064379470325,
+            "base_world": [
+              1,
+              7.21535512926815e-31,
+              1.5790503222791271e-10,
+              0,
+              -1.1054205986198284e-24,
+              1,
+              7.000536091141188e-15,
+              0,
+              -1.5790503222791271e-10,
+              -7.000536091141188e-15,
+              1,
+              0,
+              39.6,
+              1.5,
+              -3.234972222295231e-9,
+              1
+            ]
+          }
+        },
+        "gate": {
+          "body_pixels": 159566,
+          "unstable_pixels": 0,
+          "outside_mesh_pixels": 0,
+          "central_body_pixels": 72834,
+          "scene_color_bins": 259,
+          "unobstructed_samples": 2506,
+          "bbox": [
+            392,
+            115,
+            1029,
+            764
+          ],
+          "redraw_attempts": 1,
+          "occlusion": {
+            "buried_body_pixels": 0,
+            "without_floor_depth": 17781
+          },
+          "visible_links": 9,
+          "link_count": 9,
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "depth_writes": true,
+          "pose": {
+            "stickPresent": "true",
+            "stickButtons": "false",
+            "x": "41.947",
+            "y": "1.500",
+            "speed": "1.200",
+            "steering": "0.0000",
+            "heading": "0.0000",
+            "complete": "false",
+            "blocked": "false",
+            "mission": "auto",
+            "route": "carrier-dispatch-shipping-open",
+            "routeSeq": "49",
+            "routeAuthority": "RECORDED_QNX",
+            "routeRun": "square-dispatch-4f26b7cb870805aa",
+            "camera": "gate",
+            "reversing": "false",
+            "cinemaFrames": "381",
+            "onboardOptics": "false",
+            "onboardStations": "",
+            "sceneDepth": "true",
+            "shopLighting": "true",
+            "subjectSurface": "true"
+          },
+          "follow": {
+            "mode": "floor"
+          },
+          "camera": {
+            "eye": [
+              44.91,
+              0.29,
+              0.66
+            ],
+            "axis": [
+              -0.8826089223153369,
+              0.4601636261644072,
+              -0.09618174153436398
+            ],
+            "vertical_fov_deg": 28.754064379470325,
+            "base_world": [
+              1,
+              7.21535512926815e-31,
+              1.5790503222791271e-10,
+              0,
+              -1.1054205986198284e-24,
+              1,
+              7.000536091141188e-15,
+              0,
+              -1.5790503222791271e-10,
+              -7.000536091141188e-15,
+              1,
+              0,
+              41.9469914013892,
+              1.5,
+              -3.234972222295231e-9,
+              1
+            ]
+          }
+        },
+        "shipping": {
+          "body_pixels": 162637,
+          "unstable_pixels": 0,
+          "outside_mesh_pixels": 0,
+          "central_body_pixels": 64032,
+          "scene_color_bins": 218,
+          "unobstructed_samples": 2517,
+          "bbox": [
+            374,
+            151,
+            1032,
+            805
+          ],
+          "redraw_attempts": 1,
+          "visible_links": 9,
+          "link_count": 9,
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "depth_writes": true,
+          "pose": {
+            "stickPresent": "true",
+            "stickButtons": "false",
+            "x": "46.255",
+            "y": "1.500",
+            "speed": "0.000",
+            "steering": "0.0000",
+            "heading": "0.0000",
+            "complete": "true",
+            "blocked": "false",
+            "mission": "docked",
+            "route": "carrier-dispatch-shipping-open",
+            "routeSeq": "49",
+            "routeAuthority": "RECORDED_QNX",
+            "routeRun": "square-dispatch-4f26b7cb870805aa",
+            "camera": "dock",
+            "reversing": "false",
+            "cinemaFrames": "1226",
+            "onboardOptics": "false",
+            "onboardStations": "",
+            "sceneDepth": "true",
+            "shopLighting": "true",
+            "subjectSurface": "true"
+          },
+          "follow": {
+            "mode": "floor"
+          },
+          "camera": {
+            "eye": [
+              48.60999999999999,
+              0.29,
+              0.66
+            ],
+            "axis": [
+              -0.8826089223153369,
+              0.4601636261644072,
+              -0.09618174153436398
+            ],
+            "vertical_fov_deg": 28.754064379470325,
+            "base_world": [
+              1,
+              7.21535512926815e-31,
+              1.5790503222791271e-10,
+              0,
+              -1.1054205986198284e-24,
+              1,
+              7.000536091141188e-15,
+              0,
+              -1.5790503222791271e-10,
+              -7.000536091141188e-15,
+              1,
+              0,
+              46.255083656328715,
+              1.5,
+              -3.234972222295231e-9,
+              1
+            ]
+          }
+        },
+        "reverse": {
+          "body_pixels": 253520,
+          "unstable_pixels": 0,
+          "outside_mesh_pixels": 0,
+          "central_body_pixels": 64889,
+          "scene_color_bins": 276,
+          "unobstructed_samples": 3359,
+          "bbox": [
+            434,
+            126,
+            1254,
+            899
+          ],
+          "redraw_attempts": 1,
+          "visible_links": 9,
+          "link_count": 9,
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "depth_writes": true,
+          "pose": {
+            "stickPresent": "true",
+            "stickButtons": "false",
+            "x": "43.015",
+            "y": "1.500",
+            "speed": "-0.800",
+            "steering": "0.0000",
+            "heading": "0.0000",
+            "complete": "false",
+            "blocked": "false",
+            "mission": "auto",
+            "route": "carrier-shipping-dispatch-open",
+            "routeSeq": "59",
+            "routeAuthority": "RECORDED_QNX",
+            "routeRun": "square-dispatch-4f26b7cb870805aa",
+            "camera": "gate",
+            "reversing": "true",
+            "cinemaFrames": "1901",
+            "onboardOptics": "false",
+            "onboardStations": "",
+            "sceneDepth": "true",
+            "shopLighting": "true",
+            "subjectSurface": "true"
+          },
+          "follow": {
+            "mode": "floor"
+          },
+          "camera": {
+            "eye": [
+              44.91,
+              0.29,
+              0.66
+            ],
+            "axis": [
+              -0.8826089223153369,
+              0.4601636261644072,
+              -0.09618174153436398
+            ],
+            "vertical_fov_deg": 28.754064379470325,
+            "base_world": [
+              1,
+              7.21535512926815e-31,
+              1.5790503222791271e-10,
+              0,
+              -1.1054205986198284e-24,
+              1,
+              7.000536091141188e-15,
+              0,
+              -1.5790503222791271e-10,
+              -7.000536091141188e-15,
+              1,
+              0,
+              43.0147688188283,
+              1.5,
+              -3.234972222295231e-9,
+              1
+            ]
+          }
+        },
+        "dispatch": {
+          "body_pixels": 176303,
+          "unstable_pixels": 0,
+          "outside_mesh_pixels": 0,
+          "central_body_pixels": 61517,
+          "scene_color_bins": 242,
+          "unobstructed_samples": 2737,
+          "bbox": [
+            359,
+            147,
+            1043,
+            825
+          ],
+          "redraw_attempts": 1,
+          "visible_links": 9,
+          "link_count": 9,
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "depth_writes": true,
+          "pose": {
+            "stickPresent": "true",
+            "stickButtons": "false",
+            "x": "39.645",
+            "y": "1.500",
+            "speed": "0.000",
+            "steering": "0.0000",
+            "heading": "0.0000",
+            "complete": "true",
+            "blocked": "false",
+            "mission": "docked",
+            "route": "carrier-shipping-dispatch-open",
+            "routeSeq": "59",
+            "routeAuthority": "RECORDED_QNX",
+            "routeRun": "square-dispatch-4f26b7cb870805aa",
+            "camera": "start",
+            "reversing": "false",
+            "cinemaFrames": "2800",
+            "onboardOptics": "false",
+            "onboardStations": "",
+            "sceneDepth": "true",
+            "shopLighting": "true",
+            "subjectSurface": "true"
+          },
+          "follow": {
+            "mode": "floor"
+          },
+          "camera": {
+            "eye": [
+              41.91,
+              0.29,
+              0.66
+            ],
+            "axis": [
+              -0.8826089223153369,
+              0.4601636261644072,
+              -0.09618174153436398
+            ],
+            "vertical_fov_deg": 28.754064379470325,
+            "base_world": [
+              1,
+              7.21535512926815e-31,
+              1.5790503222791271e-10,
+              0,
+              -1.1054205986198284e-24,
+              1,
+              7.000536091141188e-15,
+              0,
+              -1.5790503222791271e-10,
+              -7.000536091141188e-15,
+              1,
+              0,
+              39.64506813682744,
+              1.5,
+              -3.234972222295231e-9,
+              1
+            ]
+          }
+        },
+        "restart": {
+          "body_pixels": 176303,
+          "unstable_pixels": 0,
+          "outside_mesh_pixels": 0,
+          "central_body_pixels": 61517,
+          "scene_color_bins": 242,
+          "unobstructed_samples": 2737,
+          "bbox": [
+            359,
+            147,
+            1043,
+            825
+          ],
+          "redraw_attempts": 1,
+          "visible_links": 9,
+          "link_count": 9,
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "depth_writes": true,
+          "pose": {
+            "stickPresent": "true",
+            "stickButtons": "false",
+            "x": "39.600",
+            "y": "1.500",
+            "speed": "0.000",
+            "steering": "0.0000",
+            "heading": "0.0000",
+            "complete": "false",
+            "blocked": "false",
+            "mission": "ready",
+            "route": "",
+            "routeSeq": "0",
+            "routeAuthority": "",
+            "routeRun": "",
+            "camera": "start",
+            "reversing": "false",
+            "cinemaFrames": "2803",
+            "onboardOptics": "false",
+            "onboardStations": "",
+            "sceneDepth": "true",
+            "shopLighting": "true",
+            "subjectSurface": "true"
+          },
+          "follow": {
+            "mode": "floor"
+          },
+          "camera": {
+            "eye": [
+              41.91,
+              0.29,
+              0.66
+            ],
+            "axis": [
+              -0.8826089223153369,
+              0.4601636261644072,
+              -0.09618174153436398
+            ],
+            "vertical_fov_deg": 28.754064379470325,
+            "base_world": [
+              1,
+              7.21535512926815e-31,
+              1.5790503222791271e-10,
+              0,
+              -1.1054205986198284e-24,
+              1,
+              7.000536091141188e-15,
+              0,
+              -1.5790503222791271e-10,
+              -7.000536091141188e-15,
+              1,
+              0,
+              39.64506813682744,
+              1.5,
+              -3.234972222295231e-9,
+              1
+            ]
+          }
+        }
+      },
+      "follow": {
+        "entry": {
+          "body_pixels": 49722,
+          "unstable_pixels": 0,
+          "outside_mesh_pixels": 0,
+          "central_body_pixels": 30746,
+          "scene_color_bins": 161,
+          "unobstructed_samples": 769,
+          "bbox": [
+            534,
+            377,
+            793,
+            731
+          ],
+          "redraw_attempts": 1,
+          "visible_links": 9,
+          "link_count": 9,
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "pose": {
+            "stickPresent": "true",
+            "stickButtons": "false",
+            "x": "39.600",
+            "y": "1.500",
+            "speed": "0.000",
+            "steering": "0.0000",
+            "heading": "0.0000",
+            "complete": "false",
+            "blocked": "false",
+            "mission": "ready",
+            "route": "",
+            "routeSeq": "0",
+            "routeAuthority": "",
+            "routeRun": "",
+            "camera": "follow",
+            "reversing": "false",
+            "cinemaFrames": "0",
+            "onboardOptics": "false",
+            "onboardStations": "",
+            "sceneDepth": "false",
+            "shopLighting": "false",
+            "subjectSurface": "false"
+          },
+          "follow": {
+            "mode": "follow",
+            "eye_m": [
+              37.050000000000004,
+              1,
+              1.44
+            ],
+            "aim_m": [
+              40.370000000000005,
+              1.5,
+              0.42
+            ],
+            "heading_rad": 0,
+            "reverse_blend": 0,
+            "subject_uv": [
+              0.4734085254131818,
+              0.5608200700848697
+            ],
+            "road_uv": [
+              0.522175536333694,
+              0.515947113069679
+            ],
+            "road_m": [
+              41.45,
+              1.5,
+              0.02
+            ]
+          },
+          "camera": {
+            "eye": [
+              37.050000000000004,
+              1,
+              1.44
+            ],
+            "axis": [
+              0.9461492972177068,
+              0.14249236403881146,
+              -0.2906844226391751
+            ],
+            "vertical_fov_deg": 52,
+            "base_world": [
+              1,
+              7.21535512926815e-31,
+              1.5790503222791271e-10,
+              0,
+              -1.1054205986198284e-24,
+              1,
+              7.000536091141188e-15,
+              0,
+              -1.5790503222791271e-10,
+              -7.000536091141188e-15,
+              1,
+              0,
+              39.6,
+              1.5,
+              -3.234972222295231e-9,
+              1
+            ]
+          }
+        },
+        "shortcut": {
+          "body_pixels": 51413,
+          "unstable_pixels": 0,
+          "outside_mesh_pixels": 0,
+          "central_body_pixels": 32387,
+          "scene_color_bins": 159,
+          "unobstructed_samples": 803,
+          "bbox": [
+            534,
+            377,
+            793,
+            731
+          ],
+          "redraw_attempts": 1,
+          "visible_links": 9,
+          "link_count": 9,
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "pose": {
+            "stickPresent": "true",
+            "stickButtons": "false",
+            "x": "39.600",
+            "y": "1.500",
+            "speed": "0.000",
+            "steering": "0.0000",
+            "heading": "0.0000",
+            "complete": "false",
+            "blocked": "false",
+            "mission": "ready",
+            "route": "",
+            "routeSeq": "0",
+            "routeAuthority": "",
+            "routeRun": "",
+            "camera": "follow",
+            "reversing": "false",
+            "cinemaFrames": "0",
+            "onboardOptics": "false",
+            "onboardStations": "",
+            "sceneDepth": "false",
+            "shopLighting": "false",
+            "subjectSurface": "false"
+          },
+          "follow": {
+            "mode": "follow",
+            "eye_m": [
+              37.050000000000004,
+              1,
+              1.44
+            ],
+            "aim_m": [
+              40.370000000000005,
+              1.5,
+              0.42
+            ],
+            "heading_rad": 0,
+            "reverse_blend": 0,
+            "subject_uv": [
+              0.4734085254131818,
+              0.5608200700848697
+            ],
+            "road_uv": [
+              0.522175536333694,
+              0.515947113069679
+            ],
+            "road_m": [
+              41.45,
+              1.5,
+              0.02
+            ]
+          },
+          "camera": {
+            "eye": [
+              37.050000000000004,
+              1,
+              1.44
+            ],
+            "axis": [
+              0.9461492972177068,
+              0.14249236403881146,
+              -0.2906844226391751
+            ],
+            "vertical_fov_deg": 52,
+            "base_world": [
+              1,
+              7.21535512926815e-31,
+              1.5790503222791271e-10,
+              0,
+              -1.1054205986198284e-24,
+              1,
+              7.000536091141188e-15,
+              0,
+              -1.5790503222791271e-10,
+              -7.000536091141188e-15,
+              1,
+              0,
+              39.6,
+              1.5,
+              -3.234972222295231e-9,
+              1
+            ]
+          }
+        },
+        "gate": {
+          "body_pixels": 51686,
+          "unstable_pixels": 0,
+          "outside_mesh_pixels": 0,
+          "central_body_pixels": 30235,
+          "scene_color_bins": 196,
+          "unobstructed_samples": 808,
+          "bbox": [
+            527,
+            390,
+            786,
+            746
+          ],
+          "redraw_attempts": 1,
+          "visible_links": 9,
+          "link_count": 9,
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "pose": {
+            "stickPresent": "true",
+            "stickButtons": "false",
+            "x": "42.084",
+            "y": "1.500",
+            "speed": "1.200",
+            "steering": "0.0000",
+            "heading": "0.0000",
+            "complete": "false",
+            "blocked": "false",
+            "mission": "auto",
+            "route": "carrier-dispatch-shipping-open",
+            "routeSeq": "49",
+            "routeAuthority": "RECORDED_QNX",
+            "routeRun": "square-dispatch-4f26b7cb870805aa",
+            "camera": "follow",
+            "reversing": "false",
+            "cinemaFrames": "0",
+            "onboardOptics": "false",
+            "onboardStations": "",
+            "sceneDepth": "false",
+            "shopLighting": "false",
+            "subjectSurface": "false"
+          },
+          "follow": {
+            "mode": "follow",
+            "eye_m": [
+              39.53435900000038,
+              1,
+              1.44
+            ],
+            "aim_m": [
+              43.03617718181856,
+              1.5,
+              0.42
+            ],
+            "heading_rad": 0,
+            "reverse_blend": 0,
+            "subject_uv": [
+              0.46876136507981647,
+              0.5755699105598854
+            ],
+            "road_uv": [
+              0.5175060293577011,
+              0.5304425956548846
+            ],
+            "road_m": [
+              43.93435900000038,
+              1.5,
+              0.02
+            ]
+          },
+          "camera": {
+            "eye": [
+              39.53435900000038,
+              1,
+              1.44
+            ],
+            "axis": [
+              0.9512042498899207,
+              0.13581576776725246,
+              -0.27706416624519514
+            ],
+            "vertical_fov_deg": 52,
+            "base_world": [
+              1,
+              7.21535512926815e-31,
+              1.5790503222791271e-10,
+              0,
+              -1.1054205986198284e-24,
+              1,
+              7.000536091141188e-15,
+              0,
+              -1.5790503222791271e-10,
+              -7.000536091141188e-15,
+              1,
+              0,
+              42.084359000000376,
+              1.5,
+              -3.234972222295231e-9,
+              1
+            ]
+          }
+        },
+        "shipping": {
+          "body_pixels": 51315,
+          "unstable_pixels": 0,
+          "outside_mesh_pixels": 0,
+          "central_body_pixels": 32301,
+          "scene_color_bins": 172,
+          "unobstructed_samples": 801,
+          "bbox": [
+            534,
+            377,
+            793,
+            731
+          ],
+          "redraw_attempts": 1,
+          "visible_links": 9,
+          "link_count": 9,
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "pose": {
+            "stickPresent": "true",
+            "stickButtons": "false",
+            "x": "46.255",
+            "y": "1.500",
+            "speed": "0.000",
+            "steering": "0.0000",
+            "heading": "0.0000",
+            "complete": "true",
+            "blocked": "false",
+            "mission": "docked",
+            "route": "carrier-dispatch-shipping-open",
+            "routeSeq": "49",
+            "routeAuthority": "RECORDED_QNX",
+            "routeRun": "square-dispatch-4f26b7cb870805aa",
+            "camera": "follow",
+            "reversing": "false",
+            "cinemaFrames": "0",
+            "onboardOptics": "false",
+            "onboardStations": "",
+            "sceneDepth": "false",
+            "shopLighting": "false",
+            "subjectSurface": "false"
+          },
+          "follow": {
+            "mode": "follow",
+            "eye_m": [
+              43.70500448127426,
+              1,
+              1.44
+            ],
+            "aim_m": [
+              47.02500448127426,
+              1.5,
+              0.42
+            ],
+            "heading_rad": 0,
+            "reverse_blend": 0,
+            "subject_uv": [
+              0.4734085254131818,
+              0.560820070084869
+            ],
+            "road_uv": [
+              0.522175536333694,
+              0.5159471130696787
+            ],
+            "road_m": [
+              48.10500448127426,
+              1.5,
+              0.02
+            ]
+          },
+          "camera": {
+            "eye": [
+              43.70500448127426,
+              1,
+              1.44
+            ],
+            "axis": [
+              0.9461492972177068,
+              0.14249236403881146,
+              -0.2906844226391751
+            ],
+            "vertical_fov_deg": 52,
+            "base_world": [
+              1,
+              7.21535512926815e-31,
+              1.5790503222791271e-10,
+              0,
+              -1.1054205986198284e-24,
+              1,
+              7.000536091141188e-15,
+              0,
+              -1.5790503222791271e-10,
+              -7.000536091141188e-15,
+              1,
+              0,
+              46.255004481274256,
+              1.5,
+              -3.234972222295231e-9,
+              1
+            ]
+          }
+        },
+        "reverse": {
+          "body_pixels": 43442,
+          "unstable_pixels": 0,
+          "outside_mesh_pixels": 0,
+          "central_body_pixels": 28804,
+          "scene_color_bins": 170,
+          "unobstructed_samples": 688,
+          "bbox": [
+            640,
+            142,
+            876,
+            475
+          ],
+          "redraw_attempts": 1,
+          "visible_links": 9,
+          "link_count": 9,
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "pose": {
+            "stickPresent": "true",
+            "stickButtons": "false",
+            "x": "43.338",
+            "y": "1.500",
+            "speed": "-0.800",
+            "steering": "0.0000",
+            "heading": "0.0000",
+            "complete": "false",
+            "blocked": "false",
+            "mission": "auto",
+            "route": "carrier-shipping-dispatch-open",
+            "routeSeq": "59",
+            "routeAuthority": "RECORDED_QNX",
+            "routeRun": "square-dispatch-4f26b7cb870805aa",
+            "camera": "follow",
+            "reversing": "true",
+            "cinemaFrames": "0",
+            "onboardOptics": "false",
+            "onboardStations": "",
+            "sceneDepth": "false",
+            "shopLighting": "false",
+            "subjectSurface": "false"
+          },
+          "follow": {
+            "mode": "follow",
+            "eye_m": [
+              40.56830555061104,
+              1,
+              1.539999212801261
+            ],
+            "aim_m": [
+              42.6083156267549,
+              1.5,
+              0.24000141695773036
+            ],
+            "heading_rad": 0,
+            "reverse_blend": 0.9999921280126091,
+            "subject_uv": [
+              0.5377847092247877,
+              0.29919075701515396
+            ],
+            "road_uv": [
+              0.48604249420364565,
+              0.6277176776828489
+            ],
+            "road_m": [
+              42.388303818773814,
+              1.5,
+              0.02
+            ]
+          },
+          "camera": {
+            "eye": [
+              40.56830555061104,
+              1,
+              1.539999212801261
+            ],
+            "axis": [
+              0.825865238710612,
+              0.20241695086911243,
+              -0.5262831799424292
+            ],
+            "vertical_fov_deg": 52,
+            "base_world": [
+              1,
+              7.21535512926815e-31,
+              1.5790503222791271e-10,
+              0,
+              -1.1054205986198284e-24,
+              1,
+              7.000536091141188e-15,
+              0,
+              -1.5790503222791271e-10,
+              -7.000536091141188e-15,
+              1,
+              0,
+              43.33830381877382,
+              1.5,
+              -3.234972222295231e-9,
+              1
+            ]
+          }
+        },
+        "dispatch": {
+          "body_pixels": 43453,
+          "unstable_pixels": 0,
+          "outside_mesh_pixels": 0,
+          "central_body_pixels": 28757,
+          "scene_color_bins": 153,
+          "unobstructed_samples": 687,
+          "bbox": [
+            640,
+            143,
+            876,
+            475
+          ],
+          "redraw_attempts": 1,
+          "visible_links": 9,
+          "link_count": 9,
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "pose": {
+            "stickPresent": "true",
+            "stickButtons": "false",
+            "x": "39.645",
+            "y": "1.500",
+            "speed": "0.000",
+            "steering": "0.0000",
+            "heading": "0.0000",
+            "complete": "true",
+            "blocked": "false",
+            "mission": "docked",
+            "route": "carrier-shipping-dispatch-open",
+            "routeSeq": "59",
+            "routeAuthority": "RECORDED_QNX",
+            "routeRun": "square-dispatch-4f26b7cb870805aa",
+            "camera": "follow",
+            "reversing": "false",
+            "cinemaFrames": "0",
+            "onboardOptics": "false",
+            "onboardStations": "",
+            "sceneDepth": "false",
+            "shopLighting": "false",
+            "subjectSurface": "false"
+          },
+          "follow": {
+            "mode": "follow",
+            "eye_m": [
+              36.87495027727922,
+              1,
+              1.5399999999999914
+            ],
+            "aim_m": [
+              38.91495027727933,
+              1.5,
+              0.24000000000001534
+            ],
+            "heading_rad": 0,
+            "reverse_blend": 0.9999999999999147,
+            "subject_uv": [
+              0.5377854960306797,
+              0.2991878052232695
+            ],
+            "road_uv": [
+              0.4860431942175874,
+              0.6277145109149687
+            ],
+            "road_m": [
+              38.6949502772792,
+              1.5,
+              0.02
+            ]
+          },
+          "camera": {
+            "eye": [
+              36.87495027727922,
+              1,
+              1.5399999999999914
+            ],
+            "axis": [
+              0.825863553909592,
+              0.2024175377229281,
+              -0.526285598079603
+            ],
+            "vertical_fov_deg": 52,
+            "base_world": [
+              1,
+              7.21535512926815e-31,
+              1.5790503222791271e-10,
+              0,
+              -1.1054205986198284e-24,
+              1,
+              7.000536091141188e-15,
+              0,
+              -1.5790503222791271e-10,
+              -7.000536091141188e-15,
+              1,
+              0,
+              39.6449502772792,
+              1.5,
+              -3.234972222295231e-9,
+              1
+            ]
+          }
+        },
+        "steering": {
+          "body_pixels": 53703,
+          "unstable_pixels": 0,
+          "outside_mesh_pixels": 0,
+          "central_body_pixels": 33180,
+          "scene_color_bins": 166,
+          "unobstructed_samples": 837,
+          "bbox": [
+            523,
+            384,
+            809,
+            742
+          ],
+          "redraw_attempts": 1,
+          "visible_links": 9,
+          "link_count": 9,
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "pose": {
+            "stickPresent": "true",
+            "stickButtons": "false",
+            "x": "39.776",
+            "y": "1.490",
+            "speed": "0.660",
+            "steering": "-0.5600",
+            "heading": "-0.1290",
+            "complete": "false",
+            "blocked": "false",
+            "mission": "manual",
+            "route": "",
+            "routeSeq": "0",
+            "routeAuthority": "",
+            "routeRun": "",
+            "camera": "follow",
+            "reversing": "false",
+            "cinemaFrames": "0",
+            "onboardOptics": "false",
+            "onboardStations": "",
+            "sceneDepth": "false",
+            "shopLighting": "false",
+            "subjectSurface": "false"
+          },
+          "follow": {
+            "mode": "follow",
+            "eye_m": [
+              37.19572341517698,
+              1.1806227559530862,
+              1.44
+            ],
+            "aim_m": [
+              40.64337034315781,
+              1.4250445775012661,
+              0.42
+            ],
+            "heading_rad": -0.07439590405669574,
+            "reverse_blend": 0,
+            "subject_uv": [
+              0.47079637454484513,
+              0.5690948586663876
+            ],
+            "road_uv": [
+              0.5333842887473819,
+              0.5252538963487242
+            ],
+            "road_m": [
+              41.6104649619434,
+              1.2517399005401424,
+              0.02
+            ]
+          },
+          "camera": {
+            "eye": [
+              37.19572341517698,
+              1.1806227559530862,
+              1.44
+            ],
+            "axis": [
+              0.9567053566996371,
+              0.06782587395234753,
+              -0.2830450693526048
+            ],
+            "vertical_fov_deg": 52,
+            "base_world": [
+              0.9916926765089804,
+              -0.12862983852300663,
+              1.5790503222791271e-10,
+              0,
+              0.12862983852300663,
+              0.9916926765089804,
+              7.000536091141188e-15,
+              0,
+              -1.5659416452216254e-10,
+              2.030435641707335e-11,
+              1,
+              0,
+              39.77583351040179,
+              1.4897051018077048,
+              -3.234972222295231e-9,
+              1
+            ]
+          }
+        }
+      },
+      "manual_takeover": true,
+      "fleet_active_on_exit": true,
+      "returned_jobs_preserved": true,
+      "cold_shortcut": true,
+      "onboard": {
+        "front": {
+          "body_pixels": 0,
+          "unstable_pixels": 0,
+          "outside_mesh_pixels": 0,
+          "central_body_pixels": 0,
+          "scene_color_bins": 181,
+          "unobstructed_samples": 0,
+          "bbox": null,
+          "redraw_attempts": 1,
+          "optical_pixel_delta_fraction": 0.9421358024691358,
+          "visible_links": 9,
+          "link_count": 9,
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "pose": {
+            "stickPresent": "true",
+            "stickButtons": "false",
+            "x": "39.600",
+            "y": "1.500",
+            "speed": "0.000",
+            "steering": "0.0000",
+            "heading": "0.0000",
+            "complete": "false",
+            "blocked": "false",
+            "mission": "ready",
+            "route": "",
+            "routeSeq": "0",
+            "routeAuthority": "",
+            "routeRun": "",
+            "camera": "onboard-front",
+            "reversing": "false",
+            "cinemaFrames": "0",
+            "onboardOptics": "true",
+            "onboardStations": "start-front,approach-front,gate-front",
+            "sceneDepth": "false",
+            "shopLighting": "false",
+            "subjectSurface": "false"
+          },
+          "follow": {
+            "mode": "onboard-front",
+            "link": "base",
+            "mount_local_m": [
+              0.5307999999999999,
+              0.016,
+              0.152
+            ],
+            "optical_axis_local": [
+              0.996917333733128,
+              0,
+              -0.07845909572784494
+            ],
+            "eye_m": [
+              40.130799999976,
+              1.515999999999999,
+              0.15199999684884385
+            ],
+            "aim_m": [
+              41.12771733372151,
+              1.5159999999999993,
+              0.07354090127841717
+            ],
+            "forward_world": [
+              0.996917333745517,
+              5.492557313210807e-16,
+              -0.07845909557042668
+            ],
+            "vertical_fov_deg": 62,
+            "optics": {
+              "active": true,
+              "stations": "start-front,approach-front,gate-front",
+              "weights": [
+                0.9063128267010843,
+                0.07398472054485283,
+                0.019702452754062984
+              ],
+              "frames": 5,
+              "ground": true,
+              "errors": []
+            }
+          },
+          "camera": {
+            "eye": [
+              40.130799999976,
+              1.515999999999999,
+              0.15199999684884385
+            ],
+            "axis": [
+              0.9969173337455172,
+              4.996003610813205e-16,
+              -0.0784590955704272
+            ],
+            "vertical_fov_deg": 62,
+            "base_world": [
+              1,
+              7.21535512926815e-31,
+              1.5790503222791271e-10,
+              0,
+              -1.1054205986198284e-24,
+              1,
+              7.000536091141188e-15,
+              0,
+              -1.5790503222791271e-10,
+              -7.000536091141188e-15,
+              1,
+              0,
+              39.6,
+              1.5,
+              -3.234972222295231e-9,
+              1
+            ]
+          }
+        },
+        "rear": {
+          "body_pixels": 0,
+          "unstable_pixels": 0,
+          "outside_mesh_pixels": 0,
+          "central_body_pixels": 0,
+          "scene_color_bins": 179,
+          "unobstructed_samples": 0,
+          "bbox": null,
+          "redraw_attempts": 1,
+          "optical_pixel_delta_fraction": 0.9445308641975309,
+          "visible_links": 9,
+          "link_count": 9,
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "pose": {
+            "stickPresent": "true",
+            "stickButtons": "false",
+            "x": "39.600",
+            "y": "1.500",
+            "speed": "0.000",
+            "steering": "0.0000",
+            "heading": "0.0000",
+            "complete": "false",
+            "blocked": "false",
+            "mission": "ready",
+            "route": "",
+            "routeSeq": "0",
+            "routeAuthority": "",
+            "routeRun": "",
+            "camera": "onboard-rear",
+            "reversing": "false",
+            "cinemaFrames": "0",
+            "onboardOptics": "true",
+            "onboardStations": "start-rear",
+            "sceneDepth": "false",
+            "shopLighting": "false",
+            "subjectSurface": "false"
+          },
+          "follow": {
+            "mode": "onboard-rear",
+            "link": "base",
+            "mount_local_m": [
+              -0.527,
+              0,
+              0.16
+            ],
+            "optical_axis_local": [
+              -0.996917333733128,
+              0,
+              -0.07845909572784494
+            ],
+            "eye_m": [
+              39.07299999997473,
+              1.499999999999999,
+              0.1599999966818118
+            ],
+            "aim_m": [
+              38.076082666253996,
+              1.4999999999999993,
+              0.0815409007965486
+            ],
+            "forward_world": [
+              -0.9969173337207389,
+              5.492557313210793e-16,
+              -0.0784590958852632
+            ],
+            "vertical_fov_deg": 62,
+            "optics": {
+              "active": true,
+              "stations": "start-rear",
+              "weights": [
+                1
+              ],
+              "frames": 19,
+              "ground": true,
+              "errors": []
+            }
+          },
+          "camera": {
+            "eye": [
+              39.07299999997473,
+              1.499999999999999,
+              0.1599999966818118
+            ],
+            "axis": [
+              -0.9969173337207389,
+              4.440892098500626e-16,
+              -0.07845909588526334
+            ],
+            "vertical_fov_deg": 62,
+            "base_world": [
+              1,
+              7.21535512926815e-31,
+              1.5790503222791271e-10,
+              0,
+              -1.1054205986198284e-24,
+              1,
+              7.000536091141188e-15,
+              0,
+              -1.5790503222791271e-10,
+              -7.000536091141188e-15,
+              1,
+              0,
+              39.6,
+              1.5,
+              -3.234972222295231e-9,
+              1
+            ]
+          }
+        },
+        "rear_turn": {
+          "body_pixels": 0,
+          "unstable_pixels": 0,
+          "outside_mesh_pixels": 0,
+          "central_body_pixels": 0,
+          "scene_color_bins": 164,
+          "unobstructed_samples": 0,
+          "bbox": null,
+          "redraw_attempts": 1,
+          "optical_pixel_delta_fraction": 0.9793333333333333,
+          "visible_links": 9,
+          "link_count": 9,
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "pose": {
+            "stickPresent": "true",
+            "stickButtons": "false",
+            "x": "39.427",
+            "y": "1.490",
+            "speed": "-0.652",
+            "steering": "-0.5600",
+            "heading": "0.1268",
+            "complete": "false",
+            "blocked": "false",
+            "mission": "manual",
+            "route": "",
+            "routeSeq": "0",
+            "routeAuthority": "",
+            "routeRun": "",
+            "camera": "onboard-rear",
+            "reversing": "true",
+            "cinemaFrames": "0",
+            "onboardOptics": "true",
+            "onboardStations": "start-rear,approach-rear,gate-rear",
+            "sceneDepth": "false",
+            "shopLighting": "false",
+            "subjectSurface": "false"
+          },
+          "follow": {
+            "mode": "onboard-rear",
+            "link": "base",
+            "mount_local_m": [
+              -0.527,
+              0,
+              0.16
+            ],
+            "optical_axis_local": [
+              -0.996917333733128,
+              0,
+              -0.07845909572784494
+            ],
+            "eye_m": [
+              38.90438505645982,
+              1.4234160795019313,
+              0.1599999966818118
+            ],
+            "aim_m": [
+              37.91546915936754,
+              1.297362445079802,
+              0.0815409007965486
+            ],
+            "forward_world": [
+              -0.9889158970922852,
+              -0.12605363442212922,
+              -0.0784590958852632
+            ],
+            "vertical_fov_deg": 62,
+            "optics": {
+              "active": true,
+              "stations": "start-rear,approach-rear,gate-rear",
+              "weights": [
+                0.9080810268556369,
+                0.071153783289371,
+                0.02076518985499221
+              ],
+              "frames": 85,
+              "ground": true,
+              "errors": []
+            }
+          },
+          "camera": {
+            "eye": [
+              38.90438505645982,
+              1.4234160795019313,
+              0.1599999966818118
+            ],
+            "axis": [
+              -0.9889158970922853,
+              -0.12605363442212966,
+              -0.07845909588526336
+            ],
+            "vertical_fov_deg": 62,
+            "base_world": [
+              0.9919738213412436,
+              0.12644341728081585,
+              1.5790503222791271e-10,
+              0,
+              -0.12644341728081585,
+              0.9919738213412436,
+              7.000536091141188e-15,
+              0,
+              -1.5663677305642864e-10,
+              -1.997299622927241e-11,
+              1,
+              0,
+              39.42715526033172,
+              1.4900517604121168,
+              -3.234972222295231e-9,
+              1
+            ]
+          }
+        },
+        "front_turn": {
+          "body_pixels": 0,
+          "unstable_pixels": 0,
+          "outside_mesh_pixels": 0,
+          "central_body_pixels": 0,
+          "scene_color_bins": 161,
+          "unobstructed_samples": 0,
+          "bbox": null,
+          "redraw_attempts": 1,
+          "optical_pixel_delta_fraction": 0.9633333333333334,
+          "visible_links": 9,
+          "link_count": 9,
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "pose": {
+            "stickPresent": "true",
+            "stickButtons": "false",
+            "x": "39.316",
+            "y": "1.471",
+            "speed": "-0.488",
+            "steering": "-0.2682",
+            "heading": "0.1987",
+            "complete": "false",
+            "blocked": "false",
+            "mission": "manual",
+            "route": "",
+            "routeSeq": "0",
+            "routeAuthority": "",
+            "routeRun": "",
+            "camera": "onboard-front",
+            "reversing": "true",
+            "cinemaFrames": "0",
+            "onboardOptics": "true",
+            "onboardStations": "start-front,approach-front,gate-front",
+            "sceneDepth": "false",
+            "shopLighting": "false",
+            "subjectSurface": "false"
+          },
+          "follow": {
+            "mode": "onboard-front",
+            "link": "base",
+            "mount_local_m": [
+              0.5307999999999999,
+              0.016,
+              0.152
+            ],
+            "optical_axis_local": [
+              0.996917333733128,
+              0,
+              -0.07845909572784494
+            ],
+            "eye_m": [
+              39.832939487570634,
+              1.5916396479552553,
+              0.15199999684884385
+            ],
+            "aim_m": [
+              40.81024125244251,
+              1.7884274288274238,
+              0.07354090127841717
+            ],
+            "forward_world": [
+              0.9773017648718731,
+              0.1967877808721685,
+              -0.07845909557042668
+            ],
+            "vertical_fov_deg": 62,
+            "optics": {
+              "active": true,
+              "stations": "start-front,approach-front,gate-front",
+              "weights": [
+                0.8991081642577577,
+                0.0770022082534405,
+                0.023889627488801718
+              ],
+              "frames": 92,
+              "ground": true,
+              "errors": []
+            }
+          },
+          "camera": {
+            "eye": [
+              39.832939487570634,
+              1.5916396479552553,
+              0.15199999684884385
+            ],
+            "axis": [
+              0.9773017648718734,
+              0.1967877808721682,
+              -0.07845909557042664
+            ],
+            "vertical_fov_deg": 62,
+            "base_world": [
+              0.9803237758942899,
+              0.1973962877471664,
+              1.5790503222791271e-10,
+              0,
+              -0.1973962877471664,
+              0.9803237758942899,
+              7.000536091141188e-15,
+              0,
+              -1.547966755465403e-10,
+              -3.117672997036079e-11,
+              1,
+              0,
+              39.31574196795343,
+              1.4711765180094896,
+              -3.234972222295231e-9,
+              1
+            ]
+          }
+        },
+        "preset_onboard-front": {
+          "body_pixels": 0,
+          "unstable_pixels": 0,
+          "outside_mesh_pixels": 0,
+          "central_body_pixels": 0,
+          "scene_color_bins": 181,
+          "unobstructed_samples": 0,
+          "bbox": null,
+          "redraw_attempts": 1,
+          "optical_pixel_delta_fraction": 0.9421358024691358,
+          "visible_links": 9,
+          "link_count": 9,
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "pose": {
+            "stickPresent": "true",
+            "stickButtons": "false",
+            "x": "39.600",
+            "y": "1.500",
+            "speed": "0.000",
+            "steering": "0.0000",
+            "heading": "0.0000",
+            "complete": "false",
+            "blocked": "false",
+            "mission": "ready",
+            "route": "",
+            "routeSeq": "0",
+            "routeAuthority": "",
+            "routeRun": "",
+            "camera": "onboard-front",
+            "reversing": "false",
+            "cinemaFrames": "0",
+            "onboardOptics": "true",
+            "onboardStations": "start-front,approach-front,gate-front",
+            "sceneDepth": "false",
+            "shopLighting": "false",
+            "subjectSurface": "false"
+          },
+          "follow": {
+            "mode": "onboard-front",
+            "link": "base",
+            "mount_local_m": [
+              0.5307999999999999,
+              0.016,
+              0.152
+            ],
+            "optical_axis_local": [
+              0.996917333733128,
+              0,
+              -0.07845909572784494
+            ],
+            "eye_m": [
+              40.130799999976,
+              1.515999999999999,
+              0.15199999684884385
+            ],
+            "aim_m": [
+              41.12771733372151,
+              1.5159999999999993,
+              0.07354090127841717
+            ],
+            "forward_world": [
+              0.996917333745517,
+              5.492557313210807e-16,
+              -0.07845909557042668
+            ],
+            "vertical_fov_deg": 62,
+            "optics": {
+              "active": true,
+              "stations": "start-front,approach-front,gate-front",
+              "weights": [
+                0.9063128267010843,
+                0.07398472054485283,
+                0.019702452754062984
+              ],
+              "frames": 3,
+              "ground": true,
+              "errors": []
+            }
+          },
+          "camera": {
+            "eye": [
+              40.130799999976,
+              1.515999999999999,
+              0.15199999684884385
+            ],
+            "axis": [
+              0.9969173337455172,
+              4.996003610813205e-16,
+              -0.0784590955704272
+            ],
+            "vertical_fov_deg": 62,
+            "base_world": [
+              1,
+              7.21535512926815e-31,
+              1.5790503222791271e-10,
+              0,
+              -1.1054205986198284e-24,
+              1,
+              7.000536091141188e-15,
+              0,
+              -1.5790503222791271e-10,
+              -7.000536091141188e-15,
+              1,
+              0,
+              39.6,
+              1.5,
+              -3.234972222295231e-9,
+              1
+            ]
+          }
+        },
+        "preset_onboard-rear": {
+          "body_pixels": 0,
+          "unstable_pixels": 0,
+          "outside_mesh_pixels": 0,
+          "central_body_pixels": 0,
+          "scene_color_bins": 179,
+          "unobstructed_samples": 0,
+          "bbox": null,
+          "redraw_attempts": 1,
+          "optical_pixel_delta_fraction": 0.9445308641975309,
+          "visible_links": 9,
+          "link_count": 9,
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "pose": {
+            "stickPresent": "true",
+            "stickButtons": "false",
+            "x": "39.600",
+            "y": "1.500",
+            "speed": "0.000",
+            "steering": "0.0000",
+            "heading": "0.0000",
+            "complete": "false",
+            "blocked": "false",
+            "mission": "ready",
+            "route": "",
+            "routeSeq": "0",
+            "routeAuthority": "",
+            "routeRun": "",
+            "camera": "onboard-rear",
+            "reversing": "false",
+            "cinemaFrames": "0",
+            "onboardOptics": "true",
+            "onboardStations": "start-rear,approach-rear",
+            "sceneDepth": "false",
+            "shopLighting": "false",
+            "subjectSurface": "false"
+          },
+          "follow": {
+            "mode": "onboard-rear",
+            "link": "base",
+            "mount_local_m": [
+              -0.527,
+              0,
+              0.16
+            ],
+            "optical_axis_local": [
+              -0.996917333733128,
+              0,
+              -0.07845909572784494
+            ],
+            "eye_m": [
+              39.07299999997473,
+              1.499999999999999,
+              0.1599999966818118
+            ],
+            "aim_m": [
+              38.076082666253996,
+              1.4999999999999993,
+              0.0815409007965486
+            ],
+            "forward_world": [
+              -0.9969173337207389,
+              5.492557313210793e-16,
+              -0.0784590958852632
+            ],
+            "vertical_fov_deg": 62,
+            "optics": {
+              "active": true,
+              "stations": "start-rear,approach-rear",
+              "weights": [
+                0.9245283018889513,
+                0.07547169811104876
+              ],
+              "frames": 3,
+              "ground": true,
+              "errors": []
+            }
+          },
+          "camera": {
+            "eye": [
+              39.07299999997473,
+              1.499999999999999,
+              0.1599999966818118
+            ],
+            "axis": [
+              -0.9969173337207389,
+              4.440892098500626e-16,
+              -0.07845909588526334
+            ],
+            "vertical_fov_deg": 62,
+            "base_world": [
+              1,
+              7.21535512926815e-31,
+              1.5790503222791271e-10,
+              0,
+              -1.1054205986198284e-24,
+              1,
+              7.000536091141188e-15,
+              0,
+              -1.5790503222791271e-10,
+              -7.000536091141188e-15,
+              1,
+              0,
+              39.6,
+              1.5,
+              -3.234972222295231e-9,
+              1
+            ]
+          }
+        }
+      },
+      "preset_links": {
+        "onboard-front": "https://jeerun.github.io/loadwise-rover/submission/Factory-Square.html?camera=onboard-front#drive",
+        "onboard-rear": "https://jeerun.github.io/loadwise-rover/submission/Factory-Square.html?camera=onboard-rear#drive"
+      }
+    },
+    "phone": {
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "frames": {
+        "departure": {
+          "body_pixels": 83336,
+          "unstable_pixels": 0,
+          "outside_mesh_pixels": 0,
+          "central_body_pixels": 58028,
+          "scene_color_bins": 181,
+          "unobstructed_samples": 1301,
+          "bbox": [
+            44,
+            424,
+            515,
+            890
+          ],
+          "redraw_attempts": 1,
+          "visible_links": 9,
+          "link_count": 9,
+          "width": 585,
+          "height": 1266,
+          "dpr": 1.5,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "depth_writes": true,
+          "pose": {
+            "stickPresent": "true",
+            "stickButtons": "false",
+            "x": "39.600",
+            "y": "1.500",
+            "speed": "0.000",
+            "steering": "0.0000",
+            "heading": "0.0000",
+            "complete": "false",
+            "blocked": "false",
+            "mission": "ready",
+            "route": "",
+            "routeSeq": "0",
+            "routeAuthority": "",
+            "routeRun": "",
+            "camera": "start",
+            "reversing": "false",
+            "cinemaFrames": "12",
+            "onboardOptics": "false",
+            "onboardStations": "",
+            "sceneDepth": "true",
+            "shopLighting": "true",
+            "subjectSurface": "true"
+          },
+          "follow": {
+            "mode": "floor"
+          },
+          "camera": {
+            "eye": [
+              41.91,
+              0.29,
+              0.66
+            ],
+            "axis": [
+              -0.8826089223153369,
+              0.4601636261644072,
+              -0.09618174153436398
+            ],
+            "vertical_fov_deg": 28.754064379470325,
+            "base_world": [
+              1,
+              7.21535512926815e-31,
+              1.5790503222791271e-10,
+              0,
+              -1.1054205986198284e-24,
+              1,
+              7.000536091141188e-15,
+              0,
+              -1.5790503222791271e-10,
+              -7.000536091141188e-15,
+              1,
+              0,
+              39.6,
+              1.5,
+              -3.234972222295231e-9,
+              1
+            ]
+          }
+        },
+        "gate": {
+          "body_pixels": 88889,
+          "unstable_pixels": 0,
+          "outside_mesh_pixels": 0,
+          "central_body_pixels": 62979,
+          "scene_color_bins": 192,
+          "unobstructed_samples": 1384,
+          "bbox": [
+            48,
+            383,
+            523,
+            867
+          ],
+          "redraw_attempts": 1,
+          "occlusion": {
+            "buried_body_pixels": 0,
+            "without_floor_depth": 12310
+          },
+          "visible_links": 9,
+          "link_count": 9,
+          "width": 585,
+          "height": 1266,
+          "dpr": 1.5,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "depth_writes": true,
+          "pose": {
+            "stickPresent": "true",
+            "stickButtons": "false",
+            "x": "41.961",
+            "y": "1.500",
+            "speed": "1.200",
+            "steering": "0.0000",
+            "heading": "0.0000",
+            "complete": "false",
+            "blocked": "false",
+            "mission": "auto",
+            "route": "carrier-dispatch-shipping-open",
+            "routeSeq": "49",
+            "routeAuthority": "RECORDED_QNX",
+            "routeRun": "square-dispatch-4f26b7cb870805aa",
+            "camera": "gate",
+            "reversing": "false",
+            "cinemaFrames": "385",
+            "onboardOptics": "false",
+            "onboardStations": "",
+            "sceneDepth": "true",
+            "shopLighting": "true",
+            "subjectSurface": "true"
+          },
+          "follow": {
+            "mode": "floor"
+          },
+          "camera": {
+            "eye": [
+              44.91,
+              0.29,
+              0.66
+            ],
+            "axis": [
+              -0.8826089223153369,
+              0.4601636261644072,
+              -0.09618174153436398
+            ],
+            "vertical_fov_deg": 28.754064379470325,
+            "base_world": [
+              1,
+              7.21535512926815e-31,
+              1.5790503222791271e-10,
+              0,
+              -1.1054205986198284e-24,
+              1,
+              7.000536091141188e-15,
+              0,
+              -1.5790503222791271e-10,
+              -7.000536091141188e-15,
+              1,
+              0,
+              41.9605975000003,
+              1.5,
+              -3.234972222295231e-9,
+              1
+            ]
+          }
+        },
+        "shipping": {
+          "body_pixels": 83622,
+          "unstable_pixels": 0,
+          "outside_mesh_pixels": 0,
+          "central_body_pixels": 58254,
+          "scene_color_bins": 185,
+          "unobstructed_samples": 1315,
+          "bbox": [
+            45,
+            419,
+            516,
+            888
+          ],
+          "redraw_attempts": 1,
+          "visible_links": 9,
+          "link_count": 9,
+          "width": 585,
+          "height": 1266,
+          "dpr": 1.5,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "depth_writes": true,
+          "pose": {
+            "stickPresent": "true",
+            "stickButtons": "false",
+            "x": "46.255",
+            "y": "1.500",
+            "speed": "0.000",
+            "steering": "0.0000",
+            "heading": "0.0000",
+            "complete": "true",
+            "blocked": "false",
+            "mission": "docked",
+            "route": "carrier-dispatch-shipping-open",
+            "routeSeq": "49",
+            "routeAuthority": "RECORDED_QNX",
+            "routeRun": "square-dispatch-4f26b7cb870805aa",
+            "camera": "dock",
+            "reversing": "false",
+            "cinemaFrames": "1229",
+            "onboardOptics": "false",
+            "onboardStations": "",
+            "sceneDepth": "true",
+            "shopLighting": "true",
+            "subjectSurface": "true"
+          },
+          "follow": {
+            "mode": "floor"
+          },
+          "camera": {
+            "eye": [
+              48.60999999999999,
+              0.29,
+              0.66
+            ],
+            "axis": [
+              -0.8826089223153369,
+              0.4601636261644072,
+              -0.09618174153436398
+            ],
+            "vertical_fov_deg": 28.754064379470325,
+            "base_world": [
+              1,
+              7.21535512926815e-31,
+              1.5790503222791271e-10,
+              0,
+              -1.1054205986198284e-24,
+              1,
+              7.000536091141188e-15,
+              0,
+              -1.5790503222791271e-10,
+              -7.000536091141188e-15,
+              1,
+              0,
+              46.25500223544759,
+              1.5,
+              -3.234972222295231e-9,
+              1
+            ]
+          }
+        },
+        "reverse": {
+          "body_pixels": 81501,
+          "unstable_pixels": 0,
+          "outside_mesh_pixels": 0,
+          "central_body_pixels": 56656,
+          "scene_color_bins": 200,
+          "unobstructed_samples": 1281,
+          "bbox": [
+            43,
+            449,
+            507,
+            887
+          ],
+          "redraw_attempts": 1,
+          "visible_links": 9,
+          "link_count": 9,
+          "width": 585,
+          "height": 1266,
+          "dpr": 1.5,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "depth_writes": true,
+          "pose": {
+            "stickPresent": "true",
+            "stickButtons": "false",
+            "x": "43.009",
+            "y": "1.500",
+            "speed": "-0.800",
+            "steering": "0.0000",
+            "heading": "0.0000",
+            "complete": "false",
+            "blocked": "false",
+            "mission": "auto",
+            "route": "carrier-shipping-dispatch-open",
+            "routeSeq": "59",
+            "routeAuthority": "RECORDED_QNX",
+            "routeRun": "square-dispatch-4f26b7cb870805aa",
+            "camera": "gate",
+            "reversing": "true",
+            "cinemaFrames": "1912",
+            "onboardOptics": "false",
+            "onboardStations": "",
+            "sceneDepth": "true",
+            "shopLighting": "true",
+            "subjectSurface": "true"
+          },
+          "follow": {
+            "mode": "floor"
+          },
+          "camera": {
+            "eye": [
+              44.91,
+              0.29,
+              0.66
+            ],
+            "axis": [
+              -0.8826089223153369,
+              0.4601636261644072,
+              -0.09618174153436398
+            ],
+            "vertical_fov_deg": 28.754064379470325,
+            "base_world": [
+              1,
+              7.21535512926815e-31,
+              1.5790503222791271e-10,
+              0,
+              -1.1054205986198284e-24,
+              1,
+              7.000536091141188e-15,
+              0,
+              -1.5790503222791271e-10,
+              -7.000536091141188e-15,
+              1,
+              0,
+              43.009072072947276,
+              1.5,
+              -3.234972222295231e-9,
+              1
+            ]
+          }
+        },
+        "dispatch": {
+          "body_pixels": 83379,
+          "unstable_pixels": 0,
+          "outside_mesh_pixels": 0,
+          "central_body_pixels": 57963,
+          "scene_color_bins": 182,
+          "unobstructed_samples": 1294,
+          "bbox": [
+            44,
+            425,
+            514,
+            890
+          ],
+          "redraw_attempts": 1,
+          "visible_links": 9,
+          "link_count": 9,
+          "width": 585,
+          "height": 1266,
+          "dpr": 1.5,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "depth_writes": true,
+          "pose": {
+            "stickPresent": "true",
+            "stickButtons": "false",
+            "x": "39.645",
+            "y": "1.500",
+            "speed": "0.000",
+            "steering": "0.0000",
+            "heading": "0.0000",
+            "complete": "true",
+            "blocked": "false",
+            "mission": "docked",
+            "route": "carrier-shipping-dispatch-open",
+            "routeSeq": "59",
+            "routeAuthority": "RECORDED_QNX",
+            "routeRun": "square-dispatch-4f26b7cb870805aa",
+            "camera": "start",
+            "reversing": "false",
+            "cinemaFrames": "2811",
+            "onboardOptics": "false",
+            "onboardStations": "",
+            "sceneDepth": "true",
+            "shopLighting": "true",
+            "subjectSurface": "true"
+          },
+          "follow": {
+            "mode": "floor"
+          },
+          "camera": {
+            "eye": [
+              41.91,
+              0.29,
+              0.66
+            ],
+            "axis": [
+              -0.8826089223153369,
+              0.4601636261644072,
+              -0.09618174153436398
+            ],
+            "vertical_fov_deg": 28.754064379470325,
+            "base_world": [
+              1,
+              7.21535512926815e-31,
+              1.5790503222791271e-10,
+              0,
+              -1.1054205986198284e-24,
+              1,
+              7.000536091141188e-15,
+              0,
+              -1.5790503222791271e-10,
+              -7.000536091141188e-15,
+              1,
+              0,
+              39.644984082058826,
+              1.5,
+              -3.234972222295231e-9,
+              1
+            ]
+          }
+        },
+        "restart": {
+          "body_pixels": 83379,
+          "unstable_pixels": 0,
+          "outside_mesh_pixels": 0,
+          "central_body_pixels": 57963,
+          "scene_color_bins": 182,
+          "unobstructed_samples": 1294,
+          "bbox": [
+            44,
+            425,
+            514,
+            890
+          ],
+          "redraw_attempts": 1,
+          "visible_links": 9,
+          "link_count": 9,
+          "width": 585,
+          "height": 1266,
+          "dpr": 1.5,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "depth_writes": true,
+          "pose": {
+            "stickPresent": "true",
+            "stickButtons": "false",
+            "x": "39.600",
+            "y": "1.500",
+            "speed": "0.000",
+            "steering": "0.0000",
+            "heading": "0.0000",
+            "complete": "false",
+            "blocked": "false",
+            "mission": "ready",
+            "route": "",
+            "routeSeq": "0",
+            "routeAuthority": "",
+            "routeRun": "",
+            "camera": "start",
+            "reversing": "false",
+            "cinemaFrames": "2817",
+            "onboardOptics": "false",
+            "onboardStations": "",
+            "sceneDepth": "true",
+            "shopLighting": "true",
+            "subjectSurface": "true"
+          },
+          "follow": {
+            "mode": "floor"
+          },
+          "camera": {
+            "eye": [
+              41.91,
+              0.29,
+              0.66
+            ],
+            "axis": [
+              -0.8826089223153369,
+              0.4601636261644072,
+              -0.09618174153436398
+            ],
+            "vertical_fov_deg": 28.754064379470325,
+            "base_world": [
+              1,
+              7.21535512926815e-31,
+              1.5790503222791271e-10,
+              0,
+              -1.1054205986198284e-24,
+              1,
+              7.000536091141188e-15,
+              0,
+              -1.5790503222791271e-10,
+              -7.000536091141188e-15,
+              1,
+              0,
+              39.644984082058826,
+              1.5,
+              -3.234972222295231e-9,
+              1
+            ]
+          }
+        }
+      },
+      "follow": {
+        "entry": {
+          "body_pixels": 64486,
+          "unstable_pixels": 0,
+          "outside_mesh_pixels": 0,
+          "central_body_pixels": 47172,
+          "scene_color_bins": 142,
+          "unobstructed_samples": 1001,
+          "bbox": [
+            104,
+            536,
+            390,
+            949
+          ],
+          "redraw_attempts": 1,
+          "visible_links": 9,
+          "link_count": 9,
+          "width": 585,
+          "height": 1266,
+          "dpr": 1.5,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "pose": {
+            "stickPresent": "true",
+            "stickButtons": "false",
+            "x": "39.600",
+            "y": "1.500",
+            "speed": "0.000",
+            "steering": "0.0000",
+            "heading": "0.0000",
+            "complete": "false",
+            "blocked": "false",
+            "mission": "ready",
+            "route": "",
+            "routeSeq": "0",
+            "routeAuthority": "",
+            "routeRun": "",
+            "camera": "follow",
+            "reversing": "false",
+            "cinemaFrames": "0",
+            "onboardOptics": "false",
+            "onboardStations": "",
+            "sceneDepth": "false",
+            "shopLighting": "false",
+            "subjectSurface": "false"
+          },
+          "follow": {
+            "mode": "follow",
+            "eye_m": [
+              36.540172846389744,
+              1.1668525229997213,
+              1.44
+            ],
+            "aim_m": [
+              40.370000000000005,
+              1.5,
+              0.42
+            ],
+            "heading_rad": 0,
+            "reverse_blend": 0,
+            "subject_uv": [
+              0.4540317571250409,
+              0.5441623386136257
+            ],
+            "road_uv": [
+              0.5405558704500915,
+              0.522164203019684
+            ],
+            "road_m": [
+              41.45,
+              1.5,
+              0.02
+            ]
+          },
+          "camera": {
+            "eye": [
+              36.540172846389744,
+              1.1668525229997213,
+              1.44
+            ],
+            "axis": [
+              0.9629199069188641,
+              0.0837620928247272,
+              -0.25645499539877986
+            ],
+            "vertical_fov_deg": 52,
+            "base_world": [
+              1,
+              7.21535512926815e-31,
+              1.5790503222791271e-10,
+              0,
+              -1.1054205986198284e-24,
+              1,
+              7.000536091141188e-15,
+              0,
+              -1.5790503222791271e-10,
+              -7.000536091141188e-15,
+              1,
+              0,
+              39.6,
+              1.5,
+              -3.234972222295231e-9,
+              1
+            ]
+          }
+        },
+        "shortcut": {
+          "body_pixels": 68853,
+          "unstable_pixels": 0,
+          "outside_mesh_pixels": 0,
+          "central_body_pixels": 51554,
+          "scene_color_bins": 132,
+          "unobstructed_samples": 1064,
+          "bbox": [
+            104,
+            536,
+            390,
+            949
+          ],
+          "redraw_attempts": 1,
+          "visible_links": 9,
+          "link_count": 9,
+          "width": 585,
+          "height": 1266,
+          "dpr": 1.5,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "pose": {
+            "stickPresent": "true",
+            "stickButtons": "false",
+            "x": "39.600",
+            "y": "1.500",
+            "speed": "0.000",
+            "steering": "0.0000",
+            "heading": "0.0000",
+            "complete": "false",
+            "blocked": "false",
+            "mission": "ready",
+            "route": "",
+            "routeSeq": "0",
+            "routeAuthority": "",
+            "routeRun": "",
+            "camera": "follow",
+            "reversing": "false",
+            "cinemaFrames": "0",
+            "onboardOptics": "false",
+            "onboardStations": "",
+            "sceneDepth": "false",
+            "shopLighting": "false",
+            "subjectSurface": "false"
+          },
+          "follow": {
+            "mode": "follow",
+            "eye_m": [
+              36.540172846389744,
+              1.1668525229997213,
+              1.44
+            ],
+            "aim_m": [
+              40.370000000000005,
+              1.5,
+              0.42
+            ],
+            "heading_rad": 0,
+            "reverse_blend": 0,
+            "subject_uv": [
+              0.4540317571250409,
+              0.5441623386136257
+            ],
+            "road_uv": [
+              0.5405558704500915,
+              0.522164203019684
+            ],
+            "road_m": [
+              41.45,
+              1.5,
+              0.02
+            ]
+          },
+          "camera": {
+            "eye": [
+              36.540172846389744,
+              1.1668525229997213,
+              1.44
+            ],
+            "axis": [
+              0.9629199069188641,
+              0.0837620928247272,
+              -0.25645499539877986
+            ],
+            "vertical_fov_deg": 52,
+            "base_world": [
+              1,
+              7.21535512926815e-31,
+              1.5790503222791271e-10,
+              0,
+              -1.1054205986198284e-24,
+              1,
+              7.000536091141188e-15,
+              0,
+              -1.5790503222791271e-10,
+              -7.000536091141188e-15,
+              1,
+              0,
+              39.6,
+              1.5,
+              -3.234972222295231e-9,
+              1
+            ]
+          }
+        },
+        "gate": {
+          "body_pixels": 69074,
+          "unstable_pixels": 0,
+          "outside_mesh_pixels": 0,
+          "central_body_pixels": 47583,
+          "scene_color_bins": 122,
+          "unobstructed_samples": 1084,
+          "bbox": [
+            99,
+            551,
+            385,
+            964
+          ],
+          "redraw_attempts": 1,
+          "visible_links": 9,
+          "link_count": 9,
+          "width": 585,
+          "height": 1266,
+          "dpr": 1.5,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "pose": {
+            "stickPresent": "true",
+            "stickButtons": "false",
+            "x": "42.082",
+            "y": "1.500",
+            "speed": "1.200",
+            "steering": "0.0000",
+            "heading": "0.0000",
+            "complete": "false",
+            "blocked": "false",
+            "mission": "auto",
+            "route": "carrier-dispatch-shipping-open",
+            "routeSeq": "49",
+            "routeAuthority": "RECORDED_QNX",
+            "routeRun": "square-dispatch-4f26b7cb870805aa",
+            "camera": "follow",
+            "reversing": "false",
+            "cinemaFrames": "0",
+            "onboardOptics": "false",
+            "onboardStations": "",
+            "sceneDepth": "false",
+            "shopLighting": "false",
+            "subjectSurface": "false"
+          },
+          "follow": {
+            "mode": "follow",
+            "eye_m": [
+              39.022368671390105,
+              1.1668525229997213,
+              1.44
+            ],
+            "aim_m": [
+              43.034014006818545,
+              1.5,
+              0.42
+            ],
+            "heading_rad": 0,
+            "reverse_blend": 0,
+            "subject_uv": [
+              0.4457004601173729,
+              0.5556864788408109
+            ],
+            "road_uv": [
+              0.5322181514147961,
+              0.5336243394218269
+            ],
+            "road_m": [
+              43.93219582500036,
+              1.5,
+              0.02
+            ]
+          },
+          "camera": {
+            "eye": [
+              39.022368671390105,
+              1.1668525229997213,
+              1.44
+            ],
+            "axis": [
+              0.9660395144329607,
+              0.0802248454203252,
+              -0.24562497986038484
+            ],
+            "vertical_fov_deg": 52,
+            "base_world": [
+              1,
+              7.21535512926815e-31,
+              1.5790503222791271e-10,
+              0,
+              -1.1054205986198284e-24,
+              1,
+              7.000536091141188e-15,
+              0,
+              -1.5790503222791271e-10,
+              -7.000536091141188e-15,
+              1,
+              0,
+              42.08219582500036,
+              1.5,
+              -3.234972222295231e-9,
+              1
+            ]
+          }
+        },
+        "shipping": {
+          "body_pixels": 68609,
+          "unstable_pixels": 0,
+          "outside_mesh_pixels": 0,
+          "central_body_pixels": 51339,
+          "scene_color_bins": 111,
+          "unobstructed_samples": 1065,
+          "bbox": [
+            105,
+            536,
+            390,
+            949
+          ],
+          "redraw_attempts": 1,
+          "visible_links": 9,
+          "link_count": 9,
+          "width": 585,
+          "height": 1266,
+          "dpr": 1.5,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "pose": {
+            "stickPresent": "true",
+            "stickButtons": "false",
+            "x": "46.255",
+            "y": "1.500",
+            "speed": "0.000",
+            "steering": "0.0000",
+            "heading": "0.0000",
+            "complete": "true",
+            "blocked": "false",
+            "mission": "docked",
+            "route": "carrier-dispatch-shipping-open",
+            "routeSeq": "49",
+            "routeAuthority": "RECORDED_QNX",
+            "routeRun": "square-dispatch-4f26b7cb870805aa",
+            "camera": "follow",
+            "reversing": "false",
+            "cinemaFrames": "0",
+            "onboardOptics": "false",
+            "onboardStations": "",
+            "sceneDepth": "false",
+            "shopLighting": "false",
+            "subjectSurface": "false"
+          },
+          "follow": {
+            "mode": "follow",
+            "eye_m": [
+              43.195243089290194,
+              1.1668525229997213,
+              1.44
+            ],
+            "aim_m": [
+              47.025070242900455,
+              1.5,
+              0.42
+            ],
+            "heading_rad": 0,
+            "reverse_blend": 0,
+            "subject_uv": [
+              0.45403175712504046,
+              0.5441623386136268
+            ],
+            "road_uv": [
+              0.5405558704500912,
+              0.5221642030196844
+            ],
+            "road_m": [
+              48.10507024290045,
+              1.5,
+              0.02
+            ]
+          },
+          "camera": {
+            "eye": [
+              43.195243089290194,
+              1.1668525229997213,
+              1.44
+            ],
+            "axis": [
+              0.9629199069188641,
+              0.0837620928247272,
+              -0.25645499539877986
+            ],
+            "vertical_fov_deg": 52,
+            "base_world": [
+              1,
+              7.21535512926815e-31,
+              1.5790503222791271e-10,
+              0,
+              -1.1054205986198284e-24,
+              1,
+              7.000536091141188e-15,
+              0,
+              -1.5790503222791271e-10,
+              -7.000536091141188e-15,
+              1,
+              0,
+              46.25507024290045,
+              1.5,
+              -3.234972222295231e-9,
+              1
+            ]
+          }
+        },
+        "reverse": {
+          "body_pixels": 59820,
+          "unstable_pixels": 0,
+          "outside_mesh_pixels": 0,
+          "central_body_pixels": 40646,
+          "scene_color_bins": 98,
+          "unobstructed_samples": 935,
+          "bbox": [
+            181,
+            278,
+            443,
+            668
+          ],
+          "redraw_attempts": 1,
+          "visible_links": 9,
+          "link_count": 9,
+          "width": 585,
+          "height": 1266,
+          "dpr": 1.5,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "pose": {
+            "stickPresent": "true",
+            "stickButtons": "false",
+            "x": "43.348",
+            "y": "1.500",
+            "speed": "-0.800",
+            "steering": "0.0000",
+            "heading": "0.0000",
+            "complete": "false",
+            "blocked": "false",
+            "mission": "auto",
+            "route": "carrier-shipping-dispatch-open",
+            "routeSeq": "59",
+            "routeAuthority": "RECORDED_QNX",
+            "routeRun": "square-dispatch-4f26b7cb870805aa",
+            "camera": "follow",
+            "reversing": "true",
+            "cinemaFrames": "0",
+            "onboardOptics": "false",
+            "onboardStations": "",
+            "sceneDepth": "false",
+            "shopLighting": "false",
+            "subjectSurface": "false"
+          },
+          "follow": {
+            "mode": "follow",
+            "eye_m": [
+              40.06830892642304,
+              1.1668525229997213,
+              1.5399991819849426
+            ],
+            "aim_m": [
+              42.61814655062604,
+              1.5,
+              0.24000147242710326
+            ],
+            "heading_rad": 0,
+            "reverse_blend": 0.9999918198494263,
+            "subject_uv": [
+              0.5613640305782421,
+              0.33786718027957585
+            ],
+            "road_uv": [
+              0.4773023464948054,
+              0.6084629257767181
+            ],
+            "road_m": [
+              42.39813428040017,
+              1.5,
+              0.02
+            ]
+          },
+          "camera": {
+            "eye": [
+              40.06830892642304,
+              1.1668525229997213,
+              1.5399991819849426
+            ],
+            "axis": [
+              0.884920133578407,
+              0.11561869942229933,
+              -0.4511636881792136
+            ],
+            "vertical_fov_deg": 52,
+            "base_world": [
+              1,
+              7.21535512926815e-31,
+              1.5790503222791271e-10,
+              0,
+              -1.1054205986198284e-24,
+              1,
+              7.000536091141188e-15,
+              0,
+              -1.5790503222791271e-10,
+              -7.000536091141188e-15,
+              1,
+              0,
+              43.348134280400174,
+              1.5,
+              -3.234972222295231e-9,
+              1
+            ]
+          }
+        },
+        "dispatch": {
+          "body_pixels": 59818,
+          "unstable_pixels": 0,
+          "outside_mesh_pixels": 0,
+          "central_body_pixels": 40643,
+          "scene_color_bins": 121,
+          "unobstructed_samples": 934,
+          "bbox": [
+            181,
+            278,
+            443,
+            668
+          ],
+          "redraw_attempts": 1,
+          "visible_links": 9,
+          "link_count": 9,
+          "width": 585,
+          "height": 1266,
+          "dpr": 1.5,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "pose": {
+            "stickPresent": "true",
+            "stickButtons": "false",
+            "x": "39.645",
+            "y": "1.500",
+            "speed": "0.000",
+            "steering": "0.0000",
+            "heading": "0.0000",
+            "complete": "true",
+            "blocked": "false",
+            "mission": "docked",
+            "route": "carrier-shipping-dispatch-open",
+            "routeSeq": "59",
+            "routeAuthority": "RECORDED_QNX",
+            "routeRun": "square-dispatch-4f26b7cb870805aa",
+            "camera": "follow",
+            "reversing": "false",
+            "cinemaFrames": "0",
+            "onboardOptics": "false",
+            "onboardStations": "",
+            "sceneDepth": "false",
+            "shopLighting": "false",
+            "subjectSurface": "false"
+          },
+          "follow": {
+            "mode": "follow",
+            "eye_m": [
+              36.365277488387036,
+              1.1668525229997213,
+              1.5399999999999914
+            ],
+            "aim_m": [
+              38.91510464199741,
+              1.5,
+              0.2400000000000155
+            ],
+            "heading_rad": 0,
+            "reverse_blend": 0.9999999999999138,
+            "subject_uv": [
+              0.5613652980496942,
+              0.33786480178900324
+            ],
+            "road_uv": [
+              0.47730354241829553,
+              0.608460398212405
+            ],
+            "road_m": [
+              38.695104641997276,
+              1.5,
+              0.02
+            ]
+          },
+          "camera": {
+            "eye": [
+              36.365277488387036,
+              1.1668525229997213,
+              1.5399999999999914
+            ],
+            "axis": [
+              0.884919027981087,
+              0.1156190297463931,
+              -0.4511657720589082
+            ],
+            "vertical_fov_deg": 52,
+            "base_world": [
+              1,
+              7.21535512926815e-31,
+              1.5790503222791271e-10,
+              0,
+              -1.1054205986198284e-24,
+              1,
+              7.000536091141188e-15,
+              0,
+              -1.5790503222791271e-10,
+              -7.000536091141188e-15,
+              1,
+              0,
+              39.64510464199728,
+              1.5,
+              -3.234972222295231e-9,
+              1
+            ]
+          }
+        },
+        "steering": {
+          "body_pixels": 70132,
+          "unstable_pixels": 0,
+          "outside_mesh_pixels": 0,
+          "central_body_pixels": 48969,
+          "scene_color_bins": 125,
+          "unobstructed_samples": 1100,
+          "bbox": [
+            92,
+            547,
+            405,
+            963
+          ],
+          "redraw_attempts": 1,
+          "visible_links": 9,
+          "link_count": 9,
+          "width": 585,
+          "height": 1266,
+          "dpr": 1.5,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "pose": {
+            "stickPresent": "true",
+            "stickButtons": "false",
+            "x": "39.925",
+            "y": "1.476",
+            "speed": "0.899",
+            "steering": "-0.3455",
+            "heading": "-0.1494",
+            "complete": "false",
+            "blocked": "false",
+            "mission": "manual",
+            "route": "",
+            "routeSeq": "0",
+            "routeAuthority": "",
+            "routeRun": "",
+            "camera": "follow",
+            "reversing": "false",
+            "cinemaFrames": "0",
+            "onboardOptics": "false",
+            "onboardStations": "",
+            "sceneDepth": "false",
+            "shopLighting": "false",
+            "subjectSurface": "false"
+          },
+          "follow": {
+            "mode": "follow",
+            "eye_m": [
+              36.84694132543386,
+              1.4565248028354127,
+              1.44
+            ],
+            "aim_m": [
+              40.82622788021902,
+              1.3838432871770292,
+              0.42
+            ],
+            "heading_rad": -0.10206743453491673,
+            "reverse_blend": 0,
+            "subject_uv": [
+              0.44772308768252334,
+              0.5528828435450697
+            ],
+            "road_uv": [
+              0.5720646894371533,
+              0.5313589178362
+            ],
+            "road_m": [
+              41.754191601399945,
+              1.2008820222292276,
+              0.02
+            ]
+          },
+          "camera": {
+            "eye": [
+              36.84694132543386,
+              1.4565248028354127,
+              1.44
+            ],
+            "axis": [
+              0.9685316006413665,
+              -0.017690192382100293,
+              -0.24826114406519045
+            ],
+            "vertical_fov_deg": 52,
+            "base_world": [
+              0.9888665220073818,
+              -0.1488052473974769,
+              1.5790503222791271e-10,
+              0,
+              0.1488052473974769,
+              0.9888665220073818,
+              7.000536091141188e-15,
+              0,
+              -1.5614804174318453e-10,
+              2.3490174790204477e-11,
+              1,
+              0,
+              39.92478853568629,
+              1.4761717299145598,
+              -3.234972222295231e-9,
+              1
+            ]
+          }
+        }
+      },
+      "manual_takeover": true,
+      "fleet_active_on_exit": true,
+      "returned_jobs_preserved": true,
+      "cold_shortcut": true,
+      "onboard": {
+        "front": {
+          "body_pixels": 0,
+          "unstable_pixels": 0,
+          "outside_mesh_pixels": 0,
+          "central_body_pixels": 0,
+          "scene_color_bins": 114,
+          "unobstructed_samples": 0,
+          "bbox": null,
+          "redraw_attempts": 1,
+          "optical_pixel_delta_fraction": 0.8793783596323912,
+          "visible_links": 9,
+          "link_count": 9,
+          "width": 585,
+          "height": 1266,
+          "dpr": 1.5,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "pose": {
+            "stickPresent": "true",
+            "stickButtons": "false",
+            "x": "39.600",
+            "y": "1.500",
+            "speed": "0.000",
+            "steering": "0.0000",
+            "heading": "0.0000",
+            "complete": "false",
+            "blocked": "false",
+            "mission": "ready",
+            "route": "",
+            "routeSeq": "0",
+            "routeAuthority": "",
+            "routeRun": "",
+            "camera": "onboard-front",
+            "reversing": "false",
+            "cinemaFrames": "0",
+            "onboardOptics": "true",
+            "onboardStations": "start-front,approach-front,gate-front",
+            "sceneDepth": "false",
+            "shopLighting": "false",
+            "subjectSurface": "false"
+          },
+          "follow": {
+            "mode": "onboard-front",
+            "link": "base",
+            "mount_local_m": [
+              0.5307999999999999,
+              0.016,
+              0.152
+            ],
+            "optical_axis_local": [
+              0.996917333733128,
+              0,
+              -0.07845909572784494
+            ],
+            "eye_m": [
+              40.130799999976,
+              1.515999999999999,
+              0.15199999684884385
+            ],
+            "aim_m": [
+              41.12771733372151,
+              1.5159999999999993,
+              0.07354090127841717
+            ],
+            "forward_world": [
+              0.996917333745517,
+              5.492557313210807e-16,
+              -0.07845909557042668
+            ],
+            "vertical_fov_deg": 96.8117871467573,
+            "optics": {
+              "active": true,
+              "stations": "start-front,approach-front,gate-front",
+              "weights": [
+                0.9063128267010843,
+                0.07398472054485283,
+                0.019702452754062984
+              ],
+              "frames": 8,
+              "ground": true,
+              "errors": []
+            }
+          },
+          "camera": {
+            "eye": [
+              40.130799999976,
+              1.515999999999999,
+              0.15199999684884385
+            ],
+            "axis": [
+              0.9969173337455172,
+              4.996003610813205e-16,
+              -0.0784590955704272
+            ],
+            "vertical_fov_deg": 96.8117871467573,
+            "base_world": [
+              1,
+              7.21535512926815e-31,
+              1.5790503222791271e-10,
+              0,
+              -1.1054205986198284e-24,
+              1,
+              7.000536091141188e-15,
+              0,
+              -1.5790503222791271e-10,
+              -7.000536091141188e-15,
+              1,
+              0,
+              39.6,
+              1.5,
+              -3.234972222295231e-9,
+              1
+            ]
+          }
+        },
+        "rear": {
+          "body_pixels": 0,
+          "unstable_pixels": 0,
+          "outside_mesh_pixels": 0,
+          "central_body_pixels": 0,
+          "scene_color_bins": 111,
+          "unobstructed_samples": 0,
+          "bbox": null,
+          "redraw_attempts": 1,
+          "optical_pixel_delta_fraction": 0.973339691347321,
+          "visible_links": 9,
+          "link_count": 9,
+          "width": 585,
+          "height": 1266,
+          "dpr": 1.5,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "pose": {
+            "stickPresent": "true",
+            "stickButtons": "false",
+            "x": "39.600",
+            "y": "1.500",
+            "speed": "0.000",
+            "steering": "0.0000",
+            "heading": "0.0000",
+            "complete": "false",
+            "blocked": "false",
+            "mission": "ready",
+            "route": "",
+            "routeSeq": "0",
+            "routeAuthority": "",
+            "routeRun": "",
+            "camera": "onboard-rear",
+            "reversing": "false",
+            "cinemaFrames": "0",
+            "onboardOptics": "true",
+            "onboardStations": "start-rear,approach-rear,gate-rear",
+            "sceneDepth": "false",
+            "shopLighting": "false",
+            "subjectSurface": "false"
+          },
+          "follow": {
+            "mode": "onboard-rear",
+            "link": "base",
+            "mount_local_m": [
+              -0.527,
+              0,
+              0.16
+            ],
+            "optical_axis_local": [
+              -0.996917333733128,
+              0,
+              -0.07845909572784494
+            ],
+            "eye_m": [
+              39.07299999997473,
+              1.499999999999999,
+              0.1599999966818118
+            ],
+            "aim_m": [
+              38.076082666253996,
+              1.4999999999999993,
+              0.0815409007965486
+            ],
+            "forward_world": [
+              -0.9969173337207389,
+              5.492557313210793e-16,
+              -0.0784590958852632
+            ],
+            "vertical_fov_deg": 96.8117871467573,
+            "optics": {
+              "active": true,
+              "stations": "start-rear,approach-rear,gate-rear",
+              "weights": [
+                0.9063128267012028,
+                0.07398472054474795,
+                0.01970245275404931
+              ],
+              "frames": 21,
+              "ground": true,
+              "errors": []
+            }
+          },
+          "camera": {
+            "eye": [
+              39.07299999997473,
+              1.499999999999999,
+              0.1599999966818118
+            ],
+            "axis": [
+              -0.9969173337207389,
+              4.440892098500626e-16,
+              -0.07845909588526334
+            ],
+            "vertical_fov_deg": 96.8117871467573,
+            "base_world": [
+              1,
+              7.21535512926815e-31,
+              1.5790503222791271e-10,
+              0,
+              -1.1054205986198284e-24,
+              1,
+              7.000536091141188e-15,
+              0,
+              -1.5790503222791271e-10,
+              -7.000536091141188e-15,
+              1,
+              0,
+              39.6,
+              1.5,
+              -3.234972222295231e-9,
+              1
+            ]
+          }
+        },
+        "rear_turn": {
+          "body_pixels": 0,
+          "unstable_pixels": 0,
+          "outside_mesh_pixels": 0,
+          "central_body_pixels": 0,
+          "scene_color_bins": 99,
+          "unobstructed_samples": 0,
+          "bbox": null,
+          "redraw_attempts": 1,
+          "optical_pixel_delta_fraction": 0.9880570487255071,
+          "visible_links": 9,
+          "link_count": 9,
+          "width": 585,
+          "height": 1266,
+          "dpr": 1.5,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "pose": {
+            "stickPresent": "true",
+            "stickButtons": "false",
+            "x": "39.292",
+            "y": "1.480",
+            "speed": "-0.695",
+            "steering": "-0.3227",
+            "heading": "0.1318",
+            "complete": "false",
+            "blocked": "false",
+            "mission": "manual",
+            "route": "",
+            "routeSeq": "0",
+            "routeAuthority": "",
+            "routeRun": "",
+            "camera": "onboard-rear",
+            "reversing": "true",
+            "cinemaFrames": "0",
+            "onboardOptics": "true",
+            "onboardStations": "start-rear,approach-rear,gate-rear",
+            "sceneDepth": "false",
+            "shopLighting": "false",
+            "subjectSurface": "false"
+          },
+          "follow": {
+            "mode": "onboard-rear",
+            "link": "base",
+            "mount_local_m": [
+              -0.527,
+              0,
+              0.16
+            ],
+            "optical_axis_local": [
+              -0.996917333733128,
+              0,
+              -0.07845909572784494
+            ],
+            "eye_m": [
+              38.76932081092795,
+              1.4107425600918744,
+              0.1599999966818118
+            ],
+            "aim_m": [
+              37.78105357513923,
+              1.2797004258777647,
+              0.08154090079654859
+            ],
+            "forward_world": [
+              -0.9882672357887203,
+              -0.13104213421410982,
+              -0.07845909588526322
+            ],
+            "vertical_fov_deg": 96.8117871467573,
+            "optics": {
+              "active": true,
+              "stations": "start-rear,approach-rear,gate-rear",
+              "weights": [
+                0.8978928569271406,
+                0.07787317147419433,
+                0.02423397159866499
+              ],
+              "frames": 142,
+              "ground": true,
+              "errors": []
+            }
+          },
+          "camera": {
+            "eye": [
+              38.76932081092795,
+              1.4107425600918744,
+              0.1599999966818118
+            ],
+            "axis": [
+              -0.9882672357887204,
+              -0.13104213421411004,
+              -0.07845909588526312
+            ],
+            "vertical_fov_deg": 96.8117871467573,
+            "base_world": [
+              0.991323154248172,
+              0.131447342504347,
+              1.5790503222791271e-10,
+              0,
+              -0.131447342504347,
+              0.991323154248172,
+              7.000536091141188e-15,
+              0,
+              -1.565339944179684e-10,
+              -2.076313664794169e-11,
+              1,
+              0,
+              39.29174811324178,
+              1.4800153095949873,
+              -3.234972222295231e-9,
+              1
+            ]
+          }
+        },
+        "front_turn": {
+          "body_pixels": 0,
+          "unstable_pixels": 0,
+          "outside_mesh_pixels": 0,
+          "central_body_pixels": 0,
+          "scene_color_bins": 113,
+          "unobstructed_samples": 0,
+          "bbox": null,
+          "redraw_attempts": 1,
+          "optical_pixel_delta_fraction": 0.8831498179295995,
+          "visible_links": 9,
+          "link_count": 9,
+          "width": 585,
+          "height": 1266,
+          "dpr": 1.5,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "pose": {
+            "stickPresent": "true",
+            "stickButtons": "false",
+            "x": "39.247",
+            "y": "1.474",
+            "speed": "-0.683",
+            "steering": "-0.2967",
+            "heading": "0.1512",
+            "complete": "false",
+            "blocked": "false",
+            "mission": "manual",
+            "route": "",
+            "routeSeq": "0",
+            "routeAuthority": "",
+            "routeRun": "",
+            "camera": "onboard-front",
+            "reversing": "true",
+            "cinemaFrames": "0",
+            "onboardOptics": "true",
+            "onboardStations": "start-front",
+            "sceneDepth": "false",
+            "shopLighting": "false",
+            "subjectSurface": "false"
+          },
+          "follow": {
+            "mode": "onboard-front",
+            "link": "base",
+            "mount_local_m": [
+              0.5307999999999999,
+              0.016,
+              0.152
+            ],
+            "optical_axis_local": [
+              0.996917333733128,
+              0,
+              -0.07845909572784494
+            ],
+            "eye_m": [
+              39.76935680566422,
+              1.5694078240719134,
+              0.15199999684884385
+            ],
+            "aim_m": [
+              40.75490029742504,
+              1.7195683920322644,
+              0.07354090127841717
+            ],
+            "forward_world": [
+              0.9855434917608129,
+              0.15016056796035096,
+              -0.07845909557042668
+            ],
+            "vertical_fov_deg": 96.8117871467573,
+            "optics": {
+              "active": true,
+              "stations": "start-front",
+              "weights": [
+                1
+              ],
+              "frames": 147,
+              "ground": true,
+              "errors": []
+            }
+          },
+          "camera": {
+            "eye": [
+              39.76935680566422,
+              1.5694078240719134,
+              0.15199999684884385
+            ],
+            "axis": [
+              0.9855434917608131,
+              0.15016056796035068,
+              -0.07845909557042653
+            ],
+            "vertical_fov_deg": 96.8117871467573,
+            "base_world": [
+              0.9885909878385087,
+              0.1506248942389057,
+              1.5790503222791271e-10,
+              0,
+              -0.1506248942389057,
+              0.9885909878385087,
+              7.000536091141188e-15,
+              0,
+              -1.5610243733985544e-10,
+              -2.3791349446010092e-11,
+              1,
+              0,
+              39.24702270765109,
+              1.4736386744081023,
+              -3.234972222295231e-9,
+              1
+            ]
+          }
+        },
+        "preset_onboard-front": {
+          "body_pixels": 0,
+          "unstable_pixels": 0,
+          "outside_mesh_pixels": 0,
+          "central_body_pixels": 0,
+          "scene_color_bins": 114,
+          "unobstructed_samples": 0,
+          "bbox": null,
+          "redraw_attempts": 1,
+          "optical_pixel_delta_fraction": 0.8793783596323912,
+          "visible_links": 9,
+          "link_count": 9,
+          "width": 585,
+          "height": 1266,
+          "dpr": 1.5,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "pose": {
+            "stickPresent": "true",
+            "stickButtons": "false",
+            "x": "39.600",
+            "y": "1.500",
+            "speed": "0.000",
+            "steering": "0.0000",
+            "heading": "0.0000",
+            "complete": "false",
+            "blocked": "false",
+            "mission": "ready",
+            "route": "",
+            "routeSeq": "0",
+            "routeAuthority": "",
+            "routeRun": "",
+            "camera": "onboard-front",
+            "reversing": "false",
+            "cinemaFrames": "0",
+            "onboardOptics": "true",
+            "onboardStations": "start-front,approach-front,gate-front",
+            "sceneDepth": "false",
+            "shopLighting": "false",
+            "subjectSurface": "false"
+          },
+          "follow": {
+            "mode": "onboard-front",
+            "link": "base",
+            "mount_local_m": [
+              0.5307999999999999,
+              0.016,
+              0.152
+            ],
+            "optical_axis_local": [
+              0.996917333733128,
+              0,
+              -0.07845909572784494
+            ],
+            "eye_m": [
+              40.130799999976,
+              1.515999999999999,
+              0.15199999684884385
+            ],
+            "aim_m": [
+              41.12771733372151,
+              1.5159999999999993,
+              0.07354090127841717
+            ],
+            "forward_world": [
+              0.996917333745517,
+              5.492557313210807e-16,
+              -0.07845909557042668
+            ],
+            "vertical_fov_deg": 96.8117871467573,
+            "optics": {
+              "active": true,
+              "stations": "start-front,approach-front,gate-front",
+              "weights": [
+                0.9063128267010843,
+                0.07398472054485283,
+                0.019702452754062984
+              ],
+              "frames": 3,
+              "ground": true,
+              "errors": []
+            }
+          },
+          "camera": {
+            "eye": [
+              40.130799999976,
+              1.515999999999999,
+              0.15199999684884385
+            ],
+            "axis": [
+              0.9969173337455172,
+              4.996003610813205e-16,
+              -0.0784590955704272
+            ],
+            "vertical_fov_deg": 96.8117871467573,
+            "base_world": [
+              1,
+              7.21535512926815e-31,
+              1.5790503222791271e-10,
+              0,
+              -1.1054205986198284e-24,
+              1,
+              7.000536091141188e-15,
+              0,
+              -1.5790503222791271e-10,
+              -7.000536091141188e-15,
+              1,
+              0,
+              39.6,
+              1.5,
+              -3.234972222295231e-9,
+              1
+            ]
+          }
+        },
+        "preset_onboard-rear": {
+          "body_pixels": 0,
+          "unstable_pixels": 0,
+          "outside_mesh_pixels": 0,
+          "central_body_pixels": 0,
+          "scene_color_bins": 111,
+          "unobstructed_samples": 0,
+          "bbox": null,
+          "redraw_attempts": 1,
+          "optical_pixel_delta_fraction": 0.973339691347321,
+          "visible_links": 9,
+          "link_count": 9,
+          "width": 585,
+          "height": 1266,
+          "dpr": 1.5,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "pose": {
+            "stickPresent": "true",
+            "stickButtons": "false",
+            "x": "39.600",
+            "y": "1.500",
+            "speed": "0.000",
+            "steering": "0.0000",
+            "heading": "0.0000",
+            "complete": "false",
+            "blocked": "false",
+            "mission": "ready",
+            "route": "",
+            "routeSeq": "0",
+            "routeAuthority": "",
+            "routeRun": "",
+            "camera": "onboard-rear",
+            "reversing": "false",
+            "cinemaFrames": "0",
+            "onboardOptics": "true",
+            "onboardStations": "start-rear,approach-rear,gate-rear",
+            "sceneDepth": "false",
+            "shopLighting": "false",
+            "subjectSurface": "false"
+          },
+          "follow": {
+            "mode": "onboard-rear",
+            "link": "base",
+            "mount_local_m": [
+              -0.527,
+              0,
+              0.16
+            ],
+            "optical_axis_local": [
+              -0.996917333733128,
+              0,
+              -0.07845909572784494
+            ],
+            "eye_m": [
+              39.07299999997473,
+              1.499999999999999,
+              0.1599999966818118
+            ],
+            "aim_m": [
+              38.076082666253996,
+              1.4999999999999993,
+              0.0815409007965486
+            ],
+            "forward_world": [
+              -0.9969173337207389,
+              5.492557313210793e-16,
+              -0.0784590958852632
+            ],
+            "vertical_fov_deg": 96.8117871467573,
+            "optics": {
+              "active": true,
+              "stations": "start-rear,approach-rear,gate-rear",
+              "weights": [
+                0.9063128267012028,
+                0.07398472054474795,
+                0.01970245275404931
+              ],
+              "frames": 3,
+              "ground": true,
+              "errors": []
+            }
+          },
+          "camera": {
+            "eye": [
+              39.07299999997473,
+              1.499999999999999,
+              0.1599999966818118
+            ],
+            "axis": [
+              -0.9969173337207389,
+              4.440892098500626e-16,
+              -0.07845909588526334
+            ],
+            "vertical_fov_deg": 96.8117871467573,
+            "base_world": [
+              1,
+              7.21535512926815e-31,
+              1.5790503222791271e-10,
+              0,
+              -1.1054205986198284e-24,
+              1,
+              7.000536091141188e-15,
+              0,
+              -1.5790503222791271e-10,
+              -7.000536091141188e-15,
+              1,
+              0,
+              39.6,
+              1.5,
+              -3.234972222295231e-9,
+              1
+            ]
+          }
+        }
+      },
+      "preset_links": {
+        "onboard-front": "https://jeerun.github.io/loadwise-rover/submission/Factory-Square.html?camera=onboard-front#drive",
+        "onboard-rear": "https://jeerun.github.io/loadwise-rover/submission/Factory-Square.html?camera=onboard-rear#drive"
+      }
+    }
+  },
+  "images": {
+    "desktop-shipping.jpg": "0cfdc683540c99043e80b9121c211e60088e7218a5c8ebba57cfeca1c479ed48",
+    "desktop-follow.jpg": "e8b71243a40d0615c03d3f27b469a6fec051811e4a55d238d15d33f4f790576a",
+    "desktop-onboard-front.jpg": "6a70e4437a754802afa9dd87aaefdac7a10e9dea63f69fcab535e8188d295f52",
+    "desktop-onboard-rear.jpg": "0672f252abc323acbb7eae44aefdbc0afa3afaae3f5aa3ffe3d08ce477b8b09d",
+    "phone-shipping.jpg": "6b547d112e9ee517a09f7a1532e65d3e7d1f86cd64b74eb852b885d62f77ca46",
+    "phone-follow.jpg": "ae3150c92900a829a5f5b011a7100b8a845743d6a8ede4d1583f3d46d79b559c",
+    "phone-onboard-front.jpg": "d0b1e1b2b72b8b7b8f4cb0eccb4d13b4d20369dd9ca9f0a39f6fccdcc1c6e7fd",
+    "phone-onboard-rear.jpg": "c116367d2e352c5fce592429af94f79b8378e779d725989f7b6e66e3315e3b38"
+  },
+  "browser": "Chrome/158.0.8127.108",
+  "network": {
+    "entry": {
+      "served_page_sha256": "066840454381f4d7b0e5f033ee6bacbf79dc5a218b4fbf87b0398d12a7da5575",
+      "application_html_sha256": "066840454381f4d7b0e5f033ee6bacbf79dc5a218b4fbf87b0398d12a7da5575",
+      "edge_script_bytes": 0,
+      "file": "submission/Fleet-Orders.html",
+      "actual_path": "https://jeerun.github.io/loadwise-rover/submission/Fleet-Orders.html",
+      "declared_app_sha256": "9c05b1c744a25503022dee9ff244c2a3d975e270ab3fe7b74ee8bd1ee7a4ea55",
+      "manifest_file": "066840454381f4d7b0e5f033ee6bacbf79dc5a218b4fbf87b0398d12a7da5575",
+      "manifest_fleet": "9c05b1c744a25503022dee9ff244c2a3d975e270ab3fe7b74ee8bd1ee7a4ea55"
+    },
+    "shortcut": {
+      "served_page_sha256": "4c1c85f5bc653995fa1248f7d6f5876c4ad435c42a8f8cc829d5f217a19fe827",
+      "application_html_sha256": "4c1c85f5bc653995fa1248f7d6f5876c4ad435c42a8f8cc829d5f217a19fe827",
+      "edge_script_bytes": 0,
+      "file": "submission/Factory-Square.html",
+      "actual_path": "https://jeerun.github.io/loadwise-rover/submission/Factory-Square.html",
+      "declared_app_sha256": "1ff7481ef07b50132b224d1acea262ac9912210996fcb6d85108123cf4b071bb",
+      "manifest_file": "4c1c85f5bc653995fa1248f7d6f5876c4ad435c42a8f8cc829d5f217a19fe827",
+      "manifest_fleet": "9c05b1c744a25503022dee9ff244c2a3d975e270ab3fe7b74ee8bd1ee7a4ea55"
+    }
+  },
+  "without_webgl": {
+    "map_mode": "plan",
+    "video_px": [
+      1280,
+      720
+    ],
+    "orders": [
+      {
+        "vehicle": "forklift",
+        "to": "storage",
+        "seq": 91,
+        "run_id": "square-dispatch-4f26b7cb870805aa",
+        "mode": "RECORDED_QNX"
+      },
+      {
+        "vehicle": "forklift-2",
+        "to": "shipping",
+        "seq": 69,
+        "run_id": "square-dispatch-4f26b7cb870805aa",
+        "mode": "RECORDED_QNX"
+      }
+    ]
+  },
+  "exceptions": []
+}

@@ -2,6 +2,8 @@
 
 ## Check the rack-to-carrier relay
 
+On Windows, run `git ls-files --eol operator_ui/static/relay-*.min.js` from a clean checkout. Both files should report `i/lf` and `w/lf`. Their recorded hashes include every byte. If an existing clone shows `w/crlf`, check for local edits and use a fresh checkout for release testing. Leave the recorded hashes intact.
+
 Run from the repository root with the normal judge-site environment, Node 22+, Playwright and its browsers. Serve the stage at the origin root so the new map resources load on demand. Use the first terminal for the build and server.
 
 ```sh
