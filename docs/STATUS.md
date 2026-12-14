@@ -1,5 +1,7 @@
 # Engineering status
 
+[Relay and camera release](../results/endurance-review/factory-square/online/releases/pages-2026-12-14-relay-studio/pages-verification.json) · Pages served all 404 files in manifest `cb844ae5f577` from `314e3cc23106`. The [hosted checks](../results/endurance-review/factory-square/online/) cover first visit, dispatch, carton selection, driving practice and the QNX index. On Windows, keep the two signed relay bundles at LF line endings. The repository now does this on checkout.
+
 **Follow the carton** · On the [factory map](https://loadwiserover.com/), choose **Rack to carrier** and use **Close-up**. The same carton moves from the reach truck through the transfer station onto PT1. The [browser checks](TEAM_ONBOARDING.md) cover the lift, transfer, both bends, destination and return to the map. The new fittings, contact shadows and camera contribute no simulated mass or forces. The [wheel measurements](../results/web-sweep/reach-balance/footprint/) remain a separate recorded test.
 
 **Front camera** · Chrome and desktop WebKit matched the moving cab to the map at 301 instants from 7 to 19 s. A separate 239-frame stationary check detected no bright-to-dark-to-bright or inverse pulses over the one-percent threshold. These checks cover the sampled trajectory and lighting. They do not measure physical phone performance.
