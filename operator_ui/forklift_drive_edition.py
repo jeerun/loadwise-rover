@@ -65,6 +65,8 @@ def map_camera_assets(files):
 def decoded_edits(packet):
     """Read the original plain or current compact driving edition."""
     rows = packet["edits"]
+    if "scheduler_gzip" in packet:
+        rows = json.loads(gzip.decompress(base64.b64decode(packet["scheduler_gzip"], validate=True))) + rows
     for key in ("presentation_gzip", "relay_gzip"):
         if key in packet:
             rows = rows + json.loads(gzip.decompress(base64.b64decode(packet[key], validate=True)))
@@ -183,7 +185,8 @@ def register(files, application, loader_name, *, register_transport=False):
     style_sri = base64.b64encode(sha256(style).digest()).decode()
     sheet = '<link rel="stylesheet" href="fleet-operator.css" integrity="sha256-' + style_sri + '" crossorigin="anonymous">'
     floor_script, floor_sheet = map_camera_assets(files)
-    edits = dict(scheduler_edits())
+    schedule = scheduler_edits()
+    edits = dict(schedule)
     edits.update(stop_edits())
     edits.update(preview_edits())
     edits.update(map_projection_edits())
@@ -191,6 +194,17 @@ def register(files, application, loader_name, *, register_transport=False):
     # operators in the order form when it completes, unless they have moved on.
     submit = "      submission = true;\n      feedback = null;"
     edits[submit] = '      const keyboardSend = $("deliverySend").matches(":focus-visible");\n' + submit
+    # Follow only an admitted, deliberate touch delivery. If the operator has
+    # moved on (or a tour is running), leave the current task and focus alone.
+    admit = "if (order) latest.order = order.order;"
+    edits[admit] = """if (order) {
+          latest.order = order.order;
+          if (phoneActions.matches && !keyboardSend && order.decision === "ADMIT" &&
+              tour.hidden && !desk.hasAttribute("data-composing") &&
+              (document.activeElement === document.body || desk.contains(document.activeElement)) &&
+              $("deliverySend").getBoundingClientRect().bottom > 0 &&
+              $("deliverySend").getBoundingClientRect().top < innerHeight) $("deliveryLocate").click();
+        }"""
     finish = "submission = false; loadField.disabled = picker.disabled = false; render();"
     edits[finish] = finish + """
         if (keyboardSend && document.hasFocus() && document.activeElement === document.body) {
@@ -220,6 +234,40 @@ def register(files, application, loader_name, *, register_transport=False):
     # Attach the current lens at their private renderer only for the driving edition.
     shadow_cache = "const localShadows = new Map();"
     static = Path(__file__).with_name("static")
+    # Add shortcuts in the desk's scope. The recorded offline application
+    # retains its original controls and its verified camera/film identity.
+    phone = '    const phoneActions = matchMedia("(max-width:640px)");'
+    edits[phone] = """    // Use the existing carton finder and delivery form, so opening either
+    // shortcut cannot create an order or change a pending selection.
+    const shortcuts = document.createElement("div");
+    shortcuts.id = "mobileOrders";
+    const single = document.createElement("button");
+    single.id = "singleOrder";
+    single.type = "button";
+    single.textContent = "One delivery ↓";
+    single.setAttribute("aria-label", "One delivery. Choose a load and destination");
+    single.setAttribute("aria-controls", "deliveryDesk");
+    single.onclick = () => {
+      desk.tabIndex = -1;
+      desk.focus({preventScroll:true});
+      desk.scrollIntoView({block:"center", behavior:"instant"});
+    };
+    shortcuts.append(single);
+    launch.after(shortcuts);
+    const back = document.createElement("button");
+    back.id = "orderMap";
+    back.type = "button";
+    back.textContent = "Map ↑";
+    back.setAttribute("aria-label", "Return to the map without sending");
+    back.setAttribute("aria-controls", "map");
+    back.onclick = () => {
+      single.focus({preventScroll:true});
+      single.scrollIntoView({block:"start", behavior:"instant"});
+    };
+    $("deliveryTitle").after(back);
+""" + phone
+    edits['$("deliverySend").before(findBox)'] = "shortcuts.append(findBox)"
+    entry_css = (static / "fleet_map_shortcuts.css").read_text(encoding="utf-8")
     # Share one cached control-room script across the map and cameras. The signed
     # attachment only wires controls into the historical dispatch application.
     workspace = checked_bundle(bundle="workspace")
@@ -325,7 +373,7 @@ def register(files, application, loader_name, *, register_transport=False):
     edits[log] = log + f'\n    log.browser_motion_model = "{MODEL}";'
     edits["</head>"] = tag + floor_script + "</head>"
     # The legacy desk installs its own styles in the body after the signed map.
-    edits["</body>"] = sheet + floor_sheet + "</body>"
+    edits["</body>"] = sheet + floor_sheet + "<style>" + entry_css + "</style></body>"
     # Mark the document itself so a captured shift can identify its motion model.
     html_start = application.decode().split("<html", 1)[1].split(">", 1)[0]
     html_tag = "<html" + html_start + ">"
@@ -338,17 +386,23 @@ def register(files, application, loader_name, *, register_transport=False):
             raise ValueError(f"Forklift drive attachment did not match one location: {before[:90]!r}")
         enhanced = enhanced.replace(before, after, 1)
     target = sha256(enhanced.encode()).hexdigest()
-    # Retain the exact order of substitutions. The control prefix stays readable
-    # and individually byte-accountable. Transfer the longer presentation code once.
+    # Keep the stop/resume bindings plain and individually byte-accountable.
+    # Compress the recurring scheduler strings separately from view changes.
     rows = list(edits.items())
+    if rows[:len(schedule)] != list(schedule.items()):
+        raise ValueError("The route bindings must precede stops and presentation")
+    turns = json.dumps(rows[:len(schedule)], separators=(",", ":"), ensure_ascii=False).encode()
+    rows = rows[len(schedule):]
     stop_keys = stop_edits().keys()
     split = max(i for i, (key, _) in enumerate(rows) if key in stop_keys) + 1
     visual = json.dumps(rows[split:], separators=(",", ":"), ensure_ascii=False).encode()
     encode = register_extension if register_transport else registered_extension
+    routing = encode(turns, path=static / "shared_pages" / "Fleet-Drive-scheduler.bin")
     packed = encode(visual, path=static / "shared_pages" / "Fleet-Drive-presentation.bin")
     relay = json.dumps(list(direct.items()), separators=(",", ":"), ensure_ascii=False).encode()
     attached = encode(relay, path=static / "shared_pages" / "Fleet-Rack-relay.bin")
     patch = json.dumps(dict(model=MODEL, base=sha256(application).hexdigest(), result=target,
+                            scheduler_gzip=base64.b64encode(routing).decode(),
                             relay_gzip=base64.b64encode(attached).decode(),
                             edits=rows[:split], presentation_gzip=base64.b64encode(packed).decode()),
                        separators=(",", ":"), ensure_ascii=False).encode()
@@ -381,8 +435,10 @@ def register(files, application, loader_name, *, register_transport=False):
         const data = new Blob([member]).stream().pipeThrough(new DecompressionStream("gzip"));
         return new Response(data).json();
       }
-      const [visual, relay] = await Promise.all([bindings(edition.presentation_gzip),bindings(edition.relay_gzip)]);
-      for (const [before, after] of edition.edits.concat(visual,relay,JSON.parse(decoder.decode(hooksBytes)))) {
+      const [routes, visual, relay] = await Promise.all([
+        bindings(edition.scheduler_gzip), bindings(edition.presentation_gzip), bindings(edition.relay_gzip)
+      ]);
+      for (const [before, after] of routes.concat(edition.edits,visual,relay,JSON.parse(decoder.decode(hooksBytes)))) {
         const at = application.indexOf(before);
         if (at < 0 || at !== application.lastIndexOf(before)) throw Error("Drive attachment mismatch");
         application = application.replace(before, () => after);

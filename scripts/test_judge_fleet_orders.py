@@ -47,6 +47,13 @@ class RegisteredExtension(unittest.TestCase):
         member = canonical(json.dumps(visual, ensure_ascii=False).encode(), 9)
         packet["presentation_gzip"] = base64.b64encode(member).decode()
         self.assertEqual(decoded_edits(packet), control + visual)
+        routes = [["route", "hold()"]]
+        route_member = canonical(json.dumps(routes).encode(), 9)
+        packet["scheduler_gzip"] = base64.b64encode(route_member).decode()
+        self.assertEqual(decoded_edits(packet), routes + control + visual)
+        self.assertEqual(packet["edits"], control)
+        with self.assertRaises(EOFError):
+            decoded_edits({**packet, "scheduler_gzip": base64.b64encode(route_member[:-4]).decode()})
         packet["presentation_gzip"] = base64.b64encode(member[:-4]).decode()
         with self.assertRaises(EOFError):
             decoded_edits(packet)

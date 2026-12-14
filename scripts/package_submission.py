@@ -691,6 +691,10 @@ def expanded_assets(archive,prefix=""):
                                       "operator_ui/check_forklift_turn_model.mjs","operator_ui/check_forklift_turns.mjs")
                         curves="results/endurance-review/twin-mobile-pick/curved-travel/"
                         drive_source = archive.read(prefix+"operator_ui/forklift_drive_edition.py")
+                        if b"Fleet-Drive-scheduler.bin" in drive_source:
+                            studio_code+=("operator_ui/static/shared_pages/Fleet-Drive-scheduler.bin",
+                                          "operator_ui/static/fleet_map_shortcuts.css",
+                                          "operator_ui/check_mobile_entry.mjs")
                         if b'checked_bundle(bundle="fleet-dispatch")' in drive_source:
                             studio_code+=("operator_ui/fleet_batch_attachments.py","operator_ui/check_fleet_batch.mjs",
                                           "operator_ui/check_dispatch_language.mjs","operator_ui/check_dispatch_composer.mjs",
