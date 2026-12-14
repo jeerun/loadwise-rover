@@ -1,0 +1,19 @@
+{
+  "schema": "loadwise-relay-desk-build/1",
+  "compiler": "esbuild 0.25.12",
+  "flags": [
+    "--minify",
+    "--target=es2020",
+    "--charset=utf8",
+    "--legal-comments=none"
+  ],
+  "sources": {
+    "operator_ui/static/rack_carrier_desk.js": "bfd3f64f64e1c8492eae27dbf397eb91c7046b10b400c30d51bf79f91c8213e2"
+  },
+  "output": {
+    "path": "operator_ui/static/relay-desk.min.js",
+    "public_path": "inline:factory-relay",
+    "bytes": 23974,
+    "sha256": "addabcdee349a4b43dfc4d0601ad0c7c0e33821d09e4b950fe2c6a801a014835"
+  }
+}

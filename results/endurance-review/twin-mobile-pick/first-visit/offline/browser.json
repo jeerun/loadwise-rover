@@ -12,7 +12,7 @@
         900
       ],
       "input": "keyboard",
-      "home_to_entry_ms": 5688,
+      "home_to_entry_ms": 5482,
       "arrival": {
         "root_path": "/",
         "storage_keys_before_app": {
@@ -20,7 +20,7 @@
           "local": 0
         },
         "root_intro_seen": false,
-        "map_requested_ms": 13,
+        "map_requested_ms": 82,
         "map_query": "?drive=curves",
         "requests": [
           "/",
@@ -38,6 +38,7 @@
           "/submission/fleet-workspace.js",
           "/submission/forklift-drive-edition.json",
           "/submission/forklift-drive.min.js",
+          "/submission/forklift-presentation.bin",
           "/submission/open-fleet.js",
           "/submission/packing-floor.css",
           "/submission/packing-floor.js",
@@ -48,7 +49,7 @@
       "map": {
         "width": 1048.609375,
         "height": 627,
-        "visible_height": 560.109375,
+        "visible_height": 627,
         "drawn": true
       },
       "operator_path": "/submission/Fleet-Orders.html",
@@ -56,7 +57,7 @@
       "drive": {
         "requested": "curves",
         "model": "forklift-corner/1",
-        "document_sha256": "c0a0bf5e6bfcd5c4b2ca35124efcf6a72061d0870fc8ba9405fff1b73d6c5223",
+        "document_sha256": "7d201869f5e2ceca9dc6c7b23e6d21e80234467bc986d2e0f26f7d5f2eea00d6",
         "driver_integrity": "sha256-F3Ms/DBnMmD8KUnlQSIhW9H5eml6+HiOP8hH4sk1t2A="
       },
       "environment": {
@@ -73,7 +74,7 @@
         "href": null,
         "enabled": true,
         "x": 1295.0078125,
-        "y": 190.40625,
+        "y": 140.609375,
         "height": 43,
         "visible": true,
         "hit": true
@@ -113,7 +114,7 @@
           "source_href": "Forklift-Replay.html",
           "completion_event": "station_arrival"
         },
-        "requested_at": 1.3143999999999973
+        "requested_at": 1.0548999999999993
       },
       "optional_media_requests_after_dispatch": [],
       "entry_keyboard": [
@@ -131,12 +132,12 @@
         "target": "_blank",
         "enabled": true,
         "x": 1261.3125,
-        "y": 282,
+        "y": 279,
         "height": 40,
         "visible": true,
         "hit": true
       },
-      "activation_to_answer_ms": 264,
+      "activation_to_answer_ms": 271,
       "offset": {
         "run": "twin-mobile-62a9b5eb41209fd4",
         "seq": 720,
@@ -245,7 +246,7 @@
         844
       ],
       "input": "emulated touch",
-      "home_to_entry_ms": 3124,
+      "home_to_entry_ms": 2804,
       "arrival": {
         "root_path": "/",
         "storage_keys_before_app": {
@@ -271,6 +272,7 @@
           "/submission/fleet-workspace.js",
           "/submission/forklift-drive-edition.json",
           "/submission/forklift-drive.min.js",
+          "/submission/forklift-presentation.bin",
           "/submission/open-fleet.js",
           "/submission/packing-floor.css",
           "/submission/packing-floor.js",
@@ -289,7 +291,7 @@
       "drive": {
         "requested": "curves",
         "model": "forklift-corner/1",
-        "document_sha256": "c0a0bf5e6bfcd5c4b2ca35124efcf6a72061d0870fc8ba9405fff1b73d6c5223",
+        "document_sha256": "7d201869f5e2ceca9dc6c7b23e6d21e80234467bc986d2e0f26f7d5f2eea00d6",
         "driver_integrity": "sha256-F3Ms/DBnMmD8KUnlQSIhW9H5eml6+HiOP8hH4sk1t2A="
       },
       "environment": {
@@ -357,7 +359,7 @@
           "source_href": "Forklift-Replay.html",
           "completion_event": "station_arrival"
         },
-        "requested_at": 3.589099999999999
+        "requested_at": 3.6041999999999983
       },
       "tracking": "forklift",
       "optional_media_requests_after_dispatch": [],
@@ -372,7 +374,7 @@
         "visible": true,
         "hit": true
       },
-      "activation_to_answer_ms": 326,
+      "activation_to_answer_ms": 342,
       "offset": {
         "run": "twin-mobile-62a9b5eb41209fd4",
         "seq": 720,
@@ -474,7 +476,7 @@
         700
       ],
       "input": "emulated touch",
-      "home_to_entry_ms": 3286,
+      "home_to_entry_ms": 3135,
       "arrival": {
         "root_path": "/",
         "storage_keys_before_app": {
@@ -500,6 +502,7 @@
           "/submission/fleet-workspace.js",
           "/submission/forklift-drive-edition.json",
           "/submission/forklift-drive.min.js",
+          "/submission/forklift-presentation.bin",
           "/submission/open-fleet.js",
           "/submission/packing-floor.css",
           "/submission/packing-floor.js",
@@ -518,7 +521,7 @@
       "drive": {
         "requested": "curves",
         "model": "forklift-corner/1",
-        "document_sha256": "c0a0bf5e6bfcd5c4b2ca35124efcf6a72061d0870fc8ba9405fff1b73d6c5223",
+        "document_sha256": "7d201869f5e2ceca9dc6c7b23e6d21e80234467bc986d2e0f26f7d5f2eea00d6",
         "driver_integrity": "sha256-F3Ms/DBnMmD8KUnlQSIhW9H5eml6+HiOP8hH4sk1t2A="
       },
       "environment": {
@@ -586,7 +589,7 @@
           "source_href": "Forklift-Replay.html",
           "completion_event": "station_arrival"
         },
-        "requested_at": 4.307599999999998
+        "requested_at": 3.7073999999999963
       },
       "tracking": "forklift",
       "optional_media_requests_after_dispatch": [],
@@ -601,7 +604,7 @@
         "visible": true,
         "hit": true
       },
-      "activation_to_answer_ms": 317,
+      "activation_to_answer_ms": 331,
       "offset": {
         "run": "twin-mobile-62a9b5eb41209fd4",
         "seq": 720,
@@ -675,11 +678,6 @@
           "trusted": true
         },
         {
-          "id": "singleOrder",
-          "type": "touchstart",
-          "trusted": true
-        },
-        {
           "id": "mapPickupReplay",
           "type": "touchstart",
           "trusted": true
@@ -704,25 +702,25 @@
     }
   },
   "screenshots": {
-    "desktop-home.jpg": "5585adea155c53ae898e9fe73c2134702efa1514d6a49822b3bea83ddabff8c7",
-    "desktop-dispatched.jpg": "21ca3743a5bed8e14f481d6bd6ca83dcc21e25bd7e0d602fee348e8615636a95",
+    "desktop-home.jpg": "3d16f2baef48dea2f53184b8a67b7ab23f4218aae9ce7f449f86dab8268bd6d7",
+    "desktop-dispatched.jpg": "e18f825a16835a46d824918a8f0dd0180c93ab1957aa83f0a3665ecab500e19e",
     "desktop-offset.jpg": "1f714eb4102ac8bf5d17ce299c6c886af530a5cd367fc1a8bbda3df2d2105924",
-    "desktop-aligned.jpg": "8b50bdf4c89cf1cd5125da4cb130044a84afa88f825bcaf471e65f8bc29eb6b1",
-    "phone-home.jpg": "a6311a953cd9baaec5d296a6b80929fb1d83dfe0365bdd917317a3175e50e3ff",
+    "desktop-aligned.jpg": "2106eae00117c617400e1358a87b7fcaa3ea98de3e4f39e1b21b1d0d9bda2c44",
+    "phone-home.jpg": "4e1704dc331776da0996988949d3a1c9a84d0cc2c0b76bf6e97f6dfeb8f16179",
     "phone-order.jpg": "121d892c0856f835a10f3c4d8486fbe4bce65f1bbd968362d2f1360c16de4857",
-    "phone-dispatched.jpg": "e1f06d7d456b4ac0806f98beeb1768fe68b4a276a68035cae98d9d30085af4a2",
+    "phone-dispatched.jpg": "050bd0d02839beca08473d6ebd04afdccf9b6fe860097c2b9be186707650916a",
     "phone-offset.jpg": "55605ddbd14d67f70ce21100d15544f7aa2e70e916fb6faf2d9ed05a1a9fe1b5",
     "phone-aligned.jpg": "283cb1e53e4446eb80333e5dcacd3a755cf516e882708f17c2d372ba19564d41",
-    "narrow-home.jpg": "8d4092784c8ca062d6ce043f53b1c70bd0765d5e932deb8eafba5fc5d23cd79a",
+    "narrow-home.jpg": "050f6e038733d3e95072b25353aacc63038240f353183c18c741b8483c15875c",
     "narrow-order.jpg": "d7cae0bf8ea1337448aa92bcd45a1133d638a6fbca30a4679f08ea66ad3a9f29",
-    "narrow-dispatched.jpg": "48919abca2b4f3fc674250c1b6f195386b0c7af972834db758f728451ad06601",
+    "narrow-dispatched.jpg": "ad00a66173be88ff26fb551c31e344f8a1ac08e0894f8429be5bae77f7f477cc",
     "narrow-offset.jpg": "0d15a18fb2afbc0b7d364cc9529c88c76bdc83f6f8ef02e7eef2c0810e632d59",
-    "narrow-aligned.jpg": "cd33a6c2aede3f6c0ca9f374831ee72f17a8d624d5ca6080626522a43cde375c",
+    "narrow-aligned.jpg": "6f56fb657405060fdb9c7a59bf2f13c7aabde1299fcd81d4d0718f9bee38e9d0",
     "desktop-motion.jpg": "6d4f5b01aa3545fe395c36d96f68733c54d3b1a4322ebc5066047bd8d35e597e",
-    "phone-motion.jpg": "ff8dfcfac8749c6036636ff156eeed17b3701d65801fc02aa9c9711bea0f53fd"
+    "phone-motion.jpg": "8d85b159c70e68e0956a9049cbc904ef5c6776ea45ae70648ea3895e31bdc79b"
   },
   "browser": "Chrome/158.0.8127.108",
-  "driving_application_sha256": "c0a0bf5e6bfcd5c4b2ca35124efcf6a72061d0870fc8ba9405fff1b73d6c5223",
+  "driving_application_sha256": "7d201869f5e2ceca9dc6c7b23e6d21e80234467bc986d2e0f26f7d5f2eea00d6",
   "drive_bundle_sha256": "17732cfc30673260fc2949e54122215bd1f97a697af8788e3fc847e2c935b760",
   "environment_sha256": "fda913028cb32fa85f2f030cace76961c8147b5262251ddb8b221843bf6981dd",
   "manifest_landing_sha256": "8d459f2446f4c525fe1361aaf5fc187cc269a9f6dc14ffb18371c796fbba4d7f",
@@ -744,7 +742,7 @@
   "film": {
     "file": "submission/Paired-Pickup.mp4",
     "duration_s": 20,
-    "played_s": 0.1473,
+    "played_s": 0.1271,
     "paused": true,
     "controls": true,
     "plays_inline": true,
@@ -790,7 +788,7 @@
             "presented_media_s": 16.72,
             "video_time_s": 16.724799,
             "video_paused": true,
-            "video_source": "http://127.0.0.1:51265/6e48b80e-a7ce-4926-b144-7459965b5bd5",
+            "video_source": "http://127.0.0.1:64762/c642e17f-6c55-4bb8-98ee-02b106733321",
             "poster_ready": true,
             "chart_sha256": [
               "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
@@ -824,7 +822,7 @@
             "presented_media_s": 17.92,
             "video_time_s": 17.9248,
             "video_paused": true,
-            "video_source": "http://127.0.0.1:51265/6e48b80e-a7ce-4926-b144-7459965b5bd5",
+            "video_source": "http://127.0.0.1:64762/c642e17f-6c55-4bb8-98ee-02b106733321",
             "poster_ready": true,
             "chart_sha256": [
               "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
@@ -858,7 +856,7 @@
             "presented_media_s": 19.72,
             "video_time_s": 19.7248,
             "video_paused": true,
-            "video_source": "http://127.0.0.1:51265/6e48b80e-a7ce-4926-b144-7459965b5bd5",
+            "video_source": "http://127.0.0.1:64762/c642e17f-6c55-4bb8-98ee-02b106733321",
             "poster_ready": true,
             "chart_sha256": [
               "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
@@ -892,7 +890,7 @@
             "presented_media_s": 33.36,
             "video_time_s": 33.3648,
             "video_paused": true,
-            "video_source": "http://127.0.0.1:51265/6e48b80e-a7ce-4926-b144-7459965b5bd5",
+            "video_source": "http://127.0.0.1:64762/c642e17f-6c55-4bb8-98ee-02b106733321",
             "poster_ready": true,
             "chart_sha256": [
               "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
@@ -961,9 +959,9 @@
           "height": 117,
           "overflow": false,
           "presented_media_s": 19.84,
-          "video_time_s": 19.8726,
+          "video_time_s": 19.8731,
           "video_paused": false,
-          "video_source": "http://127.0.0.1:51265/6e48b80e-a7ce-4926-b144-7459965b5bd5",
+          "video_source": "http://127.0.0.1:64762/c642e17f-6c55-4bb8-98ee-02b106733321",
           "poster_ready": true,
           "chart_sha256": [
             "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
@@ -995,9 +993,9 @@
           "height": 117,
           "overflow": false,
           "presented_media_s": 19.84,
-          "video_time_s": 19.8765,
+          "video_time_s": 19.877,
           "video_paused": true,
-          "video_source": "http://127.0.0.1:51265/6e48b80e-a7ce-4926-b144-7459965b5bd5",
+          "video_source": "http://127.0.0.1:64762/c642e17f-6c55-4bb8-98ee-02b106733321",
           "poster_ready": true,
           "chart_sha256": [
             "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
@@ -1584,7 +1582,7 @@
           "presented_media_s": 33.32,
           "video_time_s": 33.3248,
           "video_paused": true,
-          "video_source": "http://127.0.0.1:51265/6e48b80e-a7ce-4926-b144-7459965b5bd5",
+          "video_source": "http://127.0.0.1:64762/c642e17f-6c55-4bb8-98ee-02b106733321",
           "poster_ready": true,
           "chart_sha256": [
             "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
@@ -1641,7 +1639,7 @@
             "presented_media_s": 16.72,
             "video_time_s": 16.724799,
             "video_paused": true,
-            "video_source": "http://127.0.0.1:51265/db625e56-927f-49aa-bd25-4b1ae7faaee8",
+            "video_source": "http://127.0.0.1:64762/053dc044-ca6e-471d-a7a8-802e5aa2dbe9",
             "poster_ready": true,
             "chart_sha256": [
               "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
@@ -1675,7 +1673,7 @@
             "presented_media_s": 17.92,
             "video_time_s": 17.9248,
             "video_paused": true,
-            "video_source": "http://127.0.0.1:51265/db625e56-927f-49aa-bd25-4b1ae7faaee8",
+            "video_source": "http://127.0.0.1:64762/053dc044-ca6e-471d-a7a8-802e5aa2dbe9",
             "poster_ready": true,
             "chart_sha256": [
               "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
@@ -1709,7 +1707,7 @@
             "presented_media_s": 19.72,
             "video_time_s": 19.7248,
             "video_paused": true,
-            "video_source": "http://127.0.0.1:51265/db625e56-927f-49aa-bd25-4b1ae7faaee8",
+            "video_source": "http://127.0.0.1:64762/053dc044-ca6e-471d-a7a8-802e5aa2dbe9",
             "poster_ready": true,
             "chart_sha256": [
               "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
@@ -1743,7 +1741,7 @@
             "presented_media_s": 33.36,
             "video_time_s": 33.3648,
             "video_paused": true,
-            "video_source": "http://127.0.0.1:51265/db625e56-927f-49aa-bd25-4b1ae7faaee8",
+            "video_source": "http://127.0.0.1:64762/053dc044-ca6e-471d-a7a8-802e5aa2dbe9",
             "poster_ready": true,
             "chart_sha256": [
               "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
@@ -1794,27 +1792,27 @@
         "played": {
           "mode": "replay",
           "presented": "movie",
-          "frame": 498,
+          "frame": 496,
           "first": 0,
           "last": 844,
-          "clock": "19.92 s",
+          "clock": "19.84 s",
           "command": "0.90 m/s",
-          "speed": "0.09 m/s",
-          "sequence": "#997",
+          "speed": "0.05 m/s",
+          "sequence": "#993",
           "reason": "TRAVEL",
-          "wire": "LWFRT1 C ground-freight-ce2f0dd17c897d11-occupied 997 TRAVEL 900 0 0 287",
-          "request": "LWFRT1 ground-freight-ce2f0dd17c897d11-occupied 00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a 997 MOVE 14319 90 0 0 1 1 1 120",
+          "wire": "LWFRT1 C ground-freight-ce2f0dd17c897d11-occupied 993 TRAVEL 900 0 0 190",
+          "request": "LWFRT1 ground-freight-ce2f0dd17c897d11-occupied 00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a 993 MOVE 14313 54 0 0 1 1 1 120",
           "cursor": [
-            498,
-            498
+            496,
+            496
           ],
           "width": 296.8125,
           "height": 84.390625,
           "overflow": false,
-          "presented_media_s": 19.92,
-          "video_time_s": 19.9569,
+          "presented_media_s": 19.84,
+          "video_time_s": 19.8654,
           "video_paused": false,
-          "video_source": "http://127.0.0.1:51265/db625e56-927f-49aa-bd25-4b1ae7faaee8",
+          "video_source": "http://127.0.0.1:64762/053dc044-ca6e-471d-a7a8-802e5aa2dbe9",
           "poster_ready": true,
           "chart_sha256": [
             "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
@@ -1828,27 +1826,27 @@
         "paused": {
           "mode": "replay",
           "presented": "movie",
-          "frame": 498,
+          "frame": 496,
           "first": 0,
           "last": 844,
-          "clock": "19.92 s",
+          "clock": "19.84 s",
           "command": "0.90 m/s",
-          "speed": "0.09 m/s",
-          "sequence": "#997",
+          "speed": "0.05 m/s",
+          "sequence": "#993",
           "reason": "TRAVEL",
-          "wire": "LWFRT1 C ground-freight-ce2f0dd17c897d11-occupied 997 TRAVEL 900 0 0 287",
-          "request": "LWFRT1 ground-freight-ce2f0dd17c897d11-occupied 00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a 997 MOVE 14319 90 0 0 1 1 1 120",
+          "wire": "LWFRT1 C ground-freight-ce2f0dd17c897d11-occupied 993 TRAVEL 900 0 0 190",
+          "request": "LWFRT1 ground-freight-ce2f0dd17c897d11-occupied 00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a 993 MOVE 14313 54 0 0 1 1 1 120",
           "cursor": [
-            498,
-            498
+            496,
+            496
           ],
           "width": 296.8125,
           "height": 84.390625,
           "overflow": false,
-          "presented_media_s": 19.92,
-          "video_time_s": 19.9675,
+          "presented_media_s": 19.84,
+          "video_time_s": 19.8767,
           "video_paused": true,
-          "video_source": "http://127.0.0.1:51265/db625e56-927f-49aa-bd25-4b1ae7faaee8",
+          "video_source": "http://127.0.0.1:64762/053dc044-ca6e-471d-a7a8-802e5aa2dbe9",
           "poster_ready": true,
           "chart_sha256": [
             "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
@@ -2406,24 +2404,10 @@
               "TRAVEL",
               "0.05 m/s",
               "0.90 m/s"
-            ],
-            [
-              497,
-              "#995",
-              "TRAVEL",
-              "0.07 m/s",
-              "0.90 m/s"
-            ],
-            [
-              498,
-              "#997",
-              "TRAVEL",
-              "0.09 m/s",
-              "0.90 m/s"
             ]
           ],
           "dropped": 0,
-          "displayed": 80
+          "displayed": 78
         },
         "seek_input_frame": 422,
         "scrubbed": {
@@ -2449,7 +2433,7 @@
           "presented_media_s": 16.88,
           "video_time_s": 16.8848,
           "video_paused": true,
-          "video_source": "http://127.0.0.1:51265/db625e56-927f-49aa-bd25-4b1ae7faaee8",
+          "video_source": "http://127.0.0.1:64762/053dc044-ca6e-471d-a7a8-802e5aa2dbe9",
           "poster_ready": true,
           "chart_sha256": [
             "60d6159196e629f41bca0423aeebf9d6608541fef56a6434146a82ed9613e039",
@@ -2476,7 +2460,7 @@
         "returned": true
       }
     },
-    "manifest_sha256": "7291084e7f8406fcb0b2593eb110a00e10d5f34ce1e9b4d4c71d3c6b0f73dfb6",
+    "manifest_sha256": "cb844ae5f577c93365d334ea151a367fc4f1af192505210740afa98b258b97cc",
     "served": {
       "index.html": {
         "bytes": 8755,

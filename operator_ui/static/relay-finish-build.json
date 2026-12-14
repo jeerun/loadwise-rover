@@ -1,0 +1,19 @@
+{
+  "schema": "loadwise-relay-finish-build/1",
+  "compiler": "esbuild 0.25.12",
+  "flags": [
+    "--minify",
+    "--target=es2020",
+    "--charset=utf8",
+    "--legal-comments=none"
+  ],
+  "sources": {
+    "operator_ui/static/rack_carrier_finish.js": "0b6f6898e3cb6018f39c00cfb889ad49a42436dc6e560d2650681103f5e94793"
+  },
+  "output": {
+    "path": "operator_ui/static/relay-finish.min.js",
+    "public_path": "inline:relay-rollers",
+    "bytes": 8955,
+    "sha256": "4e78cd394f160afd310ab3280e1ead58b9198dd976b31f496767fbf5742a7843"
+  }
+}

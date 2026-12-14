@@ -47,6 +47,19 @@ node operator_ui/check_judge_gallery.mjs --check --driver-gallery --stage build/
 
 If the change is intentional, compare the staged file list first. Recapture the first visit with `node operator_ui/check_first_visit.mjs PYTHON CHROME http://127.0.0.1:8215/ NEW_FIRST` while serving that stage from the loopback root. Use `node operator_ui/check_judge_gallery.mjs PYTHON CHROME --stage build/judge-online/dist --out NEW_GALLERY` and repeat with `--driver-gallery --out NEW_DRIVER` in place of `--out NEW_GALLERY`. Check the new images and records in `NEW_FIRST`, `NEW_GALLERY` and `NEW_DRIVER` before transferring them to the offline first visit, gallery/browser and driver-gallery/workstation respectively. Run both checks again and run `node operator_ui/check_first_visit.mjs --check`. Review `phone-order.jpg` and `narrow-order.jpg` as well as the map. Verify that opening the form leaves the queue empty and that dispatch follows the assigned vehicle. Commit the captures before [recording a public visit](../results/endurance-review/factory-square/online/README.md#paired-brake-inspection).
 
+In **Rack to carrier**, use the magnifier (**Close-up**) to follow the selected carton from the rack over the rollers to PT1. **Wide view** restores the context. Neither action sends an order or changes the browser clock. On a phone the control uses the magnifier icon. In the fleet camera, a fine pointer, at least 1080 CSS pixels of viewport width and eight reported logical processors enable a higher sampling rate up to 1920 × 1080. A block of 32 active draws averaging over 30 ms returns to the standard pixel budget for the page. Compact previews and touch devices keep their own limits.
+
+The desk and camera files are part of the delivery interface. Edit the readable sources in `operator_ui/static`. The desk handles view selection, the finish adds visible fittings and the fleet lenses handle the on-board views. Rebuild only the changed bundle with `python -m operator_ui.paired_optics_build --relay-desk --build PATH_TO_ESBUILD_0_25_12`, substituting `--relay-finish` or `--fleet-lenses` as appropriate. Commit the matching source, minified output, build record and regenerated shared pages. The signed driving presentation contains the camera changes. The signed relay includes the two station bundles. The stage verifies them before delivery.
+
+Use a loopback URL ending in `/` for `ROOT` below, with Playwright available to Node and `CHROME_PATH` set. Repeat the first three checks with `webkit` and a fresh output directory. For the second and third, set the viewport argument to `390x844` for the phone layout. This checks desktop emulation. A physical phone still needs a separate visit.
+
+```text
+node operator_ui/check_lens_ready.mjs chromium ROOT build/lens-ready
+node operator_ui/check_cab_motion.mjs chromium ROOT build/cab-motion 1440x900
+node operator_ui/check_rack_carrier_desk.mjs chromium ROOT build/relay-cameras 1440x900
+node operator_ui/check_fleet_floor_reflection.mjs PYTHON CHROME ROOT --repeat build/held-floor.json
+```
+
 The side-by-side brake comparison lives in `operator_ui/static/rack_carrier_{recording,bench,lens}.js` and `rack_carrier_lens.css`. The shared model is in `rack_carrier_balance.js`. The existing 64 KiB limit applies to the complete on-demand script. If you edit the JavaScript, rebuild the registered code with `python -m operator_ui.paired_optics_build --reach-lens --build PATH_TO_ESBUILD_0_25_12`. The source hashes and output are checked on every stage. A CSS or JavaScript change requires refreshing the signed relay attachment as above. A clean checkout needs no compiler for the web stage.
 
 Run these from the project root. The first three commands read existing recordings. The controller replay runs on the host. If the matching host executable is absent, first build with `python -m runtime.shipping_loaded_turn` using a C++17 compiler.

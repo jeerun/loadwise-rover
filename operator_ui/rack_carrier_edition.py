@@ -150,6 +150,7 @@ def scene_edits():
     }""",
         "      gl.render(world,camera());": """      const relayLens=window.rackRelayCamera?.(w,h);
       if(relayLens) window.renderRackRelay(gl,relayLens);
+      else if(window.renderFleetView) window.renderFleetView(gl,world,camera());
       else gl.render(world,camera());""",
     }
 
@@ -204,6 +205,7 @@ def desk_edits(assets):
 
 
 def rollers():
+    from operator_ui.paired_optics_build import checked_bundle
     # Reuse PT1 from the recorded workcell. The original inventory renderer
     # owns the small pallet and carton throughout this special delivery.
     edits = {
@@ -217,7 +219,8 @@ def rollers():
         "trace.hidden=!(rows.length&&visible);": "trace.hidden=state?.direct||!(rows.length&&visible);",
         "if(goods.get(item.unit_id)?.group.visible)": "if(!item.direct&&goods.get(item.unit_id)?.group.visible)",
     }
-    return apply(export_freight_orders.render_machines().decode(), edits).encode()
+    machines = apply(export_freight_orders.render_machines().decode(), edits)
+    return (machines + "\n").encode() + checked_bundle(bundle="relay-finish")
 
 
 def road_edits():
@@ -295,6 +298,7 @@ def turn_excerpt():
 
 
 def controller():
+    from operator_ui.paired_optics_build import checked_bundle
     room = json.loads((ROOT / "sim/shipping_f.json").read_bytes())
     geometry = {key: room[key] for key in ("bounds_xy_m", "shell")}
     # Loaded with the two workcell assets on request.
@@ -311,7 +315,7 @@ const checkWithdrawal=window.checkRackWithdrawal;
 """ + source("relay.js") + """
 return createRackCarrierRelay;
 };
-""" + source("desk.js") + "\n})();\n").encode()
+""" + checked_bundle(bundle="relay-desk").decode() + "\n})();\n").encode()
 
 
 def balance():

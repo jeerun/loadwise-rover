@@ -64,6 +64,12 @@ BUNDLES = {
                        "operator_ui/static/operator-brake.min.js", "inline:forklift-drive-edition",
                        ROOT / "operator_ui/static/operator-brake-build.json", "loadwise-operator-brake-build/1"),
     # Insert these functions in the signed drive edition at their existing camera closures.
+    "relay-desk": (("operator_ui/static/rack_carrier_desk.js",),
+                   "operator_ui/static/relay-desk.min.js", "inline:factory-relay",
+                   ROOT / "operator_ui/static/relay-desk-build.json", "loadwise-relay-desk-build/1"),
+    "relay-finish": (("operator_ui/static/rack_carrier_finish.js",),
+                     "operator_ui/static/relay-finish.min.js", "inline:relay-rollers",
+                     ROOT / "operator_ui/static/relay-finish-build.json", "loadwise-relay-finish-build/1"),
     "fleet-lenses": (("operator_ui/static/fleet_focus_lens.js", "operator_ui/static/fleet_tracking_switch.js",
                      "operator_ui/static/fleet_dispatch_finish.js"),
                     "operator_ui/static/fleet-lenses.min.js", "inline:forklift-drive-edition",
@@ -147,6 +153,8 @@ if __name__ == "__main__":
     group.add_argument("--drive", dest="bundle", action="store_const", const="drive")
     group.add_argument("--environment", dest="bundle", action="store_const", const="environment")
     group.add_argument("--map-cameras", dest="bundle", action="store_const", const="map-cameras")
+    group.add_argument("--relay-desk", dest="bundle", action="store_const", const="relay-desk")
+    group.add_argument("--relay-finish", dest="bundle", action="store_const", const="relay-finish")
     group.add_argument("--fleet-lenses", dest="bundle", action="store_const", const="fleet-lenses")
     parser.set_defaults(bundle="paired")
     action = parser.add_mutually_exclusive_group(required=True)

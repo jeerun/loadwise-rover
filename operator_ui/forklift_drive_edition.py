@@ -19,6 +19,7 @@ from scripts.judge_fleet_orders import register_extension, registered_extension
 
 MODEL = "forklift-corner/1"
 EDITS = "submission/forklift-drive-edition.json"
+PRESENTATION = "submission/forklift-presentation.bin"
 STYLE = "submission/fleet-operator.css"
 FLOOR_SCRIPT = "submission/packing-floor.js"
 FLOOR_STYLE = "submission/packing-floor.css"
@@ -62,11 +63,15 @@ def map_camera_assets(files):
     return script, sheet
 
 
-def decoded_edits(packet):
+def decoded_edits(packet, presentation=None):
     """Read the original plain or current compact driving edition."""
     rows = packet["edits"]
     if "scheduler_gzip" in packet:
         rows = json.loads(gzip.decompress(base64.b64decode(packet["scheduler_gzip"], validate=True))) + rows
+    if "presentation_sha256" in packet or presentation is not None:
+        if "presentation_gzip" in packet or not presentation or sha256(presentation).hexdigest() != packet.get("presentation_sha256"):
+            raise ValueError("Drive presentation registration mismatch")
+        rows = rows + json.loads(gzip.decompress(presentation))
     for key in ("presentation_gzip", "relay_gzip"):
         if key in packet:
             rows = rows + json.loads(gzip.decompress(base64.b64decode(packet[key], validate=True)))
@@ -203,7 +208,10 @@ def register(files, application, loader_name, *, register_transport=False):
               tour.hidden && !desk.hasAttribute("data-composing") &&
               (document.activeElement === document.body || desk.contains(document.activeElement)) &&
               $("deliverySend").getBoundingClientRect().bottom > 0 &&
-              $("deliverySend").getBoundingClientRect().top < innerHeight) $("deliveryLocate").click();
+              $("deliverySend").getBoundingClientRect().top < innerHeight) {
+            $("deliveryLocate").click();
+            showMapHeader();
+          }
         }"""
     finish = "submission = false; loadField.disabled = picker.disabled = false; render();"
     edits[finish] = finish + """
@@ -254,6 +262,12 @@ def register(files, application, loader_name, *, register_transport=False):
     };
     shortcuts.append(single);
     launch.after(shortcuts);
+    // Keep the header and fleet visible together on a portrait screen.
+    // A short landscape screen still follows the selected vehicle.
+    function showMapHeader() {
+      if ($("map").getBoundingClientRect().bottom + scrollY <= innerHeight + 1)
+        scrollTo({top:0, behavior:"instant"});
+    }
     const back = document.createElement("button");
     back.id = "orderMap";
     back.type = "button";
@@ -263,6 +277,7 @@ def register(files, application, loader_name, *, register_transport=False):
     back.onclick = () => {
       single.focus({preventScroll:true});
       single.scrollIntoView({block:"start", behavior:"instant"});
+      showMapHeader();
     };
     $("deliveryTitle").after(back);
 """ + phone
@@ -321,8 +336,18 @@ def register(files, application, loader_name, *, register_transport=False):
     ident = '  const key = "loadwise.ident.seen";'
     edits[ident] = (checked_bundle(bundle="header-ident").decode()
                     + "\n  if (presentFleetHeaderIdent()) return;\n" + ident)
+    edits["Math.min(devicePixelRatio || 1, 1440 / Math.max(1,rect.width), 810 / Math.max(1,rect.height))"] = (
+        "window.fleetLensScale(rect, picture, !paused, timestamp)"
+    )
     lens_draw = "renderer.render(scene.world, lens);"
-    edits[lens_draw] = "frameFleetLensShadow(scene, renderer, lens, canvas, vehicle);\n    " + lens_draw
+    edits[lens_draw] = ("frameFleetLensShadow(scene, renderer, lens, canvas, vehicle);\n    "
+                        "if (prepareFleetLens(scene, renderer, lens, canvas)) return false;\n    "
+                        "window.renderFleetView(renderer, scene.world, lens, canvas);")
+    edits['ready ? "" : "Camera unavailable"'] = (
+        'ready ? "" : canvas.dataset.cameraStatus === "preparing" ? "Opening camera…" : "Camera unavailable"'
+    )
+    wake = 'document.addEventListener("visibilitychange", refresh);'
+    edits[wake] = wake + '\n  document.addEventListener("loadwise:lens-ready", () => requestAnimationFrame(refresh));'
     # The existing two-truck observation camera can also follow the operator's selected vehicle.
     scene_fields = "actors: model.actors,"
     edits[scene_fields] = scene_fields + " survey: site,"
@@ -404,10 +429,12 @@ def register(files, application, loader_name, *, register_transport=False):
     patch = json.dumps(dict(model=MODEL, base=sha256(application).hexdigest(), result=target,
                             scheduler_gzip=base64.b64encode(routing).decode(),
                             relay_gzip=base64.b64encode(attached).decode(),
-                            edits=rows[:split], presentation_gzip=base64.b64encode(packed).decode()),
+                            edits=rows[:split], presentation_sha256=sha256(packed).hexdigest()),
                        separators=(",", ":"), ensure_ascii=False).encode()
     files[DRIVE_PUBLIC] = script
     files[EDITS] = patch
+    # Transfer the pinned gzip bytes directly, without base64 expansion on the first map.
+    files[PRESENTATION] = packed
     loader = files[loader_name]
     anchor = b"document.write(expand(application));"
     if loader.count(anchor) != 1:
@@ -419,24 +446,26 @@ def register(files, application, loader_name, *, register_transport=False):
     extension = """    function driveFiles() {
       return Promise.all([
         fetch("forklift-drive-edition.json", {mode:"same-origin"}),
-        fetch("fleet-dispatch-hooks.json", {mode:"same-origin"})
+        fetch("fleet-dispatch-hooks.json", {mode:"same-origin"}),
+        fetch("forklift-presentation.bin", {mode:"same-origin"})
       ]);
     }
     if (driving) {
-      const [response, hooksResponse] = await patch;
-      if (!response.ok || !hooksResponse.ok) throw Error("Drive edition unavailable");
-      const [bytes,hooksBytes] = await Promise.all([response.arrayBuffer(),hooksResponse.arrayBuffer()]);
+      const responses = await patch;
+      if (responses.some(r=>!r.ok)) throw Error("Drive edition unavailable");
+      const [bytes,hooksBytes,display] = await Promise.all(responses.map(r=>r.arrayBuffer()));
       if (await digest(bytes) !== "@PATCH_SHA@") throw Error("Drive registration mismatch");
       if (await digest(hooksBytes) !== "@HOOKS_SHA@") throw Error("Dispatch registration mismatch");
       const edition = JSON.parse(decoder.decode(bytes));
       if (edition.base !== hashes.offlineSha256) throw Error("Drive base mismatch");
+      if (await digest(display) !== edition.presentation_sha256) throw Error("Drive presentation mismatch");
       async function bindings(payload) {
-        const member = Uint8Array.from(atob(payload), c => c.charCodeAt(0));
+        const member = typeof payload === "string" ? Uint8Array.from(atob(payload), c => c.charCodeAt(0)) : payload;
         const data = new Blob([member]).stream().pipeThrough(new DecompressionStream("gzip"));
         return new Response(data).json();
       }
       const [routes, visual, relay] = await Promise.all([
-        bindings(edition.scheduler_gzip), bindings(edition.presentation_gzip), bindings(edition.relay_gzip)
+        bindings(edition.scheduler_gzip), bindings(display), bindings(edition.relay_gzip)
       ]);
       for (const [before, after] of routes.concat(edition.edits,visual,relay,JSON.parse(decoder.decode(hooksBytes)))) {
         const at = application.indexOf(before);
@@ -456,4 +485,4 @@ def register(files, application, loader_name, *, register_transport=False):
     files["submission/open-fleet.js"] = launcher
     files[loader_name] = (loader[:start] + b'<script src="open-fleet.js" integrity="sha256-' + launcher_sri
                           + b'" crossorigin="anonymous">' + loader[end:])
-    return target, len(script) + len(patch) + len(launcher)
+    return target, len(script) + len(patch) + len(packed) + len(launcher)

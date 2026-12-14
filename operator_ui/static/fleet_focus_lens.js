@@ -1,3 +1,42 @@
+// Only the secondary WebGL context needs this warm-up. The map and stop
+// controls remain interactive while the driver compiles the camera lights.
+// Never cache an actor, view, pose or frame here. The next dock refresh
+// samples the current simulation, even if the user switched trucks.
+const prepareFleetLens = (() => {
+  const states = new WeakMap();
+  return ({world}, renderer, lens, canvas) => {
+    if (!canvas.closest("#fleetCameras") || !renderer.compileAsync) return false;
+    let state = states.get(renderer);
+    if (!state) {
+      if (!renderer.extensions.has("KHR_parallel_shader_compile")) return false;
+      state = {layers:new Set(), busy:false};
+      states.set(renderer, state);
+      renderer.domElement.addEventListener("webglcontextlost", () => {
+        clearTimeout(state.timer);
+        states.delete(renderer);
+      }, {once:true});
+    }
+    if (!state.busy && !state.layers.has(lens.layers.mask)) {
+      state.layers.add(lens.layers.mask);
+      const done = () => {
+        if (state.busy !== done || states.get(renderer) !== state) return;
+        state.busy = false;
+        clearTimeout(state.timer);
+        document.dispatchEvent(new Event("loadwise:lens-ready"));
+      };
+      // Fall back to the ordinary draw if a driver fails to report completion.
+      state.busy = done;
+      state.timer = setTimeout(done, 5000);
+      try { renderer.compileAsync(world, lens).then(done,done); }
+      catch { done(); }
+    }
+    if (!state.busy) return false;
+    delete canvas.dataset.cameraSample;
+    canvas.dataset.cameraStatus = "preparing";
+    return true;
+  };
+})();
+
 // Frame the existing front-camera shadow map around the part of the aisle the
 // driver can inspect. The lens renderer already owns a separate shadow for
 // each light; the overhead map uses the factory projection in another context.
@@ -162,5 +201,70 @@ const frameFleetLensShadow = (() => {
     renderer.shadowMap.needsUpdate = true;
     state.subject = subject;
     state.time = time;
+  };
+})();
+
+// Use the same direction as the surveyed floor's baked penumbra. Fill comes
+// from the northlights and a warmer key keeps the traffic paint legible.
+// Scope it to operating views, including their floor reflections. No change
+// to the signed replays, the two-truck comparator or the practice yard.
+window.renderFleetView = (() => {
+  const lights=new WeakMap();
+  return (gl,world,eye,canvas) => {
+    if (!window.fleetEnvironmentInspection || world.userData.pairedFinishes ||
+        !(canvas ? canvas.closest("#fleetCameras") : eye.isOrthographicCamera))
+      return gl.render(world,eye);
+    let rig=lights.get(world);
+    if(!rig){
+      const key=world.children.find(o=>o.isDirectionalLight && o.castShadow);
+      const sky=world.children.find(o=>o.isHemisphereLight);
+      if(!key||!sky)return gl.render(world,eye);
+      rig={key,sky,k:key.color.clone(),s:sky.color.clone(),g:sky.groundColor.clone()};
+      lights.set(world,rig);
+    }
+    const {key,sky,k,s,g}=rig;
+    const bounce=world.environmentIntensity, exposure=gl.toneMappingExposure;
+    const sun=key.intensity,fill=sky.intensity;
+    k.copy(key.color);s.copy(sky.color);g.copy(sky.groundColor);
+    try {
+      // Fixed values across zone changes, camera switches and indicator lights.
+      key.color.setHex(0xffe0bf);key.intensity=canvas ? 4.15 : 4.56;
+      sky.color.setHex(0x79aaff);sky.groundColor.setHex(0x899ec3);
+      sky.intensity=canvas ? .51 : .38;
+      world.environmentIntensity=canvas ? .19 : .14;
+      gl.toneMappingExposure=canvas ? .63 : .65;
+      return gl.render(world,eye);
+    }finally{
+      key.color.copy(k);sky.color.copy(s);sky.groundColor.copy(g);
+      key.intensity=sun;sky.intensity=fill;
+      world.environmentIntensity=bounce;gl.toneMappingExposure=exposure;
+    }
+  };
+})();
+
+// The large front camera gets more samples than the corner tiles. On a
+// low-density desktop panel downsample at display size to soften distant
+// steelwork. Retain the original cost on touch devices and small CPUs.
+// Wakeups, tab changes and lens switches are not render samples. Back off
+// once per visit on slow sustained frames, without a resolution oscillation.
+window.fleetLensScale = (() => {
+  const desktop=matchMedia("(pointer:fine) and (min-width:1080px)");
+  let slow=false,last=0,ms=0,count=0;
+  return (rect,canvas,active,now) => {
+    const w=Math.max(1,rect.width),h=Math.max(1,rect.height),d=devicePixelRatio||1;
+    const normal=Math.min(d,1440/w,810/h);
+    if(slow || !desktop.matches || !(navigator.hardwareConcurrency>=8))return normal;
+    const interval=now-last;
+    last=now;
+    if(!active || canvas.dataset.cameraStatus!=="ready" || interval<=0 || interval>220){
+      count=ms=0;
+    }else{
+      ms+=interval;
+      if(++count===32){
+        slow=ms/count>30;
+        count=ms=0;
+      }
+    }
+    return slow?normal:Math.min(Math.max(1.5,d),1920/w,1080/h);
   };
 })();
