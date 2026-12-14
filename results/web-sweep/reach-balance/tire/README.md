@@ -1,12 +1,28 @@
 # Did the wheel lift?
 
-[Compare at the wheel](https://loadwiserover.com/?relay=F-N2-L3-B5&view=compare) · [Compare at the forks](https://loadwiserover.com/?relay=F-N2-L3-B5&view=compare&metric=pallet) · [Check the QNX hold](https://loadwiserover.com/?relay=F-N2-L3-B5&view=qnx)
+[All four tire loads](https://loadwiserover.com/?relay=F-N2-L3-B5&view=compare&detail=tires) · [Compare at the wheel](https://loadwiserover.com/?relay=F-N2-L3-B5&view=compare) · [Compare at the forks](https://loadwiserover.com/?relay=F-N2-L3-B5&view=compare&metric=pallet) · [Check the QNX hold](https://loadwiserover.com/?relay=F-N2-L3-B5&view=qnx)
 
 ![Two trucks in the braking maneuver and synchronized close-ups of their rear left tires](desktop/peak.jpg)
 
 At **5.78 s**, 280 ms after the brake request, the raised truck's left rear wheel had 2.306 mm of clearance. The lowered truck had less than 0.001 mm at the same instant. Both stopped upright. Use **2× detail** to magnify the gap and **Collision shape** to turn the projected radius on or off.
 
 The two views follow the [raised](../../../endurance-v2/shipping-loaded-turn/direct-high/) and [lowered](../../../endurance-v2/shipping-loaded-turn/direct-low/) recordings of the same 12 kg carton on a 4 kg pallet. The host requested a left turn, then a stop. The physics step was 1 ms. Recorded poses are 20 ms apart. Neither trial met the declared 100 ms sustained-lift condition. The comparison covers 5.34–6.24 s. The separate native trial started with a request to lower the forks.
+
+## A stationary check before the turn
+
+![Truck side elevation and gravity moments at 1.40 seconds](moments.svg)
+
+The counterweight and the two rails share one 60 kg mast link. Splitting out the 48 kg block first requires checking the mass and local center of the combined link against all three pieces. Counting the block twice would exaggerate the restoring moment.
+
+At 1.40 s in [direct-high](../../../endurance-v2/shipping-loaded-turn/direct-high/), the block contributed **+249.48 N·m** about the front axle. The rest of the truck added **+53.97 N·m**. The carton and pallet contributed **−86.36 N·m**. Dividing the net moment by the 0.680 m projected wheelbase gives **319.249 N** on the rear pair. The rear tires recorded **319.252 N** together at that instant.
+
+The [calibration data](moments.json) span the original [plan's](../../../endurance-v2/shipping-loaded-turn/plan.json) stationary window of 0.80–1.40 s inclusive. Across the 31 samples in this run, the prediction averaged 319.2490 N and the recorded rear sum averaged 319.2584 N. All 279 sample times across nine records had four exact-time vertical readings. The largest absolute difference between the gravitational moment and the moment of the rear readings was 0.04482 N·m. These figures describe the records, with no new test threshold.
+
+For each pose the [calculation](../../../../scripts/check_reach_moment.py) projects the centers of 13 inertial bodies onto the pad. Multiply each mass by gravity and its signed distance behind the line through the front wheel centers. Check the sum against each rear tire's vertical force times its own perpendicular distance, using the floor projections of the spherical contacts. Only the prediction of *total rear force* uses the mean of those two lever arms. This check assumes static equilibrium. Steering, braking and load movement require the recorded motion below.
+
+### Why are there two figures for the center of mass?
+
+The [balance view](https://loadwiserover.com/?relay=F-N2-L3-B5&view=balance) uses the nominal rack center, 885 mm forward of the truck origin. The combined center projects 222.235 mm behind the front axle there. On the turn pad at sample 70 the payload sits about 890.4 mm forward. That places the combined center 221.370 mm behind the axle. The second calculation uses the archived link poses including their inertial offsets.
 
 ## Three moving interfaces
 
