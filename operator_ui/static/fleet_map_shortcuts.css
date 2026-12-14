@@ -4,10 +4,52 @@
   background: #9ce7da; border-color: #adf7ed; color: #0b2828; font-weight: 700;
   &:is(:hover, :focus-visible) { background: #baffee; }
 }
+#fleetCameras canvas[data-camera-status=preparing] + .cameraFallback {
+  background: radial-gradient(ellipse at 50% 38%, #1d3846, #09141e);
+  color: #e8f6f9;
+  font-size: 14px;
+}
+#fleetCameraPicture[data-camera-status=preparing] + .cameraFallback::after {
+  content: ""; position: absolute; top: calc(50% + 22px); left: calc(50% - 66px);
+  width: 132px; height: 2px; background: linear-gradient(to right, #244451 25%, #8aeed6 50%, #244451 75%);
+  background-size: 270% 100%; background-position: 50% 50%;
+  @media (prefers-reduced-motion: no-preference) { animation: loadingLens 1.4s ease-in-out infinite alternate; }
+}
+@keyframes loadingLens { from { background-position-x: 0; } to { background-position-x: 100%; } }
 #mobileOrders, #orderMap { display: none; }
 @media (min-width:1080px) and (max-width:1490px) {
   .deliveryEdition[data-fleet=true] #fleetLaunch:has(#dispatchOpen) { column-gap: 4px; }
   .deliveryEdition[data-fleet=true] #fleetLaunch > button { padding-inline: 4px; font-size: 13px; }
+}
+
+/* Fit the whole map visible on a desktop without shrinking the
+   vehicle cameras, plot or fleet. The job editor grows with an open order. */
+@media (min-width:1080px) and (pointer:fine) {
+  .deliveryEdition[data-fleet=true] {
+    & > header { min-height: 47px; height: auto; }
+    & > main { padding-block-start: 4px; }
+    & > main > .deliveryCommand:has(#controlRoom) { row-gap: 7px; margin-bottom: 6px; }
+    & #controlRoom {
+      padding-block: 1px; column-gap: 12px;
+      background: #15212a; border-block-color: #2e4351;
+    }
+    & .fleetMast h1 { font-size: 26px; margin-bottom: 6px; line-height: 1.04; }
+    & #dispatchStarts { margin: 0; }
+    & #drawing .fleetTools { padding-block: 2px; }
+    @media (max-width:1345px) {
+      & #controlRoom .crProduct { position: absolute; clip-path: inset(50%); pointer-events: none; }
+      & > main > .deliveryCommand:has(#controlRoom) { grid-template-columns: minmax(476px, 38fr) minmax(0, 62fr); column-gap: 15px; }
+      & #deliveryDesk.dispatchOn { padding-inline-start: 13px; }
+      & .fleetMast #dispatchStarts:has(#deliveryRelay) > button { min-height: 36px; }
+    }
+    @media (max-width:1190px) {
+      & #controlRoom, & #controlRoom .crLegend, & #controlRoom .crLegendRow { gap: 8px; }
+      & #drawing .fleetTools { gap: 3px; }
+      & #drawing .fleetSectionBar { gap: 6px; padding-inline-start: 4px; }
+      & #drawing .fleetSectionBar label { font-size: 0; }
+      & #drawing .fleetSectionBar select { font-size: 13px; }
+    }
+  }
 }
 
 @media (max-width:640px) {

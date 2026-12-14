@@ -41,7 +41,12 @@ window.installCarrierDesk=function({relay,rack,onRelease}) {
       </svg>
       <div class="relayTarget" hidden aria-hidden="true"><span></span></div>
       <div class="relayTop"><button type="button" data-close>← Fleet</button>
-        <span>Browser simulation</span><button type="button" data-lens>Whole map</button></div>
+        <span>Browser simulation</span><button type="button" data-lens>Whole map</button>
+        <button type="button" data-magnify aria-pressed="false" title="Toggle close-up">
+          <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <circle cx="8.5" cy="8.5" r="6.4"/><path d="M13 13l5 5M5 8.5h7"/><path d="M8.5 5v7"/>
+          </svg><b>Close-up</b>
+        </button></div>
       <div class="relayPlayback" hidden><div class="relayNow">
         <small data-owner></small><strong data-live></strong>
         <progress max="1" value="0" aria-label="Delivery progress"></progress></div>
@@ -359,6 +364,7 @@ window.installCarrierDesk=function({relay,rack,onRelease}) {
     dialog.classList.toggle("relayOverview",overview);
     write(q("lens"),overview?"Follow box":"Whole map");
     q("lens").hidden=get("world").hidden;
+    magnify.hidden=overview;
     if(!overview && !lens) {
       lens=new T.PerspectiveCamera(43,1,.035,150);lens.up.set(0,0,1);
     }
@@ -383,6 +389,46 @@ window.installCarrierDesk=function({relay,rack,onRelease}) {
     write(finder.firstElementChild,chosen.id);
     finder.firstElementChild.hidden=Boolean(last)||t<91;
   }
+  // The close lens uses the current load and actuator pose. Switching a
+  // lens is never a command and cannot advance or restart the job.
+  const magnify=q("magnify");
+  let closeUp=false;
+  magnify.onclick=()=>{
+    closeUp=!closeUp;
+    magnify.setAttribute("aria-pressed",String(closeUp));
+    write(magnify.querySelector("b"),closeUp?"Wide view":"Close-up");
+  };
+  function palletView(s,side,centre,offset) {
+    if(!s)return [centre,offset.map(a=>a*.60)];
+    const {phase,cart}=s;
+    const [x,y,z]=cart.cargo_center_xyz_m;
+    const [a,b]=cart.vehicle_xy_m;
+    if(phase==="align"||phase==="reach")
+      return [[a,b+.43,cart.mast_m+.12],[1.42*side,-2,.56]];
+    if(["insert","lift","extract","lower"].includes(phase))
+      return [[x,y-.04,z-.12],[1.05*side,-1.64,.29]];
+    if(phase==="cross")return [[x,y,z-.13],[1.68*side,-2.08,.61]];
+    if(family(phase)===1)return [[x,y,z-.16],[1.21,-1.72,.41]];
+    if(phase==="transit"||phase==="return")return [centre,offset.map(a=>a*.72)];
+    return [[x,y-(y-s.feeder.y_m)*.2,z-.11],[-2.13,1.24,.55]];
+  }
+  // Place the lens along the registered PT1 path. The station is the
+  // distance from Shipping F even on the empty return. Interpolate the
+  // azimuth and radius so neither turn crosses the camera's vertical axis.
+  function laneView(m) {
+    const arc=(a,b,p,r)=>{
+      const f=T.MathUtils.smoothstep(m,a,b);
+      const t=Math.atan2(p[1],p[0])*(1-f)+Math.atan2(r[1],r[0])*f;
+      const d=Math.hypot(p[0],p[1])*(1-f)+Math.hypot(r[0],r[1])*f;
+      return [Math.cos(t)*d,Math.sin(t)*d,p[2]*(1-f)+r[2]*f];
+    };
+    const start=[1.76,-2.79,3.58], bay=[3.32,-.68,1.27], door=[.87,-.28,4.32],
+      gate=[1.12,.66,3.78], court=[-3.10,1.81,1.15];
+    if(m<7)return arc(.4,5.7,start,bay);
+    if(m<12)return arc(7.0,11.9,bay,door);
+    if(m<18)return arc(14,17.95,door,gate);
+    return arc(18.2,24.5,gate,court);
+  }
   function camera(width,height) {
     if(balance.open){finder.hidden=true;return balance.camera(width,height);}
     if(!dialog.open||overview||!chosen){finder.hidden=true;return;}
@@ -401,7 +447,7 @@ window.installCarrierDesk=function({relay,rack,onRelease}) {
     }else if(["extract","lower"].includes(phase)&&chosen.height_m>1){
       // Keep the top shelf, the mast crown and both axles in the same
       // frame as the pallet comes out and is lowered. No scale change.
-      target=[x,xyz[1]-.98,1.51];offset=[5.1*side,-3.79,.69];
+      target=[x,xyz[1]-1.02,1.62];offset=[4.55*side,-3.46,.76];
     }else if(["insert","lift","extract"].includes(phase)){
       target=[x,y-.33,z-.03];offset=[1.74*side,-2.58,.23];
     }else if(phase==="lower"||phase==="cross"){
@@ -409,26 +455,25 @@ window.installCarrierDesk=function({relay,rack,onRelease}) {
       offset=[side*2.9,-3.8,1.13];
     }else if(family(phase)===1){
       const centre=(s.feeder.x_m+s.cart.vehicle_xy_m[0])/2;
-      target=[centre,3.33,.72];
-      offset=phase==="check"?[1.86,-3.2,1.19]:[1.9,-3.9,1.11];
+      // Keep both vehicles in view as F-RT approaches the stationary PT1.
+      // Move only the camera. The same pose drives the map and both pallets.
+      const gap=s.cart.vehicle_xy_m[1]-s.feeder.y_m;
+      target=[centre-.12,s.feeder.y_m+gap*.32,.565];
+      offset=[1.09,-2.96-.64*Math.abs(gap),.655+.84*Math.max(0,gap)];
     }else if(phase==="transit"||phase==="return"){
-      const {x_m:u,y_m:v}=s.feeder;
-      target=[u,v,.55];
-      // Stay on the aisle side of the walls. Look almost straight down at
-      // the open door and along the lane once the carrier is through it.
-      if(v<4.3)offset=u>51.6?[-1.3,-2.1,3.0]:[1.76,-2.79,3.58];
-      else if(v<9.88)offset=[.87,-.28,4.32];
-      else if(u>54)offset=[1.12,.66,3.78];
-      else offset=[-3.0,1.57,1.47];
+      target=[s.feeder.x_m,s.feeder.y_m,.55];
+      offset=laneView(s.feeder.station_m);
     }else{
       const gap=y-s.feeder.y_m;
-      target=[x,y-gap*.54,.55];offset=[-3.12,2.60,2.00];
+      target=[x,y-gap*.54,.55];offset=[-2.8,2.22,1.1];
     }
+    if(closeUp)[target,offset]=palletView(s,side,target,offset);
     lens.aspect=aspect;
     lens.fov=2*Math.atan(Math.tan((short?49:44)*Math.PI/360)*Math.max(1,1.24/aspect))*180/Math.PI;
     lens.position.set(...target.map((v,i)=>v+offset[i]));
     lens.lookAt(...target);lens.updateProjectionMatrix();lens.updateMatrixWorld(true);
-    locateBox(lens,width,height);
+    if(closeUp)finder.hidden=true;
+    else locateBox(lens,width,height);
     return lens;
   }
   function fitClerestory(roof) {
@@ -466,11 +511,11 @@ window.installCarrierDesk=function({relay,rack,onRelease}) {
     scene.world.add(panel);
     return panel;
   }
-  let liner,dashes;
+  let liner,dashes,finish;
   // Temporary film lighting for this view only. Restore all shared settings
   // before an overhead or onboard camera uses the same world.
   const daylight=scene.world.children.find(o=>o.isDirectionalLight&&o.castShadow);
-  const warm=new T.Color(0xffead1);
+  const warm=new T.Color(0xffead1),sun=new T.Color(0xffe4c7);
   function render(renderer,cam) {
     if(balance.open)return balance.render(renderer,cam);
     const environment=scene.world,roof=scene.reg?.aisleFinish?.ceiling;
@@ -495,12 +540,16 @@ window.installCarrierDesk=function({relay,rack,onRelease}) {
         shadow.zoom=2.65;shadow.updateProjectionMatrix();
       }
       if(dashes)dashes.visible=false;
-      renderer.toneMappingExposure=.83;
-      daylight.intensity=inside?1.75:2.2;environment.environmentIntensity=.53;
-      daylight.color.copy(warm);
-      daylight.position.copy(daylight.target.position).add(new T.Vector3(-16,-19,34));
+      finish??=window.makeTransferBay(T,environment,relayRoom,scene.site);
+      finish(true,inside,last,chosen);
+      renderer.toneMappingExposure=inside ? .76 : .83;
+      daylight.intensity=inside?2.56:2.2;environment.environmentIntensity=inside ? .60 : .53;
+      daylight.color.copy(inside?sun:warm);
+      daylight.position.copy(daylight.target.position).add(inside?
+        new T.Vector3(-21,-5,18):new T.Vector3(-16,-19,34));
       renderer.render(environment,cam);
     }finally{
+      finish?.(false);
       if(liner)liner.visible=false;
       if(roof){roof.visible=prior;roof.position.z=z;}
       if(dashes)dashes.visible=showRoute;

@@ -81,10 +81,45 @@ async function sample(target,phase){
   report.events.push({phase,seconds:s.elapsed_s,owner:s.owner,mast:s.cart.mast_m,carton:s.cart.cargo_center_xyz_m});
   return s;
 }
+// A view change must preserve the owner, physical coordinates and clock.
+// Verify the projected carton and the scene after the render, independently
+// of button labels. Nothing in the desk may leave the secondary lighting on.
+async function closeUp(name) {
+  const command=desk+"[data-magnify]",before=await state();
+  const projection=async()=>page.evaluate(async()=>{
+    await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+    const {T,world}=window.fleetVehicleCameraScene();
+    const view=document.querySelector("#rackRelay .relayFrame");
+    const lens=window.rackRelayCamera(view.clientWidth,view.clientHeight);
+    const job=window.factoryWorkcells.inspection().direct_delivery;
+    const p=new T.Vector3(...job.cart.cargo_center_xyz_m);
+    const distance=lens.position.distanceTo(p);
+    return {centre:p.project(lens).toArray(),distance,
+      stale:world.getObjectByName("Shipping F / receiving light")?.visible,
+      panels:world.getObjectByName("Outbound E / court cladding")?.geometry.attributes.position.count,
+      lamps:world.children.filter(o=>o.isLight).map(o=>[o.intensity,o.color.getHex(),...o.position.toArray()])};
+  });
+  const wide=await projection();
+  assert.equal(wide.stale,false);
+  assert.ok(wide.panels>=12);
+  await click(command);
+  assert.equal(await page.getAttribute(command,"aria-pressed"),"true");
+  const detail=await projection();
+  assert.equal(detail.stale,false);
+  assert.ok(detail.distance<wide.distance,name+" not closer");
+  assert.ok(detail.centre.every(n=>Number.isFinite(n)&&Math.abs(n)<1));
+  assert.deepEqual(detail.lamps,wide.lamps);
+  await capture(name);
+  await click(command);
+  assert.equal(await page.getAttribute(command,"aria-pressed"),"false");
+  assert.deepEqual(await projection(),wide);
+  assert.deepEqual(await state(),before);
+}
 async function overview(name){
   await click(desk+"[data-lens]");
   await page.waitForFunction(()=>document.querySelector("#rackRelay .relayRoadPath").hasAttribute("d"));
   assert.equal(await text(desk+"[data-lens]"),"Follow box");
+  assert.ok(await page.isHidden(desk+"[data-magnify]"));
   assert.deepEqual(await page.locator(desk+".relayPoint text").allTextContents(),[item.slice(2),"Handoff","West"]);
   assert.ok((await page.getAttribute(desk+".relayRoadPath","d")).length>500);
   await capture(name);
@@ -143,6 +178,7 @@ try {
   assert.ok(lifted.cart.mast_m>lifted.height_m&&lifted.cart.on_forks);
   assert.equal(await stock(),29);
   await capture("lift");
+  await closeUp("lift-detail");
   await click(desk+"[data-close]");
   assert.equal(await cameras(),original,"Lost the fleet camera controls");
   assert.ok(await page.isVisible("#trackRackRelay"));
@@ -155,6 +191,7 @@ try {
   assert.equal(loaded.owner,"PT1");
   assert.ok(await page.isDisabled(desk+"[data-start]"));
   await capture("handoff");
+  await closeUp("handoff-detail");
   const handoff=await sample(178,"check");
   assert.ok(handoff.clear&&handoff.seated&&!handoff.released);
   assert.equal(handoff.feeder.carrying_id,item);
@@ -162,13 +199,42 @@ try {
   assert.deepEqual(await state(),handoff,"A wait must never release the vehicle");
   await capture("release");
   await click(desk+"[data-start]");
+  // Check the actual moving lens relative to PT1, including both corners
+  // and the door lintel. Do not alter the clock or the registered truck pose.
+  const crossing=[];
+  for(let sec=180;sec<=206;sec++){
+    const s=await sample(sec,"transit");
+    assert.equal(s.feeder.carrying_id,item);
+    const pose=await page.evaluate(()=>{
+      const el=document.querySelector("#rackRelay .relayFrame");
+      const lens=window.rackRelayCamera(el.clientWidth,el.clientHeight);
+      const {T}=window.fleetVehicleCameraScene();
+      const job=window.factoryWorkcells.inspection().direct_delivery;
+      const cargo=new T.Vector3(...job.cart.cargo_center_xyz_m);
+      const f=job.feeder;
+      const offset=lens.position.clone().sub(new T.Vector3(f.x_m,f.y_m,.55));
+      return {q:lens.quaternion.toArray(),offset:offset.toArray(),projection:cargo.project(lens).toArray()};
+    });
+    assert.ok(pose.projection.every(x=>Number.isFinite(x)&&Math.abs(x)<1),"Lost the carton at "+sec);
+    const prev=crossing.at(-1);
+    if(prev){
+      const dot=prev.q.reduce((n,x,i)=>n+x*pose.q[i],0);
+      assert.ok(2*Math.acos(Math.min(1,Math.abs(dot)))<.55,"Abrupt angle change at "+sec);
+      assert.ok(Math.hypot(...pose.offset.map((x,i)=>x-prev.offset[i]))<1.8,"Abrupt camera cut at "+sec);
+    }
+    crossing.push({sec,...pose});
+    if([185,186,189,202].includes(sec))await capture("door-"+sec);
+  }
+  report.crossing=crossing;
   const carrier=await sample(222,"transit");
   assert.ok(carrier.released&&carrier.feeder.station_m>0);
   await capture("carrier");
+  await closeUp("carrier-detail");
   await overview("route");
   const landed=await sample(275,"setdown");
   assert.ok(landed.feeder.speed_m_s===0);
   await capture("west");
+  await closeUp("west-detail");
   const delivered=await sample(282,"delivered");
   assert.equal(delivered.owner,"West receiving");
   assert.equal(delivered.feeder.carrying_id,null);

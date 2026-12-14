@@ -15,7 +15,7 @@ const report = {schema:"loadwise-map-launch/1", source:"local HTTP",
   manifest_sha256:createHash("sha256").update(manifestBytes).digest("hex"), visits:[], rejected:[], single_byte:[]};
 await mkdir(out,{recursive:true});
 const members = ["fleet-orders-edits.bin","fleet-orders-extension.bin"];
-const drive = ["forklift-drive-edition.json","fleet-dispatch-hooks.json"];
+const drive = ["forklift-drive-edition.json","fleet-dispatch-hooks.json","forklift-presentation.bin"];
 const map = "Pallet-Fleet.html";
 
 // Keep each format readable so a decoder error cannot mask a missing hash check.
@@ -25,7 +25,7 @@ async function changeOneByte(file){
   assert.equal(sha(original),manifest.files["submission/"+file].sha256);
   const altered = Buffer.from(original);
   let offset;
-  if(members.includes(file)){
+  if(file.endsWith(".bin")){
     offset = 4; // gzip modification time, outside the compressed payload
     altered[offset] ^= 1;
     assert.deepEqual(gunzipSync(altered),gunzipSync(original));
@@ -140,4 +140,4 @@ await withBrowser(python,chrome,async ({cdp,evaluate,origin,info,exceptions,onEv
   assert.deepEqual(exceptions,[]);
 },["--stage",resolve(stage)],resolve("operator_ui/serve_camera_stage.py"));
 await writeFile(join(out,"receipt.json"),JSON.stringify(report,null,2)+"\n");
-console.log("PASS rejected invalid replacements and one-byte changes in the map and all four attachments");
+console.log(`PASS rejected invalid replacements and one-byte changes in the map and all ${members.length+drive.length} attachments`);

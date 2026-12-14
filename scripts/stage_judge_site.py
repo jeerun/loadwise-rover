@@ -472,13 +472,13 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
             raw=json.dumps(layout,separators=(",",":")).encode()
             files["submission/paired-camera-layout.json"]=raw
             delivery_viewer_bytes+=len(raw)
-            from operator_ui.forklift_drive_edition import EDITS, FLOOR_SCRIPT, FLOOR_STYLE, decoded_edits, register as register_forklift_drive
+            from operator_ui.forklift_drive_edition import EDITS, FLOOR_SCRIPT, FLOOR_STYLE, PRESENTATION, decoded_edits, register as register_forklift_drive
             from operator_ui.forklift_stop_attachments import stop_edits
             forklift_drive_hash, forklift_drive_bytes = register_forklift_drive(files, orders_app, orders_page, register_transport=register_shared_pages)
             # Count precisely the optional stop/resume edits present in the signed patch.
             # Each serialized pair adds one comma to the nonempty list of driving edits.
             packet = json.loads(files[EDITS])
-            registered = dict(decoded_edits(packet))
+            registered = dict(decoded_edits(packet, files[PRESENTATION]))
             # Keep the existing drive budget intact. Charge the new compressed
             # member separately and verify every lazy resource against its pin.
             relay_member = len(packet["relay_gzip"]) + len(',"relay_gzip":""')

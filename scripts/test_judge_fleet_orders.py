@@ -39,6 +39,23 @@ class RegisteredExtension(unittest.TestCase):
             with self.subTest(url=unsafe), self.assertRaises(ValueError):
                 dispatch_endpoint_meta({"endpoint": unsafe})
 
+    def test_separate_presentation_requires_pinned_transport_and_correct_order(self):
+        control = [["hold()", "brake()"]]
+        visual = [["lens", "camera"]]
+        relay = [["camera", "follow"]]
+        packed = canonical(json.dumps(visual).encode(), 9)
+        packet = dict(edits=control, presentation_sha256=hashlib.sha256(packed).hexdigest(),
+                      relay_gzip=base64.b64encode(canonical(json.dumps(relay).encode(), 9)).decode())
+        self.assertEqual(decoded_edits(packet, packed), control + visual + relay)
+        # Same decoded bytes, different timestamp. Verification must precede decompression.
+        other = packed[:4] + b"\x01" + packed[5:]
+        self.assertEqual(gzip.decompress(packed), gzip.decompress(other))
+        for payload in (None, packed[:-4], other):
+            with self.assertRaisesRegex(ValueError, "Drive presentation"):
+                decoded_edits(packet, payload)
+        with self.assertRaisesRegex(ValueError, "Drive presentation"):
+            decoded_edits(dict(packet, presentation_gzip=packet["relay_gzip"]), packed)
+
     def test_drive_presentation_preserves_edit_order_and_literals(self):
         control = [["hold()", "brake()"]]
         visual = [["lens", "lens $& →"], ["lens $& →", "camera"]]

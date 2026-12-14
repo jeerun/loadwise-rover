@@ -1,6 +1,7 @@
 // Observe the same fixed floor in a held forklift's actual mounted browser camera.
 // node operator_ui/check_fleet_floor_reflection.mjs PYTHON CHROME BEFORE_ROOT AFTER_ROOT [OUT]
 // node operator_ui/check_fleet_floor_reflection.mjs --check [OUT]
+// node operator_ui/check_fleet_floor_reflection.mjs PYTHON CHROME ROOT --repeat NEW_OUT
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {mkdir, readFile, writeFile} from "node:fs/promises";
@@ -59,7 +60,13 @@ function verify(receipt){
   assert.notEqual(a.drive_sha256,b.drive_sha256);
   assert.equal(a.browser,b.browser);assert.deepEqual(a.viewport,[1440,900]);assert.deepEqual(b.viewport,a.viewport);
   assert.deepEqual(b.held_eye_m,a.held_eye_m);assert.deepEqual(b.held_xy_m,a.held_xy_m);
-  for(const r of [a,b]){
+  for(const r of [a,b])verifySample(r);
+  assert.deepEqual(a.orders,b.orders);
+  assert.ok(a.measured.frames_reversing_one_percent>=2,"The baseline must reproduce multiple broad floor flashes");
+  assert.equal(b.measured.frames_reversing_one_percent,0,"Repeated flashes returned in the held front camera");
+}
+
+function verifySample(r) {
     for(const field of ["manifest_sha256","edition_sha256","drive_sha256"])assert.match(r[field],/^[0-9a-f]{64}$/);
     assert.deepEqual(r.orders.map(o=>o.slice(0,4)),[["forklift","shipping",99,"ADMIT"],["forklift-2","packing",65,"ADMIT"]]);
     assert.ok(r.orders.every(row=>row[4]==="RECORDED_QNX" && row[5]===r.orders[0][5]));
@@ -67,10 +74,6 @@ function verify(receipt){
     assert.equal(r.grid_points,points);assert.equal(r.pose_mismatches,0);assert.deepEqual(r.exceptions,[]);
     assert.ok(r.peer_displacement_m>3 && r.sim_seconds[0]>=14.99 && r.sim_seconds[0]<15.2 && r.sim_seconds.at(-1)>=19);
     assert.ok(r.sim_seconds.length>=50);assert.deepEqual(r.measured,measurements(r));
-  }
-  assert.deepEqual(a.orders,b.orders);
-  assert.ok(a.measured.frames_reversing_one_percent>=2,"The baseline must reproduce multiple broad floor flashes");
-  assert.equal(b.measured.frames_reversing_one_percent,0,"Repeated flashes returned in the held front camera");
 }
 
 async function acquire(root){
@@ -126,6 +129,15 @@ async function acquire(root){
 }
 if(python==="--check"){
   verify(JSON.parse(await readFile(file)));
+}else if(after==="--repeat"){
+  assert.ok(python&&chrome&&before&&output,"The repeat needs a new output file");
+  const run=await acquire(before);
+  assert.deepEqual(run.viewport,[1440,900]);
+  verifySample(run);
+  assert.equal(run.measured.frames_reversing_one_percent,0,"Repeated flashes returned in the held front camera");
+  await mkdir(dirname(output),{recursive:true});
+  await writeFile(output,JSON.stringify({schema:"loadwise-held-front-repeat/1",run},null,2)+"\n",{flag:"wx"});
+  console.log(run.measured);
 }else{
   assert.ok(python&&chrome&&before&&after,"Provide Python, Chrome and both staged roots");
   const receipt={schema:"loadwise-held-front-camera-reflection/1",before:await acquire(before),after:await acquire(after)};
