@@ -1,0 +1,88 @@
+{
+  "engine": "webkit",
+  "version": "26.5",
+  "width": 320,
+  "height": 640,
+  "touchEmulation": true,
+  "root": "http://127.0.0.1:58246/",
+  "errors": [],
+  "writes": [],
+  "controls": {
+    "tourStart": [
+      234,
+      51,
+      80,
+      44
+    ],
+    "dispatchShift": [
+      6,
+      98,
+      99,
+      44
+    ],
+    "dispatchPair": [
+      111,
+      98,
+      99,
+      44
+    ],
+    "deliveryRelay": [
+      215,
+      98,
+      99,
+      44
+    ],
+    "singleOrder": [
+      6,
+      147,
+      99,
+      44
+    ],
+    "deliveryFindBox": [
+      111,
+      147,
+      99,
+      44
+    ],
+    "dispatchOpen": [
+      215,
+      147,
+      99,
+      44
+    ]
+  },
+  "images": {
+    "320-map.jpg": "2ce3262957cdf198e285a76d0652be8e7ea7898e6a39108d94c8b1f641e18105",
+    "320-preview.jpg": "139c2d618eaf0ad69d133f8019c354eeeebec745beb8a3fa13d0c0c478f5164a",
+    "320-order.jpg": "141e6fa93952d0d5184e63af65864638085f26eda2136acc80796ad2040cd1e7",
+    "320-tracking.jpg": "c15ae8b8b6ac61b508b41ce9acb779ef7f2c77666e2674cfed336a9d3c52f302"
+  },
+  "manifest_sha256": "7291084e7f8406fcb0b2593eb110a00e10d5f34ce1e9b4d4c71d3c6b0f73dfb6",
+  "application_sha256": "c0a0bf5e6bfcd5c4b2ca35124efcf6a72061d0870fc8ba9405fff1b73d6c5223",
+  "map": [
+    7,
+    201,
+    306,
+    307
+  ],
+  "previewMap": [
+    7,
+    320,
+    306,
+    307
+  ],
+  "delivery": {
+    "vehicle": "forklift",
+    "run_id": "square-dispatch-4f26b7cb870805aa",
+    "decision": "ADMIT",
+    "mode": "RECORDED_QNX",
+    "to": "shipping",
+    "order": 1
+  },
+  "followMap": [
+    7,
+    166,
+    306,
+    307
+  ]
+}
