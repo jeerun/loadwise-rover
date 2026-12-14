@@ -293,13 +293,16 @@ try{
   await click("[data-angle]");await click("[data-angle]");
   await click("[data-trials]");
   await compare("direct-high",289);
+  await eq("[data-action]","Rear wheel lifted briefly");await eq("[data-limit]","Stopped upright");
   await eq("[data-observed]","2.306 mm");await capture("raised");
   assert.deepEqual([...files].sort(),["direct-high/poses.json.gz","direct-high/trace.csv"]);
   await click("[data-study=direct-low]");await compare("direct-low",289);
+  await eq("[data-action]","Lowered load");await eq("[data-limit]","Stopped upright");
   await capture("matched");
   await click("[data-study=compare]");await paired(289);
   assert.equal(files.size,4);
   await eq("[data-observed]","0.28 s after brake");
+  await eq("[data-action]","Brief wheel lift when raised");await eq("[data-limit]","Both upright");
   await capture("paired");
   const visible=await el("[data-watch]").evaluate(b=>{
     const r=b.getBoundingClientRect();
@@ -336,8 +339,10 @@ try{
   await el("[data-scrub]").press("ArrowRight");
   await compare("direct-high",290);
   await click("[data-study=native-high]");await compare("native-high",75);
+  await eq("[data-action]","Travel held · Lowering forks");await eq("[data-limit]","QNX 0.00 m/s");
   await eq("[data-speed]","0.65 m/s");await eq("[data-command]","0.00 m/s");await capture("hold");
   await click("[data-jump]");await compare("native-high",686);
+  await eq("[data-action]","Forks low · Travel allowed");await eq("[data-limit]","QNX 0.65 m/s");
   await eq("[data-command]","0.65 m/s");await eq("[data-third]","0.00 m/s");await capture("grant");
   await click("[data-play]");
   await page.waitForFunction(()=>parseFloat(document.querySelector("#reachPanel [data-t]").textContent)>14.8);

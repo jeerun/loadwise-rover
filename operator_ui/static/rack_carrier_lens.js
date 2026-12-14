@@ -124,6 +124,7 @@ window.installReachLens=function({dialog,scene,pause,getStock,getJob,refresh}){
           <button type="button" data-study="native-high">QNX</button>
         </div>
         <div data-observer>
+          <div class="benchCue" role="status"><strong data-action></strong><span data-limit></span></div>
           <div class="benchCaptionRow">
             <strong data-metric></strong>
             <select data-trace aria-label="Compare measurements">
@@ -334,6 +335,13 @@ window.installReachLens=function({dialog,scene,pause,getStock,getJob,refresh}){
       cell.classList.toggle("above",r.clearance[i]>historySet.threshold);
     });
     const speed=n=>(Math.abs(n)<.005?"0.00":n.toFixed(2))+" m/s";
+    // The native cue is the command at this cursor. The host summaries
+    // describe the end of their own runs, independent of the selected trace.
+    set($("action"),native?
+      (r.reason==="SET_TRAVEL_HEIGHT"?"Travel held · Lowering forks":
+        r.reason==="ADMIT"?"Forks low · Travel allowed":r.reason==="STOP"?"Stop requested":"Awaiting turn"):
+      view.second?"Brief wheel lift when raised":meta.count?"Rear wheel lifted briefly":"Lowered load");
+    set($("limit"),native?"QNX "+speed(r.approved):view.second?"Both upright":"Stopped upright");
     if(view.second){
       const other=view.second.values[i], dt=r.t-meta.stop, key=measure.value;
       if(view.tires)view.reactions?.(r,other);

@@ -203,11 +203,19 @@ for(const [file,change,reason] of [
 if(output==="--check"){
   const evidence="../results/web-sweep/reach-balance/";
   const read=async file=>JSON.parse(await readFile(new URL(evidence+file,import.meta.url)));
-  assert.deepEqual(report,await read("channels/analysis.json"));
-  const previous="9203fca84478d67f6c2e51acaffc9ffe3b6316af7639dca5c9d7b86403c01cdc";
-  assert.deepEqual({...report,bundle_sha256:previous},await read("paired/analysis.json"));
-  const original=await read("analysis.json");
-  assert.deepEqual({...report,bundle_sha256:original.bundle_sha256},original,"Control records or analytic results changed");
+  // The UI changed between releases. Match every recording, estimate and
+  // command against every edition and require each original display digest.
+  assert.deepEqual(report,await read("entry/analysis.json"));
+  const archived={
+    "":"c9018401dfccf22ee897230dd8d4705853d5cf082caaff00ebb7ce34ddc984f5",
+    "paired/":"9203fca84478d67f6c2e51acaffc9ffe3b6316af7639dca5c9d7b86403c01cdc",
+    "channels/":"877f96bdd3ff313efdecc77d28677b10a073f4b153754f2b2ef6c4106f54a456",
+    "axles/":"cc7f93d8493da039071e0aa8f85c82ea09e4f0002a0e18c0e473dfa2c9f31c98"
+  };
+  for(const [folder,digest] of Object.entries(archived)){
+    assert.deepEqual({...report,bundle_sha256:digest},await read(folder+"analysis.json"),
+      folder+"control records, analytic results or presentation changed");
+  }
   const test=await read("host-controller.json"),host=await read("host-replay.json");
   assert.equal(test.authority.mode,"HOST");
   assert.equal(test.authority.world_sha256,qnx.meta.world);
@@ -223,8 +231,8 @@ if(output==="--check"){
     assert.equal(native.samples,record.samples);
     assert.equal(native.largest_height_difference_m,0);
   }
-  await visit("paired",previous);
-  await visit("channels",config.bundle);
+  await visit("paired",archived["paired/"]);
+  await visit("channels",archived["channels/"]);
   async function visit(folder,bundle){
     const current=folder==="channels";
     const from=path=>read(folder+"/"+path);
