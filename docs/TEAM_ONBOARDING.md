@@ -31,6 +31,16 @@ The schematic shows connectivity. Selecting a segment in **Inspect aisles** loca
 
 This is a preliminary routing worksheet. It cannot certify a load or a maneuver. Validate turning envelopes, traffic, stopping, lift stability, floor conditions and operating procedures separately before any equipment use.
 
+### Test a shift with 295 trips
+
+A dispatcher can try a larger case without sharing site data. Download [Warehouse-24.json](../results/endurance-review/factory-square/aisle-capacity/Warehouse-24.json) with GitHub's **Download raw file** button. In the [planner](https://loadwiserover.com/submission/Aisle-Planner.html), choose **Open plan**. The same synthetic inputs are available as [Aisles.csv](../results/endurance-review/factory-square/aisle-capacity/Aisles.csv) and [Jobs.csv](../results/endurance-review/factory-square/aisle-capacity/Jobs.csv). They use quoted UTF-8 names, metres and a decimal point.
+
+1. Check the open shift. Of 295 trips, 244 have a route and 51 are already held.
+2. Below the jobs, open **Which closure would disrupt this shift most?** Test the first closure, **Usinage 01 – Usinage 02**. Another 24 trips lose their route. The planned distance falls because the calculation excludes those trips.
+3. Leave the first aisle closed. Test **Emballage 01 – Emballage 02**. The second closure holds another eight trips. Twenty trips have a longer route. Export the results or open the original JSON to start again.
+
+The [browser check](../results/endurance-review/factory-square/aisle-capacity/audit.json) uses all 48 locations, 96 aisles and 24 jobs. It checks each candidate closure, one at a time, against the current plan. An independent Python implementation recomputes the shortest paths in integer millimetres and checks the reports, the route taken, the holds, the closure ranking and the totals on screen. Only the sample uses these specific widths. The calculation cannot establish handling capacity or time savings.
+
 ### Rebuild and verify the planner
 
 `operator_ui/aisle_planner.py` extracts the C++ route and admission functions from `runtime/square_dispatch.cpp`. `operator_ui/static/aisles/planner.cpp.in` supplies bounded storage and checks the inputs. The browser executes the registered WebAssembly module with zero imports. Building the worksheet checks its digest and C++ source against `build.json`. The surveyed example reads `sim/factory_square.json`. The four QNX comparisons use the [saved presenter receipt](../results/endurance-v2/square-dispatch-live/receipt-a0b26f4.json) and appear only on matching inputs and outputs. The new planner cannot run QNX IPC, actuate a vehicle or change the survey.
@@ -42,8 +52,11 @@ python -B -m operator_ui.aisle_planner --out build/Aisle-Planner.html
 node operator_ui/check_aisle_kernel.mjs
 node operator_ui/check_aisle_planner.mjs build/Aisle-Planner.html chromium
 node operator_ui/check_aisle_planner.mjs build/Aisle-Planner.html webkit
+python -B -m operator_ui.check_aisle_capacity --page build/Aisle-Planner.html --out build/shift-check
 python -B -m operator_ui.check_square_live --check results/endurance-v2/square-dispatch-live/receipt-a0b26f4.json --negative
 ```
+
+Use a new folder for `--out`. Omitting `--page` generates just the two sample CSVs without any browser dependencies.
 
 A new output directory as the final browser argument saves screenshots and example exports. Chromium also prints the sample PDFs. Use a fresh directory for each run. To verify compiler reproducibility, supply `--zig path/to/zig` to the builder with Zig 0.14.1. Only a deliberate kernel revision uses `--zig path/to/zig --register`. Repeat the checks after any such change. The Node gate audits the 186 recorded square requests and four presenter replies and independently solves generated graphs. These are host checks and do not contact a guest.
 

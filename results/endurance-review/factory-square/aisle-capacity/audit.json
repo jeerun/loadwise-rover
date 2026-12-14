@@ -1,0 +1,101 @@
+{
+  "scope": "Synthetic survey, browser calculation only",
+  "page": "520b56403d946b92d1cf63c4b4d64f11cfaf15ae653a18375edaebd30f26f7bb",
+  "files": {
+    "Aisles.csv": "174b4e79a030bb5abf217955ba5d9d90978531e924b2a7d461c7ae0625b996e1",
+    "Jobs.csv": "1af146d973b74edd501442a06439dcf1feac43407aad9da18986bf5f3e62450b"
+  },
+  "sample_plan": "db8c78b52c3fda0bf491cf87b83699bcff9b3bf7bbf5d4e646b882528b89e046",
+  "browsers": {
+    "chromium": {
+      "browser": "158.0.8127.108",
+      "rows": [
+        {
+          "step": 0,
+          "feasible": "244 / 295",
+          "held": "51",
+          "planned": "9,237.60 m"
+        },
+        {
+          "step": 1,
+          "feasible": "220 / 295",
+          "held": "75",
+          "planned": "7,749.60 m"
+        },
+        {
+          "step": 2,
+          "feasible": "212 / 295",
+          "held": "83",
+          "planned": "7,527.20 m"
+        }
+      ],
+      "issues": [],
+      "requests": []
+    },
+    "webkit": {
+      "browser": "26.5",
+      "rows": [
+        {
+          "step": 0,
+          "feasible": "244 / 295",
+          "held": "51",
+          "planned": "9,237.60 m"
+        },
+        {
+          "step": 1,
+          "feasible": "220 / 295",
+          "held": "75",
+          "planned": "7,749.60 m"
+        },
+        {
+          "step": 2,
+          "feasible": "212 / 295",
+          "held": "83",
+          "planned": "7,527.20 m"
+        }
+      ],
+      "issues": [],
+      "requests": []
+    }
+  },
+  "scenarios": [
+    {
+      "closed": [],
+      "routable": 244,
+      "held": 51,
+      "metres": "9237.6",
+      "checks": 2328,
+      "hashes": {
+        "report": "808280d6ac6d35f327b4df5258620db70464e0a54c6b4ce99220bdfe4070a3fe",
+        "closure": "b02d5b12ee5b30adab66f6be11dd3004c4e32772048c8a26558243cdcad1cc66"
+      }
+    },
+    {
+      "closed": [
+        "L29"
+      ],
+      "routable": 220,
+      "held": 75,
+      "metres": "7749.6",
+      "checks": 2304,
+      "hashes": {
+        "report": "1b44a2c59f87fda6c4fa4fbb8a84f1b5893c435b61166bc45f63b77bb3d0d26a",
+        "closure": "c4ca86e20578e31ad42a6296aac9023bf5787dc2b29b8b2535b9e7dbf2b2341f"
+      }
+    },
+    {
+      "closed": [
+        "L29",
+        "L22"
+      ],
+      "routable": 212,
+      "held": 83,
+      "metres": "7527.2",
+      "checks": 2280,
+      "hashes": {
+        "report": "702078c7c98b995c7e2b3545162df7b4abee07814d4b578d3955cef84b1ce2d2",
+        "closure": "71f6cb501af0b41c9f053652b63ffbf6c065ad9cdb681adf7bd2b80cedf0b33b"
+      }
+    }
+  ]
+}
