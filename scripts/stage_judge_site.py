@@ -899,7 +899,8 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out",type=Path,default=DIST)
-    parser.add_argument("--check",action="store_true")
+    parser.add_argument("--check",action="store_true",
+                        help="Compare staged files and, for a full release, both recorded browser manifests")
     parser.add_argument("--preview-optics",type=Path)
     parser.add_argument("--preview-gallery",type=Path)
     parser.add_argument("--register-shared-pages",action="store_true",
@@ -909,3 +910,8 @@ if __name__=="__main__":
     if opts.register_shared_pages and (opts.check or opts.preview_optics or opts.preview_gallery):
         parser.error("Register shared pages from a full stage build")
     stage(opts.out,opts.check,opts.preview_optics,opts.preview_gallery,register_shared_pages=opts.register_shared_pages)
+    if opts.check and not (opts.preview_optics or opts.preview_gallery):
+        from scripts.check_public_release import check_gallery_stage
+
+        check_gallery_stage((opts.out / "manifest.json").read_bytes())
+        print("PASS both gallery receipts and their manifest copies match this stage")

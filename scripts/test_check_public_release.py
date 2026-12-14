@@ -83,6 +83,21 @@ class ReleaseRecord(unittest.TestCase):
             self.write(receipt, {"staged_manifest_sha256": sha(manifest)})
             (self.root / kept).write_bytes(manifest)
 
+    def test_prepublication_check_binds_both_browser_receipts_and_copies(self):
+        cpr.check_gallery_stage(self.manifest)
+        with self.assertRaisesRegex(SystemExit, "did not observe"):
+            cpr.check_gallery_stage(self.manifest + b"\n")
+        for receipt, kept in zip(cpr.GALLERY_RECEIPTS, cpr.MANIFEST_COPIES, strict=True):
+            with self.subTest(receipt=receipt):
+                self.write(receipt, {"staged_manifest_sha256": "0" * 64})
+                with self.assertRaisesRegex(SystemExit, "did not observe"):
+                    cpr.check_gallery_stage(self.manifest)
+                self.stage(self.manifest)
+                (self.root / kept).write_bytes(self.manifest + b"\n")
+                with self.assertRaisesRegex(SystemExit, "differs from stage"):
+                    cpr.check_gallery_stage(self.manifest)
+                self.stage(self.manifest)
+
     def record(self, *releases):
         return {"schema": cpr.SCHEMA, "releases": list(releases)}
 
