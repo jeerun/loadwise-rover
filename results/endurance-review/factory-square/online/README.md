@@ -102,6 +102,21 @@ the deployed commit checked out, `SITE=https://<owner>.github.io/loadwise-rover/
    `python -m scripts.check_public_release --require-current`, which passes once the newest release serves
    this checkout.
 
+## Where the weight sits
+
+[Pages](https://github.com/jeerun/loadwise-rover/actions/runs/49213418080) published the truck profile and wheel displays from
+[`b0e79acb1d26`](https://github.com/jeerun/loadwise-rover/commit/b0e79acb1d260db6cc90ccab4e8f700da4d40227).
+The [Pages download](releases/pages-2026-12-14-wheel-reactions/pages-verification.json)
+and [custom domain](../../../web-sweep/reach-balance/published/domain.json) both matched all 403 staged
+assets. The files and manifest (`b86c7a3a0f93`) total 299,285,898 bytes.
+[Five operator visits](releases/pages-2026-12-14-wheel-reactions/) cover first dispatch,
+two orders, practice visibility, QNX coverage and rack selection.
+
+[Inspect the loaded truck](https://loadwiserover.com/?relay=F-N2-L3-B5&view=qnx) and choose **Side view**
+or **First grant**. [Both public hosts](../../../web-sweep/reach-balance/published/) displayed the
+registered QNX replies, wheel loads and axle distances. The [paired tire view](https://loadwiserover.com/?relay=F-N2-L3-B5&view=compare&detail=tires)
+uses two independent host stops. Recheck these visits with `python -m unittest scripts.test_reach_hosted`.
+
 ## Follow the pallet during the stop
 
 [Pages](https://github.com/jeerun/loadwise-rover/actions/runs/49179177190) deployed
