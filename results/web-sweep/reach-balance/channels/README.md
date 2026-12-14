@@ -17,6 +17,15 @@ Select a measurement above the graph. The cursor keeps its time and playback pau
 
 Each row compares one instant. The larger wheel gap and the larger pallet shift occurred on different trucks. Display values are rounded. A negative tire clearance indicates simulated contact penetration. Each shift is the distance from the start of the request in the horizontal plane of the moving support. It measures displacement, not accumulated sliding distance. The chart window excludes later movement. The native [QNX hold and first permission](https://loadwiserover.com/?relay=F-N2-L3-B5&view=qnx) are in a separate run.
 
+## Verify the public comparison
+
+Run `python -m scripts.check_reach_pair_release` for both sets of visits. The
+[desktop](release/desktop/lens.json) and [phone layout](release/phone/lens.json)
+records include the comparison cursor and values. The [public site](release/running.json)
+and [backup](release/pages-clock.json) also ran the complete handoff at normal speed.
+The number of browser callbacks depends on the display and timing of that visit.
+Use the [fixed samples](release/desktop/route.json) for a frame-by-frame comparison.
+
 ## Reproduce
 
 Follow the [inspector checks](../../../../docs/TEAM_ONBOARDING.md#verify-reach-truck-balance). Run `node operator_ui/check_reach_balance.mjs python --check` to compare the [derived results](analysis.json) with this set of browser visits and the [previous set](../paired/). The sources are the [raised](../../../endurance-v2/shipping-loaded-turn/direct-high/) and [lowered](../../../endurance-v2/shipping-loaded-turn/direct-low/) trials. Each uses its own recorded poses and link order.

@@ -1,5 +1,27 @@
 # Assets, attribution and access
 
+## Factory Relay
+
+The current judging candidate is **LoadWise-Factory-Relay.mp4** in the owner's separate
+`Judge/` directory. The [edit record](../results/web-sweep/reach-balance/relay/)
+identifies the 1080p MP4, [captions](../results/web-sweep/reach-balance/relay/LoadWise-Factory-Relay.srt)
+and [source shots](../results/web-sweep/reach-balance/relay/spans.json). It keeps the dispatch,
+multi-robot and process-loss scenes from [One Map](../results/web-sweep/one-map/).
+The replacement sequence uses project renders of a rack handoff, a comparison of two host
+braking trials and the lowering command in a separate QNX run.
+
+The inserted English [voice record](../results/web-sweep/reach-balance/relay/voice.json) names
+Kokoro-82M v1.0, af_heart and the model source. The model stays outside the checkout.
+The team generated the instrumental track in code. The [camera build](../results/web-sweep/reach-balance/delivery/)
+uses the existing Isaac installation. The wheel camera and print detail checks inspect optical
+outputs. Neither adds sensor readings to the physics logs.
+
+The [kit verifier](TEAM_ONBOARDING.md#verify-factory-relay) checks an external upload
+against its receipt and English captions. The public archive retains earlier study clips.
+Keep the final upload separate from the archive, GPU caches and raw voice assets.
+
+## Vehicle materials and earlier studies
+
 The interactive carrier uses team-authored pressed-metal lift covers, bearing caps, mudguards, hub fasteners, lamp lenses and an equipment plate. Three procedural material tiles supply enamel, brushed metal and rubber finishes. Each wheel face follows its wheel link and each guard follows its steering carrier. The four lift members and tray take their transforms from the recorded Shipping F arrangement. The practice camera adds short-range contact shading on the floor. These optical details carry no new payload or collision rating. [Carrier finish](../operator_ui/static/square_carrier_finish.js) · [Shipping aisle scene](../operator_ui/static/square_aisle_finish.js) · [Matched camera results](../results/endurance-review/factory-square/aisle/camera.json)
 
 The square overview uses a team-authored floor survey and editable Three.js geometry. Two translated northern workcells and the southern E/F banks retain the metre scale of the source assets. The equipment register ties the forklift, Scout, arm, service carrier and other fixtures to the appropriate studies. The 4K images combine the surveyed fixtures, parked equipment and sampled poses from the recorded workcells. The native route study has its own guest session. [Equipment register](../sim/square_equipment.json) · [Square scene builder](../operator_ui/static/square_factory_optics.js) · [Camera and render facts](../results/endurance-review/factory-square/isaac/camera.json)
@@ -54,9 +76,9 @@ The [blind-corner field test](../submission/Blind-Corner-Field-Test.mp4) combine
 
 The [18-second aisle-crossing clip](../submission/Aisle-Crossing.mp4) uses the project's measured cart, pallet and fork transforms and English Windows speech narration. The physics fixture and cart visuals are team-authored. Each scene links to its native run, pose hash and simulation interval in the [media receipt](../submission/Aisle-Crossing.json). [Offline replay and screenshot verification](../results/crossing/browser.json)
 
-**Submission film.** The integration role maintains the project-produced English H.264/AAC film, its checksum receipt and the animated preview in this repository (public since December 2). The 3D images project measured Gazebo link transforms onto the verified SDF geometry. The QNX guest supplies the motion commands and the terminal output. Microsoft Zira Desktop supplies narration. The earlier 164 s cut decoded through all 3,936 video frames. The 173 s cut adds three takeover trials and the timestep sensitivity finding. The interactive HTML and gallery use the same measured link transforms. Its standalone asset opens without an SDK or internet connection. [Offline browser check](../results/takeover/offline-browser.json) The four STEP assemblies and playfield are project assets. [Film](../submission/LoadWise-Rover.mp4) · [Media receipt](../submission/LoadWise-Rover.json) · [Motion data](../results/robot_motion/README.md) · [CAD provenance](../cad/README.md)
+**Earlier rover film.** The integration role maintains the project-produced English H.264/AAC film, its checksum receipt and the animated preview in this repository (public since December 2). The 3D images project measured Gazebo link transforms onto the verified SDF geometry. The QNX guest supplies the motion commands and the terminal output. Microsoft Zira Desktop supplies narration. The earlier 164 s cut decoded through all 3,936 video frames. The 173 s cut adds three takeover trials and the timestep sensitivity finding. The interactive HTML and gallery use the same measured link transforms. Its standalone asset opens without an SDK or internet connection. [Offline browser check](../results/takeover/offline-browser.json) The four STEP assemblies and playfield are project assets. [Film](../submission/LoadWise-Rover.mp4) · [Media receipt](../submission/LoadWise-Rover.json) · [Motion data](../results/robot_motion/README.md) · [CAD provenance](../cad/README.md)
 
-The host baseline builds from the repository. The physics demonstrations use generated primitive geometry and the separately installed dependency environment. All required model parameters, small SDF worlds, source and compact measurements travel with the checkout. The compact judging films and playable demos are in Git.
+The host baseline builds from the repository. The physics demonstrations use generated primitive geometry and the separately installed dependency environment. All required model parameters, small SDF worlds, source and compact measurements travel with the checkout. The playable demos and compact study films are in Git.
 
 | Material | Origin and rights | Reproduction or access |
 |---|---|---|

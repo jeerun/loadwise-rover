@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Rack to West · LoadWise Rover</title>
+<style>@STYLES@</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><path d="M7 1h27l-7 20H0z" fill="currentColor"/><path d="M9 16l4-10m0 10 4-10m0 10 4-10" fill="none" stroke="#141c20" stroke-width="2.5"/></svg>LoadWise<span>Rover</span></div>
+ <nav aria-label="Other views">
+  <a href="Open-Lift-Review.html">Lift balance</a>
+  <a class="extra" href="LoadWise-Wheel-Loads.html">Wheel loads</a>
+  <a class="portal" target="_blank" rel="noopener noreferrer" href="https://loadwiserover.com/?relay=@ORDER@">Factory map ↗</a>
+ </nav>
+</header>
+<main>
+ <div class="brief">
+  <div><div class="eyebrow">SHIPPING F <i></i> WEST RECEIVING</div><h1>One carton, two robots</h1></div>
+  <div class="cargo"><strong id="item"></strong><span id="stock"></span></div>
+ </div>
+ <div class="layout">
+  <section id="player" aria-label="Optical delivery replay">
+   <div class="optics">
+    <video id="film" playsinline preload="auto" disablepictureinpicture>Requires an H.264 player.</video>
+    <div class="tag">Browser simulation <span>·</span> Isaac RTX</div>
+    <button id="zoom" title="Expand" aria-label="Expand viewer" aria-pressed="false">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3H3v4M13 3h4v4M17 13v4h-4M3 13v4h4"/></svg>
+    </button>
+    <button id="over" aria-label="Play delivery" hidden><span id="bigIcon">▶</span><span id="bigLabel">Start delivery</span></button>
+    <div id="release" hidden>
+     <div><b>PT1 waiting</b><p>The load is seated. The forks are clear.</p></div>
+     <button id="tolerance" aria-haspopup="dialog">Check fit</button>
+     <button id="letGo">Release PT1 →</button>
+    </div>
+    <div id="fault" role="alert" hidden></div>
+    <div id="sub" hidden></div>
+   </div>
+   <div id="deck">
+    <div class="clock"><b id="current"></b><span>Sim time <output id="clock" aria-live="off"></output></span></div>
+    <div class="scrub"><input id="bar" type="range" min="0" step="1" value="0" aria-label="Simulation time"><div id="marks"></div></div>
+    <div id="controls">
+     <button id="play" class="primary" disabled>Play</button>
+     <button id="prev" aria-label="Previous frame" title="Previous frame (comma)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4v12M16 4l-9 6 9 6Z"/></svg></button>
+     <button id="next" aria-label="Next frame" title="Next frame (period)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 4v12M4 4l9 6-9 6Z"/></svg></button>
+     <div class="spacer"></div>
+     <button id="sound" aria-label="Narration and score" aria-pressed="true" title="Toggle sound">
+      <svg viewBox="0 0 22 20" aria-hidden="true"><path d="M2 7h4l5-4v14l-5-4H2Z"/><path id="waves" d="M14 6q4 4 0 8M17 3q7 7 0 14"/><path id="silent" d="m14 7 6 6m0-6-6 6"/></svg>
+     </button>
+     <button id="cc" title="English captions" aria-label="English captions" aria-pressed="false">CC</button>
+     <select id="rate" aria-label="Playback speed relative to simulation"><option value="1">4×</option><option value=".5">2×</option><option value=".25">1×</option></select>
+     <select id="quality" aria-label="Picture quality"><option value="0">1080p</option><option value="1">4K</option></select>
+    </div>
+   </div>
+  </section>
+  <aside aria-label="Vehicle and load">
+   <section class="navigator">
+    <div class="row"><h2 id="zone">Shipping F</h2><button id="fit" aria-pressed="false">Pin route</button></div>
+    <svg id="map" viewBox="0 0 355 177" role="img" aria-label="Surveyed route with the reach truck, carrier and carton"></svg>
+    <div class="legend"><span><em></em>F-RT</span><span><em></em>PT1</span><span><em></em>Carton</span></div>
+   </section>
+   <section class="details">
+    <div class="row"><h2 id="custody"></h2><b id="mass"></b></div>
+    <div id="weights" aria-label="Load composition"></div>
+    <p id="purpose"></p>
+    <div class="evidence"><button id="seeSupport" aria-haspopup="dialog">Check balance</button>
+     <a id="testLink" href="Open-Lift-Review.html">Brake tests ↗</a></div>
+    <div class="row measure"><span id="metric"></span><output id="value" aria-live="off"></output></div>
+    <svg id="graph" viewBox="0 0 340 74" role="img" aria-label="Motion profile"></svg>
+    <div class="ticks"><span id="from"></span><span id="to"></span></div>
+   </section>
+  </aside>
+ </div>
+ <nav id="chapters" aria-label="Inspect a moment"></nav>
+ <p id="status" role="status"></p>
+ <details>
+  <summary>What is recorded here?</summary>
+  <p>This optical replay follows one browser order. Both vehicles and the carton use the exported map coordinates. Each displayed frame is sampled at up to four times the active clock. The release button continues this replay only. Use the factory map to run a new job.</p>
+  <p>“On PT1” means the model has transferred support. The truck can still be inside the pallet. Each chapter opens at the first available picture on or after the logged event. The release hold adds no simulated time.</p>
+  <p>Fork stroke is the carriage displacement along the fixed rails. Center-of-mass heights are estimates for this truck and centered pallet on level ground. They cannot certify stability or predict a tire lifting during a turn.</p>
+  <p>There is no live vehicle, QNX guest or contact solver in this sequence. Use <a href="Open-Lift-Review.html">Lift balance</a> for the separate recorded QNX decision and wheel-clearance tests. The English voice and sound effects are added in editing. The PT1 model does not animate wheel spin.</p>
+  <p>Use Space for play or pause, comma and period to inspect one frame at a time, and Escape to leave the expanded view. Keep both movies beside this file.</p>
+ </details>
+</main>
+<dialog id="alignment" aria-labelledby="checkTitle">
+ <div class="row alignIntro">
+  <div><div class="eyebrow">PT1 held · Geometry only</div><h2 id="checkTitle">Does the pallet fit?</h2></div>
+  <button id="closeFit" aria-label="Close fit check" autofocus>×</button>
+ </div>
+ <div class="alignGrid">
+  <div class="drawings">
+   <svg id="tabletop" role="img" aria-label="Pallet footprint on PT1 from above">
+    <defs>
+     <pattern id="deckGrid" width="50" height="50" patternUnits="userSpaceOnUse">
+      <rect width="50" height="50" fill="#243c49"/><path d="M0 50V0h50" stroke="#4e6b7a" fill="none" stroke-width="1.4"/>
+     </pattern>
+     <pattern id="runner" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <rect width="12" height="12" fill="#855430"/><rect width="4" height="12" fill="#926039"/>
+     </pattern>
+    </defs>
+    <g id="traySketch"><rect id="plinth"/><g id="boards"></g></g>
+    <g class="sketchLabels">
+     <text x="-469" y="-9">PT1</text><text id="baseMass" x="-469" y="53"></text>
+     <g id="rackLabel">
+      <rect x="-237" y="-100" width="474" height="200" rx="9" fill="#241b11"/>
+      <text x="0" y="-15" id="unitLabel"></text>
+      <text x="0" y="58" id="unitMass"></text>
+     </g>
+    </g>
+    <rect id="crop"/><circle id="corner"/>
+   </svg>
+   <div class="row"><span>Nearest corner</span><span>8× detail</span></div>
+   <svg id="cornerDetail" role="img" aria-label="Detail of nearest pallet corner relative to the end of the carrier base">
+    <use href="#traySketch"/><path id="limit"/><path id="measure"/><circle id="point"/>
+    <g id="detailLabel"><text x="0" y="0">Base edge</text><path d="M0 3V10.5"/></g>
+   </svg>
+  </div>
+  <div class="adjust">
+   <div class="readout"><span id="testCase"></span><output id="clearance" for="shift skew"></output></div>
+   <div class="cases" role="group" aria-label="Test alignments">
+    <button data-placement="0,0">Centered</button>
+    <button data-placement="8,0">Shift 8 mm</button>
+    <button data-placement="0,1">Turn 1°</button>
+   </div>
+   <label for="shift">Lengthwise shift <output id="offsetValue" for="shift"></output></label>
+   <input id="shift" type="range" min="-12" max="12" value="0" step="1">
+   <label for="skew">Rotation <output id="rotationValue" for="skew"></output></label>
+   <input id="skew" type="range" min="-2" max="2" value="0" step=".1">
+   <p id="footprint"></p>
+  </div>
+ </div>
+ <div class="alignExit">
+  <p>Offsets apply only to this drawing. The replay stays centered. This check cannot predict sliding or tipping.</p>
+  <button id="returnFit">Back to PT1</button>
+ </div>
+</dialog>
+<dialog id="support" aria-labelledby="balanceTitle">
+ <div class="row alignIntro">
+  <div><div class="eyebrow">F-RT <i></i> Static estimate</div><h2 id="balanceTitle">What keeps it upright?</h2></div>
+  <button id="closeSupport" aria-label="Close balance view" autofocus>×</button>
+ </div>
+ <div id="stages" role="group" aria-label="Compare load positions">
+  <button>Top shelf</button><button>Travel low</button><button>Over PT1</button><button>On PT1</button>
+ </div>
+ <div class="supportBody">
+  <svg id="truckProfile" viewBox="0 0 416 502" role="img" aria-label="Side view of the fixed rails and the center of gravity"></svg>
+  <section>
+   <div class="row"><h3 id="balanceLabel"></h3><span id="poseTime"></span></div>
+   <p id="balanceNote"></p>
+   <div class="axleRead" aria-live="polite" aria-atomic="true">
+    <span>Center of gravity</span>
+    <strong id="distance"></strong>
+    <span id="relative"></span>
+   </div>
+   <div class="switchRow">
+    <label for="withBallast"><input type="checkbox" role="switch" id="withBallast" checked>
+     <span id="rearMass"></span></label>
+    <span id="assembly"></span>
+   </div>
+   <p id="meaning"></p>
+   <button id="goToFrame">See this moment</button>
+  </section>
+ </div>
+ <p class="limit">Level ground. The model transfers support in one step. Wheel lift in motion requires a separate test. <a href="Open-Lift-Review.html">Compare recorded stops ↗</a></p>
+</dialog>
+<script id="data" type="application/json">@JOURNAL@</script>
+<script>@PLAYER@</script>
+</body>
+</html>

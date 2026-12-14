@@ -2,11 +2,15 @@
 
 LoadWise puts five vehicles, the rack, the conveyor, the freight line and the shipping door on one map. The five-robot shift uses route decisions recorded on QNX 8.0. The browser schedules jobs and animates movement. The separate rack-to-carrier relay runs entirely in the browser. Physical results come from the named Gazebo/DART or host-model trials. [Open the control room offline](../submission/Fleet-Orders.html) · [Open the QNX proof](../submission/QNX-Coverage.html) · [Replay the registered QNX shift](../submission/Factory-Control.html#incident)
 
-**[Why lower before a turn?](https://loadwiserover.com/?relay=F-N2-L3-B5&view=compare)** Select **Rear tires** and press **▶ 0.1×**. The raised load produced a brief gap under the rear left tire. Both host-controlled tests stopped upright. Now choose **QNX** and then **First grant** to compare the native controller's reply before and after lowering in a third recording.
+**[Why lower before a turn?](https://loadwiserover.com/?relay=F-N2-L3-B5&view=compare&detail=tires)** Press **▶ 0.1×** and watch the left tire on each truck. A dash in the force diagram means there was no reading at this instant. The raised load produced a brief gap under the rear left tire. Both host-controlled tests stopped upright. Now choose **QNX**. Open **Center of mass** on a small screen. The orange diamond represents the truck and load together. Choose **First grant** and check the [523 mm drop](../results/web-sweep/reach-balance/footprint/) before QNX allowed travel in this third recording.
+
+**[Did the pallet stay still?](https://loadwiserover.com/?relay=F-N2-L3-B5&view=compare&metric=pallet)** The lowered trial had less rear-wheel lift but more pallet motion. Inspect both runs at 5.56 s, then see the [four tire readings at 5.78 s](../results/web-sweep/reach-balance/tire/desktop/footprint.jpg). A dash means no measurement was retained. Both trucks carry a 12 kg carton on a 4 kg pallet.
+
+**[Did it stop upright?](../results/web-sweep/reach-balance/tire/desktop/rest.jpg)** The four rows show when each wheel had a recorded force. The orange line follows the largest gap. All four had positive readings at every 20 ms sample of the final second in [nine runs](../results/web-sweep/reach-balance/tire/#did-the-truck-settle). These tests used a level pad.
 
 ## Dispatch five robots
 
-In **One map. Five robots.** (2:50), pause at 00:26 to see an operator stop one forklift. At 02:08 a separate experiment interrupts the traffic manager. Look for the difference between a camera control in the browser and the host braking on lost authority. [Film captions](../results/web-sweep/one-map/LoadWise-One-Map.srt) · [Closing QR](../results/web-sweep/one-map/TryIt.jpg)
+In [Factory Relay](../results/web-sweep/reach-balance/relay/) (2:58), pause at 00:26 to see an operator stop one forklift. At 01:18 compare braking with the load up and down. See the native hold at 01:23. At 01:29 the reach truck passes the same carton to a carrier on the map. At 02:16 a QNX traffic manager exits in a separate experiment. The host brakes when the grant expires. [English captions](../results/web-sweep/reach-balance/relay/LoadWise-Factory-Relay.srt) · [Closing QR](../results/web-sweep/one-map/TryIt.jpg)
 
 [Five destinations on desktop](../results/web-sweep/one-map/desktop-shift-preview.jpg) · [Phone view](../results/web-sweep/one-map/phone-shift-preview.jpg) · [Get the map QR](../results/web-sweep/one-map/LoadWise-Rover.png)
 

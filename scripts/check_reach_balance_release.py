@@ -134,12 +134,13 @@ def check_browser(root, manifest, analysis, traces):
     return poses
 
 
-def check_running(root, manifest):
-    report = read(root / "running.json")
+def check_running(root, manifest, *, host=SITE):
+    require(host in (SITE, PAGES), "Unknown delivery site")
+    report = read(root / ("running.json" if host == SITE else "pages-clock.json"))
     ticket = read(root / "desktop/receipt.json")
     motion = report["motion"]
     require(report["manifest"] == manifest and report["pass"] and not report["errors"] and
-            report["rate"] == 1 and report["url"] == SITE + "?relay=" + UNIT and
+            report["rate"] == 1 and report["url"] == host + "?relay=" + UNIT and
             report["receipt_sha256"] == sha(root / "desktop/receipt.json") and
             motion["max_pre_release_station_m"] == 0 and
             motion["max_loaded_turn_m"] == ticket["travel_mast_m"] and

@@ -307,6 +307,7 @@ try{
   });
   assert.ok(visible,"Slow replay must be within the viewport");
   await click("[data-tires]");await paired(289,true);
+  await page.waitForSelector('#rackRelay .tireSupport[data-seq="289"]');
   await capture("tires");
   await click("[data-slow]");await paired(275,true);
   await eq("[data-observed]","Brake request");

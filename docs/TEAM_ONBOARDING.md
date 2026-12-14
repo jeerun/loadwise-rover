@@ -104,7 +104,7 @@ For F-N2-L3-B5, trial `matrix-pick-6b9d0d6f8e5bd174` held a 2.825 m mast target 
 
 ### Compare the six measured stops
 
-The paired replay is an optional local companion. The [public map](https://loadwiserover.com/?relay=F-N2-L3-B5&view=brake) keeps its existing lightweight, one-truck inspection. The companion shows the original 13-body poses and exact tire forces side by side. It uses the same detailed truck from the pallet-rack inspection. **Source shapes** displays each link's archived collisions. The test room and lights give visual context only.
+The [public map](https://loadwiserover.com/?relay=F-N2-L3-B5&view=compare) compares two host stops and offers a separate native hold. The optional local companion covers six runs. It shows all 13 bodies and same-tick tire forces side by side. **Source shapes** displays each link's archived collisions. The test room and lights give visual context only.
 
 Run from the repository root with a fresh cache and output folders.
 
@@ -124,9 +124,37 @@ The two vehicles have independent clocks. Each plotted range runs from its own f
 
 Each [desktop](../results/web-sweep/reach-balance/stop/desktop.json), [phone](../results/web-sweep/reach-balance/stop/phone.json), [narrow](../results/web-sweep/reach-balance/stop/narrow.json) and [tablet](../results/web-sweep/reach-balance/stop/tablet.json) check compares 2,267 source poses and 61 pairs of rendered observations. The WebKit visits used desktop emulation. The browser check also corrupts one compressed payload in memory and expects a refusal. [Walkthrough](DEMO.md#compare-two-stops-together)
 
+### Inspect the support and the handoff
+
+Use the [wheel camera](../results/web-sweep/reach-balance/tire/) for two matched high-resolution views, all four vertical tire readings and the nine-run cargo check. The two trucks share a trial clock in this comparison. The second [delivery viewer](../results/web-sweep/reach-balance/delivery/) uses its own browser order clock, a 2,107-frame kinematic track and an operator release. Keep the full movies and per-frame images outside Git. The linked instructions cover the source exports, Kit cameras, English speech and offline pages.
+
+```powershell
+python -m scripts.check_reach_cargo
+python -m scripts.draw_reach_cargo
+python -m scripts.check_reach_rest
+python -m scripts.check_reach_moment
+python -m scripts.draw_reach_moment
+python -m scripts.check_reach_tire
+python -m scripts.check_tire_review
+python -m scripts.check_four_wheels
+python -m scripts.check_delivery_lighting
+python -m scripts.check_delivery_label
+python -m scripts.check_delivery_review
+python -m unittest scripts.test_check_reach_cargo scripts.test_check_reach_rest scripts.test_check_reach_moment scripts.test_check_reach_tire scripts.test_check_tire_review scripts.test_check_four_wheels
+python -m unittest scripts.test_check_delivery_review scripts.test_reach_delivery scripts.test_pallet_fit scripts.test_reach_support
+```
+
+The checks read archived poses, solver packets and original camera receipts. The [static check](../results/web-sweep/reach-balance/tire/#a-stationary-check-before-the-turn) compares the moments of the 13 masses with the rear reactions at 279 original calibration times. The contact model and native decision log remain the registered versions. [Handoff source and limitations](../results/web-sweep/reach-balance/delivery/#reproduce)
+
 ### Verify the published balance views
 
+Open [Rear tires](https://loadwiserover.com/?relay=F-N2-L3-B5&view=compare&detail=tires) to load a 50,357-byte module on demand. The two force diagrams use the exact pose tick. To reconstruct every label, dot and missing value from the archive, run `python -m scripts.check_reach_wheels` and `python -m unittest scripts.test_check_reach_wheels`. The [wheel receipts](../results/web-sweep/reach-balance/axles/) include rotation, restore and interrupted-download checks. Keep the tab on the host pair when reading these reactions. The QNX tab follows a different run.
+
+In the [QNX view](https://loadwiserover.com/?relay=F-N2-L3-B5&view=qnx), `native_footprint()` in `operator_ui/reach_balance.py` binds the wheel readings and SDF mass offsets to the poses already used by the lens. The [map overlay](../operator_ui/static/rack_carrier_footprint.js) uses truck left and right regardless of the camera. The [recorded checks](../results/web-sweep/reach-balance/footprint/) include an asymmetric stop, missing readings and three measured zeroes. Use `python -m scripts.check_reach_floor` and `python -m unittest scripts.test_check_reach_floor`. Repeat the browser commands in that directory after changing the lens.
+
 Run `python -m scripts.check_reach_balance_release` with the [publication receipts](../results/endurance-review/factory-square/online/README.md#reach-truck-balance) present. It reads the archived poses, native commands, seven browser visits and one running relay without connecting to a controller. It also hashes the photographs referenced by the desktop and touch reports. The [earlier relay](#verify-the-published-handoff) retains its own manifest.
+
+Run `python -m scripts.check_reach_pair_release` and `python -m unittest scripts.test_check_reach_pair_release` for the [first paired release](../results/web-sweep/reach-balance/paired/) and [load displacement update](../results/web-sweep/reach-balance/channels/). Each retains five local and three public comparisons. For each release the normal-clock delivery is verified independently on both public origins.
 
 To capture a fresh visit, substitute the current origin with a trailing slash in the `check_reach_lens.mjs` commands above and use **new** output directories. The published visits omit the local-only corrupt-response check. Use the separate `check_rack_carrier_running.mjs` test below to measure the pause and release at 1×. Photographs are browser captures, including WebKit at 390 × 844.
 
@@ -234,9 +262,31 @@ The [Chrome](../results/web-sweep/one-map/mobile/chromium.json), [WebKit](../res
 
 The original environment film and paired entry use the [bundle from 6c4db542](../results/endurance-review/twin-mobile-pick/factory-environment/source-6c4db542/). Only their exact archived receipt digests select it. Record new checks to a separate output directory and keep the old candidate, baseline and movie together.
 
+## Verify Factory Relay
+
+The [current English cut](../results/web-sweep/reach-balance/relay/) is the external upload candidate for this checkout. `Start-Here.html` opens the 1080p movie locally with eight scene links. Use `Judge/LoadWise-Factory-Relay.mp4` and `Judge/LoadWise-Factory-Relay.srt` together. A kit's `upload_master` identifies those files. Its `recommended_film` field identifies the study included for offline playback. Adding a relay record without its inputs makes verification fail.
+
+```powershell
+python -m scripts.check_factory_relay_cut
+python -m unittest scripts.test_check_factory_relay_cut scripts.test_package_lwfc.FilmSelectionTests
+```
+
+To check a private copy set `$review` to the folder containing the player and its `Judge` subfolder. With a complete handoff, run the following from the repository root.
+
+```powershell
+python -m scripts.check_factory_relay_cut --media "$review/Judge"
+python -m scripts.check_reach_short --media $review
+python -m scripts.check_delivery_review --media $review
+python -m scripts.check_tire_review --html "$review/Open-Tire-Camera.html"
+python -m scripts.check_four_wheels --video "$review/LoadWise-Four-Wheels.mp4"
+python -m operator_ui.export_factory_screening $review --check
+```
+
+For a clean rebuild with the original private films and speech stems follow the [edit instructions](../results/web-sweep/reach-balance/relay/#reproduce-with-the-team-media). When building or verifying a new kit, add `--upload-dir "$review/Judge"` to `scripts/package_submission.py` to match the external movie and subtitles against the archive. Without that option it verifies the stored record only. The private media stay with the owner.
+
 ## Verify the One Map film
 
-Use the 1080p master in the team handoff. The [last frame](../results/web-sweep/one-map/TryIt.jpg), main [QR artwork](../results/web-sweep/one-map/LoadWise-Rover.svg) and [English subtitles](../results/web-sweep/one-map/LoadWise-One-Map.srt) all point to [loadwiserover.com](https://loadwiserover.com/). The Tour code starts a guided visit. Keep the movie outside Git. In a new private kit manifest, `upload_master` identifies that separate film, its verified QR and captions. The older `recommended_film` entry carries the offline study for historical playback.
+One Map is the earlier 2:50.20 source cut. Its [last frame](../results/web-sweep/one-map/TryIt.jpg), [QR artwork](../results/web-sweep/one-map/LoadWise-Rover.svg) and [subtitles](../results/web-sweep/one-map/LoadWise-One-Map.srt) all point to [loadwiserover.com](https://loadwiserover.com/). Factory Relay preserves the ending and the earlier five-robot dispatch. Keep both masters outside Git and check each against its own digest.
 
 Run `python -m scripts.check_one_map --movie PATH_TO_MASTER` with Python 3.11 or later. It verifies the 1080p file hash and compares the saved QR scans, captions, recorded QNX route decisions and five browser jobs. Omitting `--movie` checks only the repository records. The 720p review copy and previous cuts must fail the upload check. In the extracted handoff, `python Verification/verify.py` also checks the camera samples, shift outcomes and file digests. Scan the final 12 seconds again after YouTube transcodes the upload.
 

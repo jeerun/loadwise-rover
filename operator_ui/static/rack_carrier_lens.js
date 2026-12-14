@@ -28,6 +28,7 @@ window.installReachLens=function({dialog,scene,pause,getStock,getJob,refresh}){
       <button type="button" data-angle aria-label="Change inspection angle">Side view</button>
     </div>
     <div class="twinInk" data-halves hidden>
+      <span role="status" data-load-state></span>
       ${["Raised","Lowered"].map((name,i)=>`<div class="testHalf">
         <div class="testName"><strong>${name}</strong><b data-level-${i}></b></div>
         <div class="testSpace"></div>
@@ -202,6 +203,7 @@ window.installReachLens=function({dialog,scene,pause,getStock,getJob,refresh}){
   const placeTable=()=>(roomy.matches&&!document.getElementById("world").hidden?hud:$("observer")).append(clearances);
   roomy.addEventListener("change",placeTable);
   const view={angle:0,reading:null,turn:null,row:null,second:null,tires:false,stock:null,message:""};
+  let detail=false;
   const saved=new Map();
   const settings=Array.from(panel.querySelectorAll("[data-setting]"));
   const cases=Array.from(panel.querySelectorAll("[data-study]"));
@@ -222,8 +224,10 @@ window.installReachLens=function({dialog,scene,pause,getStock,getJob,refresh}){
   // jumping on a short screen. Do not chase the scrubber during playback.
   function revealPlot(){
     if(!view.second)return;
-    const panel=scroll.getBoundingClientRect(),start=measure.getBoundingClientRect().top;
+    const panel=scroll.getBoundingClientRect();
     const end=$("jump").getBoundingClientRect().bottom;
+    const tabs=cases[0].parentNode.getBoundingClientRect().top;
+    const start=end-tabs+12<=panel.height?tabs:measure.getBoundingClientRect().top;
     scroll.scrollTop+=Math.min(start-panel.top-6,Math.max(0,end-panel.bottom+6));
   }
   measure.onchange=()=>{
@@ -332,6 +336,7 @@ window.installReachLens=function({dialog,scene,pause,getStock,getJob,refresh}){
     const speed=n=>(Math.abs(n)<.005?"0.00":n.toFixed(2))+" m/s";
     if(view.second){
       const other=view.second.values[i], dt=r.t-meta.stop, key=measure.value;
+      if(view.tires)view.reactions?.(r,other);
       $("low-dot").setAttribute("cx",x);
       $("low-dot").setAttribute("cy",turn.chartY(other));
       for(const [id,s] of [r,other].entries()){
@@ -444,6 +449,7 @@ window.installReachLens=function({dialog,scene,pause,getStock,getJob,refresh}){
   }
   function clearTurn(){
     stop();pending?.abort();pending=null;
+    view.floor?.hide();bench?.invalidate();
     view.row=view.turn=view.second=null;view.message="";
     hud.classList.remove("paired","tireZoom");
     panel.classList.remove("paired");
@@ -486,6 +492,18 @@ window.installReachLens=function({dialog,scene,pause,getStock,getJob,refresh}){
       view.message="";
       graph(view.turn,matchedTime);
       clearances.hidden=paired;
+      if(paired&&detail&&!$("tires").hidden)$("tires").click();
+      detail=false;
+      if(turn.native&&!$("angle").hidden&&!view.floor){
+        try{
+          const mount=await window.loadReachFloor();
+          if(signal.aborted)return;
+          view.floor=mount(hud,turn,rig);
+          bench.invalidate();
+        }catch{
+          if(!signal.aborted)set($("kind"),"Floor view unavailable");
+        }
+      }
     }catch{
       if(signal.aborted)return;
       clearTurn();$("journal").hidden=true;set($("run-id"),"");
@@ -511,12 +529,28 @@ window.installReachLens=function({dialog,scene,pause,getStock,getJob,refresh}){
     changeMode(true,"compare");
     panel.querySelector('[data-study="compare"]').focus({preventScroll:true});
   };
-  $("tires").onclick=()=>{
+  $("tires").onclick=async()=>{
     view.tires=!view.tires;
     hud.classList.toggle("tireZoom",view.tires);
     $("tires").setAttribute("aria-pressed",String(view.tires));
     set($("tires"),view.tires?"Whole trucks":"Rear tires");
     $("angle").hidden=view.tires;
+    if(view.tires)revealPlot();
+    if(!view.tires||view.loading)return;
+    try{
+      view.loading=true;
+      if(!view.reactions){
+        set($("load-state"),"Loading wheel forces…");
+        const mount=await window.loadReachWheels();
+        view.reactions=mount(hud,historySet.runs);
+        set($("load-state"),"");
+        if(view.tires)revealPlot();
+        bench.invalidate();
+      }
+      if(view.tires&&view.second)view.reactions(view.row,view.second.values[view.row.seq-1]);
+    }catch{
+      set($("load-state"),"Wheel loads unavailable · reopen to retry");
+    }finally{view.loading=false;}
   };
   $("angle").onclick=()=>{
     view.angle=(view.angle+1)%3;
@@ -563,6 +597,7 @@ window.installReachLens=function({dialog,scene,pause,getStock,getJob,refresh}){
     if(!initial)return;
     initial=false;
     const p=new URLSearchParams(location.search),tab=p.get("view");
+    detail=id===p.get("relay")&&tab==="compare"&&p.get("detail")==="tires";
     if(id&&id===getStock().id&&id===p.get("relay")&&!getJob()&&["balance","brake","qnx","compare"].includes(tab))enter(tab,p.get("metric"));
   }
   return {sync,exit,linked,tick,get open(){return !panel.hidden;},

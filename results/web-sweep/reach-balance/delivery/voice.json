@@ -1,0 +1,224 @@
+{
+  "model": "Kokoro-82M v1.0 / af_heart",
+  "license": "Apache-2.0",
+  "sample_rate": 24000,
+  "source": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-multi-lang-v1_0.tar.bz2",
+  "synthesis": "Offline English narration. Speech only.",
+  "speaker_id": 3,
+  "cues": {
+    "job": {
+      "speed": 0.84,
+      "seconds": 4.092417,
+      "lines": [
+        {
+          "from": 0.0,
+          "to": 4.092417,
+          "text": "How do you get one carton from the top shelf to the other side of the factory?"
+        }
+      ],
+      "sha256": "dec96d509e57031b47116b46be79fb2e7c3137872537dbc58b3c2ab68562a3d7"
+    },
+    "pair": {
+      "speed": 0.82,
+      "seconds": 2.319375,
+      "lines": [
+        {
+          "from": 0.0,
+          "to": 2.319375,
+          "text": "Watch these two robots split the job."
+        }
+      ],
+      "sha256": "66138b87479c0084bc85e704d5e2a100dd5375d4d401dbda959b3190459fc6b6"
+    },
+    "slot": {
+      "speed": 0.84,
+      "seconds": 3.650917,
+      "lines": [
+        {
+          "from": 0.0,
+          "to": 3.650917,
+          "text": "The reach truck lines up with bay five, on the third tier."
+        }
+      ],
+      "sha256": "3d174c8cefb1ba0a8559d1323c5a7845e0c28be872b7e9e5634c9c2762e61cda"
+    },
+    "gears": {
+      "speed": 0.83,
+      "seconds": 3.05775,
+      "lines": [
+        {
+          "from": 0.0,
+          "to": 3.05775,
+          "text": "Inside that box are twelve kilos of gear blanks."
+        }
+      ],
+      "sha256": "a2a3700b94ca22922f01593efc0826fa044451cabb0d009fe6740adebdc02cc0"
+    },
+    "wood": {
+      "speed": 0.81,
+      "seconds": 1.620625,
+      "lines": [
+        {
+          "from": 0.0,
+          "to": 1.620625,
+          "text": "The pallet adds four more."
+        }
+      ],
+      "sha256": "afd4035b99a067d2bdd3e2f1799e6ebdcd76fd2cb5fa2ecf6cfdec5690ec1e8c"
+    },
+    "back": {
+      "speed": 0.86,
+      "seconds": 2.06925,
+      "lines": [
+        {
+          "from": 0.0,
+          "to": 2.06925,
+          "text": "Notice how the truck backs straight out."
+        }
+      ],
+      "sha256": "a913310517aa493f738d6be4d950dc76e7ad0704d8ceaf16628dee4796db0986"
+    },
+    "ease": {
+      "speed": 0.85,
+      "seconds": 3.000375,
+      "lines": [
+        {
+          "from": 0.0,
+          "to": 3.000375,
+          "text": "It brings the weight down before moving across the aisle."
+        }
+      ],
+      "sha256": "f8e4713bf7f312a87d329b5dfba21e45d54b26932ffd0c4306d59ac6bf59b647"
+    },
+    "route": {
+      "speed": 0.82,
+      "seconds": 2.062167,
+      "lines": [
+        {
+          "from": 0.0,
+          "to": 2.062167,
+          "text": "The carrier is waiting by the door."
+        }
+      ],
+      "sha256": "520ce4594f077ed5c070c299ede266c7cb271f67303c9dba1e0e08dee0093bd8"
+    },
+    "turn": {
+      "speed": 0.84,
+      "seconds": 1.664375,
+      "lines": [
+        {
+          "from": 0.0,
+          "to": 1.664375,
+          "text": "Now look at the two pallets."
+        }
+      ],
+      "sha256": "c2c89692f693731c00916a7a8e84f5decbe7eb528793a6f0e5796df375ee8168"
+    },
+    "nest": {
+      "speed": 0.87,
+      "seconds": 2.847208,
+      "lines": [
+        {
+          "from": 0.0,
+          "to": 2.847208,
+          "text": "The small one sits right on top of the larger one."
+        }
+      ],
+      "sha256": "4916cabb9b9d3a9153483684c04ce594c97692927e391c39ed6554a712f3bcb8"
+    },
+    "permit": {
+      "speed": 0.87,
+      "seconds": 4.5255,
+      "lines": [
+        {
+          "from": 0.0,
+          "to": 1.827167,
+          "text": "The forks have to clear the stack."
+        },
+        {
+          "from": 2.067167,
+          "to": 4.5255,
+          "text": "Then the operator can release the carrier."
+        }
+      ],
+      "sha256": "b5a630500f4ffe7d1af95bde85507478c136dd1dfdc78f2c8b0d01ce06c8d0f3"
+    },
+    "split": {
+      "speed": 0.86,
+      "seconds": 4.424083,
+      "lines": [
+        {
+          "from": 0.0,
+          "to": 2.012625,
+          "text": "The reach truck stays by the shelves."
+        },
+        {
+          "from": 2.252625,
+          "to": 4.424083,
+          "text": "The carrier heads for West receiving."
+        }
+      ],
+      "sha256": "6260f90aca6852296d0540bf8c03ece33947a5942da4ee86ca544556a83fef16"
+    },
+    "gross": {
+      "speed": 0.85,
+      "seconds": 3.756083,
+      "lines": [
+        {
+          "from": 0.0,
+          "to": 3.756083,
+          "text": "With both pallets on board, it's carrying thirty-six kilos."
+        }
+      ],
+      "sha256": "ee97b6b1e7a7d75ac3deddf87159b89bcf15051777fc3d25961e5b76a03e07b8"
+    },
+    "approach": {
+      "speed": 0.83,
+      "seconds": 1.6975,
+      "lines": [
+        {
+          "from": 0.0,
+          "to": 1.6975,
+          "text": "Watch the last few meters."
+        }
+      ],
+      "sha256": "08eaac521d8cd1d99fc38f3c90be8395df451ffa0f20c6d47fd733fbe831292e"
+    },
+    "park": {
+      "speed": 0.85,
+      "seconds": 3.684583,
+      "lines": [
+        {
+          "from": 0.0,
+          "to": 3.684583,
+          "text": "The carrier makes a series of short moves, forward and back."
+        }
+      ],
+      "sha256": "61734d8e7b6b812c5ad4563868f6cbb7b099067d8eb7d94054010b0a5572565c"
+    },
+    "align": {
+      "speed": 0.84,
+      "seconds": 2.668625,
+      "lines": [
+        {
+          "from": 0.0,
+          "to": 2.668625,
+          "text": "That lines up the forks with the receiving pad."
+        }
+      ],
+      "sha256": "7e998671c509793c439e650c1061ef314b681ed2d278dca9f13c04875d37f61e"
+    },
+    "home": {
+      "speed": 0.83,
+      "seconds": 3.181125,
+      "lines": [
+        {
+          "from": 0.0,
+          "to": 3.181125,
+          "text": "It eases in, lowers the stack, and backs away."
+        }
+      ],
+      "sha256": "52c043c9a52f073bc9d79566cde7b285a68339d83932fa6399ac6100323f4948"
+    }
+  }
+}

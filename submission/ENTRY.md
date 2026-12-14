@@ -2,7 +2,7 @@
 
 **[Open the factory map](https://loadwiserover.com/)** and choose **Try all 5 robots**. Verify the five destinations, then select **Send 5 orders → Expand map**. The [guided tour](https://loadwiserover.com/?tour=1) covers vehicle cameras and recorded QNX decisions.
 
-**Submission video** · Use the separate 1080p `LoadWise-One-Map.mp4` (2:50). The [opening shift](../results/web-sweep/one-map/Map.jpg) follows five robots through four deliveries and a Scout visit. The [closing QR](../results/web-sweep/one-map/TryIt.jpg) opens the factory map. [English captions](../results/web-sweep/one-map/LoadWise-One-Map.srt) · [Upload file check](../results/web-sweep/one-map/master.json)
+**Submission video** · Use the separate 1080p `LoadWise-Factory-Relay.mp4` (2:58.04). In the [opening shift](../results/web-sweep/one-map/Map.jpg), five robots make four deliveries and one empty Scout visit. The [reach truck](../results/web-sweep/reach-balance/) lowers a high load and hands it to PT1 in a browser simulation. Compare two measured stops, a separate QNX travel hold and the traffic fault. The [closing QR](../results/web-sweep/one-map/TryIt.jpg) opens the factory map. [English captions](../results/web-sweep/reach-balance/relay/LoadWise-Factory-Relay.srt) · [Upload file check](../results/web-sweep/reach-balance/relay/verified.json)
 
 The offline kit includes an earlier film showing dispatch and the separate pickup experiment. [Rack Dispatch (2:16)](LoadWise-Rack-Dispatch.mp4) · [English captions](LoadWise-Rack-Dispatch.srt) · [Film sources](LoadWise-Rack-Dispatch.json)
 

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Brake test · LoadWise Rover</title>
+<style>@STYLE@</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg width="35" viewBox="0 0 40 24" aria-hidden="true"><path d="M5 0H40L35 24H0Z" fill="#ffbd80"/><path d="M10 19L16 5H19L13 19ZM16 19L22 5H25L19 19ZM22 19L28 5H31L25 19Z" fill="#09161e"/></svg><strong>LoadWise</strong> Rover</div>
+  <nav><a href="#records">All 9 runs</a><a href="https://loadwiserover.com/?relay=F-N2-L3-B5&amp;view=qnx">QNX decision ↗</a></nav>
+</header>
+<main>
+  <div class="top">
+    <div><p class="eyebrow" id="source">F-RT &nbsp;/&nbsp; Recorded Gazebo tests &nbsp;·&nbsp; Isaac RTX</p>
+      <h1>Did the wheel lift?</h1>
+      <p>Briefly, with the forks up. Both trucks stopped upright.</p>
+    </div>
+    <div role="group" class="tools" aria-label="Synchronized cameras">
+      <button id="zoom" aria-pressed="false">2× detail</button>
+      <button id="outline" aria-pressed="true">Collision shape</button>
+    </div>
+  </div>
+  <div class="pair" id="pair" aria-label="Left rear tire and truck from each test"></div>
+  <template id="trial">
+    <article>
+      <div class="summary"><h2></h2><div class="sub">Fork stroke <b class="stroke"></b></div></div>
+      <div class="lenses">
+        <canvas class="rig" width="648" height="864" role="img"></canvas>
+        <div class="close">
+          <canvas class="wheel" width="1536" height="960" role="img"></canvas>
+          <svg viewBox="0 0 1536 960" aria-hidden="true" class="glass">
+            <g class="guide" stroke="currentColor" fill="none">
+              <circle class="arc" cx="768" r="960" stroke-width="4" stroke-dasharray="17 12"/>
+              <path class="floor" d="M0 864H1536" opacity=".85" stroke-width="3"/>
+            </g>
+          </svg>
+          <span class="scale">10 mm</span>
+        </div>
+      </div>
+      <div class="numbers">
+        <div><span>Left rear gap</span><strong class="gap"></strong></div>
+        <div><span>Body roll</span><strong class="roll"></strong></div>
+        <div><span>Speed</span><strong class="speed"></strong></div>
+      </div>
+    </article>
+  </template>
+  <p id="problem" role="alert" hidden></p>
+  <section class="playback" aria-label="Playback">
+    <div class="controls">
+      <button id="play" class="main">Play 0.1×</button>
+      <div class="advance"><button id="prev" aria-label="Previous sample" title="Back 20 ms">←</button><button id="next" aria-label="Next sample" title="Forward 20 ms">→</button></div>
+      <div class="timing"><output id="clock" for="timeline"></output><span id="offset"></span></div>
+      <div class="marks">
+        <button id="brake">Brake request</button><button id="peak">Largest gap</button>
+      </div>
+    </div>
+    <div class="graph-header">
+      <label for="metric" class="sr">Plot selection</label>
+      <select id="metric">
+        <option value="gap_mm">Rear gap</option>
+        <option value="pallet_mm">Pallet shift</option>
+        <option value="box_mm">Box shift</option>
+        <option value="roll_deg">Body roll</option>
+        <option value="tip_mm">To tine tip</option>
+      </select>
+      <div class="series"><span class="high">Raised <b id="high"></b></span><span class="low">Low <b id="low"></b></span></div>
+    </div>
+    <div class="chart" id="chart">
+      <svg id="curve" aria-hidden="true"></svg>
+      <input id="timeline" type="range" aria-label="Trial time, 20 millisecond steps" min="0" max="45" step="1" value="22">
+    </div>
+    <p id="hint"></p>
+  </section>
+  <section class="footprint" aria-labelledby="wheels">
+    <div class="axleHead">
+      <h2 id="wheels">All four wheels</h2>
+      <div class="presets" role="group" aria-label="Inspect a wheel event">
+        <button id="atBrake">At brake</button>
+        <button id="rightPeak">Right rear peak</button>
+        <button id="leftPeak">Left rear peak</button>
+      </div>
+    </div>
+    <p>Both diagrams show the same trial time. <a href="#after" id="seeReturn">Did it settle after the brake? ↓</a></p>
+    <div id="feet" class="pair"></div>
+    <template id="print">
+      <section class="axles">
+        <div class="wTitle"><h3></h3><span class="stamp"></span></div>
+        <div class="layout">
+          <svg viewBox="0 0 116 164" aria-hidden="true" class="plan">
+            <path d="M49 29V4 M67 29V4 M26 34H90 M26 136H90" fill="none" stroke="#597489" stroke-width="4"/>
+            <path d="M39 30H77L82 38V132L74 141H42L34 132V38Z" fill="#203847" stroke="#7391a5"/>
+            <path d="M38 43H78M37 48H79M38 119H78" stroke="#587488" stroke-width="3"/>
+            <path d="M51 77L58 70L65 77M58 70V90" fill="none" stroke="#b2c6d0" stroke-width="2"/>
+            <g class="axleMarks"></g>
+          </svg>
+        </div>
+      </section>
+    </template>
+    <p class="legend">Gap above the pad, then vertical force. Circle area shows force on one scale. A dashed ring and a dash mean no reading at that instant. A measured zero is shown as 0.0 N.</p>
+  </section>
+  <section class="under" aria-labelledby="support">
+    <div>
+      <p class="eyebrow" id="sample"></p><h2 id="support">Did the load move?</h2>
+      <p>Both runs carried the same 12 kg carton on a 4 kg pallet. Each shift is measured from 1.50 s in the moving frame of the part underneath.</p>
+      <p>After braking, the raised run showed more wheel lift. The pallet moved further on the forks in the low run.</p>
+    </div>
+    <table id="readings">
+      <caption class="sr">Two runs at the same trial time. Load observations and camera measurements</caption>
+      <thead><tr><th scope="col">At this instant</th><th scope="col" class="high">Raised</th><th scope="col" class="low">Low</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+  <details>
+    <summary>What do the line, ruler and forces mean?</summary>
+    <div class="notes">
+      <p>The dashed arc follows the 80 mm spherical collision shape. The horizontal line marks the floor. Gap is hub height less radius. The rendered tire has tread, so its lowest vertex can differ slightly. A negative gap indicates small numerical overlap.</p>
+      <p>The camera follows the axle horizontally at a fixed height. The other parts are hidden in the close-up. The white bars at right are 2 mm high, 10 mm apart. The 2× view crops both photographs equally. No suspension or wheel motion is added.</p>
+      <p>The 2 mm reference was exceeded at two raised observations, 20 ms apart. Neither trial met the 100 ms sustained-lift criterion. The 1 ms physics step and 20 ms pose interval measure different things.</p>
+      <p>Tire force uses the retained reading at the exact sample. A dash means no value. Contact age shows the oldest of the latest left tine, right tine and carton messages within the preceding 70 ms. That history cannot establish continuous contact.</p>
+      <p>To tine tip measures the projected center of the carton and pallet behind the tine ends. Acceleration and friction are outside that geometric calculation. These level-pad results do not establish a hardware limit.</p>
+    </div>
+  </details>
+  <section id="after" aria-labelledby="afterTitle">
+    <div class="axleHead">
+      <h2 id="afterTitle">Did the truck settle?</h2>
+      <select aria-label="Recorded stop to inspect" id="afterRun"></select>
+    </div>
+    <p>Choose a recording. Compare the six seconds after its brake request with the final second of the test.</p>
+    <div class="post">
+      <div class="returnPlot">
+        <div class="wTitle"><h3>Highest gap across four tires</h3><b id="afterPeak"></b></div>
+        <svg id="returnTrace" width="100%" height="243" role="img"></svg>
+        <p><i></i> Force recorded &nbsp; <i class="absent"></i> No reading &nbsp; · &nbsp; 20 ms per column</p>
+        <p id="afterCount"></p>
+      </div>
+      <div class="endCheck">
+        <div class="wTitle"><h3>Final second</h3><span class="stamp">32–33 s</span></div>
+        <div class="settled"><strong id="afterComplete"></strong> sets with all four forces</div>
+        <p>Peak speed <b id="afterSpeed"></b><br>Stop criterion &lt; 25 mm/s</p>
+        <table>
+          <caption>Vertical force at 33.00 s</caption>
+          <thead><tr><th>Axle</th><th>Left</th><th>Right</th></tr></thead>
+          <tbody>
+            <tr><th>Front</th><td></td><td></td></tr>
+            <tr><th>Rear</th><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p>FL and FR are the front tires. RL and RR are the rears. Blank readings cannot date touchdown. The orange line uses wheel positions.</p>
+    <span class="run-id" id="afterID"></span>
+  </section>
+  <section id="records">
+    <h2>All nine recorded stops</h2>
+    <p>Each column reports a separate maximum over 1.50–33.00 s. A QNX start with raised forks includes a commanded lowering before turning. Select a run for its source, times and minimum distance to the tips.</p>
+    <div id="trials"></div>
+  </section>
+  <footer><span>Host tests above · 1 ms step · 20 ms between samples</span><a href="#source">Back to cameras ↑</a></footer>
+</main>
+<script type="application/json" id="context">@DATA@</script>
+<script type="application/json" id="pictures">@FRAMES@</script>
+<script>@APP@</script>
+</body>
+</html>

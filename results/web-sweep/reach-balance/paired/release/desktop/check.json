@@ -1,0 +1,155 @@
+{
+  "schema": "loadwise-browser-handoff-check/1",
+  "engine": "chromium",
+  "version": "158.0.8127.108",
+  "width": 1440,
+  "height": 900,
+  "touch": false,
+  "scope": "Interactive browser kinematics. Fixed animation timestamps. No QNX connection or contact simulation.",
+  "root": "https://loadwiserover.com/",
+  "errors": [],
+  "images": {
+    "map": "1bd2922068916fb4e6dbc3e6fe786b3be9e804be288d9acb969202e3be1e7197",
+    "choose": "47d9ce18e1f3d555dab937152642f12ecca4ffcbebdef975da6c0b31b1558f34",
+    "qnx": "659df629dfffa5d48b6d26fd85fe36c391e8129fd1851d6f66a1eaebd6d3fd37",
+    "plan": "cef0524f5e06383e4d68b9f6aa85f050c564118748f057ebe7fb059f6d010682",
+    "lift": "86b6c5a73f2892866e3fef7360a747e941b82cae6ac90e881b626ecb66cb4b66",
+    "handoff": "31577bfd8cf7a2601f753d555ec0b92bf41342bc9b430e97a65c8fd977ffb808",
+    "release": "c773b99647d78afd2b303533d09f5a7d8eabd7c02a17ec5d32276866a29947d5",
+    "carrier": "b45f45677582deabd11f80917e5b6e5c2abd883d604cc7d9213a2aaaa26623bc",
+    "route": "50e196de70bfbebc35bde10367ae887a056d114af903d641c07e99d892a71f5f",
+    "west": "00fb9bfaa51b80b22742ef08395ba6aaae1d7ccb6fd2d414630e645341a86857",
+    "arrived": "7a6026dfd0caed22d1bf6346adda987065986c324246fcd42e19613a4a1a0747",
+    "next": "8bb1d0c44aa41780e7ef292ae8ec03496645ea87bd2cd69af9399631918dc9c0",
+    "resume": "25c7b71f917a1331ff27df9e66ca6fe0d2452ffb2de08a64da2d0fe04dc9a863"
+  },
+  "events": [
+    {
+      "phase": "extract",
+      "seconds": 72.99600000000008,
+      "owner": "F-RT",
+      "mast": 2.825,
+      "carton": [
+        53.089999999999996,
+        7.0057366583163025,
+        3.1500000000000004
+      ]
+    },
+    {
+      "phase": "turn",
+      "seconds": 128.00400000000022,
+      "owner": "F-RT",
+      "mast": 0.455,
+      "carton": [
+        48.97299896886029,
+        5.694336671576802,
+        0.78
+      ]
+    },
+    {
+      "phase": "release",
+      "seconds": 148.20000000000005,
+      "owner": "PT1",
+      "mast": 0.2892719205084707,
+      "carton": [
+        48.1,
+        3.33,
+        0.615
+      ]
+    },
+    {
+      "phase": "check",
+      "seconds": 175.66728383620023,
+      "owner": "PT1",
+      "mast": 0.254,
+      "carton": [
+        48.1,
+        3.33,
+        0.615
+      ]
+    },
+    {
+      "phase": "transit",
+      "seconds": 221.9992838361998,
+      "owner": "PT1",
+      "mast": 0.254,
+      "carton": [
+        31.99603561430039,
+        10.669857511644981,
+        0.615
+      ]
+    },
+    {
+      "phase": "setdown",
+      "seconds": 275.00328383619933,
+      "owner": "PT1",
+      "mast": 0.254,
+      "carton": [
+        27.6,
+        12.34,
+        0.495
+      ]
+    },
+    {
+      "phase": "delivered",
+      "seconds": 280.6954214612581,
+      "owner": "West receiving",
+      "mast": 0.254,
+      "carton": [
+        27.6,
+        12.34,
+        0.495
+      ]
+    }
+  ],
+  "started_utc": "2026-12-13T22:20:14.435Z",
+  "manifest": "6357b28601dea2d969cab5cc8fe3014845ccafc9e55b6993e47d578b0cba006a",
+  "imageChecks": {
+    "choose": {
+      "colours": 147,
+      "flat": 0.1829212454212454
+    },
+    "qnx": {
+      "colours": 147,
+      "flat": 0.1829212454212454
+    },
+    "plan": {
+      "colours": 226,
+      "flat": 0.04189560439560439
+    },
+    "lift": {
+      "colours": 173,
+      "flat": 0.1987179487179487
+    },
+    "handoff": {
+      "colours": 215,
+      "flat": 0.05952380952380952
+    },
+    "release": {
+      "colours": 208,
+      "flat": 0.07005494505494506
+    },
+    "carrier": {
+      "colours": 136,
+      "flat": 0.12774725274725274
+    },
+    "route": {
+      "colours": 227,
+      "flat": 0.04212454212454213
+    },
+    "west": {
+      "colours": 163,
+      "flat": 0.13163919413919414
+    },
+    "arrived": {
+      "colours": 161,
+      "flat": 0.16002747252747251
+    },
+    "next": {
+      "colours": 143,
+      "flat": 0.12866300366300365
+    }
+  },
+  "ticket": "WEST-01-F-N2-L3-B5.json",
+  "pass": true
+}

@@ -102,6 +102,19 @@ the deployed commit checked out, `SITE=https://<owner>.github.io/loadwise-rover/
    `python -m scripts.check_public_release --require-current`, which passes once the newest release serves
    this checkout.
 
+## Follow the pallet during the stop
+
+[Pages](https://github.com/jeerun/loadwise-rover/actions/runs/49179177190) deployed
+`329b9bd8a3c6`. [Host verification](https://github.com/jeerun/loadwise-rover/actions/runs/49179177019)
+passed on that merge. The [download](releases/pages-2026-12-13-load-shift/pages-verification.json)
+matched all 401 assets. With the manifest (`c7e8230828ba`) the site is 299,179,769 bytes.
+The [five visits](releases/pages-2026-12-13-load-shift/) use the project path on Pages.
+
+The [comparison](https://loadwiserover.com/?relay=F-N2-L3-B5&view=compare&metric=pallet)
+shares a cursor across two independent host tests. It adds pallet shift relative to the forks,
+carton shift relative to the pallet and body roll. Each plot uses 276 samples per run.
+The native hold and grant still belong to the separate QNX recording.
+
 ## Paired brake inspection
 
 [Pages deployed the paired view](https://github.com/jeerun/loadwise-rover/actions/runs/49164588498) from
