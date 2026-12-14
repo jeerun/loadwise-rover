@@ -1,5 +1,7 @@
 # Judge’s guide · Robotics & Medical
 
+**[Try the factory map](https://loadwiserover.com/)**. Choose **Try all 5 robots**. Match each number to its route, then choose **Send 5 orders**. To send just one on a phone, choose **Cancel draft** and **One delivery**. **Rack to carrier** follows a single carton from the shelf to the next vehicle.
+
 LoadWise puts five vehicles, the rack, the conveyor, the freight line and the shipping door on one map. The five-robot shift uses route decisions recorded on QNX 8.0. The browser schedules jobs and animates movement. The separate rack-to-carrier relay runs entirely in the browser. Physical results come from the named Gazebo/DART or host-model trials. [Open the control room offline](../submission/Fleet-Orders.html) · [Open the QNX proof](../submission/QNX-Coverage.html) · [Replay the registered QNX shift](../submission/Factory-Control.html#incident)
 
 **[Why lower before a turn?](https://loadwiserover.com/?relay=F-N2-L3-B5&view=compare&detail=tires)** Press **▶ 0.1×** and watch the left tire on each truck. A dash in the force diagram means there was no reading at this instant. The raised load produced a brief gap under the rear left tire. Both host-controlled tests stopped upright. Now choose **QNX**. Open **Center of mass** on a small screen. The orange diamond represents the truck and load together. Choose **First grant** and check the [523 mm drop](../results/web-sweep/reach-balance/footprint/) before QNX allowed travel in this third recording.

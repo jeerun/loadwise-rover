@@ -19,6 +19,15 @@ node operator_ui/check_rack_carrier_desk.mjs chromium http://127.0.0.1:8215/ bui
 node operator_ui/check_rack_carrier_desk.mjs webkit http://127.0.0.1:8215/ build/relay/touch 390x844
 ```
 
+Check the map from a fresh browser session. The two commands below use touch emulation at 320 × 640 and 390 × 844, block writes and verify preview, cancellation, rotation, keyboard focus, explicit dispatch and vehicle tracking. Each JSON report includes hashes for the four views. The [selected captures](../results/web-sweep/reach-balance/entry/) come from a loopback stage. Keep new results in a separate directory.
+
+```sh
+node operator_ui/check_mobile_entry.mjs chromium http://127.0.0.1:8215/ build/relay/entry-chrome
+node operator_ui/check_mobile_entry.mjs webkit http://127.0.0.1:8215/ build/relay/entry-webkit
+```
+
+The public edition uses `operator_ui/forklift_drive_edition.py` and `operator_ui/static/fleet_map_shortcuts.css`. Use the registered presentation and scheduler streams under `operator_ui/static/shared_pages/`. Re-register after editing their inputs. The stop controls still use the existing scheduler. Keep the filmed `submission/Fleet-Orders.html` unchanged.
+
 - **Mechanics** owns the registered Shipping F rack, F-RT geometry and PT1 route. `operator_ui/rack_carrier_edition.py` reads the original tine dimensions, steering stops and turn samples. Leave the archived world and filmed HTML intact.
 - **Controls** owns the separate [loaded-turn trials](../results/endurance-v2/shipping-loaded-turn/). The QNX panel reads the native-high request, reply and speed from each selected sequence. The direct job is browser kinematics.
 - **Simulation** owns `operator_ui/static/rack_carrier_relay.js`, inventory reservations and road sampling. All 30 starting bays share the same custody checks. The empty stand area is cleared for this job. Box and small pallet are assumed secured and centered on the transport pallet. The modeled end margin is only 5 mm on each side. There is no contact, tie-down or tipping test of this stack.
@@ -52,7 +61,7 @@ node operator_ui/check_rack_carrier_relay.mjs python
 node operator_ui/check_reach_balance.mjs python --check
 ```
 
-The last test reassembles the [registered estimates](../results/web-sweep/reach-balance/paired/analysis.json), exercises 480 combinations, checks clocks, packets and wheel heights in 6,600 samples and rejects missing or altered files. It also compares the estimates and controls to the [earlier version](../results/web-sweep/reach-balance/analysis.json) and verifies the new browser reports. To keep a new report, replace `--check` with a fresh output path. With the stage above served at the origin root, inspect real UI transitions in Chrome and WebKit.
+The last test reassembles the [registered estimates](../results/web-sweep/reach-balance/entry/analysis.json), exercises 480 combinations, checks clocks, packets and wheel heights in 6,600 samples and rejects missing or altered files. It also checks the estimates and controls against the [original](../results/web-sweep/reach-balance/analysis.json), paired, channels and axles editions and verifies the archived paired and channels reports. To keep a new report, replace `--check` with a fresh output path. With the stage above served at the origin root, inspect real UI transitions in Chrome and WebKit.
 
 ```sh
 node operator_ui/check_reach_lens.mjs chromium http://127.0.0.1:8215/ build/relay/balance-desktop 1440x900
