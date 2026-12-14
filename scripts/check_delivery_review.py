@@ -252,6 +252,8 @@ def main():
     photographs(job, route, film, "film")
     from scripts.check_delivery_lighting import check as check_light
     print("PASS shot exposure check", check_light()["peaks"])
+    from scripts.check_delivery_label import verify as verify_label
+    print("PASS projected print detail", verify_label(read("print.json"), job, film))
     print("PASS", len(photos["frames"]), "gallery exposures and", SHOTS, "verified optical ledger entries")
     movies = [read("1080.json"), read("4k.json")]
     for i, item in enumerate(movies):
