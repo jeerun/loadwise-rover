@@ -1,0 +1,80 @@
+{
+  "model": "Kokoro-82M v1.0 / af_heart",
+  "license": "Apache-2.0",
+  "sample_rate": 24000,
+  "source": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-multi-lang-v1_0.tar.bz2",
+  "synthesis": "Offline English narration. Speech only.",
+  "speaker_id": 3,
+  "cues": {
+    "rack": {
+      "speed": 0.86,
+      "seconds": 1.995333,
+      "lines": [
+        {
+          "from": 0.0,
+          "to": 1.995333,
+          "text": "Would you turn with that box up there?"
+        }
+      ],
+      "sha256": "c703ed02ab31c9408310deec1a17334cabc694c53cd59ca4bff11b0bd46004ce"
+    },
+    "lift": {
+      "speed": 0.87,
+      "seconds": 4.407,
+      "lines": [
+        {
+          "from": 0.0,
+          "to": 2.662958,
+          "text": "In a brake test, one rear wheel lifts briefly."
+        },
+        {
+          "from": 2.902958,
+          "to": 4.407,
+          "text": "The truck stays upright."
+        }
+      ],
+      "sha256": "728bc4b4a82e02ed9168b00e733dc34b3d04aab8980a1723460ba4c611916447"
+    },
+    "hold": {
+      "speed": 0.88,
+      "seconds": 4.017167,
+      "lines": [
+        {
+          "from": 0.0,
+          "to": 4.017167,
+          "text": "In a separate run, QNX holds the turn until the forks come down."
+        }
+      ],
+      "sha256": "b684aab53509d4e4058a434b623a53ac3e75ac616232189c7ab396e24668ad37"
+    },
+    "board": {
+      "speed": 0.87,
+      "seconds": 3.423917,
+      "lines": [
+        {
+          "from": 0.0,
+          "to": 3.423917,
+          "text": "Back on the map, the reach truck sets the box down on a carrier."
+        }
+      ],
+      "sha256": "9a7d49e88aac227bf24fe017c973859be7cf6d526ba703ab8726f5e20dc3a750"
+    },
+    "west": {
+      "speed": 0.88,
+      "seconds": 3.838583,
+      "lines": [
+        {
+          "from": 0.0,
+          "to": 1.576375,
+          "text": "The truck stays in Shipping."
+        },
+        {
+          "from": 1.816375,
+          "to": 3.838583,
+          "text": "The carrier takes the box to West."
+        }
+      ],
+      "sha256": "7535279e613e08652cd6619a1845ba23ea60ac4cd6bf5d5bdbb01e5080455aad"
+    }
+  }
+}

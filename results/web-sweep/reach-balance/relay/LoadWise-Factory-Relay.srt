@@ -1,0 +1,230 @@
+1
+00:00:00,290 --> 00:00:02,481
+Five robots share this factory.
+
+2
+00:00:02,761 --> 00:00:05,570
+If one stops, does the whole floor have to
+wait?
+
+3
+00:00:06,720 --> 00:00:10,434
+In LoadWise Rover, you run the entire
+shift from one map.
+
+4
+00:00:10,714 --> 00:00:13,638
+Preview the routes, then send all five
+robots.
+
+5
+00:00:15,090 --> 00:00:16,925
+Two forklifts carry pallets.
+
+6
+00:00:17,205 --> 00:00:18,783
+Two carriers move parts.
+
+7
+00:00:19,063 --> 00:00:20,904
+The Scout waits for a clear aisle.
+
+8
+00:00:21,184 --> 00:00:25,936
+The browser runs the motion using recorded
+QNX route decisions.
+
+9
+00:00:26,980 --> 00:00:29,137
+Open the first forklift's camera.
+
+10
+00:00:29,417 --> 00:00:30,500
+Stop it here.
+
+11
+00:00:30,780 --> 00:00:33,352
+Watch the second truck keep moving on the
+map.
+
+12
+00:00:34,682 --> 00:00:37,345
+Switch cameras, and you're on the way to
+Packing.
+
+13
+00:00:38,620 --> 00:00:40,436
+Now confirm each unload.
+
+14
+00:00:40,716 --> 00:00:44,964
+Watch the two pallets and the two cases
+reach four separate stations.
+
+15
+00:00:46,664 --> 00:00:49,674
+The Scout arrives last, at the outbound
+station.
+
+16
+00:00:50,720 --> 00:00:52,605
+What if the fault is in the load?
+
+17
+00:00:53,025 --> 00:00:56,994
+Here, two simulated forklifts each lift
+thirty-three kilos.
+
+18
+00:00:58,950 --> 00:01:01,337
+Now shift one pallet sideways.
+
+19
+00:01:01,617 --> 00:01:03,727
+QNX holds that lift.
+
+20
+00:01:04,007 --> 00:01:06,049
+The other truck keeps working.
+
+21
+00:01:06,870 --> 00:01:10,337
+A destination can be as precise as one
+box.
+
+22
+00:01:10,617 --> 00:01:11,699
+Shipping F.
+
+23
+00:01:11,979 --> 00:01:14,929
+North rack two, third tier, bay five.
+
+24
+00:01:15,800 --> 00:01:17,795
+Would you turn with that box up there?
+
+25
+00:01:18,600 --> 00:01:21,263
+In a brake test, one rear wheel lifts
+briefly.
+
+26
+00:01:21,503 --> 00:01:23,007
+The truck stays upright.
+
+27
+00:01:24,080 --> 00:01:28,097
+In a separate run, QNX holds the turn
+until the forks come down.
+
+28
+00:01:29,880 --> 00:01:33,304
+Back on the map, the reach truck sets
+the box down on a carrier.
+
+29
+00:01:34,440 --> 00:01:36,016
+The truck stays in Shipping.
+
+30
+00:01:36,256 --> 00:01:38,279
+The carrier takes the box to West.
+
+31
+00:01:38,830 --> 00:01:42,717
+At another station, a pusher slides the
+case onto a conveyor.
+
+32
+00:01:42,997 --> 00:01:45,478
+Once it's supported, the belt takes over.
+
+33
+00:01:47,070 --> 00:01:51,701
+And when this two-wheel Scout gets knocked
+over, watch the little levers underneath.
+
+34
+00:01:51,982 --> 00:01:54,000
+They push it back onto its wheels.
+
+35
+00:01:54,670 --> 00:01:57,968
+Now watch the speed on this
+hundred-and-twenty-kilo load.
+
+36
+00:01:58,248 --> 00:02:00,193
+QNX asks for zero.
+
+37
+00:02:00,473 --> 00:02:03,271
+It takes the carrier just over a second to
+stop.
+
+38
+00:02:05,150 --> 00:02:06,833
+Who can stop the whole fleet?
+
+39
+00:02:07,253 --> 00:02:11,993
+In this separate run, seven processes on
+QNX coordinate the shift.
+
+40
+00:02:12,273 --> 00:02:15,357
+Each grant to move lasts just a fraction
+of a second.
+
+41
+00:02:16,470 --> 00:02:18,523
+Now take away the traffic manager.
+
+42
+00:02:18,803 --> 00:02:20,523
+Its last grant expires.
+
+43
+00:02:20,803 --> 00:02:23,837
+The host starts braking before a new
+command arrives.
+
+44
+00:02:26,040 --> 00:02:29,978
+The supervisor on QNX starts a new traffic
+manager.
+
+45
+00:02:30,258 --> 00:02:32,398
+It reports ready in under a second.
+
+46
+00:02:33,528 --> 00:02:35,049
+All four orders finish.
+
+47
+00:02:36,780 --> 00:02:40,450
+Across eighteen recorded runs, all
+eighty-eight orders finished.
+
+48
+00:02:40,730 --> 00:02:42,558
+One fault test still failed.
+
+49
+00:02:42,838 --> 00:02:44,571
+You can inspect that run too.
+
+50
+00:02:46,490 --> 00:02:47,915
+Now it's your shift.
+
+51
+00:02:48,195 --> 00:02:51,791
+Scan the code, or go to loadwiserover.com.
+
+52
+00:02:52,621 --> 00:02:56,381
+Try all five robots, and decide which one
+to stop.

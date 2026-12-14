@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; media-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>LoadWise Rover · Factory Relay</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#ecf2f2;--sub:#a7b9c8;--mint:#8cead3;--amber:#ffbd80;--edge:#2b404e;--ground:#08131d}
+body{background:var(--ground);margin:0;color:var(--ink);font:16px/1.45 "Segoe UI",system-ui,sans-serif}
+a{color:var(--mint);text-decoration-thickness:.065em;text-underline-offset:.23em}
+a:hover{color:#fff}
+h1,h2,p{margin:0}
+a,button,input,summary,video{-webkit-tap-highlight-color:#feb46322}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+header,main{width:min(94%,1480px);margin:auto}
+header,.ribbon,footer,nav{display:flex;align-items:center;gap:18px;justify-content:space-between}
+header{padding:18px 0;border-bottom:1px solid var(--edge)}
+.brand{display:flex;align-items:center;font-size:22px;letter-spacing:-.9px;line-height:1}
+.brand strong{margin-right:5px}
+.brand svg{width:36px;margin:0 12px 0 3px}
+header a,nav a,footer a{font-size:14px;font-weight:600}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:6px 17px;background:var(--amber);color:#0a1a23;text-decoration:none;border-radius:4px}
+.cta:hover{background:#ffd1a7;color:#020a11}
+main{padding:22px 0 36px}
+h1{font-size:clamp(28px,2.8vw,40px);line-height:1.05;letter-spacing:-.04em}
+.raster,.section,button time,code{font:500 13px/1.35 Consolas,"SFMono-Regular",ui-monospace,monospace}
+.raster{color:var(--sub)}
+.section{color:var(--amber);text-transform:uppercase;letter-spacing:.1em}
+.ribbon{margin-bottom:19px;flex-wrap:wrap;gap:8px}
+.viewer{display:grid;grid-template-columns:minmax(0,1fr) minmax(285px,25%);gap:clamp(18px,2vw,34px);align-items:start}
+.stage{min-width:0}
+video{display:block;width:100%;aspect-ratio:16/9;background:#040b10;object-fit:contain;border-radius:4px}
+video::cue{background:#000c;color:white;font-family:Arial,sans-serif}
+.caption{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;min-height:48px;border-bottom:1px solid var(--edge)}
+#sequence{font-variant-numeric:tabular-nums;font-size:14px;font-weight:500}
+#status{margin:8px 0;color:var(--amber)}
+#status:empty{display:none}
+aside h2{margin-bottom:10px;display:flex;align-items:center;gap:12px}
+aside h2:after{content:"";height:1px;background:var(--edge);flex:1}
+#scenes{display:grid}
+button{line-height:1.3;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer}
+#scenes button{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:11px;min-height:clamp(49px,4.1vw,67px);padding:7px 10px;color:var(--ink);border:0;border-bottom:1px solid var(--edge);background:transparent;text-align:left}
+#scenes button:hover{background:#162b39}
+#scenes button:after{content:"";border:5px solid transparent;border-left:7px solid #7190a1}
+#scenes button[aria-current]{background:#163538;box-shadow:inset 3px 0 var(--mint)}
+#scenes button[aria-current] time,#scenes button[aria-current]{color:var(--mint)}
+#scenes button[aria-current]:after{border-left-color:var(--mint)}
+button time{color:var(--sub);font-size:14px;font-variant-numeric:tabular-nums}
+#clips{margin-top:25px}
+h2{font-size:23px;font-weight:600;letter-spacing:-.025em}
+.reviews{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:14px 0 30px}
+.reviews a{display:block;text-decoration:none;color:var(--ink)}
+.reviews img{width:100%;aspect-ratio:16/8.3;border-radius:4px;object-fit:cover;object-position:50% 40%;display:block;background:#162b39}
+.reviews strong{display:flex;align-items:baseline;justify-content:space-between;gap:8px;letter-spacing:-.02em;margin-top:10px;font-size:19px}
+.reviews strong:after{content:"→";color:var(--mint)}
+.reviews a:hover strong{color:var(--mint)}
+.reviews span{color:var(--sub);font-size:15px;display:block;margin-top:4px}
+details,footer{border-top:1px solid var(--edge);padding:14px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:10px 0;color:var(--sub)}
+input{max-width:100%;font-size:16px}
+input::file-selector-button{cursor:pointer;min-height:44px}
+#result{color:var(--amber)}
+code{word-break:break-all;font-size:14px}
+footer,nav{flex-wrap:wrap}
+footer{color:var(--sub);font-size:14px}
+@media(max-width:990px){
+  .viewer{grid-template-columns:1fr;gap:16px}
+  #scenes{grid-template-columns:1fr 1fr;column-gap:12px}
+  #scenes button{min-height:46px}
+  .reviews{grid-template-columns:1fr 1fr;gap:18px}
+}
+@media(max-width:700px){
+  header,main{width:92%}
+  header{padding:11px 0;gap:6px}
+  .brand{font-size:19px}
+  .brand svg{width:29px;margin-right:8px}
+  .cta{padding:4px 12px}
+  #pair{display:none}
+  .reviews{grid-template-columns:1fr;gap:24px}
+  .reviews img{aspect-ratio:2}
+  #scenes{grid-template-columns:1fr}
+  .caption{grid-template-columns:auto 1fr;gap:10px;padding:7px 0}
+  #clock{display:none}
+  main{padding:16px 0}
+  .ribbon{margin-bottom:12px}
+  footer{align-items:start;gap:12px}
+  footer nav{gap:12px}
+}
+@media(max-width:380px){
+  .brand{font-size:17px}
+  .cta{font-size:13px;gap:4px;padding:4px 9px}
+  #scenes button{padding:7px;font-size:14px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg aria-hidden="true" viewBox="0 0 40 24" fill="currentColor"><path d="M5 0H40L35 24H0Z" fill="#ffbd80"/><path d="M10 19L16 5H19L13 19ZM16 19L22 5H25L19 19ZM22 19L28 5H31L25 19Z" fill="#09161e"/></svg><strong>LoadWise</strong>Rover</div>
+ <nav aria-label="Online tools"><a id="pair" href="@MAP@?relay=F-N2-L3-B5&amp;view=compare">Compare brakes</a><a class="cta" href="@MAP@">Factory map <span aria-hidden="true">↗</span></a></nav>
+</header>
+<main>
+ <div class="ribbon"><h1>Factory Relay</h1><div class="raster">02:58 · 1080p · English CC</div></div>
+ <section class="viewer" aria-label="Competition film">
+  <div class="stage">
+   <video id="film" playsinline controls preload="metadata" poster="Judge/@MOVIE@-Cover.jpg" aria-label="Factory Relay, narrated demonstration" src="Judge/@MOVIE@.mp4"></video>
+   <div class="caption"><span class="section" id="position"></span><span id="sequence"></span><span id="clock" class="raster"></span></div>
+   <p id="status" role="status"></p>
+  </div>
+  <aside><h2 class="section">Play a scene</h2><div id="scenes"></div></aside>
+ </section>
+ <section id="clips">
+  <h2>Follow one box</h2>
+  <div class="reviews">
+   <a href="Open-Delivery.html"><img src="Screens/To-West.jpg" alt="The carrier on the route to West"><strong>Run the handoff</strong><span>Watch F-RT load PT1, check fork clearance and release the carrier. Browser motion rendered in 4K.</span></a>
+   <a href="Open-Lift-Review.html"><img src="Screens/Twin-stop.jpg" alt="Side-by-side replay of a turn at two fork heights"><strong>Would it tip?</strong><span>Compare wheel lift in two recorded Gazebo stops, then see when QNX allows a turn in a separate run.</span></a>
+   <a href="Open-Tire-Camera.html"><img src="Screens/Tire-Camera.jpg" alt="Two calibrated views of the left rear tire at the same time"><strong>Zoom in on the tire</strong><span>Step through the stop in 20 ms increments. Compare the gap under the tire with movement of the pallet and carton.</span></a>
+   <a href="LoadWise-Wheel-Loads.html"><img src="Screens/Recorded-Pick.jpg" alt="Tire forces measured during a shelf pickup"><strong>Check the wheel loads</strong><span>Pick one of 30 shelf positions and inspect how the load shifts during a straight withdrawal.</span></a>
+  </div>
+ </section>
+ <details id="check">
+  <summary>Check the video before uploading</summary>
+  <p>Select the MP4 you plan to send. This check compares its contents with the verified cut on your device. It never uploads a file.</p>
+  <input type="file" id="file" aria-label="Local film to check" accept=".mp4,video/mp4">
+  <p role="status" id="result"></p>
+  <div>SHA-256 <code id="digest"></code></div>
+ </details>
+ <footer>
+  <nav aria-label="Local files"><a href="Judge/@MOVIE@.mp4" download>Film</a><a href="Judge/@MOVIE@.srt" download>Subtitles</a><a href="Judge/@MOVIE@-Cover.jpg" download>Cover</a><a href="Judge/LoadWise-Rover.png" download>QR code</a></nav>
+  <a href="@MAP@?relay=F-N2-L3-B5&amp;view=compare">Compare braking on loadwiserover.com ↗</a>
+ </footer>
+</main>
+<script type="application/json" id="cut">@SCREENING@</script>
+<script>
+"use strict";
+const id=k=>document.getElementById(k);
+const film=id("film"),cut=JSON.parse(id("cut").textContent),pad=x=>String(x).padStart(2,"0");
+const stamp=s=>pad(Math.floor(s/60))+":"+pad(Math.floor(s)%60);
+const buttons=cut.scenes.map(([first,title])=>{
+  const node=document.createElement("button"),time=document.createElement("time");
+  node.type="button";
+  time.textContent=stamp(first/cut.fps);
+  time.dateTime="PT"+first/cut.fps+"S";
+  node.append(time,document.createTextNode(title));
+  node.addEventListener("click",()=>{
+    if(film.error){unavailable();return}
+    film.currentTime=first/cut.fps;
+    const request=film.play();
+    if(request)request.catch(err=>{
+      if(err.name!=="AbortError")id("status").textContent="Press Play in the film to continue.";
+    });
+    if(window.matchMedia("(max-width:990px)").matches)film.scrollIntoView({block:"nearest"});
+    sync();
+  });
+  id("scenes").append(node);
+  return node;
+});
+function unavailable(){
+  id("status").textContent="Open the extracted folder with Judge beside Start-Here.html, or play the MP4 directly.";
+}
+function sync(){
+  const seconds=film.currentTime,frame=Math.floor(seconds*cut.fps+1e-4);
+  const chapter=cut.chapters.reduce((at,[n],i)=>n<=frame?i:at,0);
+  id("position").textContent=pad(chapter+1)+" / "+cut.chapters.length;
+  id("sequence").textContent=cut.chapters[chapter][1];
+  id("clock").textContent=stamp(seconds);
+  buttons.forEach((button,i)=>{
+    const start=cut.scenes[i][0];
+    if(start>=cut.chapters[chapter][0]&&frame>=start&&frame<(cut.scenes[i+1]?.[0]??cut.frames))button.setAttribute("aria-current","true");
+    else button.removeAttribute("aria-current");
+  });
+}
+if("VTTCue" in window){
+  const en=film.addTextTrack("captions","English","en");
+  for(const [start,end,line] of cut.cues)en.addCue(new VTTCue(start/1000,end/1000,line));
+  en.mode="showing";
+}
+film.addEventListener("error",unavailable);
+if(film.error)unavailable();
+for(const event of ["timeupdate","seeked","loadedmetadata","ended"])film.addEventListener(event,sync);
+film.addEventListener("playing",()=>{id("status").textContent=""});
+sync();
+id("digest").textContent=cut.sha;
+let check=0;
+id("file").addEventListener("change",async event=>{
+  const token=++check,file=event.target.files[0],result=id("result");
+  if(!file){result.textContent="";return}
+  const mismatch="This file differs from the verified cut. Select the film in Judge.";
+  if(file.size!==cut.bytes){result.textContent=mismatch;return}
+  result.textContent="Checking the file…";
+  try{
+    const sum=await crypto.subtle.digest("SHA-256",await file.arrayBuffer());
+    const hash=Array.from(new Uint8Array(sum),b=>b.toString(16).padStart(2,"0")).join("");
+    if(token===check)result.textContent=hash===cut.sha?"Matches the verified cut.":mismatch;
+  }catch{
+    if(token===check)result.textContent="Could not read the file here. Compare the SHA-256 value on your computer.";
+  }
+});
+</script>
+</body>
+</html>

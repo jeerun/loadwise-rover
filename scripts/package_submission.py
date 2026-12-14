@@ -30,6 +30,15 @@ from scripts.judge_fleet_edition import verify as verify_fleet_edition
 
 MOVIE = "submission/LoadWise-Rover.mp4"
 ONE_MAP = "results/web-sweep/one-map/"
+BALANCE = "results/web-sweep/reach-balance/"
+RELAY = BALANCE+"relay/"
+RELAY_ASSETS = (
+    ONE_MAP+"film-edit.json",
+    *(RELAY+n for n in ("verified.json", "mix.json", "spans.json", "script.json", "voice.json",
+                        "LoadWise-Factory-Relay.srt")),
+    *(BALANCE+n for n in ("film/short.json", "film/silent.json", "film/frames.json",
+                          "film/track.json.gz", "delivery/4k.json", "delivery/delivery.json.gz")),
+)
 FACTORY_MOVIE = "submission/Factory-Transfer.mp4"
 FACTORY_PAGE = "submission/index.html"
 SHIPPING_PAGE = "submission/Shipping-F.html"
@@ -999,6 +1008,8 @@ def expanded_assets(archive,prefix=""):
     if prefix+ONE_MAP+"master.json" in archive.namelist():
         studio_code += tuple(ONE_MAP+name for name in ("master.json", "qr-artwork.json", "LoadWise-Rover.png",
                                                        "LoadWise-One-Map.srt", "Map.jpg", "TryIt.jpg"))
+    if any(name.startswith(prefix+RELAY) for name in archive.namelist()):
+        studio_code += RELAY_ASSETS
     grip_code = ()
     if prefix+"results/scout-grip-review/physics.json" in archive.namelist():
         grip_code = ("submission/Scout-Grip.html","operator_ui/export_scout_grip.py","operator_ui/scout_grip_record.py",
@@ -1441,9 +1452,15 @@ def recommended_film(files):
     return "submission/LoadWise-Rack-Dispatch.mp4" if "submission/LoadWise-Rack-Dispatch.mp4" in files else FACTORY_MOVIE
 
 
-def film_selection(archive, files, film, seconds, prefix=""):
+def film_selection(archive, files, film, seconds, prefix="", *, upload_dir=None):
     """Keep the offline study playable and name the separately distributed upload exactly."""
     offline = dict(path=film, seconds=seconds)
+    relay = any(name in files for name in RELAY_ASSETS if name.startswith(RELAY))
+    if relay:
+        check(ONE_MAP+"master.json" in files and all(name in files for name in RELAY_ASSETS),
+              "Incomplete Factory Relay receipt set")
+    elif upload_dir is not None:
+        raise ValueError("This kit predates Factory Relay")
     if ONE_MAP+"master.json" not in files:
         return dict(recommended_film=offline)
     master = json.loads(archive.read(prefix+ONE_MAP+"master.json"))
@@ -1460,6 +1477,14 @@ def film_selection(archive, files, film, seconds, prefix=""):
                   and a["sha256"] == files[qr]["sha256"] for a in art)
           and b"loadwiserover.com" in archive.read(prefix+captions), "Wrong One Map film or QR")
     offline["use"] = "offline study only"
+    if relay:
+        # Read only archive members, even if this checkout has a different cut.
+        from scripts.check_factory_relay_cut import MOVIE as relay_name, source_edit, verify as verify_relay
+        proof = zipfile.Path(archive, prefix+BALANCE)
+        mix = source_edit(master["sha256"], proof/"relay", zipfile.Path(archive, prefix+ONE_MAP))
+        master = json.loads(archive.read(prefix+RELAY+"verified.json"))
+        verify_relay(master, mix, upload_dir, proof=proof)
+        captions = RELAY+relay_name+".srt"
     upload = {key:master[key] for key in ("file","seconds","bytes","sha256")}
     upload.update(location="separate team handoff", url=url, qr=qr, captions=captions)
     return dict(recommended_film=offline, upload_master=upload)
@@ -3517,7 +3542,7 @@ def nested_source(outer):
                 yield source
 
 
-def verify(path, current_release=False, *, require_lwfc_originals=False, lwfc_original_zip=None):
+def verify(path, current_release=False, *, require_lwfc_originals=False, lwfc_original_zip=None, upload_dir=None):
     with zipfile.ZipFile(path) as outer:
         entries = members(outer)
         expanded = expanded_assets(outer)
@@ -3585,7 +3610,7 @@ def verify(path, current_release=False, *, require_lwfc_originals=False, lwfc_or
         entry = factory_entry(files)
         film=recommended_film(files)
         length=factory_duration if film==FACTORY_MOVIE else video_duration(outer.read(film))
-        selection = film_selection(outer, files, film, length)
+        selection = film_selection(outer, files, film, length, upload_dir=upload_dir)
         check(manifest["recommended_film"] == selection["recommended_film"]
               and manifest.get("upload_master") == selection.get("upload_master")
               and manifest["entry"]==entry, "Factory films or dispatch entry differ")
@@ -3733,7 +3758,7 @@ def embed_source(kit, source_file, date):
     source_file.unlink()
 
 
-def package(destination, current_release=False, *, require_lwfc_originals=False, lwfc_original_zip=None):
+def package(destination, current_release=False, *, require_lwfc_originals=False, lwfc_original_zip=None, upload_dir=None):
     destination = destination.resolve()
     check(destination.suffix.lower()==".zip" and destination.parent.is_dir(), "Choose a new ZIP in an existing directory")
     check(not destination.exists(), "Destination already exists")
@@ -3767,7 +3792,8 @@ def package(destination, current_release=False, *, require_lwfc_originals=False,
                                 files=files)
                 outer.writestr(kit_member(MANIFEST,date),(json.dumps(manifest,indent=2,sort_keys=True)+"\n").encode())
                 outer.comment = revision.encode("ascii")
-        report = verify(kit, current_release, require_lwfc_originals=require_lwfc_originals, lwfc_original_zip=lwfc_original_zip)
+        report = verify(kit, current_release, require_lwfc_originals=require_lwfc_originals,
+                        lwfc_original_zip=lwfc_original_zip, upload_dir=upload_dir)
         package_source.publish_verified(kit, destination)
         return report
 
@@ -3776,6 +3802,8 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("zip",type=Path)
     cli.add_argument("--verify",action="store_true",help="Recheck an existing kit without rebuilding it")
+    cli.add_argument("--upload-dir", type=Path, metavar="JUDGE",
+                     help="Check the external Factory Relay MP4 and English SRT before releasing this kit")
     cli.add_argument("--require-current",action="store_true",
                      help="Also fail unless the newest published release serves this kit's pages (use before submission)")
     cli.add_argument("--require-lwfc-originals", action="store_true",
@@ -3786,6 +3814,6 @@ if __name__ == "__main__":
     try:
         action = verify if args.verify else package
         print(json.dumps(action(args.zip, args.require_current, require_lwfc_originals=args.require_lwfc_originals,
-                                lwfc_original_zip=args.lwfc_original_zip), indent=2))
+                                lwfc_original_zip=args.lwfc_original_zip, upload_dir=args.upload_dir), indent=2))
     except (OSError, ValueError, KeyError, TypeError, RuntimeError, zipfile.BadZipFile, subprocess.CalledProcessError) as exc:
         sys.exit("Submission kit: "+str(exc))

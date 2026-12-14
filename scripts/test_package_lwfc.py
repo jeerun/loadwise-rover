@@ -1,5 +1,6 @@
 """Exercise the portable LWFC evidence checks on the actual film, sources and receiver page."""
 import io
+import json
 import os
 from pathlib import Path
 import sys
@@ -44,10 +45,23 @@ class MemberFacts(dict):
 
 class FilmSelectionTests(unittest.TestCase):
     film = "submission/LoadWise-Rack-Dispatch.mp4"
+    original = tuple(kit.ONE_MAP+n for n in ("master.json", "qr-artwork.json", "LoadWise-Rover.png",
+                                              "LoadWise-One-Map.srt"))
+
+    def select(self, names, changes=None, prefix="", upload_dir=None):
+        checkout = CheckoutMembers(changes)
+        data = io.BytesIO()
+        files = {}
+        with zipfile.ZipFile(data, "w") as zid:
+            for key in names:
+                raw = checkout.read(key)
+                zid.writestr(prefix+key, raw)
+                files[key] = dict(bytes=len(raw), sha256=kit.sha(raw))
+        with zipfile.ZipFile(data) as archive:
+            return kit.film_selection(archive, files, self.film, 136, prefix, upload_dir=upload_dir)
 
     def test_five_robot_upload_and_offline_study_are_distinct(self):
-        archive = CheckoutMembers()
-        result = kit.film_selection(archive, MemberFacts(archive), self.film, 136)
+        result = self.select(self.original)
         self.assertEqual(result["recommended_film"]["use"], "offline study only")
         upload = result["upload_master"]
         self.assertEqual(upload["file"], "LoadWise-One-Map.mp4")
@@ -59,9 +73,39 @@ class FilmSelectionTests(unittest.TestCase):
         path = kit.ONE_MAP + "master.json"
         old = CheckoutMembers().read(path).replace(b"loadwiserover.com", b"previous.invalid")
         for change in ({path:old}, {kit.ONE_MAP+"LoadWise-Rover.png":b"other"}):
-            archive = CheckoutMembers(change)
             with self.assertRaisesRegex(ValueError, "Wrong One Map"):
-                kit.film_selection(archive, MemberFacts(archive), self.film, 136)
+                self.select(self.original, change)
+
+    def test_incomplete_relay_does_not_fall_back_to_previous_cut(self):
+        with self.assertRaisesRegex(ValueError, "Incomplete Factory Relay"):
+            self.select(self.original+(kit.RELAY+"mix.json",))
+        with self.assertRaisesRegex(ValueError, "predates Factory Relay"):
+            self.select(self.original, upload_dir=kit.ROOT)
+
+    def test_factory_relay_in_both_archives(self):
+        expected = json.loads(CheckoutMembers().read(kit.RELAY+"verified.json"))
+        for prefix in ("", "loadwise-rover/"):
+            result = self.select(self.original+kit.RELAY_ASSETS, prefix=prefix)
+            upload = result["upload_master"]
+            self.assertEqual(result["recommended_film"], dict(path=self.film, seconds=136, use="offline study only"))
+            self.assertEqual(upload["file"], "LoadWise-Factory-Relay.mp4")
+            self.assertEqual(upload["seconds"], 178.04)
+            self.assertEqual(upload["captions"], kit.RELAY+"LoadWise-Factory-Relay.srt")
+            self.assertEqual(upload["url"], "https://loadwiserover.com/")
+            self.assertEqual(upload["sha256"], expected["sha256"])
+
+    def test_rejects_swapped_delivery_source_qr_or_captions_from_zip(self):
+        film = kit.RELAY+"verified.json"
+        source = kit.BALANCE+"delivery/4k.json"
+        for path, edit in [(film, lambda v: v["qr"][1].update(target="https://example.org/")),
+                           (source, lambda v: v.update(sha256="0"*64))]:
+            receipt = json.loads(CheckoutMembers().read(path))
+            edit(receipt)
+            with self.assertRaises(ValueError):
+                self.select(self.original+kit.RELAY_ASSETS, {path: json.dumps(receipt).encode()})
+        with self.assertRaisesRegex(ValueError, "digest"):
+            self.select(self.original+kit.RELAY_ASSETS, {
+                kit.RELAY+"LoadWise-Factory-Relay.srt": CheckoutMembers().read(kit.ONE_MAP+"LoadWise-One-Map.srt")})
 
     def test_earlier_kit(self):
         self.assertEqual(kit.film_selection(None, {}, self.film, 136),
