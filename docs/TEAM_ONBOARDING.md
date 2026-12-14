@@ -31,6 +31,17 @@ The schematic shows connectivity. Selecting a segment in **Inspect aisles** loca
 
 This is a preliminary routing worksheet. It cannot certify a load or a maneuver. Validate turning envelopes, traffic, stopping, lift stability, floor conditions and operating procedures separately before any equipment use.
 
+### Compare the plan with a shift log
+
+Start with [Shift review](https://loadwiserover.com/submission/Aisle-Planner.html#review). This example uses invented counts. The first job has a route via West but one of six trips was held. Select **Inspect job 1 on map** and **Back to log**. **Needs attention** keeps incomplete or inconsistent rows in view. **Next gap** locates missing counts. Three holds and nine completions leave one of 13 trips unreported. The single trip to check is already included in the three holds.
+
+1. For your own log, name the shift before saving the plan. Include the date and shift so identical jobs on consecutive days remain distinct. Open the plan, verify the closure and select **Shift review**. The new log starts empty.
+2. Enter final counts per job. Count a trip once. A hold with a planned route or a completion without one needs investigation. A missing count is unknown. The reason comes from the reviewer. No sensor or fleet data is collected.
+3. To use a spreadsheet, choose **Blank tally**. Fill only `completed`, `held` and optionally `reason` using the values under **How to count, import and resume**. Keep the other cells intact, including the job IDs. Use UTF-8 CSV, then **Import tally** on the same plan. The tool recalculates differences and missing counts. **Export CSV** and **Print** include all jobs even if the list is filtered.
+4. **Save review** downloads both plan and counts. **Open review** restores this JSON. Save before closing the tab or changing shifts. If the plan changes, **Use new plan** starts a blank log. Keep all local exports private. Use **Save offline tool** to take the application to a separate computer and transfer your saved review separately.
+
+The tally's `plan_sha256` identifies the exact planning CSV including its UTF-8 BOM. Its `snapshot_sha256` covers the full canonical plan, including unused aisles. These match `report_sha256` and `plan_sha256` respectively in the saved review JSON. The older 18-column tally lacks the snapshot. It requires confirmation after matching the planning CSV. Check unused aisles manually in that case. The hashes catch mismatched files. They cannot prove what happened on the floor.
+
 ### Test a shift with 295 trips
 
 A dispatcher can try a larger case without sharing site data. Download [Warehouse-24.json](../results/endurance-review/factory-square/aisle-capacity/Warehouse-24.json) with GitHub's **Download raw file** button. In the [planner](https://loadwiserover.com/submission/Aisle-Planner.html), choose **Open plan**. The same synthetic inputs are available as [Aisles.csv](../results/endurance-review/factory-square/aisle-capacity/Aisles.csv) and [Jobs.csv](../results/endurance-review/factory-square/aisle-capacity/Jobs.csv). They use quoted UTF-8 names, metres and a decimal point.
@@ -52,9 +63,16 @@ python -B -m operator_ui.aisle_planner --out build/Aisle-Planner.html
 node operator_ui/check_aisle_kernel.mjs
 node operator_ui/check_aisle_planner.mjs build/Aisle-Planner.html chromium
 node operator_ui/check_aisle_planner.mjs build/Aisle-Planner.html webkit
+node operator_ui/check_aisle_review.mjs build/Aisle-Planner.html chromium build/review-chromium
+node operator_ui/check_aisle_review.mjs build/Aisle-Planner.html webkit build/review-webkit
+python -B -m operator_ui.check_aisle_capacity --check
 python -B -m operator_ui.check_aisle_capacity --page build/Aisle-Planner.html --out build/shift-check
 python -B -m operator_ui.check_square_live --check results/endurance-v2/square-dispatch-live/receipt-a0b26f4.json --negative
 ```
+
+To change JavaScript, edit the readable sources in `operator_ui/static/aisles/`. Rebuild with `python -B -m operator_ui.paired_optics_build --aisle-plan --build path/to/esbuild` and repeat with `--aisle-desk` using esbuild 0.25.12. Commit the generated bundles and their build records together. An unchanged checkout needs no minifier.
+
+The capacity check with `--check` verifies [the recorded synthetic review](../results/endurance-review/factory-square/aisle-capacity/shift-review) against the generated page. Compare each new browser's `audit.json` with its engine record and compare the CSVs and JSON from both engines byte for byte. For a changed release, keep historical results and record fresh outputs in a new folder. Update the verifier's folder and review any changes in the 295-trip baseline before publishing.
 
 Use a new folder for `--out`. Omitting `--page` generates just the two sample CSVs without any browser dependencies.
 

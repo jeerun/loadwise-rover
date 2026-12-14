@@ -21,10 +21,15 @@ const [html,report]=JSON.parse(registration.stdout);
 const src=html.split("<script>")[1].split("</script>")[0];
 const pin=createHash("sha256").update(src).digest("base64");
 assert(html.includes("'sha256-"+pin+"'"));
-const code=readFileSync(new URL("static/aisles/plan.js",import.meta.url),"utf8").replaceAll("\r\n","\n");
-const prefix=src.slice(0,src.indexOf(code));
+const source=name=>readFileSync(new URL("static/aisles/"+name,import.meta.url),"utf8").replaceAll("\r\n","\n");
+const deployed=source("plan.min.js");
+assert(deployed.length>0&&src.includes(deployed));
+const prefix=src.slice(0,src.indexOf(deployed));
 assert(prefix.startsWith('(() => {"use strict";')&&prefix.endsWith('";\n'));
 const expose="site,wasm,kernel,solve,validateJob,calculate,spreadsheet,scenarioFile,restore,preset,newJob,parseLayout,customPlan,alternative,bottleneck,editExisting,exampleText,jobSheet,parseJobs,stress,stressSheet";
+// Run the full archive, limits and independent shortest-path oracle twice.
+for(const code of [source("plan.js"),deployed])verifyKernel(code);
+function verifyKernel(code){
 const core=Function("return "+prefix+code+"\nreturn {"+expose+"};})();")();
 const {site,kernel,newJob,solve,preset,calculate,restore,spreadsheet,customPlan,alternative,bottleneck}=core;
 const bytes=Buffer.from(core.wasm,"base64");
@@ -46,6 +51,7 @@ function checkRecord(c) {
 }
 report.cases.forEach(checkRecord);
 assert.equal(admitted,114);assert.equal(held,72);
+const archive={admit:admitted,hold:held};
 assert.equal(site.cases.length,4);
 site.cases.forEach((c,i)=>{
   checkRecord(c);
@@ -208,5 +214,6 @@ function verifyStress(plan){
 }
 [detour,shift,chain,full,{...shift,blocked:["L1"]}].forEach(verifyStress);
 
-console.log(JSON.stringify({nativeArchive:report.cases.length,presenter:site.cases.length,totalAdmits:admitted,totalHolds:held,
-  generatedChecks:checked,admittedLocal,blockedLocal,sha256:site.kernel}));
+console.log(JSON.stringify({nativeArchive:report.cases.length,presenter:site.cases.length,archive,presenterAdmits:admitted-archive.admit,presenterHolds:held-archive.hold,
+  generatedChecks:checked,admittedLocal,blockedLocal,sha256:site.kernel,source:code===deployed?"published":"readable"}));
+}

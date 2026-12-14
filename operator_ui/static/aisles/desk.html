@@ -13,15 +13,19 @@
 <body>
 <header><div class="wrap">
   <a id="home" href="Fleet-Orders.html" aria-label="LoadWise Rover factory map"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span><strong>LoadWise</strong> Rover</a>
+  <nav id="modes" aria-label="Shift tools" hidden>
+    <button id="planTab" aria-pressed="true">Plan routes</button>
+    <button id="logTab" aria-pressed="false">Shift review</button>
+  </nav>
   <div class="push"></div>
   <span class="private">Runs on this device</span>
   <a class="home" id="mapLink" href="Fleet-Orders.html">Factory map ↗</a>
 </div></header>
-<main class="wrap">
+<main class="wrap" id="planner">
   <div class="heading">
     <div><h1>Aisle planner</h1><p>Check a closure before the shift. <button class="link" id="sampleShift">Try a 13-trip shift →</button></p></div>
     <div class="buttons">
-      <button id="openPlan">Open plan</button>
+      <button id="openPlan" title="Open a saved plan or review JSON file">Open plan</button>
       <button id="useJobs" class="primary" hidden>Import jobs <span aria-hidden="true">↑</span></button>
       <button id="useLayout" class="primary">Use my aisles <span aria-hidden="true">↑</span></button>
     </div>
@@ -30,6 +34,7 @@
   <div id="boot" role="status">Opening the local route engine. If the planner does not start, use a browser with WebAssembly enabled.</div>
   <div id="message" hidden role="status"></div>
   <div id="walk" hidden><span id="walkText"></span> <button id="rankJump" class="link">Compare closures ↓</button></div>
+  <div id="trail" hidden><span id="trailText"></span> <button id="returnLog" class="link">Back to log →</button></div>
   <div id="desk" hidden>
   <section class="mainGrid" aria-label="Compare a route">
     <section class="map panel">
@@ -96,7 +101,7 @@
   <section class="shift panel" aria-labelledby="shiftTitle">
     <div class="top">
       <h2 id="shiftTitle">Shift impact</h2>
-      <div class="buttons"><button id="save">Save plan</button><button class="mint" id="export">Export CSV ↓</button><button id="print">Print</button></div>
+      <div class="buttons"><button id="save">Save plan</button><button class="mint" id="export">Export CSV ↓</button><button id="print">Print</button><button id="logJump">Compare with log →</button></div>
     </div>
     <div class="metrics" aria-live="polite">
       <div><small>Trips with a route</small><strong id="feasible"></strong></div>
@@ -129,6 +134,64 @@
     </div>
   </div>
   </div>
+</main>
+<main class="wrap" id="logView" hidden>
+  <div class="heading">
+    <div><h1 id="logName" tabindex="-1">Shift review</h1><p id="logPlan"></p></div>
+    <div class="buttons">
+      <button id="openReview">Open review</button>
+      <button id="saveReview" class="primary">Save review ↓</button>
+    </div>
+  </div>
+  <div class="warning" id="different" hidden>
+    The plan has changed. These counts still belong to the earlier plan.
+    <button id="updateLog">Use new plan</button>
+  </div>
+  <div id="logAlert" tabindex="-1" role="alert" hidden></div>
+  <section class="panel shift" aria-label="Trip comparison">
+    <div class="top">
+      <h2>Plan vs. log</h2>
+      <button class="link" id="tryLog">Try sample log →</button>
+      <strong id="practice" hidden>Practice · invented counts</strong>
+    </div>
+    <div id="bands">
+      <span>Plan</span><div><i></i><i></i></div><b></b>
+      <span>Log</span><div><i></i><i></i></div><b></b>
+    </div>
+    <div class="metrics">
+      <div><small>Completed</small><strong id="doneN"></strong></div>
+      <div><small>Held</small><strong id="stopN"></strong></div>
+      <div><small>Unreported</small><strong id="missingN"></strong></div>
+      <div><small>Trips to check</small><strong id="checkN"></strong></div>
+    </div>
+    <div class="top"><p id="logStatus" role="status"></p><button id="inspectLog" class="link" hidden></button></div>
+  </section>
+  <section aria-labelledby="tallyTitle">
+    <div class="top">
+      <h2 id="tallyTitle">Job log</h2>
+      <div class="buttons"><button id="onlyGaps" aria-pressed="false">Needs attention</button><button id="jumpGap">Next gap ↓</button></div>
+    </div>
+    <p class="hint" id="logHint"></p>
+    <div id="tallies"></div>
+    <p id="allSet" hidden>All trips match. Turn off Needs attention to see every job.</p>
+  </section>
+  <div class="buttons" id="logFiles">
+    <button id="blankLog">Blank tally ↓</button>
+    <button id="importLog">Import tally ↑</button>
+    <button id="exportLog" class="mint">Export CSV ↓</button>
+    <button id="printLog">Print</button>
+    <input id="logFile" aria-label="Tally CSV" type="file" accept=".csv,text/csv" hidden>
+  </div>
+  <p id="logNotice" role="status"></p>
+  <details id="logGuide" class="panel shift">
+    <summary>How to count, import and resume</summary>
+    <p>Count each one-way trip once at shift end. Leave unfinished or unknown trips unreported. Check a hold on a planned route or a completion without one against the original log.</p>
+    <p>Give each shift a distinct name before logging. Use Blank tally for a spreadsheet. Fill completed, held and optional reason. Keep the other fields. Save as UTF-8 CSV and import against the same plan. Reasons include <span id="reasons"></span>.</p>
+    <p>Save review keeps plan and counts together in one JSON file. Open review resumes it. Keep downloaded files private. No uploads or automatic saves.</p>
+    <p>Only width and path length are calculated. Check turns, traffic and handling separately. No machine commands.</p>
+    <small id="reportId"></small>
+  </details>
+  <button id="backPlan">← Plan routes</button>
 </main>
 <dialog id="editor" aria-labelledby="editorTitle">
   <div class="top"><h2 id="editorTitle">Use my aisles</h2><button id="cancelEditor">Cancel</button></div>
@@ -166,7 +229,7 @@
 <dialog id="replace" aria-labelledby="replaceTitle">
   <h2 id="replaceTitle">Replace this plan?</h2>
   <p>Save any changes you need before switching. A saved plan includes your aisle list, closures, vehicles and jobs.</p>
-  <div class="buttons"><button id="cancelReplace">Cancel</button><button id="keep">Save plan</button><button class="primary" id="accept">Replace plan</button></div>
+  <div class="buttons"><button id="cancelReplace">Cancel</button><button id="keep">Save plan</button><button id="keepLog" hidden>Save review</button><button class="primary" id="accept">Replace plan</button></div>
 </dialog>
 <section id="report" aria-label="Shift route review"></section>
 <script>@RUN@</script>

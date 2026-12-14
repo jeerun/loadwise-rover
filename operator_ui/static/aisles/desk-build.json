@@ -1,0 +1,23 @@
+{
+  "schema": "loadwise-aisle-desk/1",
+  "compiler": "esbuild 0.25.12",
+  "flags": [
+    "--minify",
+    "--target=es2020",
+    "--charset=utf8",
+    "--legal-comments=none",
+    "--format=iife"
+  ],
+  "sources": {
+    "operator_ui/static/aisles/map.js": "b21d259a9f490677cf4dd670a707fc5af8ccc1e6f992e2303213d25b8541c725",
+    "operator_ui/static/aisles/desk.js": "55449e39af6898e853504490970d3d82d3af90ce415afb1c09407fc35a66e804",
+    "operator_ui/static/aisles/review.js": "203942e3410c512e8dcfa312cc58ada5c3a0da14e0c70a3a8f263f8ff60349a6",
+    "operator_ui/static/aisles/print.js": "97bb4a564da01aaccf9023931618ac328c8740891e97178b4520c59f2bfd1023"
+  },
+  "output": {
+    "path": "operator_ui/static/aisles/desk.min.js",
+    "public_path": "inline:aisle-planner",
+    "bytes": 38694,
+    "sha256": "b74359b43997d5568da6b918e58182af4c20b23bc0c3d0029bf65d826c357e7e"
+  }
+}

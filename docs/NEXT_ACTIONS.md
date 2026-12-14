@@ -1,5 +1,7 @@
 # Next executable work
 
+For a first field comparison, use one anonymized past shift and a [blank tally](TEAM_ONBOARDING.md#compare-the-plan-with-a-shift-log) offline. Have the operator reconcile the three totals against the original shift log. Inspect the first exception with the floor supervisor. Record whether the difference came from an unmodelled turn, traffic, equipment availability, a changed load or a reporting gap. Keep unknown trips open until checked. Share only the agreed aggregate findings. No company worksheets belong in a pull request.
+
 Try [the 295-trip exercise](TEAM_ONBOARDING.md#test-a-shift-with-295-trips) first if you need a sample at the planner’s current limits. Those inputs are synthetic. No site measurements are bundled.
 
 For an operator pilot, ask a site planner to bring an anonymized two-way aisle list and one shift of one-way trips. Try [the sample](https://loadwiserover.com/submission/Aisle-Planner.html#receiving), then [use the site's measurements](TEAM_ONBOARDING.md#test-a-shift-with-your-own-aisles) offline. Check one route length, one blocked entrance and the critical width against the survey. Ask which maintenance option the report would change. Record any omitted one-way rules, turns, crossing conflicts and missing load dimensions before drawing an operational conclusion. Keep company files outside the repository.
