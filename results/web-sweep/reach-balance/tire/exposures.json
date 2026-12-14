@@ -1,0 +1,3741 @@
+{
+  "schema": "lw-tire-exposures/1",
+  "equipment": {
+    "schema": "lw-wheel-exposure/1",
+    "camera": "Paused optical replay of two host trials",
+    "inputs": {
+      "reach_tire.py": "1032640fa00e94255a1a412d45a8b079f3fbdcb026d69be9b9fb71a47108e156",
+      "capture_reach_tire.py": "3766fdb2d254c4e14a370d6cc73d3537e0f563b1aa39affaac43babdc2587a07",
+      "capture_reach_handoff.py": "53a2aef50ef96d7ba83f1c569c3c3fb3546446fcfc9a2997981244527a3f4dad",
+      "capture_mobile_battery.py": "5cf24d0144240de39dcdb0bfcb9456e08a88d9b31f2a9783df698123246a4a56",
+      "product_motion.py": "98cafa252e0f7bd89a8c9cb99efe82fca4c2cc72bedfe3c2aec23c0e6f86b07d",
+      "capture_square_factory.py": "0e1444e992220ea49b25bdfd022089ddbcac80a1cc38c61a61d80c7496f83236",
+      "finish.py": "d5e7d7df42840535528678b5f3159bac313970f37f65937e1ac8a1bd7c7a1833",
+      "factory_studio_finishes.py": "7307d9093a914f2bf19bad986b02360db869d9bcc97fdd8416e7c1eb8857bddb",
+      "scout_material_studio.py": "76f54c98375978b1918e0098f30d537140a63b1e440fea7e638d32cb7a23836e"
+    },
+    "motion": "78b31ab9cc41f5a9e82a20207b5bfb892c066d16ad084dc4d8cd214baa8ce118",
+    "original": "84a7dd17a483da914afdcc9fce4e430df0ca7374a91b9f490d92a92c2bcb38c2",
+    "gpu": "NVIDIA GeForce RTX 5080, 596.49",
+    "kit": "6.2.0-rc.14+release.52805.02189a84.gl",
+    "meshes": 88,
+    "triangles": 64472,
+    "textures": {
+      "assets/factory-optics/machine_shop_01_1k.hdr": "0c4b0aef41f93bd9f3ab598e8ca87c46813b67505d49331d42c86fde0f8d6b63",
+      "assets/factory-optics/rover-finish-v1/powder-normal.png": "fe83bc901f377828b12e1813a37de9b9738999765b8f7c05eb40423b9671677d",
+      "assets/factory-optics/rover-finish-v1/powder-roughness.png": "4b8a0479acd5a96c21702758eddf2aa915f2a3e47be6f2c6c2148e67554d1178"
+    },
+    "timeline": 0.0,
+    "isolated": {
+      "link": "wheel_rl",
+      "meshes": 12,
+      "triangles": 11680
+    }
+  },
+  "groups": [
+    {
+      "plan": {
+        "id": "film_rig_high",
+        "seq": [
+          267,
+          268,
+          269,
+          270,
+          271,
+          272,
+          273,
+          274,
+          275,
+          276,
+          277,
+          278,
+          279,
+          280,
+          281,
+          282,
+          283,
+          284,
+          285,
+          286,
+          287,
+          288,
+          289,
+          290,
+          291,
+          292,
+          293,
+          294,
+          295,
+          296,
+          297,
+          298,
+          299,
+          300,
+          301,
+          302,
+          303,
+          304,
+          305,
+          306,
+          307,
+          308,
+          309,
+          310,
+          311,
+          312
+        ],
+        "view": "rig",
+        "key": "direct-high",
+        "iso": 265,
+        "lights": [
+          2670,
+          2740,
+          1520,
+          1810,
+          0,
+          0
+        ],
+        "dome": 320,
+        "aperture": 36.0,
+        "focal": 83,
+        "samples": 128,
+        "eye": [
+          1.45,
+          -5.0,
+          1.1
+        ],
+        "aim": [
+          -1.96,
+          1.5,
+          1.69
+        ]
+      },
+      "photos": [
+        {
+          "seq": 267,
+          "image": "e431b02bc3dc00f22c71687a9512d9684d2ee1d83c92f1a84d413244843cbad9",
+          "record": "06a2a05c045c2f1201f79bf5159386ef70781b4d35307f0458f87be0322d2fdb",
+          "mean": 79.7125,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 268,
+          "image": "cfa4a1021010491e9fdfdd4d73236839ee6399690889f816f77512af87d3f112",
+          "record": "c4fb13b6ccadd2f49b8f2fabf77994948ffafb50064ef5f8e980402b854368e4",
+          "mean": 79.738,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 269,
+          "image": "00fd4ec21381d5927d5cd6eb4cd7e7260635aa42abe72ec02fc831f9ed08dcdc",
+          "record": "7577118058426bf2f0ee3bb018945320ef7fc7e9a5e937e51b63944d84d8519d",
+          "mean": 79.749,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 270,
+          "image": "73ba4ebb426a12291eb1dc48524b7d1ed296ab3b9d420b8860f3744eb66eee75",
+          "record": "2ecadcb96b73be6186c1200d48ba4a89b5db29db2c7a9117e8a84b9928695f58",
+          "mean": 79.7564,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 271,
+          "image": "66dea63baa643182e1ee771098b90207928fd50780fe6e5c2f9002dad5456e7f",
+          "record": "116678a73b5871b1ae9a02cb540dfa437f1ab74430fd1ba593985310555ef4eb",
+          "mean": 79.7691,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 272,
+          "image": "4128a30e590186166474cb4913de91e38bfa8ccbbadd38f09ad9f843dd343122",
+          "record": "fbe23316b710c0b03af4e59f94f56c0b51ce7ecf8cec2e8e91fdea158fb34101",
+          "mean": 79.7736,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 273,
+          "image": "a727760d733c665d23b0c3567ebd1048725346f1ebfcd2ff78d91161c0a2c758",
+          "record": "cd40fe21139b4ff013383e66e8e1fb67e21d987ee0b93d997c1fe362fa789fe6",
+          "mean": 79.7812,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 274,
+          "image": "1167783c9392d8335745d1afc8a2f985702338201845f1b5f36727f63e5f7f8f",
+          "record": "501ec6d2650f3293a4ca9d07aa21ba38ab701e138c187e9a7f04f497e27e9ae6",
+          "mean": 79.7905,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 275,
+          "image": "056db7dfadba9dbaa3691ad6925d9235e902068bc5fa2ba91f8f4dda508d1ae5",
+          "record": "e93032c9a4334881d4ca1716769d049905aedf3479d92afff157aa3f1a3bd10b",
+          "mean": 79.7974,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 276,
+          "image": "16873c483c9585c999f3aee5b3501d95cb53e9a94a969e363e90603f3aca64de",
+          "record": "d599bd9a2eaa4f389cdc852f6bcdce7775771f1138d81c9078b8b8591482c4cb",
+          "mean": 79.8008,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 277,
+          "image": "ff63171fe9b0a5bbf14673c22eb97dcbddf3ee4f332ae0aa5ae90d0460be3abd",
+          "record": "a5525c5966550a89fa2b7e61ae9ff3a41f86fea41a7823a19dccf2bfbd0f7f0e",
+          "mean": 79.8026,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 278,
+          "image": "6784d484fa5b675ce0c11a8d363551215912f107c86d1467e76d7009ddf5aadf",
+          "record": "f792461e2a22567f1c0022f28a5125edb3b4daa005bc45e44cd74470b8e015bd",
+          "mean": 79.8055,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 279,
+          "image": "50d8be5faeed14b56db105c6ebcbceb52fc5304fa034c0d66e7904d12beab409",
+          "record": "10bc297560feaed53f7197d610828705b03e6e29b3263a29634244469872f537",
+          "mean": 79.813,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 280,
+          "image": "5bd53f9414b0f5942be10f60a2de2462bea3523c424522d6af5a646c045db2c1",
+          "record": "5bb0c95fc8a1d94dedc9af263ac686d972bf23c2e27fce4f5ac53d50e473e3ff",
+          "mean": 79.8245,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 281,
+          "image": "e08f52526b992d2a7544707949bd144c0386958022909c0c4dfdfa657db8f7ef",
+          "record": "5d3428ef6d3467796e8f72bac1cef7181370fe07248ea2bfe07137866cd08df6",
+          "mean": 79.8284,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 282,
+          "image": "b6fbf353458d3ac74b5d1263ee5a24a680527817d98fb2c1df7e1b468f73ceea",
+          "record": "aa24815f6b0fc016dae1155027ce823aa1e806ca9dd2c3760c9eacba6586b9b4",
+          "mean": 79.8278,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 283,
+          "image": "08838c6b102b1e059f58bc7d64ab8d40a3c8ac69b323f36555e863ad8c167412",
+          "record": "00b3098aeeb72f20cfbcf53b516808f9521d2709e3d61667332aece0e751c73e",
+          "mean": 79.8223,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 284,
+          "image": "b2dab99204ccb7685977ff9874ec52edd3f33733757b2295da3dc2fc05fc4a23",
+          "record": "9d59d790c848bf95dc26eb2421b956cbaa4a5e4d404ed229cc546290b3d1f8d6",
+          "mean": 79.8356,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 285,
+          "image": "a407cf1efd2eeb554e57292972f5fd3040d1610746ea11227a6318d8ccfde94a",
+          "record": "dafddee71a33cbe28c3ab37387443b0c55f799e86c0f2ec94f1d9fb9a73cb0a7",
+          "mean": 79.8413,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 286,
+          "image": "f45ab0a7a8e09447095796b23e654771c750601c2dc6bcd4fd4b77008c1e20f5",
+          "record": "a6b8b908d697ceed99305ab7aca33680dfad323174273634e596848a682724dd",
+          "mean": 79.816,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 287,
+          "image": "dbec586ab2c4e9c4a555a07121eb1e9c76ea69ee92bb32368fb5bb42aad176ae",
+          "record": "33d7fd39d201b6eace53240a16482de9f76ed7957da1176f79484f7bd12a9038",
+          "mean": 79.8081,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 288,
+          "image": "ccbb048a401154b53b46482e9004ea894cfdd4e6946a83ae6cb758bed17cff64",
+          "record": "21d7c99f299e84c01846326ee8bed6cbd50f3d8d4156f931d2036c285eaf0dcc",
+          "mean": 79.809,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 289,
+          "image": "0da5684ed49682c4db343c5bd005f6c1df4c7a5e32ac82335d8d9b03a4546602",
+          "record": "f7fa3ded256b63c698ae7b286b73bc2f09b39c2085cd1858290a009c77647ad6",
+          "mean": 79.8109,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 290,
+          "image": "912069e212f9afb72bb943e2d3c6c8531a5add04a6e0ddcdea9a0a5f59e8908a",
+          "record": "7991dce2c8c92c2fb9359404fc58867b1f2680bdf5279681436255df15d0fca4",
+          "mean": 79.7947,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 291,
+          "image": "ee8f50de506f7832425e366d323189fd65fc576b8e29241964cac0efd0551a02",
+          "record": "6ad53de6839d3542eb595ca43249edfbf54531996a06c52b9efecd01bd913dff",
+          "mean": 79.7937,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 292,
+          "image": "b6998916c7d276ce378551b11cc9c18a2ff2b8f3dec03891645f44f9006a8d96",
+          "record": "661f5acf3828c159a483232cc90f8cad49055c15bceb1f64186ef2ff0697801e",
+          "mean": 79.8048,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 293,
+          "image": "95545f4ce2dfb62a4a09fb512ed833d8ee9db3b2fefb68caddbc0981ef52c272",
+          "record": "95bb74dbe0cafbe17001693cf9fde490e66e72d014ee5bc15c54417a2af63259",
+          "mean": 79.7971,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 294,
+          "image": "2caea19d4dc3b5967671a8f9f87713f280e66cbddfc901a44587863a8a1d152a",
+          "record": "e9cc0a9817012d5196eec0611a6eda98d9f5d4f11487ca4de698d4e6411e0bf1",
+          "mean": 79.7989,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 295,
+          "image": "51c866a136cbd44571635e6833727d69a01e376348ffe9edd1c87adc084e88fd",
+          "record": "6e4535770634068e965f7f0598d401d3431616d1c9366c6c224a81ed1b3df068",
+          "mean": 79.8002,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 296,
+          "image": "c7a8979c2fa5b724f8e1daa0194b668f2a2c9ca413d561d4862c7977cb546c05",
+          "record": "f8a2fe08c972d9e0947fa251b32563592f5b640ba218757722845ae5682f8c76",
+          "mean": 79.7955,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 297,
+          "image": "3defb490e74c2f506da46e06ee11769ea08a2ecd83f0929bd5f7c2da6133845f",
+          "record": "e49045f91c3513511ab62cdad9410e48df120d20d72e9f4d193ccbedcd3fea20",
+          "mean": 79.7866,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 298,
+          "image": "fe8e17b1a497d2cb914e1b45a62fc80c23eb87fca6f4bfcbd797202ba0416636",
+          "record": "80f499291aaafe45a61f2c024c6d0d36dfb01753e120795ec77da837f2ea1d07",
+          "mean": 79.7879,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 299,
+          "image": "9eb806b40370c1b47b09c11c2fe7d8690590b5b8ea4d9beb9263a2f8ee7d58e1",
+          "record": "b789b95646f9efd6eba7090012445bc125192589023ee545b8ab01d0c7aea014",
+          "mean": 79.785,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 300,
+          "image": "45f60c1470f9105d99b1da2855e827a93562e9e1fc10ede842465ba697f4836b",
+          "record": "6342bd7d6c9234a3cbebdc4f851352b2abf9c81efb79a0295641dc2e534b30b3",
+          "mean": 79.7835,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 301,
+          "image": "448339bc82477d44baad90344f22564745144728d925c43c4e19226f34f5148c",
+          "record": "7fe5d3a390759c44b7511519c11ca7e4a09e42284f28ee0c52fc663cc8008ef1",
+          "mean": 79.7752,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 302,
+          "image": "ff194a696715588776929b47bf1e8eed26d88c690ce76707a8b97bcedecec4db",
+          "record": "1e5ae338405a3ebc5080167ba8612b4f91ecf39d8953627d15be6559dfaa0105",
+          "mean": 79.7684,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 303,
+          "image": "9aab3c240ed1c0010a0f15cdf313e6e8b9a2d9f1a2bb3ed6d0424646523eae77",
+          "record": "175fe91f8dffc3ee3448172f3ecd09d9a49d44dafc8a0cfe9bcd49d25d97f198",
+          "mean": 79.7595,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 304,
+          "image": "d75f6c3512bcbf3e625c5069075714448875dcdff128dd6734eb01fdf0d10158",
+          "record": "af46eeab7aa97fbee705f6226a3d06cb76c8efe5cc4aa22f4f8933be82826138",
+          "mean": 79.7636,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 305,
+          "image": "e8ca23521fd82f43506b46776753233ce72f479569bad4e535142cb5e4421ee9",
+          "record": "a7f8bb6cf174ca2b96c5300d67d5735767adeca465aaadd5abb1f8ff06829868",
+          "mean": 79.7639,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 306,
+          "image": "95ce288ea1f00e63bf8ffa21e489f24a4a54d7463d3ed3ccc1ee0199d7d86a77",
+          "record": "805e2eb23230c23b1e6badab8e1f9d12ce774f5c6bf734976763824d89c9754f",
+          "mean": 79.7549,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 307,
+          "image": "e51c99b730f5bfec8bc56c3a98b6b5ae644f00ed030cf19843658311f347d58b",
+          "record": "66f94cc0a007e548e868a350c6cd7edb9804ead06b5018b1b6d22fc713066fd6",
+          "mean": 79.7539,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 308,
+          "image": "9879f4702001187cdb07d26ff3689528303d839550fe5298dc210c85967556f5",
+          "record": "acade95b351c83945d46649e52a24860a937f28b188e05e1815a5a7abd8fa3c3",
+          "mean": 79.7642,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 309,
+          "image": "5efcde6926961a10fecc48b0cd9f80514840232bfbabad01792d2bdfe4a0ef07",
+          "record": "be441677f52c4babd85cb0c107bca8a1a8e1dc256c2c148cb5376beeb018864b",
+          "mean": 79.7637,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 310,
+          "image": "04da72f9026787bb6f08a7cfbd160adbdab54e13ade1a8bfcea5f18c5c57da1b",
+          "record": "76729b08b15f66ecef9d0aded746f092fbf88ba30b6244e607ed3f28f8f9c7a6",
+          "mean": 79.7743,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 311,
+          "image": "979c8eb42b3f592924178ee711986845585ad3351e0f47a151d65362b1fdb804",
+          "record": "b0b9c86217074c23bcd064a87776523176efad7ebf02460befebce786e4e8e0f",
+          "mean": 79.7687,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 312,
+          "image": "5ecf6c90541c52b8b829fa16aba299389c716a29dd39cb6add5eabc88af69ff5",
+          "record": "92b1877809ca7b779342d16d5af3d6beb0046951e191cb65511197a3af8fdbb1",
+          "mean": 79.7775,
+          "gauge": null,
+          "backlit_rows": null
+        }
+      ]
+    },
+    {
+      "plan": {
+        "id": "film_rig_low",
+        "seq": [
+          267,
+          268,
+          269,
+          270,
+          271,
+          272,
+          273,
+          274,
+          275,
+          276,
+          277,
+          278,
+          279,
+          280,
+          281,
+          282,
+          283,
+          284,
+          285,
+          286,
+          287,
+          288,
+          289,
+          290,
+          291,
+          292,
+          293,
+          294,
+          295,
+          296,
+          297,
+          298,
+          299,
+          300,
+          301,
+          302,
+          303,
+          304,
+          305,
+          306,
+          307,
+          308,
+          309,
+          310,
+          311,
+          312
+        ],
+        "view": "rig",
+        "key": "direct-low",
+        "iso": 265,
+        "lights": [
+          2670,
+          2740,
+          1520,
+          1810,
+          0,
+          0
+        ],
+        "dome": 320,
+        "aperture": 36.0,
+        "focal": 83,
+        "samples": 128,
+        "eye": [
+          1.45,
+          -5.0,
+          1.1
+        ],
+        "aim": [
+          -1.96,
+          1.5,
+          1.69
+        ]
+      },
+      "photos": [
+        {
+          "seq": 267,
+          "image": "0dadb024ca181eb71ccccd5ee8902c69e90d365c50d13487c7657a0209db9fc1",
+          "record": "4e59d5aa6de4c9200212b7b71216fd08e0a50f5b47281554a79bcc91ee5c7d29",
+          "mean": 81.5687,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 268,
+          "image": "353f2684a4a7c5e704bdf3cea839d81ddc48832be6be1a61b61572361023d4c6",
+          "record": "5367c3644ae483537911fe906e99f5c0da3eee9baceeab308796b4e7db24c872",
+          "mean": 81.584,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 269,
+          "image": "4d7d3bdba8e55d4cb1d8244e01086f6cf9e7aa48aed7014700e8b527fcbeea53",
+          "record": "f0c4f82560c6a44f0ea7e7a88cb51c315bcdf227bd5e833e74a3c6abde2087fb",
+          "mean": 81.5951,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 270,
+          "image": "29ac70a276fc5b84370f47bc63c66c089de3b6ec2c23c08321c49fc6f66622cd",
+          "record": "f9ce4c1610b216a9c1f9104477cf08a933d191b0c831337f4a322a42fd0a1bc1",
+          "mean": 81.5974,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 271,
+          "image": "efd0471b18054fbf82c7abb8f283b91dddf7b6df9c743c9fc55be44769b6e59e",
+          "record": "30e44b0e3b2fd4cf22927543d7a665c361e89eab742c2a32fe9b3b88e8ad096f",
+          "mean": 81.6009,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 272,
+          "image": "63b76766a4c4b7a5bcbaac1e52081bbb8f01dbc7f486f313e960fe8dfc09fc9e",
+          "record": "b22afb374effb99ce7a0a35b3223f8e185694badd852f6734e61acf47e8b6559",
+          "mean": 81.6157,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 273,
+          "image": "7ac16e195e45428be645bdfd6864919dd9107144673adecad6a39c80f534e5f4",
+          "record": "a00c185e78f5f8daca3a3b2851398fb2d95c487f6703cb8650c839765d2140a5",
+          "mean": 81.624,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 274,
+          "image": "74925d8e1922b3b9df1d5726399a9e4e5dd6fc3a15d4e765a007974542a820e3",
+          "record": "1928be0eea7105f530107b0c8d8d63a3f1bdd24894a33ae4316adef311475edb",
+          "mean": 81.6175,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 275,
+          "image": "f6cec6d1ec5ef9f12fdbef4dfc893bb43afef6b828c5ebb1ba8a77f192a56f2b",
+          "record": "5ecd723a24894ee22768330a004f38a648d0699471d2ec1fcd4af4784d1f3a22",
+          "mean": 81.6185,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 276,
+          "image": "0d296e82f377fabd2904a39981f6373805c4db2fc205bbcebf136b4748dce3eb",
+          "record": "56e167bed6ac44d7f69d3698b6ce5d67922538493c4ade9a5204b1ba82c1179b",
+          "mean": 81.6092,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 277,
+          "image": "98b8f4c9fa5d23b000aca6d605d2a4a0558a8ce14c2ce6be994d13839ac3ed4f",
+          "record": "964672cfe2adb0c214dbc823eb8d7658cd873b5b0baffbe8cc14299f3dacf849",
+          "mean": 81.6153,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 278,
+          "image": "5e6e7002c44d42dc986f59405183d6dae2bfa6df5552efada5c78fbd29c761da",
+          "record": "3f7e5abafc6cecc6826706a059c2c0f0c9ec369252f98272eb7a1eac3b072779",
+          "mean": 81.6244,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 279,
+          "image": "5dfec126f681340be7fc67c1dc6ce4369a7b50612c843f74764d94d428bbd6dd",
+          "record": "49f8487c33dafce2b6798de379dec6bea8a4ab9dd0b3988a9a726c372d4f2152",
+          "mean": 81.6253,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 280,
+          "image": "5d05ad2f7fe11da6ec5fe15c3f22eb86e95db192c683b9f997399557d1eb16a0",
+          "record": "206b824f09806596c88721c81909989208dec166b17037e6622092e92bdda19c",
+          "mean": 81.6258,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 281,
+          "image": "2b5fd3195799b668d29776bda3acfd0e2e3b3820cc2aa3c0f48a0deee4da1761",
+          "record": "61a8151f3ddc83a0d89f7637afcad3ce84fcd09a6168f551161189554589f71c",
+          "mean": 81.6452,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 282,
+          "image": "eae4cc737bb5c5f54fbb90755a51d7803a93f1e20c9b155c95376600e1551d12",
+          "record": "6ff22a1a94403c7fd5f98155d254a932905a6e279afe61709872e55d2ec9bf2b",
+          "mean": 81.6371,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 283,
+          "image": "f2fc180b83eec62438aeca61b97c4023e1c78035d0c073c562721611ecb4b9a2",
+          "record": "9eef0c2e07589d2f445073a164009d5f834128cb1650d31f3c7ea5c544104637",
+          "mean": 81.6363,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 284,
+          "image": "e5d21fa591597da5d8251f295966c45e5b59f178bc18a180629f35557a3bca60",
+          "record": "a5a12a72b0c304ebcf054ca2543afe4e9c97e0a36fa0aadeab881817fc4119f6",
+          "mean": 81.6362,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 285,
+          "image": "6f120e4554c0e5e7ddd213f2f21dab58d82a7bb39148445b4cb466e1ed3f9eb2",
+          "record": "f7dc5ff274b8c1a1d3600839e82fe8e718b46546b3702b17488bbcf0d95dc8a6",
+          "mean": 81.6423,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 286,
+          "image": "2a0246d19a06296631e8f4e35d7005fc987218982219ce0a5d99cefb8f864b9c",
+          "record": "da5ff61c3d622ce20fa2c5e3b1ed56782f97b923ed901b91a807c0957f2de2f2",
+          "mean": 81.6443,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 287,
+          "image": "8f960303467673ba983cea4b2c0e1f1d3c77411578390dc12a0572ac69be3fdc",
+          "record": "237d94eb58eb9224a9c770fdec539d4e8e012245c8d4f2725e1e5431cd79f718",
+          "mean": 81.6465,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 288,
+          "image": "1ec38c61ec4c89bf186ccb3b461d81dbe57d25373fa94905369f7055741b696a",
+          "record": "63c742518f61946b59746c4ac558e649a3cb8caad7d90cee68f49d50bcfa394c",
+          "mean": 81.6437,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 289,
+          "image": "b2648e7f621bd67cc60e250a1257d7e4bc1b0c127855b915d20ea5ab00e9a9a1",
+          "record": "d5c5b0f6654e0891570840cde74dbcb19b502a14ccefdea11a667543bbc644fd",
+          "mean": 81.6466,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 290,
+          "image": "77db14b831e2d6f39aca2addc344e22a23498cccc45a737bdd702c8983ff799c",
+          "record": "0184a844f494dc976bda4fc33f552a7678092a1ae02f9ba59d49959c841aae1a",
+          "mean": 81.6561,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 291,
+          "image": "ce6d88d71173892823b9388a434c2d27eaa59f3965c35fc26ef23952fc554678",
+          "record": "aa4d3baf065b78a6a78cf30e62b91d0835f55e9a00f310c73c76933d6331d108",
+          "mean": 81.6509,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 292,
+          "image": "51aae5c7d5b6fcd2b759b6e6fe278590685ece3c69571b62f5a8a0f5929ee89c",
+          "record": "d9b156e5b257f53e32be046c4bb22b540259c78f49198bf4070b23d42ba9bb44",
+          "mean": 81.6442,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 293,
+          "image": "e74301f3ee2e75ffda5d942d7a0c33d345471e156ca7d3a605e54bb2af1f5d17",
+          "record": "f4411a2e4ae455abcc7609a2cb58739a65888b867828f40b589209612db2b801",
+          "mean": 81.6586,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 294,
+          "image": "3323077573939b26fc1da0bb5b8c18aec75d9c8e25a45903dafde65b186fb35d",
+          "record": "7c0c9ce29e4cfaa14f4a326ad2a076f37147f083d300130ee9ed7f9fadcbd998",
+          "mean": 81.6656,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 295,
+          "image": "f1d2e6de86b9f16a48f28872c03213e431345ba8a6e54df9a0debc191f1ec10d",
+          "record": "145bc622ce23f471b385856ff90dc305020e1e6b60c9535f71a36dab3ac97231",
+          "mean": 81.6611,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 296,
+          "image": "a47193f1a833ed7dfd531fca2d05744f893e34524caee972fd136e6ab55b1a43",
+          "record": "acefd97531e019e22c5563609385203a578a345571c6f86776029208241b0387",
+          "mean": 81.6486,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 297,
+          "image": "f3cc85c682249c3a213ddadfbc9351951e3a2efa54a3a403cb98554c90d10735",
+          "record": "ff020347efa96f0a06ece3633ff06de42fcb0cd28ba96323ffd17eeb84cb0196",
+          "mean": 81.6633,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 298,
+          "image": "e634cde6b28a6d2a523f84753cb6c29408d8698bf059cbc6fe682104dddf68da",
+          "record": "6708830e1837fab7fd42ef241ee5d74748518f80a68de54bf9262efb7413d415",
+          "mean": 81.6621,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 299,
+          "image": "f8cc6b8de2629da43d13f38fab4fb69aee1015e02b9924c96ef8ac98e976d523",
+          "record": "1c7e2d572db9d7772b9ba1681c00694a84ba444f51ea8910bf7a571b7a32eb91",
+          "mean": 81.6427,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 300,
+          "image": "1b4ff25810a4d842f9fd0bb49710710ea7b50cf4f5805fa2c5801946f912a1d0",
+          "record": "b1df45577c9e521f4221c08609fdc6b673394d23f6a80df71c1353d0ef260fc8",
+          "mean": 81.6424,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 301,
+          "image": "afd0f07eacfe7e7e5297f5cb588076f7303df593a43f8218d9b21d8e9f0b7751",
+          "record": "cae87cf5f7b33155883420f190a74394e457c985e195810af0c8d21c43b01d83",
+          "mean": 81.6489,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 302,
+          "image": "ed97c823b50c4d4d5029b31f1d0b9da9a19c98070f0f278c6579f0688d9c847c",
+          "record": "0fb295a150603a99fe2e3d1f3788545fc1ea82158d3b22c94d57c0ff397b877e",
+          "mean": 81.6513,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 303,
+          "image": "7ae06fc546aa99144be0cdcf1018bcdac4e711150efcf42ed52c838759523b83",
+          "record": "06ea68a195db5f8929800d5e67642a4c125c47643a27b4452367f9289e909d64",
+          "mean": 81.6601,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 304,
+          "image": "20fc5c62e5b3d59b07ad688e5531b3f45acf4bb0a82f81cd920e6fbbc9cc15d1",
+          "record": "80e11cd8758bb73c9600790044646871166b14b439537744b846d05cc68ef5b3",
+          "mean": 81.6587,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 305,
+          "image": "a3349b0dd78e2816faf9524494318778537366638a418d2c0b25caca76ef033b",
+          "record": "452974b3b896947e6fbd24e73dc52d7cd45a9d353e395fc8b5b360cf241232ac",
+          "mean": 81.6505,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 306,
+          "image": "b77ed5941d535d71fad9d72f5b4dd9fb95f61feacf3cef99e9939f0a69aa16e0",
+          "record": "6420856c3ff3bc0ecc3caa4b15af21018cc4503bca015e2ee0fec13c1f8202c5",
+          "mean": 81.6464,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 307,
+          "image": "738cb8b7dd566a2b212ab9c07b18cd9f1d4dd52e87032a0f8b56a57ae5fc49ff",
+          "record": "b04eb23b80c57551c475f068a41f413147cc337626689d4bea929918cb4d07f3",
+          "mean": 81.6458,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 308,
+          "image": "826fa9c7a66c40e2bb72f54cda03921960e78c1c7fa70276f4ae6ca8e3b2c903",
+          "record": "24da6f5da893c117c367e9d46bd0544ba4411e0610f1d5b305fa72dba84d3d91",
+          "mean": 81.6463,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 309,
+          "image": "f9211f806891b8e364920554bb7c678f4da16a3b41aed5d1cba6fab859280ffb",
+          "record": "488e7ee70befc0eca0723ca0f27ac8e19069a2d9957610f413085161b76a09ec",
+          "mean": 81.6496,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 310,
+          "image": "873e44913af16a0d20545f99331930fd148622c2bc6b93b8152ea3e80a54b94a",
+          "record": "8fce33606f33c27b9a0488d5b47dc2baeb5bee46ae3c35b6a7583258befa9e15",
+          "mean": 81.6491,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 311,
+          "image": "021548faee45c60fe70652c70560526a2ee681fcc9ca6f46fd07f6a1215a3693",
+          "record": "50514a18bb889e317fce24851a48d20d898034035d502f43bf8af8bf43b059d7",
+          "mean": 81.6509,
+          "gauge": null,
+          "backlit_rows": null
+        },
+        {
+          "seq": 312,
+          "image": "514bef14aacf94b715a24aea72feb84da28e368eb2861c19fd3c7f103354cb05",
+          "record": "5c86e7e0ebad5d20b5a4b0b900e456420b92e2a07d694801c6209412adc8825a",
+          "mean": 81.6534,
+          "gauge": null,
+          "backlit_rows": null
+        }
+      ]
+    },
+    {
+      "plan": {
+        "id": "film_tire_high",
+        "seq": [
+          267,
+          268,
+          269,
+          270,
+          271,
+          272,
+          273,
+          274,
+          275,
+          276,
+          277,
+          278,
+          279,
+          280,
+          281,
+          282,
+          283,
+          284,
+          285,
+          286,
+          287,
+          288,
+          289,
+          290,
+          291,
+          292,
+          293,
+          294,
+          295,
+          296,
+          297,
+          298,
+          299,
+          300,
+          301,
+          302,
+          303,
+          304,
+          305,
+          306,
+          307,
+          308,
+          309,
+          310,
+          311,
+          312
+        ],
+        "view": "tire",
+        "key": "direct-high",
+        "iso": 148,
+        "lights": [
+          1540,
+          1670,
+          1350,
+          1200,
+          4900,
+          3250
+        ],
+        "dome": 320,
+        "aperture": 1.28,
+        "focal": 50,
+        "samples": 128
+      },
+      "photos": [
+        {
+          "seq": 267,
+          "image": "df782b1d9dad03436f61be7f2a75f203708443b284d9342bf202de69ef207223",
+          "record": "c86d7503eeef7b6fba8cfc3178858fb821c5e920b0a9f031d8ffcf3205a34473",
+          "mean": 49.8458,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 268,
+          "image": "7e764104f229f6355700bf8ef2e9a800181543c569ea2730b9209112c680a797",
+          "record": "d2a698c6b68ca2fd89ac75d0d055d45490e77fd2b769d8900f7074d5019f40d7",
+          "mean": 50.1087,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 269,
+          "image": "b0afe0a5893a24affc02dc987cb0b0df7e342dde15c647e52c08880e46edaf6c",
+          "record": "2a8e4ffb86d5fdb61702b834d0c97a9af039d58e28497c51cb1b482e2faa3615",
+          "mean": 50.4106,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 270,
+          "image": "c6b4113514af4c51cba387f8a2bd8b7019970a973b6836d61c4b9d26a55a9aca",
+          "record": "9939bd4a3492497f1f5741f2e0b613970e3cacd5bcb3198008157e9cc3201eec",
+          "mean": 50.7411,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 2
+        },
+        {
+          "seq": 271,
+          "image": "71965e340145f69423381898000f65704e24519e8e10223718252b6689bf721e",
+          "record": "2fddd236221c1d081b8a6928dae18a84e78e0ad3fb2985bee10e80bec9351f1b",
+          "mean": 51.0643,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 272,
+          "image": "7948670bd6993d93438b3294b33149a642565deabbc4a4183d2dc760c5193728",
+          "record": "64236434072f24d6d7fcf61114ad289b1111045ed4f0f110027261531bc11717",
+          "mean": 51.443,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 273,
+          "image": "7749e5b5c29854e35a59a2d6baa2bc07d775a081aad6890c39ed49135be0dce2",
+          "record": "84fc620f55f9cd4982c8e232111da6daea0539756190450d129a8a9ea17cca9b",
+          "mean": 51.8593,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 274,
+          "image": "a9c2241690660f20f8e4023cfea5caec10046536558e9c424356fdc3807dae73",
+          "record": "4b8cc791f76592bc38002e19beaf5ee754ac5dcb8bfe33a1ee2b7d74f8a3d8f1",
+          "mean": 52.2624,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 275,
+          "image": "b0e3d4cd43acfb78424ba7ef03ba30cb9c2b430d323d3138ead9942d81af8ece",
+          "record": "55b4b9cd0078a13c8ab3027e975aa458ba944e3f504c337a04bb057f861b9938",
+          "mean": 52.6972,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 276,
+          "image": "5fe760ea647f6865f3438a649aff33351a0d93f599b2f02ce8326d9a785d9df0",
+          "record": "be65255b71118917c0cbaed70f779ea800b9972f8babd7a54dde3e9da5e205d4",
+          "mean": 50.5999,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 277,
+          "image": "74f45ac1c043d71b092bd23bd51a16fa064bd43a4addf21552326d735d05dbf9",
+          "record": "caea85e6c067da1baee63669fe574d314fc90258baecb6aa4d520250985e13b8",
+          "mean": 51.0843,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 278,
+          "image": "782efe3246e85831d71064a0213fa9d137e54a09d3c50147f6daabce71cd2a74",
+          "record": "10ab8d5f99a3312a3c9b2d47b1bef258f07853c80a22222b43784b94fb640624",
+          "mean": 51.5517,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 2
+        },
+        {
+          "seq": 279,
+          "image": "9ecabcee066ac2c1f844847e7f51e60bc67d4a131488bd087961db1de2365ecc",
+          "record": "0a2ba76aa27f02426c95f1036673f31a168e321185658f66a582384226844c65",
+          "mean": 52.0068,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 280,
+          "image": "39ab2dc5f7fa09cfa2ba7bb3a040a2d80ae68965cc53702fb57a9030b0a96b75",
+          "record": "dcd23c6d10db1c433be5463e6a64a4d21e8876fac4c43c08cacf49e191a1b88d",
+          "mean": 52.4183,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 0
+        },
+        {
+          "seq": 281,
+          "image": "6d07b016025109e5570fa93472a887381b56ab3947db8173debe56618ae21f0c",
+          "record": "a46b558d5c862c543ede59970590480ab8bc27309bd718b4dd51304058cda3e8",
+          "mean": 52.8977,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 0
+        },
+        {
+          "seq": 282,
+          "image": "4c0d8cea6c8a7edba200f8af4fc3aacd55380afdee00f991de90f73b2a1f69b6",
+          "record": "c64f80bde9ee4b79245b248d803268c2d912db8dc0f5e8b0dab2ddf620963dd5",
+          "mean": 53.4049,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 0
+        },
+        {
+          "seq": 283,
+          "image": "82a743368dbb602ef67cb350de6fb3721ea0c7f03acdc70ced114d34e8f4ef2d",
+          "record": "ea7c6dfbffe082b9593c7e831d4f22b480c0ab484e569fe14c980ce0fe147dea",
+          "mean": 54.0018,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 284,
+          "image": "60f806c0bafabc1972142e0d5659c15011ac2d83c6f2de91062124174b23390e",
+          "record": "207b46c212849e82dd8162becfeccf2ca86f6e6e7f946ec1b391d66fa69383f7",
+          "mean": 54.7243,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 285,
+          "image": "cf06e9ff5cefe1edbe16be05a1d8fa2bd738743bbabb63a2433af76778c61749",
+          "record": "36c3471554f93827eb8e54dab8014f419df28815580f84302b7484aed929d850",
+          "mean": 55.2801,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 286,
+          "image": "819d1edca1b28c5226a003215a0a87d89bb246d946dc20ba17eee8f7b86643bc",
+          "record": "64a9863be236fcbf16f6143d5981e38c36a1c1a4a88fee9d114a8a7b2090fc93",
+          "mean": 56.4301,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 3
+        },
+        {
+          "seq": 287,
+          "image": "8f70a8e40f42ca96da9cee91c2916267e813f370812cd8be57902b41c593a7b3",
+          "record": "2b8df852de15a9630d4cb82aef6e09b1745df94a4842494a2e65d792f16d8fd3",
+          "mean": 58.9378,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 13
+        },
+        {
+          "seq": 288,
+          "image": "0cc54c5929b3d1d8d9de384e044636225738070fb1aa270fe8bd73527f7cee48",
+          "record": "97d2afa0b23cb21c4332cdb0588fc993913d461772312bd85f183e97b03d06a4",
+          "mean": 61.4002,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 24
+        },
+        {
+          "seq": 289,
+          "image": "9779ab09057b74d6cbd94773a6d7609cc5b797493669dd0a15f9da8d7f3c89d1",
+          "record": "3b9de3cd5641094f1809a6533735371a6bc8314038a4c457fd0db7460e4143d0",
+          "mean": 62.9977,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 29
+        },
+        {
+          "seq": 290,
+          "image": "ad9ce560256a9b3485b85204d4459a0b53dc330401e7a6146bcc29cc420f32e3",
+          "record": "000e39afc2b6b4df9c7a05ea173de350e025a8c5dbb006ce6bd42ce70d6240e3",
+          "mean": 63.4013,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 28
+        },
+        {
+          "seq": 291,
+          "image": "a685d8a5d4ada636ec53c6e43c28286cb76c3a6eb3bf87d3e2d8438530a2befc",
+          "record": "42e61386963a22543b60e966a425f58d66cdf43ad9e958f262f564fc90313c93",
+          "mean": 62.8899,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 23
+        },
+        {
+          "seq": 292,
+          "image": "aa439f5a59871c25a7dcc4acf4f348bdb7d20b262e743dd1b7a92611afa48e0e",
+          "record": "34d72e5a1b91a2d5876563a8efd41e943eaff439e2c7098daec8cb9588953064",
+          "mean": 62.3885,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 17
+        },
+        {
+          "seq": 293,
+          "image": "99cfdf85a2bc410c215404dcc47352ea7b1b7dacd56503e01e0bd4c149daf691",
+          "record": "75e24300c82cf8f41b7f1f73969f625d7530b7920d2f8ed7d201255332dc7792",
+          "mean": 61.9309,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 13
+        },
+        {
+          "seq": 294,
+          "image": "cbc26e33b646096bb6e79aebeaf6c32f47a99cea772de51c6730de430fe047eb",
+          "record": "62a0a648631b9bf1c00054dc5d535d1542cf4580c3f626e1c9595640bb1efda1",
+          "mean": 61.0836,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 7
+        },
+        {
+          "seq": 295,
+          "image": "07e8955ccf29418ef0951c14296bdfa1e8f40a5fa748f9d611e9427a27e15f5c",
+          "record": "c7cf0442c1329f2b9650b0d8cc51d276cec0dea45ab6cdc5c455295a05fd019b",
+          "mean": 60.4887,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 2
+        },
+        {
+          "seq": 296,
+          "image": "e24e18a23fce977bb2dbaddc2cd7be20ce5bc21073c490247f0c41c728b950ba",
+          "record": "67535a9bb8380cc2b2c370b79252e43e1b64a822bd5e68a159f9de19c871d792",
+          "mean": 60.7193,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 297,
+          "image": "cf68aceb51ab27ee8cfb7f52a1a932243d777080cf2208a014494244d7b71926",
+          "record": "4991fcb7d8ec08330d58592c956e05deb5f740002e550ac6c471e11ae7ad147e",
+          "mean": 60.8509,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 0
+        },
+        {
+          "seq": 298,
+          "image": "c578e435f9b42d49e3ccb5fca09386a5cee7b4fb914753c51d6f753913e10c63",
+          "record": "3fed95e720610ec7b15cbc1285145d659aa7f331c7b45880f871e15c3721b65d",
+          "mean": 61.0932,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 299,
+          "image": "1a5198f00e58fb0ec2ce27b5fbb50100aafa9fea6b963b40ed3893edc74144ad",
+          "record": "7e84f062ade9de27c960028a7b66ffdac1b9b8c8ad7e1d8f0ac34553325e3016",
+          "mean": 61.2644,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 300,
+          "image": "e7dc709525084b37fd9ae61cb64fcda3709e297cfea4aab210846603c6037108",
+          "record": "bb6a4038e4f3e6d405e9656041d0061aa6e90621ca2da0be69cbd5b74cef15fa",
+          "mean": 61.3577,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 301,
+          "image": "dd2abe16b9f47aa4829cad957bfec348f4ab0ea24d1aa5abd1ddb6edc4e3326e",
+          "record": "b9be635da6eff871a82e0852e1228415425225fdc6a812c31717f240de762cac",
+          "mean": 61.5147,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 0
+        },
+        {
+          "seq": 302,
+          "image": "7dd00266428c1281233b0c4f204d68a924eb86f79ec0d513743f539803e8e9e0",
+          "record": "a0c8f71ea62c1fe0a787656626fe96c8ffccafc7228936efe75efe6b09726dde",
+          "mean": 61.6911,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 303,
+          "image": "729f3065b81c7f44c3948a985877ec38f5606c304abb5359223c4e2fb3449be8",
+          "record": "1fa03c074f385be17639dfd4dd87584503621207ef79d8f5a6c4d35852642bb9",
+          "mean": 62.7567,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 6
+        },
+        {
+          "seq": 304,
+          "image": "b02c7b6d6ecf9143b528af6f852b53820d17c9132eb9226d74759e536576835b",
+          "record": "003478f10f578a5f44d324a5d4770a77f628170623121a880662d5ac573f2703",
+          "mean": 63.7929,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 10
+        },
+        {
+          "seq": 305,
+          "image": "2a4d66597d704753df1e25cdfe601ea61398134693f336524a36e0b1ef950353",
+          "record": "ac9edb36729d0572a7a9e0e63513ba2d41ce3a63de7c223d45e3c2ba3f1d0321",
+          "mean": 64.4419,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 13
+        },
+        {
+          "seq": 306,
+          "image": "5a49362104a0e5d4ce3ac2d4d9e3827cb6eb4112a3e102f38a8d3ef12c31611c",
+          "record": "84572df8e55b54f322bb699484bd6a96a9ab3394e99ccaec74009a9f885b7746",
+          "mean": 64.7472,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 14
+        },
+        {
+          "seq": 307,
+          "image": "a1f3d0c529080de909b2f7c55ee3297cacd7d4f31648951e91d73dbafc9f32b6",
+          "record": "69a4452cad384b605fa4dbdf78c9793f1e7031b0080950d8c4ffc31bc4f09510",
+          "mean": 64.7151,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 14
+        },
+        {
+          "seq": 308,
+          "image": "82f3bd25cd6bf7148caf0a04eddb5064c687156ba76e0734a9d1bb08a2cd9511",
+          "record": "f512e225745264478e96447f7d9d89f7e2d1e7fa5dcd3b09574b9541b222206c",
+          "mean": 64.3332,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 12
+        },
+        {
+          "seq": 309,
+          "image": "3495247e13836c94f609007e4bd632e400c9b04ed1c1367d4f768b86faabb3fd",
+          "record": "5cb9e97f999e44759ed366267995be1e9968fea52982754b57929a2116b0905d",
+          "mean": 63.5742,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 8
+        },
+        {
+          "seq": 310,
+          "image": "b310269c930971b41e58bc77d505074190baf35cfdd6ac19d4c701a14a73bbea",
+          "record": "9efe96fc3e4fb0f1c9d7cbf868bbdc150a7c79714f9604b4bf07afe1ca227813",
+          "mean": 62.5506,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 2
+        },
+        {
+          "seq": 311,
+          "image": "e8d1ad60d1a5dd65dcce6e646500f2e327831822135f55dd501de4c4f79973c0",
+          "record": "06804c7ca322002624267b3fbb7fbea67b04b5f750a00b732c1e1ba8cdffeb1e",
+          "mean": 62.3518,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 312,
+          "image": "fe171f5080387d9baefdd94944b7f586478c7c378496d83b96fb06e852c64330",
+          "record": "21adbebba88c84aff179b1974b168ab874e609cf579d66d7f094e2b2b65ce130",
+          "mean": 62.3525,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        }
+      ]
+    },
+    {
+      "plan": {
+        "id": "film_tire_low",
+        "seq": [
+          267,
+          268,
+          269,
+          270,
+          271,
+          272,
+          273,
+          274,
+          275,
+          276,
+          277,
+          278,
+          279,
+          280,
+          281,
+          282,
+          283,
+          284,
+          285,
+          286,
+          287,
+          288,
+          289,
+          290,
+          291,
+          292,
+          293,
+          294,
+          295,
+          296,
+          297,
+          298,
+          299,
+          300,
+          301,
+          302,
+          303,
+          304,
+          305,
+          306,
+          307,
+          308,
+          309,
+          310,
+          311,
+          312
+        ],
+        "view": "tire",
+        "key": "direct-low",
+        "iso": 148,
+        "lights": [
+          1540,
+          1670,
+          1350,
+          1200,
+          4900,
+          3250
+        ],
+        "dome": 320,
+        "aperture": 1.28,
+        "focal": 50,
+        "samples": 128
+      },
+      "photos": [
+        {
+          "seq": 267,
+          "image": "fecd154684ea302498acd2e41b6f29c31f225c6aace49a38b8f618fcebe11e46",
+          "record": "7e50f02ea158dc9de8c12b3ff73b8e657f41baf09260ee7b437bca3673ffcf27",
+          "mean": 49.9208,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 268,
+          "image": "3ceab8e8ec69ca6ec79bd322a2d4e69ba847e4fbbc525c4600b4ada686c29ac8",
+          "record": "d0a568edd1806531a52cf67b535fbb519c0501d93d5be5c537abb93921678bac",
+          "mean": 50.1671,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 269,
+          "image": "c6c40c430ddd0dddea2cc7e1c9ba0ee270571fb41fc5a6284e5eccf40e748f97",
+          "record": "89520f201952ebdc49ee78233876c600f51b1c2f38feee4aeae2f948bee05496",
+          "mean": 50.4406,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 270,
+          "image": "75b7bab93bcc80c21676ae35104f7701cb3ae2ed05676ce1107ef337ce43d78a",
+          "record": "0df00fa1882becb22d970156e3d458f3132f5d8e58d820e22e83bab7791e15ee",
+          "mean": 50.6927,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 271,
+          "image": "0e10fe417b06db992258f315793e087518ea9a379c1f840177c6d4e700534427",
+          "record": "2c581073b9ca48757f0863cedf322870816a1467461e370591c0e4d7be37d00b",
+          "mean": 51.0261,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 272,
+          "image": "ed454d7beb9480dc97a16a06c5999216dca52b24116c918eac152398bc3d745c",
+          "record": "044dff2213acf85a629b62cffdcb99e5001564599c3f2683f34a1b731be85493",
+          "mean": 51.3627,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 273,
+          "image": "d58ba9c51b3350e53f90e349ee0deaa5a4b1ee9d2de198ed41c2e3386f6897a9",
+          "record": "a64bcacd6021bf2264b1cf02098fcd87d20b4ca749e1dd8647d22b1b00b03d43",
+          "mean": 51.8383,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 274,
+          "image": "e909a263c50e6e6dbb6af97ba67a1d3ba920c161cb6672dc1d1477f8245f1fb0",
+          "record": "3b462765e640f80ea8ea4a4065d72707f51347a78267446ac54d42a2c0290c79",
+          "mean": 52.3121,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 2
+        },
+        {
+          "seq": 275,
+          "image": "bd7749b182224512cec6d111f79bb015b5e72f88a5075770baf71b05a2fc1b29",
+          "record": "0fb4abf9696fc218458f2b2958469f97f1b414855269fe29365be02166eb12a7",
+          "mean": 52.7552,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 276,
+          "image": "350cce20b7386e9deaea5af8126c12b4229c0adff337795f7b30d801a0781398",
+          "record": "35a3a1589f0950128ee03a7e2695fe193cecf63a7ddf131325eaddb971dce8e6",
+          "mean": 50.6405,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 0
+        },
+        {
+          "seq": 277,
+          "image": "063015bb9179e6add8b4ca443a9798c681ab1e74791fcd758e0f584963f75759",
+          "record": "6b5cce36494cae8b5e97949c791e1139a8ddcc86d27c33c67786aef8d41e4941",
+          "mean": 51.144,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 278,
+          "image": "c48d5134ff17e6c2b4fae321c375fb354ae4e4fdf5340a1695ea8b88ada0a197",
+          "record": "f7ae1495d63c3fbfdc1ab2c57d9349cc3a815f633608154c9324f273ff49aeb7",
+          "mean": 51.5312,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 279,
+          "image": "0b6fdce04acb018e1c51cde83ec6df383a5a0b9d4ffde5e81643a48f209be363",
+          "record": "34fc215630b3161ae35af7540cf300eafc871d257aad86a31192e48a0f3dee36",
+          "mean": 51.9862,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 280,
+          "image": "7fd97392f91534660c9ecfb800187562f9f352fc79e3e29ea4d1da1624a8dfe6",
+          "record": "75ae31b23cfaf4b854c5218700fa1f2c01ac9f844e63c33870408c6f6dc84e8c",
+          "mean": 52.4538,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 281,
+          "image": "1bf37f8e3eec61173ec078d5dc25eaac1b8e57390084b09a403dadcefcd2a3a5",
+          "record": "7c051b27e4e44de53986dd02b8e2d4eecaa4dabe8fb60953904fc448ef4c2249",
+          "mean": 52.81,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 282,
+          "image": "0c43a74da2208d4b48b70c7baad30223cd36be8ecd51f7fdeac5ab436f88b521",
+          "record": "b3819debecdac10ce9dbbfdc18bc8c165e6a92ab9c9375636e87bb375a632b62",
+          "mean": 53.3321,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 283,
+          "image": "95b72ff4d7d199ef998076974ec233aa7bf7291980ebc4ef852815f964c4f726",
+          "record": "876b80fbc64568e664f354ef0f2a0654f4d4c8b294bdd89bb1ef47bd3649830d",
+          "mean": 53.8357,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 284,
+          "image": "e3f3725abb7c632b6cedea327b40a47275e7867f03cf692a784c4cc54a2d4e09",
+          "record": "bc99251627d062187155e2ef03ef2540da9cb3871539ed174dcce684e275c46c",
+          "mean": 54.2495,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 285,
+          "image": "04626a727212dce32fae091ceba193115b8f99f86b68ef3b18efa8087a016e41",
+          "record": "d13c5a663ed2773652d8460cce3f1ac7a85418de4deaac379af7608c5bc88b9f",
+          "mean": 54.6975,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 286,
+          "image": "19595a9446bb0bd1ca226b24c731946574179fac7a55dec75d1be5aa87b62c2b",
+          "record": "bfed4b2de2fcf162b8f607234c2ad380d92a77c941d80fbe874818dee4b98528",
+          "mean": 55.0498,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 287,
+          "image": "b80649051bb019ecb7a608863ffdc558076eb97262624ceb3aa0ad32fd0442b1",
+          "record": "76ae8900dc9db135e0345aaef230a0aa385b0a3c0f2a81e280740721937e5e65",
+          "mean": 55.5362,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 288,
+          "image": "8ccf52437d3d2fceae4f169ae6c329f2b24482b218d7970c709b667f1aff5172",
+          "record": "a6113eab3234ef5ff6668c9cffac1a00866fd051c05096ff1cc588847fad93df",
+          "mean": 56.0459,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 2
+        },
+        {
+          "seq": 289,
+          "image": "11339616a9b2d17aaf98f271b6bbf0a121815ac14e3268981746c205768938c1",
+          "record": "8d7cef1edf4b1de011f16db33ccdd3546fcc7a4618639da7f4d3fdf98682e895",
+          "mean": 56.3471,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 290,
+          "image": "3273bdba58d7182a2c6ad28fab67f962cecca9135764eda556b7912855cb7375",
+          "record": "c5708c8da0c673381b18bbb8325b8d63489a36027b9854040d108bbe672daaa7",
+          "mean": 56.7744,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 291,
+          "image": "9653c81b6f4771678e3c3939fe194069b1902aa4bda83384cf8b906be8e626de",
+          "record": "14bd8799720af3d45da34cdb10d122451ac7040414e003c09029c4e65e281174",
+          "mean": 57.2407,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 292,
+          "image": "f606d8bb8d71e976e3312b0a59cf91536560df427dc21f06f600fa66486b6e62",
+          "record": "5b952729110eaedd0615275c1f45142641f6ff8fa7e5d29dba0af7eb8522fb45",
+          "mean": 57.6003,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 293,
+          "image": "ccdbd04f8d0b37766d6632dd1e1aed0db5e183888f6375a82cd9d571be16df19",
+          "record": "348febaf2fcd494ad3ebf109a6b2e732fa4340ce94c4fbc8d9ad3f9a86188c43",
+          "mean": 58.0337,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 294,
+          "image": "15ec81007362b18de1e16a6bafe42e344c0804d9ed8321c4ee6c319748cf0047",
+          "record": "6d672f19c649a23f8f02c8f9de1268a9ac84d94b6381318de67fd2fae4eb7095",
+          "mean": 58.4073,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 295,
+          "image": "66bd0f8d0720234a54d85090c1977e1948b7e4308dfcfc57db2c090518d1530b",
+          "record": "b0f2d8238079603d8efed913c65d2cea3f07167557325202798c0d4ec4653ca4",
+          "mean": 58.7195,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 296,
+          "image": "77540767fdb0e7e270da6137c87d744529c12251a85a6cfc1aa430e5c35b8048",
+          "record": "ee6c839f48d2f6a35d5c6a5e19780c667a5e12bcfbd1b05c8d56cbfc1fbc8745",
+          "mean": 59.0859,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 297,
+          "image": "7ec02c1303cc3349b19c6f50a3f1f9d52c397aa24354a52a645cb1a9fd4ebcd3",
+          "record": "b5e3e8532c1a866c6cd08aa9181cb336d07425c15562ac2889bd3aeb7b5238a4",
+          "mean": 59.4372,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 298,
+          "image": "fa87ed9a9cd7cf8168fe35675f8e95182af164780a1691410c7703f498a3f061",
+          "record": "a9d6e83b7d923ef71ec2d5f5023916ca5f227f9d7ae112d3abadf9211ffac0e9",
+          "mean": 59.7989,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 299,
+          "image": "3c4b89f88c373d7ac6e323686a2e2c94711c7ada296040c0612a73d315891d88",
+          "record": "f298b0ed1e125ec4d704173c54eedb6bc0a3d0a7b949dc7f33ee5923e89b52e4",
+          "mean": 60.2095,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 300,
+          "image": "a096e9deef503061872edff320cfc2751f0c4f0a0295701db7b2ee1413fc0bb4",
+          "record": "f8047e4516c6f61ba9c5c32112a02d9d9083fa21198fe5d23f17663abe0c0397",
+          "mean": 60.4192,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 301,
+          "image": "e822e9693971401db0dc97773f7b6cff51473e7185383c3073a995368d57dd07",
+          "record": "361b45bda2b3750124e7535c3031645801c157f945abd77eda8eddeebf2fc984",
+          "mean": 60.7276,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 302,
+          "image": "fca71e21aa4f07769a3fbeb317578feee7b9480995aeb102ff8644bddabdd59a",
+          "record": "d6acb769d170b934c1f74c0912a5961700c83e654ca77a0f6fa6df7938e4037a",
+          "mean": 60.9947,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 2
+        },
+        {
+          "seq": 303,
+          "image": "2ebeed1899c7ac102e9fd1013f9d35dcae71f46a80194a045c4290473c08bb80",
+          "record": "933e8370cfdb07213e162b585977dfecdf4b3c830212044dacc2a3ca5cd653c4",
+          "mean": 61.219,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 304,
+          "image": "db9cfca4bf4ec3b48d8c5866889ac5dfda518bd59bd70efa9dc5725daa873082",
+          "record": "3dbe0775e415fca185a475311617e651dd8665b1877078f363cec876ce42fb81",
+          "mean": 61.4239,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 305,
+          "image": "b2578683d997daf8da7974e5bcbbe835f9da4d084dc384bf339f8c021f6c4f14",
+          "record": "3a7c142c7318b51015bb40d9d87cc79b418d0bdb3f39dcdaacbb79e2d360ba8e",
+          "mean": 61.4042,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 306,
+          "image": "11b0d65387a5e2ad261361536a0ae2b4786706b0201f8984d2cbd9ca5b4234e6",
+          "record": "33fbdfaf34d6157fe9af3e8c71963defd67878c2d6a4ecb2de121a970d27885a",
+          "mean": 61.3886,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 307,
+          "image": "dc11486002c94b381eefc7ee6bd30360cf512ab93c86e388082b9180ff553042",
+          "record": "64ba68935902020ff248279d16e36eaf59fb3487dd7f709014dd6c65b503bb7f",
+          "mean": 61.4113,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 308,
+          "image": "55d35bef584eb6b004bcb08208879d7228199f823c4aee29825280f5bff05eba",
+          "record": "df541138fb9ffde27781cac5f9d2c0d13c24dbae458e46fdfa5632a56d50e467",
+          "mean": 61.4235,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 309,
+          "image": "888f54cd0fcf5bac25878520fd5b6cf38e97d7bac462edeaf0e4125323294298",
+          "record": "76469ec3fd26afaee48d590b99a9e655118e2a643b236c5ac8cb0c9213069bc1",
+          "mean": 61.448,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 310,
+          "image": "30c1cc388f8d7325addebf10d2d2b7b914482669ea2a11a0fbf8156942ab2c37",
+          "record": "6c106736fa9e87a784538cb1e0a81787f5518e5430cc013b4efb452624c21dac",
+          "mean": 61.4646,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 311,
+          "image": "77dd964a2017414a9675925b22ec361b3320b09b23726bede2ca3dd899f9046b",
+          "record": "6647eaad7c5927e27a968372f7ba39581479dc023cfcf76f2666f5f2c200bfab",
+          "mean": 61.4589,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        },
+        {
+          "seq": 312,
+          "image": "2cde698bef5717d5877e6d54d7109aa79b5d8e5e9fdf98866ca8be7db07d12e7",
+          "record": "ae25c4d1314a998ffdea26cb804da563ef2c2eb2eaa099f8b34f753980e44d00",
+          "mean": 61.4769,
+          "gauge": [
+            [
+              839,
+              719,
+              599,
+              479,
+              359,
+              239,
+              119,
+              0
+            ],
+            [
+              865,
+              745,
+              625,
+              505,
+              385,
+              265,
+              145,
+              25
+            ]
+          ],
+          "backlit_rows": 1
+        }
+      ]
+    }
+  ]
+}
