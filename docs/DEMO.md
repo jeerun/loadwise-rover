@@ -28,6 +28,10 @@ Choose **Test closure** on the first row. Six trips take the West route, 32 m ea
 
 **Restore example** returns to the surveyed factory. **QNX match #2** compares a single route with a registered target response. Change the loaded width by 1 mm and inspect the new local result. Custom layouts always compute locally. The optional planner was added after the competition film.
 
+### Find the trip worth investigating
+
+Open the [practice log](https://loadwiserover.com/submission/Aisle-Planner.html#review). Nine trips finished, three were held and one is missing from the log. **Trips to check** counts one of the holds. Click **Inspect job 1 on map**. There was room via West. The practice log says Traffic. A supervisor would check the queue before widening that aisle. Use **Back to log → Next gap** to find the other question. Did the last trip on job 3 finish? Leave the count blank until someone can verify it.
+
 ### After the QR scan
 
 On the hosted map, send the five orders. Open **Results** from **ETA & QNX** during the run to see which loads are still waiting for unload. Return to the same camera or map and confirm the handoffs. Open **Results** again. The two 33 kg pallets and two 30 kg cases add up to 126 kg only once all four placements finish. The Scout completes a separate visit. Select a row and expand **Host request & QNX reply** to inspect the archived exchange. **Save shift log** keeps the individual orders and browser event times.
