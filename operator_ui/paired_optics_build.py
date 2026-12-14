@@ -19,6 +19,13 @@ ENV_SOURCES = tuple("operator_ui/static/" + file for file in (
     "fleet_factory_architecture.js", "fleet_floor_atlas.js", "fleet_environment.js"))
 SITE = "sim/factory_square.json"
 BUNDLES = {
+    "aisle-plan": (("operator_ui/static/aisles/plan.js",),
+                   "operator_ui/static/aisles/plan.min.js", "inline:aisle-planner",
+                   ROOT / "operator_ui/static/aisles/plan-build.json", "loadwise-aisle-plan/1"),
+    "aisle-desk": (tuple("operator_ui/static/aisles/" + name + ".js" for name in
+                         ("map", "desk", "review", "print")),
+                   "operator_ui/static/aisles/desk.min.js", "inline:aisle-planner",
+                   ROOT / "operator_ui/static/aisles/desk-build.json", "loadwise-aisle-desk/1"),
     "reach-lens": (tuple("operator_ui/static/rack_carrier_" + name + ".js"
                          for name in ("balance", "recording", "bench", "lens")),
                    "operator_ui/static/reach-lens.min.js", "inline:relay-balance",
@@ -110,6 +117,9 @@ def registration(raw, inputs, bundle):
 
 
 def compiler_flags(bundle):
+    if bundle == "aisle-desk":
+        # The test harness also executes the preceding route functions in isolation.
+        return [*FLAGS, "--format=iife"]
     if bundle == "operator-style":
         # Keep the shared map selectors nested for the modern browser desk.
         return [*FLAGS, "--loader=css", "--supported:nesting=true"]
@@ -146,7 +156,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--factory-equipment", dest="bundle", action="store_const", const="factory-equipment")
-    for name in ("header-ident", "map-style", "operator-style", "fleet-dispatch", "dock-surfaces", "reach-lens",
+    for name in ("aisle-plan", "aisle-desk", "header-ident", "map-style", "operator-style", "fleet-dispatch", "dock-surfaces", "reach-lens",
                  "workspace", "workspace-style", "pickup-scene", "fleet-launcher", "shift-results", "shift-style"):
         group.add_argument("--" + name, dest="bundle", action="store_const", const=name)
     group.add_argument("--operator-brake", dest="bundle", action="store_const", const="operator-brake")

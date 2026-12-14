@@ -10,6 +10,7 @@ import subprocess
 import tempfile
 
 from operator_ui.check_square_live import verify
+from operator_ui.paired_optics_build import checked_bundle
 from runtime.square_dispatch import CPP, MAX_AGE, ROLES, ROOT, SITE, model, read, sha
 
 FOLDER = ROOT / "operator_ui/static/aisles"
@@ -92,10 +93,12 @@ def demo():
 def render():
     binary = checked_kernel()
     config = json.dumps(demo(), ensure_ascii=True, sort_keys=True, separators=(",", ":")).replace("<", "\\u003c")
-    script = "\n".join((FOLDER / name).read_text(encoding="utf-8") for name in ("plan.js", "map.js", "desk.js", "print.js"))
+    script = "\n".join(checked_bundle(bundle=b).decode("utf-8") for b in ("aisle-plan", "aisle-desk"))
     script = '(() => {"use strict";\nconst site=' + config + ';\nconst wasm="' + base64.b64encode(binary).decode() + '";\n' + script + "\n})();"
     require("</script" not in script.lower(), "Unsafe HTML in planner")
     raw = (FOLDER / "desk.html").read_text(encoding="utf-8")
+    # Strip template indentation only, before substituting the signed script.
+    raw = "\n".join(line.strip() for line in raw.splitlines()) + "\n"
     for key, value in (("@STYLE@", (FOLDER / "desk.css").read_text(encoding="utf-8")),
                        ("@POLICY@", base64.b64encode(hashlib.sha256(script.encode()).digest()).decode()),
                        ("@RUN@", script)):

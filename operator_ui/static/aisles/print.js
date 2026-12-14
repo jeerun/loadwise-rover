@@ -4,8 +4,12 @@ function printPlan(){
   const paper=$("report");
   paper.replaceChildren();
   const head=elem("div","mast");
-  head.append(elem("strong",null,"LoadWise Rover"),elem("span",null,"AISLE PLANNER  /  SHIFT REVIEW"));
+  head.append(elem("strong",null,"LoadWise Rover"),elem("span",null,$("logView").hidden?"AISLE PLANNER  /  SHIFT ROUTES":"SHIFT REVIEW  /  PLAN VS. LOG"));
   paper.append(head);
+  if(!$("logView").hidden&&!$("replace").open){
+    printLog(paper,tableOf);
+    return;
+  }
   if(invalid||$("editor").open||$("worklist").open||$("replace").open){
     paper.append(elem("h1",null,"No report"),elem("p",null,"Finish editing and resolve any input errors before printing."));
     return;
@@ -70,3 +74,4 @@ function printPlan(){
 }
 window.addEventListener("beforeprint",printPlan);
 window.addEventListener("afterprint",()=>$("report").replaceChildren());
+install();

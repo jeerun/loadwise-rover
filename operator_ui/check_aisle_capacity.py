@@ -3,6 +3,8 @@
     python -m operator_ui.check_aisle_capacity --out build/shift-295
     python -m operator_ui.check_aisle_capacity --out build/shift-check --page build/Aisle-Planner.html
 
+    python -m operator_ui.check_aisle_capacity --check
+
 The first command only needs Python. The second uses Playwright with Chromium and WebKit.
 No network, guest, robot or customer input is needed. Use a new output directory for each run.
 """
@@ -192,11 +194,89 @@ def verify(folder):
     return outputs[0]
 
 
+def check_review(folder, page):
+    """Verify the saved synthetic handoff without starting a browser or a VM."""
+    current = hashlib.sha256(page).hexdigest()
+
+    def record(name):
+        return json.loads((folder / name).read_bytes())
+
+    capacity = record("capacity.json")
+    baseline = json.loads((folder.parent / "audit.json").read_bytes())
+    require(capacity["page"] == current, "Capacity check needs the current page")
+    # This release only adds a log. Preserve every route, distance and closure
+    # digest from the original 295-trip exercise, independently of browser version.
+    for name in ("files", "sample_plan", "scenarios"):
+        require(capacity[name] == baseline[name], f"Reference shift changed in {name}")
+    for name, digest in capacity["files"].items():
+        require(sha(folder.parent / name) == digest, "Reference inputs changed")
+    require(sha(folder.parent / "Warehouse-24.json") == capacity["sample_plan"], "Reference plan changed")
+
+    review = record("Survey.json")
+    plan = review["plan"]
+    # Reconstruct this fixture's two bindings from its actual exports.
+    snapshot = hashlib.sha256((json.dumps(plan, ensure_ascii=False, indent=2) + "\n").encode()).hexdigest()
+    report = sha(folder / "Planning.csv")
+    require(review["schema"] == "loadwise-shift-review/1" and review["practice"] is False
+            and snapshot == review["plan_sha256"] and report == review["report_sha256"],
+            "Review belongs to a different plan or report")
+    actual = rows(folder / "Tally.csv")
+    planned = rows(folder / "Planning.csv")
+    require(len(actual) == len(planned) == len(plan["jobs"]) == len(review["counts"]) == 3, "Missing job")
+    total = [0] * 4
+    for n, (entry, scenario, job, data) in enumerate(zip(actual, planned, plan["jobs"], review["counts"]), 1):
+        require(entry["job"] == scenario["job"] == str(n) and entry["snapshot_sha256"] == snapshot
+                and entry["plan_sha256"] == report and entry["source"] == "Entered by reviewer"
+                and int(entry["trips"]) == int(scenario["one_way_trips"]) == job["trips"]
+                and entry["plan_result"] == scenario["scenario_result"]
+                and all(entry[k] == scenario[k] for k in ("from", "to", "path", "shift_name", "closed_aisles",
+                                                          "profile", "loaded_width_m"))
+                and entry["gap_m"] == scenario["required_gap_per_side_m"]
+                and not scenario["matching_qnx_run"] and not scenario["matching_qnx_seq"],
+                f"Wrong context for job {n}")
+        require([entry[k] for k in ("completed", "held", "reason")] == data, f"Wrong tally for job {n}")
+        done, held = (int(v or 0) for v in data[:2])
+        missing = job["trips"] - done - held
+        exceptions = held if scenario["scenario_result"] == "ADMITTED" else done
+        require(min(done, held, missing) >= 0 and int(entry["unreported"]) == missing
+                and int(entry["to_review"]) == exceptions, f"Invalid counts for job {n}")
+        total = [a+b for a, b in zip(total, (done, held, missing, exceptions))]
+    require(total == [4, 5, 1, 1], "Synthetic tally changed")
+
+    browser_runs = []
+    for engine in ("chromium", "webkit"):
+        receipt = record(engine + ".json")
+        require(receipt["browser"] == engine and receipt["page"] == current and receipt["version"]
+                and receipt["traffic"] == [] and receipt["errors"] == [], f"Stale or failed {engine} check")
+        cases = receipt["cases"]
+        require([x["width"] for x in cases if not x.get("offline")] == [1440, 390, 320]
+                and sum(bool(x.get("offline")) for x in cases) == 1, "Check viewports and offline coverage")
+        for case in cases:
+            require(case["practice"] == [9, 3, 1, 1], "Wrong practice totals")
+            if case.get("offline"):
+                require(case["rows"] == 24 and case["large"] == [244, 51, 0, 0], "Wrong 24-job tally")
+            else:
+                require(case["custom"] == total and case["rejected"] >= 10
+                        and case["review"] == sha(folder / "Survey.json")
+                        and case["report"] == sha(folder / "Tally.csv"), f"Missing {engine} handoff check")
+        browser_runs.append((receipt["offline"], cases))
+    require(browser_runs[0] == browser_runs[1], "Review output differs between browsers")
+    print("PASS", current, "browser reports and synthetic handoff match")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", type=Path, required=True, help="new folder for synthetic inputs and test reports")
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--out", type=Path, help="new folder for synthetic inputs and test reports")
+    mode.add_argument("--check", action="store_true", help="verify the recorded review against the current build")
     parser.add_argument("--page", type=Path, help="local Aisle-Planner.html to test in both browsers")
     args = parser.parse_args()
+    if args.check:
+        if args.page:
+            parser.error("--page needs --out")
+        from operator_ui.aisle_planner import ROOT, render
+        check_review(ROOT / "results/endurance-review/factory-square/aisle-capacity/shift-review", render())
+        return
     if args.page and not args.page.is_file():
         parser.error("The browser check needs a local HTML file")
     generate(args.out)

@@ -1,0 +1,19 @@
+{
+  "schema": "loadwise-aisle-plan/1",
+  "compiler": "esbuild 0.25.12",
+  "flags": [
+    "--minify",
+    "--target=es2020",
+    "--charset=utf8",
+    "--legal-comments=none"
+  ],
+  "sources": {
+    "operator_ui/static/aisles/plan.js": "43af3d27afe60d1c1dc3a2e983dedbfe1bb5f3fbe4132e1ae90ea2e21ab3be8d"
+  },
+  "output": {
+    "path": "operator_ui/static/aisles/plan.min.js",
+    "public_path": "inline:aisle-planner",
+    "bytes": 13401,
+    "sha256": "df97e0558be37f345046abc2c780fa74fd55d2f594ada6545fc0189c7273b7bc"
+  }
+}

@@ -207,21 +207,28 @@ function recalculate(){
   if(invalid){$("itinerary").hidden=true;$("steps").replaceChildren();}
   showStress();
   for(const id of ["add","more","export","print","save","keep","source","from","to","vehicle","useJobs","editLayout"])$(id).disabled=invalid;
+  if(!$("trail").hidden&&(active!==Number($("trail").dataset.job)||!samePlan()))$("trail").hidden=true;
+  $("logTab").disabled=$("logJump").disabled=invalid&&!log;
   if(state.jobs.length===MAX_JOBS)$("add").disabled=$("more").disabled=true;
 }
-function setPlan(plan,changed){
+function setPlan(plan,changed,opened){
   fileTicket++;
+  $("trail").hidden=true;
   $("walk").hidden=!plan.training;
   $("stress").open=!!plan.training;
   expanded=false;state=plan;dirty=changed;active=0;focusId=state.layout.custom?state.layout.links[0].id:"ef_gate";
   const a=$("editor"),b=$("replace");
   if(b.open)b.close();if(a.open)a.close();
   announce();applyLayout();jobInputs();recalculate();
+  if(opened)displayLog(opened);
   window.scrollTo(0,0);
 }
-function replace(plan,changed){
-  replacePlan=()=>setPlan(plan,changed);
-  if(dirty)$("replace").showModal();
+function replace(plan,changed,opened){
+  replacePlan=()=>setPlan(plan,changed,opened);
+  const discard=!!(opened&&log?.dirty);
+  $("keepLog").hidden=!discard;
+  text("replaceTitle",discard?"Replace this plan and its unsaved log?":"Replace this plan?");
+  if(dirty||discard)$("replace").showModal();
   else replacePlan();
 }
 function addJob(){
@@ -280,11 +287,18 @@ async function importLocal(node,editor){
     if(editor){
       if(!$("editor").open)return;
       $("editorText").value=value;validateDraft();
-    }else replace(restore(JSON.parse(value)),false);
+    }else{
+      const data=JSON.parse(value);
+      const review=data?.schema===REVIEW;
+      const plan=restore(review?data.plan:data);
+      const opened=review||!$("logView").hidden?await makeLog(plan,review?data:null):null;
+      if(reading===fileTicket)replace(plan,false,opened);
+    }
   }catch(e){
     if(reading!==fileTicket)return;
     const err=e instanceof SyntaxError||e instanceof TypeError?"Choose a valid "+(editor?"UTF-8 aisle list.":"saved JSON plan."):e.message;
     if(editor){$("dialogError").hidden=false;text("dialogError",err);$("apply").disabled=true;}
+    else if(!$("logView").hidden)logError(err);
     else announce(err);
   }
 }
@@ -401,8 +415,7 @@ function install(){
   on("more","click",addJob);on("add","click",addJob);
   on("source","click",showProof);on("closeProof","click",()=>$("proof").close());
   function receivingShift(){
-    const sample=parseJobs(customPlan(exampleText),sampleJobs);
-    sample.reference="Example receiving shift";
+    const sample=exampleShift();
     const {matched,held}=calculate(sample);
     text("walkText","Example shift · "+held+" trips need a wider path. Compare the other "+matched+" before closing an aisle.");
     sample.training=true;replace(sample,false);
@@ -451,13 +464,16 @@ function install(){
   on("export","click",()=>{if(!invalid)download("LoadWise-shift.csv",spreadsheet(state),"text/csv;charset=utf-8");});
   on("print","click",()=>{if(!invalid)window.print();});
   on("offline","click",()=>download("LoadWise-Aisle-Planner.html",offline,"text/html;charset=utf-8"));
-  $("desk").hidden=false;$("boot").hidden=true;
+  $("desk").hidden=false;$("boot").hidden=true;$("modes").hidden=false;
   if(location.hash==="#receiving")receivingShift();
   else setPlan(state,false);
-  let compact=mapFrame.clientWidth<560;
-  new ResizeObserver(()=>{
-    if(compact===(mapFrame.clientWidth<560))return;
-    compact=!compact;if(!invalid&&state.layout.custom)recalculate();
-  }).observe(mapFrame);
+  installReview();
+  if(location.hash==="#review")practiceLog();
+  // Redraw the projection after layout. Never mutate the observed box in
+  // its own resize callback or reset the selected job and its return path.
+  new ResizeObserver(()=>requestAnimationFrame(()=>{
+    if(!invalid&&state.layout.custom&&mapFrame.clientWidth&&
+       mapFrame.dataset.compact!==String(mapFrame.clientWidth<560))
+      drawMap(state,calculate(state).rows[active],focusId);
+  })).observe(mapFrame);
 }
-install();

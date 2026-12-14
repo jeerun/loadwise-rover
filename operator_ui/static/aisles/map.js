@@ -95,6 +95,7 @@ function schematic(layout,small){
 function drawMap(plan,row,focusId) {
   const {layout,blocked}=plan,{j,test,base}=row;
   const small=mapFrame.clientWidth<560;
+  mapFrame.dataset.compact=String(small);
   const {width,height,xy}=layout.custom?schematic(layout,small):
     {width:760,height:396,xy:Object.fromEntries(Object.entries(site.points).map(([k,p])=>[k,mapPoint(...p)]))};
   const map=document.getElementById("diagram"),parent=document.getElementById("layers");
