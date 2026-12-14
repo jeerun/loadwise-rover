@@ -320,15 +320,16 @@ def balance():
     model = reach_balance.spec()
     settings = {"rig": model, "historySet": reach_balance.recordings(model)}
     config = json.dumps(settings, separators=(",", ":"), allow_nan=False)
-    # Store repeated selectors once in the 64 KiB lazy chunk, preserving
+    # Store repeated CSS fragments once in the 64 KiB lazy chunk, preserving
     # specificity. Restore them before the browser sees the stylesheet.
     sheet = source("lens.css")
     aliases = {"#!": "#rackRelay", "#@": "#reachPanel", "#%": ".testContact", "#~": ".balanceTools",
                "#^": ".wheelDetail", "#=": ".tireReadings", "#?": ".reachLines", "#+": ".reachHUD",
-               "#&": ".benchSwitch", "#|": ".benchCaption"}
+               "#&": ".benchSwitch", "#|": ".benchCaption", "#$": ".traceValues", "#>": ".benchPair",
+               "#A": "font-size:", "#B": "background:", "#C": "var(--mint)", "#D": "display:"}
     compact, restore = "\n".join(line.strip() for line in sheet.splitlines()), ""
     for alias, selector in aliases.items():
-        if alias in sheet:
+        if alias in sheet or any(alias in other for other in aliases if alias != other):
             raise ValueError("Reserved rack selector alias in lens.css")
         compact = compact.replace(selector, alias)
         restore += f".replaceAll('{alias}','{selector}')"

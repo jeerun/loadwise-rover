@@ -58,18 +58,47 @@ async function seek(n){
 
 // Rebuild the two orthographic axes independently of the Three.js scene.
 function project(row,angle,w,h){
-  const [x,y,z]=[[3,-9,2.5],[0,-10,.9],[5.7,-8,3.05]][angle];
-  const yaw=Math.atan2(y,x),pitch=Math.atan2(z,Math.hypot(x,y));
-  const scale=Math.min(w/3,h/(h<300?5.65:h<480||w<620?5.08:4.62));
+  const [x,y,z]=[[6.7,-6.7,2.5],[0,-10,.9],[5.7,-8,3.05]][angle];
+  const yaw=Math.atan2(y,x)+(angle?row.yaw:0),pitch=Math.atan2(z,Math.hypot(x,y));
+  const open=w<760?Math.max(.3*w,.38*w-20):Math.min(.42*w,.92*w-476);
+  const scale=Math.min(w/3,open/2.08,Math.max(h-84,h*.5)/3.94,h/(h<300?5.65:h<480||w<620?5.08:4.62));
+  const cx=row.base[0]+.38*Math.cos(row.yaw),cy=row.base[1]+.38*Math.sin(row.yaw);
   return ([a,b,c])=>{
-    const dx=a-row.base[0],dy=b-row.base[1],dz=c-1.56;
+    const dx=a-cx,dy=b-cy,dz=c-1.72;
     const right=dy*Math.cos(yaw)-dx*Math.sin(yaw);
     const above=dz*Math.cos(pitch)-(dx*Math.cos(yaw)+dy*Math.sin(yaw))*Math.sin(pitch);
     return [w/2+scale*right,h/2-scale*above];
   };
 }
 
+function unobstructed(row,angle,obstacles,w,h){
+  const draw=project(row,angle,w,h);
+  const [x,y,z,a,b,c,d]=row.box, corners=[];
+  for(let i=0;i<8;i++){
+    const [u,v,s]=raw.size.map((n,k)=>n*((i & (1<<k)) ? .5 : -.5));
+    corners.push(draw([x+u*(1-2*(b*b+c*c))+2*v*(a*b-c*d)+2*s*(a*c+b*d),
+      y+v*(1-2*(a*a+c*c))+2*u*(a*b+c*d)+2*s*(b*c-a*d),
+      z+s*(1-2*(a*a+b*b))+2*u*(a*c-b*d)+2*v*(b*c+a*d)]));
+  }
+  const xs=corners.map(p=>p[0]),ys=corners.map(p=>p[1]);
+  const left=Math.min(...xs),top=Math.min(...ys),right=Math.max(...xs),bottom=Math.max(...ys);
+  assert.ok(left>=0 && top>=0 && right<=w && bottom<=h,"Carton falls outside camera");
+  for(const [name,l,t,r,bottomEdge] of obstacles){
+    const gap=Math.max(l-right,t-bottom,left-r,top-bottomEdge);
+    assert.ok(gap>0,"Carton occluded by "+name+" #"+row.seq+" camera "+angle+" "+gap+" px");
+  }
+}
+
 async function projections(samples,angle,collect) {
+  const areas=await loc(".reachHUD").evaluate(el=>{
+    const p=el.getBoundingClientRect();
+    const groups=[".wheelDetail",".tireReadings",".floorBox",".balanceTools > *",".benchCaption"];
+    return groups.flatMap(selector=>[...el.querySelectorAll(selector)].flatMap(e=>{
+      const r=e.getBoundingClientRect();
+      if(!r.width || !r.height || getComputedStyle(e).visibility==="hidden")return [];
+      return [[selector,r.left-p.left,r.top-p.top,r.right-p.left,r.bottom-p.top]];
+    }));
+  });
   const actual=await page.evaluate(async ({ids,collect})=>{
     const q=s=>document.querySelector("#rackRelay "+s);
     const frame=document.querySelector("#reachPanel [data-scrub]");
@@ -125,6 +154,7 @@ async function projections(samples,angle,collect) {
       assert.ok(Math.abs(r*r/.09-(v??0))<=5.01e-7);
       if(collect){if(gone)note.missing++;else note.measured++;if(v===0)note.zeros++;}
     }
+    unobstructed(row,angle,areas,...a.view);
     const draw=project(row,angle,...a.view),dot=draw(row.cg),lower=draw([row.cg[0],row.cg[1],0]);
     const outline=[0,1,3,2].flatMap(k=>draw([...row.hubs[k].slice(0,2),0]));
     const want=[...dot,...lower,...outline,...dot,...lower,...row.plan.flat()];
@@ -132,6 +162,14 @@ async function projections(samples,angle,collect) {
     assert.equal(got.length,want.length);
     const diff=Math.max(...got.map((n,j)=>Math.abs(n-want[j])));
     assert.ok(diff<.001,"Marker offset at #"+row.seq+" angle "+angle+" by "+diff);
+    if(angle===1){
+      // In profile the two axle centers separate horizontally. At rest a
+      // view along the guides would stack both centers in the same column.
+      const [fl,,fr,,rr,,rl]=a.outline;
+      const span=(fl+fr-rr-rl)/2;
+      assert.ok(span>.67*(draw([0,0,0])[1]-draw([0,0,1])[1]),"Side view looks along the forks");
+      assert.ok(a.drop[0]>(rl+rr)/2 && a.drop[0]<(fl+fr)/2,"Gravity misses the observed wheelbase");
+    }
     note.max_error_px=Math.max(note.max_error_px,diff);
     if(collect)note.instants++;
   }
@@ -166,11 +204,21 @@ try{
   assert.equal(note.plan_scroll,0);
   assert.match(await loc(".floorMargins p").textContent(),/48 kg/);
   await capture("plan");
-  if(touch)await plan(false);
+  if(await loc(".floorMini").count())await plan(false);
   note.angles=0;
   for(const angle of [0,1,2]){
     await settle();await projections(raw.rows.slice(0,1),angle,false);
-    if(angle===1)await capture("side");
+    if(angle) {
+      await capture(angle===1?"side":"nose");
+      const tracked=[75,686,820,888,961];
+      for(const seq of tracked.slice(1)){
+        await seek(seq);
+        await projections([raw.rows[seq-75]],angle,false);
+        if(angle===1&&seq===686)await capture("low-side");
+      }
+      note.tracked=tracked;
+      await seek(75);
+    }
     note.angles++;
     await tap("[data-angle]");
   }
@@ -186,6 +234,7 @@ try{
   for(const [seq,key] of [[888,"missing"],[889,"zero"]]){
     await seek(seq);await capture(key);
   }
+  if(await loc(".floorMini").count())await plan(false);
   await projections(mode==="direct"?raw.rows:raw.spots.map(seq=>raw.rows[seq-75]),0,true);
   await plan(false);
   await tap("[data-study=compare]");

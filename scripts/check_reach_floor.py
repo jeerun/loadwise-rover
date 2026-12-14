@@ -22,11 +22,15 @@ from scripts.check_reach_wheels import ORIGIN
 
 FOLDER = PROOF / "footprint"
 VISITS = {
-    "desktop": ("chromium", 1440, 900, "direct", ("hold", "side", "grant", "missing", "zero")),
+    "desktop": ("chromium", 1440, 900, "direct", ("hold", "side", "low-side", "grant", "missing", "zero")),
     "phone": ("webkit", 390, 844, "direct", ("hold", "plan", "grant")),
     "narrow": ("webkit", 320, 480, "open", ("plan",)),
     "landscape": ("webkit", 844, 390, "open", ("plan",)),
     "retry": ("chromium", 1366, 768, "interrupt", ()),
+    "laptop": ("chromium", 1280, 720, "open", ()),
+    "tablet": ("webkit", 768, 1024, "open", ()),
+    "flat": ("webkit", 568, 320, "open", ()),
+    "compact": ("webkit", 320, 568, "open", ()),
 }
 SPOTS = (75, 76, 315, 485, 685, 686, 687, 730, 810, 884, 885, 886, 887, 888, 889, 890, 910, 961)
 
@@ -56,7 +60,10 @@ def geometry(poses, order, links):
         x, y = [point[i] - (fl[i] + fr[i])/2 for i in (0, 1)]
         return 120+139*(c*x+s*y), 24+139*(s*x-c*y)
 
-    return dict(base=truck[order.index("base")][:2], cg=cg, hubs=hubs,
+    base = truck[order.index("base")]
+    nose = transformed(base, (1., 0., 0.))
+    yaw = math.atan2(nose[1]-base[1], nose[0]-base[0])
+    return dict(base=base[:2], yaw=yaw, cg=cg, hubs=hubs,
                 plan=list(map(plan, [cg, *hubs])), margins=margin)
 
 
@@ -79,6 +86,10 @@ def expected():
     world = ElementTree.fromstring(checked("world.sdf")).find("world")
     track = json.loads(gzip.decompress(checked("poses.json.gz")))
     order = track["link_order"]
+    carton = world.find("./model[@name='selected_carton']/link/collision")
+    size = list(map(float, carton.findtext("geometry/box/size").split()))
+    require(size == [.68, .79, .49] and not any(map(float, carton.findtext("pose").split())),
+            "Expected the registered carton envelope in its own frame")
     links = bodies(world, order, trial["mass_readback_kg"], config)
     require(track["run_id"] == run and math.fsum(link[2] for link in links) == 100 and
             [float(n) for n in world.findtext("gravity").split()] == [0, 0, -config["gravity_mps2"]],
@@ -101,12 +112,13 @@ def expected():
                 float(wire.split()[5]) == float(row["approved_speed_mps"]), "Wrong command or timestamp")
         obs = at.get(tick, {})
         rows.append(dict(seq=seq, wire=wire, mast=float(row["mast_m"]),
+                         box=frame["poses"]["selected_carton"][0],
                          speeds=[float(row[k]) for k in ("requested_speed_mps", "approved_speed_mps", "speed_mps")],
                          forces=[obs.get(k) for k in ORDER], **geometry(frame["poses"], order["rover"], links)))
     require(next(r["seq"] for r in rows if " ADMIT " in r["wire"]) == 686 and
             all(n > 0 for n in rows[0]["forces"]) and rows[888-75]["forces"].count(None) == 3 and
             0 in rows[889-75]["forces"], "Expected distinct hold, grant, missing and zero readings")
-    return dict(run=run, trial=entry["trial_sha256"], rows=rows, spots=SPOTS)
+    return dict(run=run, trial=entry["trial_sha256"], rows=rows, size=size, spots=SPOTS)
 
 
 def display(rows):
@@ -154,7 +166,8 @@ def verify(stage=None):
         zeros = sum(row["forces"].count(0) for row in rows)
         require(note["instants"] == len(rows) and note["missing"] == missing and note["zeros"] == zeros and
                 note["measured"] == len(rows)*4-missing and 0 <= note["max_error_px"] < .001 and
-                note["angles"] == 3 and note["grant"] == 686 and note["lowered_mm"] == 523 and
+                note["angles"] == 3 and note["tracked"] == [75, 686, 820, 888, 961] and
+                note["grant"] == 686 and note["lowered_mm"] == 523 and
                 note["plan_scroll"] == 0, "Mismatched projection, readings or controls")
         for label in images:
             require(sha(FOLDER/name/(label+".jpg")) == note["images"][label], "Changed floor screenshot")

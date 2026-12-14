@@ -233,7 +233,7 @@ function reachBench({T,world},hud){
     axes.visible=!row;
     eye.set(row?3:-3.6,-9,2.5);
     if(angle===1)eye.set(0,-10,.9);
-    if(angle===2)eye.set(5.7,-8,3.05);
+    if(angle===2)eye.set(view.second?-5.7:5.7,-8,3.05);
     if(view.second){
       // One scale and orientation, fitted to the unobstructed area. Only
       // translation follows each base. Never shift or rotate the recording.
@@ -254,9 +254,17 @@ function reachBench({T,world},hud){
       return lens;
     }
     if(row){
-      // Absolute Gazebo poses, including measured pitch, roll, wheel angles
-      // and the two free bodies. The camera follows translation only.
+      // Gazebo poses remain in world coordinates. The single-truck overview
+      // follows translation only. Profile and nose views also follow heading,
+      // never pitch or roll. Matched tests above keep one common fixed angle.
       recorded(turn,row);
+      if(angle)eye.applyAxisAngle(lens.up,shadow.rotation.z);
+      else eye.set(6.7,-6.7,2.5);
+      // Follow an anchor between mast and carriage so the load stays clear
+      // of the tire detail. Never move a link to accommodate a caption.
+      centre.x+=.38*Math.cos(shadow.rotation.z);
+      centre.y+=.38*Math.sin(shadow.rotation.z);
+      centre.z=1.72;
     }else{
       for(const [name,mesh] of links){
         mesh.position.copy(rest.get(name));mesh.quaternion.identity();
@@ -277,7 +285,12 @@ function reachBench({T,world},hud){
       centre.set(.29,0,1.58);
     }
     const compact=h<480||w<620, zoom=h<300?5.65:compact?5.08:4.62;
-    const span=Math.max(zoom,3/(w/h)), half=span*w/h/2;
+    // Keep a single scale for the full turn, including the raised carton.
+    const free=w<760?Math.max(.30*w,.38*w-20):Math.min(.42*w,.92*w-476);
+    // Reserve 42 px at each end of a short lens for its camera toolbar
+    // and recording clock. The same scale holds before and after lowering.
+    const span=Math.max(zoom,3*h/w,row?2.08*h/free:0,row?3.94*h/Math.max(h-84,h*.5):0);
+    const half=span*w/h/2;
     lens.left=-half;lens.right=half;lens.top=span/2;lens.bottom=-span/2;
     look(lens);
     const project=(x,y,z)=>{

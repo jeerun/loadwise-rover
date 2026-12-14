@@ -1,10 +1,12 @@
 # Could the truck tip toward the carton?
 
-[Open the recorded decision](https://loadwiserover.com/?relay=F-N2-L3-B5&view=qnx) · [Look from the side](desktop/side.jpg) · [Phone layout](phone/plan.jpg) · [Try the counterweight calculation](https://loadwiserover.com/?relay=F-N2-L3-B5&view=balance)
+[Open the recorded decision](https://loadwiserover.com/?relay=F-N2-L3-B5&view=qnx) · [Side view, raised](desktop/side.jpg) · [Side view, lowered](desktop/low-side.jpg) · [Phone layout](phone/plan.jpg) · [Try the counterweight calculation](https://loadwiserover.com/?relay=F-N2-L3-B5&view=balance)
 
 ![The high carton is ahead of the front axle. The orange line drops from the combined center of mass to a point between the four wheels.](desktop/hold.jpg)
 
 The guides are 3.14 m tall. Their height alone does not determine whether a truck tips. Follow the **orange diamond** for the center of mass of the loaded truck. The small dot below it marks the point directly under it on the pad. The green outline connects the **wheel centers projected onto the floor**. It stays visible even when a wheel unloads. The plan faces toward the forks in every camera view.
+
+Choose **Side view** to separate the front and rear axles and see the overhang. The camera follows heading in this profile and the next front view. The overview keeps a fixed orientation so the turn is visible. The paired comparison always uses one common camera direction on the two trucks.
 
 Open **Center of mass** on a small screen. Read the wheel loads and how far the point lies inside the front, right, left and rear edges. Choose **First grant** and compare the diamond positions as the carriage lowers. The load is the same 12 kg carton and 4 kg pallet on an 84 kg truck in both frames. The rear counterweight is included in that 84 kg.
 
@@ -36,7 +38,7 @@ These records cover a centered stack on a level simulation pad. A moving center 
 
 The [original native turn](../../../endurance-v2/shipping-loaded-turn/native-high/) is `loaded-turn-a2db6f00b5d64ac9`. Read back link masses and local inertial offsets from its SDF and trial. Transform each center with the same world pose that drives the mesh. Sum mass times position and divide by 100 kg. For each edge, the signed planar cross product divided by edge length gives distance. Use the four vertical wheel readings for exactly the same integer nanosecond timestamp. The drawing never copies values from another tick or from the paired host tests.
 
-The [Chrome](desktop/check.json) and [WebKit](phone/check.json) visits each stepped through all 887 control samples from 1.50 to 19.22 s. They checked 3,520 recorded readings including three zeros and 28 missing positions. A separate matrix calculation checks the center, all three camera angles, the ground line, outline and label order. The digest covers all displayed commands, clock, speeds, stroke, heights, distances and wheel values. Additional visits check [320 × 480](narrow/check.json), [landscape](landscape/check.json) and [a failed optional download followed by retry](retry/check.json). All phone checks use desktop engines.
+The [Chrome](desktop/check.json) and [WebKit](phone/check.json) visits each stepped through all 887 control samples from 1.50 to 19.22 s. They checked 3,520 recorded readings including three zeros and 28 missing positions. A separate rotation matrix checks the center, the ground line, the outline and label order. The check follows the side and front lenses at #75, #686, #820, #888 and #961. It projects the eight corners of the recorded carton against the toolbar, force panel and tire detail. On small screens it checks the unobscured scene with the popover closed. The digest covers all displayed commands, clock, speeds, stroke, heights, distances and wheel values. Additional visits check [320 × 480](narrow/check.json), [320 × 568](compact/check.json), [568 × 320](flat/check.json), [844 × 390](landscape/check.json), [tablet](tablet/check.json), [laptop](laptop/check.json) and [a failed optional download followed by retry](retry/check.json). All phone checks use desktop engines.
 
 Run from the repository root with the [staged site](../../../../docs/TEAM_ONBOARDING.md#verify-the-published-balance-views) on port 49344 and Chrome and Playwright configured as for [the paired wheel study](../axles/). The optional 55,371-byte module loads only when opening the native 3D view.
 
@@ -49,4 +51,8 @@ node operator_ui/check_reach_footprint.mjs webkit http://127.0.0.1:49344/ build/
 node operator_ui/check_reach_footprint.mjs webkit http://127.0.0.1:49344/ build/floor/narrow 320x480 open
 node operator_ui/check_reach_footprint.mjs webkit http://127.0.0.1:49344/ build/floor/landscape 844x390 open
 node operator_ui/check_reach_footprint.mjs chromium http://127.0.0.1:49344/ build/floor/retry 1366x768 interrupt
+node operator_ui/check_reach_footprint.mjs chromium http://127.0.0.1:49344/ build/floor/laptop 1280x720 open
+node operator_ui/check_reach_footprint.mjs webkit http://127.0.0.1:49344/ build/floor/tablet 768x1024 open
+node operator_ui/check_reach_footprint.mjs webkit http://127.0.0.1:49344/ build/floor/flat 568x320 open
+node operator_ui/check_reach_footprint.mjs webkit http://127.0.0.1:49344/ build/floor/compact 320x568 open
 ```
