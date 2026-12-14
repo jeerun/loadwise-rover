@@ -1,0 +1,77 @@
+// Build-only wrapper for the square dispatch algorithm. No network, IPC,
+// timers or host callbacks. The export script inserts the named source spans.
+#include <algorithm>
+#include <array>
+#include <cmath>
+#include <cstdint>
+#include <limits>
+
+// @TYPES@
+constexpr int N=48, E=96, max_age_ms=@AGE@;
+static double min_margin[3];
+static Edge edges[E];
+static Destination destinations[N];
+
+// @JUDGE@
+
+#define PUBLIC(name) extern "C" __attribute__((export_name(#name)))
+static Answer output;
+static Request input;
+static int points, used;
+static double loaded_width;
+static bool valid;
+
+static bool fail() {
+    valid=false;
+    output.n=0;
+    return false;
+}
+
+PUBLIC(reset) bool reset(int nodes, double width, double allowance) {
+    fail();
+    if (nodes<2 || nodes>N || !(width>=0.05 && width<=6) ||
+        !(allowance>=0.01 && allowance<=2)) return false;
+    for (auto &e:edges) e.a=e.b=-1;
+    for (auto &m:min_margin) m=allowance;
+    points=nodes;
+    used=0;
+    valid=true;
+    input=Request{};
+    loaded_width=width;
+    return true;
+}
+
+PUBLIC(aisle) bool aisle(int a,int b,double metres,double opening,int gate,int closed) {
+    if (!valid || used>=E || a<0 || a>=points || b<0 || b>=points || a==b ||
+        !(metres>=0.01 && metres<=100000) || !(opening>=0.05 && opening<=50) ||
+        (gate!=0 && gate!=1) || (closed!=0 && closed!=1)) return fail();
+    for (int i=0;i<used;i++)
+        if ((edges[i].a==a && edges[i].b==b) || (edges[i].a==b && edges[i].b==a)) return fail();
+    const double gap=(opening-loaded_width)/2;
+    edges[used]=Edge{nullptr,a,b,metres,{gap,gap,gap},gate!=0};
+    input.closed[used++]=closed!=0;
+    output.n=0;
+    return true;
+}
+
+PUBLIC(evaluate) int evaluate(int count,int role,int from,int to,int allowed,int door,int age) {
+    if (!valid || count!=used || used==0 || role<0 || role>2 || from<0 || from>=points ||
+        to<0 || to>=points || from==to || allowed<1 || allowed>7 ||
+        (door!=0 && door!=1) || age<0 || age>60000) {
+        fail();
+        return -1;
+    }
+    destinations[to]=Destination{nullptr,to,allowed};
+    input.vehicle=role;
+    input.source=from;
+    input.target=to;
+    input.age=age;
+    input.door=door;
+    output=judge(input);
+    return output.reason;
+}
+
+PUBLIC(distance) double distance() {return output.n?output.distance:0;}
+PUBLIC(clearance) double clearance() {return output.n?output.clearance:0;}
+PUBLIC(size) int size() {return output.n;}
+PUBLIC(point) int point(int i) {return i>=0 && i<output.n?output.path[i]:-1;}
