@@ -47,6 +47,8 @@ python -B -m operator_ui.check_square_live --check results/endurance-v2/square-d
 
 A new output directory as the final browser argument saves screenshots and example exports. Chromium also prints the sample PDFs. Use a fresh directory for each run. To verify compiler reproducibility, supply `--zig path/to/zig` to the builder with Zig 0.14.1. Only a deliberate kernel revision uses `--zig path/to/zig --register`. Repeat the checks after any such change. The Node gate audits the 186 recorded square requests and four presenter replies and independently solves generated graphs. These are host checks and do not contact a guest.
 
+Before releasing a worksheet change, build the public stage with `python -m scripts.stage_judge_site` and run `python -m scripts.stage_judge_site --check`. The second command verifies both saved browser manifests before a Pages upload. A change to a standalone page can invalidate both captures even when the photos are identical. If the stage changed, follow [the capture steps](#verify-reach-truck-balance), then repeat the check. The first command remains available to build a fresh candidate for capture.
+
 ## Check the rack-to-carrier relay
 
 On Windows, run `git ls-files --eol operator_ui/static/relay-*.min.js` from a clean checkout. Both files should report `i/lf` and `w/lf`. Their recorded hashes include every byte. If an existing clone shows `w/crlf`, check for local edits and use a fresh checkout for release testing. Leave the recorded hashes intact.

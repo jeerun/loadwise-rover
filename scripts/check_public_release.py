@@ -429,6 +429,18 @@ def checkout_application(page):
     return sha(application_bytes(page, (ROOT / APPLICATION_SOURCES.get(page, page)).read_bytes()))
 
 
+def check_gallery_stage(raw):
+    """A full site check must catch stale browser captures before Pages uploads the artifact."""
+    expected = sha(raw)
+    hint = ("Rebuild the site without --check, recapture both galleries and the first visit "
+            "as described in docs/TEAM_ONBOARDING.md, then repeat the stage check.")
+    for receipt, manifest in zip(GALLERY_RECEIPTS, MANIFEST_COPIES, strict=True):
+        need((ROOT / receipt).is_file() and load(ROOT / receipt).get("staged_manifest_sha256") == expected,
+             f"{receipt} did not observe stage {expected[:12]}. {hint}")
+        need((ROOT / manifest).is_file() and (ROOT / manifest).read_bytes() == raw,
+             f"{manifest} differs from stage {expected[:12]}. {hint}")
+
+
 def staged_manifests():
     return {load(ROOT / receipt)["staged_manifest_sha256"] for receipt in GALLERY_RECEIPTS}
 
