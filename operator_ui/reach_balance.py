@@ -94,18 +94,18 @@ def spec():
                            memory=plan["contact_memory_s"]))
 
 
-def contact_readings():
+def contact_readings(keys=("direct-high", "direct-low"), last=350):
     """Extract same-tick reactions for the two compared turns. No contact memory."""
     report = json.loads((BASE / "report.json").read_bytes())
     registered = {r["run_id"]: r for r in report["runs"]}
     rows = []
-    for key in ("direct-high", "direct-low"):
+    for key in keys:
         folder = BASE / key
         trial = json.loads((folder / "trial.json").read_bytes())
         run = trial["run_id"]
         checked(folder / "trial.json", registered[run]["trial_sha256"])
         require((trial["mode"], trial["height"], trial["step_s"]) == CASES[key],
-                "Unexpected host turn for the wheel display")
+                "Unexpected turn for the wheel display")
         packet = "contact-packets.json.gz"
         source = trial["files"][packet]
         checked(folder / packet, source)
@@ -115,7 +115,7 @@ def contact_readings():
         by_time = {round(t * 1e9): forces for t, forces in samples}
         require(len(by_time) == len(samples), "Repeated axle reading")
         values = []
-        for seq in range(75, 351):
+        for seq in range(75, last+1):
             frame = poses["frames"][seq - 1]
             tick = round(frame["time_s"] * 1e9)
             require(frame["seq"] == seq and tick == seq * 20_000_000, "Different camera clock")
@@ -125,6 +125,44 @@ def contact_readings():
             values.append([forces.get(w) for w in ("fl", "fr", "rl", "rr")])
         rows.append(dict(run=run, source=source, first=75, dt=.02, newtons=values))
     return rows
+
+
+def native_footprint():
+    """One native replay, with the actual local inertia centers and vertical wheel readings."""
+    key = "native-high"
+    folder = BASE / key
+    model = spec()
+    case = recordings(model)["runs"][key]
+    first = round(case["request"]/case["dt"])
+    last = round((case["stop"]+1.5)/case["dt"])
+    require(first == 75 and last <= case["samples"], "Unexpected native timeline")
+    series, = contact_readings((key,), last)
+    require((series["run"], series["dt"]) == (case["id"], case["dt"]), "Wrong footprint source")
+    trial = json.loads((folder/"trial.json").read_bytes())
+    world = ET.fromstring(checked(folder/"world.sdf", case["world"])).find("world")
+    track = json.loads(gzip.decompress(checked(folder/"poses.json.gz", case["files"]["poses.json.gz"])))
+    links = {}
+    groups = {"rover": model["frame"][0], "pallet": model["pallet"], "selected_carton": model["donor"]["net"]}
+    require(set(track["link_order"]) == set(groups), "Unexpected supported bodies")
+    for group, kg in groups.items():
+        readback = trial["mass_readback_kg"][group]
+        names = track["link_order"][group]
+        require(len(set(names)) == len(names) and set(names) == set(readback)
+                and math.isclose(math.fsum(readback.values()), kg), "Physical mass or link order changed")
+        links[group] = []
+        for name in names:
+            inertia = world.find(f"model[@name='{group}']/link[@name='{name}']/inertial")
+            mass = float(inertia.findtext("mass"))
+            center = inertia.find("pose")
+            require(mass == readback[name] and (center is None or not center.get("relative_to")),
+                    "Unsupported center frame or measured mass")
+            links[group].append([mass, *vector(center)[:3]])
+    # Keep the resting and moving forces separate. The chart shows tenths
+    # of a newton. Preserve nonzero values, measured zero and absent packets.
+    series["newtons"] = [[round(v, 6) if v is not None and v >= 1e-6 else v for v in row]
+                         for row in series["newtons"]]
+    return dict(**series, order=track["link_order"]["rover"], links=links, kg=sum(groups.values()),
+                world=case["world"], files=case["files"], floor=case["floor"], last=last)
 
 
 def recordings(model):

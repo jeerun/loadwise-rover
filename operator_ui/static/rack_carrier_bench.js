@@ -289,6 +289,7 @@ function reachBench({T,world},hud){
       mark("wheel",at);
       put("gap-tag",at,h*.55,"Rear left · "+gapText(row.gap),"left");
       box=detail(row);
+      if(turn.native)view.floor?.paint(row,project,w,h);
     }else{
       const com=project(q.x,0,q.z), base=project(q.pressure,0,.004);
       const rear=project(rig.rear,0,0), front=project(rig.front,0,0);

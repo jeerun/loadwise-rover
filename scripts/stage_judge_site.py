@@ -484,8 +484,8 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
             relay_member = len(packet["relay_gzip"]) + len(',"relay_gzip":""')
             need(0 < relay_member <= 8 * 1024, "Oversized shelf relay map bindings")
             forklift_drive_bytes -= relay_member
-            from operator_ui.rack_carrier_edition import RELAY, OPTICS, CELL, BALANCE, WHEELS
-            for name in (RELAY, OPTICS, CELL, BALANCE, WHEELS):
+            from operator_ui.rack_carrier_edition import RELAY, OPTICS, CELL, BALANCE, WHEELS, FOOTPRINT
+            for name in (RELAY, OPTICS, CELL, BALANCE, WHEELS, FOOTPRINT):
                 resource = files[name]
                 sri = "sha256-" + base64.b64encode(hashlib.sha256(resource).digest()).decode()
                 need(0 < len(resource) <= 64 * 1024 and any(sri in v for v in registered.values())

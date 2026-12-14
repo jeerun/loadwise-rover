@@ -1,0 +1,72 @@
+/* Show the same 13-body gravity line on the recorded truck and in plan. */
+#rackRelay .reachFloor,#rackRelay .floorDrop{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#rackRelay .reachHUD.hasFloor :is([data-gap-tag],[data-gap-tag-line],[data-wheel]),
+#rackRelay .noPose .reachFloor{display:none}
+#rackRelay .floorOutline{fill:#65f0d51a;stroke:#83dfd5;stroke-width:1.6;stroke-linejoin:round}
+#rackRelay .plumbLine,#rackRelay .plumbShadow{stroke:#ffbd73;stroke-dasharray:5 4;stroke-width:2}
+#rackRelay .plumbShadow{stroke:#09141b99;stroke-width:4;stroke-dasharray:none}
+#rackRelay .floorBox{position:absolute;left:4%;top:15%;width:clamp(238px,25%,286px);
+  background:#0b1c27;border:1px solid #416072;border-radius:8px;color:#e4f2f5;
+  font:500 13px/1.32 'Segoe UI',Arial,sans-serif;letter-spacing:normal;pointer-events:auto;overflow:hidden;
+  max-height:74%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#rackRelay .floorBox button{display:flex;justify-content:space-between;align-items:center;gap:6px;
+  background:#122837;color:#e4f2f5;border:none;border-radius:0;width:100%;min-height:43px;
+  font:610 13px/1.3 'Segoe UI',Arial,sans-serif;letter-spacing:-.01em;padding:8px 11px;position:sticky;top:0;z-index:1}
+#rackRelay .floorBox button[aria-expanded=true] svg{transform:rotate(180deg)}
+#rackRelay .floorBox button:hover{background:#1c3a4b}
+#rackRelay .floorBox button:focus-visible{outline:2px solid #ffbd73;outline-offset:-3px}
+#rackRelay .floorBox i{display:inline-block;width:8px;height:8px;background:#ffbc72;transform:rotate(45deg);margin:0 7px 1px 1px}
+#rackRelay .floorBox b{font:620 14px/1.2 ui-monospace,Consolas,monospace;color:#f3f8fa;white-space:nowrap}
+#rackRelay .floorBox button b{color:#ffbc72;margin-left:auto}
+#rackRelay .groundPlan{padding-top:10px}
+#rackRelay .groundPlan>div:first-child,#rackRelay .floorMargins>div{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:0 12px}
+#rackRelay .groundPlan span,#rackRelay .floorMargins>div{color:#b6cdd8}
+#rackRelay .groundPlan svg{display:block;width:100%;max-height:156px;margin:4px 0}
+#rackRelay .groundPlan text{fill:#afc9d2;font:500 11px Arial,sans-serif}
+#rackRelay .groundPlan [data-corner] text{fill:#f4fafb;font:600 14px ui-monospace,Consolas,monospace}
+#rackRelay .groundPlan .floorRing{fill:#0a1620;stroke:#6b8898}
+#rackRelay .groundPlan .floorLoad{fill:#8debd4}
+#rackRelay .groundPlan .noPacket .floorRing{stroke-dasharray:3 3}
+#rackRelay .groundPlan .floorGuides{stroke:#ffd5a2;stroke-dasharray:4 3;fill:none}
+#rackRelay .floorBox .floorNote{font-size:12px;text-align:center;color:#ffca92;padding:3px 0 9px}
+#rackRelay .floorBox .floorMargins{border-top:1px solid #304653;padding:9px 0}
+#rackRelay .floorMargins>div{line-height:1.58}
+#rackRelay .floorMargins p{font:500 12px/1.38 "Segoe UI",Arial,sans-serif;color:#c0d3db;margin:9px 12px 1px}
+#rackRelay .floorMini .floorBox{left:10px;top:max(50px,31%);width:clamp(99px,31%,166px)}
+#rackRelay .floorMini:not(.showPlan) button{display:grid;grid-template-columns:1fr auto;gap:2px 0;text-align:left;
+  font-size:11px;padding:6px 5px}
+#rackRelay .floorMini:not(.showPlan) button span{grid-column:1/-1}
+#rackRelay .floorMini:not(.showPlan) i{margin-right:4px;width:6px;height:6px}
+#rackRelay .floorMini:not(.showPlan) b{margin-left:0;font-size:13px}
+#rackRelay .floorMini.showPlan .floorBox{inset:47px 7px 24px;max-height:none;width:auto}
+#rackRelay .floorMini.showPlan button{font-size:12px;min-height:31px;padding:5px 12px}
+#rackRelay .floorMini.showPlan #reachFootprint{display:grid;grid-template-columns:1fr 1fr;align-items:center;
+  max-width:560px;margin:auto;min-height:calc(100% - 31px)}
+#rackRelay .floorMini .groundPlan{font-size:11px;padding-top:4px}
+#rackRelay .floorMini .groundPlan svg{max-height:135px;margin:0}
+#rackRelay .floorMini .groundPlan>div:first-child,#rackRelay .floorMini .floorMargins>div{padding:0 6px;gap:0}
+#rackRelay .floorMini .floorMargins{padding:0;border:0}
+#rackRelay .floorMini .floorMargins>div{font-size:11px}
+#rackRelay .floorMini .floorMargins b{font-size:12px}
+#rackRelay .floorMini .floorMargins p{font-size:11px;margin:4px 5px;line-height:1.2}
+#rackRelay .floorMini .floorNote{font-size:10px;padding:1px 0 5px}
+#rackRelay .floorMini .groundPlan [data-corner] text{font-size:16px}
+#rackRelay .floorMini .groundPlan text{font-size:14px}
+#rackRelay .floorMini:not(.floorShort).showPlan .floorBox{height:max-content;top:50%;bottom:auto;transform:translateY(-50%);max-height:calc(100% - 96px)}
+#rackRelay .floorMini:not(.floorShort).showPlan #reachFootprint{padding:8px 4px 10px}
+#rackRelay .floorMini:not(.floorShort) button[aria-expanded=true]{min-height:39px}
+#rackRelay .floorMini:not(.floorShort) .floorNote{font-size:11px}
+#rackRelay .floorMini:not(.floorShort) .floorMargins>div{font-size:12px;line-height:1.75}
+#rackRelay .floorMini:not(.floorShort) .floorMargins p{font-size:12px;line-height:1.4}
+#rackRelay .floorMini:not(.floorShort) .floorMargins b{font-size:13px}
+#rackRelay .floorMini:not(.floorShort) .floorMargins{border-left:1px solid #304653;padding-left:3px}
+#rackRelay .floorShort .groundPlan [data-corner] text{font-size:17px}
+#rackRelay .floorShort .groundPlan svg{max-height:100px}
+#rackRelay .floorShort .floorMargins p{font-size:10.5px}
+/* Below 245 px keep the close button, tools and all four readings in reach.
+   The trial clock remains in the playback controls below the image. */
+#rackRelay .floorTiny.showPlan .floorBox{top:45px;bottom:4px}
+#rackRelay .floorTiny .groundPlan svg{max-height:83px}
+#rackRelay .floorTiny .floorMargins>div{line-height:1.42}
+#rackRelay .floorTiny .floorMargins p{margin:3px 6px 0}
+#rackRelay .reachHUD:has(.floorTiny.showPlan:not([hidden])) .benchCaption{visibility:hidden}

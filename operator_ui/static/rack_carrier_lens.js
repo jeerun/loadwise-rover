@@ -449,6 +449,7 @@ window.installReachLens=function({dialog,scene,pause,getStock,getJob,refresh}){
   }
   function clearTurn(){
     stop();pending?.abort();pending=null;
+    view.floor?.hide();bench?.invalidate();
     view.row=view.turn=view.second=null;view.message="";
     hud.classList.remove("paired","tireZoom");
     panel.classList.remove("paired");
@@ -493,6 +494,16 @@ window.installReachLens=function({dialog,scene,pause,getStock,getJob,refresh}){
       clearances.hidden=paired;
       if(paired&&detail&&!$("tires").hidden)$("tires").click();
       detail=false;
+      if(turn.native&&!$("angle").hidden&&!view.floor){
+        try{
+          const mount=await window.loadReachFloor();
+          if(signal.aborted)return;
+          view.floor=mount(hud,turn,rig);
+          bench.invalidate();
+        }catch{
+          if(!signal.aborted)set($("kind"),"Floor view unavailable");
+        }
+      }
     }catch{
       if(signal.aborted)return;
       clearTurn();$("journal").hidden=true;set($("run-id"),"");

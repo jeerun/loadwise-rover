@@ -19,6 +19,7 @@ from operator_ui.rack_order_edition import PLAN, ROOT, STATIC
 RELAY = "submission/factory-relay.js"
 BALANCE = "submission/relay-balance.js"
 WHEELS = "submission/relay-wheels.js"
+FOOTPRINT = "submission/relay-footprint.js"
 CELL = "submission/relay-freight.js"
 OPTICS = "submission/relay-rollers.js"
 APP = "submission/Fleet-Orders.html"
@@ -177,6 +178,14 @@ def desk_edits(assets):
         'if(!window.mountFactoryFreightJobs)await script("factory-freight.js");':
             '''if(!window.installCarrierDesk)await script("factory-relay.js");
       if(!window.installReachLens)await script("relay-balance.js");
+      let floorTask;
+      window.loadReachFloor=async()=>{
+        if(!window.mountReachFloor){
+          floorTask??=(async()=>{await script("relay-footprint.js");})().finally(()=>{floorTask=null;});
+          await floorTask;
+        }
+        return window.mountReachFloor;
+      };
       window.loadReachWheels=async()=>{
         if(!window.mountReachWheels)await script("relay-wheels.js");
         return window.mountReachWheels;
@@ -315,7 +324,8 @@ def balance():
     # specificity. Restore them before the browser sees the stylesheet.
     sheet = source("lens.css")
     aliases = {"#!": "#rackRelay", "#@": "#reachPanel", "#%": ".testContact", "#~": ".balanceTools",
-               "#^": ".wheelDetail", "#=": ".tireReadings", "#?": ".reachLines"}
+               "#^": ".wheelDetail", "#=": ".tireReadings", "#?": ".reachLines", "#+": ".reachHUD",
+               "#&": ".benchSwitch", "#|": ".benchCaption"}
     compact, restore = "\n".join(line.strip() for line in sheet.splitlines()), ""
     for alias, selector in aliases.items():
         if alias in sheet:
@@ -336,8 +346,16 @@ def wheel_display():
             + json.dumps(source("wheels.css")) + ";\n" + source("wheels.js") + "\n})();\n").encode()
 
 
+def footprint_display():
+    from operator_ui.reach_balance import native_footprint
+    data = json.dumps(native_footprint(), separators=(",", ":"), allow_nan=False)
+    return ("(() => {\n\"use strict\";\nconst evidence=" + data + ";\nconst sheet="
+            + json.dumps(source("footprint.css")) + ";\n" + source("footprint.js") + "\n})();\n").encode()
+
+
 def register(files):
-    assets = {OPTICS: rollers(), CELL: workcell(), RELAY: controller(), BALANCE: balance(), WHEELS: wheel_display()}
+    assets = {OPTICS: rollers(), CELL: workcell(), RELAY: controller(), BALANCE: balance(),
+              WHEELS: wheel_display(), FOOTPRINT: footprint_display()}
     if files.keys() & assets.keys():
         raise ValueError("Duplicate relay assets")
     files.update(assets)
