@@ -160,10 +160,10 @@ function reachBench({T,world},hud){
   // vertical scale or artificial tire lift. The dimension comes from the
   // collision sphere, whose smooth contour differs from the tread mesh.
   const macro=new T.Scene(), zoomLens=new T.OrthographicCamera(-1,1,1,-1,.01,2);
-  macro.background=new T.Color(0x415865);macro.environment=world.environment;
-  macro.environmentIntensity=.68;zoomLens.up.set(0,0,1);
-  const sidelight=new T.DirectionalLight(0xffedc4,3.4);
-  const soft=new T.HemisphereLight(0xf1fcff,0xb5c4d8,1.25);
+  macro.background=new T.Color(0xbadfe1);macro.environment=world.environment;
+  macro.environmentIntensity=.52;zoomLens.up.set(0,0,1);
+  const sidelight=new T.DirectionalLight(0xe5f5ff,3.4);
+  const soft=new T.HemisphereLight(0xf1fcff,0xb5c4d8,1.05);
   soft.position.set(0,0,1);macro.add(sidelight,soft);
   const pad=$("macro-frame"), side=new T.Vector3();
   const viewport=new T.Vector4(), crop=new T.Vector4(),size=new T.Vector2();

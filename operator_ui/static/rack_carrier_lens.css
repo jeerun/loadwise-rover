@@ -218,6 +218,8 @@
 #rackRelay [data-watch][aria-pressed=false] path+path,#rackRelay [data-watch][aria-pressed=true] path:first-child{display:none}
 #rackRelay [data-watch][aria-pressed=true]{background:var(--mint);border-color:var(--mint)}
 #rackRelay .paired [data-tires]{color:var(--mint)}
+#rackRelay [data-load-state]{display:none}
+#rackRelay .tireZoom [data-load-state]:not(:empty){display:block;position:absolute;bottom:1%;z-index:1;width:100%;text-align:center;color:var(--ink);font-size:12px}
 #rackRelay .paired [data-tires][aria-pressed=true]{color:#102431;background:var(--mint)}
 @container (height < 580px) or (width < 654px){
   #rackRelay .testHalf{padding:48px 0 8px}
@@ -248,7 +250,7 @@
   #rackRelay .paired .balanceTools button{padding-inline:6px}
   #rackRelay .paired [data-watch]{min-width:60px;flex:1}
 }
-@media(max-width:375px){
+@media(max-width:375px),(orientation:landscape) and (max-width:640px){
   #rackRelay .paired [data-watch] span{display:none}
 }
 @media(max-width:560px) and (min-width:376px){

@@ -1,12 +1,13 @@
 """Inputs to the F-RT balance lens. No simulated result comes from the drawing."""
 
 import csv
+import gzip
 import hashlib
 import json
 import math
 from xml.etree import ElementTree as ET
 
-from gazebo_bridge.check_shipping_loaded_turn import BASE, CASES, floor_geometry
+from gazebo_bridge.check_shipping_loaded_turn import BASE, CASES, floor_geometry, wheel_packets
 from gazebo_bridge.shipping_matrix_mechanics import body, vector
 from operator_ui.rack_order_edition import PLAN
 
@@ -91,6 +92,39 @@ def spec():
                            net=trial["mass_readback_kg"]["selected_carton"]["parcel"],
                            maskCount=sum(int(r["wheel_mask"]) == 15 for r in retract), samples=len(retract),
                            memory=plan["contact_memory_s"]))
+
+
+def contact_readings():
+    """Extract same-tick reactions for the two compared turns. No contact memory."""
+    report = json.loads((BASE / "report.json").read_bytes())
+    registered = {r["run_id"]: r for r in report["runs"]}
+    rows = []
+    for key in ("direct-high", "direct-low"):
+        folder = BASE / key
+        trial = json.loads((folder / "trial.json").read_bytes())
+        run = trial["run_id"]
+        checked(folder / "trial.json", registered[run]["trial_sha256"])
+        require((trial["mode"], trial["height"], trial["step_s"]) == CASES[key],
+                "Unexpected host turn for the wheel display")
+        packet = "contact-packets.json.gz"
+        source = trial["files"][packet]
+        checked(folder / packet, source)
+        poses = json.loads(gzip.decompress(checked(folder / "poses.json.gz", trial["files"]["poses.json.gz"])))
+        require(poses["run_id"] == run, "Different wheel and truck runs")
+        samples, _ = wheel_packets(folder)
+        by_time = {round(t * 1e9): forces for t, forces in samples}
+        require(len(by_time) == len(samples), "Repeated axle reading")
+        values = []
+        for seq in range(75, 351):
+            frame = poses["frames"][seq - 1]
+            tick = round(frame["time_s"] * 1e9)
+            require(frame["seq"] == seq and tick == seq * 20_000_000, "Different camera clock")
+            forces = by_time.get(tick, {})
+            require(all(math.isfinite(v) and 0 <= v <= 1600 for v in forces.values()),
+                    "Force outside the wheel chart scale")
+            values.append([forces.get(w) for w in ("fl", "fr", "rl", "rr")])
+        rows.append(dict(run=run, source=source, first=75, dt=.02, newtons=values))
+    return rows
 
 
 def recordings(model):

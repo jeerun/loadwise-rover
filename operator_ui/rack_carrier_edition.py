@@ -18,6 +18,7 @@ from operator_ui.rack_order_edition import PLAN, ROOT, STATIC
 
 RELAY = "submission/factory-relay.js"
 BALANCE = "submission/relay-balance.js"
+WHEELS = "submission/relay-wheels.js"
 CELL = "submission/relay-freight.js"
 OPTICS = "submission/relay-rollers.js"
 APP = "submission/Fleet-Orders.html"
@@ -176,6 +177,10 @@ def desk_edits(assets):
         'if(!window.mountFactoryFreightJobs)await script("factory-freight.js");':
             '''if(!window.installCarrierDesk)await script("factory-relay.js");
       if(!window.installReachLens)await script("relay-balance.js");
+      window.loadReachWheels=async()=>{
+        if(!window.mountReachWheels)await script("relay-wheels.js");
+        return window.mountReachWheels;
+      };
       if(!window.mountFactoryFreightJobs)await script("relay-freight.js");''',
         "}).finally(()=>{fetching=null;});": "}).finally(()=>{fetching=null;});\n    return fetching;",
         '  return {open,receiveCase,focusCargo(id){if(!freight)return;open("receiving");freight.focusCargo(id);},':
@@ -306,21 +311,33 @@ def balance():
     model = reach_balance.spec()
     settings = {"rig": model, "historySet": reach_balance.recordings(model)}
     config = json.dumps(settings, separators=(",", ":"), allow_nan=False)
-    # The scoped sheet repeats the same two IDs over 200 times. Store their
-    # names once in the 64 KiB lazy chunk, preserving selector specificity.
+    # Store repeated selectors once in the 64 KiB lazy chunk, preserving
+    # specificity. Restore them before the browser sees the stylesheet.
     sheet = source("lens.css")
-    if "#!" in sheet or "#@" in sheet:
-        raise ValueError("Reserved rack selector alias in lens.css")
-    compact = sheet.replace("#rackRelay", "#!").replace("#reachPanel", "#@")
+    aliases = {"#!": "#rackRelay", "#@": "#reachPanel", "#%": ".testContact", "#~": ".balanceTools",
+               "#^": ".wheelDetail", "#=": ".tireReadings", "#?": ".reachLines"}
+    compact, restore = "\n".join(line.strip() for line in sheet.splitlines()), ""
+    for alias, selector in aliases.items():
+        if alias in sheet:
+            raise ValueError("Reserved rack selector alias in lens.css")
+        compact = compact.replace(selector, alias)
+        restore += f".replaceAll('{alias}','{selector}')"
     return ("(() => {\n\"use strict\";\nconst {rig,historySet}=" + config + ";\n"
             "const css=document.createElement('style');css.textContent="
-            + json.dumps(compact) + ".replaceAll('#!','#rackRelay').replaceAll('#@','#reachPanel');document.head.append(css);\n"
+            + json.dumps(compact) + restore + ";document.head.append(css);\n"
             + checked_bundle(bundle="reach-lens").decode("utf-8")
             + "\nwindow.checkRackWithdrawal=screenWithdrawal.bind(null,rig);\n})();\n").encode()
 
 
+def wheel_display():
+    from operator_ui.reach_balance import contact_readings
+    data = json.dumps(contact_readings(), separators=(",", ":"), allow_nan=False)
+    return ("(() => {\n\"use strict\";\nconst sources=" + data + ";\nconst sheet="
+            + json.dumps(source("wheels.css")) + ";\n" + source("wheels.js") + "\n})();\n").encode()
+
+
 def register(files):
-    assets = {OPTICS: rollers(), CELL: workcell(), RELAY: controller(), BALANCE: balance()}
+    assets = {OPTICS: rollers(), CELL: workcell(), RELAY: controller(), BALANCE: balance(), WHEELS: wheel_display()}
     if files.keys() & assets.keys():
         raise ValueError("Duplicate relay assets")
     files.update(assets)

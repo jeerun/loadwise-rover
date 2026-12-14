@@ -538,6 +538,12 @@ window.installCarrierDesk=function({relay,rack,onRelease}) {
     window.rackRelayCamera=null;window.renderRackRelay=null;
     restoreRate();
     slot.replaceWith(map);dialog.close();chip.hidden=!relay.busy();
+    // A breakpoint crossed inside the modal can move the ETA instrument
+    // beside the borrowed map. Reattach it to the restored workspace.
+    if(frame.contains(get("motionMonitor"))){
+      const expanded=!!map.closest(".workspace.mapExpanded");
+      document.dispatchEvent(new CustomEvent("loadwise:map-expanded",{detail:{expanded}}));
+    }
     if(present)surface.width=surface.height=1;
     if(priorSection!==null) {
       const field=get("fleetSection");field.value=priorSection;
