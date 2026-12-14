@@ -1,5 +1,7 @@
 # Online receipts: what the hosted judge site served
 
+The [phone map visit](releases/pages-2026-12-14-phone-map/first-visit/browser.json) is the first version 9 receipt. It checks a cold start on Pages and includes screenshots of the single-order form on both small screens. A second trusted tap sends the order. The keyboard path still goes straight to the desktop form. The other four visits cover delivery, rack exchange, practice and the control index. The [site check](releases/pages-2026-12-14-phone-map/pages-verification.json) compares every deployed file to the staged bytes. Revision `f62b31c8316d` keeps the gallery manifests for the same site deployed from `c47c80ff1d8f`.
+
 Each receipt in this folder (and the `online/` folders beside the offline receipts) records what a real
 Chrome browser read from a hosted deployment of the judge site at one moment. An online receipt therefore
 describes a **published release**, not the pages in the current checkout.
