@@ -110,7 +110,7 @@ def verify_handoff(manifest):
 def verify(stage=None):
     stage_check = read(FOLDER / "manifest-check.json")
     manifest = stage_check["served_manifest_sha256"]
-    require(stage_check["schema"] == "loadwise-pages-verification/1" and stage_check["files"] == 402 and
+    require(stage_check["schema"] == "loadwise-pages-verification/1" and stage_check["files"] == 403 and
             stage_check["url"] == "loopback/loadwise-rover/" and stage_check["status"] == "PASS" and
             stage_check["staged_manifest_sha256"] == manifest and not stage_check["mismatches"],
             "Staged content changed")

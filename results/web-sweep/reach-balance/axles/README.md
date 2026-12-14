@@ -6,7 +6,7 @@
 
 Select **Play stop** to watch the turn approach its largest rear-left gap at one tenth speed. **Whole trucks** and **Rear tires** switch views at the same cursor time. Each diagram faces forward. A circle's area represents the recorded vertical wheel load in newtons. A dashed outline and a dash in place of the number mean the archive had no reading for that wheel at this exact time. A recorded zero displays as **0.0**.
 
-These are two independent **host-controlled** Gazebo runs with a 12 kg carton on a 4 kg pallet. The brake request was at 5.50 s in both. The separate QNX run starts with a hold for lowering. The host wheel diagrams disappear on that tab.
+These are two independent **host-controlled** Gazebo runs with a 12 kg carton on a 4 kg pallet. The brake request was at 5.50 s in both. The separate QNX run starts with a hold for lowering. The host wheel diagrams disappear on that tab. Expand **Center of mass** to see the [native trial’s own four wheel readings](../footprint/).
 
 | 5.78 s | Raised | Lowered |
 | --- | ---: | ---: |
