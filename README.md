@@ -6,13 +6,15 @@
 
 Dispatch four loads and a Scout from one screen. Stop Forklift 01 after it clears the approach to Packing. Switch to the camera on Forklift 02 and follow the second pallet. The browser simulates motion along routes admitted in recorded QNX 8.0 trials.
 
-[![A frame from One Map showing the five destinations and two of four handoffs confirmed](results/web-sweep/one-map/Map.jpg)](https://loadwiserover.com/)
+[![Opening sequence showing the five destinations and two of four handoffs confirmed](results/web-sweep/one-map/Map.jpg)](https://loadwiserover.com/)
 
-[Film captions](results/web-sweep/one-map/LoadWise-One-Map.srt) · [Closing QR frame](results/web-sweep/one-map/TryIt.jpg) · [Check the 2:50 film](docs/TEAM_ONBOARDING.md#verify-the-one-map-film)
+[Factory Relay · 2:58](docs/DEMO.md#open-with-the-whole-factory) · [English captions](results/web-sweep/reach-balance/relay/LoadWise-Factory-Relay.srt) · [Closing QR frame](results/web-sweep/one-map/TryIt.jpg) · [Verify the film](docs/TEAM_ONBOARDING.md#verify-factory-relay)
 
 **[Move one box with two vehicles](https://loadwiserover.com/?relay=F-N2-L3-B5)** · Pick a high bay, watch the reach truck load the carrier and decide when to release it for West. Track the same box across the factory and save its delivery record. [Try the handoff](docs/DEMO.md#handoff-from-a-high-bay) · [Verify the browser model](docs/TEAM_ONBOARDING.md#check-the-rack-to-carrier-relay)
 
-**[Can the little truck tip?](https://loadwiserover.com/?relay=F-N2-L3-B5&view=compare)** Choose **Rear tires** and play the two recorded stops at 0.1×. With the same 16 kg on the forks, the rear left tire cleared the floor by up to 2.306 mm raised and 0.031 mm lowered. Both runs ended upright. [Remove the ballast in the model](https://loadwiserover.com/?relay=F-N2-L3-B5&view=balance) or [inspect the separate QNX run](https://loadwiserover.com/?relay=F-N2-L3-B5&view=qnx) that withheld travel until the load was low.
+**[Can the little truck tip?](https://loadwiserover.com/?relay=F-N2-L3-B5&view=compare)** Choose **Rear tires** and play the two recorded stops at 0.1×. With the same 16 kg on the forks, the rear left tire cleared the floor by up to 2.306 mm raised and 0.031 mm lowered. Both runs ended upright. [Remove the ballast in the model](https://loadwiserover.com/?relay=F-N2-L3-B5&view=balance) or [inspect the separate QNX run](https://loadwiserover.com/?relay=F-N2-L3-B5&view=qnx) that withheld travel until the load was low. Open **Center of mass** and select **First grant** to see [where the weight sits](results/web-sweep/reach-balance/footprint/).
+
+**[What moved on the forks?](https://loadwiserover.com/?relay=F-N2-L3-B5&view=compare&metric=pallet)** At 5.56 s the low truck's pallet had shifted 4.540 mm. Switch to **Rear-left gap** and choose **Peak gap**. At 5.78 s the other truck has the larger tire clearance. [Inspect all four wheel loads on the map](https://loadwiserover.com/?relay=F-N2-L3-B5&view=compare&detail=tires) · [Follow the load and the measurements](results/web-sweep/reach-balance/)
 
 ## Run the fleet from one map
 

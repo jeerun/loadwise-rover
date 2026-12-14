@@ -2,15 +2,19 @@
 
 ## Open with the whole factory
 
-Use [loadwiserover.com](https://loadwiserover.com/) for the **One Map** presentation. The current English film is `LoadWise-One-Map.mp4` (2:50.20) in the private handoff. [Check its digest and captions](TEAM_ONBOARDING.md#verify-the-one-map-film) before upload. The studies linked below have different footage and QR codes.
+Use [loadwiserover.com](https://loadwiserover.com/) for the **Factory Relay** presentation. The English film is `Judge/LoadWise-Factory-Relay.mp4` (2:58.04) in the private handoff. The owner can open **Start-Here.html** beside the Judge folder to jump to eight scenes. [Check its digest and captions](TEAM_ONBOARDING.md#verify-factory-relay) before upload.
 
 | Film | What to try |
 | --- | --- |
 | 0:00 | Choose **Try all 5 robots**. Match each numbered route to its destination. Select **Send 5 orders → Expand map**. |
 | 0:26 | Open Forklift 01. Wait for the turn towards Shipping F, press **Stop** and return to the map. Follow Forklift 02 towards Packing. Resume 01. |
 | 0:38 | Confirm the four unloads as the trucks arrive. Check that the Scout visits Outbound empty. |
-| 2:08 | Open [Traffic stop](https://loadwiserover.com/submission/Traffic-Stop.html). Here a QNX process exits. Follow the last grant through expiry to host braking in the separate recorded experiment. |
-| 2:38 | Scan the QR or enter **loadwiserover.com** to run a new browser shift. |
+| 1:15 | [Start at the top bay](https://loadwiserover.com/?relay=F-N2-L3-B5). The 3.14 m guides stay fixed. The forks move. |
+| 1:18 | [Compare the brakes](https://loadwiserover.com/?relay=F-N2-L3-B5&view=compare). At 5.78 s the rear left gap reaches 2.306 mm on the raised truck. Both host trials stop upright. |
+| 1:23 | [Read the separate native run](https://loadwiserover.com/?relay=F-N2-L3-B5&view=qnx). Choose **Side view** and open **Center of mass**. At #75 the rear wheels still carry 319 N together. Tap **First grant** at #686. The center is now 523 mm lower. |
+| 1:29 | Watch the rack pallet come to rest on the carrier's larger pallet. Release PT1 after the forks and truck clear the pad. |
+| 2:16 | Open [Traffic stop](https://loadwiserover.com/submission/Traffic-Stop.html). Here a QNX process exits. Follow the last grant through expiry to host braking in the separate recorded experiment. |
+| 2:46 | Scan the QR or enter **loadwiserover.com** to run a new browser shift. |
 
 ### After the QR scan
 
@@ -18,7 +22,7 @@ On the hosted map, send the five orders. Open **Results** from **ETA & QNX** dur
 
 ## Handoff from a high bay
 
-Start on a clear floor. Choose **Rack to carrier** on the map or [start at the top right of N2](https://loadwiserover.com/?relay=F-N2-L3-B5). The film shows the fleet shift. This is a separate interactive job.
+Start on a clear floor. Choose **Rack to carrier** on the map or [start at the top right of N2](https://loadwiserover.com/?relay=F-N2-L3-B5). This is a separate job from the five opening orders. The edited film shortens the transfer.
 
 1. Choose **N2**, row **L3**, bay **5**. The 12 kg gear blanks are 2.706 m up. Select **Start relay**. F-RT backs straight out and lowers the load before turning. Look for the mast trace and the empty shelf.
 2. Watch the small pallet settle onto PT1's larger one. F-RT releases the weight, withdraws both forks and clears the lane. PT1 waits for the operator. The two pallets bring the carrier's load to 36 kg.
@@ -27,11 +31,15 @@ Start on a clear floor. Choose **Rack to carrier** on the map or [start at the t
 
 [Handoff on the map](../results/web-sweep/rack-carrier/desktop/handoff.jpg) · [Ready to release on a narrow screen](../results/web-sweep/rack-carrier/phone/release.jpg) · [4K render at the same handoff](../results/web-sweep/rack-carrier/optics/handoff/F.jpg) · [Check the active times](../results/web-sweep/rack-carrier/desktop/receipt.json)
 
+The local **Open-Delivery.html** viewer follows [the full journey](../results/web-sweep/reach-balance/delivery/) in 1080p or 4K. Inspect **On PT1**, **Forks clear** and **Release PT1** in order. **Check balance** shows how the truck unloads. **Check fit** shows the 5 mm end allowance. The illustrated offset and angle change only the fit calculation.
+
 ### Can a tall truck tip?
 
 Try [Pallet shift](https://loadwiserover.com/?relay=F-N2-L3-B5&view=compare&metric=pallet). At 5.56 s the lower truck has the larger displacement on the forks. Switch to **Rear-left gap** at the same instant, then select **Peak gap**. At 5.78 s the raised truck has the larger clearance. **Carton shift** measures the box on its pallet. **Body roll** displays the magnitude of the truck's side tilt. Each peak refers only to the displayed 1.50–7.00 s window. [Check the numbers](../results/web-sweep/reach-balance/channels/)
 
-[Open both recorded stops on the map](https://loadwiserover.com/?relay=F-N2-L3-B5&view=compare) or use **Rack to carrier → Balance → Compare two recorded stops**. Select **Rear tires**, then press **▶ 0.1×**. The white line marks the gap between the collision profile and floor. The equal-scale close-ups follow the measured wheel positions. In the raised run the gap reaches 2.306 mm at 5.78 s. The lowered run reads 0.000 mm at that same instant. Its own 0.031 mm peak occurred earlier at 5.54 s. Both stopped upright.
+[Open both recorded stops on the map](https://loadwiserover.com/?relay=F-N2-L3-B5&view=compare) or use **Rack to carrier → Balance → Compare two recorded stops**. Select **Rear tires**, then press **▶ 0.1×**. The teal curve traces the collision profile. The vertical marker spans the gap down to the floor. The equal-scale close-ups follow the measured wheel positions. In the raised run the gap reaches 2.306 mm at 5.78 s. The lowered run reads 0.000 mm at that same instant. Its own 0.031 mm peak occurred earlier at 5.54 s. Both stopped upright.
+
+The [wheel diagrams](https://loadwiserover.com/?relay=F-N2-L3-B5&view=compare&detail=tires) show the vertical forces at the exact cursor time in newtons. At 5.78 s both rear-left readings are absent even though the tires are at different heights. A dash means no reading. [Inspect the original measurements](../results/web-sweep/reach-balance/axles/)
 
 **Jump to brake request** moves both to 5.50 s. Each arrow-key step on the slider advances or rewinds 20 ms. On a phone the slow-play button stays above the vehicle. **Whole trucks** restores both vehicles. **QNX** opens the separate native trial at its first request. The direct comparison itself uses two host-controlled runs. [Measurements and controls](../results/web-sweep/reach-balance/paired/)
 
@@ -47,6 +55,10 @@ Select **Balance** before starting a delivery or during pickup. The job freezes 
 4. [Open QNX](https://loadwiserover.com/?relay=F-N2-L3-B5&view=qnx). At 1.50 s the controller withheld travel with the carriage raised. Select **First grant**. At 13.72 s it allowed 0.65 m/s. Measured speed was still near zero when permission arrived.
 
 All three turns were separate tests on an open pad with the same 12 kg carton. Choosing a different carton changes the estimate only. The browser handoff and the recorded tests have independent clocks. [Sources and limits](TEAM_ONBOARDING.md#verify-reach-truck-balance)
+
+### Read every wheel at the same instant
+
+Open **Open-Tire-Camera.html** in the private review folder or [inspect the tire and forces](../results/web-sweep/reach-balance/tire/). Under **All four wheels**, switch from **Right rear peak** (5.62 s) to **Left rear peak** (5.78 s). Dot area represents vertical force. A dashed ring identifies a missing reading. The main view uses two separate host-controlled turns. At the raised peak, the measured gap and the lowest rendered point differ by about 0.028 mm.
 
 ### Compare two stops together
 
@@ -243,7 +255,7 @@ Every load comparison in this cut comes from the same deployed QNX route governo
 | Project description and category | Draft targets Robotics & Medical. Review the measured claims with the complete machine-readable runs. [Description](JUDGES.md) |
 | Reproducible source and license | Public repository since December 2, on the owner's instruction, with the project MIT license and third-party dependency records. *Earlier text:* "Private repository, project MIT license and third-party dependency records. Owner reviews the release commit and grants public-visibility instruction." [Attribution](ASSETS.md) |
 | Native QNX evidence | QNX 8.0.0 x86_64 guest, GCC 12.2.0 cross-build, guest binary verification, IPC timeout and physically correlated LW1/LW2 loops. [Guest proof](../results/qnx_native/trial04/proof.json) · [Native curved campaign](../results/qnx_curved/report.md) |
-| Video | [One Map master](../results/web-sweep/one-map/master.json) and [English captions](../results/web-sweep/one-map/LoadWise-One-Map.srt). Check the upload on a second device and scan the last 12 seconds after transcoding. Only the owner approves public release. |
+| Video | [Factory Relay master](../results/web-sweep/reach-balance/relay/verified.json) and [English captions](../results/web-sweep/reach-balance/relay/LoadWise-Factory-Relay.srt). Check the upload on a second device and scan the last 12 seconds after transcoding. Only the owner approves public release. |
 | Schedule | The [official deadline](https://qnx.devpost.com/rules) is December 15, 2026 at 19:00 UTC (14:00 EST, 12:00 MST), or December 16 at 02:00 in Thailand. |
 
 The organizer requests a public repository with a detectable open-source license, complete build/run instructions, the target and toolchain details, a description, evidence of QNX use and a public YouTube demonstration under three minutes. A team representative submits on behalf of the team. The project owner controls the public repository, upload and final submission. [Event submission requirements](https://qnx.devpost.com/) · [Official rules](https://qnx.devpost.com/rules)
