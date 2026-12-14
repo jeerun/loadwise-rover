@@ -22,6 +22,19 @@ def canonical(raw, level):
 class RegisteredExtension(unittest.TestCase):
     extension = b'<script id="deliveryDesk">' + bytes(range(256)) * 40 + b"</script>\n"
 
+    def test_signed_camera_outputs_survive_windows_checkout(self):
+        from operator_ui.paired_optics_build import BUNDLES, ROOT, checked_bundle
+
+        # Receipts hash the emitted bytes. A checkout must not expand newlines
+        # in an output, even when the user has core.autocrlf enabled.
+        attributes = (ROOT / ".gitattributes").read_text(encoding="utf-8").splitlines()
+        pinned = {fields[0] for row in attributes if (fields := row.split())
+                  and "text" in fields and "eol=lf" in fields}
+        for name, (_, path, *_) in BUNDLES.items():
+            with self.subTest(bundle=name):
+                self.assertIn(path, pinned)
+                self.assertNotIn(b"\r\n", checked_bundle(bundle=name))
+
     def test_public_dispatch_service_registration(self):
         self.assertEqual(dispatch_endpoint_meta({"endpoint": None}), "")
         url = "https://factory.example/interpret"
