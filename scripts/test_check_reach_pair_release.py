@@ -2,7 +2,9 @@
 import unittest
 from unittest.mock import patch
 
-from scripts.check_reach_pair_release import DEPLOY, PAGES, PAIR, check_pair, check_running, observations, read
+from scripts.check_reach_pair_release import (
+    DEPLOY, PAGES, PAIR, PROOF, channel_values, check_channels, check_pair, check_running, observations, read,
+)
 
 
 class PairedStop(unittest.TestCase):
@@ -58,3 +60,34 @@ class PairedStop(unittest.TestCase):
                 self.frame["states"][1][metric] += .05
                 self.rejected()
                 self.frame["states"][1][metric] -= .05
+
+
+class LoadMotion(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.expected = channel_values()
+
+    def setUp(self):
+        self.note = read(PROOF/"channels/390x844.json")
+        check_channels(self.note, self.expected)
+
+    def test_stop_interval_is_shorter_than_the_trial(self):
+        # The full-run maximum on the pallet is later than the displayed window.
+        self.note["channels"]["box"].update(peak=594, maximum="0.120 mm")
+        with self.assertRaisesRegex(ValueError, "window"):
+            check_channels(self.note, self.expected)
+
+    def test_do_not_swap_vehicles(self):
+        self.note["channels"]["pallet"]["at_peak"].reverse()
+        with self.assertRaisesRegex(ValueError, "channel"):
+            check_channels(self.note, self.expected)
+
+    def test_change_of_channel_keeps_time(self):
+        self.note["channels"]["roll"]["at_change"] = self.note["channels"]["roll"]["at_peak"]
+        with self.assertRaisesRegex(ValueError, "channel"):
+            check_channels(self.note, self.expected)
+
+    def test_do_not_advance_held_order(self):
+        self.note["held_channels"]["stamp"] += .02
+        with self.assertRaisesRegex(ValueError, "paused"):
+            check_channels(self.note, self.expected)
