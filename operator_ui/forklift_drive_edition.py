@@ -282,6 +282,18 @@ def register(files, application, loader_name, *, register_transport=False):
     $("deliveryTitle").after(back);
 """ + phone
     edits['$("deliverySend").before(findBox)'] = "shortcuts.append(findBox)"
+    # A separate tab keeps the current dispatch and camera clock intact.
+    from operator_ui import aisle_planner
+    files[aisle_planner.PAGE] = aisle_planner.render()
+    links = '    nav.append($("qnxCoverageLink"), evidence);'
+    edits[links] = """    const planner = document.createElement("a");
+    planner.id = "aislePlanner";
+    planner.href = "Aisle-Planner.html";
+    planner.target = "_blank";
+    planner.rel = "noopener noreferrer";
+    planner.setAttribute("aria-label", "Aisle planner. Check your own routes in a new tab");
+    planner.innerHTML = "<span>Aisle&nbsp;</span>planner";
+    nav.append(planner, $("qnxCoverageLink"), evidence);"""
     entry_css = (static / "fleet_map_shortcuts.css").read_text(encoding="utf-8")
     # Share one cached control-room script across the map and cameras. The signed
     # attachment only wires controls into the historical dispatch application.

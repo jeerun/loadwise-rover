@@ -1,5 +1,52 @@
 # Join the LoadWise Rover team
 
+## Test a shift with your own aisles
+
+Select **Aisle planner** at the top of the [public factory map](https://loadwiserover.com/) or open the [standalone worksheet](https://loadwiserover.com/submission/Aisle-Planner.html). The historical single-file fleet exports retain their recorded UI. The new link belongs to the public drive edition.
+
+1. Try the [receiving shift](https://loadwiserover.com/submission/Aisle-Planner.html#receiving). **Compare closures** ranks each single additional closure by trips newly held and then extra metres on trips that can still run. Existing closures remain in force. **Test closure** updates this plan. **Reopen aisle** reverses that closure.
+2. For a site pilot, use **Restore example → Use my aisles**. Enter the measured path length and narrowest clear width in metres for each two-way link. Give a junction the same name in every row. Split a parallel path at its own junction. Up to 48 locations and 96 links fit in one worksheet. Only model routes that permit travel in both directions.
+3. Set pickup, destination, loaded width including any overhang, required gap per side and one-way trips. Replace the example settings with values for your own equipment. Use **Import jobs** to replace the list with up to 24 jobs. The trip count is a positive whole number up to 100,000. Make separate rows for returns and changes in loaded width.
+4. Give the shift an optional name. **Save plan** writes the data and scenario to local JSON. **Open plan** validates the survey and route engine identifiers and recomputes the outcomes. **Export CSV** includes holds, the minimum side gap, route and single reopening results. **Print** includes separate counts for existing and additional holds. The closure ranking has its own CSV. Protection of downloaded files is the operator's responsibility.
+5. **Save offline tool** downloads a standalone HTML application with the example data. The browser does not put the current company plan in that file. Reopen the saved JSON separately. The planner has no API key, storage service or vehicle connection. Its content policy blocks network fetches. Clicking **Factory map** is an explicit navigation to the public demo.
+
+Use UTF-8 comma-separated or tab-separated rows, a decimal point and the following columns. Names are case sensitive. Use 1 to 36 characters, start with a letter or digit and omit commas and spreadsheet formulas.
+
+```csv
+from,to,length_m,width_m
+Receiving,Junction,12,2.2
+Junction,Packing,8,1.8
+Receiving,West,14,2.4
+West,Packing,18,2.2
+```
+
+```csv
+from,to,trips,loaded_width_m,gap_m
+Receiving,Packing,6,1.26,0.16
+Receiving,Junction,4,1.86,0.12
+West,Packing,3,2.01,0.12
+```
+
+The schematic shows connectivity. Selecting a segment in **Inspect aisles** locates that link even in a large diagram. Crossings only connect at named nodes. A route needs at least the loaded width plus twice the side gap on every link. The jobs are independent shortest paths. Trip counts weight distance and hold counts. A hold has no planned distance. The all-open baseline uses fresh input. Observation age is an entered scenario value, with the example policy holding above 250 ms.
+
+This is a preliminary routing worksheet. It cannot certify a load or a maneuver. Validate turning envelopes, traffic, stopping, lift stability, floor conditions and operating procedures separately before any equipment use.
+
+### Rebuild and verify the planner
+
+`operator_ui/aisle_planner.py` extracts the C++ route and admission functions from `runtime/square_dispatch.cpp`. `operator_ui/static/aisles/planner.cpp.in` supplies bounded storage and checks the inputs. The browser executes the registered WebAssembly module with zero imports. Building the worksheet checks its digest and C++ source against `build.json`. The surveyed example reads `sim/factory_square.json`. The four QNX comparisons use the [saved presenter receipt](../results/endurance-v2/square-dispatch-live/receipt-a0b26f4.json) and appear only on matching inputs and outputs. The new planner cannot run QNX IPC, actuate a vehicle or change the survey.
+
+From a complete checkout with project Python, Node and the Playwright package available to Node, run the following. Set `PYTHON` if Node should launch a specific project interpreter. The browser checker uses `CHROME_PATH` when set. Install the matching Playwright WebKit browser to run its second pass.
+
+```text
+python -B -m operator_ui.aisle_planner --out build/Aisle-Planner.html
+node operator_ui/check_aisle_kernel.mjs
+node operator_ui/check_aisle_planner.mjs build/Aisle-Planner.html chromium
+node operator_ui/check_aisle_planner.mjs build/Aisle-Planner.html webkit
+python -B -m operator_ui.check_square_live --check results/endurance-v2/square-dispatch-live/receipt-a0b26f4.json --negative
+```
+
+A new output directory as the final browser argument saves screenshots and example exports. Chromium also prints the sample PDFs. Use a fresh directory for each run. To verify compiler reproducibility, supply `--zig path/to/zig` to the builder with Zig 0.14.1. Only a deliberate kernel revision uses `--zig path/to/zig --register`. Repeat the checks after any such change. The Node gate audits the 186 recorded square requests and four presenter replies and independently solves generated graphs. These are host checks and do not contact a guest.
+
 ## Check the rack-to-carrier relay
 
 On Windows, run `git ls-files --eol operator_ui/static/relay-*.min.js` from a clean checkout. Both files should report `i/lf` and `w/lf`. Their recorded hashes include every byte. If an existing clone shows `w/crlf`, check for local edits and use a fresh checkout for release testing. Leave the recorded hashes intact.

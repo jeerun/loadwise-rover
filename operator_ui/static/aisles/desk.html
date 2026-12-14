@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'wasm-unsafe-eval' 'sha256-@POLICY@'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#0b151f">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>Aisle planner · LoadWise Rover</title>
+<style>@STYLE@</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a id="home" href="Fleet-Orders.html" aria-label="LoadWise Rover factory map"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span><strong>LoadWise</strong> Rover</a>
+  <div class="push"></div>
+  <span class="private">Runs on this device</span>
+  <a class="home" id="mapLink" href="Fleet-Orders.html">Factory map ↗</a>
+</div></header>
+<main class="wrap">
+  <div class="heading">
+    <div><h1>Aisle planner</h1><p>Check a closure before the shift. <button class="link" id="sampleShift">Try a 13-trip shift →</button></p></div>
+    <div class="buttons">
+      <button id="openPlan">Open plan</button>
+      <button id="useJobs" class="primary" hidden>Import jobs <span aria-hidden="true">↑</span></button>
+      <button id="useLayout" class="primary">Use my aisles <span aria-hidden="true">↑</span></button>
+    </div>
+    <input type="file" accept=".json,application/json" id="planFile" hidden aria-label="Local LoadWise plan">
+  </div>
+  <div id="boot" role="status">Opening the local route engine. If the planner does not start, use a browser with WebAssembly enabled.</div>
+  <div id="message" hidden role="status"></div>
+  <div id="walk" hidden><span id="walkText"></span> <button id="rankJump" class="link">Compare closures ↓</button></div>
+  <div id="desk" hidden>
+  <section class="mainGrid" aria-label="Compare a route">
+    <section class="map panel">
+      <div class="mapHead">
+        <h2 id="layoutName">Transfer Court</h2>
+        <button id="editLayout" hidden>Edit aisles</button>
+        <div class="tabs" id="presets" role="group" aria-label="Test a condition"></div>
+      </div>
+      <div class="viewport" id="viewport">
+        <svg id="diagram" role="img" aria-labelledby="planTitle" viewBox="0 0 760 396">
+          <title id="planTitle">Aisles</title>
+          <defs>
+            <pattern id="tiles" patternUnits="userSpaceOnUse" width="18" height="11.45" patternTransform="skewX(-7.35)">
+              <rect width="18" height="11.45" fill="#1d3546"></rect>
+              <path d="M0 0H18M0 0V11.45" stroke="#263f50" fill="none" stroke-width=".8"/>
+            </pattern>
+          </defs>
+          <g id="layers"></g>
+        </svg>
+      </div>
+      <div class="legend"><span><i class="key routeKey"></i>Current</span><span><i class="key baseKey"></i>All open</span><span><i class="key closedKey">×</i>Closed</span><span id="scale">Schematic</span></div>
+      <button id="jobJump"><span id="mobileJob"></span><b id="mobileImpact"></b><span aria-hidden="true">↓</span></button>
+      <div class="aisles">
+        <div class="toolLabel"><label for="aisle">Select a line to inspect it</label><button class="link" id="clear">Reopen all</button></div>
+        <div class="toolRow">
+          <select id="aisle"></select>
+          <small id="aisleSize"></small>
+          <button id="toggleAisle">Close aisle</button>
+        </div>
+        <div id="closed"></div>
+      </div>
+    </section>
+    <section class="job panel" aria-labelledby="jobTitle">
+      <div class="top"><h2 id="jobTitle">Job 01</h2><button class="link" id="add">+ Add job</button></div>
+      <div class="form grid">
+        <label>Pickup<select id="from"></select></label>
+        <label>Destination<select id="to"></select></label>
+        <label id="profileField">Vehicle<select id="vehicle"></select></label>
+        <label>One-way trips<input id="trips" type="number" inputmode="numeric" min="1" max="100000" step="1" required></label>
+        <label>Loaded width (m)<input id="width" type="number" min=".05" max="6" step="any" inputmode="decimal" required></label>
+        <label>Gap per side (m)<input id="gap" type="number" min=".01" max="2" step="any" inputmode="decimal" required></label>
+      </div>
+      <p class="hint" id="profileHint">Include any load overhang in the width.</p>
+      <div class="answer" aria-live="polite" aria-atomic="true">
+        <h3 id="verdict"></h3>
+        <p id="why"></p>
+      </div>
+      <div id="distances">
+        <div class="distance"><span>All open</span><div><i id="oldBar"></i></div><b id="oldMetres"></b></div>
+        <div class="distance"><span>This plan</span><div><i id="newBar"></i></div><b id="newMetres"></b></div>
+        <p class="hint" id="tightest"></p>
+      </div>
+      <div id="advice"><span id="note"></span> <button id="compare" class="link"></button></div>
+      <details id="itinerary">
+        <summary id="pathDescription">Inspect route</summary>
+        <div id="steps"></div>
+      </details>
+      <div class="rule">
+        <span>Local C++ calculation</span>
+        <button id="source" class="link" aria-haspopup="dialog">QNX comparison</button>
+      </div>
+    </section>
+  </section>
+  <section class="shift panel" aria-labelledby="shiftTitle">
+    <div class="top">
+      <h2 id="shiftTitle">Shift impact</h2>
+      <div class="buttons"><button id="save">Save plan</button><button class="mint" id="export">Export CSV ↓</button><button id="print">Print</button></div>
+    </div>
+    <div class="metrics" aria-live="polite">
+      <div><small>Trips with a route</small><strong id="feasible"></strong></div>
+      <div><small>Held trips</small><strong id="held"></strong></div>
+      <div><small>Planned distance</small><strong id="planned"></strong></div>
+      <div><small>Extra distance</small><strong id="extra"></strong></div>
+    </div>
+    <p id="accounting" class="hint"></p>
+    <div id="rows" aria-label="Jobs for this shift"></div>
+    <div class="next"><button id="more">+ Add another job</button>
+      <label class="reference">Shift name<input id="reference" type="text" maxlength="36" autocomplete="off" placeholder="Optional"></label>
+      <label class="age">Observation age (ms)<input id="age" type="number" min="0" max="60000" step="1" inputmode="numeric" required></label>
+    </div>
+    <p class="hint">Observation age applies to all jobs. The example policy holds requests over <span id="ageLimit"></span> ms. Add a separate job for the return leg.</p>
+  </section>
+  <details id="stress" class="shift panel">
+    <summary>Which closure would disrupt this shift most?</summary>
+    <p class="hint">Each row closes one more aisle on top of the current plan. Sorted by newly held trips, then by extra distance for trips that still have a route. Equal results share the same impact.</p>
+    <p id="stressNote" role="status"></p>
+    <div id="stressRows"></div>
+    <div class="buttons"><button id="showAll">Show all</button><button id="exportStress">Export closures CSV ↓</button></div>
+  </details>
+  <div class="bottom">
+    <div><h2>Before using this plan</h2>
+      <p>Check the narrowest clear width with the load. This worksheet compares straight aisle widths and distances. It does not check turning space, lift stability, traffic, travel time or machine safety. It cannot dispatch equipment.</p>
+    </div>
+    <div class="buttons">
+      <button id="demo">Restore example</button>
+      <button id="offline">Save offline tool ↓</button>
+    </div>
+  </div>
+  </div>
+</main>
+<dialog id="editor" aria-labelledby="editorTitle">
+  <div class="top"><h2 id="editorTitle">Use my aisles</h2><button id="cancelEditor">Cancel</button></div>
+  <p>Enter one two-way connection per row. Use the same name where two aisles meet. Paste four spreadsheet columns or load a CSV.</p>
+  <div class="buttons"><button id="importFile">Open CSV</button><button id="template">Get example CSV ↓</button><button class="link" id="fill">Use example</button></div>
+  <input type="file" id="csvFile" accept=".csv,text/csv,.tsv,text/tab-separated-values" aria-label="Local aisle file" hidden>
+  <label for="editorText">From, to, length (m), clear width (m)</label>
+  <textarea id="editorText" rows="7" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off"></textarea>
+  <p class="hint">Up to 48 locations and 96 aisles. Use a decimal point. Measure the usable width at the narrowest point. Names can be in your language.</p>
+  <p id="dialogError" class="warning" role="alert" hidden></p>
+  <p id="draftStatus"></p>
+  <div class="top apply"><small>Processed locally. No uploads.</small><button id="apply" class="primary">Use these aisles →</button></div>
+</dialog>
+<dialog id="worklist" aria-labelledby="listTitle">
+  <div class="top"><h2 id="listTitle">Import shift jobs</h2><button id="cancelJobs">Cancel</button></div>
+  <p>Paste five columns from a spreadsheet or open a CSV. Use the location names from your aisles. Add a separate row for each direction or load size.</p>
+  <div class="buttons"><button id="importJobs">Open CSV</button><button id="saveJobs">Current jobs CSV ↓</button></div>
+  <input type="file" id="jobsFile" accept=".csv,text/csv,.tsv,text/tab-separated-values" aria-label="Local job list" hidden>
+  <label for="jobsText">From, to, trips, loaded width (m), gap per side (m)</label>
+  <textarea id="jobsText" rows="6" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off"></textarea>
+  <p class="hint">Up to 24 jobs. This replaces the job list and keeps your aisles, closures and observation age.</p>
+  <p id="jobsStatus" role="status"></p>
+  <div class="top apply"><small>Processed locally. No uploads.</small><button id="applyJobs" class="primary">Replace jobs →</button></div>
+</dialog>
+<dialog id="proof" aria-labelledby="proofTitle">
+  <div class="top"><h2 id="proofTitle">Where the decision runs</h2><button id="closeProof">Close</button></div>
+  <p>The planner runs the route and admission functions from the project's C++ controller in WebAssembly on this device. No command is sent to a vehicle.</p>
+  <div id="difference"></div>
+  <h3>Recorded on QNX 8.0.0 · x86_64 VM</h3>
+  <p>These four requests were issued to the local presenter on the original survey. A match applies to a single journey. Shift totals use the trip count you enter. A custom layout has no recorded QNX reply.</p>
+  <div id="comparisons"></div>
+  <details><summary>Packets and source identity</summary><pre id="packets"></pre></details>
+  <p>QNX handled the original messages through its native IPC path. Calculations here reuse the decision logic without reproducing QNX scheduling or IPC.</p>
+</dialog>
+<dialog id="replace" aria-labelledby="replaceTitle">
+  <h2 id="replaceTitle">Replace this plan?</h2>
+  <p>Save any changes you need before switching. A saved plan includes your aisle list, closures, vehicles and jobs.</p>
+  <div class="buttons"><button id="cancelReplace">Cancel</button><button id="keep">Save plan</button><button class="primary" id="accept">Replace plan</button></div>
+</dialog>
+<section id="report" aria-label="Shift route review"></section>
+<script>@RUN@</script>
+</body>
+</html>

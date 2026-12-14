@@ -4,6 +4,8 @@
 
 Use [loadwiserover.com](https://loadwiserover.com/) for the **Factory Relay** presentation. The English film is `Judge/LoadWise-Factory-Relay.mp4` (2:58.04) in the private handoff. The owner can open **Start-Here.html** beside the Judge folder to jump to eight scenes. [Check its digest and captions](TEAM_ONBOARDING.md#verify-factory-relay) before upload.
 
+The private **Control Room** cut uses the same 2:58.04 timebase. The opening follows the five vehicles. The studio handoff pairs a local Isaac render with its browser source for inspection. The owner can review the cut and its English captions in the studio handoff. The [earlier Factory Relay cut](TEAM_ONBOARDING.md#verify-factory-relay) remains available with the archived evidence. The route planner is a separate hands-on exercise after the film.
+
 | Film | What to try |
 | --- | --- |
 | 0:00 | Choose **Try all 5 robots**. Match each numbered route to its destination. Select **Send 5 orders → Expand map**. |
@@ -15,6 +17,16 @@ Use [loadwiserover.com](https://loadwiserover.com/) for the **Factory Relay** pr
 | 1:29 | Watch the rack pallet come to rest on the carrier's larger pallet. Release PT1 after the forks and truck clear the pad. |
 | 2:16 | Open [Traffic stop](https://loadwiserover.com/submission/Traffic-Stop.html). Here a QNX process exits. Follow the last grant through expiry to host braking in the separate recorded experiment. |
 | 2:46 | Scan the QR or enter **loadwiserover.com** to run a new browser shift. |
+
+### Give the operator a maintenance decision
+
+Open **Aisle planner** in the map header. On a narrow screen the link reads **Planner**. It opens in a separate tab. The map still owns its jobs. The planner has no connection to a vehicle.
+
+Ask which of two receiving aisles to close for maintenance. Select [Try a 13-trip shift](https://loadwiserover.com/submission/Aisle-Planner.html#receiving), then **Compare closures**. The example has three jobs. Three trips already lack clearance. Closing either route through Junction adds 72 m for the six Packing trips. Closing Receiving to Junction also holds four other trips. If both closures are acceptable maintenance options, the Junction to Packing closure keeps more trips routable in this model.
+
+Choose **Test closure** on the first row. Six trips take the West route, 32 m each instead of 20 m. The extra 72 m compares those same six trips. Subtracting 168 m from 192 m would mix trips that can run with trips that cannot. Click **West → Packing** in the job list to see why a 2.01 m load with 0.12 m clearance on each side still needs 0.05 m more space.
+
+**Restore example** returns to the surveyed factory. **QNX match #2** compares a single route with a registered target response. Change the loaded width by 1 mm and inspect the new local result. Custom layouts always compute locally. The optional planner was added after the competition film.
 
 ### After the QR scan
 

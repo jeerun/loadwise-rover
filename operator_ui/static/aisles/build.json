@@ -1,0 +1,27 @@
+{
+  "compiler": "zig 0.14.1",
+  "compile": [
+    "c++",
+    "-target",
+    "wasm32-wasi",
+    "-std=c++17",
+    "-Os",
+    "-DNDEBUG",
+    "-fno-exceptions",
+    "-fno-rtti",
+    "-c",
+    "planner.cpp",
+    "-o",
+    "planner.o"
+  ],
+  "link": [
+    "wasm-ld",
+    "--no-entry",
+    "--strip-all",
+    "planner.o",
+    "-o",
+    "route.wasm"
+  ],
+  "source_sha256": "e97ca73678ad27f776c0d4367c390ad2d6ed50e1ba7c063cd5db63a6529e4a21",
+  "wasm_sha256": "4f711e82d85b5d49422b035e321cb96b969c5fdbe8ab7a5108f471e92f2326ac"
+}
