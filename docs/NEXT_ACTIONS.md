@@ -1,5 +1,7 @@
 # Next executable work
 
+For an operator pilot, ask a site planner to bring an anonymized two-way aisle list and one shift of one-way trips. Try [the sample](https://loadwiserover.com/submission/Aisle-Planner.html#receiving), then [use the site's measurements](TEAM_ONBOARDING.md#test-a-shift-with-your-own-aisles) offline. Check one route length, one blocked entrance and the critical width against the survey. Ask which maintenance option the report would change. Record any omitted one-way rules, turns, crossing conflicts and missing load dimensions before drawing an operational conclusion. Keep company files outside the repository.
+
 Ask a first-time operator to use the [control room](https://loadwiserover.com/) on a physical phone. Have them preview five orders, cancel, send one delivery to Shipping F and find the moving vehicle. Record the device, browser and first point of confusion. Compare with the [desktop touch checks](../results/web-sweep/reach-balance/entry/). The preview must leave the order count unchanged until the operator confirms.
 
 For the review copy use **Start-Here.html** beside the private `Judge` folder. Jump to the high bay at 1:15, then step through **Open-Tire-Camera.html → All four wheels**. Use the host-controlled stops to explain the changes in tire clearance and the separate QNX run to explain travel approval. Keep the pallet transfer and its 5 mm end allowance labeled as browser geometry. [Check the media](TEAM_ONBOARDING.md#verify-factory-relay)

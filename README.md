@@ -6,6 +6,8 @@
 
 Dispatch four loads and a Scout from one screen. Stop Forklift 01 after it clears the approach to Packing. Switch to the camera on Forklift 02 and follow the second pallet. The browser simulates motion along routes admitted in recorded QNX 8.0 trials.
 
+**[Plan a shift with your own aisles](https://loadwiserover.com/submission/Aisle-Planner.html)** · Paste your aisle widths, distances and job list. Compare closures before scheduling maintenance. The browser runs the C++ route checks locally. Save the worksheet, export CSV or print the shift report. [Try the 13-trip example](https://loadwiserover.com/submission/Aisle-Planner.html#receiving) · [Input format and scope](docs/TEAM_ONBOARDING.md#test-a-shift-with-your-own-aisles)
+
 [![Opening sequence showing the five destinations and two of four handoffs confirmed](results/web-sweep/one-map/Map.jpg)](https://loadwiserover.com/)
 
 [Factory Relay · 2:58](docs/DEMO.md#open-with-the-whole-factory) · [English captions](results/web-sweep/reach-balance/relay/LoadWise-Factory-Relay.srt) · [Closing QR frame](results/web-sweep/one-map/TryIt.jpg) · [Verify the film](docs/TEAM_ONBOARDING.md#verify-factory-relay)
