@@ -19,6 +19,15 @@ ENV_SOURCES = tuple("operator_ui/static/" + file for file in (
     "fleet_factory_architecture.js", "fleet_floor_atlas.js", "fleet_environment.js"))
 SITE = "sim/factory_square.json"
 BUNDLES = {
+    "stop-entry": (("operator_ui/static/fleet_stop_entry.js",),
+                   "operator_ui/static/stop-entry.min.js", "submission/stop-entry.js",
+                   ROOT / "operator_ui/static/stop-entry-build.json", "loadwise-stop-entry/1"),
+    "stop-study": (tuple("operator_ui/static/fleet_stop_" + name + ".js" for name in ("model", "scene", "ui")),
+                   "operator_ui/static/compare-stops.min.js", "submission/compare-stops.js",
+                   ROOT / "operator_ui/static/compare-stops-build.json", "loadwise-stop-study/1"),
+    "stop-style": (("operator_ui/static/fleet_stop_ui.css",),
+                   "operator_ui/static/compare-stops.min.css", "submission/compare-stops.css",
+                   ROOT / "operator_ui/static/compare-stops-style-build.json", "loadwise-stop-style/1"),
     "aisle-plan": (("operator_ui/static/aisles/plan.js",),
                    "operator_ui/static/aisles/plan.min.js", "inline:aisle-planner",
                    ROOT / "operator_ui/static/aisles/plan-build.json", "loadwise-aisle-plan/1"),
@@ -127,7 +136,7 @@ def compiler_flags(bundle):
     if bundle == "aisle-desk":
         # The test harness also executes the preceding route functions in isolation.
         return [*FLAGS, "--format=iife"]
-    if bundle == "operator-style":
+    if bundle in ("operator-style", "stop-style"):
         # Keep the shared map selectors nested for the modern browser desk.
         return [*FLAGS, "--loader=css", "--supported:nesting=true"]
     return [*FLAGS, "--loader=css"] if BUNDLES[bundle][1].endswith(".css") else FLAGS
@@ -163,7 +172,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--factory-equipment", dest="bundle", action="store_const", const="factory-equipment")
-    for name in ("aisle-plan", "aisle-desk", "header-ident", "map-style", "operator-style", "fleet-dispatch", "dock-surfaces", "reach-lens",
+    for name in ("stop-entry", "stop-study", "stop-style", "aisle-plan", "aisle-desk", "header-ident", "map-style", "operator-style", "fleet-dispatch", "dock-surfaces", "reach-lens",
                  "workspace", "workspace-style", "pickup-scene", "shift-board", "board-style",
                  "fleet-launcher", "shift-results", "shift-style"):
         group.add_argument("--" + name, dest="bundle", action="store_const", const=name)

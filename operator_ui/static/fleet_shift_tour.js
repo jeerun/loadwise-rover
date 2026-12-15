@@ -11,7 +11,7 @@ function installShiftTour(desk, tour, launcher, mark) {
   show.before(previous);
   show.after(next);
   const steps = [
-    ["Find a carton", "Open Find a box to inspect a carton by rack, tier and bay. Close it to return.", ["#deliveryFindBox"]],
+    ["Find a carton", "Find a box by rack, tier and bay. Close the picker to return.", ["#deliveryFindBox"]],
     ["Dispatch a vehicle", "Choose “Try all 5 robots” and check the numbered stops before you send. For your own request, use AI dispatch.", ["#dispatchConfirm", "#dispatchShift", "#deliverySend"]],
     ["Open a front camera", "Expand the map for all five cameras. Select a robot, then use the map thumbnail to return.", ["#fleetCameraBack", "[data-touch-vehicle-camera]", "#fleetCameraBrowse", "#mapSizeToggle"]],
     ["Track one truck or the fleet", "Choose In transit or one robot. The graph estimates arrival. Confirm each handoff to place a load.", ["#motionSource", "#motionMonitor > summary"]],
@@ -57,8 +57,9 @@ function installShiftTour(desk, tour, launcher, mark) {
       text = "Orders sent. Expand the map to follow the fleet.";
     }
     if (!target && title === "Stop and resume") {
-      target = visible(["#deliverySend", "#deliveryAnother", "#deliveryTo", "#fleetCameraBack"]);
-      text = "Send a pallet and select its moving forklift to use Stop and Resume.";
+      target = visible(["#compareStops", "#deliverySend", "#deliveryAnother", "#deliveryTo", "#fleetCameraBack"]);
+      text = target?.id === "compareStops" ? "Compare stops. Move the brake time for 01 and see when 02 must wait. No orders are sent." :
+        "Send a pallet and select its moving forklift to use Stop and Resume.";
     }
     if (!target && document.querySelector(".workspace.mapExpanded")) {
       target = visible(["#fleetCameraBack", "#mapSizeToggle"]);

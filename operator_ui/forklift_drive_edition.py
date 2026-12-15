@@ -285,6 +285,28 @@ def register(files, application, loader_name, *, register_transport=False):
     # A separate tab keeps the current dispatch and camera clock intact.
     from operator_ui import aisle_planner
     files[aisle_planner.PAGE] = aisle_planner.render()
+    # Stop comparisons are isolated from the working shift. Both alternatives
+    # receive a fresh scheduler and the same admitted route catalogue.
+    entry_code = checked_bundle(bundle="stop-entry")
+    for suffix, bundle, placeholder in (("js", "stop-study", b"@STOP_JS@"), ("css", "stop-style", b"@STOP_STYLE@")):
+        content = checked_bundle(bundle=bundle)
+        files[f"submission/compare-stops.{suffix}"] = content
+        entry_code = entry_code.replace(placeholder, b"sha256-" + base64.b64encode(sha256(content).digest()))
+    files["submission/stop-entry.js"] = entry_code
+    integrity = base64.b64encode(sha256(entry_code).digest()).decode()
+    tag += f'<script src="stop-entry.js" integrity="sha256-{integrity}" crossorigin="anonymous"></script>'
+    actors = "  const stage=new T.Group(),rigs=new Map(),buttons=new Map(),pins=new Map(),trails=new Map(),hiddenOriginals=new Map();"
+    edits[actors] = actors + """
+  window.newStopModel=()=>{
+    const paths=globalThis.fleetCornerMotion.create(site,inventory,shipping.pilotSolids);
+    return [()=>squareFleetSchedule(site,cases,inventory,runId,shipping.fleetCargo,paths),paths];
+  };"""
+    monitor = '  narrow.addEventListener("change", positionMonitor);'
+    edits[monitor] = monitor + '\n  window.installStopComparison?.(monitor,readFleetExchange);'
+    history = '    previousCount = state.history.length;'
+    edits[history] = history + """
+    const compareStops=document.getElementById("compareStops");
+    if(compareStops && compareStops.hidden!==(previousCount>0)) compareStops.hidden=previousCount>0;"""
     links = '    nav.append($("qnxCoverageLink"), evidence);'
     edits[links] = """    const planner = document.createElement("a");
     planner.id = "aislePlanner";
