@@ -160,7 +160,7 @@ def camera_locator_edits():
     refresh();
   };""",
         "  let lastCoveredMapPaint = -Infinity;":
-            """  let lastCoveredMapPaint = -Infinity, cameraSubject = "";
+            """  let lastCoveredMapPaint = -Infinity, cameraSubject = "", preparedMap=0;
   document.addEventListener("loadwise:camera-vehicle", event => {
     cameraSubject = event.detail.vehicle || "";
     lastCoveredMapPaint = -Infinity;
@@ -285,6 +285,40 @@ def register(files, application, loader_name, *, register_transport=False):
     # A separate tab keeps the current dispatch and camera clock intact.
     from operator_ui import aisle_planner
     files[aisle_planner.PAGE] = aisle_planner.render()
+    # Stop comparisons are isolated from the working shift. Both alternatives
+    # receive a fresh scheduler and the same admitted route catalogue.
+    entry_code = checked_bundle(bundle="stop-entry")
+    for suffix, bundle, placeholder in (("js", "stop-study", b"@STOP_JS@"), ("css", "stop-style", b"@STOP_STYLE@")):
+        content = checked_bundle(bundle=bundle)
+        files[f"submission/compare-stops.{suffix}"] = content
+        entry_code = entry_code.replace(placeholder, b"sha256-" + base64.b64encode(sha256(content).digest()))
+    files["submission/stop-entry.js"] = entry_code
+    integrity = base64.b64encode(sha256(entry_code).digest()).decode()
+    tag += f'<script src="stop-entry.js" integrity="sha256-{integrity}" crossorigin="anonymous"></script>'
+    actors = "  const stage=new T.Group(),rigs=new Map(),buttons=new Map(),pins=new Map(),trails=new Map(),hiddenOriginals=new Map();"
+    edits[actors] = actors + """
+  window.newStopModel=()=>{
+    const paths=globalThis.fleetCornerMotion.create(site,inventory,shipping.pilotSolids);
+    return [()=>squareFleetSchedule(site,cases,inventory,runId,shipping.fleetCargo,paths),paths];
+  };"""
+    monitor = '  narrow.addEventListener("change", positionMonitor);'
+    edits[monitor] = monitor + '\n  window.installStopComparison?.(monitor,readFleetExchange);'
+    # The modal has its own renderer. Avoid an expensive second paint of the
+    # covered factory during its first turn. Never touch the scheduler clock.
+    map_guard = '    if($("pilot")?.open||!area.clientWidth)return;'
+    edits[map_guard] = '    if(document.documentElement.classList.contains("comparingStops"))return;\n' + map_guard
+    # Batch WebGL program creation before the first map draw and once when
+    # the optional production hall arrives. Do not recompile per vehicle.
+    map_paint = "      gl.render(world,camera());"
+    edits[map_paint] = """      if(fleet?.active && window.top===window){
+        const phase=window.fleetEnvironmentInspection?2:1;
+        if(phase>preparedMap){gl.compile(world,camera());preparedMap=phase}
+      }
+""" + map_paint
+    history = '    previousCount = state.history.length;'
+    edits[history] = history + """
+    const compareStops=document.getElementById("compareStops");
+    if(compareStops && compareStops.hidden!==(previousCount>0)) compareStops.hidden=previousCount>0;"""
     links = '    nav.append($("qnxCoverageLink"), evidence);'
     edits[links] = """    const planner = document.createElement("a");
     planner.id = "aislePlanner";

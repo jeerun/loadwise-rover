@@ -1,0 +1,19 @@
+{
+  "schema": "loadwise-stop-entry/1",
+  "compiler": "esbuild 0.25.12",
+  "flags": [
+    "--minify",
+    "--target=es2020",
+    "--charset=utf8",
+    "--legal-comments=none"
+  ],
+  "sources": {
+    "operator_ui/static/fleet_stop_entry.js": "430fd742c0b45c582f2f2f5f8c4b178d55b9aca7bde984de5dec2c60ce6949f7"
+  },
+  "output": {
+    "path": "operator_ui/static/stop-entry.min.js",
+    "public_path": "submission/stop-entry.js",
+    "bytes": 2503,
+    "sha256": "0212a9809e8c7cb1c601969299727639cf5ef9af02fa3a6d478a27587eb848a9"
+  }
+}

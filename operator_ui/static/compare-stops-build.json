@@ -1,0 +1,21 @@
+{
+  "schema": "loadwise-stop-study/1",
+  "compiler": "esbuild 0.25.12",
+  "flags": [
+    "--minify",
+    "--target=es2020",
+    "--charset=utf8",
+    "--legal-comments=none"
+  ],
+  "sources": {
+    "operator_ui/static/fleet_stop_model.js": "1efe936cf2b384d06bb578d2a9d7d745b8fc0c959439c4c711dd8998b72301ad",
+    "operator_ui/static/fleet_stop_scene.js": "ca5973cfb36120be2ab6440b329356f21cd6ef2a945e243ca04c01dd92a1a516",
+    "operator_ui/static/fleet_stop_ui.js": "4c6753ed99452ad6c53c840f141f16568e1f2e48dca977f9a4f8d1ded375baae"
+  },
+  "output": {
+    "path": "operator_ui/static/compare-stops.min.js",
+    "public_path": "submission/compare-stops.js",
+    "bytes": 15571,
+    "sha256": "98e3d74634f78fcbd47e0251965ae1af1cfdf446c993c0a6a4cc09cecd03350a"
+  }
+}

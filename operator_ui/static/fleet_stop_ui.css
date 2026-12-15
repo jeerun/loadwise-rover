@@ -1,0 +1,178 @@
+html.comparingStops {overflow:hidden}
+#stopComparison {
+  color-scheme: dark;
+  --sc-mint:#87f3d6;
+  --sc-gold:#ffbd7d;
+  --sc-line:#354a57;
+  --sc-soft:#b7c8d4;
+  inset:0;
+  margin:auto;
+  padding:0;
+  width:min(1112px,96vw);
+  max-width:none;
+  max-height:94dvh;
+  background:#0d161f;
+  color:#f3f6fa;
+  font:14px/1.4 "Segoe UI",system-ui,sans-serif;
+  font-variant-numeric:tabular-nums;
+  border:1px solid #49616f;
+  border-radius:14px;
+  box-shadow:0 30px 90px #000a;
+  overscroll-behavior:contain;
+  scrollbar-color:#506778 #121c26;
+}
+#stopComparison::backdrop {background:#030b14ce;backdrop-filter:blur(5px)}
+#stopComparison {
+  & * {box-sizing:border-box}
+  & :is(h2,h3,h4,p) {margin:0;color:inherit;max-width:none;text-transform:none}
+  & .sc-body {padding:18px 26px 20px}
+  & button {
+    color:inherit;background:#182936;border:1px solid #465e6f;border-radius:6px;
+    cursor:pointer;min-height:38px;font:inherit;font-weight:625;
+    margin:0;padding:6px 14px;letter-spacing:0;text-transform:none;white-space:nowrap;
+  }
+  & :is(button,input,summary):focus-visible {outline:3px solid #fbc17e;outline-offset:2px}
+  & button:hover:not(:disabled) {border-color:var(--sc-mint)}
+  & button:disabled {cursor:default;opacity:.52}
+  & :is(.sc-top,.sc-top > span,.sc-bar,.sc-bar > div,.sc-pair header,.sc-gain,.sc-measure,.sc-control label) {
+    display:flex;align-items:center;justify-content:space-between;gap:8px
+  }
+  & .sc-top > span {
+    font:600 12px/1.3 ui-monospace,Consolas,monospace;letter-spacing:.06em;
+    color:var(--sc-mint);
+  }
+  & .sc-top i {background:#588b8b;width:17px;height:1px}
+  & #sc-close {background:transparent}
+  & h2 {font:680 clamp(24px,3.1vw,40px)/1.12 "Segoe UI",system-ui,sans-serif;letter-spacing:-.04em}
+  & .sc-intro {margin-block:6px 15px;color:#c1d1db;font-size:15px}
+  & .sc-intro b {color:var(--sc-gold)}
+  & .sc-intro b+b {color:var(--sc-mint)}
+  & .sc-bar {margin-bottom:11px}
+  & .sc-bar [role=group] {color:var(--sc-soft)}
+  & .sc-bar [aria-pressed] {color:#fff;min-width:45px}
+  & .sc-bar [aria-pressed=true] {color:#051c1b;background:var(--sc-mint);border-color:var(--sc-mint)}
+  & #sc-one[aria-pressed=true] {background:var(--sc-gold);border-color:var(--sc-gold)}
+  & #sc-play {min-width:114px;color:#251b14;background:var(--sc-gold);border-color:var(--sc-gold)}
+  & #sc-end {min-width:72px}
+  & .sc-pair {display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  & section {
+    --result:var(--sc-mint);
+    margin:0;border:1px solid var(--sc-line);background:#182733;overflow:hidden;border-radius:9px;
+    min-width:0;box-shadow:none;padding:0;
+  }
+  & section:not([data-phase=moving]) {--result:var(--sc-gold)}
+  & .sc-pair header {
+    position:static;min-height:0;padding:10px 14px;background:none;box-shadow:none;border:0;
+  }
+  & h3 {font-weight:650;letter-spacing:-.02em;font-size:17px}
+  & .sc-time {color:var(--sc-soft);font-size:14px}
+  & .sc-camera {position:relative;isolation:isolate;background:#132331}
+  & canvas {display:block;position:static;inset:auto;width:100%;height:auto;pointer-events:none}
+  & .sc-camera :is(output,span) {
+    position:absolute;bottom:8px;padding:4px 7px;background:#0c1721dd;color:#f2f8fe;
+    font:600 13px/1.2 ui-monospace,Consolas,monospace;
+    border:1px solid #ffffff45;border-radius:4px;
+  }
+  & .sc-camera output {right:8px}
+  & .sc-camera span {left:8px}
+  &[data-lens=plan] :is(.sc-camera,.sc-bar [role=group]) {display:none}
+  & .sc-lane {background:#101d26}
+  & .sc-lane canvas {width:88%;margin:auto}
+  & .sc-gain {padding:10px 15px}
+  & .sc-gain b {font-size:17px;color:var(--result)}
+  & .sc-gain p {font-size:13px;color:var(--sc-soft)}
+  & .sc-gain strong {font-size:clamp(21px,2.5vw,34px);line-height:1.1;letter-spacing:-.035em;color:var(--result);white-space:nowrap}
+  & .sc-graph {
+    display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px;
+    padding:5px 15px;background:#12212a;color:var(--sc-soft);font:12px/1.4 "Segoe UI",system-ui,sans-serif;
+  }
+  & .sc-graph b {display:block;color:#effffa;font-variant-numeric:tabular-nums;min-width:64px}
+  & .sc-graph canvas {height:36px}
+  & .sc-ruler {margin:13px 0 5px;background:#304755;border-radius:3px;height:4px}
+  & .sc-ruler i {display:block;width:100%;height:100%;background:var(--sc-mint);transform-origin:0}
+  & .sc-measure {font-size:13px;color:var(--sc-soft)}
+  & .sc-control {
+    display:grid;align-items:center;grid-template-columns:auto minmax(130px,1fr) auto;
+    gap:16px;margin-top:8px;
+  }
+  & .sc-control label {font:600 15px/1.3 "Segoe UI",system-ui,sans-serif;color:#f3f6fa}
+  & .sc-control output {min-width:64px;text-align:right;color:var(--sc-gold)}
+  & .sc-examples {display:flex;gap:7px}
+  & #sc-edge {color:var(--sc-mint)}
+  & input {
+    width:100%;height:44px;min-width:0;min-height:0;accent-color:var(--sc-gold);
+    border:0;padding:0;margin:0;cursor:pointer;touch-action:pan-y;background:none;
+  }
+  & .sc-answer {color:#d7e6ef;font-size:15px;margin:7px 0 13px}
+  & details {
+    margin:0;border:0;background:none;padding:0;border-top:1px solid var(--sc-line);
+    font-size:14px;color:#cbd8e2;
+  }
+  & summary {cursor:pointer;padding:13px 0 0;color:var(--sc-mint);font-weight:620}
+  & summary span {float:right;color:var(--sc-soft);font:13px/1.6 ui-monospace,Consolas,monospace}
+  & details p {font-size:14px;line-height:1.45;margin-block:10px}
+  & h4 {font-size:16px;margin-block:14px 5px}
+  & code {display:block;overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.5;color:var(--sc-mint);font-size:13px;padding:10px;margin:4px 0 10px;background:#081219}
+}
+@media (min-width:741px) and (max-height:945px) {
+  #stopComparison {
+    width:min(96vw,112dvh,1100px);
+    & .sc-body {padding:12px 21px 14px}
+    & h2 {font-size:31px;margin-top:-6px}
+    & .sc-intro {font-size:14px;margin:4px 0 11px}
+    & .sc-lane canvas {width:82%}
+    & .sc-pair header,& .sc-gain {padding-block:7px}
+    & .sc-answer {margin-block:4px 8px}
+    & summary {padding-top:9px}
+  }
+}
+@media (max-width:740px), (max-height:615px) {
+  #stopComparison {
+    width:100vw;max-height:100dvh;border-width:0;border-radius:0;
+    & .sc-body {padding:8px max(12px,env(safe-area-inset-left)) max(13px,env(safe-area-inset-bottom))}
+    & h2 {font-size:clamp(20px,6.05vw,32px);margin-top:6px}
+    & .sc-top > span {font-size:11px;letter-spacing:0;gap:5px}
+    & .sc-top i {width:10px}
+    & .sc-intro {font-size:13px;margin:5px 0 10px}
+    & button {min-height:44px;padding:5px 11px;font-size:13px}
+    & .sc-pair {gap:8px}
+    & .sc-bar {gap:6px;margin-bottom:9px}
+    & .sc-bar > div {gap:5px}
+    & .sc-bar [role=group] {font-size:12px}
+    & #sc-play {min-width:97px}
+    & #sc-end {min-width:65px;padding-inline:6px}
+    & .sc-pair header, & .sc-pair .sc-gain {display:block;padding:7px 9px}
+    & h3, & .sc-gain b {font-size:14px}
+    & .sc-gain p {font-size:12px}
+    & .sc-gain strong {display:block;margin-top:3px;font-size:25px}
+    & .sc-time {font-size:12px}
+    & .sc-camera canvas {aspect-ratio:1.38;object-fit:cover}
+    & .sc-camera :is(output,span) {font-size:10px;bottom:3px;padding:2px 3px}
+    & .sc-camera output {right:3px}
+    & .sc-camera span {left:3px}
+    & .sc-lane canvas {width:100%}
+    & .sc-graph {display:block;padding:5px 8px;font-size:11px}
+    & .sc-graph b {display:inline;float:right;min-width:0}
+    & .sc-graph canvas {height:24px;margin-top:4px}
+    & .sc-measure {font-size:11px}
+    & .sc-control {grid-template-columns:minmax(0,1fr) auto;gap:1px 10px;margin-top:8px}
+    & .sc-control label {grid-column:1/-1;font-size:14px}
+    & .sc-examples {display:contents}
+    & .sc-examples #sc-edge {grid-column:1;grid-row:3}
+    & .sc-examples #sc-reset {grid-column:2;grid-row:3}
+    & input {grid-column:1/-1}
+    & .sc-answer {font-size:14px;margin:7px 0 10px}
+    & summary {font-size:14px;padding:12px 0 8px}
+    & summary span {font-size:11px}
+  }
+}
+@media(max-width:364px) {
+  #stopComparison {
+    & .sc-bar [role=group] span {display:none}
+    & .sc-gain :is(p,b) {font-size:12px}
+    & h3 {font-size:13px}
+    & .sc-top > span {font-size:10px}
+    & .sc-measure span:last-child {text-align:right}
+    & summary span {display:block;float:none;padding-left:16px}
+  }
+}

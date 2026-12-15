@@ -98,7 +98,14 @@ for (const [width, height, touch] of [[1440, 900, false], [320, 690, true]]) {
     await press("#fleetReset");
     await until(() => evaluate("squareFleetInspection().history.length === 0 && shiftResults.hidden"), "cleared results");
     await press("#tourStart");
-    for (let step = 1; step < 6; step++) await press("#tourNext");
+    for (let step = 1; step < 5; step++) await press("#tourNext");
+    await recordStep(5, "#compareStops");
+    await press("#tourFocus");
+    await press("#compareStops");
+    await until(()=>evaluate("!!document.querySelector('#stopComparison[open]')"), "open brake comparison");
+    await press("#sc-close");
+    await recordStep(5, "#compareStops");
+    await press("#tourNext");
     await recordStep(6, "#controlRoomProof");
     assert.equal(await evaluate("squareFleetInspection().history.length"), 0);
     if (touch) await press("#tourEnd");

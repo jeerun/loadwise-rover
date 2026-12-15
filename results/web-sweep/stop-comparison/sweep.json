@@ -1,0 +1,1645 @@
+{
+  "study": "Packing D brake comparison",
+  "clock": "browser simulation · 25 Hz",
+  "run_id": "square-dispatch-4f26b7cb870805aa",
+  "journal_sha256": "3231d8a24ec4d365f04b7ed45673026bbadcfe11ec484b495a56b4e1b98b97bc",
+  "orders": [
+    [
+      "forklift",
+      "packing",
+      "shipping",
+      99
+    ],
+    [
+      "forklift-2",
+      "storage",
+      "packing",
+      65
+    ]
+  ],
+  "normalized_sources": {
+    "scheduler": "5a4c3388013a5e1a1d58bd192e6654e42719322e2bc8a6e07fb08a145c00b32b",
+    "motion": "696985de9658b68e6771b9b596469fc7ac54a806d9c9d052ebe045045e5e7588",
+    "study": "1efe936cf2b384d06bb578d2a9d7d745b8fc0c959439c4c711dd8998b72301ad"
+  },
+  "trials": 201,
+  "frame_pairs": 24120,
+  "waiting": 88,
+  "moving": 113,
+  "restarted": 70,
+  "continued": 43,
+  "stationary_window_after_request_s": [
+    1.2,
+    4.12
+  ],
+  "tests": [
+    {
+      "tick": 166,
+      "stop_s": 6.64,
+      "braking_01_m": 0.5544230769230776,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 167,
+      "stop_s": 6.68,
+      "braking_01_m": 0.5544230769230776,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 168,
+      "stop_s": 6.72,
+      "braking_01_m": 0.5544230769230776,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 169,
+      "stop_s": 6.76,
+      "braking_01_m": 0.5544230769230758,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 170,
+      "stop_s": 6.8,
+      "braking_01_m": 0.5544230769230758,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 171,
+      "stop_s": 6.84,
+      "braking_01_m": 0.5544230769230776,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 172,
+      "stop_s": 6.88,
+      "braking_01_m": 0.5544230769230776,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 173,
+      "stop_s": 6.92,
+      "braking_01_m": 0.5544230769230776,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 174,
+      "stop_s": 6.96,
+      "braking_01_m": 0.5544230769230776,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 175,
+      "stop_s": 7,
+      "braking_01_m": 0.5544230769230758,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 176,
+      "stop_s": 7.04,
+      "braking_01_m": 0.5544230769230776,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 177,
+      "stop_s": 7.08,
+      "braking_01_m": 0.5544230769230758,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 178,
+      "stop_s": 7.12,
+      "braking_01_m": 0.5544230769230776,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 179,
+      "stop_s": 7.16,
+      "braking_01_m": 0.5544230769230776,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 180,
+      "stop_s": 7.2,
+      "braking_01_m": 0.5544230769230776,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 181,
+      "stop_s": 7.24,
+      "braking_01_m": 0.5544230769230776,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 182,
+      "stop_s": 7.28,
+      "braking_01_m": 0.5544230769230758,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 183,
+      "stop_s": 7.32,
+      "braking_01_m": 0.5544230769230758,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 184,
+      "stop_s": 7.36,
+      "braking_01_m": 0.5544230769230776,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 185,
+      "stop_s": 7.4,
+      "braking_01_m": 0.5544230769230776,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 186,
+      "stop_s": 7.44,
+      "braking_01_m": 0.5544230769230776,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 187,
+      "stop_s": 7.48,
+      "braking_01_m": 0.5544230769230776,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 188,
+      "stop_s": 7.52,
+      "braking_01_m": 0.5544230769230758,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 189,
+      "stop_s": 7.56,
+      "braking_01_m": 0.5544230769230758,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 190,
+      "stop_s": 7.6,
+      "braking_01_m": 0.5544230769230776,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 191,
+      "stop_s": 7.64,
+      "braking_01_m": 0.5544230769230776,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 192,
+      "stop_s": 7.68,
+      "braking_01_m": 0.5544230769230776,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 193,
+      "stop_s": 7.72,
+      "braking_01_m": 0.5544230769230776,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 194,
+      "stop_s": 7.76,
+      "braking_01_m": 0.5544230769230758,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 195,
+      "stop_s": 7.8,
+      "braking_01_m": 0.5544230769230776,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 196,
+      "stop_s": 7.84,
+      "braking_01_m": 0.5544230769230776,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 197,
+      "stop_s": 7.88,
+      "braking_01_m": 0.5544230769230776,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 198,
+      "stop_s": 7.92,
+      "braking_01_m": 0.5544230769230776,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 199,
+      "stop_s": 7.96,
+      "braking_01_m": 0.5544230769230758,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 200,
+      "stop_s": 8,
+      "braking_01_m": 0.5544230769230776,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 201,
+      "stop_s": 8.04,
+      "braking_01_m": 0.5544230769230776,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 202,
+      "stop_s": 8.08,
+      "braking_01_m": 0.5544230769230776,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 203,
+      "stop_s": 8.12,
+      "braking_01_m": 0.5544230769230776,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 204,
+      "stop_s": 8.16,
+      "braking_01_m": 0.5544230769230758,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 205,
+      "stop_s": 8.2,
+      "braking_01_m": 0.5544230769230776,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 206,
+      "stop_s": 8.24,
+      "braking_01_m": 0.5544230769230776,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 207,
+      "stop_s": 8.28,
+      "braking_01_m": 0.5544230769230758,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 208,
+      "stop_s": 8.32,
+      "braking_01_m": 0.5544230769230776,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 209,
+      "stop_s": 8.36,
+      "braking_01_m": 0.5544230769230776,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 210,
+      "stop_s": 8.4,
+      "braking_01_m": 0.5544230769230758,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 211,
+      "stop_s": 8.44,
+      "braking_01_m": 0.5544230769230776,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 212,
+      "stop_s": 8.48,
+      "braking_01_m": 0.5544230769230776,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 213,
+      "stop_s": 8.52,
+      "braking_01_m": 0.5544230769230776,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 214,
+      "stop_s": 8.56,
+      "braking_01_m": 0.5544230769230776,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 215,
+      "stop_s": 8.6,
+      "braking_01_m": 0.5544230769230758,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 216,
+      "stop_s": 8.64,
+      "braking_01_m": 0.5544230769230776,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 217,
+      "stop_s": 8.68,
+      "braking_01_m": 0.5544230769230776,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 218,
+      "stop_s": 8.72,
+      "braking_01_m": 0.5544230769230758,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 219,
+      "stop_s": 8.76,
+      "braking_01_m": 0.5544230769230776,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 220,
+      "stop_s": 8.8,
+      "braking_01_m": 0.5544230769230776,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 221,
+      "stop_s": 8.84,
+      "braking_01_m": 0.5544230769230758,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 222,
+      "stop_s": 8.88,
+      "braking_01_m": 0.5544230769230776,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 223,
+      "stop_s": 8.92,
+      "braking_01_m": 0.5544230769230776,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 224,
+      "stop_s": 8.96,
+      "braking_01_m": 0.5544230768973887,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 225,
+      "stop_s": 9,
+      "braking_01_m": 0.5544230757132288,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 226,
+      "stop_s": 9.04,
+      "braking_01_m": 0.554423068621563,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 227,
+      "stop_s": 9.08,
+      "braking_01_m": 0.5544230466167397,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 228,
+      "stop_s": 9.12,
+      "braking_01_m": 0.5544229964479597,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 229,
+      "stop_s": 9.16,
+      "braking_01_m": 0.5544229005659543,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 230,
+      "stop_s": 9.2,
+      "braking_01_m": 0.5202658769323601,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 231,
+      "stop_s": 9.24,
+      "braking_01_m": 0.4848540046598251,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 232,
+      "stop_s": 9.28,
+      "braking_01_m": 0.45069013238728695,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 233,
+      "stop_s": 9.32,
+      "braking_01_m": 0.41777426011475094,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 234,
+      "stop_s": 9.36,
+      "braking_01_m": 0.3861063878422153,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 235,
+      "stop_s": 9.4,
+      "braking_01_m": 0.35568651556968,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 236,
+      "stop_s": 9.44,
+      "braking_01_m": 0.3265146432971415,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 237,
+      "stop_s": 9.48,
+      "braking_01_m": 0.2985907710246051,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 238,
+      "stop_s": 9.52,
+      "braking_01_m": 0.2719148987520673,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 239,
+      "stop_s": 9.56,
+      "braking_01_m": 0.24648702647953175,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 240,
+      "stop_s": 9.6,
+      "braking_01_m": 0.2223071542069947,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 241,
+      "stop_s": 9.64,
+      "braking_01_m": 0.21153822952778512,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 242,
+      "stop_s": 9.68,
+      "braking_01_m": 0.21153812176190773,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 243,
+      "stop_s": 9.72,
+      "braking_01_m": 0.21153798779243008,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 244,
+      "stop_s": 9.76,
+      "braking_01_m": 0.21153782761939705,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 245,
+      "stop_s": 9.8,
+      "braking_01_m": 0.2115376412428842,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 246,
+      "stop_s": 9.84,
+      "braking_01_m": 0.21153742866300967,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 247,
+      "stop_s": 9.88,
+      "braking_01_m": 0.21153718987997508,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 248,
+      "stop_s": 9.92,
+      "braking_01_m": 0.21153692489411988,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 249,
+      "stop_s": 9.96,
+      "braking_01_m": 0.2115366337060434,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 250,
+      "stop_s": 10,
+      "braking_01_m": 0.21153631631676897,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 251,
+      "stop_s": 10.04,
+      "braking_01_m": 0.21153597272804708,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 252,
+      "stop_s": 10.08,
+      "braking_01_m": 0.21153560294278156,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 253,
+      "stop_s": 10.12,
+      "braking_01_m": 0.21153520696573908,
+      "distance_02_m": 0,
+      "phase_02": "traffic-wait",
+      "response_02": "wait"
+    },
+    {
+      "tick": 254,
+      "stop_s": 10.16,
+      "braking_01_m": 0.21153478515922042,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 255,
+      "stop_s": 10.2,
+      "braking_01_m": 0.21153434502056928,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 256,
+      "stop_s": 10.24,
+      "braking_01_m": 0.21153390063234556,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 257,
+      "stop_s": 10.28,
+      "braking_01_m": 0.21153346753818034,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 258,
+      "stop_s": 10.32,
+      "braking_01_m": 0.21153305983662324,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 259,
+      "stop_s": 10.36,
+      "braking_01_m": 0.2115326966058385,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 260,
+      "stop_s": 10.4,
+      "braking_01_m": 0.21153239207653696,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 261,
+      "stop_s": 10.44,
+      "braking_01_m": 0.21153216360280602,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 262,
+      "stop_s": 10.48,
+      "braking_01_m": 0.21153203055000278,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 263,
+      "stop_s": 10.52,
+      "braking_01_m": 0.21153200747200065,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 264,
+      "stop_s": 10.56,
+      "braking_01_m": 0.21153200747199963,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 265,
+      "stop_s": 10.6,
+      "braking_01_m": 0.21153200747199946,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 266,
+      "stop_s": 10.64,
+      "braking_01_m": 0.21153200747199785,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 267,
+      "stop_s": 10.68,
+      "braking_01_m": 0.21153200747200118,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 268,
+      "stop_s": 10.72,
+      "braking_01_m": 0.21153200747199663,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 269,
+      "stop_s": 10.76,
+      "braking_01_m": 0.21153200747199935,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 270,
+      "stop_s": 10.8,
+      "braking_01_m": 0.21153200747199669,
+      "distance_02_m": 1.969996551724087,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 271,
+      "stop_s": 10.84,
+      "braking_01_m": 0.2115320074719982,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 272,
+      "stop_s": 10.88,
+      "braking_01_m": 0.21153200747200068,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 273,
+      "stop_s": 10.92,
+      "braking_01_m": 0.2115320083701992,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 274,
+      "stop_s": 10.96,
+      "braking_01_m": 0.21153201901209542,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 275,
+      "stop_s": 11,
+      "braking_01_m": 0.21153205239599007,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 276,
+      "stop_s": 11.04,
+      "braking_01_m": 0.2115321209016688,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 277,
+      "stop_s": 11.08,
+      "braking_01_m": 0.2115322366149857,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 278,
+      "stop_s": 11.12,
+      "braking_01_m": 0.21153241041080575,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 279,
+      "stop_s": 11.16,
+      "braking_01_m": 0.21153265120472517,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 280,
+      "stop_s": 11.2,
+      "braking_01_m": 0.21153297084185405,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 281,
+      "stop_s": 11.24,
+      "braking_01_m": 0.21153337849188372,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 282,
+      "stop_s": 11.28,
+      "braking_01_m": 0.21153386871087243,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 283,
+      "stop_s": 11.32,
+      "braking_01_m": 0.211534342921018,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 284,
+      "stop_s": 11.36,
+      "braking_01_m": 0.21153479093954544,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 285,
+      "stop_s": 11.4,
+      "braking_01_m": 0.2115352127618204,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 286,
+      "stop_s": 11.44,
+      "braking_01_m": 0.2115356083850027,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 287,
+      "stop_s": 11.48,
+      "braking_01_m": 0.21153597780736744,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 288,
+      "stop_s": 11.52,
+      "braking_01_m": 0.21153632102788397,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 289,
+      "stop_s": 11.56,
+      "braking_01_m": 0.2115366380459485,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 290,
+      "stop_s": 11.6,
+      "braking_01_m": 0.21153692886118708,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 291,
+      "stop_s": 11.64,
+      "braking_01_m": 0.21153719347338354,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 292,
+      "stop_s": 11.68,
+      "braking_01_m": 0.21153743188237012,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 293,
+      "stop_s": 11.72,
+      "braking_01_m": 0.21153764408806452,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 294,
+      "stop_s": 11.76,
+      "braking_01_m": 0.21153783009036553,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 295,
+      "stop_s": 11.8,
+      "braking_01_m": 0.2115379898912189,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 296,
+      "stop_s": 11.84,
+      "braking_01_m": 0.21153812362517618,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 297,
+      "stop_s": 11.88,
+      "braking_01_m": 0.21153823192976867,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 298,
+      "stop_s": 11.92,
+      "braking_01_m": 0.2115383160588649,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 299,
+      "stop_s": 11.96,
+      "braking_01_m": 0.2115383778851834,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 300,
+      "stop_s": 12,
+      "braking_01_m": 0.21153841990689756,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 301,
+      "stop_s": 12.04,
+      "braking_01_m": 0.21153844525276516,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 302,
+      "stop_s": 12.08,
+      "braking_01_m": 0.21153845762988344,
+      "distance_02_m": 1.969996551724087,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 303,
+      "stop_s": 12.12,
+      "braking_01_m": 0.21153846139230784,
+      "distance_02_m": 1.969996551724087,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 304,
+      "stop_s": 12.16,
+      "braking_01_m": 0.2171484021092951,
+      "distance_02_m": 1.969996551724087,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 305,
+      "stop_s": 12.2,
+      "braking_01_m": 0.2348048998581973,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 306,
+      "stop_s": 12.24,
+      "braking_01_m": 0.25315144888914887,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 307,
+      "stop_s": 12.28,
+      "braking_01_m": 0.272188049202164,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 308,
+      "stop_s": 12.32,
+      "braking_01_m": 0.29191470079721427,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 309,
+      "stop_s": 12.36,
+      "braking_01_m": 0.312331403674321,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 310,
+      "stop_s": 12.4,
+      "braking_01_m": 0.3334381578334842,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 311,
+      "stop_s": 12.44,
+      "braking_01_m": 0.3552349632746896,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 312,
+      "stop_s": 12.48,
+      "braking_01_m": 0.3777218199979586,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 313,
+      "stop_s": 12.52,
+      "braking_01_m": 0.40089872800326987,
+      "distance_02_m": 1.969996551724087,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 314,
+      "stop_s": 12.56,
+      "braking_01_m": 0.42476568729063047,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 315,
+      "stop_s": 12.6,
+      "braking_01_m": 0.4493226978600475,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 316,
+      "stop_s": 12.64,
+      "braking_01_m": 0.47456975971150683,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 317,
+      "stop_s": 12.68,
+      "braking_01_m": 0.5005068728450297,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 318,
+      "stop_s": 12.72,
+      "braking_01_m": 0.5271340372606019,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 319,
+      "stop_s": 12.76,
+      "braking_01_m": 0.5544230769230793,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 320,
+      "stop_s": 12.8,
+      "braking_01_m": 0.5544230769230793,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 321,
+      "stop_s": 12.84,
+      "braking_01_m": 0.5544230769230722,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 322,
+      "stop_s": 12.88,
+      "braking_01_m": 0.5544230769230722,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 323,
+      "stop_s": 12.92,
+      "braking_01_m": 0.5544230769230722,
+      "distance_02_m": 1.9699965517240798,
+      "phase_02": "moving",
+      "response_02": "restart"
+    },
+    {
+      "tick": 324,
+      "stop_s": 12.96,
+      "braking_01_m": 0.5544230769230722,
+      "distance_02_m": 2.715599999999945,
+      "phase_02": "moving",
+      "response_02": "continue"
+    },
+    {
+      "tick": 325,
+      "stop_s": 13,
+      "braking_01_m": 0.5544230769230793,
+      "distance_02_m": 2.715599999999945,
+      "phase_02": "moving",
+      "response_02": "continue"
+    },
+    {
+      "tick": 326,
+      "stop_s": 13.04,
+      "braking_01_m": 0.5544230769230793,
+      "distance_02_m": 2.715599999999945,
+      "phase_02": "moving",
+      "response_02": "continue"
+    },
+    {
+      "tick": 327,
+      "stop_s": 13.08,
+      "braking_01_m": 0.5544230769230793,
+      "distance_02_m": 2.715599999999945,
+      "phase_02": "moving",
+      "response_02": "continue"
+    },
+    {
+      "tick": 328,
+      "stop_s": 13.12,
+      "braking_01_m": 0.5544230769230793,
+      "distance_02_m": 2.715599999999938,
+      "phase_02": "moving",
+      "response_02": "continue"
+    },
+    {
+      "tick": 329,
+      "stop_s": 13.16,
+      "braking_01_m": 0.5544230769230793,
+      "distance_02_m": 2.715599999999938,
+      "phase_02": "moving",
+      "response_02": "continue"
+    },
+    {
+      "tick": 330,
+      "stop_s": 13.2,
+      "braking_01_m": 0.5544230769230793,
+      "distance_02_m": 2.715599999999945,
+      "phase_02": "moving",
+      "response_02": "continue"
+    },
+    {
+      "tick": 331,
+      "stop_s": 13.24,
+      "braking_01_m": 0.5544230769230793,
+      "distance_02_m": 2.715599999999945,
+      "phase_02": "moving",
+      "response_02": "continue"
+    },
+    {
+      "tick": 332,
+      "stop_s": 13.28,
+      "braking_01_m": 0.5544230769230722,
+      "distance_02_m": 2.715599999999945,
+      "phase_02": "moving",
+      "response_02": "continue"
+    },
+    {
+      "tick": 333,
+      "stop_s": 13.32,
+      "braking_01_m": 0.5544230769230722,
+      "distance_02_m": 2.715599999999945,
+      "phase_02": "moving",
+      "response_02": "continue"
+    },
+    {
+      "tick": 334,
+      "stop_s": 13.36,
+      "braking_01_m": 0.5544230769230722,
+      "distance_02_m": 2.715599999999945,
+      "phase_02": "moving",
+      "response_02": "continue"
+    },
+    {
+      "tick": 335,
+      "stop_s": 13.4,
+      "braking_01_m": 0.5544230769230722,
+      "distance_02_m": 2.715599999999945,
+      "phase_02": "moving",
+      "response_02": "continue"
+    },
+    {
+      "tick": 336,
+      "stop_s": 13.44,
+      "braking_01_m": 0.5544230769230793,
+      "distance_02_m": 2.715599999999945,
+      "phase_02": "moving",
+      "response_02": "continue"
+    },
+    {
+      "tick": 337,
+      "stop_s": 13.48,
+      "braking_01_m": 0.5544230769230793,
+      "distance_02_m": 2.715599999999945,
+      "phase_02": "moving",
+      "response_02": "continue"
+    },
+    {
+      "tick": 338,
+      "stop_s": 13.52,
+      "braking_01_m": 0.5544230769230793,
+      "distance_02_m": 2.715599999999945,
+      "phase_02": "moving",
+      "response_02": "continue"
+    },
+    {
+      "tick": 339,
+      "stop_s": 13.56,
+      "braking_01_m": 0.5544230769230793,
+      "distance_02_m": 2.715599999999938,
+      "phase_02": "moving",
+      "response_02": "continue"
+    },
+    {
+      "tick": 340,
+      "stop_s": 13.6,
+      "braking_01_m": 0.5544230769230793,
+      "distance_02_m": 2.715599999999938,
+      "phase_02": "moving",
+      "response_02": "continue"
+    },
+    {
+      "tick": 341,
+      "stop_s": 13.64,
+      "braking_01_m": 0.5544230769230793,
+      "distance_02_m": 2.715599999999938,
+      "phase_02": "moving",
+      "response_02": "continue"
+    },
+    {
+      "tick": 342,
+      "stop_s": 13.68,
+      "braking_01_m": 0.5544230769230793,
+      "distance_02_m": 2.715599999999945,
+      "phase_02": "moving",
+      "response_02": "continue"
+    },
+    {
+      "tick": 343,
+      "stop_s": 13.72,
+      "braking_01_m": 0.5544230769230793,
+      "distance_02_m": 2.715599999999945,
+      "phase_02": "moving",
+      "response_02": "continue"
+    },
+    {
+      "tick": 344,
+      "stop_s": 13.76,
+      "braking_01_m": 0.5544230769230722,
+      "distance_02_m": 2.715599999999945,
+      "phase_02": "moving",
+      "response_02": "continue"
+    },
+    {
+      "tick": 345,
+      "stop_s": 13.8,
+      "braking_01_m": 0.5544230769230722,
+      "distance_02_m": 2.715599999999945,
+      "phase_02": "moving",
+      "response_02": "continue"
+    },
+    {
+      "tick": 346,
+      "stop_s": 13.84,
+      "braking_01_m": 0.5544230769230722,
+      "distance_02_m": 2.715599999999945,
+      "phase_02": "moving",
+      "response_02": "continue"
+    },
+    {
+      "tick": 347,
+      "stop_s": 13.88,
+      "braking_01_m": 0.5544230769230793,
+      "distance_02_m": 2.715599999999945,
+      "phase_02": "moving",
+      "response_02": "continue"
+    },
+    {
+      "tick": 348,
+      "stop_s": 13.92,
+      "braking_01_m": 0.5544230769230793,
+      "distance_02_m": 2.715599999999945,
+      "phase_02": "moving",
+      "response_02": "continue"
+    },
+    {
+      "tick": 349,
+      "stop_s": 13.96,
+      "braking_01_m": 0.5544230769230793,
+      "distance_02_m": 2.715599999999945,
+      "phase_02": "moving",
+      "response_02": "continue"
+    },
+    {
+      "tick": 350,
+      "stop_s": 14,
+      "braking_01_m": 0.5544230769230793,
+      "distance_02_m": 2.715599999999938,
+      "phase_02": "moving",
+      "response_02": "continue"
+    },
+    {
+      "tick": 351,
+      "stop_s": 14.04,
+      "braking_01_m": 0.5544230769230793,
+      "distance_02_m": 2.715599999999938,
+      "phase_02": "moving",
+      "response_02": "continue"
+    },
+    {
+      "tick": 352,
+      "stop_s": 14.08,
+      "braking_01_m": 0.5544230769230793,
+      "distance_02_m": 2.715599999999945,
+      "phase_02": "moving",
+      "response_02": "continue"
+    },
+    {
+      "tick": 353,
+      "stop_s": 14.12,
+      "braking_01_m": 0.5544230769230793,
+      "distance_02_m": 2.715599999999945,
+      "phase_02": "moving",
+      "response_02": "continue"
+    },
+    {
+      "tick": 354,
+      "stop_s": 14.16,
+      "braking_01_m": 0.5544230769230722,
+      "distance_02_m": 2.715599999999945,
+      "phase_02": "moving",
+      "response_02": "continue"
+    },
+    {
+      "tick": 355,
+      "stop_s": 14.2,
+      "braking_01_m": 0.5544230769230722,
+      "distance_02_m": 2.715599999999945,
+      "phase_02": "moving",
+      "response_02": "continue"
+    },
+    {
+      "tick": 356,
+      "stop_s": 14.24,
+      "braking_01_m": 0.5544230769230722,
+      "distance_02_m": 2.715599999999945,
+      "phase_02": "moving",
+      "response_02": "continue"
+    },
+    {
+      "tick": 357,
+      "stop_s": 14.28,
+      "braking_01_m": 0.5544230769230722,
+      "distance_02_m": 2.715599999999945,
+      "phase_02": "moving",
+      "response_02": "continue"
+    },
+    {
+      "tick": 358,
+      "stop_s": 14.32,
+      "braking_01_m": 0.5544230769230793,
+      "distance_02_m": 2.715599999999945,
+      "phase_02": "moving",
+      "response_02": "continue"
+    },
+    {
+      "tick": 359,
+      "stop_s": 14.36,
+      "braking_01_m": 0.5544230769230793,
+      "distance_02_m": 2.715599999999945,
+      "phase_02": "moving",
+      "response_02": "continue"
+    },
+    {
+      "tick": 360,
+      "stop_s": 14.4,
+      "braking_01_m": 0.5544230769230793,
+      "distance_02_m": 2.715599999999945,
+      "phase_02": "moving",
+      "response_02": "continue"
+    },
+    {
+      "tick": 361,
+      "stop_s": 14.44,
+      "braking_01_m": 0.5544230769230793,
+      "distance_02_m": 2.715599999999938,
+      "phase_02": "moving",
+      "response_02": "continue"
+    },
+    {
+      "tick": 362,
+      "stop_s": 14.48,
+      "braking_01_m": 0.5544230769230793,
+      "distance_02_m": 2.715599999999938,
+      "phase_02": "moving",
+      "response_02": "continue"
+    },
+    {
+      "tick": 363,
+      "stop_s": 14.52,
+      "braking_01_m": 0.5544230769230793,
+      "distance_02_m": 2.715599999999938,
+      "phase_02": "moving",
+      "response_02": "continue"
+    },
+    {
+      "tick": 364,
+      "stop_s": 14.56,
+      "braking_01_m": 0.5544230769230793,
+      "distance_02_m": 2.715599999999945,
+      "phase_02": "moving",
+      "response_02": "continue"
+    },
+    {
+      "tick": 365,
+      "stop_s": 14.6,
+      "braking_01_m": 0.5544230769230793,
+      "distance_02_m": 2.715599999999945,
+      "phase_02": "moving",
+      "response_02": "continue"
+    },
+    {
+      "tick": 366,
+      "stop_s": 14.64,
+      "braking_01_m": 0.5544230769230722,
+      "distance_02_m": 2.715599999999945,
+      "phase_02": "moving",
+      "response_02": "continue"
+    }
+  ]
+}

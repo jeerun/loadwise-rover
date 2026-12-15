@@ -2,7 +2,9 @@
 
 ## Open with the whole factory
 
-Use [loadwiserover.com](https://loadwiserover.com/) for the **Factory Relay** presentation. The English film is `Judge/LoadWise-Factory-Relay.mp4` (2:58.04) in the private handoff. The owner can open **Start-Here.html** beside the Judge folder to jump to eight scenes. [Check its digest and captions](TEAM_ONBOARDING.md#verify-factory-relay) before upload.
+Use [loadwiserover.com](https://loadwiserover.com/) for **Operator Floor**. The English 4K film is `YouTube/LoadWise-Rover-4K.mp4` (2:58.04) in the team handoff. Open **OPEN-FIRST.html** to review it. [Check the matching captions and file identity](TEAM_ONBOARDING.md#verify-the-operator-floor-cut).
+
+At 00:29, try [Compare stops](https://loadwiserover.com/?compare=stops) in the current map. Ask which second pallet will move. Let both views run and change the right brake time. The browser uses independent copies of the two forklift jobs. The film was recorded before this comparison control was added. The earlier [Factory Relay edit](TEAM_ONBOARDING.md#verify-factory-relay) has its own captions and checks.
 
 The private **Control Room** cut uses the same 2:58.04 timebase. The opening follows the five vehicles. The studio handoff pairs a local Isaac render with its browser source for inspection. The owner can review the cut and its English captions in the studio handoff. The [earlier Factory Relay cut](TEAM_ONBOARDING.md#verify-factory-relay) remains available with the archived evidence. The route planner is a separate hands-on exercise after the film.
 

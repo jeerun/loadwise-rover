@@ -511,6 +511,19 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
                 need(name in launcher and sri in launcher, "Missing shift results integrity for " + name)
                 results_bytes += len(raw)
             need(0 < results_bytes <= 20*1024, "On-demand shift results exceed 20 KiB")
+            # The factory and overall budgets still charge every byte. Only
+            # the small entry control belongs on the initial request path.
+            entry = files["submission/stop-entry.js"]
+            pin = "sha256-" + base64.b64encode(hashlib.sha256(entry).digest()).decode()
+            need(0 < len(entry) <= 3*1024 and any(pin in v and "stop-entry.js" in v for v in registered.values()),
+                 "Missing or oversized stop comparison entry")
+            study_bytes = 0
+            for filename in ("compare-stops.js", "compare-stops.css"):
+                asset = files["submission/" + filename]
+                pin = b"sha256-" + base64.b64encode(hashlib.sha256(asset).digest())
+                need(asset and filename.encode() in entry and pin in entry, "Missing comparison integrity for " + filename)
+                study_bytes += len(asset)
+            need(0 < study_bytes <= 24*1024, "On-demand stop comparison exceeds 24 KiB")
             for name in ("fleet-workspace.js", "fleet-tour.css"):
                 resource = files["submission/" + name]
                 integrity = "sha256-" + base64.b64encode(hashlib.sha256(resource).digest()).decode()

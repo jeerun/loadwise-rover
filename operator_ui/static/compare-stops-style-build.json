@@ -1,0 +1,21 @@
+{
+  "schema": "loadwise-stop-style/1",
+  "compiler": "esbuild 0.25.12",
+  "flags": [
+    "--minify",
+    "--target=es2020",
+    "--charset=utf8",
+    "--legal-comments=none",
+    "--loader=css",
+    "--supported:nesting=true"
+  ],
+  "sources": {
+    "operator_ui/static/fleet_stop_ui.css": "7ee2b2c1dd3b2516906ddeededd9e88499fe922f0567625ad79a868830fcc67c"
+  },
+  "output": {
+    "path": "operator_ui/static/compare-stops.min.css",
+    "public_path": "submission/compare-stops.css",
+    "bytes": 7227,
+    "sha256": "3ba6b22a490000d00749935df6f0183400fa6f84373dc81aba137abaff31cb7a"
+  }
+}

@@ -12,7 +12,7 @@ LoadWise puts five vehicles, the rack, the conveyor, the freight line and the sh
 
 ## Dispatch five robots
 
-In [Factory Relay](../results/web-sweep/reach-balance/relay/) (2:58), pause at 00:26 to see an operator stop one forklift. At 01:18 compare braking with the load up and down. See the native hold at 01:23. At 01:29 the reach truck passes the same carton to a carrier on the map. At 02:16 a QNX traffic manager exits in a separate experiment. The host brakes when the grant expires. [English captions](../results/web-sweep/reach-balance/relay/LoadWise-Factory-Relay.srt) · [Closing QR](../results/web-sweep/one-map/TryIt.jpg)
+In the [Operator Floor cut](DEMO.md#open-with-the-whole-factory) (2:58), watch Forklift 01 stop at 00:29. At 01:18 compare braking with the load up and down. See the native hold at 01:23. At 01:29 the reach truck passes the same carton to a carrier on the map. At 02:16 a QNX traffic manager exits in a separate experiment. The host brakes when the grant expires. [English captions](../results/web-sweep/stop-comparison/LoadWise-Rover-4K.srt)
 
 [Five destinations on desktop](../results/web-sweep/one-map/desktop-shift-preview.jpg) · [Phone view](../results/web-sweep/one-map/phone-shift-preview.jpg) · [Get the map QR](../results/web-sweep/one-map/LoadWise-Rover.png)
 
@@ -21,6 +21,12 @@ Open [loadwiserover.com](https://loadwiserover.com/). Choose **Try all 5 robots*
 This browser exercise uses recorded replies from the [square dispatch run](../results/endurance-v2/square-dispatch/). The [traffic manager failure](https://loadwiserover.com/submission/Traffic-Stop.html) is a separate registered QNX run with four orders.
 
 ## Stop one truck. Can the other keep moving?
+
+[Try both stops together](https://loadwiserover.com/?compare=stops) or select **Compare stops** under **ETA & QNX** before dispatch. Use **Follow 01** to see where it stops, then **02** to see whether the next pallet moves. Both panels use the same time relative to the brake request. **Try 0.04 s apart** compares adjacent simulation steps. On the right, 02 brakes and restarts. On the left, it waits. Open **Recorded QNX routes** for the two original admission packets. **Map** returns to your draft.
+
+The browser calculates braking and aisle occupancy for the two 33 kg loads. The comparison sends no orders to the factory map. [Review the inputs and measured distances](../results/web-sweep/stop-comparison/).
+
+### Drive the timing yourself
 
 From a fresh tab on the [factory map](https://loadwiserover.com/) or its [Pages backup](https://jeerun.github.io/loadwise-rover/), choose **Try two forklifts** and verify the two endpoints before selecting **Send 2 orders**. For a custom request, choose **AI dispatch → Two pallets → Preview on map → Confirm 2 orders**. Local AI works without an account. Forklift 01 heads to Shipping F and Forklift 02 heads to Packing D.
 
