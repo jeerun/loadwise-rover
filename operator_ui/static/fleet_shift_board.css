@@ -1,0 +1,48 @@
+/* Dock outside the viewport. Camera, pinch and rack selection keep the map. */
+.deliveryEdition #shiftStrip {
+  --line-a: #8ce2d8;
+  --line-b: #ffbc78;
+  --line-c: #97c2fa;
+  margin: -4px 0 12px;
+  padding: 0 0 12px;
+  border-bottom: 1px solid #465861;
+  color: #e7f1f2;
+  font: 12px/1.42 "Segoe UI",system-ui,sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.deliveryEdition #shiftStrip [hidden], .deliveryEdition #shiftStrip[hidden],
+.deliveryEdition .mapExpanded #shiftStrip {display:none}
+#shiftStrip .shiftLine {display:flex;align-items:center;justify-content:space-between;gap:6px}
+#shiftStrip strong {font-weight:570}
+#shiftStrip button {
+  display:inline-flex;justify-content:center;align-items:center;
+  min-height:34px;gap:5px;padding:0 6px;font:inherit;font-weight:650;
+  border:1px solid transparent;border-radius:4px;
+  color:var(--line-a);white-space:nowrap;background:transparent;cursor:pointer;
+}
+#shiftStrip .shiftTimeline {padding-right:2px}
+#shiftStrip .shiftTimeline:hover {background:#214349}
+#shiftStrip .shiftReview {
+  margin-top:9px;width:100%;background:#352b22;border-color:#92623e;
+  color:#ffcb94;min-height:38px;padding:0 12px;justify-content:space-between;
+}
+#shiftStrip .shiftReview::after {content:"→";font-size:17px}
+#shiftStrip .shiftReview:hover {background:#503925;color:#ffdfbb}
+#shiftStrip button:focus-visible,#deliveryHandoffs button:focus {
+  outline:2px solid #ffd496;outline-offset:2px;
+}
+#shiftStrip .shiftLineBar {display:flex;gap:3px;margin-top:4px}
+#shiftStrip i {height:5px;flex-basis:0;border-radius:1px;background:#728897}
+#shiftStrip :is([data-activity=load],[data-activity=place],[data-activity=request]){background:var(--line-c)}
+#shiftStrip [data-activity=move]{background:var(--line-a)}
+#shiftStrip :is([data-activity=unload],[data-activity=aboard]){background:var(--line-b)}
+#shiftStrip :is([data-activity=brake],[data-activity=stop],[data-activity=blocked]){background:#ff8c7c}
+#shiftStrip [data-activity=idle]{background:#465762}
+#shiftStrip[data-paused=true] strong {color:#ffca93}
+@media(max-width:800px){
+  .deliveryEdition #drawing>#shiftStrip {
+    order:-1; margin:0; padding:1px 10px 9px; font-size:13px;
+    background:#142331;border-top:1px solid #354754;
+  }
+  #shiftStrip button,#shiftStrip .shiftReview {min-height:44px}
+}

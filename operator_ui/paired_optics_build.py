@@ -44,6 +44,13 @@ BUNDLES = {
     "workspace-style": (("operator_ui/static/fleet_shift_tour.css", "operator_ui/static/fleet_pickup_proof.css"),
                         "operator_ui/static/fleet-workspace.min.css", "submission/fleet-tour.css",
                         ROOT / "operator_ui/static/fleet-workspace-style-build.json", "loadwise-fleet-workspace-style/1"),
+    "shift-board": (("operator_ui/static/fleet_shift_board.js", "operator_ui/static/fleet_service_banks.js",
+                     "operator_ui/static/fleet_yard_edge.js", SITE),
+                    "operator_ui/static/shift-board.min.js", "submission/shift-board.js",
+                    ROOT / "operator_ui/static/shift-board-build.json", "loadwise-shift-board/1"),
+    "board-style": (("operator_ui/static/fleet_shift_board.css",),
+                    "operator_ui/static/shift-board.min.css", "submission/shift-board.css",
+                    ROOT / "operator_ui/static/shift-board-style-build.json", "loadwise-shift-board-style/1"),
     "fleet-launcher": (("operator_ui/static/fleet_dispatch_launcher.js",),
                        "operator_ui/static/fleet-launcher.min.js", "submission/fleet-dispatch-hooks.json",
                        ROOT / "operator_ui/static/fleet-launcher-build.json", "loadwise-fleet-launcher/1"),
@@ -157,7 +164,8 @@ if __name__ == "__main__":
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--factory-equipment", dest="bundle", action="store_const", const="factory-equipment")
     for name in ("aisle-plan", "aisle-desk", "header-ident", "map-style", "operator-style", "fleet-dispatch", "dock-surfaces", "reach-lens",
-                 "workspace", "workspace-style", "pickup-scene", "fleet-launcher", "shift-results", "shift-style"):
+                 "workspace", "workspace-style", "pickup-scene", "shift-board", "board-style",
+                 "fleet-launcher", "shift-results", "shift-style"):
         group.add_argument("--" + name, dest="bundle", action="store_const", const=name)
     group.add_argument("--operator-brake", dest="bundle", action="store_const", const="operator-brake")
     group.add_argument("--drive", dest="bundle", action="store_const", const="drive")

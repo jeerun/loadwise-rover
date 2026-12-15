@@ -517,6 +517,15 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
                 need(any(name in value and integrity in value for value in registered.values()),
                      "Missing driving-edition integrity for " + name)
                 workspace_bytes += len(resource)
+            # Both files are charged to the existing core and total budgets.
+            board_bytes = 0
+            for name in ("shift-board.js", "shift-board.css"):
+                raw = files["submission/" + name]
+                sri = "sha256-" + base64.b64encode(hashlib.sha256(raw).digest()).decode()
+                need(raw and any(name in v and sri in v for v in registered.values()),
+                     "Missing shift board integrity for " + name)
+                board_bytes += len(raw)
+            need(0 < board_bytes <= 18*1024, "Service banks and shift strip exceed 18 KiB")
             surface_path = "submission/fleet-dock-surfaces.js"
             if surface_path in files:
                 surface = files[surface_path]

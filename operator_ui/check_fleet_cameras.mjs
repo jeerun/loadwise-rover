@@ -92,7 +92,7 @@ function verifyMap(record, source) {
     "The return-button miniature is not the map frame shown immediately before the camera opened");
 }
 
-function verifyTelemetry(proof, orders) {
+function verifyTelemetry(proof, orders, latestAtRest) {
   assert.equal(proof.wire_sha256,sha(wireBytes));
   const verifyTrace = (graph, order) => {
     assert.equal(graph.vehicle,order.vehicle);
@@ -152,7 +152,16 @@ function verifyTelemetry(proof, orders) {
   }
   assert.equal(proof.idle.graph.vehicle,"scout");
   assert.deepEqual(proof.incoming.map(r=>r.vehicle),[first.vehicle]);
-  assert.deepEqual(proof.empty,{rows:0,shown:true,packetOrders:[]});
+  if (latestAtRest) {
+    // The driving edition switches from In transit to Latest orders when
+    // the last vehicle arrives. The two replies must remain identifiable.
+    assert.deepEqual(proof.empty,{rows:0,shown:true,packetOrders:[second.order,first.order]});
+    assert.deepEqual(proof.recent.labels,["Latest orders","QNX · Latest orders","recent","true"]);
+    assert.deepEqual(proof.recent.packets.map(p=>p.order),[second.order,first.order]);
+    proof.recent.packets.forEach(verifyPacket);
+  } else {
+    assert.deepEqual(proof.empty,{rows:0,shown:true,packetOrders:[]});
+  }
   assert.deepEqual([proof.arrived.phase,proof.arrived.graph.eta,proof.arrived.countdownShown,proof.arrived.graph.vehicle],
     ["awaiting-unload",0,false,second.vehicle]);
   near(proof.arrived.graph.time,second.arrived_at,"completed arrival point");
@@ -183,7 +192,7 @@ function verifyTelemetry(proof, orders) {
   assert.deepEqual(proof.restore,{expanded:false,camera:"map",selected:second.vehicle});
 }
 
-function verify(record) {
+function verify(record, latestAtRest=false) {
   assert.equal(record.schema, "loadwise-fleet-cameras/2");
   assert.equal(record.native_routes_sha256, sha(corpusBytes));
   assert.equal(corpus.mode, "QNX");
@@ -242,7 +251,7 @@ function verify(record) {
   assert.match(record.shift_before_sha256, /^[0-9a-f]{64}$/);
   assert.deepEqual(record.phone, {viewport:[390,844],touch_emulated:true,visible:false,visible_previews:0});
   assert.equal(record.wide_touch_visible, false, "A touch-only tablet exposed desktop camera controls");
-  verifyTelemetry(record.telemetry,record.orders);
+  verifyTelemetry(record.telemetry,record.orders,latestAtRest);
 }
 
 async function verifySaved(directory) {
@@ -267,6 +276,9 @@ const url = /^https?:\/\//.test(entry) ? new URL(entry) : pathToFileURL(resolve(
 assert.ok(url.protocol === "file:" || ["localhost","127.0.0.1","[::1]"].includes(url.hostname) ||
   (url.origin === "https://jeerun.github.io" && url.pathname.startsWith("/loadwise-rover/")));
 assert.ok(!output || url.protocol === "file:", "Capture receipts from the standalone file");
+// Select the protocol contract from the requested edition, never from what
+// the page happened to show. Archived standalone receipts retain the old one.
+const latestAtRest = url.protocol!=="file:" && url.searchParams.get("drive")==="curves";
 const openingDigest = url.protocol==="file:" ? sha(await readFile(fileURLToPath(url))) : null;
 const record = {schema:"loadwise-fleet-cameras/2", desktop:[1440,900], native_routes_sha256:sha(corpusBytes),
   scope:"Browser vehicle kinematics and simulated camera pixels. Dispatch admission uses archived QNX route records.",
@@ -673,6 +685,16 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, onEve
   record.orders = await evaluate("squareFleetInspection().history.map(({order,vehicle,from,to,mode,run_id,decision,seq,arrived_at})=>({order,vehicle,from,to,mode,run_id,decision,seq,arrived_at}))");
   const empty=await until(async()=>{const s=await telemetry();return s.empty && s.rows.length===0 && s;},"stationary fleet overview");
   t.empty={rows:empty.rows.length,shown:empty.empty,packetOrders:empty.packetOrders};
+  if (latestAtRest) {
+    const labels=await js(()=>{
+      const monitor=document.getElementById("motionMonitor");
+      return [monitor.querySelector("#motionSource").selectedOptions[0].text,
+        monitor.querySelector(".commandFeedTitle").textContent,
+        monitor.querySelector(".fleetCommandFeed").dataset.context,monitor.dataset.recent];
+    });
+    assert.deepEqual(empty.packetOrders,[2,1]);
+    t.recent={labels,packets:[await packet(2),await packet(1)]};
+  }
   await source("forklift-2");
   t.arrived=await observed("forklift-2","vehicle","map");
   await press("#fleetReset");
@@ -699,7 +721,7 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, onEve
   assert.deepEqual(exceptions,[], "Uncaught browser errors");
 }, [], "operator_ui/server.py");
 
-verify(record);
+verify(record,latestAtRest);
 if (output) {
   const application = await readFile(fileURLToPath(url));
   assert.equal(sha(application),openingDigest,"The local application changed during the camera check");

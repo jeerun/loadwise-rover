@@ -1,0 +1,22 @@
+{
+  "schema": "loadwise-shift-board/1",
+  "compiler": "esbuild 0.25.12",
+  "flags": [
+    "--minify",
+    "--target=es2020",
+    "--charset=utf8",
+    "--legal-comments=none"
+  ],
+  "sources": {
+    "operator_ui/static/fleet_shift_board.js": "50718a5069e4c5214566f30b53dc0d920a25da3796bc363dad84ce4de72a1fa4",
+    "operator_ui/static/fleet_service_banks.js": "032bb5fe1214a8a2d82fbbfd3a4686347f0f189a43ae1ccc858db584f3ce6279",
+    "operator_ui/static/fleet_yard_edge.js": "0a364620643e0fa8ea2f72c8f40e8a414ef965ca7d81f62abaa7aed9ec413d1b",
+    "sim/factory_square.json": "3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803"
+  },
+  "output": {
+    "path": "operator_ui/static/shift-board.min.js",
+    "public_path": "submission/shift-board.js",
+    "bytes": 16263,
+    "sha256": "96dbec2eebe6365c19eafd97db2119b2f34f6e85ed7f31bce15428206e6be331"
+  }
+}
