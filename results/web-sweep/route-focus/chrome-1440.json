@@ -3,12 +3,12 @@
   "size": "1440x900",
   "touch": false,
   "reducedMotion": "no-preference",
-  "manifest": "c2dbf0ad649efc5c43ac2df243b04cdd9a7061f220cad4fd95f5126386037eda",
+  "manifest": "a2975b860f16fc2fea4c5d0c9e4de7fc91ef700edf8b02ed5276dfa48b4bb99e",
   "visits": [
     {
       "action": "five-order draft",
-      "ready_ms": 2232,
-      "action_ms": 2548,
+      "ready_ms": 3075,
+      "action_ms": 3386,
       "routes": [
         "33 kg · #99 ADMIT",
         "33 kg · #65 ADMIT",
@@ -17,9 +17,9 @@
         "Visit · #147 ADMIT"
       ],
       "draft": "e4503009832a21021ac639003802fff960fe40eb5da4a38bae1ae31d03c96d51",
-      "base_ms": 3827,
-      "fitted_ms": 7783,
-      "fitted": "a251e434ed22fc6e81a64cfec85e1ca361a776caac969e13c8a0d726e0800d42",
+      "base_ms": 4265,
+      "fitted_ms": 8317,
+      "fitted": "1c37b5172731f917e2c3a2deab656e9031d00d713ee668ddf8b311aeb9b9d06d",
       "traces": [
         [
           99,
@@ -42,9 +42,25 @@
           "29.72"
         ]
       ],
-      "route65": "4af64068251079048c9cef73b88a1f5d2f726f14df3ca9266f7e289073963f96",
-      "route11": "8e6026d23746064480bc69c484ea60d35c8f67eaa0a2e7b9b4d6f879b8768439",
-      "cancelled": "4153c1216582af1a3bbc99479b9f0d97a1ba85295a5a0619733807314917cb0f",
+      "route65": "6280f7f173f6bc5e4333ba53de1d10ebc8eb4096b958a139d3f5c9c291f6029d",
+      "route11": "e20b1fb52627728adc56c99ca41c6e61d2405e71a2ba0781b41c7c1841aed5da",
+      "cancelled": "60a947707217beac97b53cee15fa8ac3736621d2233b7a63cc885e38b3942aff",
+      "keyboard": [
+        {
+          "preset": "dispatchShift",
+          "count": 5,
+          "ordersWhileHeld": 0,
+          "trace": 65,
+          "returned": true
+        },
+        {
+          "preset": "dispatchPair",
+          "count": 2,
+          "ordersWhileHeld": 0,
+          "trace": 65,
+          "returned": true
+        }
+      ],
       "afterSend": [
         {
           "vehicle": "forklift",
@@ -90,16 +106,30 @@
     },
     {
       "action": "2D plan",
-      "ready_ms": 2058,
+      "ready_ms": 1898,
       "drawnBeforePlan": false,
-      "action_ms": 2164,
-      "base_ms": 2165,
-      "fitted_ms": 2344,
-      "restored": "cf8012b0d45b798355206f2e9288670f0507195bdb7d9d549b84cf92db08e6ae"
+      "action_ms": 2008,
+      "base_ms": 2010,
+      "fitted_ms": 2192,
+      "restored": "46da3d061eec53f9fcdf38f1a3911a91a2e0c90891077f3fcf6c643831109a45"
     }
   ],
   "errors": [],
   "writes": [],
   "scope": "Loopback. The optional scenery file is held until the operator has used the floor. Times include browser scheduling.",
-  "version": "158.0.8127.108"
+  "version": "158.0.8127.108",
+  "keyboardPlan": {
+    "webgl": false,
+    "presetTabs": 8,
+    "trace": "65",
+    "sendTabs": 6,
+    "orders": [
+      99,
+      65,
+      43,
+      11,
+      147
+    ],
+    "image": "9b807dc94090c669a3accc967e9604919418b27a697079837a63fda2499f6d33"
+  }
 }

@@ -364,6 +364,8 @@ Use **Try all 5 robots → Send 5 orders → Expand map** on the staged or hoste
 
 Before sending, tap a proposed order or press Enter or Space on its row. The two matching pins, path and planned distance come from that route. Select it again or choose **Show all** to restore the group. The highlight leaves the batch intact. **Cancel draft** discards it. For a single delivery use the ordinary form.
 
+For a keyboard check, hold Enter on either preset. Focus should start on the first route with no orders sent. Tab once and press Space to trace Forklift 02. Escape should return to the preset. The desktop Chrome opening test also starts a separate process with WebGL disabled. It navigates from the top of the page through the 2D plan, cancels, reopens the draft and explicitly sends all five orders. See `keyboardPlan` in its report.
+
 The [opening map](../operator_ui/static/fleet_opening_plan.js) draws a temporary floor from the existing survey, rack bounding boxes and map projection. It shares the interactive pins with the 3D floor. A gesture, scenery readiness or a 1.5 s timer requests the normal WebGL draw. A busy main thread can delay that draw. The preview starts no new physics or QNX service.
 
 The launcher loads the signed composer on demand. The presets in `operator_ui/static/fleet_dispatch_composer.js` send task and receiver pairs through the ordinary batch planner. It finds the closest eligible assignments, checks receiver availability and validates the entire group again on confirmation. No API key or external inference is involved. Keep the browser scheduler, the native route corpus and the separate Shift F outage study distinct.

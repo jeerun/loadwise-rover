@@ -20,13 +20,13 @@ The [QNX 8.0 wire journal](../../endurance-v2/square-dispatch/wire.json.gz) cont
 
 ## Loading and input checks
 
-The [browser test](../../../operator_ui/check_floor_opening.mjs) served manifest `c2dbf0ad649efc5c43ac2df243b04cdd9a7061f220cad4fd95f5126386037eda` on loopback. We deliberately delayed `factory-environment.min.js` until after the operator had opened the draft and the temporary map had cleared. The five numbered paths had to appear before that file was released. A second visit switched to 2D before the first WebGL draw. [Reproduction commands](../../../docs/TEAM_ONBOARDING.md#check-a-whole-shift).
+The [browser test](../../../operator_ui/check_floor_opening.mjs) served manifest `a2975b860f16fc2fea4c5d0c9e4de7fc91ef700edf8b02ed5276dfa48b4bb99e` on loopback. We deliberately delayed `factory-environment.min.js` until after the operator had opened the draft and the temporary map had cleared. The five numbered paths had to appear before that file was released. A second visit switched to 2D before the first WebGL draw. [Reproduction commands](../../../docs/TEAM_ONBOARDING.md#check-a-whole-shift).
 
 | Windows browser and CSS viewport | Survey and preset visible | All five paths present | Input |
 |---|---:|---:|---|
-| [Chrome 1440 × 900](chrome-1440.json) | 2,232 ms | 2,548 ms | Enter and Space |
-| [Chrome 320 × 690](chrome-320.json) | 2,408 ms | 2,616 ms | Emulated touch, reduced motion |
-| [WebKit 390 × 844](webkit-390.json) | 1,814 ms | 2,026 ms | Emulated touch |
+| [Chrome 1440 × 900](chrome-1440.json) | 3,075 ms | 3,386 ms | Enter and Space |
+| [Chrome 320 × 690](chrome-320.json) | 2,142 ms | 2,347 ms | Emulated touch, reduced motion |
+| [WebKit 390 × 844](webkit-390.json) | 1,823 ms | 2,056 ms | Emulated touch |
 
 Each row is one deliberately delayed visit, measured from navigation using the test runner's clock. Times include browser scheduling. These visits do not predict network, phone or native QNX timing. The checks cover all five distances, the origin and destination markers, the preview monitor, cancellation, reselecting a row, explicit group confirmation and restoring the 3D view. No network writes were observed.
 
@@ -42,13 +42,19 @@ The [camera start test](../../../operator_ui/check_camera_start.mjs) opened a fr
 
 | Operator action | Previous elapsed | Current elapsed | Previous longest gap | Current longest gap |
 |---|---:|---:|---:|---:|
-| Desktop · send the group to first ready tile for Forklift 02 | 6,550 | 4,754 | 2,551.1 | 638 |
-| Desktop · open that tile to full front view | 685 | 694 | 421.1 | 508.9 |
-| Emulated touch · tap Front camera to full front view | 1,879 | 1,105 | 1,672.7 | 471.3 |
+| Desktop · send the group to first ready tile for Forklift 02 | 6,340 | 4,693 | 2,331.5 | 561.3 |
+| Desktop · open that tile to full front view | 672 | 679 | 353.2 | 510.8 |
+| Emulated touch · tap Front camera to full front view | 1,853 | 1,080 | 1,652.6 | 453.1 |
 
-Each interval ends at the animation callback that observes the requested vehicle's ready sample. The first row includes the wait for Forklift 02 to move. The gap is the longest interval between animation callbacks within that action, including the initial wait. The desktop switch to full view took 9 ms longer by this measure, and its median longest gap grew by 87.8 ms. Individual desktop visits overlapped. The test does not measure display latency, general frame rate, physical phones, or the QNX scheduling clock.
+Each interval ends at the animation callback that observes the requested vehicle's ready sample. The first row includes the wait for Forklift 02 to move. The gap is the longest interval between animation callbacks within that action, including the initial wait. The desktop switch to full view took 7 ms longer by this measure, and its median longest gap grew by 157.6 ms. Individual desktop visits overlapped. The test does not measure display latency, general frame rate, physical phones, or the QNX scheduling clock.
 
 The two builds are identified by their full manifest and presentation hashes in the log. The previous release is [7d8234d28d53](../../endurance-review/factory-square/online/releases/pages-2026-12-15-stop-comparison/pages-verification.json). The staged revision also changes the opening plan and dispatch controls. The comparison measures their combined effect.
+
+## Keyboard review and the 2D plan
+
+Press **Enter** on **Try all 5 robots**. Focus moves to the first proposed route. Press **Tab** and **Space** to follow Forklift 02. **Esc** cancels the draft and returns to the preset. To run the group, use **Tab** to reach **Send all 5 orders**, then press **Enter**.
+
+On [the first draft of this release](https://github.com/jeerun/loadwise-rover/tree/aae01cef230cc222858fc13ce06ba4213bfd3261), holding Enter could send all five orders because focus jumped to the confirmation button. The desktop [browser check](chrome-1440.json) now holds Enter on both presets, checks that zero orders started, follows #65 and cancels. In a separate Chrome process with WebGL disabled, the test used only the keyboard from the top of the page. It followed the same route on the [2D plan](plan-keyboard.jpg), cancelled and started a fresh five-order shift with an explicit confirmation. This checks the plan on this desktop with WebGL disabled. The separate camera checks run with WebGL available.
 
 ## Inspect Forklift 02 on a narrow screen
 
@@ -66,4 +72,4 @@ The [fleet camera check](../../../operator_ui/check_fleet_cameras.mjs) sent two 
 
 One trial on the earlier draft `e950d79a2fe3` opened the results dialog instead of the order 2 exchange. A check of the first **Latest orders** update found a visible placeholder, a hidden recap and no visible order buttons. The recap had read the previous update's state. Its two buttons appeared one refresh late and moved the QNX controls.
 
-On `c2dbf0ad649e` that first update showed orders 1 and 2, with the placeholder hidden. The operator could immediately inspect both exchanges in the command history, newest first. The standalone archive retains its original empty state and its separate checks. [Reproduce the check](../../../docs/TEAM_ONBOARDING.md#check-a-five-vehicle-shift).
+On `a2975b860f16` that first update showed orders 1 and 2, with the placeholder hidden. The operator could immediately inspect both exchanges in the command history, newest first. The standalone archive retains its original empty state and its separate checks. [Reproduce the check](../../../docs/TEAM_ONBOARDING.md#check-a-five-vehicle-shift).

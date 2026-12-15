@@ -49,6 +49,58 @@ const browser=await runner.launch(engine==="chromium"?{executablePath:process.en
 report.version=browser.version();
 if(!url)await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
 const root=url||"http://127.0.0.1:"+server.address().port+"/";
+function observe(p){
+  p.on("pageerror",e=>report.errors.push(e.message));
+  p.on("request",r=>{if(r.method()!=="GET")report.writes.push(r.method())});
+  p.on("response",r=>{
+    const path=new URL(r.url()).pathname;
+    if(r.status()>=400 && !(r.status()===404 && path==="/api/square/status"))
+      report.errors.push(r.status()+" "+path);
+  });
+}
+async function checkKeyboardPlan(){
+  // A fresh browser with no WebGL. Use normal Tab traversal from the top
+  // of the page, including the very first, lazily loaded draft.
+  const cpu=await runner.launch({executablePath:process.env.CHROME_PATH,args:["--disable-webgl"]});
+  try{
+    const p=await cpu.newPage({viewport:{width,height},reducedMotion:"reduce"});
+    observe(p);
+    await p.goto(root,{waitUntil:"domcontentloaded"});
+    await p.locator("#dispatchShift").waitFor();
+    await p.locator("#diagram").waitFor();
+    assert.equal(await p.evaluate(()=>!!document.createElement("canvas").getContext("webgl2")),false);
+    assert.equal(await p.locator("#world").isVisible(),false);
+    const tabTo=async (id,limit)=>{
+      for(let n=1;n<=limit;n++){
+        await p.keyboard.press("Tab");
+        if(await p.evaluate(()=>document.activeElement.id)===id)return n;
+      }
+      assert.fail("Cannot reach "+id+" using Tab");
+    };
+    const presetTabs=await tabTo("dispatchShift",24);
+    await p.keyboard.press("Enter");
+    const first=p.locator("#dispatchLegs li:first-child button:focus");
+    await first.waitFor();
+    await p.keyboard.press("Tab");
+    await p.keyboard.press("Space");
+    const trace=await p.locator("path.draftTrace").getAttribute("data-route-seq");
+    assert.equal(trace,"65");
+    const image=await p.screenshot({type:"jpeg",quality:90});
+    await writeFile(join(out,"plan-keyboard.jpg"),image);
+    await p.keyboard.press("Escape");
+    assert.equal(await p.evaluate(()=>document.activeElement.id),"dispatchShift");
+    await p.keyboard.press("Enter");
+    await first.waitFor();
+    const sendTabs=await tabTo("dispatchConfirm",8);
+    assert.equal(await p.evaluate(()=>squareFleetInspection().history.length),0);
+    await p.keyboard.press("Enter");
+    await p.waitForFunction(()=>squareFleetInspection().history.length===5);
+    const orders=await p.evaluate(()=>squareFleetInspection().history.map(o=>o.seq));
+    assert.deepEqual(orders,[99,65,43,11,147]);
+    assert.equal(await p.evaluate(()=>squareInspection().mode),"plan");
+    report.keyboardPlan={webgl:false,presetTabs,trace,sendTabs,orders,image:sha(image)};
+  }finally{await cpu.close()}
+}
 try{
   if(url){
     const reply=await fetch(url+"manifest.json",{redirect:"error"});
@@ -62,13 +114,7 @@ try{
     const visit={action};
     report.visits.push(visit);
     const p=await browser.newPage({viewport:{width,height},hasTouch:touch,isMobile:touch,reducedMotion});
-    p.on("pageerror",e=>report.errors.push(e.message));
-    p.on("request",r=>{if(r.method()!=="GET")report.writes.push(r.method())});
-    p.on("response",r=>{
-      const path=new URL(r.url()).pathname;
-      if(r.status()>=400 && !(r.status()===404 && path==="/api/square/status"))
-        report.errors.push(r.status()+" "+path);
-    });
+    observe(p);
     const press=selector=>touch?p.locator(selector).first().tap():p.locator(selector).first().click();
     const start=performance.now();
     const ms=()=>Math.round(performance.now()-start);
@@ -217,6 +263,33 @@ try{
       assert.ok(await p.locator("#world").isVisible());
       await shot(draft?"cancelled":"restored");
       if(draft){
+        // Chrome can repeat Enter against the control that just received focus.
+        // A held preset key must not approve its own orders or toggle a route.
+        if(!touch){
+          visit.keyboard=[];
+          for(const [id,count] of [["dispatchShift",5],["dispatchPair",2]]){
+            const opener=p.locator("#"+id);
+            await opener.focus();
+            await p.keyboard.down("Enter");
+            try {
+              await p.locator("#dispatchLegs li").nth(count-1).waitFor();
+              await p.keyboard.down("Enter");
+            } finally { await p.keyboard.up("Enter"); }
+            const pending=await p.evaluate(()=>squareFleetInspection().history.length);
+            assert.equal(pending,0,"Holding Enter on "+id+" must only open a draft");
+            assert.equal(await p.locator("#dispatchLegs button").count(),count);
+            assert.ok(await p.locator("#dispatchLegs li:first-child button:focus").count());
+            assert.equal(await p.locator(".draftTrace").count(),0);
+            await p.keyboard.press("Tab");
+            await p.keyboard.press("Space");
+            assert.equal(await p.locator("path.draftTrace").getAttribute("data-route-seq"),"65");
+            await p.keyboard.press("Escape");
+            assert.equal(await p.evaluate(()=>document.activeElement.id),id);
+            assert.equal(await p.locator("[data-draft-route],.draftMatch,[data-planned]").count(),0);
+            assert.equal(await p.evaluate(()=>squareFleetInspection().history.length),0);
+            visit.keyboard.push({preset:id,count,ordersWhileHeld:pending,trace:65,returned:true});
+          }
+        }
         await press("#dispatchShift");
         await press("#dispatchLegs li:nth-child(2) button");
         assert.equal(await p.locator("#dispatchConfirm").innerText(),"Send all 5 orders");
@@ -240,6 +313,7 @@ try{
       release();await p.close();
     }
   }
+  if(engine==="chromium" && !touch)await checkKeyboardPlan();
   assert.deepEqual(report.errors,[]);assert.deepEqual(report.writes,[]);
   await writeFile(join(out,"browser.json"),JSON.stringify(report,null,2)+"\n");
   console.log("PASS",engine,size,report.manifest,url||"delayed scenery","5 routes vs journal, cancel, send all, 2D retained, 3D restored");
