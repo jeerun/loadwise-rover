@@ -31,7 +31,7 @@ To update signed inputs, run `python -m operator_ui.paired_optics_build FLAG --b
 
 ## Verify the Operator Floor cut
 
-Use the authorized team's local `LoadWise-Entry-eb191661/OPEN-FIRST.html`. Run `python verify.py` from that folder. The matching [53 English cues](../results/web-sweep/stop-comparison/LoadWise-Rover-4K.srt) end at 02:57.466. The film uses 3840 × 2160, 25 fps, 4,451 frames and stereo English audio. The closing QR goes to [the map](https://loadwiserover.com/). Check playback with captions signed out after the team publishes the video.
+Open `LoadWise-Submission-7d8234d2/OPEN-FIRST.html` in the extracted team package. Run `python verify.py` from that folder with Python 3.10 or later. The two silent 21.08 s previews show the browser comparison in landscape and portrait. Open `Timing.html` to explore all 201 inputs offline or use `Stop-distances.csv`. The full film is the unchanged Operator Floor cut from `LoadWise-Entry-eb191661`. The matching [53 English cues](../results/web-sweep/stop-comparison/LoadWise-Rover-4K.srt) end at 02:57.466. The film uses 3840 × 2160, 25 fps, 4,451 frames and stereo English audio. The closing QR goes to [the map](https://loadwiserover.com/). Check playback with captions signed out after the team publishes the video.
 
 | File in YouTube/ | SHA-256 |
 | --- | --- |

@@ -1,5 +1,7 @@
 # Engineering status
 
+**Packing D on both sites** · The [Pages release](../results/endurance-review/factory-square/online/releases/pages-2026-12-15-stop-comparison/pages-verification.json) at `cb8e564bc665` and [loadwiserover.com](../results/web-sweep/stop-comparison/domain.json) served the same 410 entries and manifest `7d8234d28d53`. [Chrome and WebKit on the public domain](../results/web-sweep/stop-comparison/#public-checks) followed all 120 opening steps and both cameras. The five hosted Pages checks include moving the bottom-left carton and the top-right carton through their rack positions. Phone layouts were tested with emulated touch on Windows.
+
 **Packing D brake comparison** · [Two independent browser schedules](../results/web-sweep/stop-comparison/) use recorded QNX approvals #99 and #65. We checked all 201 brake times at 25 Hz. At the end of the observation window, 02 was waiting in 88 cases. In 70 it had braked and resumed. In 43 it continued without an operator-induced brake. These counts describe the slider inputs. No physical or guest timing claims follow from them.
 
 The staged manifest `7d8234d28d53` passed 410 file checks, both galleries, three first visits, the six-step tour and the desktop and touch-emulated five-job checks. The [4K team edit](TEAM_ONBOARDING.md#verify-the-operator-floor-cut) retains the earlier film source. The archived operator HTML, square survey, native journal and vehicle limits are unchanged.
