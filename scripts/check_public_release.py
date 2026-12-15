@@ -81,7 +81,8 @@ RECORDED = ("archive-20261127", "pages-2026-12-07", "pages-2026-12-11", "pages-2
             "pages-2026-12-14-wheel-reactions",
             "pages-2026-12-14-phone-map", "pages-2026-12-14-relay-studio",
             "pages-2026-12-14-aisle-planning", "pages-2026-12-14-shift-review",
-            "pages-2026-12-15-operator-floor")
+            "pages-2026-12-15-operator-floor",
+            "pages-2026-12-15-stop-comparison")
 # The first of them was published in November, before a release kept its Pages verification and its receipts in a
 # folder of its own. It has a publication record instead, and an inventory of its archived copies: every copy with
 # the digest of its original (check_redacted_origin). That archive does not change, so the inventory is named here
