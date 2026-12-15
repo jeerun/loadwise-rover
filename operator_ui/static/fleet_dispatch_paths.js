@@ -22,7 +22,9 @@ window.loadWiseDraftPaths = function (layer) {
       line.setAttribute("stroke-width", "2.2");
       line.setAttribute("data-draft-route", vehicle);
       line.setAttribute("data-route-seq", seq);
-      svg.append(casing, line);
+      const pair = svgElement("g");
+      pair.append(casing, line);
+      svg.append(pair);
       return {casing, line, xy};
     });
     previous = null;
@@ -51,6 +53,9 @@ window.loadWiseDraftPaths = function (layer) {
       casing.setAttribute("d", d);
       line.setAttribute("d", d);
     }
+    // Measure together after the writes, only when the projection changes.
+    // Two 44 px targets and their selection outlines need roughly 100 px.
+    for (const {line} of traces) line.classList.toggle("short",line.getTotalLength()<100);
   }
   return {set, draw};
 };

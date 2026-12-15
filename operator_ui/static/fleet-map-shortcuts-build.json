@@ -1,0 +1,21 @@
+{
+  "schema": "loadwise-map-shortcuts-build/1",
+  "compiler": "esbuild 0.25.12",
+  "flags": [
+    "--minify",
+    "--target=es2020",
+    "--charset=utf8",
+    "--legal-comments=none",
+    "--loader=css",
+    "--supported:nesting=true"
+  ],
+  "sources": {
+    "operator_ui/static/fleet_map_shortcuts.css": "4d2393965febc0dcdb20836dbc487eba8411580525c8920ce143e2ffd930f864"
+  },
+  "output": {
+    "path": "operator_ui/static/fleet-map-shortcuts.min.css",
+    "public_path": "inline:forklift-drive-edition",
+    "bytes": 6454,
+    "sha256": "551edb3e1d3d8d7f77d2be304134ce1b04da8bbb3c293af989ef8432421e70f0"
+  }
+}

@@ -80,8 +80,7 @@
     }
     &:has(#deliveryFindBox[data-tour-target]) #tourSpotlight span { right: -5px; top: -10px; }
     @media (max-width:360px) {
-      & #dispatchComposer form[hidden] ~ #dispatchLegs li div { display: block; }
-      & #dispatchLegs :is(strong, small) { line-height: 1.23; }
+      & #dispatchComposer form[hidden] ~ #dispatchLegs button > span:last-child { display: block; }
     }
     & #deliveryDesk { scroll-margin: 12px; }
     & #deliveryDesk:focus-visible { outline: 2px solid #91e8d4; }
@@ -144,4 +143,17 @@
  .deliveryEdition>header .brand strong{font-size:14px}
  .deliveryEdition>header nav{gap:8px}
  .deliveryEdition>header #aislePlanner,.deliveryEdition>header #fleetPickupProof{font-size:11px}
+}
+/* Give the ETA plot and reply header room without covering the road. */
+@media(max-width:640px) and (orientation:portrait){
+ #map #fleetCameras .cameraViewBody:has(#motionMonitor[open]){
+  grid-template-rows:minmax(0,1fr) clamp(27%,216px,46%);
+ }
+ #fleetCameraMonitor #motionSource{min-height:44px;padding-inline:2px}
+ #fleetCameraMonitor #motionMonitor .motionSourceBar{flex-wrap:nowrap}
+ #fleetCameraMonitor #motionMonitor .motionPlot{height:clamp(32px,20dvh - 80px,48px)}
+ #fleetCameras .cameraViewHead>button{min-height:44px}
+}
+@media(max-width:371px){
+ #fleetCameraMonitor #shiftResults svg{display:none}
 }

@@ -4,7 +4,23 @@
 // samples the current simulation, even if the user switched trucks.
 const prepareFleetLens = (() => {
   const states = new WeakMap();
-  return ({world}, renderer, lens, canvas) => {
+  // Glass triggers a second set of shaders. Three draws the opaque factory
+  // into a linear buffer first. Match that pass on a tiny target without
+  // rendering or changing the map, then restore the lens before we yield.
+  function prepareGlass(T, renderer, world, lens) {
+    const prior = renderer.getRenderTarget(), tone = renderer.toneMapping;
+    const buffer = new T.WebGLRenderTarget(1, 1);
+    try {
+      renderer.setRenderTarget(buffer);
+      renderer.toneMapping = T.NoToneMapping;
+      return renderer.compileAsync(world, lens);
+    } finally {
+      renderer.toneMapping = tone;
+      renderer.setRenderTarget(prior);
+      buffer.dispose();
+    }
+  }
+  return ({world, T}, renderer, lens, canvas) => {
     if (!canvas.closest("#fleetCameras") || !renderer.compileAsync) return false;
     let state = states.get(renderer);
     if (!state) {
@@ -17,18 +33,29 @@ const prepareFleetLens = (() => {
       }, {once:true});
     }
     if (!state.busy && !state.layers.has(lens.layers.mask)) {
-      state.layers.add(lens.layers.mask);
-      const done = () => {
+      // Keep the pass on its own refresh. A switch while it runs must
+      // compile the current lighting and use the current rig on completion.
+      const mask = lens.layers.mask;
+      // Layer 0 is the preview / touch pass. The expanded workbay lights
+      // have a different mask and only need the existing screen warm-up.
+      const linear = !state.glass && mask === 1 && !!T?.WebGLRenderTarget;
+      if (linear) state.glass = true;
+      else state.layers.add(mask);
+      const done = (failed = false) => {
         if (state.busy !== done || states.get(renderer) !== state) return;
+        if (failed) state.layers.add(mask);
         state.busy = false;
         clearTimeout(state.timer);
         document.dispatchEvent(new Event("loadwise:lens-ready"));
       };
       // Fall back to the ordinary draw if a driver fails to report completion.
       state.busy = done;
-      state.timer = setTimeout(done, 5000);
-      try { renderer.compileAsync(world, lens).then(done,done); }
-      catch { done(); }
+      const fallback = () => done(true);
+      state.timer = setTimeout(fallback, 5000);
+      try {
+        const job = linear ? prepareGlass(T, renderer, world, lens) : renderer.compileAsync(world, lens);
+        job.then(() => done(), fallback);
+      } catch { fallback(); }
     }
     if (!state.busy) return false;
     delete canvas.dataset.cameraSample;

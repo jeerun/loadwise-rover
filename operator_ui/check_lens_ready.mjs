@@ -57,6 +57,63 @@ async function driverPaths() {
   assert.equal(draw(),false);
   assert.equal(wakes,4);
   assert.equal(timers.size,0);
+
+  // The linear glass pass must restore its target and exposure before it
+  // yields, including a driver exception, a lost context or a switch.
+  const previousTarget={}, queued=[], passes=[];
+  let disposed=0;
+  const T={NoToneMapping:0,WebGLRenderTarget:class {
+    constructor(w,h){assert.deepEqual([w,h],[1,1]);}
+    dispose(){disposed++;}
+  }};
+  const gpu={
+    domElement:new EventTarget(),extensions:renderer.extensions,toneMapping:4,target:previousTarget,
+    getRenderTarget(){return this.target;},
+    setRenderTarget(t){this.target=t;},
+    compileAsync(world,camera){
+      assert.equal(world,scene.world);
+      passes.push([this.target===previousTarget,this.toneMapping,camera.layers.mask]);
+      return new Promise((resolve,reject)=>queued.push({resolve,reject}));
+    }
+  };
+  const prepareView=()=>{
+    const pending=start({world:scene.world,T},gpu,lens,canvas);
+    assert.equal(gpu.target,previousTarget);
+    assert.equal(gpu.toneMapping,4);
+    return pending;
+  };
+  lens.layers.mask=1;
+  assert.equal(prepareView(),true);
+  assert.equal(disposed,1);
+  assert.equal(prepareView(),true);
+  lens.layers.mask=1|(1<<28);
+  assert.equal(prepareView(),true);
+  assert.deepEqual(passes,[[false,0,1]]);
+  queued[0].resolve();await Promise.resolve();
+  assert.equal(prepareView(),true);
+  assert.deepEqual(passes[1],[true,4,lens.layers.mask]);
+  queued[1].resolve();await Promise.resolve();
+  assert.equal(prepareView(),false);
+  lens.layers.mask=1;
+  assert.equal(prepareView(),true);
+  assert.deepEqual(passes[2],[true,4,1]);
+  queued[2].resolve();await Promise.resolve();
+  assert.equal(prepareView(),false);
+  assert.equal(disposed,1);
+  gpu.domElement.dispatchEvent(new Event("webglcontextlost"));
+  assert.equal(prepareView(),true);
+  assert.equal(disposed,2);
+  timers.get(seq)();
+  assert.equal(prepareView(),false,"Timed out glass pass must allow normal rendering");
+  const wakeCount=wakes;
+  queued[3].resolve();await Promise.resolve();
+  assert.equal(wakes,wakeCount);
+  gpu.domElement.dispatchEvent(new Event("webglcontextlost"));
+  gpu.compileAsync=()=>{throw Error("driver failed");};
+  assert.equal(prepareView(),false);
+  assert.equal(disposed,3);
+  assert.equal(timers.size,0);
+
   const api={},ctx={window:api,navigator:{hardwareConcurrency:8},devicePixelRatio:1,matchMedia:()=>({matches:true})};
   runInNewContext(source.slice(source.indexOf("window.renderFleetView =")),ctx);
   const rect={width:1066,height:689},screen={dataset:{cameraStatus:"ready"}};

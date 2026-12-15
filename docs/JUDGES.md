@@ -1,6 +1,8 @@
 # Judge’s guide · Robotics & Medical
 
-**[Try the factory map](https://loadwiserover.com/)**. Choose **Try all 5 robots**. Match each number to its route, then choose **Send 5 orders**. To send just one on a phone, choose **Cancel draft** and **One delivery**. **Rack to carrier** follows a single carton from the shelf to the next vehicle.
+**[Try the factory map](https://loadwiserover.com/)**. Choose **Try all 5 robots**, then **Forklift 02**. Follow route 2 from Storage A to Packing D. QNX reply #65 records a planned distance of 17.54 m. **Show all** restores the five routes. **Send 5 orders** starts the shift. Sending with one route highlighted still sends the full draft.
+
+For just one delivery on a phone, choose **Cancel draft** and **One delivery**. **Rack to carrier** follows a single carton from the shelf to the next vehicle.
 
 LoadWise puts five vehicles, the rack, the conveyor, the freight line and the shipping door on one map. The five-robot shift uses route decisions recorded on QNX 8.0. The browser schedules jobs and animates movement. The separate rack-to-carrier relay runs entirely in the browser. Physical results come from the named Gazebo/DART or host-model trials. [Open the control room offline](../submission/Fleet-Orders.html) · [Open the QNX proof](../submission/QNX-Coverage.html) · [Replay the registered QNX shift](../submission/Factory-Control.html#incident)
 

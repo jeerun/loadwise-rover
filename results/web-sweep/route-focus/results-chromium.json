@@ -1,0 +1,123 @@
+{
+  "origin": "http://127.0.0.1:52813/",
+  "engine": "chromium",
+  "width": 1440,
+  "height": 900,
+  "touch": false,
+  "clock": "fixed browser simulation",
+  "errors": [],
+  "writes": [],
+  "resources": [
+    "fleet-results.css",
+    "fleet-results.js"
+  ],
+  "views": {
+    "dispatch": "1074ccbc86561b4642d778d2e6196aca7da72546ec8d657a07f2da17fb16fd70",
+    "stop": "81827240db7d291fd5b89094792180cdd490f99de7a96ea061d458ff5ea7c93f",
+    "partial": "722c8eb92c61a7624cc30bf9cfc8fe7246793716a71b45c5a2c18a7cfac8eb52",
+    "complete-map": "9b406ec11840a7b01ae919625976693850a858e18b49255bc473403280386a98",
+    "results": "feee5f738ea752968765c3f0e2a3de09e31bca111b729cdbc9233efe452bda28",
+    "visit": "de257c54b933147f01ad8aea9d4925835c846d7962cc1349412e4486d7c9d0f0"
+  },
+  "version": "158.0.8127.108",
+  "manifest": "c2dbf0ad649efc5c43ac2df243b04cdd9a7061f220cad4fd95f5126386037eda",
+  "orders": [
+    [
+      "forklift",
+      "shipping",
+      99,
+      "ADMIT",
+      "RECORDED_QNX",
+      "square-dispatch-4f26b7cb870805aa"
+    ],
+    [
+      "forklift-2",
+      "packing",
+      65,
+      "ADMIT",
+      "RECORDED_QNX",
+      "square-dispatch-4f26b7cb870805aa"
+    ],
+    [
+      "carrier",
+      "conveyor",
+      43,
+      "ADMIT",
+      "RECORDED_QNX",
+      "square-dispatch-4f26b7cb870805aa"
+    ],
+    [
+      "carrier-2",
+      "storage",
+      11,
+      "ADMIT",
+      "RECORDED_QNX",
+      "square-dispatch-4f26b7cb870805aa"
+    ],
+    [
+      "scout",
+      "dispatch",
+      147,
+      "ADMIT",
+      "RECORDED_QNX",
+      "square-dispatch-4f26b7cb870805aa"
+    ]
+  ],
+  "commands": [
+    {
+      "order": 1,
+      "seq": 99,
+      "request": "6bb2f2d61dc960a0ba539b7bfc43b51c816ce32d828b508b14c4f14d61280093",
+      "reply": "d426b1f3dda31f4b1c817d481036dbe8cd0a8a8937d1c5fb5ac4e2005e67517f"
+    },
+    {
+      "order": 2,
+      "seq": 65,
+      "request": "0731bfe3649b6ce0b9a09316b0b39cc38f9ec2df1546f4a7d55d47d852550b74",
+      "reply": "74deabdb047c1b8b43488c2ac8ee1a956dae0d320f798faf3398126b5166e257"
+    },
+    {
+      "order": 3,
+      "seq": 43,
+      "request": "adc437f8121c0278389bdd5609c7463fcf22527a302f7ad6c6ea145ec3fe6f70",
+      "reply": "df0b4a644e04353915530e724c827a34f6dbd0efca16cac36f3493bd64285bf6"
+    },
+    {
+      "order": 4,
+      "seq": 11,
+      "request": "12d982ff937d554693645e70ca0c958e0d39f21353b273cf8b8d4717782d6b47",
+      "reply": "c3b14b867c18f198e87c76d6ef7ab89289477e258f9d7588e0e3780134efad3e"
+    },
+    {
+      "order": 5,
+      "seq": 147,
+      "request": "8b0e2839c0a979e1e757f1c00b63530a4f0ceb64870fc3333b2ec8557c0c5848",
+      "reply": "96cb66ecd351a5774e696609ba6a5e0c8392f7f2f92f06aa3f64b094f22865bf"
+    }
+  ],
+  "log": "5b1b8c89852df825708e0e564917ae1e678b3724a6f0ce0509e7b6aeba833661",
+  "delayed": {
+    "start": 3.0000000000000013,
+    "end": 4.999999999999998,
+    "clock": "Browser clock  3.0 s – 5.0 s",
+    "elapsed": "2.0 s"
+  },
+  "retries": [
+    {
+      "ext": "css",
+      "attempts": 2,
+      "orders": 5
+    },
+    {
+      "ext": "js",
+      "attempts": 2,
+      "orders": 5
+    }
+  ],
+  "totals": [
+    "4 / 4",
+    "126 kg",
+    "1 / 1",
+    "61.7 s"
+  ]
+}

@@ -73,6 +73,9 @@ BUNDLES = {
                             for part in ("language", "api", "paths", "batch", "composer")),
                       "operator_ui/static/fleet-dispatch.min.js", "submission/fleet-dispatch.js",
                       ROOT / "operator_ui/static/fleet-dispatch-build.json", "loadwise-fleet-dispatch/1"),
+    "dispatch-style": (("operator_ui/static/fleet_dispatch_composer.css",),
+                       "operator_ui/static/fleet-dispatch.min.css", "submission/fleet-dispatch.css",
+                       ROOT / "operator_ui/static/fleet-dispatch-style-build.json", "loadwise-fleet-dispatch-style/1"),
     "header-ident": (("operator_ui/static/fleet_header_ident.js",),
                      "operator_ui/static/fleet-header-ident.min.js", "inline:forklift-drive-edition",
                      ROOT / "operator_ui/static/fleet-header-ident-build.json", "loadwise-header-ident/1"),
@@ -93,6 +96,12 @@ BUNDLES = {
     "relay-finish": (("operator_ui/static/rack_carrier_finish.js",),
                      "operator_ui/static/relay-finish.min.js", "inline:relay-rollers",
                      ROOT / "operator_ui/static/relay-finish-build.json", "loadwise-relay-finish-build/1"),
+    "opening-plan": (("operator_ui/static/fleet_opening_plan.js",),
+                     "operator_ui/static/fleet-opening-plan.min.js", "inline:open-fleet",
+                     ROOT / "operator_ui/static/fleet-opening-plan-build.json", "loadwise-opening-plan-build/1"),
+    "shortcut-style": (("operator_ui/static/fleet_map_shortcuts.css",),
+                       "operator_ui/static/fleet-map-shortcuts.min.css", "inline:forklift-drive-edition",
+                       ROOT / "operator_ui/static/fleet-map-shortcuts-build.json", "loadwise-map-shortcuts-build/1"),
     "fleet-lenses": (("operator_ui/static/fleet_focus_lens.js", "operator_ui/static/fleet_tracking_switch.js",
                      "operator_ui/static/fleet_dispatch_finish.js"),
                     "operator_ui/static/fleet-lenses.min.js", "inline:forklift-drive-edition",
@@ -136,7 +145,7 @@ def compiler_flags(bundle):
     if bundle == "aisle-desk":
         # The test harness also executes the preceding route functions in isolation.
         return [*FLAGS, "--format=iife"]
-    if bundle in ("operator-style", "stop-style"):
+    if bundle in ("operator-style", "stop-style", "dispatch-style", "shortcut-style"):
         # Keep the shared map selectors nested for the modern browser desk.
         return [*FLAGS, "--loader=css", "--supported:nesting=true"]
     return [*FLAGS, "--loader=css"] if BUNDLES[bundle][1].endswith(".css") else FLAGS
@@ -174,7 +183,7 @@ if __name__ == "__main__":
     group.add_argument("--factory-equipment", dest="bundle", action="store_const", const="factory-equipment")
     for name in ("stop-entry", "stop-study", "stop-style", "aisle-plan", "aisle-desk", "header-ident", "map-style", "operator-style", "fleet-dispatch", "dock-surfaces", "reach-lens",
                  "workspace", "workspace-style", "pickup-scene", "shift-board", "board-style",
-                 "fleet-launcher", "shift-results", "shift-style"):
+                   "fleet-launcher", "opening-plan", "shortcut-style", "dispatch-style", "shift-results", "shift-style"):
         group.add_argument("--" + name, dest="bundle", action="store_const", const=name)
     group.add_argument("--operator-brake", dest="bundle", action="store_const", const="operator-brake")
     group.add_argument("--drive", dest="bundle", action="store_const", const="drive")

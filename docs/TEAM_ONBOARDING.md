@@ -362,9 +362,34 @@ python "$proof/capture/cut.py"
 
 Use **Try all 5 robots → Send 5 orders → Expand map** on the staged or hosted map. **Try two forklifts** selects just the first pair. The unmodified offline archive predates the shortcuts.
 
+Before sending, tap a proposed order or press Enter or Space on its row. The two matching pins, path and planned distance come from that route. Select it again or choose **Show all** to restore the group. The highlight leaves the batch intact. **Cancel draft** discards it. For a single delivery use the ordinary form.
+
+The [opening map](../operator_ui/static/fleet_opening_plan.js) draws a temporary floor from the existing survey, rack bounding boxes and map projection. It shares the interactive pins with the 3D floor. A gesture, scenery readiness or a 1.5 s timer requests the normal WebGL draw. A busy main thread can delay that draw. The preview starts no new physics or QNX service.
+
 The launcher loads the signed composer on demand. The presets in `operator_ui/static/fleet_dispatch_composer.js` send task and receiver pairs through the ordinary batch planner. It finds the closest eligible assignments, checks receiver availability and validates the entire group again on confirmation. No API key or external inference is involved. Keep the browser scheduler, the native route corpus and the separate Shift F outage study distinct.
 
-Run `node operator_ui/check_fleet_batch.mjs PYTHON` to exercise admission and rollback. After staging below, run `node operator_ui/check_dispatch_composer.mjs PYTHON CHROME build/loadwise-map/site build/loadwise-map/dispatch`. The browser check compares each mapped route to the registered record, cancels the draft, sends five jobs, and checks the monitor. Rebuild changed composer JavaScript with `python -m operator_ui.paired_optics_build --fleet-dispatch --build PATH_TO_ESBUILD_0_25_12`.
+Use esbuild 0.25.12 to rebuild each changed bundle. The opening survey is embedded in the launcher. The camera code prepares the linear glass pass and the display pass separately on the basic light layer. When the operator loader changes, register the shared presentation once and review its diff. Use an empty output directory and the browser setup for the [camera checks](#check-the-five-front-cameras).
+
+```text
+python -m operator_ui.paired_optics_build --fleet-dispatch --build ESBUILD
+python -m operator_ui.paired_optics_build --dispatch-style --build ESBUILD
+python -m operator_ui.paired_optics_build --workspace --build ESBUILD
+python -m operator_ui.paired_optics_build --opening-plan --build ESBUILD
+python -m operator_ui.paired_optics_build --shortcut-style --build ESBUILD
+python -m operator_ui.paired_optics_build --fleet-lenses --build ESBUILD
+python -m scripts.stage_judge_site --register-shared-pages --out build/loadwise-map/site
+node operator_ui/check_fleet_batch.mjs PYTHON
+node operator_ui/check_dispatch_composer.mjs PYTHON CHROME build/loadwise-map/site build/loadwise-map/dispatch
+node operator_ui/check_floor_opening.mjs chromium build/loadwise-map/site build/map-desktop 1440x900
+node operator_ui/check_floor_opening.mjs chromium build/loadwise-map/site build/map-narrow 320x690
+node operator_ui/check_floor_opening.mjs webkit build/loadwise-map/site build/map-touch 390x844
+```
+
+The last three checks hold the optional scenery file on loopback during first interaction. They verify the route numbers against the wire journal, cancellation, explicit confirmation while tracing one route, the 2D plan and the return to 3D. Append the released URL ending in `/` to test an ordinary visit with its own manifest. Use a fresh output folder each time. [Recorded checks](../results/web-sweep/route-focus/).
+
+For a [camera start measurement](../results/web-sweep/route-focus/#time-to-a-usable-front-view), serve the build with `python -m http.server 8834 --bind 127.0.0.1 --directory build/loadwise-map/site`. Run `node operator_ui/check_camera_start.mjs http://127.0.0.1:8834/ desk build/camera-desk.json`, then repeat with `touch` and a fresh output filename. Use a second port and an isolated checkout of the baseline for comparisons. Alternate the builds, one visit at a time. Run `node operator_ui/check_lens_ready.mjs chromium http://127.0.0.1:8834/ build/lens-chrome` and repeat with WebKit for driver failures and camera switches.
+
+For the cab scroll regression, run `node operator_ui/check_camera_start.mjs http://127.0.0.1:8834/ touch build/portrait-400.json 400x732`. Repeat with fresh filenames for `320x568`, `320x640` and `390x844`. Each visit opens the front view, scrolls the list and taps Forklift 02. Its name, ETA, plot and recorded reply number must fit under the sticky title. A second scroll must stay put while the simulation advances.
 
 ### Review the five orders
 
@@ -490,7 +515,7 @@ Check vehicle clearance in frame at both ends of the window. GPU output can diff
 
 On [the map](https://loadwiserover.com/), choose **Try all 5 robots**. Previewing sends no orders. After **Send 5 orders**, the strip under **Fleet activity** accounts for each vehicle once. On a narrow display it sits below the drawing. **En route** counts moving vehicles with no operator stop. A scheduled departure can have an ETA while the truck waits. **Placed** counts completed handoffs, so it stays at four when the empty Scout finishes the fifth order.
 
-Select **Timeline** for the order list and recorded QNX route approvals. In the expanded map, **In transit** switches to **Latest orders** after the last arrival. The ETA rows clear and the panel keeps up to five historical orders. Reset clears both. **Review unload** focuses the first enabled handoff and leaves the load on board. Verify the order, then use the separate placement button. Pause freezes the shift clock. Stop brakes the selected vehicle in the browser. Neither sends a command to a machine.
+Select **Timeline** for the order list and recorded QNX route approvals. In the expanded map, **In transit** switches to **Latest orders** after the last arrival. The ETA rows clear and the panel keeps up to five historical orders. The camera check observes the very first Latest orders update. Both summaries must already be visible before inspecting the exact QNX packets for the two arrived forklifts. Reset clears both. **Review unload** focuses the first enabled handoff and leaves the load on board. Verify the order, then use the separate placement button. Pause freezes the shift clock. Stop brakes the selected vehicle in the browser. Neither sends a command to a machine.
 
 Use the loopback server in [Verify the map launch](#verify-the-map-launch). Put Playwright on the Node module path and set `CHROME_PATH` to the browser executable. The first check uses the page controls, including keyboard and touch. The clock supplies fixed simulation times. The two camera checks sample a turn and a stationary view respectively. Choose fresh output paths.
 

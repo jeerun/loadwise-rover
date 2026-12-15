@@ -62,6 +62,7 @@
     let pending = null;
     let expiryTimer;
     const marked = new Set();
+    const instrument = document.querySelector("#motionMonitor .motionPanel");
 
     function say(message, state = "") {
       status.textContent = message;
@@ -108,7 +109,16 @@
       form.removeAttribute("aria-busy");
       updateMode();
     }
+    // Leave live vehicle selection and its keyboard state alone during a preview.
+    function hint(leg) {
+      if (!instrument) return;
+      for (const row of byId("fleetRoster").children)
+        row.classList.toggle("draftMatch", row.dataset.fleetVehicle === leg?.vehicle);
+      if (leg) instrument.dataset.planned = "Draft · " + leg.vehicleName + "\n#" + leg.seq + " ADMIT · " + leg.distance.toFixed(2) + " m";
+      else delete instrument.dataset.planned;
+    }
     function clearDraft() {
+      hint();
       if (draft) batch.cancel(draft.token);
       draft = null;
       actions.hidden = true;
@@ -117,6 +127,7 @@
       legsList.hidden = true;
       legsList.replaceChildren();
       for (const pin of marked) {
+        pin.classList.remove("draftDim");
         delete pin.dataset.dispatchDraft;
         pin.querySelector(".dispatchPinMarks")?.remove();
       }
@@ -162,8 +173,6 @@
       const next = batch.preview(jobs.map(([task,destination]) => ({task,destination})));
       if (!next.ok) return quickError(next);
       drawPreview(next);
-      say("Recorded QNX routes · Match the numbers on the map.", "preview");
-      confirm.textContent = "Send " + jobs.length + " orders";
       panel.scrollIntoView({block:"start", behavior:"instant"});
       confirm.focus({preventScroll:true});
     };
@@ -234,13 +243,45 @@
       confirm.hidden = true;
       byId("dispatchCancel").focus();
     }
+    // Highlighting changes only the draft display. The same complete token
+    // goes to batch.confirm, even when the operator traces just one route.
+    function trace(button, leg, number) {
+      if (!draft) return;
+      const selected = button?.ariaPressed === "false";
+      for (const row of legsList.querySelectorAll("button"))
+        row.ariaPressed = String(selected && row === button);
+      for (const pin of marked)
+        pin.classList.toggle("draftDim", selected && !pin.dataset.dispatchDraft.split(",").includes(String(number)));
+      for (const line of map.querySelectorAll("[data-draft-route]")) {
+        const match = selected && line.dataset.draftRoute === leg.vehicle;
+        line.parentElement.classList.toggle("draftDim", selected && !match);
+        line.classList.toggle("draftTrace", match);
+      }
+      const n = draft.legs.length;
+      const verb = form.hidden ? "Send" : "Confirm";
+      confirm.textContent = verb + (selected && n > 1 ? " all " : " ") + n + (n === 1 ? " order" : " orders");
+      hint(selected && leg);
+      if (selected) {
+        say(leg.originName + " → " + leg.destinationName.split(" · ")[0] + " · QNX #" + leg.seq + " · " + leg.distance.toFixed(2) + " m planned ", "preview");
+        if (n > 1) {
+          const reset = document.createElement("button");
+          reset.type = "button";
+          reset.textContent = "Show all";
+          reset.onclick = () => { trace(); button.focus({preventScroll:true}); };
+          status.append(reset);
+        }
+      } else say("Recorded QNX routes · Select a row to trace it.", "preview");
+    }
     function drawPreview(next) {
       draft = next;
       for (const [i, leg] of next.legs.entries()) {
         const item = document.createElement("li");
         item.dataset.draftVehicle = leg.vehicle;
         item.dataset.draftDestination = leg.destination;
-        const assignment = document.createElement("div");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.onclick = () => trace(button, leg, i + 1);
+        const assignment = document.createElement("span");
         const title = document.createElement("strong");
         title.textContent = leg.vehicleName + " → " + leg.destinationName;
         const detail = document.createElement("small");
@@ -248,7 +289,8 @@
           ? (leg.mass_kg == null ? "Visit" : leg.mass_kg + " kg") + " · #" + leg.seq + " ADMIT"
           : leg.loadName + " · From " + leg.originName;
         assignment.append(title, detail);
-        item.append(badge(i + 1), assignment);
+        button.append(badge(i + 1), assignment);
+        item.append(button);
         legsList.append(item);
         markPin("data-fleet-actor", leg.vehicle, i + 1);
         markPin("data-fleet-station", leg.destination, i + 1);
@@ -260,8 +302,7 @@
       const n = next.legs.length;
       review.textContent = `Review ${n} ${n === 1 ? "order" : "orders"}`;
       review.hidden = false;
-      confirm.textContent = `Confirm ${n} ${n === 1 ? "order" : "orders"}`;
-      say("Draft ready. Match the numbers on the map, then confirm.", "preview");
+      trace();
     }
     form.addEventListener("submit", async event => {
       event.preventDefault();

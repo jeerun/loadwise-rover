@@ -1,0 +1,105 @@
+{
+  "engine": "webkit",
+  "size": "390x844",
+  "touch": true,
+  "reducedMotion": "no-preference",
+  "manifest": "c2dbf0ad649efc5c43ac2df243b04cdd9a7061f220cad4fd95f5126386037eda",
+  "visits": [
+    {
+      "action": "five-order draft",
+      "ready_ms": 1814,
+      "action_ms": 2026,
+      "routes": [
+        "33 kg · #99 ADMIT",
+        "33 kg · #65 ADMIT",
+        "30 kg · #43 ADMIT",
+        "30 kg · #11 ADMIT",
+        "Visit · #147 ADMIT"
+      ],
+      "draft": "f3c2c7dc6530859b741c716f63f8b187ac20f5d6ac7fdf6a8e82b475aeb4cfb9",
+      "base_ms": 3609,
+      "fitted_ms": 4624,
+      "fitted": "1eb823fbf377c2a7f0bacf1140377ce7f95d08ebd34f6049159c4dac442bf700",
+      "traces": [
+        [
+          99,
+          "33.42"
+        ],
+        [
+          65,
+          "17.54"
+        ],
+        [
+          43,
+          "25.62"
+        ],
+        [
+          11,
+          "9.64"
+        ],
+        [
+          147,
+          "29.72"
+        ]
+      ],
+      "route65": "d862a0b9bf5f74f381093a904a53bb264ccaf9d18fc5a495726cce0031b266d5",
+      "route11": "5fe0f59d03465e8530764a4aef97955f731a1fe63fccb11ac59f39f66a7761bc",
+      "cancelled": "0b25962cef98717b62605abaf9bd5e4f25fb57304119df9bd6adffa4f7f5fb16",
+      "afterSend": [
+        {
+          "vehicle": "forklift",
+          "to": "shipping",
+          "seq": 99,
+          "mode": "RECORDED_QNX",
+          "decision": "ADMIT",
+          "run_id": "square-dispatch-4f26b7cb870805aa"
+        },
+        {
+          "vehicle": "forklift-2",
+          "to": "packing",
+          "seq": 65,
+          "mode": "RECORDED_QNX",
+          "decision": "ADMIT",
+          "run_id": "square-dispatch-4f26b7cb870805aa"
+        },
+        {
+          "vehicle": "carrier",
+          "to": "conveyor",
+          "seq": 43,
+          "mode": "RECORDED_QNX",
+          "decision": "ADMIT",
+          "run_id": "square-dispatch-4f26b7cb870805aa"
+        },
+        {
+          "vehicle": "carrier-2",
+          "to": "storage",
+          "seq": 11,
+          "mode": "RECORDED_QNX",
+          "decision": "ADMIT",
+          "run_id": "square-dispatch-4f26b7cb870805aa"
+        },
+        {
+          "vehicle": "scout",
+          "to": "dispatch",
+          "seq": 147,
+          "mode": "RECORDED_QNX",
+          "decision": "ADMIT",
+          "run_id": "square-dispatch-4f26b7cb870805aa"
+        }
+      ]
+    },
+    {
+      "action": "2D plan",
+      "ready_ms": 1808,
+      "drawnBeforePlan": false,
+      "action_ms": 2020,
+      "base_ms": 2023,
+      "fitted_ms": 2244,
+      "restored": "7576ae680abd39d97a13d1453fbef52a25b4d3846249e98fd5e80054a2fe7714"
+    }
+  ],
+  "errors": [],
+  "writes": [],
+  "scope": "Loopback. The optional scenery file is held until the operator has used the floor. Times include browser scheduling.",
+  "version": "26.5"
+}

@@ -307,14 +307,16 @@ def register(files, application, loader_name, *, register_transport=False):
     # covered factory during its first turn. Never touch the scheduler clock.
     map_guard = '    if($("pilot")?.open||!area.clientWidth)return;'
     edits[map_guard] = '    if(document.documentElement.classList.contains("comparingStops"))return;\n' + map_guard
-    # Batch WebGL program creation before the first map draw and once when
-    # the optional production hall arrives. Do not recompile per vehicle.
+    # The loader can show the registered site while the optical fittings
+    # arrive. Keep the normal pin pass, including the numbered draft routes.
+    # Only a real WebGL paint counts toward the original "drawn" flag.
     map_paint = "      gl.render(world,camera());"
-    edits[map_paint] = """      if(fleet?.active && window.top===window){
+    edits[map_paint + "drawn=true;"] = """      if(drawn||!window.fleetOpeningPlan?.(canvas,site,shipping,geomBox,project,w,h,render)){
+      if(fleet?.active && window.top===window){
         const phase=window.fleetEnvironmentInspection?2:1;
         if(phase>preparedMap){gl.compile(world,camera());preparedMap=phase}
       }
-""" + map_paint
+""" + map_paint + "drawn=true;\n      }"
     history = '    previousCount = state.history.length;'
     edits[history] = history + """
     const compareStops=document.getElementById("compareStops");
@@ -328,7 +330,7 @@ def register(files, application, loader_name, *, register_transport=False):
     planner.setAttribute("aria-label", "Aisle planner. Check your own routes in a new tab");
     planner.innerHTML = "<span>Aisle&nbsp;</span>planner";
     nav.append(planner, $("qnxCoverageLink"), evidence);"""
-    entry_css = (static / "fleet_map_shortcuts.css").read_text(encoding="utf-8")
+    entry_css = checked_bundle(bundle="shortcut-style").decode()
     # Share one cached control-room script across the map and cameras. The signed
     # attachment only wires controls into the historical dispatch application.
     workspace = checked_bundle(bundle="workspace")
@@ -375,7 +377,7 @@ def register(files, application, loader_name, *, register_transport=False):
     # Keep natural-language ordering on the interactive map. The archived
     # operator edition and the recorded QNX inputs retain their original bytes.
     dispatch = checked_bundle(bundle="fleet-dispatch")
-    dispatch_style = (static / "fleet_dispatch_composer.css").read_text(encoding="utf-8").encode()
+    dispatch_style = checked_bundle(bundle="dispatch-style")
     files["submission/fleet-dispatch.js"] = dispatch
     files["submission/fleet-dispatch.css"] = dispatch_style
     dispatch_sri = base64.b64encode(sha256(dispatch).digest()).decode()
@@ -545,11 +547,14 @@ def register(files, application, loader_name, *, register_transport=False):
         application = application.replace(before, () => after);
       }
       if (await digest(encoder.encode(expand(application))) !== edition.result) throw Error("Drive application mismatch");
+      @OPENING_PLAN@
     }
 """
     start = loader.index(b"<script>\n(async function openFleetOrders()")
     body = start + len(b"<script>\n")
     end = loader.index(b"\n</script>", body)
+    plan = checked_bundle(bundle="opening-plan").decode()
+    extension = extension.replace("@OPENING_PLAN@", plan)
     extension = "\n".join(line.strip() for line in extension.splitlines())
     extension = extension.replace("@PATCH_SHA@", sha256(patch).hexdigest()).replace("@HOOKS_SHA@", sha256(hooks).hexdigest())
     launcher = loader[body:end].replace(opening, extension.encode() + opening)

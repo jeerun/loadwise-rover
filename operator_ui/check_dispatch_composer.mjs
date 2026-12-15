@@ -47,7 +47,7 @@ await withBrowser(python, chrome, async ({origin, cdp, evaluate, info, exception
     await cdp("Emulation.setTouchEmulationEnabled",{enabled:touch});
     async function press(id, scroll = true) {
       const point = await evaluate(`(() => {
-        const e = document.getElementById(${JSON.stringify(id)});
+        const e = document.querySelector(${JSON.stringify("#" + id)});
         if (${scroll}) e.scrollIntoView({block:"center",behavior:"instant"});
         const r = e.getBoundingClientRect(), x = r.left+r.width/2, y=r.top+r.height/2;
         if (!r.width || !r.height || !e.contains(document.elementFromPoint(x,y))) throw Error("Covered control: "+e.id);
@@ -236,8 +236,13 @@ await withBrowser(python, chrome, async ({origin, cdp, evaluate, info, exception
     assert.deepEqual(await history(), []);
     assert.ok(await evaluate("document.activeElement.id === 'dispatchShift'"));
     await press("dispatchShift");
+    await press("dispatchLegs li:nth-child(2) button",false);
+    assert.equal(await text("#dispatchConfirm"), "Send all 5 orders");
+    assert.equal(await evaluate("document.querySelector('path.draftTrace').dataset.routeSeq"),"65");
+    assert.deepEqual(await history(),[]);
     await press("dispatchConfirm", false);
     await until(async () => (await history()).length === 5, "all five routes confirmed");
+    assert.equal(await evaluate("document.querySelectorAll('.draftTrace,.draftMatch,.draftDim,[data-planned]').length"),0);
     const fleetOrders = await history();
     for (const [i, order] of fleetOrders.entries()) {
       const route = fleetPlan[i], source = corpus.cases.find(c => c.seq === route.seq);
