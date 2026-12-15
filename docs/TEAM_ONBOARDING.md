@@ -1,5 +1,13 @@
 # Join the LoadWise Rover team
 
+## Read two truck orders from the same shift
+
+Download [the two-stop log](../results/web-sweep/shift-motion/shift.json). In [Shift review](https://loadwiserover.com/submission/Shift-Review.html), choose **Open a saved shift log**. Compare the four operator requests on 01 with the single traffic yield on 02. Both routes have recorded QNX admissions. Neither delivery was complete at export.
+
+Run `node operator_ui/check_saved_requests.mjs --check` from the repository root to verify the receipts offline with Node alone. The [two browser checks](../results/web-sweep/shift-motion/) explain how to collect fresh observations in a new folder. The five-order example finishes four deliveries and one Scout visit. Use that example to demonstrate completed work.
+
+After exporting a changed submission page, run the [offline Chrome sweep](../results/web-sweep/README.md#every-page-desktop-and-phone) before pushing. Keep the generated receipt with the HTML. The pull-request check catches a mismatched digest before the full evidence build.
+
 ## Compare stops at Packing D
 
 [Open the comparison](https://loadwiserover.com/?compare=stops) or choose **Compare stops** before sending any orders. Select **01** and **02** to change both cameras together. The slider sets when the right-hand driver requests braking. **Try 0.04 s apart** also changes the left-hand time. **Reset** brings back 6.64 s and 14.64 s. A fresh browser shift remains available behind the dialog.

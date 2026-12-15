@@ -1,0 +1,192 @@
+{
+  "root": "https://loadwiserover.com/",
+  "engine": "webkit",
+  "version": "26.5",
+  "width": 390,
+  "height": 844,
+  "touch": true,
+  "clock": "browser simulation seconds",
+  "requests": [],
+  "errors": [],
+  "views": {
+    "yield": "a7c8370e4a0149a656d33f25dc6eda4defda063fce80be51a2fb7bae61f8e968",
+    "clear": "b274a1d7f8f132bf7910b14625e28d5727a3f9cebd9a9e8863af18bf43c4764c",
+    "order-1": "bee2ac42f5a42fb36ff28ddfdab7fba87a84c34df14dc39dc73fe2f4f3e7604e",
+    "order-2": "beec640503128a6655b30ceb7d2a699433a1d87303ac1c6dc4cde297fdac8b46"
+  },
+  "orders": [
+    {
+      "time_s": 6.639999999999993,
+      "action": "stop",
+      "source": "browser operator",
+      "xy_m": [
+        49.5,
+        14.410403448275872
+      ]
+    },
+    {
+      "time_s": 10.839999999999977,
+      "action": "resume",
+      "source": "browser operator",
+      "xy_m": [
+        49.5,
+        13.855980371352794
+      ]
+    },
+    {
+      "time_s": 20.000000000000014,
+      "action": "stop",
+      "source": "browser operator",
+      "xy_m": [
+        53.46859700372877,
+        10.85
+      ]
+    },
+    {
+      "time_s": 24.20000000000007,
+      "action": "resume",
+      "source": "browser operator",
+      "xy_m": [
+        54.02302008065184,
+        10.85
+      ]
+    }
+  ],
+  "manifest": "c25aa66d1dd72094b2818d038429235e8ff033610e5dd1239a719e8e43faf226",
+  "blocked": {
+    "start": {
+      "time_s": 7.999999999999988,
+      "lead": {
+        "id": "forklift",
+        "xy_m": [
+          49.5,
+          13.855980371352794
+        ],
+        "state": "Stopped",
+        "phase": "held"
+      },
+      "second": {
+        "id": "forklift-2",
+        "xy_m": [
+          36.601442655668244,
+          14.184358340770453
+        ],
+        "state": "Waiting",
+        "phase": "traffic-wait"
+      }
+    },
+    "end": {
+      "time_s": 10.799999999999978,
+      "lead": {
+        "id": "forklift",
+        "xy_m": [
+          49.5,
+          13.855980371352794
+        ],
+        "state": "Stopped",
+        "phase": "held"
+      },
+      "second": {
+        "id": "forklift-2",
+        "xy_m": [
+          36.601442655668244,
+          14.184358340770453
+        ],
+        "state": "Waiting",
+        "phase": "traffic-wait"
+      }
+    },
+    "lead_delta_m": 0,
+    "second_delta_m": 0
+  },
+  "clear": {
+    "start": {
+      "time_s": 21.36000000000003,
+      "lead": {
+        "id": "forklift",
+        "xy_m": [
+          54.02302008065184,
+          10.85
+        ],
+        "state": "Stopped",
+        "phase": "held"
+      },
+      "second": {
+        "id": "forklift-2",
+        "xy_m": [
+          44.57633077118936,
+          13.8
+        ],
+        "state": "Moving",
+        "phase": null
+      }
+    },
+    "end": {
+      "time_s": 24.16000000000007,
+      "lead": {
+        "id": "forklift",
+        "xy_m": [
+          54.02302008065184,
+          10.85
+        ],
+        "state": "Stopped",
+        "phase": "held"
+      },
+      "second": {
+        "id": "forklift-2",
+        "xy_m": [
+          47.1803307711894,
+          13.8
+        ],
+        "state": "Moving",
+        "phase": null
+      }
+    },
+    "lead_delta_m": 0,
+    "second_delta_m": 2.604000000000042
+  },
+  "log": "9190caeadf08f032cde7dccdbe6d65b595c5ba357a4203a0e42d389e3cbbe4b3",
+  "reopened": [
+    {
+      "sequence": "#99",
+      "decision": "ADMIT",
+      "times": [
+        6.639999999999993,
+        10.839999999999977,
+        20.000000000000014,
+        24.20000000000007
+      ],
+      "actions": [
+        "stop",
+        "resume",
+        "stop",
+        "resume"
+      ],
+      "labels": [
+        "Stop requested\nOperator · X 49.50 m · Y 14.41 m\n6.640 s",
+        "Resume requested\nOperator · X 49.50 m · Y 13.86 m\n4.200 s after stop request\n10.840 s",
+        "Stop requested\nOperator · X 53.47 m · Y 10.85 m\n20.000 s",
+        "Resume requested\nOperator · X 54.02 m · Y 10.85 m\n4.200 s after stop request\n24.200 s"
+      ],
+      "markers": 4,
+      "overflow": 0,
+      "route_sha256": "d426b1f3dda31f4b1c817d481036dbe8cd0a8a8937d1c5fb5ac4e2005e67517f"
+    },
+    {
+      "sequence": "#65",
+      "decision": "ADMIT",
+      "times": [
+        6.639999999999993
+      ],
+      "actions": [
+        "yield"
+      ],
+      "labels": [
+        "Traffic yield\nBrowser traffic · X 36.60 m · Y 14.46 m\n6.640 s"
+      ],
+      "markers": 1,
+      "overflow": 0,
+      "route_sha256": "74deabdb047c1b8b43488c2ac8ee1a956dae0d320f798faf3398126b5166e257"
+    }
+  ]
+}

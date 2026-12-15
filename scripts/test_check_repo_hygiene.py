@@ -1,4 +1,5 @@
 """Exercise the size and branch-link guard on small throwaway repositories, including a partial clone."""
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -74,6 +75,33 @@ class Hygiene(unittest.TestCase):
         self.assertNotIn("data/big.bin", [path for path, _ in errors])
         baseline = {"data/new.bin": dict(bytes=51, blob=self.blob("data/new.bin"))}
         self.assertEqual(hygiene.check(self.repo, base=self.base, baseline=baseline, **LIMITS)[0], [])
+
+    def test_edited_submission_must_have_a_matching_sweep_even_in_a_sparse_checkout(self):
+        page = "submission/Shift-Review.html"
+        def sweep(data, size=None):
+            return json.dumps({"schema": "loadwise-web-sweep/1", "pages": {
+                "Shift-Review.html": {"sha256": hashlib.sha256(data).hexdigest(),
+                                      "bytes": len(data) if size is None else size}}}).encode()
+
+        base = commit(self.repo, {page: b"old", hygiene.SWEEP: sweep(b"old")}, "swept")
+        commit(self.repo, {page: b"new"}, "export same number of bytes")
+        # Only the two Git objects matter, even if neither file is on disk.
+        for name in (page, hygiene.SWEEP):
+            (self.repo / name).unlink()
+        errors, _, _ = hygiene.check(self.repo, base)
+        self.assertEqual([p for p, _ in errors], [page])
+        self.assertIn("check_web_sweep.mjs", errors[0][1])
+        commit(self.repo, {hygiene.SWEEP: sweep(b"new", 5)}, "bad byte count")
+        self.assertEqual([p for p, _ in hygiene.check(self.repo, base)[0]], [page])
+        commit(self.repo, {hygiene.SWEEP: sweep(b"new")}, "record again")
+        self.assertEqual(hygiene.check(self.repo, base)[0], [])
+
+    def test_new_submission_page_without_a_sweep(self):
+        commit(self.repo, {"submission/New.html": b"new"}, "new page")
+        for content in (None, b"{", b"[]"):
+            if content is not None:
+                commit(self.repo, {hygiene.SWEEP: content}, "malformed sweep")
+            self.assertEqual([p for p, _ in hygiene.check(self.repo, self.base)[0]], [hygiene.SWEEP])
 
     def test_feature_branch_links(self):
         links = [b"git clone --branch feat/demo https://example.invalid/r.git", b"[x](https://example.invalid/r/tree/study/a)",

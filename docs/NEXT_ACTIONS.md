@@ -1,5 +1,7 @@
 # Next executable work
 
+The [two-stop check](../results/web-sweep/shift-motion/) passed on the public map. For a handoff, give a new operator the saved log and ask which truck was stopped by a person, which truck yielded to traffic, and whether either delivery was complete at export. Keep observations from a physical phone separate from the WebKit viewport test.
+
 Ask a first-time operator to [review the saved five-robot shift](https://loadwiserover.com/submission/Shift-Review.html?example=operator-stop) and identify who requested the stop, which forklift received it and what QNX admitted. Check whether the two request markers are mistaken for a measured time at rest. The [browser check](../operator_ui/check_shift_review.mjs) verifies their times and positions.
 
 On a physical phone, ask a new operator to find where Forklift 02 will go and what the send button will do before tapping it. Let them rotate the phone. Check whether they can follow both numbered markers, cancel and start all five jobs without guidance. Record the first unexpected result, browser version and whether the address bar or a screen cutout covers a control. The [workstation checks](../results/web-sweep/route-focus/#check-a-proposal-in-landscape) use touch emulation.
