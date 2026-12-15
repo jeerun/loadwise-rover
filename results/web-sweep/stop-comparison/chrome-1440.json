@@ -1,0 +1,244 @@
+{
+  "study": "Packing D brake comparison",
+  "clock": "browser simulation · 25 Hz",
+  "run_id": "square-dispatch-4f26b7cb870805aa",
+  "journal_sha256": "3231d8a24ec4d365f04b7ed45673026bbadcfe11ec484b495a56b4e1b98b97bc",
+  "orders": [
+    [
+      "forklift",
+      "packing",
+      "shipping",
+      99
+    ],
+    [
+      "forklift-2",
+      "storage",
+      "packing",
+      65
+    ]
+  ],
+  "engine": "chromium",
+  "version": "158.0.8127.108",
+  "origin": "http://127.0.0.1:61810/",
+  "width": 1440,
+  "height": 900,
+  "touch": false,
+  "requests": [
+    "compare-stops.css",
+    "compare-stops.js",
+    "stop-entry.js"
+  ],
+  "errors": [],
+  "writes": [],
+  "views": {
+    "compare": "5539b0e1214e6d35d23e923eb7d210008492fdcdb7792353ca5afa3743153026",
+    "bend": "9a2313613826e037d965e1842efc206be50fbe93725961c3ca195c670d3ced34",
+    "routes": "f61466ed9a79bf2971fbb48095acf1ed2f85b70ae490e6478bf9655c819e2db4"
+  },
+  "samples": {
+    "wide": [
+      {
+        "clock": 10.76,
+        "cameraTime": 10.76,
+        "truck": "two",
+        "phase": "02 waits",
+        "reading": "0.00 m/s",
+        "distance": "0.00 m",
+        "oneLine": true,
+        "speed": "0.00 m/s",
+        "brake": "Brake at 6.64 s",
+        "cameraColours": 7783,
+        "graphColours": 12
+      },
+      {
+        "clock": 18.76,
+        "cameraTime": 18.76,
+        "truck": "two",
+        "phase": "02 moves",
+        "reading": "0.93 m/s",
+        "distance": "2.72 m",
+        "oneLine": true,
+        "speed": "0.93 m/s",
+        "brake": "Brake at 14.64 s",
+        "cameraColours": 8623,
+        "graphColours": 8
+      }
+    ],
+    "follow": [
+      {
+        "clock": 10.76,
+        "cameraTime": 10.76,
+        "truck": "one",
+        "phase": "02 waits",
+        "reading": "0.00 m/s",
+        "distance": "0.00 m",
+        "oneLine": true,
+        "speed": "0.00 m/s",
+        "brake": "Brake at 6.64 s",
+        "cameraColours": 8262,
+        "graphColours": 12
+      },
+      {
+        "clock": 18.76,
+        "cameraTime": 18.76,
+        "truck": "one",
+        "phase": "02 moves",
+        "reading": "0.93 m/s",
+        "distance": "2.72 m",
+        "oneLine": true,
+        "speed": "0.00 m/s",
+        "brake": "Brake at 14.64 s",
+        "cameraColours": 6191,
+        "graphColours": 8
+      }
+    ],
+    "bend": [
+      {
+        "clock": 14.24,
+        "cameraTime": 14.24,
+        "truck": "two",
+        "phase": "02 waits",
+        "reading": "0.00 m/s",
+        "distance": "0.00 m",
+        "oneLine": true,
+        "speed": "0.00 m/s",
+        "brake": "Brake at 10.12 s",
+        "cameraColours": 6903,
+        "graphColours": 46
+      },
+      {
+        "clock": 14.28,
+        "cameraTime": 14.28,
+        "truck": "two",
+        "phase": "02 resumes",
+        "reading": "0.93 m/s",
+        "distance": "1.97 m",
+        "oneLine": true,
+        "speed": "0.93 m/s",
+        "brake": "Brake at 10.16 s",
+        "cameraColours": 8041,
+        "graphColours": 65
+      }
+    ],
+    "equal": [
+      {
+        "clock": 14.24,
+        "cameraTime": 14.24,
+        "truck": "two",
+        "phase": "02 waits",
+        "reading": "0.00 m/s",
+        "distance": "0.00 m",
+        "oneLine": true,
+        "speed": "0.00 m/s",
+        "brake": "Brake at 10.12 s",
+        "cameraColours": 6903,
+        "graphColours": 46
+      },
+      {
+        "clock": 14.24,
+        "cameraTime": 14.24,
+        "truck": "two",
+        "phase": "02 waits",
+        "reading": "0.00 m/s",
+        "distance": "0.00 m",
+        "oneLine": true,
+        "speed": "0.00 m/s",
+        "brake": "Brake at 10.12 s",
+        "cameraColours": 6903,
+        "graphColours": 46
+      }
+    ],
+    "early": [
+      {
+        "clock": 14.24,
+        "cameraTime": 14.24,
+        "truck": "two",
+        "phase": "02 waits",
+        "reading": "0.00 m/s",
+        "distance": "0.00 m",
+        "oneLine": true,
+        "speed": "0.00 m/s",
+        "brake": "Brake at 10.12 s",
+        "cameraColours": 6903,
+        "graphColours": 46
+      },
+      {
+        "clock": 10.76,
+        "cameraTime": 10.76,
+        "truck": "two",
+        "phase": "02 waits",
+        "reading": "0.00 m/s",
+        "distance": "0.00 m",
+        "oneLine": true,
+        "speed": "0.00 m/s",
+        "brake": "Brake at 6.64 s",
+        "cameraColours": 7784,
+        "graphColours": 36
+      }
+    ],
+    "reset": [
+      {
+        "clock": 10.76,
+        "cameraTime": 10.76,
+        "truck": "two",
+        "phase": "02 waits",
+        "reading": "0.00 m/s",
+        "distance": "0.00 m",
+        "oneLine": true,
+        "speed": "0.00 m/s",
+        "brake": "Brake at 6.64 s",
+        "cameraColours": 7784,
+        "graphColours": 36
+      },
+      {
+        "clock": 18.76,
+        "cameraTime": 18.76,
+        "truck": "two",
+        "phase": "02 moves",
+        "reading": "0.93 m/s",
+        "distance": "2.72 m",
+        "oneLine": true,
+        "speed": "0.93 m/s",
+        "brake": "Brake at 14.64 s",
+        "cameraColours": 8623,
+        "graphColours": 9
+      }
+    ],
+    "finish": [
+      {
+        "clock": 10.76,
+        "cameraTime": 10.76,
+        "truck": "two",
+        "phase": "02 waits",
+        "reading": "0.00 m/s",
+        "distance": "0.00 m",
+        "oneLine": true,
+        "speed": "0.00 m/s",
+        "brake": "Brake at 6.64 s",
+        "cameraColours": 7784,
+        "graphColours": 36
+      },
+      {
+        "clock": 18.76,
+        "cameraTime": 18.76,
+        "truck": "two",
+        "phase": "02 moves",
+        "reading": "0.93 m/s",
+        "distance": "2.72 m",
+        "oneLine": true,
+        "speed": "0.93 m/s",
+        "brake": "Brake at 14.64 s",
+        "cameraColours": 8623,
+        "graphColours": 9
+      }
+    ]
+  },
+  "manifest": "12b00f2cbf94f91d11edaf9b200a39283d68aaea23b71c55705cf5c660e1d36e",
+  "ordersAfterExplicitSend": 2,
+  "deepLink": true,
+  "retries": {
+    "js": 2,
+    "css": 2
+  },
+  "planFallback": true
+}

@@ -1,0 +1,77 @@
+{
+  "browser": "Chrome/158.0.8127.108",
+  "width": 1440,
+  "height": 900,
+  "touch": false,
+  "source": "loopback stage",
+  "manifest_sha256": "12b00f2cbf94f91d11edaf9b200a39283d68aaea23b71c55705cf5c660e1d36e",
+  "steps": [
+    {
+      "step": "1 of 6 · Find a carton",
+      "control": "deliveryFindBox"
+    },
+    {
+      "step": "1 of 6 · Find a carton",
+      "control": "deliveryFindBox"
+    },
+    {
+      "step": "2 of 6 · Dispatch a vehicle",
+      "control": "dispatchShift"
+    },
+    {
+      "step": "2 of 6 · Dispatch a vehicle",
+      "control": "dispatchConfirm"
+    },
+    {
+      "step": "2 of 6 · Dispatch a vehicle",
+      "control": "mapSizeToggle"
+    },
+    {
+      "step": "3 of 6 · Open a front camera",
+      "control": "fleetCameraBrowse"
+    },
+    {
+      "step": "3 of 6 · Open a front camera",
+      "control": "fleetCameraBack"
+    },
+    {
+      "step": "4 of 6 · Track one truck or the fleet",
+      "control": "motionSource"
+    },
+    {
+      "step": "5 of 6 · Stop and resume",
+      "control": "fleetCameraTruckStop"
+    },
+    {
+      "step": "4 of 6 · Track one truck or the fleet",
+      "control": "motionSource"
+    },
+    {
+      "step": "5 of 6 · Stop and resume",
+      "control": "fleetMapTruckStop"
+    },
+    {
+      "step": "6 of 6 · Inspect the QNX proof",
+      "control": "shiftResults"
+    },
+    {
+      "step": "6 of 6 · Inspect the QNX proof",
+      "control": "shiftResults"
+    },
+    {
+      "step": "5 of 6 · Stop and resume",
+      "control": "compareStops"
+    },
+    {
+      "step": "5 of 6 · Stop and resume",
+      "control": "compareStops"
+    },
+    {
+      "step": "6 of 6 · Inspect the QNX proof",
+      "control": "controlRoomProof"
+    }
+  ],
+  "groupOrders": 5,
+  "unconfirmedOrders": 0,
+  "orders": 1
+}

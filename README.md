@@ -4,13 +4,15 @@
 
 [Open the factory map](https://loadwiserover.com/) · [Take the tour](https://loadwiserover.com/?tour=1) · [Scan the map QR](results/web-sweep/one-map/LoadWise-Rover.png) · [Backup map](https://jeerun.github.io/loadwise-rover/)
 
-Dispatch four loads and a Scout from one screen. Stop Forklift 01 after it clears the approach to Packing. Switch to the camera on Forklift 02 and follow the second pallet. The browser simulates motion along routes admitted in recorded QNX 8.0 trials.
+Dispatch four loads and a Scout from one screen. The browser simulates motion along routes admitted in recorded QNX 8.0 trials.
+
+**[Compare two stops at Packing D](https://loadwiserover.com/?compare=stops)** · On the left, Forklift 01 blocks the aisle. On the right, it clears the turn and 02 travels another **2.72 m** in the same 2.92 s. Move the brake time or select **Try 0.04 s apart** to see when 02 brakes and restarts. [See both screens and all 201 timings](results/web-sweep/stop-comparison/).
 
 **[Plan a shift with your own aisles](https://loadwiserover.com/submission/Aisle-Planner.html)** · Paste your aisle widths, distances and job list. Compare closures before scheduling maintenance. The browser runs the C++ route checks locally. Then [check the shift log](https://loadwiserover.com/submission/Aisle-Planner.html#review) for trips that went differently. Enter your own counts offline or try the practice log. [Try the 13-trip example](https://loadwiserover.com/submission/Aisle-Planner.html#receiving) · [Test 295 trips](docs/TEAM_ONBOARDING.md#test-a-shift-with-295-trips) · [Input format and scope](docs/TEAM_ONBOARDING.md#test-a-shift-with-your-own-aisles)
 
 [![Opening sequence showing the five destinations and two of four handoffs confirmed](results/web-sweep/one-map/Map.jpg)](https://loadwiserover.com/)
 
-[Factory Relay · 2:58](docs/DEMO.md#open-with-the-whole-factory) · [English captions](results/web-sweep/reach-balance/relay/LoadWise-Factory-Relay.srt) · [Closing QR frame](results/web-sweep/one-map/TryIt.jpg) · [Verify the film](docs/TEAM_ONBOARDING.md#verify-factory-relay)
+[Operator Floor · 2:58](docs/DEMO.md#open-with-the-whole-factory) · [English captions](results/web-sweep/stop-comparison/LoadWise-Rover-4K.srt) · [Check the 4K cut](docs/TEAM_ONBOARDING.md#verify-the-operator-floor-cut) · [Earlier Factory Relay edit](results/web-sweep/reach-balance/relay/)
 
 **[Move one box with two vehicles](https://loadwiserover.com/?relay=F-N2-L3-B5)** · Pick a high bay, watch the reach truck load the carrier and decide when to release it for West. Track the same box across the factory and save its delivery record. [Try the handoff](docs/DEMO.md#handoff-from-a-high-bay) · [Verify the browser model](docs/TEAM_ONBOARDING.md#check-the-rack-to-carrier-relay)
 

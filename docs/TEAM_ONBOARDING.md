@@ -1,5 +1,45 @@
 # Join the LoadWise Rover team
 
+## Compare stops at Packing D
+
+[Open the comparison](https://loadwiserover.com/?compare=stops) or choose **Compare stops** before sending any orders. Select **01** and **02** to change both cameras together. The slider sets when the right-hand driver requests braking. **Try 0.04 s apart** also changes the left-hand time. **Reset** brings back 6.64 s and 14.64 s. A fresh browser shift remains available behind the dialog.
+
+The [stop sweep](../results/web-sweep/stop-comparison/) covers all 201 positions on the slider. The measured path is for 02 over the same 2.92 s window after 01 has stopped. A browser check reads the original QNX wire packets for both route decisions, checks per-camera clocks and confirms a draft survives a comparison. Work from the repository root. Use Python 3, Node.js, Playwright with its WebKit browser and a Chrome executable. Set `CHROME_PATH` if Chrome is outside the Playwright cache.
+
+```sh
+python -m operator_ui.export_factory_square --fleet --check
+python -m operator_ui.export_fleet_orders --check
+node operator_ui/check_forklift_operator_stop.mjs PYTHON
+node operator_ui/check_stop_comparison.mjs --model PYTHON build/stop-sweep
+python -m scripts.stage_judge_site --out build/stop-site
+python -m scripts.stage_judge_site --out build/stop-site --check
+node operator_ui/check_shift_tour.mjs PYTHON CHROME build/stop-site build/stop-tour
+python -m http.server 8215 --bind 127.0.0.1 --directory build/stop-site
+```
+
+Use a second terminal while the loopback server is running. Replace `PYTHON` and `CHROME` above with the executable paths. Run the negative tests only against a loopback stage.
+
+```sh
+node operator_ui/check_stop_comparison.mjs chromium http://127.0.0.1:8215/ build/stop-desktop 1440x900 --negative
+node operator_ui/check_stop_comparison.mjs chromium http://127.0.0.1:8215/ build/stop-small 320x690
+node operator_ui/check_stop_comparison.mjs webkit http://127.0.0.1:8215/ build/stop-touch 390x844
+```
+
+Simulation owns `fleet_stop_model.js` and the shared scheduler. Mechanics supplies the existing travel pose and wheel geometry. Controls owns the square dispatch journal. UI owns `fleet_stop_entry.js`, `fleet_stop_scene.js`, `fleet_stop_ui.js`, `fleet_stop_ui.css` and `fleet_shift_tour.js`. Integration checks the attachments in `operator_ui/forklift_drive_edition.py`. Changes to this exercise do not require editing the filmed HTML or acquiring a new native trial.
+
+To update signed inputs, run `python -m operator_ui.paired_optics_build FLAG --build ESBUILD` with esbuild 0.25.12. Use the applicable flags one at a time. `--stop-entry` builds the loader, `--stop-study` the model, renderer and controls, `--stop-style` the layout, and `--workspace` the six-step tour. Register with `python -m scripts.stage_judge_site --register-shared-pages --out build/stop-site`. Follow the [gallery and first visit procedure](#verify-reach-truck-balance) before checking the stage and releasing.
+
+## Verify the Operator Floor cut
+
+Use the authorized team's local `LoadWise-Entry-eb191661/OPEN-FIRST.html`. Run `python verify.py` from that folder. The matching [53 English cues](../results/web-sweep/stop-comparison/LoadWise-Rover-4K.srt) end at 02:57.466. The film uses 3840 × 2160, 25 fps, 4,451 frames and stereo English audio. The closing QR goes to [the map](https://loadwiserover.com/). Check playback with captions signed out after the team publishes the video.
+
+| File in YouTube/ | SHA-256 |
+| --- | --- |
+| LoadWise-Rover-4K.mp4 | `8ec0989eb3b13638a037454434e81a146a74138de74bd1ccc8962ed408b176f7` |
+| LoadWise-Rover-4K.srt | `e16b635dd8e826a7d269279d367a9b3c63448e0162b76bf009ca985d123d36b5` |
+
+The film preserves [the operator floor release](../results/endurance-review/factory-square/online/releases/pages-2026-12-15-operator-floor/). The new comparison runs its own two schedules on the same routes. It has a separate browser receipt. Do not use its stills as evidence for the film, QNX failure trials or Gazebo wheel contact.
+
 ## Test a shift with your own aisles
 
 Select **Aisle planner** at the top of the [public factory map](https://loadwiserover.com/) or open the [standalone worksheet](https://loadwiserover.com/submission/Aisle-Planner.html). The historical single-file fleet exports retain their recorded UI. The new link belongs to the public drive edition.
