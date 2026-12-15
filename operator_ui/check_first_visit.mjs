@@ -527,7 +527,8 @@ await withBrowser(python, chrome, async ({cdp:mainCDP,evaluate:mainEvaluate,info
     const freightURL=await evaluate("document.getElementById('mapFreightReplay').href");
     await activate("mapFreightReplay",touch);
     await evidenceTab(freightURL,async()=>{
-      await until(()=>evaluate("document.documentElement.dataset.mode==='replay' && document.getElementById('motionPoster')?.naturalWidth>0 && !!document.getElementById('motionGraph')?.dataset.frame"),"selected freight replay");
+      // A new evidence tab can attach before the HTML root exists.
+      await until(()=>evaluate("document.documentElement?.dataset.mode==='replay' && document.getElementById('motionPoster')?.naturalWidth>0 && !!document.getElementById('motionGraph')?.dataset.frame"),"selected freight replay");
       v.freight_link={href:freight.href,separate_tab:freight.target==="_blank",...await evaluate("({poster_ready:motionPoster.naturalWidth>0,paused:motionVideo.paused,source_attached:!!motionVideo.currentSrc})")};
     });
     v.inputs=await evaluate("visitInputs");
