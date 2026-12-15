@@ -141,7 +141,7 @@ node operator_ui/check_rack_carrier_desk.mjs chromium http://127.0.0.1:8215/ bui
 node operator_ui/check_rack_carrier_desk.mjs webkit http://127.0.0.1:8215/ build/relay/touch 390x844
 ```
 
-Check the map from a fresh browser session. The two commands below use touch emulation at 320 × 640 and 390 × 844, block writes and verify preview, cancellation, rotation, keyboard focus, explicit dispatch and vehicle tracking. Each JSON report includes hashes for the four views. The [selected captures](../results/web-sweep/reach-balance/entry/) come from a loopback stage. Keep new results in a separate directory.
+Check the map from a fresh browser session. The two commands below emulate touch at 320 × 640 and 390 × 844. They block writes and verify preview, cancellation, keyboard focus, explicit dispatch and vehicle tracking. Rotate to 667 × 375 or 844 × 390 to see the proposal beside the map. Both markers numbered **2** must be reachable. Cancelling returns to the single delivery with the chosen destination intact. Each JSON report includes hashes for five views. The [earlier captures](../results/web-sweep/reach-balance/entry/) come from a separate loopback stage. Keep new results in a separate directory.
 
 ```sh
 node operator_ui/check_mobile_entry.mjs chromium http://127.0.0.1:8215/ build/relay/entry-chrome

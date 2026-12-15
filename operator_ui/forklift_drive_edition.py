@@ -245,9 +245,10 @@ def register(files, application, loader_name, *, register_transport=False):
     # Add shortcuts in the desk's scope. The recorded offline application
     # retains its original controls and its verified camera/film identity.
     phone = '    const phoneActions = matchMedia("(max-width:640px)");'
-    edits[phone] = """    // Use the existing carton finder and delivery form, so opening either
-    // shortcut cannot create an order or change a pending selection.
-    const shortcuts = document.createElement("div");
+    # Reuse the carton finder and delivery form. Opening a shortcut must
+    # preserve the pending selection and never send a delivery. Keep the
+    # header with the map when both fit, otherwise follow the selected vehicle.
+    edits[phone] = """    const shortcuts = document.createElement("div");
     shortcuts.id = "mobileOrders";
     const single = document.createElement("button");
     single.id = "singleOrder";
@@ -262,8 +263,6 @@ def register(files, application, loader_name, *, register_transport=False):
     };
     shortcuts.append(single);
     launch.after(shortcuts);
-    // Keep the header and fleet visible together on a portrait screen.
-    // A short landscape screen still follows the selected vehicle.
     function showMapHeader() {
       if ($("map").getBoundingClientRect().bottom + scrollY <= innerHeight + 1)
         scrollTo({top:0, behavior:"instant"});

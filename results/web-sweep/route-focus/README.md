@@ -20,13 +20,13 @@ The [QNX 8.0 wire journal](../../endurance-v2/square-dispatch/wire.json.gz) cont
 
 ## Loading and input checks
 
-The [browser test](../../../operator_ui/check_floor_opening.mjs) served manifest `a2975b860f16fc2fea4c5d0c9e4de7fc91ef700edf8b02ed5276dfa48b4bb99e` on loopback. We deliberately delayed `factory-environment.min.js` until after the operator had opened the draft and the temporary map had cleared. The five numbered paths had to appear before that file was released. A second visit switched to 2D before the first WebGL draw. [Reproduction commands](../../../docs/TEAM_ONBOARDING.md#check-a-whole-shift).
+The [browser test](../../../operator_ui/check_floor_opening.mjs) served manifest `1d63946e6ab39142da963a3fe1e28293b326acfbaf5bf41acc53da0f882a608e` on loopback. We deliberately delayed `factory-environment.min.js` until after the operator had opened the draft and the temporary map had cleared. The five numbered paths had to appear before that file was released. A second visit switched to 2D before the first WebGL draw. [Reproduction commands](../../../docs/TEAM_ONBOARDING.md#check-a-whole-shift).
 
 | Windows browser and CSS viewport | Survey and preset visible | All five paths present | Input |
 |---|---:|---:|---|
-| [Chrome 1440 × 900](chrome-1440.json) | 3,075 ms | 3,386 ms | Enter and Space |
-| [Chrome 320 × 690](chrome-320.json) | 2,142 ms | 2,347 ms | Emulated touch, reduced motion |
-| [WebKit 390 × 844](webkit-390.json) | 1,823 ms | 2,056 ms | Emulated touch |
+| [Chrome 1440 × 900](chrome-1440.json) | 1,908 ms | 2,166 ms | Enter and Space |
+| [Chrome 320 × 690](chrome-320.json) | 1,951 ms | 2,125 ms | Emulated touch, reduced motion |
+| [WebKit 390 × 844](webkit-390.json) | 1,609 ms | 1,877 ms | Emulated touch |
 
 Each row is one deliberately delayed visit, measured from navigation using the test runner's clock. Times include browser scheduling. These visits do not predict network, phone or native QNX timing. The checks cover all five distances, the origin and destination markers, the preview monitor, cancellation, reselecting a row, explicit group confirmation and restoring the 3D view. No network writes were observed.
 
@@ -42,11 +42,11 @@ The [camera start test](../../../operator_ui/check_camera_start.mjs) opened a fr
 
 | Operator action | Previous elapsed | Current elapsed | Previous longest gap | Current longest gap |
 |---|---:|---:|---:|---:|
-| Desktop · send the group to first ready tile for Forklift 02 | 6,340 | 4,693 | 2,331.5 | 561.3 |
-| Desktop · open that tile to full front view | 672 | 679 | 353.2 | 510.8 |
-| Emulated touch · tap Front camera to full front view | 1,853 | 1,080 | 1,652.6 | 453.1 |
+| Desktop · send the group to first ready tile for Forklift 02 | 6,365 | 4,746 | 2,365.1 | 564.9 |
+| Desktop · open that tile to full front view | 684 | 696 | 427.5 | 502.1 |
+| Emulated touch · tap Front camera to full front view | 1,745 | 1,109 | 1,549.5 | 458.6 |
 
-Each interval ends at the animation callback that observes the requested vehicle's ready sample. The first row includes the wait for Forklift 02 to move. The gap is the longest interval between animation callbacks within that action, including the initial wait. The desktop switch to full view took 7 ms longer by this measure, and its median longest gap grew by 157.6 ms. Individual desktop visits overlapped. The test does not measure display latency, general frame rate, physical phones, or the QNX scheduling clock.
+Each interval ends at the animation callback that observes the requested vehicle's ready sample. The first row includes the wait for Forklift 02 to move. The gap is the longest interval between animation callbacks within that action, including the initial wait. The desktop switch to full view took 12 ms longer by this measure, and its median longest gap grew by 74.6 ms. The gap ranges overlapped. The test does not measure display latency, general frame rate, physical phones, or the QNX scheduling clock.
 
 The two builds are identified by their full manifest and presentation hashes in the log. The previous release is [7d8234d28d53](../../endurance-review/factory-square/online/releases/pages-2026-12-15-stop-comparison/pages-verification.json). The staged revision also changes the opening plan and dispatch controls. The comparison measures their combined effect.
 
@@ -66,10 +66,25 @@ In [four fresh Chrome visits](portrait.json) at 320 × 568, 320 × 640, 390 × 8
 
 During development, the first check at 400 × 732 kept an 85-pixel offset, obscuring the instrument. Resetting the offset exposed another issue at 320 × 640. The Results button wrapped to a second line and the chart extended 9.75 pixels below the panel. The released layout keeps the controls on one line and uses the Results label without its icon on the narrowest phones.
 
+## Check a proposal in landscape
+
+On a short screen choose **Try all 5 robots**, then **Forklift 02**. Two orange markers numbered **2** show its stops next to the proposed orders. The confirmation still sends the group. Use **Cancel draft** and **One delivery** to choose a single load instead.
+
+[![The five orders sit to the left of the map. Forklift 02 is selected and the orange markers identify Storage A and Packing D.](landscape-844.jpg)](rotation.json)
+
+The [touch check](../../../operator_ui/check_mobile_entry.mjs) changed orientation in four fresh visits on Windows. The table reports CSS pixels. Both the Chrome and WebKit runs checked the touch targets at their actual coordinates. The list and the complete map both fit in the review viewport.
+
+| Emulated touch | Map starts on entry | Map in review | Confirm target height |
+|---|---:|---:|---:|
+| [667 × 375](landscape-667.jpg) | 166 | 326 × 359 | 44 |
+| [844 × 390](landscape-844.jpg) | 164 | 457 × 374 | 44 |
+
+In [all four visits](rotation.json), both markers were unobstructed and the selected path matched #65. After cancellation the count stayed at zero and the single delivery retained its destination. Each visit ended with a separate, explicitly confirmed order to Shipping. The tests use emulated touch without a hardware phone.
+
 ## Read the last two route decisions
 
 The [fleet camera check](../../../operator_ui/check_fleet_cameras.mjs) sent two forklifts through the operator controls, switched from the cab to the map, and watched the last arrival with **In transit** selected. It compares both displayed requests and replies to the archived [QNX journal](../../endurance-v2/square-dispatch/wire.json.gz).
 
 One trial on the earlier draft `e950d79a2fe3` opened the results dialog instead of the order 2 exchange. A check of the first **Latest orders** update found a visible placeholder, a hidden recap and no visible order buttons. The recap had read the previous update's state. Its two buttons appeared one refresh late and moved the QNX controls.
 
-On `a2975b860f16` that first update showed orders 1 and 2, with the placeholder hidden. The operator could immediately inspect both exchanges in the command history, newest first. The standalone archive retains its original empty state and its separate checks. [Reproduce the check](../../../docs/TEAM_ONBOARDING.md#check-a-five-vehicle-shift).
+On `1d63946e6ab3` that first update showed orders 1 and 2, with the placeholder hidden. The operator could immediately inspect both exchanges in the command history, newest first. The standalone archive retains its original empty state and its separate checks. [Reproduce the check](../../../docs/TEAM_ONBOARDING.md#check-a-five-vehicle-shift).

@@ -52,22 +52,16 @@
   }
 }
 
-@media (max-width:640px) {
+@media (max-width:640px), (max-width:1079px) and (max-height:800px) {
   .deliveryEdition[data-fleet=true] {
-    & .fleetMast > div:first-child { width: 100%; max-width: 100%; }
-    & .fleetMast h1 { font-size: clamp(19px, 5.7vw, 24px); letter-spacing: -.04em; line-height: 42px; }
-    & #mobileOrders { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; }
     & #mobileOrders button {
       min-height: 44px; padding: 3px; font: 650 14px system-ui; color: #e9f5f6;
       background: #1b3039; border: 1px solid #506672; border-radius: 5px; text-decoration: none;
       &:is(:focus-visible, :hover) { outline: 2px solid #91e8d4; }
     }
     & .deliveryCommand:has(#deliveryDesk[data-composing]) #mobileOrders { display: none; }
-    & #deliveryForm #deliverySend { grid-area: auto / 1 / auto / -1; }
-    & #deliveryForm label { font-size: 12px; }
-    & #deliveryForm select { font-size: 14px; }
-    /* Show the numbered routes directly below the proposed orders.
-       Camera and replay links would cover the numbered pins on a phone. */
+    /* Show the numbered routes next to the proposed orders.
+       Camera and replay links would cover the numbered pins on a small map. */
     & > main:not(:has(.mapExpanded)) #drawing {
       display: flex; flex-direction: column; reading-flow: flex-visual;
       & > #map { order: -1; }
@@ -78,18 +72,62 @@
     & #map:has([data-dispatch-draft]) :is(#packingFloorPin, #rackFloorPin, [data-touch-vehicle-camera]) {
       visibility: hidden;
     }
+    & #deliveryDesk { scroll-margin: 12px; }
+    & #deliveryDesk:focus-visible { outline: 2px solid #91e8d4; }
+    & #deliveryDesk:has(#deliveryLocate[hidden]) #orderMap {
+      display: block; min-height: 44px; color: #a8efdf; background: none; border: 0; font: 600 14px system-ui;
+      text-decoration: underline; text-underline-offset: 4px;
+    }
+  }
+}
+
+/* Fit a first glance at the map on short screens. A preset is a route
+   review, so its rows can sit beside the route before confirmation.
+   Free text, live telemetry and expanded cameras keep their own layouts. */
+@media (641px <= width < 1080px) and (max-height:800px) {
+  .deliveryEdition[data-fleet=true] > main:not(:has(.mapExpanded)) {
+    display: grid; grid-template-columns: minmax(0, 1fr); reading-flow: grid-rows;
+    & > .deliveryCommand { display: contents; }
+    & .fleetMast { grid-area: 1/1/2/-1; }
+    & .fleetMast h1 { font-size: 23px; }
+    & #mobileOrders { display: block; }
+    & #mobileOrders button { padding-inline: 6px; min-width: 78px; }
+    & #deliveryForm :is(select, #deliverySend), & #factoryControlButton { min-height: 44px; }
+    & > .workspace { grid-area: 2/1; }
+    & #deliveryDesk { grid-area: 3/1; }
+    &:has(#deliveryDesk[data-composing]) {
+      & #deliveryDesk { grid-row: 2; }
+      & > .workspace { grid-row: 3; }
+    }
+    &:has(#deliveryDesk[data-composing] form[hidden] ~ #dispatchLegs:not([hidden])) {
+      grid-template-columns: minmax(300px, 42%) minmax(0, 1fr); column-gap: 8px;
+      & > .workspace { display: contents; }
+      & #deliveryDesk { min-width: 0; align-self: start; }
+      & #dispatchComposer { padding-block: 3px; }
+      & #dispatchComposer #dispatchLegs { margin-block: 2px; padding-block: 2px; }
+      & #dispatchStatus, & #dispatchLegs strong { text-wrap: balance; }
+      & #drawing { grid-area: 2/2; min-width: 0; }
+      & #drawing > #map { height: clamp(312px, 100svh - 16px, 380px); max-height: none; }
+      & :is(aside, #controlRoom, main > details) { grid-column: 1/-1; }
+      & #map #motionMonitor[data-phase=idle] { visibility: hidden; }
+    }
+  }
+}
+
+@media (max-width:640px) {
+  .deliveryEdition[data-fleet=true] {
+    & .fleetMast > div:first-child { width: 100%; max-width: 100%; }
+    & .fleetMast h1 { font-size: clamp(19px, 5.7vw, 24px); letter-spacing: -.04em; line-height: 42px; }
+    & #mobileOrders { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; }
+    & #deliveryForm #deliverySend { grid-area: auto / 1 / auto / -1; }
+    & #deliveryForm label { font-size: 12px; }
+    & #deliveryForm select { font-size: 14px; }
     &:has(#deliveryFindBox[data-tour-target]) #tourSpotlight span { right: -5px; top: -10px; }
     @media (max-width:360px) {
       & #dispatchComposer form[hidden] ~ #dispatchLegs button > span:last-child { display: block; }
     }
-    & #deliveryDesk { scroll-margin: 12px; }
-    & #deliveryDesk:focus-visible { outline: 2px solid #91e8d4; }
     & #deliveryDesk:not([data-composing]) .deliveryTitle {
       display: flex; align-items: center; justify-content: space-between; grid-column: 1/-1;
-    }
-    & #deliveryDesk:has(#deliveryLocate[hidden]) #orderMap {
-      display: block; min-height: 44px; color: #a8efdf; background: none; border: 0; font: 600 14px system-ui;
-      text-decoration: underline; text-underline-offset: 4px;
     }
     & #deliveryDesk .deliveryTitle h2 { font: 650 17px system-ui; color: var(--lw-type); }
   }
