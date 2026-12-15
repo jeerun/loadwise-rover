@@ -1,0 +1,103 @@
+{
+  "base": "https://loadwiserover.com/",
+  "engine": "chromium",
+  "visits": [
+    {
+      "version": "158.0.8127.108",
+      "errors": [],
+      "stats": [
+        {
+          "view": "Initial visit",
+          "samples": 120,
+          "firstPair": [
+            4324,
+            6,
+            6,
+            14,
+            14
+          ],
+          "lastPair": [
+            9094,
+            10.76,
+            10.76,
+            18.76,
+            18.76
+          ],
+          "timeToSecondPairMs": 19,
+          "p95IntervalAfterSecondMs": 43,
+          "maxIntervalAfterSecondMs": 94
+        },
+        {
+          "view": "Replay",
+          "samples": 120,
+          "firstPair": [
+            9151,
+            6,
+            6,
+            14,
+            14
+          ],
+          "lastPair": [
+            13910,
+            10.76,
+            10.76,
+            18.76,
+            18.76
+          ],
+          "timeToSecondPairMs": 42,
+          "p95IntervalAfterSecondMs": 44,
+          "maxIntervalAfterSecondMs": 46
+        }
+      ]
+    },
+    {
+      "version": "158.0.8127.108",
+      "errors": [],
+      "stats": [
+        {
+          "view": "Initial visit",
+          "samples": 120,
+          "firstPair": [
+            4317,
+            6,
+            6,
+            14,
+            14
+          ],
+          "lastPair": [
+            9047,
+            10.76,
+            10.76,
+            18.76,
+            18.76
+          ],
+          "timeToSecondPairMs": 19,
+          "p95IntervalAfterSecondMs": 45,
+          "maxIntervalAfterSecondMs": 83
+        },
+        {
+          "view": "Replay",
+          "samples": 120,
+          "firstPair": [
+            9097,
+            6,
+            6,
+            14,
+            14
+          ],
+          "lastPair": [
+            13855,
+            10.76,
+            10.76,
+            18.76,
+            18.76
+          ],
+          "timeToSecondPairMs": 40,
+          "p95IntervalAfterSecondMs": 44,
+          "maxIntervalAfterSecondMs": 49
+        }
+      ]
+    }
+  ],
+  "description": "Cold browser visits on a Windows workstation. Observed DOM sample clocks, not physical panel presentation times."
+}

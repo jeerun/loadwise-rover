@@ -1,0 +1,240 @@
+{
+  "study": "Packing D brake comparison",
+  "clock": "browser simulation · 25 Hz",
+  "run_id": "square-dispatch-4f26b7cb870805aa",
+  "journal_sha256": "3231d8a24ec4d365f04b7ed45673026bbadcfe11ec484b495a56b4e1b98b97bc",
+  "orders": [
+    [
+      "forklift",
+      "packing",
+      "shipping",
+      99
+    ],
+    [
+      "forklift-2",
+      "storage",
+      "packing",
+      65
+    ]
+  ],
+  "engine": "chromium",
+  "version": "158.0.8127.108",
+  "origin": "https://loadwiserover.com/",
+  "width": 1440,
+  "height": 900,
+  "touch": false,
+  "requests": [
+    "compare-stops.css",
+    "compare-stops.js",
+    "stop-entry.js"
+  ],
+  "errors": [],
+  "writes": [],
+  "views": {
+    "compare": "2685be69f887a96750e259669e67d54f13bdbb4f9efb072331383325f7d68d77",
+    "bend": "c60ec4716ef32b557d4e03145f93ab99dfdec422c75a42651505275e817c7ff9",
+    "routes": "f61466ed9a79bf2971fbb48095acf1ed2f85b70ae490e6478bf9655c819e2db4"
+  },
+  "samples": {
+    "wide": [
+      {
+        "clock": 10.76,
+        "cameraTime": 10.76,
+        "truck": "two",
+        "phase": "02 waits",
+        "reading": "0.00 m/s",
+        "distance": "0.00 m",
+        "oneLine": true,
+        "speed": "0.00 m/s",
+        "brake": "Brake at 6.64 s",
+        "cameraColours": 7784,
+        "graphColours": 12
+      },
+      {
+        "clock": 18.76,
+        "cameraTime": 18.76,
+        "truck": "two",
+        "phase": "02 moves",
+        "reading": "0.93 m/s",
+        "distance": "2.72 m",
+        "oneLine": true,
+        "speed": "0.93 m/s",
+        "brake": "Brake at 14.64 s",
+        "cameraColours": 8620,
+        "graphColours": 8
+      }
+    ],
+    "follow": [
+      {
+        "clock": 10.76,
+        "cameraTime": 10.76,
+        "truck": "one",
+        "phase": "02 waits",
+        "reading": "0.00 m/s",
+        "distance": "0.00 m",
+        "oneLine": true,
+        "speed": "0.00 m/s",
+        "brake": "Brake at 6.64 s",
+        "cameraColours": 8261,
+        "graphColours": 12
+      },
+      {
+        "clock": 18.76,
+        "cameraTime": 18.76,
+        "truck": "one",
+        "phase": "02 moves",
+        "reading": "0.93 m/s",
+        "distance": "2.72 m",
+        "oneLine": true,
+        "speed": "0.00 m/s",
+        "brake": "Brake at 14.64 s",
+        "cameraColours": 6194,
+        "graphColours": 8
+      }
+    ],
+    "bend": [
+      {
+        "clock": 14.24,
+        "cameraTime": 14.24,
+        "truck": "two",
+        "phase": "02 waits",
+        "reading": "0.00 m/s",
+        "distance": "0.00 m",
+        "oneLine": true,
+        "speed": "0.00 m/s",
+        "brake": "Brake at 10.12 s",
+        "cameraColours": 6908,
+        "graphColours": 46
+      },
+      {
+        "clock": 14.28,
+        "cameraTime": 14.28,
+        "truck": "two",
+        "phase": "02 resumes",
+        "reading": "0.93 m/s",
+        "distance": "1.97 m",
+        "oneLine": true,
+        "speed": "0.93 m/s",
+        "brake": "Brake at 10.16 s",
+        "cameraColours": 8039,
+        "graphColours": 65
+      }
+    ],
+    "equal": [
+      {
+        "clock": 14.24,
+        "cameraTime": 14.24,
+        "truck": "two",
+        "phase": "02 waits",
+        "reading": "0.00 m/s",
+        "distance": "0.00 m",
+        "oneLine": true,
+        "speed": "0.00 m/s",
+        "brake": "Brake at 10.12 s",
+        "cameraColours": 6908,
+        "graphColours": 46
+      },
+      {
+        "clock": 14.24,
+        "cameraTime": 14.24,
+        "truck": "two",
+        "phase": "02 waits",
+        "reading": "0.00 m/s",
+        "distance": "0.00 m",
+        "oneLine": true,
+        "speed": "0.00 m/s",
+        "brake": "Brake at 10.12 s",
+        "cameraColours": 6908,
+        "graphColours": 46
+      }
+    ],
+    "early": [
+      {
+        "clock": 14.24,
+        "cameraTime": 14.24,
+        "truck": "two",
+        "phase": "02 waits",
+        "reading": "0.00 m/s",
+        "distance": "0.00 m",
+        "oneLine": true,
+        "speed": "0.00 m/s",
+        "brake": "Brake at 10.12 s",
+        "cameraColours": 6908,
+        "graphColours": 46
+      },
+      {
+        "clock": 10.76,
+        "cameraTime": 10.76,
+        "truck": "two",
+        "phase": "02 waits",
+        "reading": "0.00 m/s",
+        "distance": "0.00 m",
+        "oneLine": true,
+        "speed": "0.00 m/s",
+        "brake": "Brake at 6.64 s",
+        "cameraColours": 7785,
+        "graphColours": 36
+      }
+    ],
+    "reset": [
+      {
+        "clock": 10.76,
+        "cameraTime": 10.76,
+        "truck": "two",
+        "phase": "02 waits",
+        "reading": "0.00 m/s",
+        "distance": "0.00 m",
+        "oneLine": true,
+        "speed": "0.00 m/s",
+        "brake": "Brake at 6.64 s",
+        "cameraColours": 7785,
+        "graphColours": 36
+      },
+      {
+        "clock": 18.76,
+        "cameraTime": 18.76,
+        "truck": "two",
+        "phase": "02 moves",
+        "reading": "0.93 m/s",
+        "distance": "2.72 m",
+        "oneLine": true,
+        "speed": "0.93 m/s",
+        "brake": "Brake at 14.64 s",
+        "cameraColours": 8620,
+        "graphColours": 9
+      }
+    ],
+    "finish": [
+      {
+        "clock": 10.76,
+        "cameraTime": 10.76,
+        "truck": "two",
+        "phase": "02 waits",
+        "reading": "0.00 m/s",
+        "distance": "0.00 m",
+        "oneLine": true,
+        "speed": "0.00 m/s",
+        "brake": "Brake at 6.64 s",
+        "cameraColours": 7784,
+        "graphColours": 36
+      },
+      {
+        "clock": 18.76,
+        "cameraTime": 18.76,
+        "truck": "two",
+        "phase": "02 moves",
+        "reading": "0.93 m/s",
+        "distance": "2.72 m",
+        "oneLine": true,
+        "speed": "0.93 m/s",
+        "brake": "Brake at 14.64 s",
+        "cameraColours": 8620,
+        "graphColours": 9
+      }
+    ]
+  },
+  "manifest": "1d63946e6ab39142da963a3fe1e28293b326acfbaf5bf41acc53da0f882a608e",
+  "ordersAfterExplicitSend": 2,
+  "openingSamples": 120,
+  "deepLink": true
+}

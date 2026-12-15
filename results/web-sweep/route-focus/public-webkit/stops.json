@@ -1,0 +1,240 @@
+{
+  "study": "Packing D brake comparison",
+  "clock": "browser simulation · 25 Hz",
+  "run_id": "square-dispatch-4f26b7cb870805aa",
+  "journal_sha256": "3231d8a24ec4d365f04b7ed45673026bbadcfe11ec484b495a56b4e1b98b97bc",
+  "orders": [
+    [
+      "forklift",
+      "packing",
+      "shipping",
+      99
+    ],
+    [
+      "forklift-2",
+      "storage",
+      "packing",
+      65
+    ]
+  ],
+  "engine": "webkit",
+  "version": "26.5",
+  "origin": "https://loadwiserover.com/",
+  "width": 390,
+  "height": 844,
+  "touch": true,
+  "requests": [
+    "compare-stops.css",
+    "compare-stops.js",
+    "stop-entry.js"
+  ],
+  "errors": [],
+  "writes": [],
+  "views": {
+    "compare": "bceaf8c2ed421984f7aafa01b41483e1fcbd4efa0aa62a5c66cd8bef330007e8",
+    "bend": "6bc19d40fcb82e2e9d6787bee6a99b72002232bb1fa2d0af0057321259f88a38",
+    "routes": "48074f9c4fc8700c9b74f4ade1ba2705543095fed9bcbc1e979e692a67cd496e"
+  },
+  "samples": {
+    "wide": [
+      {
+        "clock": 10.76,
+        "cameraTime": 10.76,
+        "truck": "two",
+        "phase": "02 waits",
+        "reading": "0.00 m/s",
+        "distance": "0.00 m",
+        "oneLine": true,
+        "speed": "0.00 m/s",
+        "brake": "Brake at 6.64 s",
+        "cameraColours": 8130,
+        "graphColours": 35
+      },
+      {
+        "clock": 18.76,
+        "cameraTime": 18.76,
+        "truck": "two",
+        "phase": "02 moves",
+        "reading": "0.93 m/s",
+        "distance": "2.72 m",
+        "oneLine": true,
+        "speed": "0.93 m/s",
+        "brake": "Brake at 14.64 s",
+        "cameraColours": 8870,
+        "graphColours": 9
+      }
+    ],
+    "follow": [
+      {
+        "clock": 10.76,
+        "cameraTime": 10.76,
+        "truck": "one",
+        "phase": "02 waits",
+        "reading": "0.00 m/s",
+        "distance": "0.00 m",
+        "oneLine": true,
+        "speed": "0.00 m/s",
+        "brake": "Brake at 6.64 s",
+        "cameraColours": 8673,
+        "graphColours": 35
+      },
+      {
+        "clock": 18.76,
+        "cameraTime": 18.76,
+        "truck": "one",
+        "phase": "02 moves",
+        "reading": "0.93 m/s",
+        "distance": "2.72 m",
+        "oneLine": true,
+        "speed": "0.00 m/s",
+        "brake": "Brake at 14.64 s",
+        "cameraColours": 6645,
+        "graphColours": 9
+      }
+    ],
+    "bend": [
+      {
+        "clock": 14.24,
+        "cameraTime": 14.24,
+        "truck": "two",
+        "phase": "02 waits",
+        "reading": "0.00 m/s",
+        "distance": "0.00 m",
+        "oneLine": true,
+        "speed": "0.00 m/s",
+        "brake": "Brake at 10.12 s",
+        "cameraColours": 7140,
+        "graphColours": 46
+      },
+      {
+        "clock": 14.28,
+        "cameraTime": 14.28,
+        "truck": "two",
+        "phase": "02 resumes",
+        "reading": "0.93 m/s",
+        "distance": "1.97 m",
+        "oneLine": true,
+        "speed": "0.93 m/s",
+        "brake": "Brake at 10.16 s",
+        "cameraColours": 8203,
+        "graphColours": 63
+      }
+    ],
+    "equal": [
+      {
+        "clock": 14.24,
+        "cameraTime": 14.24,
+        "truck": "two",
+        "phase": "02 waits",
+        "reading": "0.00 m/s",
+        "distance": "0.00 m",
+        "oneLine": true,
+        "speed": "0.00 m/s",
+        "brake": "Brake at 10.12 s",
+        "cameraColours": 7140,
+        "graphColours": 46
+      },
+      {
+        "clock": 14.24,
+        "cameraTime": 14.24,
+        "truck": "two",
+        "phase": "02 waits",
+        "reading": "0.00 m/s",
+        "distance": "0.00 m",
+        "oneLine": true,
+        "speed": "0.00 m/s",
+        "brake": "Brake at 10.12 s",
+        "cameraColours": 7140,
+        "graphColours": 46
+      }
+    ],
+    "early": [
+      {
+        "clock": 14.24,
+        "cameraTime": 14.24,
+        "truck": "two",
+        "phase": "02 waits",
+        "reading": "0.00 m/s",
+        "distance": "0.00 m",
+        "oneLine": true,
+        "speed": "0.00 m/s",
+        "brake": "Brake at 10.12 s",
+        "cameraColours": 7140,
+        "graphColours": 46
+      },
+      {
+        "clock": 10.76,
+        "cameraTime": 10.76,
+        "truck": "two",
+        "phase": "02 waits",
+        "reading": "0.00 m/s",
+        "distance": "0.00 m",
+        "oneLine": true,
+        "speed": "0.00 m/s",
+        "brake": "Brake at 6.64 s",
+        "cameraColours": 8131,
+        "graphColours": 35
+      }
+    ],
+    "reset": [
+      {
+        "clock": 10.76,
+        "cameraTime": 10.76,
+        "truck": "two",
+        "phase": "02 waits",
+        "reading": "0.00 m/s",
+        "distance": "0.00 m",
+        "oneLine": true,
+        "speed": "0.00 m/s",
+        "brake": "Brake at 6.64 s",
+        "cameraColours": 8131,
+        "graphColours": 35
+      },
+      {
+        "clock": 18.76,
+        "cameraTime": 18.76,
+        "truck": "two",
+        "phase": "02 moves",
+        "reading": "0.93 m/s",
+        "distance": "2.72 m",
+        "oneLine": true,
+        "speed": "0.93 m/s",
+        "brake": "Brake at 14.64 s",
+        "cameraColours": 8870,
+        "graphColours": 9
+      }
+    ],
+    "finish": [
+      {
+        "clock": 10.76,
+        "cameraTime": 10.76,
+        "truck": "two",
+        "phase": "02 waits",
+        "reading": "0.00 m/s",
+        "distance": "0.00 m",
+        "oneLine": true,
+        "speed": "0.00 m/s",
+        "brake": "Brake at 6.64 s",
+        "cameraColours": 8131,
+        "graphColours": 35
+      },
+      {
+        "clock": 18.76,
+        "cameraTime": 18.76,
+        "truck": "two",
+        "phase": "02 moves",
+        "reading": "0.93 m/s",
+        "distance": "2.72 m",
+        "oneLine": true,
+        "speed": "0.93 m/s",
+        "brake": "Brake at 14.64 s",
+        "cameraColours": 8870,
+        "graphColours": 9
+      }
+    ]
+  },
+  "manifest": "1d63946e6ab39142da963a3fe1e28293b326acfbaf5bf41acc53da0f882a608e",
+  "ordersAfterExplicitSend": 2,
+  "openingSamples": 120,
+  "deepLink": true
+}

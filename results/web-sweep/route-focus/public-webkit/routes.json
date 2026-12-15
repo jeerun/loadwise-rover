@@ -1,0 +1,106 @@
+{
+  "engine": "webkit",
+  "size": "390x844",
+  "touch": true,
+  "reducedMotion": "no-preference",
+  "manifest": "1d63946e6ab39142da963a3fe1e28293b326acfbaf5bf41acc53da0f882a608e",
+  "visits": [
+    {
+      "action": "five-order draft",
+      "ready_ms": 3160,
+      "action_ms": 3645,
+      "routes": [
+        "33 kg · #99 ADMIT",
+        "33 kg · #65 ADMIT",
+        "30 kg · #43 ADMIT",
+        "30 kg · #11 ADMIT",
+        "Visit · #147 ADMIT"
+      ],
+      "draft": "1eb823fbf377c2a7f0bacf1140377ce7f95d08ebd34f6049159c4dac442bf700",
+      "base_ms": 3862,
+      "fitted_ms": 3949,
+      "fitted": "ce7324712372e8a2f06cd4863e1243bcf3a550480ad7c3a6fc390d8b396b3776",
+      "traces": [
+        [
+          99,
+          "33.42"
+        ],
+        [
+          65,
+          "17.54"
+        ],
+        [
+          43,
+          "25.62"
+        ],
+        [
+          11,
+          "9.64"
+        ],
+        [
+          147,
+          "29.72"
+        ]
+      ],
+      "route65": "40ab43b8c937c2841422f823b2ea3697acac58ef03308e97b00ea186eabcafd3",
+      "route11": "ad953a57b3f2c0200295e024bf4cd532a5a45643e1d91a9b8ab194e69c7237b6",
+      "cancelled": "4186759ab7fd85f48c2c44a3bc6e188c72bd77ff35773181d5a5e3f61b3f6a2c",
+      "afterSend": [
+        {
+          "vehicle": "forklift",
+          "to": "shipping",
+          "seq": 99,
+          "mode": "RECORDED_QNX",
+          "decision": "ADMIT",
+          "run_id": "square-dispatch-4f26b7cb870805aa"
+        },
+        {
+          "vehicle": "forklift-2",
+          "to": "packing",
+          "seq": 65,
+          "mode": "RECORDED_QNX",
+          "decision": "ADMIT",
+          "run_id": "square-dispatch-4f26b7cb870805aa"
+        },
+        {
+          "vehicle": "carrier",
+          "to": "conveyor",
+          "seq": 43,
+          "mode": "RECORDED_QNX",
+          "decision": "ADMIT",
+          "run_id": "square-dispatch-4f26b7cb870805aa"
+        },
+        {
+          "vehicle": "carrier-2",
+          "to": "storage",
+          "seq": 11,
+          "mode": "RECORDED_QNX",
+          "decision": "ADMIT",
+          "run_id": "square-dispatch-4f26b7cb870805aa"
+        },
+        {
+          "vehicle": "scout",
+          "to": "dispatch",
+          "seq": 147,
+          "mode": "RECORDED_QNX",
+          "decision": "ADMIT",
+          "run_id": "square-dispatch-4f26b7cb870805aa"
+        }
+      ]
+    },
+    {
+      "action": "2D plan",
+      "ready_ms": 2985,
+      "drawnBeforePlan": true,
+      "action_ms": 3415,
+      "base_ms": 3417,
+      "fitted_ms": 3460,
+      "restored": "714c8364a9356d3841b270447a4077a4c8681d1d3a2b7ccb878b4b4ab612b304"
+    }
+  ],
+  "errors": [],
+  "writes": [],
+  "scope": "Ordinary visit. Browser scheduling is included.",
+  "version": "26.5",
+  "origin": "https://loadwiserover.com/"
+}

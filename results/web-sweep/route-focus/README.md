@@ -36,6 +36,34 @@ The [shift check](../../../operator_ui/check_shift_results.mjs) uses a controlle
 
 [Chrome](results-chromium.json) and [WebKit](results-webkit.json) exported the same [shift log](shift.json) at 77.0 simulated seconds. Check the recorded reply sequence and browser events separately in each order. The stop, resume and unload actions run in the browser.
 
+## Public checks
+
+[GitHub Pages](../../endurance-review/factory-square/online/releases/pages-2026-12-15-route-focus/pages-verification.json) at _09f637215b41_ and [loadwiserover.com](domain.json) served matching content across the 410 entries of manifest _1d63946e6ab3_. In separate fresh Windows visits to the [custom domain](https://loadwiserover.com/), both browsers traced the routes, cancelled, explicitly sent the group and restored the 3D view after selecting the plan. The [stop comparison](https://loadwiserover.com/?compare=stops) checks used a separate two-order draft and 120 paired samples. On the desktop, holding Enter on either preset started zero orders. Tab and Space selected #65 and Escape cancelled the draft. A separate [2D keyboard visit](public-chrome/plan-keyboard.jpg) completed explicit dispatch with WebGL disabled. These visits issued no network writes.
+
+| Browser | Selected route | Commands and distances | Two stops | Paired samples |
+|---|---|---|---|---|
+| Chrome 1440 × 900 | [Forklift 02](public-chrome/route65.jpg) | [Routes](public-chrome/routes.json) | [Cameras](public-chrome/compare.jpg) | [Checks](public-chrome/stops.json) |
+| WebKit 390 × 844, emulated touch | [Forklift 02](public-webkit/route65.jpg) | [Routes](public-webkit/routes.json) | [Cameras](public-webkit/compare.jpg) | [Checks](public-webkit/stops.json) |
+
+Use [the browser setup](../../../docs/TEAM_ONBOARDING.md#check-a-whole-shift) with the matching stage. Supplying the site URL uses the public delivery path without delaying scenery.
+
+~~~sh
+node operator_ui/check_floor_opening.mjs chromium build/loadwise-map/site build/public-a 1440x900 https://loadwiserover.com/
+node operator_ui/check_floor_opening.mjs webkit build/loadwise-map/site build/public-b 390x844 https://loadwiserover.com/
+node operator_ui/check_stop_comparison.mjs chromium https://loadwiserover.com/ build/public-c 1440x900
+node operator_ui/check_stop_comparison.mjs webkit https://loadwiserover.com/ build/public-d 390x844
+~~~
+
+### Reopen a study without losing the order
+
+A first automated visit read the blank tab before its HTML root existed. The [first-visit check](../../../operator_ui/check_first_visit.mjs) now waits for that root, the freight poster and the graph frame. For a manual check, send the default pallet to Shipping F. Open the freight replay from **Evidence**, then close the tab. Repeat three times on each site. [Chrome](public-chrome/reopen.json) and [WebKit with touch emulation](public-webkit/reopen.json) each kept order #99 across all six openings. The poster opened on frame 380 with the movie still unloaded. On the third opening on each host, Chrome played the video and paused on frame 398.
+
+### First visit on a limited connection
+
+In one [Chrome visit](public-chrome/network.json) with the cache disabled, a 390 × 844 CSS viewport, 2× pixel density, a 10 Mbit/s download limit and 110 ms configured latency, the five-job preset became visible after **12.285 s**. The draft appeared at **15.756 s**. The browser reported 12.10 MB across completed transfers, including 11.80 MB for the shared fleet document. The operator selected #65, saw both markers and cancelled with zero orders. To repeat, apply those limits before opening the domain, tap **Try all 5 robots** as soon as it appears, select **Forklift 02** and cancel. Allow time for this initial load when demonstrating over a slow connection.
+
+In two separate [Chrome visits to Compare stops](public-chrome/clock.json), the camera and timeline clocks matched from the first through the last of 120 samples on each visit and each replay. All these timings include workstation scheduling. They describe the browser on this machine and do not measure QNX response time.
+
 ## Time to a usable front view
 
 The [camera start test](../../../operator_ui/check_camera_start.mjs) opened a fresh Chrome process for each of [12 visits](camera-start.json) on a Windows desktop, with the same five orders and Forklift 02 selected from the operator controls. It alternated the two builds on loopback. Each table entry is the median of three visits. Times are in milliseconds. The browser clock ran normally.
