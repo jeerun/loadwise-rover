@@ -28,6 +28,32 @@ function validateShiftLog(raw) {
     if (!Array.isArray(value)) fail("Missing " + name + ".");
     return value;
   }
+  // Older exports have no motion events. A request is a point on the browser
+  // clock, not a measured interval at zero speed or an additional QNX grant.
+  function requests(row, timeline, admitted) {
+    if (!Object.hasOwn(row, "browser_motion_events")) return [];
+    const end = timeline.arrived_s ?? timeline.cancelled_s ?? captured;
+    let previous = timeline.requested_s, pending = false;
+    return collection(row.browser_motion_events, "browser motion events").map(value => {
+      const {time_s, action, source, xy_m} = object(value, "a browser motion event");
+      const operator = action === "stop" || action === "resume";
+      if (!admitted || (!operator && action !== "yield") ||
+          source !== (operator ? "browser operator" : "browser traffic")) {
+        fail("Unrecognized motion request or source in order " + row.order + ".");
+      }
+      number(time_s, "motion request time", true);
+      if (time_s < previous || time_s > end || time_s > captured) {
+        fail("Motion requests must stay in order and within the trip.");
+      }
+      if ((action === "resume") !== pending) fail("Check stop and resume order in the shift log.");
+      if (!Array.isArray(xy_m) || xy_m.length !== 2 || !xy_m.every(Number.isFinite)) {
+        fail("Invalid position for a motion request.");
+      }
+      previous = time_s;
+      pending = action === "stop";
+      return {time_s, action, source, xy_m: xy_m.slice()};
+    });
+  }
   function cargo(source) {
     return {
       cargo_id: text(source.cargo_id, "cargo identifier"), cargo_label: text(source.cargo_label, "cargo label"),
@@ -95,6 +121,7 @@ function validateShiftLog(raw) {
     }
     return {order: id, vehicle: text(row.vehicle, "vehicle", true), from: text(row.from, "pickup station", true),
       to: text(row.to, "destination station", true), phase, qnx, timeline, manifest,
+      browser_motion_events: requests(row, timeline, qnx.decision === "ADMIT"),
       placed_height_m: number(row.placed_height_m, "placement height")};
   });
   const station_inventory = collection(raw.station_inventory, "receiving inventory").map(input => {

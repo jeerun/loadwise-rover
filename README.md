@@ -6,6 +6,8 @@
 
 Choose **Try all 5 robots** and select **Forklift 02**. Follow the numbered route from Storage A to Packing D. **Send all 5 orders** starts four deliveries and a Scout visit. The browser simulates motion along routes admitted in recorded QNX 8.0 trials. [Preview on desktop and phone](results/web-sweep/route-focus/).
 
+[Review the five orders](https://loadwiserover.com/submission/Shift-Review.html?example=operator-stop) · Forklift 01 received a stop request at **14.6 s** and a resume request at **18.8 s**. Select Forklift 02 to check its own timeline. To review your run, choose **Save shift log** on the map and open the JSON in Shift review.
+
 **[Compare two stops at Packing D](https://loadwiserover.com/?compare=stops)** · On the left, Forklift 01 blocks the aisle. On the right, it clears the turn and 02 travels another **2.72 m** in the same 2.92 s. Move the brake time or select **Try 0.04 s apart** to see when 02 brakes and restarts. [See both screens and all 201 timings](results/web-sweep/stop-comparison/).
 
 **[Plan a shift with your own aisles](https://loadwiserover.com/submission/Aisle-Planner.html)** · Paste your aisle widths, distances and job list. Compare closures before scheduling maintenance. The browser runs the C++ route checks locally. Then [check the shift log](https://loadwiserover.com/submission/Aisle-Planner.html#review) for trips that went differently. Enter your own counts offline or try the practice log. [Try the 13-trip example](https://loadwiserover.com/submission/Aisle-Planner.html#receiving) · [Test 295 trips](docs/TEAM_ONBOARDING.md#test-a-shift-with-295-trips) · [Input format and scope](docs/TEAM_ONBOARDING.md#test-a-shift-with-your-own-aisles)

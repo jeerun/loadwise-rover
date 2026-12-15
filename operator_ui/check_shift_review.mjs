@@ -8,6 +8,7 @@ import {createServer} from "node:http";
 import {tmpdir} from "node:os";
 import path from "node:path";
 import {fileURLToPath, pathToFileURL} from "node:url";
+import {runInNewContext} from "node:vm";
 import {gunzipSync} from "node:zlib";
 import {until, withBrowser} from "./chromium.mjs";
 
@@ -23,6 +24,7 @@ const sources = {
   older: base + "/usability/online/shift-log.json",
   waiting: base + "/rack-slot-orders/offline/phone-shift.json",
   occupied: base + "/usability/pending-handoffs/shift-log.json",
+  motion: "results/web-sweep/route-focus/shift.json",
 };
 const logs = {}, hashes = {};
 for (const [name, file] of Object.entries(sources)) {
@@ -142,8 +144,68 @@ function checkRouteCase(view, age) {
   assert.ok(view.target.includes(native.guest_identity.release) && view.target.includes(native.guest_identity.processor));
 }
 
+// Only the checked-in parser is executable. User logs are data, never JavaScript.
+async function checkRequestParser() {
+  const parser = await readFile(path.join(root,"operator_ui/static/shift_review_data.js"),"utf8");
+  const validate = runInNewContext(parser+"\nvalidateShiftLog");
+  const data = JSON.parse(pageBytes.toString("utf8").match(/<script id="shiftExamples" type="application\/json">(.+?)<\/script>/)[1]);
+  for (const [id,key] of Object.entries({"two-truck":"two","first-delivery":"film","awaiting-placement":"occupied","operator-stop":"motion"})) {
+    assert.equal(data[id].sha256,hashes[sources[key]]);
+    assert.deepEqual(validate(data[id].log),validate(logs[key]),"Standalone and imported review disagree for "+id);
+  }
+  const [stop,resume] = logs.motion.orders[0].browser_motion_events;
+  const traffic = {time_s:25,action:"yield",source:"browser traffic",xy_m:[4,7]};
+  const again = {...stop,time_s:26};
+  const run = (events, decision="ADMIT") => {
+    const row = structuredClone(logs.motion.orders[0]);
+    row.timeline = {requested_s:3,loaded_s:4};
+    row.browser_motion_events = events;
+    row.phase = decision==="HOLD" ? "held" : "in_progress";
+    row.qnx.decision = decision;
+    const fixture = {...logs.motion,orders:[row],station_inventory:[],captured_sim_s:32};
+    return structuredClone(validate(fixture).orders[0].browser_motion_events);
+  };
+  assert.equal(validate(logs.older).orders[0].browser_motion_events.length,0);
+  for (const events of [[stop],[traffic],[stop,resume,traffic,again,{...resume,time_s:28}]]) {
+    assert.deepEqual(run(events),events);
+  }
+  for (const events of [null,[resume],[stop,stop],[stop,traffic],[traffic,stop],
+      [{...stop,time_s:2}],[{...stop,time_s:33}],[{...stop,time_s:NaN}],
+      [{...stop,source:"QNX"}],[{...traffic,source:"browser operator"}],
+      [{...stop,action:"go"}],[{...stop,xy_m:[3]}],[{...stop,xy_m:[0,Infinity]}]]) {
+    assert.throws(()=>run(events),/motion|resume/i);
+  }
+  assert.throws(()=>run([stop],"HOLD"),/motion/i);
+  const late = structuredClone(logs.motion);
+  late.orders[0].browser_motion_events[1].time_s = late.orders[0].timeline.arrived_s + .01;
+  assert.throws(()=>validate(late),/within the trip/i);
+}
+
+function checkMotion(reading, imported) {
+  const [first] = logs.motion.orders, events = first.browser_motion_events;
+  checkOrder(reading.order,first);
+  assert.equal(reading.order.file_sha256,hashes[sources.motion]);
+  assert.match(reading.order.source_note, imported ? /from your file/i : /recorded example/i);
+  assert.deepEqual(reading.actions,["stop","resume"]);
+  assert.deepEqual(Object.keys(reading.order.timeline),
+    ["requested_s","loaded_s","motion-0","motion-1","arrived_s","placement_started_s","placed_s"]);
+  assert.equal(reading.tag,"Stop requested · "+events[0].time_s.toFixed(3)+" s");
+  assert.equal(reading.markers.length,events.length);
+  assert.ok(reading.width>40 && reading.note);
+  const {requested_s,placed_s} = first.timeline;
+  for (const [i,{time_s,xy_m}] of events.entries()) {
+    const expected = (time_s-requested_s)/(placed_s-requested_s)*reading.width;
+    assert.ok(Math.abs(reading.markers[i]-expected)<1,"Motion marker on the selected order's time bar");
+    assert.deepEqual(reading.order.timeline["motion-"+i], {seconds:time_s,text:time_s.toFixed(3)+" s"});
+    assert.ok(reading.labels[i].includes(i ? "Resume requested" : "Stop requested"));
+    assert.ok(reading.labels[i].includes("Operator · X "+xy_m[0].toFixed(2)+" m · Y "+xy_m[1].toFixed(2)+" m"));
+  }
+  assert.ok(reading.labels[1].includes((events[1].time_s-events[0].time_s).toFixed(3)+" s after stop request"));
+}
+
 async function verify(record) {
-  assert.equal(record.schema, "loadwise-shift-review-browser/3");
+  await checkRequestParser();
+  assert.equal(record.schema, "loadwise-shift-review-browser/4");
   assert.equal(record.page_sha256, sha(pageBytes));
   assert.deepEqual(record.source_sha256, hashes);
   assert.match(record.browser, /^Chrome\//);
@@ -181,6 +243,13 @@ async function verify(record) {
     assert.equal(view.film.file_sha256, hashes[sources.film]);
     assert.equal(view.film_has_comparison, false);
     assert.deepEqual(view.film_order_ids, ["1"]);
+    checkMotion(view.motion.example,false);
+    checkMotion(view.motion.imported,true);
+    checkOrder(view.motion.second,logs.motion.orders[1]);
+    assert.deepEqual(view.motion.residual, {markers:[],actions:[],note:false,tag:null});
+    const motionImage = await readFile(path.join(out,name+"-motion.jpg"));
+    assert.equal(sha(motionImage),view.motion.screenshot_sha256);
+    assert.ok(motionImage.length>1000 && motionImage.readUInt16BE()===0xffd8);
     const queue = view.queue;
     assert.deepEqual(queue.actions, ["queueFilter","allOrdersFilter","allOrdersFilter","queueFilter","allOrdersFilter"]);
     assert.equal(queue.completed.count, 0);
@@ -322,7 +391,7 @@ if (python === "--check") {
     await writeFile(custom, JSON.stringify(edited));
     await writeFile(bad, "{");
     await mkdir(out, {recursive:true});
-    const record = {schema:"loadwise-shift-review-browser/3",page_sha256:sha(pageBytes),source_sha256:hashes,
+    const record = {schema:"loadwise-shift-review-browser/4",page_sha256:sha(pageBytes),source_sha256:hashes,
       scope:"Chrome on the workstation. The phone profile emulates a 390 px touch viewport. Import tests read local files.",views:{}};
     await withBrowser(python,chrome,async ({cdp,evaluate,onEvent,exceptions,info}) => {
       record.browser = info.product;
@@ -331,7 +400,7 @@ if (python === "--check") {
       onEvent("Network.requestWillBeSent", ({request,type}) => {
         if (!/^https?:/.test(request.url)) return;
         const pageRequest = type==="Document" && [httpUrl,httpUrl+"?example=first-delivery",httpUrl+"?example=awaiting-placement",
-          httpUrl+"?view=route-check"].includes(request.url);
+          httpUrl+"?view=route-check",httpUrl+"?example=operator-stop"].includes(request.url);
         const favicon = request.url === new URL("/favicon.ico",httpUrl).href;
         if (request.method !== "GET" || (!pageRequest && !favicon)) requests.push(request.url);
       });
@@ -348,6 +417,17 @@ if (python === "--check") {
           vehicle:text('vehicleName'),route:text('routeTitle'),phase:text('orderPhase'),cargo:text('orderCargo'),
           decision:text('qnxDecision'),mode:text('qnxMode'),sequence:text('qnxSequence'),run:text('qnxRun'),evidence:text('qnxEvidence'),
           inventory:text('inventory'),wait:text('waitTime'),timeline,overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth)};
+      })()`);
+      const motionState = () => evaluate(`(() => {
+        const bar = document.getElementById("timeBar").getBoundingClientRect();
+        const rows = Array.from(document.querySelectorAll("#timeline li[data-motion]"));
+        return {actions:rows.map(row=>row.dataset.motion),labels:rows.map(row=>row.innerText),
+          tag:document.querySelector("#shiftOrders [aria-pressed=true] .motion-tag")?.innerText ?? null,
+          note:!!document.getElementById("requestNote").getClientRects().length,width:bar.width,
+          markers:Array.from(document.querySelectorAll("#requestMarks i"),mark=>{
+            const rect = mark.getBoundingClientRect();
+            return rect.x+rect.width/2-bar.x;
+          })};
       })()`);
       const queueState = () => evaluate(`(() => {
         const el=id=>document.getElementById(id);
@@ -507,6 +587,19 @@ if (python === "--check") {
         const direct = await routeState();
         routeView.direct_visible = direct.route_visible && !direct.orders_visible;
         routeView.direct_default = direct.active_age;
+        await open(url+"?example=operator-stop");
+        assert.equal(await evaluate("document.getElementById('shiftSource').value"),"operator-stop");
+        const motion = view.motion = {example:{order:await snapshot(),...await motionState()}};
+        motion.second = await chooseOrder(2,touch);
+        const {actions,markers,note,tag} = await motionState();
+        motion.residual = {actions,markers,note,tag};
+        await upload(path.join(root,sources.motion),"document.getElementById('shiftSource').value==='imported'");
+        motion.imported = {order:await snapshot(),...await motionState()};
+        await evaluate("document.getElementById('timeline').scrollIntoView({block:'center',behavior:'instant'})");
+        await evaluate("new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)))");
+        const imported = Buffer.from((await cdp("Page.captureScreenshot",{format:"jpeg",quality:91,fromSurface:true})).data,"base64");
+        await writeFile(path.join(out,name+"-motion.jpg"),imported);
+        motion.screenshot_sha256 = sha(imported);
         await open(url+"?example=first-delivery");
         view.film = await snapshot();
         view.film_order_ids = await evaluate("[...document.querySelectorAll('#shiftOrders button')].map(x=>x.dataset.order)");
@@ -562,4 +655,4 @@ if (python === "--check") {
     await rmdir(temp);
   }
 }
-console.log("PASS shift review: native 250/251 ms route check, pending handoffs, occupied receiver, local imports and recovery");
+console.log("PASS shift review: native 250/251 ms route check, stop/resume markers, traffic parsing, pending handoffs, occupied receiver, imports and recovery");
