@@ -58,6 +58,7 @@ assert.deepEqual(ids(plan.legs), ["forklift","forklift-2"]);
 for (const [i, path] of paths.entries()) {
   const receipt = model.record(path.vehicle, pair[i].destination, open);
   assert.equal(path.seq, receipt.seq);
+  assert.equal(plan.legs[i].distance, receipt.distance_m);
   assert.deepEqual(path.xy, receipt.xy_m, "the preview draws every waypoint in the admitted route");
 }
 assert.equal(paths.length, 2);

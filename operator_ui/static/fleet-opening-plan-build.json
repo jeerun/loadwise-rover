@@ -1,0 +1,19 @@
+{
+  "schema": "loadwise-opening-plan-build/1",
+  "compiler": "esbuild 0.25.12",
+  "flags": [
+    "--minify",
+    "--target=es2020",
+    "--charset=utf8",
+    "--legal-comments=none"
+  ],
+  "sources": {
+    "operator_ui/static/fleet_opening_plan.js": "f11430d7774b22daf7b49fb28564ae7264b1ca0b79d10c412543f64f0b2e8722"
+  },
+  "output": {
+    "path": "operator_ui/static/fleet-opening-plan.min.js",
+    "public_path": "inline:open-fleet",
+    "bytes": 4226,
+    "sha256": "8c28a75e8620b584a48dcf52dcaead08bec9625d48e34e53f2dff8eb99ed1e3c"
+  }
+}

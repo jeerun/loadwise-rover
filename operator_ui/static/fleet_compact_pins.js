@@ -28,7 +28,9 @@ function compactFleetPins(layer, pins) {
     }
     const map = layer.parentElement;
     const bounds = layer.getBoundingClientRect();
-    const occupied = Array.from(map.querySelectorAll(fleetMapObstacles), el => el.getBoundingClientRect())
+    // A pair of touch labels can cover most of a short leg. Leave its path
+    // visible, with each marker tethered to the original survey position.
+    const occupied = Array.from(map.querySelectorAll(fleetMapObstacles+",.draftTrace.short"), el => el.getBoundingClientRect())
       .filter(r => r.width && r.height && intersects(r, bounds));
     // Read once before writing. Keep a station's enlarged touch area clear, too.
     const labels = ordered.map(pin => ({pin, box:pin.getBoundingClientRect()}));

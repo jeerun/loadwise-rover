@@ -12,7 +12,7 @@ function installShiftTour(desk, tour, launcher, mark) {
   show.after(next);
   const steps = [
     ["Find a carton", "Find a box by rack, tier and bay. Close the picker to return.", ["#deliveryFindBox"]],
-    ["Dispatch a vehicle", "Choose “Try all 5 robots” and check the numbered stops before you send. For your own request, use AI dispatch.", ["#dispatchConfirm", "#dispatchShift", "#deliverySend"]],
+    ["Dispatch a vehicle", "Choose “Try all 5 robots”. Select a row to trace its route before sending. Or try AI dispatch.", ["#dispatchConfirm", "#dispatchShift", "#deliverySend"]],
     ["Open a front camera", "Expand the map for all five cameras. Select a robot, then use the map thumbnail to return.", ["#fleetCameraBack", "[data-touch-vehicle-camera]", "#fleetCameraBrowse", "#mapSizeToggle"]],
     ["Track one truck or the fleet", "Choose In transit or one robot. The graph estimates arrival. Confirm each handoff to place a load.", ["#motionSource", "#motionMonitor > summary"]],
     ["Stop and resume", "Stop brakes the selected forklift. Resume after it stops. Watch the other robots on the map.", ["#fleetCameraTruckStop", "#fleetMapTruckStop"]],

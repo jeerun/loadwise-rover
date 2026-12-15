@@ -155,7 +155,8 @@ function verifyTelemetry(proof, orders, latestAtRest) {
   if (latestAtRest) {
     // The driving edition switches from In transit to Latest orders when
     // the last vehicle arrives. The two replies must remain identifiable.
-    assert.deepEqual(proof.empty,{rows:0,shown:true,packetOrders:[second.order,first.order]});
+    assert.deepEqual(proof.empty,{rows:0,shown:false,packetOrders:[second.order,first.order]});
+    assert.deepEqual(proof.recent.transition,{placeholder:false,recap:true,orders:[first.order,second.order]});
     assert.deepEqual(proof.recent.labels,["Latest orders","QNX · Latest orders","recent","true"]);
     assert.deepEqual(proof.recent.packets.map(p=>p.order),[second.order,first.order]);
     proof.recent.packets.forEach(verifyPacket);
@@ -671,6 +672,24 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, onEve
   record.map.zoom_span_px = {initial:initialSpan,after:span(planPose),restored:span(await pose())};
   await press("button[data-mode='orbit']");
   await source("moving");
+  // Inspect the very first switch to Latest orders. Waiting for a later
+  // poll could miss a blank panel that shifts the QNX buttons under a click.
+  const transition = latestAtRest && js(() => new Promise(resolve => {
+    const monitor = document.getElementById("motionMonitor");
+    const observer = new MutationObserver(() => {
+      if (monitor.dataset.recent !== "true") return;
+      observer.disconnect();
+      clearTimeout(timer);
+      const visible = el=>el.checkVisibility({visibilityProperty:true});
+      resolve({
+        placeholder:visible(monitor.querySelector(".motionFleetEmpty")),
+        recap:visible(monitor.querySelector(".shiftRecap")),
+        orders:Array.from(monitor.querySelectorAll(".srBrief button")).filter(visible).map(r=>Number(r.dataset.order))
+      });
+    });
+    const timer=setTimeout(()=>{observer.disconnect();resolve(null);},30000);
+    observer.observe(monitor,{attributes:true,attributeFilter:["data-recent"]});
+  }));
   await choose("fleetRate","4");
   await press("#fleetPause");
   await intoMap();
@@ -683,7 +702,13 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, onEve
   await until(async () => (await previews()).length === 0,"moving thumbnails to retire on arrival");
   record.completed = await previews();
   record.orders = await evaluate("squareFleetInspection().history.map(({order,vehicle,from,to,mode,run_id,decision,seq,arrived_at})=>({order,vehicle,from,to,mode,run_id,decision,seq,arrived_at}))");
-  const empty=await until(async()=>{const s=await telemetry();return s.empty && s.rows.length===0 && s;},"stationary fleet overview");
+  const arrival = await transition;
+  if (latestAtRest) assert.deepEqual(arrival,{placeholder:false,recap:true,orders:[1,2]},
+    "Render both results with the first Latest orders update");
+  const empty=await until(async()=>{
+    const s=await telemetry();
+    return (latestAtRest ? !s.empty && s.packetOrders.length===2 : s.empty) && s.rows.length===0 && s;
+  },"stationary fleet overview");
   t.empty={rows:empty.rows.length,shown:empty.empty,packetOrders:empty.packetOrders};
   if (latestAtRest) {
     const labels=await js(()=>{
@@ -693,7 +718,7 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, onEve
         monitor.querySelector(".fleetCommandFeed").dataset.context,monitor.dataset.recent];
     });
     assert.deepEqual(empty.packetOrders,[2,1]);
-    t.recent={labels,packets:[await packet(2),await packet(1)]};
+    t.recent={labels,transition:arrival,packets:[await packet(2),await packet(1)]};
   }
   await source("forklift-2");
   t.arrived=await observed("forklift-2","vehicle","map");

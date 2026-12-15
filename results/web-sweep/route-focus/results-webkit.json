@@ -1,0 +1,111 @@
+{
+  "origin": "http://127.0.0.1:59502/",
+  "engine": "webkit",
+  "width": 390,
+  "height": 844,
+  "touch": true,
+  "clock": "fixed browser simulation",
+  "errors": [],
+  "writes": [],
+  "resources": [
+    "fleet-results.css",
+    "fleet-results.js"
+  ],
+  "views": {
+    "dispatch": "28a8a13f444b298225eb794b3b1e5e90763f34da5f3697357cd441e89a32ed44",
+    "stop": "aed3d2f9d764e349f7f0eed06b94f5cffab0c8a5b0405038304dc21020171f46",
+    "partial": "e18f837b4af2b5c8947489a97f1c93d8581323b54c812c3526973c7e00ab84f6",
+    "complete-map": "f519ffd6f28fe2d1baaa6ee01367d7e02d0d36cf9a093ac461c1bd40f37ff2ea",
+    "results": "1ce3763400c47d4e1b38ba75de913f0f80ec29f865820af3fe471cba963eaf4d",
+    "visit": "da63f50c7b45ee3a75a04889e177518ca17b7481cdb736e82ac274b282d03b1b"
+  },
+  "version": "26.5",
+  "manifest": "1d63946e6ab39142da963a3fe1e28293b326acfbaf5bf41acc53da0f882a608e",
+  "orders": [
+    [
+      "forklift",
+      "shipping",
+      99,
+      "ADMIT",
+      "RECORDED_QNX",
+      "square-dispatch-4f26b7cb870805aa"
+    ],
+    [
+      "forklift-2",
+      "packing",
+      65,
+      "ADMIT",
+      "RECORDED_QNX",
+      "square-dispatch-4f26b7cb870805aa"
+    ],
+    [
+      "carrier",
+      "conveyor",
+      43,
+      "ADMIT",
+      "RECORDED_QNX",
+      "square-dispatch-4f26b7cb870805aa"
+    ],
+    [
+      "carrier-2",
+      "storage",
+      11,
+      "ADMIT",
+      "RECORDED_QNX",
+      "square-dispatch-4f26b7cb870805aa"
+    ],
+    [
+      "scout",
+      "dispatch",
+      147,
+      "ADMIT",
+      "RECORDED_QNX",
+      "square-dispatch-4f26b7cb870805aa"
+    ]
+  ],
+  "commands": [
+    {
+      "order": 1,
+      "seq": 99,
+      "request": "6bb2f2d61dc960a0ba539b7bfc43b51c816ce32d828b508b14c4f14d61280093",
+      "reply": "d426b1f3dda31f4b1c817d481036dbe8cd0a8a8937d1c5fb5ac4e2005e67517f"
+    },
+    {
+      "order": 2,
+      "seq": 65,
+      "request": "0731bfe3649b6ce0b9a09316b0b39cc38f9ec2df1546f4a7d55d47d852550b74",
+      "reply": "74deabdb047c1b8b43488c2ac8ee1a956dae0d320f798faf3398126b5166e257"
+    },
+    {
+      "order": 3,
+      "seq": 43,
+      "request": "adc437f8121c0278389bdd5609c7463fcf22527a302f7ad6c6ea145ec3fe6f70",
+      "reply": "df0b4a644e04353915530e724c827a34f6dbd0efca16cac36f3493bd64285bf6"
+    },
+    {
+      "order": 4,
+      "seq": 11,
+      "request": "12d982ff937d554693645e70ca0c958e0d39f21353b273cf8b8d4717782d6b47",
+      "reply": "c3b14b867c18f198e87c76d6ef7ab89289477e258f9d7588e0e3780134efad3e"
+    },
+    {
+      "order": 5,
+      "seq": 147,
+      "request": "8b0e2839c0a979e1e757f1c00b63530a4f0ceb64870fc3333b2ec8557c0c5848",
+      "reply": "96cb66ecd351a5774e696609ba6a5e0c8392f7f2f92f06aa3f64b094f22865bf"
+    }
+  ],
+  "log": "5b1b8c89852df825708e0e564917ae1e678b3724a6f0ce0509e7b6aeba833661",
+  "delayed": {
+    "start": 3.0000000000000013,
+    "end": 4.999999999999998,
+    "clock": "Browser clock  3.0 s – 5.0 s",
+    "elapsed": "2.0 s"
+  },
+  "totals": [
+    "4 / 4",
+    "126 kg",
+    "1 / 1",
+    "61.7 s"
+  ]
+}

@@ -50,6 +50,7 @@ try {
       const noOverflow = async () => assert.ok(await page.evaluate(() =>
         document.documentElement.scrollWidth <= innerWidth + 1), "Unexpected horizontal scrolling");
       const inReach = async id => {
+        const {width,height} = page.viewportSize();
         const [x,y,w,h] = await geometry(id);
         assert.ok(x >= 0 && y >= 0 && x+w <= width+1 && y+h <= height+1 && h >= 44,
           id+" must fit without scrolling and have a touch target at least 44 px high "+[x,y,w,h]);
@@ -124,16 +125,63 @@ try {
       assert.equal(await orders(), 0);
       // Moving the finder must preserve focus and the pending choice.
       await at("deliveryFindBox").focus();
-      for (const [vw,vh] of [[844,390],[width,height]]) {
+      for (const [vw,vh] of [[844,390],[1080,720],[844,390],[width,height]]) {
         await page.setViewportSize({width:vw,height:vh});
         await page.waitForFunction(narrow => document.querySelector("#deliveryFindBox")?.parentElement?.id ===
           (narrow ? "mobileOrders" : "fleetLaunch"), vw <= 640);
         assert.equal(await focus(), "deliveryFindBox");
         assert.equal(await at("deliveryFindBox").count(), 1);
-        assert.equal(await at("singleOrder").isVisible(), vw <= 640);
+        assert.equal(await at("singleOrder").isVisible(), vw === 844 || vw <= 640);
         assert.equal(await at("deliveryTo").inputValue(), "dispatch");
         await noOverflow();
       }
+      // Inspect a real landscape draft next to the map without sending it.
+      // Restoring the original orientation must retain the single-order choice.
+      const wide = width === 320 ? 667 : 844;
+      const short = width === 320 ? 375 : 390;
+      await page.setViewportSize({width:wide,height:short});
+      await page.waitForFunction(() => document.querySelector("#deliveryFindBox").parentElement.id === "fleetLaunch");
+      await page.evaluate(() => window.scrollTo({top:0,behavior:"instant"}));
+      await inReach("dispatchShift");
+      await inReach("singleOrder");
+      const home = await geometry("map");
+      assert.ok(home[1] >= 0 && short - home[1] >= 160, "Map must be visible above the fold");
+      await tap("singleOrder");
+      await inReach("deliveryLoad");
+      await inReach("deliveryTo");
+      await inReach("deliverySend");
+      await inReach("orderMap");
+      await tap("orderMap");
+      await tap("dispatchShift");
+      await page.waitForFunction(() => document.querySelectorAll("[data-draft-route]").length === 5);
+      const map = await geometry("map"), list = await geometry("dispatchLegs");
+      assert.ok(list[0] + list[2] <= map[0] && map[0] + map[2] <= wide + 1 &&
+        map[1] >= 0 && map[1] + map[3] <= short + 1 && map[2] >= 300, "Review beside map " + map);
+      const pick = page.locator("#dispatchLegs li:nth-child(2) button");
+      await pick.tap();
+      assert.equal(await pick.getAttribute("aria-pressed"), "true");
+      assert.match(await at("dispatchStatus").innerText(), /Storage A.*Packing D.*#65/);
+      const approval = await page.locator("path.draftTrace").getAttribute("data-route-seq");
+      const markers = await page.locator("[data-dispatch-draft]:not(.draftDim)").evaluateAll(pins =>
+        pins.map(pin => {
+          const r = pin.getBoundingClientRect();
+          return pin.contains(document.elementFromPoint(r.x+r.width/2, r.y+r.height/2))
+            ? pin.dataset.dispatchDraft : "covered";
+        }));
+      assert.equal(approval, "65");
+      assert.deepEqual(markers, ["2","2"]);
+      assert.equal(await at("dispatchConfirm").textContent(), "Send all 5 orders");
+      const confirm = await inReach("dispatchConfirm"), cancel = await inReach("dispatchCancel");
+      await noOverflow();
+      row.landscape = {wide,short,home,list,map,approval,markers,confirm,cancel};
+      await shot("landscape");
+      await tap("dispatchCancel");
+      row.landscape.afterCancel = await orders();
+      assert.equal(row.landscape.afterCancel, 0);
+      await page.setViewportSize({width,height});
+      await page.waitForFunction(() => document.querySelector("#deliveryFindBox").parentElement.id === "mobileOrders");
+      row.landscape.restored = await at("deliveryTo").inputValue();
+      assert.equal(row.landscape.restored, "dispatch");
       // Keyboard navigation remains possible when the compact bar is present.
       await at("singleOrder").focus();
       await page.keyboard.press("Enter");

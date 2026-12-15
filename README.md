@@ -4,7 +4,7 @@
 
 [Open the factory map](https://loadwiserover.com/) · [Take the tour](https://loadwiserover.com/?tour=1) · [Scan the map QR](results/web-sweep/one-map/LoadWise-Rover.png) · [Backup map](https://jeerun.github.io/loadwise-rover/)
 
-Dispatch four loads and a Scout from one screen. The browser simulates motion along routes admitted in recorded QNX 8.0 trials.
+Choose **Try all 5 robots** and select **Forklift 02**. Follow the numbered route from Storage A to Packing D. **Send all 5 orders** starts four deliveries and a Scout visit. The browser simulates motion along routes admitted in recorded QNX 8.0 trials. [Preview on desktop and phone](results/web-sweep/route-focus/).
 
 **[Compare two stops at Packing D](https://loadwiserover.com/?compare=stops)** · On the left, Forklift 01 blocks the aisle. On the right, it clears the turn and 02 travels another **2.72 m** in the same 2.92 s. Move the brake time or select **Try 0.04 s apart** to see when 02 brakes and restarts. [See both screens and all 201 timings](results/web-sweep/stop-comparison/).
 

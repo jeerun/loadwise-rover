@@ -1,5 +1,7 @@
 # Next executable work
 
+On a physical phone, ask a new operator to find where Forklift 02 will go and what the send button will do before tapping it. Let them rotate the phone. Check whether they can follow both numbered markers, cancel and start all five jobs without guidance. Record the first unexpected result, browser version and whether the address bar or a screen cutout covers a control. The [workstation checks](../results/web-sweep/route-focus/#check-a-proposal-in-landscape) use touch emulation.
+
 On a physical phone, open [the stop comparison](https://loadwiserover.com/?compare=stops). Ask a first-time operator to identify which truck is waiting and find a time when it brakes and starts again. Check that they can return to a two-order draft without sending it. Record the device, browser, first confusing action and whether they can distinguish route approval from the simulated braking response. [Desktop and touch-emulation checks](../results/web-sweep/stop-comparison/) cover the controls.
 
 For a first field comparison, use one anonymized past shift and a [blank tally](TEAM_ONBOARDING.md#compare-the-plan-with-a-shift-log) offline. Have the operator reconcile the three totals against the original shift log. Inspect the first exception with the floor supervisor. Record whether the difference came from an unmodelled turn, traffic, equipment availability, a changed load or a reporting gap. Keep unknown trips open until checked. Share only the agreed aggregate findings. No company worksheets belong in a pull request.
