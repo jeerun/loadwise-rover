@@ -1,0 +1,20 @@
+{
+  "schema": "loadwise-shift-board-style/1",
+  "compiler": "esbuild 0.25.12",
+  "flags": [
+    "--minify",
+    "--target=es2020",
+    "--charset=utf8",
+    "--legal-comments=none",
+    "--loader=css"
+  ],
+  "sources": {
+    "operator_ui/static/fleet_shift_board.css": "4518279a4f9469a72af6602f76dadb1b314db34dda1fbae9be8e6ee050c43d72"
+  },
+  "output": {
+    "path": "operator_ui/static/shift-board.min.css",
+    "public_path": "submission/shift-board.css",
+    "bytes": 2094,
+    "sha256": "149503fa4f634bd52f662985fddeddb0a6ecba7d3c8a02fd2af9d67fd4da5b06"
+  }
+}

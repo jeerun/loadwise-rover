@@ -446,6 +446,39 @@ python -m operator_ui.traffic_stop_optics --encode build/fault-view/optics --arc
 
 Check vehicle clearance in frame at both ends of the window. GPU output can differ across drivers. Preserve existing run files. The capture and WebP encoding are the only steps that require Isaac or an image encoder.
 
+## Check a five-vehicle shift
+
+On [the map](https://loadwiserover.com/), choose **Try all 5 robots**. Previewing sends no orders. After **Send 5 orders**, the strip under **Fleet activity** accounts for each vehicle once. On a narrow display it sits below the drawing. **En route** counts moving vehicles with no operator stop. A scheduled departure can have an ETA while the truck waits. **Placed** counts completed handoffs, so it stays at four when the empty Scout finishes the fifth order.
+
+Select **Timeline** for the order list and recorded QNX route approvals. In the expanded map, **In transit** switches to **Latest orders** after the last arrival. The ETA rows clear and the panel keeps up to five historical orders. Reset clears both. **Review unload** focuses the first enabled handoff and leaves the load on board. Verify the order, then use the separate placement button. Pause freezes the shift clock. Stop brakes the selected vehicle in the browser. Neither sends a command to a machine.
+
+Use the loopback server in [Verify the map launch](#verify-the-map-launch). Put Playwright on the Node module path and set `CHROME_PATH` to the browser executable. The first check uses the page controls, including keyboard and touch. The clock supplies fixed simulation times. The two camera checks sample a turn and a stationary view respectively. Choose fresh output paths.
+
+```text
+node operator_ui/check_shift_board.mjs chromium http://127.0.0.1:8834/ build/strip/desktop 1440x900
+node operator_ui/check_shift_board.mjs webkit http://127.0.0.1:8834/ build/strip/touch 390x844
+node operator_ui/check_cab_motion.mjs chromium http://127.0.0.1:8834/ build/strip/chrome-motion 1440x900
+node operator_ui/check_cab_motion.mjs webkit http://127.0.0.1:8834/ build/strip/webkit-motion 390x844
+node operator_ui/check_fleet_floor_reflection.mjs PYTHON CHROME http://127.0.0.1:8834/ --repeat build/strip/held.json
+node operator_ui/check_fleet_cameras.mjs --check
+node operator_ui/check_fleet_cameras.mjs PYTHON CHROME http://127.0.0.1:8834/submission/Fleet-Orders.html?drive=curves
+```
+
+The last two commands distinguish the archived stand-alone camera contract from the driving edition. The public edition keeps both route replies, latest first. The check reads each exchange again after arrival and compares it to the original request and reply in the native archive.
+
+The browser scene uses [survey coordinates](../sim/factory_square.json). [Service banks](../operator_ui/static/fleet_service_banks.js) adds cabinet assemblies, conduits and labels beside the portals. It samples the coating in world coordinates so texture stays fixed as the camera moves. [Yard edge](../operator_ui/static/fleet_yard_edge.js) places vent panels along the shipping wall and an industrial backdrop beyond the playable area for the perspective cameras. These are visual parts. Routing, collision geometry, payloads and native decisions are unchanged.
+
+For edits to these sources or `fleet_shift_board.js` and `fleet_shift_board.css`, use esbuild 0.25.12. Each build command writes its minified asset and source digests. The stage checks the two integrity attributes and the combined 18 KiB limit.
+
+```text
+python -m operator_ui.paired_optics_build --shift-board --build ESBUILD
+python -m operator_ui.paired_optics_build --board-style --build ESBUILD
+python -m operator_ui.paired_optics_build --shift-board --check
+python -m operator_ui.paired_optics_build --board-style --check
+```
+
+When the loader changes, regenerate its shared presentation with `python -m scripts.stage_judge_site --register-shared-pages` and inspect the diff before refreshing browser captures. Keep the original route recordings intact.
+
 ## Verify the map launch
 
 Run these from the repository root. Replace `PYTHON` and `CHROME` with the executable paths on the review machine.

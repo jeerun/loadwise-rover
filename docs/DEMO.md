@@ -18,6 +18,12 @@ The private **Control Room** cut uses the same 2:58.04 timebase. The opening fol
 | 2:16 | Open [Traffic stop](https://loadwiserover.com/submission/Traffic-Stop.html). Here a QNX process exits. Follow the last grant through expiry to host braking in the separate recorded experiment. |
 | 2:46 | Scan the QR or enter **loadwiserover.com** to run a new browser shift. |
 
+### Follow the load from the map
+
+Look for **4 picking up · 1 waiting** as the shift starts. Open **Forklift 02** and follow the [approach to Packing D](../results/web-sweep/operator-floor/packing-14s.jpg). The signs and cabinets along the transfer court help locate the vehicle after a turn. Switch to the map to find the same truck.
+
+On arrival, [Review unload](../results/web-sweep/operator-floor/review-unload.jpg) takes you to a waiting order. Check its destination before placing the load. **Timeline** lets you match each order to its recorded QNX decision. When the last vehicle arrives, the ETA rows empty and **Latest orders** keeps the route decisions available for inspection. The browser moves the vehicles. The separate **Traffic stop** study shows controller loss.
+
 ### Give the operator a maintenance decision
 
 Open **Aisle planner** in the map header. On a narrow screen the link reads **Planner**. It opens in a separate tab. The map still owns its jobs. The planner has no connection to a vehicle.

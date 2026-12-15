@@ -720,6 +720,11 @@ def expanded_assets(archive,prefix=""):
                                 "fleet_pickup_proof.js","fleet_pickup_proof.css","fleet-workspace.min.js",
                                 "fleet-workspace.min.css","fleet-workspace-build.json","fleet-workspace-style-build.json"))
                             studio_code+=("operator_ui/check_pickup_shortcut.mjs",)
+                        if b'checked_bundle(bundle="shift-board")' in drive_source:
+                            studio_code+=tuple("operator_ui/static/"+file for file in (
+                                "fleet_shift_board.js","fleet_shift_board.css","fleet_service_banks.js","fleet_yard_edge.js",
+                                "shift-board.min.js","shift-board.min.css","shift-board-build.json","shift-board-style-build.json"))
+                            studio_code+=("operator_ui/check_shift_board.mjs",)
                         if b'checked_bundle(bundle="pickup-scene")' in drive_source:
                             studio_code+=("operator_ui/pickup_motion.py",)
                             studio_code+=tuple("operator_ui/static/"+name for name in (

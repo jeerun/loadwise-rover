@@ -307,6 +307,32 @@ def register(files, application, loader_name, *, register_transport=False):
     tour_sri = base64.b64encode(sha256(tour_style).digest()).decode()
     tag += f'<script src="fleet-workspace.js" integrity="sha256-{workspace_sri}" crossorigin="anonymous"></script>'
     sheet += f'<link rel="stylesheet" href="fleet-tour.css" integrity="sha256-{tour_sri}" crossorigin="anonymous">'
+    # The public desk reuses the original order, receiver and roster updates.
+    # Only static optical fittings and a read-out are added to the survey.
+    board = checked_bundle(bundle="shift-board")
+    board_style = checked_bundle(bundle="board-style")
+    files["submission/shift-board.js"] = board
+    files["submission/shift-board.css"] = board_style
+    board_sri = base64.b64encode(sha256(board).digest()).decode()
+    style_sri = base64.b64encode(sha256(board_style).digest()).decode()
+    tag += f'<script src="shift-board.js" integrity="sha256-{board_sri}" crossorigin="anonymous"></script>'
+    sheet += f'<link rel="stylesheet" href="shift-board.css" integrity="sha256-{style_sri}" crossorigin="anonymous">'
+    # A vehicle can already have an ETA while waiting for a departure slot.
+    # Count only active routes. The strip reports waiting and braking separately.
+    moving = 'setCopy($("shiftMoving"), String(state.vehicles.filter(v => v.eta_remaining_s != null).length));'
+    edits[moving] = moving.replace("v.eta_remaining_s != null", 'v.state === "Moving" && !v.operator_stop')
+    paint = "      renderHandoffs(state, latest);"
+    edits[paint] = paint + "\n      window.showShiftStrip?.(state);"
+    unavailable = '        setCopy(announcement, feedback || "No available vehicle has an approved route to this destination. Choose another destination or use manual controls.");'
+    edits[unavailable] = """        const kinds = visit ? ["scout"] : loads.get(loadField.value).vehicles;
+        const pool = state.vehicles.filter(v => kinds.includes(v.kind));
+        const busy = pool.length && pool.every(v => v.handling || v.cargo_aboard ||
+          v.eta_remaining_s != null || v.state === "Waiting" || v.state === "Requesting");
+        const message = busy ? "No available vehicle for another " +
+          (visit ? "visit. Scout is busy." : loadField.value === "loaded-pallet" ?
+           "pallet. Both forklifts are busy." : "case. Both carriers are busy.") :
+          "No available vehicle has an approved route to this destination. Choose another destination or use manual controls.";
+        setCopy(announcement, feedback || message);"""
     # Only a visit to the paired pickup requests poses and WebGL dressing.
     motion = checked_bundle(bundle="pickup-scene")
     poses_hash = pickup_motion.register(files, motion, register_transport)
