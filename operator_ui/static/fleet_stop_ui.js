@@ -216,15 +216,23 @@
       cancelAnimationFrame(playFrame);playFrame=0;
       play.textContent=current===finish?"Replay both":"Play both";
     }
-    function animate() {
+    function animate(opening=false) {
       pause();
       if (current===finish) draw(-lead);
-      const origin=performance.now(),start=current;
+      // Hold the first pose while the renderer warms up. If the screen is
+      // busy, extend playback instead of skipping a brake or a restart.
+      // Every paint advances at most one simulation step in BOTH panels.
+      const step=1000/hz;
+      let lastPaint=opening?null:performance.now(), elapsed=0;
       function tick(now) {
         if (!d.open || document.hidden) return pause();
-        const t=Math.min(finish,start+Math.floor(Math.max(0,now-origin)*hz/1000));
-        if (t!==current) draw(t);
-        if (t===finish) pause();
+        if(lastPaint!==null) elapsed+=Math.max(0,now-lastPaint);
+        lastPaint=now;
+        if(elapsed>=step) {
+          elapsed%=step;
+          draw(current+1);
+        }
+        if (current===finish) pause();
         else playFrame=requestAnimationFrame(tick);
       }
       play.textContent="Pause";
@@ -289,7 +297,7 @@
       }
       resize.observe(route);
       current=finish;
-      if(!reduced.matches) animate();
+      if(!reduced.matches) animate(true);
       else {draw(finish);pause()}
     };
   };

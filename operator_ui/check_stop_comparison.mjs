@@ -265,8 +265,28 @@ async function browserCheck() {
     await p.close();
     // Cold deep link, normal motion, actual frame clock and a close during replay.
     const q=await create("no-preference");
+    // A slow first paint used to skip most of the braking event. Observe
+    // completed DOM updates from navigation, before the first animation tick.
+    await q.addInitScript(()=>{
+      window.stopSamples=[];
+      new MutationObserver(()=>{
+        const sections=document.querySelectorAll("#stopComparison[open] section");
+        if(sections.length!==2)return;
+        const row=Array.from(sections,s=>[
+          Number(s.dataset.clock),Number(s.querySelector(".sc-camera canvas").dataset.time)
+        ]).flat();
+        if(row[0]!==stopSamples.at(-1)?.[0])stopSamples.push(row);
+      }).observe(document,{subtree:true,attributes:true,attributeFilter:["data-clock"]});
+    });
     await start(q,"?compare=stops");await ready(q);
     await q.waitForFunction(()=>document.querySelector("#sc-play").textContent==="Replay both");
+    const rows=await q.evaluate(()=>window.stopSamples);
+    assert.equal(rows.length,120,"Skipped a simulation sample on first playback");
+    for(const [i,row] of rows.entries()) {
+      const a=(150+i)/25,b=(350+i)/25;
+      assert.deepEqual(row,[a,a,b,b],"First playback camera clocks at sample "+i);
+    }
+    report.openingSamples=rows.length;
     await tap(q,"#sc-play");
     await q.waitForFunction(()=>document.querySelector("#sc-play").textContent==="Pause");
     await tap(q,"#sc-close");

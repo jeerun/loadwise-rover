@@ -160,7 +160,7 @@ def camera_locator_edits():
     refresh();
   };""",
         "  let lastCoveredMapPaint = -Infinity;":
-            """  let lastCoveredMapPaint = -Infinity, cameraSubject = "";
+            """  let lastCoveredMapPaint = -Infinity, cameraSubject = "", preparedMap=0;
   document.addEventListener("loadwise:camera-vehicle", event => {
     cameraSubject = event.detail.vehicle || "";
     lastCoveredMapPaint = -Infinity;
@@ -303,6 +303,18 @@ def register(files, application, loader_name, *, register_transport=False):
   };"""
     monitor = '  narrow.addEventListener("change", positionMonitor);'
     edits[monitor] = monitor + '\n  window.installStopComparison?.(monitor,readFleetExchange);'
+    # The modal has its own renderer. Avoid an expensive second paint of the
+    # covered factory during its first turn. Never touch the scheduler clock.
+    map_guard = '    if($("pilot")?.open||!area.clientWidth)return;'
+    edits[map_guard] = '    if(document.documentElement.classList.contains("comparingStops"))return;\n' + map_guard
+    # Batch WebGL program creation before the first map draw and once when
+    # the optional production hall arrives. Do not recompile per vehicle.
+    map_paint = "      gl.render(world,camera());"
+    edits[map_paint] = """      if(fleet?.active && window.top===window){
+        const phase=window.fleetEnvironmentInspection?2:1;
+        if(phase>preparedMap){gl.compile(world,camera());preparedMap=phase}
+      }
+""" + map_paint
     history = '    previousCount = state.history.length;'
     edits[history] = history + """
     const compareStops=document.getElementById("compareStops");

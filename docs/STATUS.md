@@ -2,7 +2,7 @@
 
 **Packing D brake comparison** · [Two independent browser schedules](../results/web-sweep/stop-comparison/) use recorded QNX approvals #99 and #65. We checked all 201 brake times at 25 Hz. At the end of the observation window, 02 was waiting in 88 cases. In 70 it had braked and resumed. In 43 it continued without an operator-induced brake. These counts describe the slider inputs. No physical or guest timing claims follow from them.
 
-The staged manifest `12b00f2cbf94` passed 410 file checks, both galleries, three first visits, the six-step tour and the desktop and touch-emulated five-job checks. The [4K team edit](TEAM_ONBOARDING.md#verify-the-operator-floor-cut) retains the earlier film source. The archived operator HTML, square survey, native journal and vehicle limits are unchanged.
+The staged manifest `7d8234d28d53` passed 410 file checks, both galleries, three first visits, the six-step tour and the desktop and touch-emulated five-job checks. The [4K team edit](TEAM_ONBOARDING.md#verify-the-operator-floor-cut) retains the earlier film source. The archived operator HTML, square survey, native journal and vehicle limits are unchanged.
 
 **Operator floor on Pages** · The [hosted build](../results/endurance-review/factory-square/online/releases/pages-2026-12-15-operator-floor/pages-verification.json) matched all 407 assets, manifest `eb1916617e25` and the landing page at `c4fdc33b5180`. Five [public browser visits](../results/endurance-review/factory-square/online/README.md) covered the entry screen, two deliveries, a rack exchange, practice and the QNX index. The camera timing and lighting measurements below used the same staged files locally.
 

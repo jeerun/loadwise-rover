@@ -76,6 +76,7 @@ function stopComparisonCamera(source, motion) {
     return rig;
   });
   const cache=new WeakMap();
+  let prepared=false;
   const render=(canvas,frame,view) => {
     if (gl.getContext().isContextLost()) throw Error("Tracking view unavailable");
     const actor=frame[view], [x,y]=actor.pos;
@@ -93,6 +94,9 @@ function stopComparisonCamera(source, motion) {
       lens.updateProjectionMatrix();
       if(gl.domElement.width!==canvas.width || gl.domElement.height!==canvas.height)
         gl.setSize(canvas.width,canvas.height,false);
+      // Queue the material programs together before the first draw requests
+      // uniforms. The second view shares this renderer and shader cache.
+      if(!prepared) {gl.compile(room,lens);prepared=true}
       gl.render(room,lens);
       canvas.getContext("2d",{alpha:false}).drawImage(gl.domElement,0,0);
       cache.set(canvas,key);
