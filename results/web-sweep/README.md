@@ -4,7 +4,7 @@ These two browser checks protect what a judge sees first. They exercise browser 
 
 ## Every page, desktop and phone
 
-`operator_ui/check_web_sweep.mjs` opens every `submission/*.html` page over `file://` with http, https, ws and wss blocked. It loads each page at 1280 × 900 and again at 390 × 844 with mobile and touch emulation. It also loads seven judge addresses that select a state on load, such as `Fleet-Orders.html?tour=1`, `Pallet-Rack.html?carton=F-N2-L3-B5&view=carry` and `Factory-Control.html#incident` (six until December 1, when that last address was added). After the load event it waits at least 2.5 s on the desktop and 2 s on the phone, until 1.5 s pass without network activity, for at most 8 s.
+`operator_ui/check_web_sweep.mjs` opens every `submission/*.html` page over `file://` with HTTP, HTTPS, WS and WSS blocked. It loads each page at 1280 × 900 and again at 390 × 844 with mobile and touch emulation. It also opens nine addresses that select a state on load. These include `Fleet-Orders.html?tour=1`, `Pallet-Rack.html?carton=F-N2-L3-B5&view=carry` and both the route decision and operator stop in Shift review. After the load event it waits at least 2.5 s on the desktop and 2 s on the phone, until 1.5 s pass without network activity, for at most 8 s.
 
 A load fails on any of these:
 
@@ -21,6 +21,8 @@ Chrome cancels a media request when an element changes its source. A cancelled r
 node operator_ui/check_web_sweep.mjs .venv/Scripts/python.exe "C:/Program Files/Google/Chrome/Application/chrome.exe"
 node operator_ui/check_web_sweep.mjs --check
 ```
+
+Commit the refreshed `results/web-sweep/receipt.json` with the page export. The pull-request check `python -m scripts.check_repo_hygiene --changed-since HEAD^1` compares the bytes and SHA-256 of each new or edited top-level submission page with that receipt. It reads the committed blobs even in a sparse checkout. The full evidence job checks the entire inventory and all recorded visits.
 
 ## The five-minute judge path
 

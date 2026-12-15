@@ -3,6 +3,7 @@
 The checks read Git objects, not the working tree:
 - every tracked file in HEAD must be at most 50 MiB (GitHub refuses files over 100 MiB);
 - with --changed-since REV, every file added or changed since REV must be at most 25 MiB;
+- with --changed-since REV, a new or edited submission/*.html page must match the offline Chrome sweep;
 - tracked Markdown and HTML must not send readers to a branch other than main: every ref in
   .../tree/<ref>, .../blob/<ref>, .../raw/<ref>, .../commits/<ref>, refs/heads/<ref> and --branch <ref> must be
   main, a commit SHA (7 to 40 hex digits), a v-numbered release tag (v1, v6.2.0) or one of the listed third-party
@@ -25,6 +26,7 @@ usage:
   python -m scripts.check_repo_hygiene --print-baseline       files in HEAD over the change limit
 """
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -38,6 +40,7 @@ TRACKED_LIMIT = 50 * MIB
 CHANGED_LIMIT = 25 * MIB
 BASELINE = ROOT / "scripts" / "size_baseline.json"
 SCHEMA = "loadwise-size-baseline/1"
+SWEEP = "results/web-sweep/receipt.json"
 DESCRIPTION = ("Tracked files above the 25 MiB pull-request limit when the size guard was introduced. Each entry is "
                "exempt only while its path holds this exact Git blob. Split, shrink or move a listed file to retire "
                "its entry. Adding or refreshing an entry needs owner review.")
@@ -205,7 +208,17 @@ def check(repo, base=None, baseline=None, tracked_limit=TRACKED_LIMIT, changed_l
     limit = min(tracked_limit, changed_limit) if base else tracked_limit
     exempt = {path for path, oid in entries if baseline.get(path, {}).get("blob") == oid}
     pages = [(path, oid) for path, oid in entries if PurePosixPath(path).suffix.lower() in LINK_SUFFIXES]
-    needed = sorted({oid for path, oid in entries if path not in exempt} | {oid for _, oid in pages})
+    needed = {oid for path, oid in entries if path not in exempt} | {oid for _, oid in pages}
+    # The pull-request job has a sparse checkout. The full browser sweep still
+    # checks the page inventory, deep links and outcomes in the evidence job.
+    changed_html = {path for path, _ in pages if base and re.fullmatch(r"submission/[^/]+\.html", path)}
+    sweep_oid = None
+    if changed_html:
+        record = git(repo, "ls-tree", "HEAD", "--", SWEEP).split()
+        if record and record[1] == b"blob":
+            sweep_oid = record[2].decode()
+            needed.add(sweep_oid)
+    needed = sorted(needed)
     fetched = prefetch(repo, needed)
     size = sizes(repo, needed)
     # Every non-exempt file is already sized; only small receipts are read (large contact data is not one).
@@ -215,6 +228,18 @@ def check(repo, base=None, baseline=None, tracked_limit=TRACKED_LIMIT, changed_l
         if path in exempt:
             size.setdefault(oid, baseline[path]["bytes"])
     errors, warnings = [], []
+    sweep_pages = {}
+    if changed_html:
+        if sweep_oid and size[sweep_oid] <= RECEIPT_LIMIT:
+            try:
+                sweep = json.loads(git(repo, "cat-file", "blob", sweep_oid))
+            except (ValueError, UnicodeError):
+                sweep = None
+            if (isinstance(sweep, dict) and sweep.get("schema") == "loadwise-web-sweep/1"
+                    and isinstance(sweep.get("pages"), dict)):
+                sweep_pages = sweep["pages"]
+        if not sweep_pages:
+            errors.append((SWEEP, "missing or invalid offline sweep for the changed submission pages"))
     for path, oid in entries:
         if size[oid] <= limit:
             continue
@@ -227,6 +252,14 @@ def check(repo, base=None, baseline=None, tracked_limit=TRACKED_LIMIT, changed_l
     for path, oid in pages:
         by_oid.setdefault(oid, []).append(path)
     for oid, data in contents(repo, sorted(by_oid)):
+        for path in by_oid[oid]:
+            if path in changed_html and sweep_pages:
+                saved = sweep_pages.get(PurePosixPath(path).name)
+                if (not isinstance(saved, dict) or saved.get("bytes") != len(data)
+                        or saved.get("sha256") != hashlib.sha256(data).hexdigest()):
+                    errors.append((path, "offline receipt does not match this page. "
+                                   "Rerun node operator_ui/check_web_sweep.mjs PYTHON CHROME "
+                                   "and commit results/web-sweep/receipt.json"))
         for line, text in branch_links(data):
             for path in by_oid[oid]:
                 errors.append((f"{path}:{line}", f"links to a branch other than main ({text}); point readers at main, "
