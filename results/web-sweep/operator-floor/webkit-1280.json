@@ -1,0 +1,506 @@
+{
+  "engine": "webkit",
+  "version": "26.5",
+  "base": "http://127.0.0.1:56115/",
+  "size": "1280x800",
+  "touch": false,
+  "errors": [],
+  "writes": [],
+  "samples": [
+    {
+      "label": "floor",
+      "bars": [
+        [
+          "stop",
+          0
+        ],
+        [
+          "brake",
+          0
+        ],
+        [
+          "blocked",
+          0
+        ],
+        [
+          "unload",
+          0
+        ],
+        [
+          "place",
+          0
+        ],
+        [
+          "load",
+          0
+        ],
+        [
+          "move",
+          0
+        ],
+        [
+          "wait",
+          0
+        ],
+        [
+          "request",
+          0
+        ],
+        [
+          "aboard",
+          0
+        ],
+        [
+          "idle",
+          0
+        ]
+      ],
+      "text": "",
+      "totals": [
+        [
+          "0",
+          303.921875
+        ],
+        [
+          "0",
+          303.921875
+        ],
+        [
+          "0",
+          303.921875
+        ]
+      ],
+      "time_s": 0,
+      "paused": false,
+      "placements": 0,
+      "bodyOverflow": 0,
+      "parent": "fleetPanel",
+      "boardOverflow": 0,
+      "image": "e060e7658f2e10384922e8a636c14dd4ca89e9bcebd86900a62ca014895585aa"
+    },
+    {
+      "label": "pickup",
+      "bars": [
+        [
+          "load",
+          4
+        ],
+        [
+          "wait",
+          1
+        ]
+      ],
+      "text": "4 picking up · 1 waiting",
+      "totals": [
+        [
+          "0",
+          188.28125
+        ],
+        [
+          "0",
+          188.28125
+        ],
+        [
+          "0",
+          188.28125
+        ]
+      ],
+      "time_s": 0,
+      "paused": false,
+      "placements": 0,
+      "bodyOverflow": 0,
+      "parent": "fleetPanel",
+      "boardOverflow": 0,
+      "image": "06a39baa2a18d2d76f2e7c29472f5286479fe11e2aee74c52deba3f928f6b31d"
+    },
+    {
+      "label": "timeline",
+      "bars": [
+        [
+          "load",
+          4
+        ],
+        [
+          "wait",
+          1
+        ]
+      ],
+      "text": "4 picking up · 1 waiting",
+      "totals": [
+        [
+          "0",
+          188.28125
+        ],
+        [
+          "0",
+          188.28125
+        ],
+        [
+          "0",
+          188.28125
+        ]
+      ],
+      "time_s": 0,
+      "paused": false,
+      "placements": 0,
+      "bodyOverflow": 0,
+      "parent": "fleetPanel",
+      "boardOverflow": 0,
+      "image": "60503f7bba45d6c29fb2a7fcbf4042af3c8dadd6db7b7014813e4377ce16347b"
+    },
+    {
+      "label": "route",
+      "bars": [
+        [
+          "move",
+          2
+        ],
+        [
+          "wait",
+          3
+        ]
+      ],
+      "text": "2 moving · 3 waiting",
+      "totals": [
+        [
+          "2",
+          188.28125
+        ],
+        [
+          "0",
+          188.28125
+        ],
+        [
+          "0",
+          188.28125
+        ]
+      ],
+      "time_s": 7.999999999999988,
+      "paused": false,
+      "placements": 0,
+      "bodyOverflow": 0,
+      "parent": "fleetPanel",
+      "boardOverflow": 0,
+      "image": "fa31968d47b35c5ea2ef3b81fe7a685ac6ccb3adeeab99e1ddff716686ccad51"
+    },
+    {
+      "label": "paused",
+      "bars": [
+        [
+          "move",
+          2
+        ],
+        [
+          "wait",
+          3
+        ]
+      ],
+      "text": "Paused · 2 moving · 3 waiting",
+      "totals": [
+        [
+          "2",
+          188.28125
+        ],
+        [
+          "0",
+          188.28125
+        ],
+        [
+          "0",
+          188.28125
+        ]
+      ],
+      "time_s": 7.999999999999988,
+      "paused": true,
+      "placements": 0,
+      "bodyOverflow": 0,
+      "parent": "fleetPanel",
+      "boardOverflow": 0,
+      "image": "ae0db25294072a17845b58d6b3e3abb9de43d55577fe68eb52298664896a2a4d"
+    },
+    {
+      "label": "braking",
+      "bars": [
+        [
+          "brake",
+          1
+        ],
+        [
+          "move",
+          1
+        ],
+        [
+          "wait",
+          3
+        ]
+      ],
+      "text": "1 braking · 1 moving · 3 waiting",
+      "totals": [
+        [
+          "1",
+          188.28125
+        ],
+        [
+          "0",
+          188.28125
+        ],
+        [
+          "0",
+          188.28125
+        ]
+      ],
+      "time_s": 14.599999999999964,
+      "paused": false,
+      "placements": 0,
+      "bodyOverflow": 0,
+      "parent": "fleetPanel",
+      "boardOverflow": 0,
+      "image": "c492a9de092e643adf7932ea18c4b29e43c0926bdd074b44cc86db34a6c71941"
+    },
+    {
+      "label": "stop",
+      "bars": [
+        [
+          "stop",
+          1
+        ],
+        [
+          "move",
+          1
+        ],
+        [
+          "wait",
+          3
+        ]
+      ],
+      "text": "1 stopped · 1 moving · 3 waiting",
+      "totals": [
+        [
+          "1",
+          188.28125
+        ],
+        [
+          "0",
+          188.28125
+        ],
+        [
+          "0",
+          188.28125
+        ]
+      ],
+      "time_s": 15.99999999999996,
+      "paused": false,
+      "placements": 0,
+      "bodyOverflow": 0,
+      "parent": "fleetPanel",
+      "boardOverflow": 0,
+      "image": "f20c9b6ad028f649ca3278d69c0dc2bce939da9272dc868a768d6a7482dc9e06"
+    },
+    {
+      "label": "queue",
+      "bars": [
+        [
+          "unload",
+          2
+        ],
+        [
+          "move",
+          2
+        ],
+        [
+          "wait",
+          1
+        ]
+      ],
+      "text": "2 to unload · 2 moving · 1 waiting",
+      "totals": [
+        [
+          "2",
+          233.46875
+        ],
+        [
+          "2",
+          233.46875
+        ],
+        [
+          "0",
+          233.46875
+        ]
+      ],
+      "time_s": 32.000000000000185,
+      "paused": false,
+      "placements": 0,
+      "bodyOverflow": 0,
+      "parent": "fleetPanel",
+      "boardOverflow": 0,
+      "image": "04bd58707becbe7209e7e0b09918333f5166416984278c853ccaa9ecc48f23ab"
+    },
+    {
+      "label": "placing-32",
+      "bars": [
+        [
+          "place",
+          2
+        ],
+        [
+          "move",
+          2
+        ],
+        [
+          "wait",
+          1
+        ]
+      ],
+      "text": "2 placing · 2 moving · 1 waiting",
+      "totals": [
+        [
+          "2",
+          422.46875
+        ],
+        [
+          "0",
+          422.46875
+        ],
+        [
+          "0",
+          422.46875
+        ]
+      ],
+      "time_s": 32.000000000000185,
+      "paused": false,
+      "placements": 0,
+      "bodyOverflow": 0,
+      "parent": "fleetPanel",
+      "boardOverflow": 0,
+      "image": "cbaade154cc994a608dc0fb2578b81f470f220b2d84485518b0bb720719b1b43"
+    },
+    {
+      "label": "placing-49",
+      "bars": [
+        [
+          "place",
+          2
+        ],
+        [
+          "move",
+          1
+        ],
+        [
+          "idle",
+          2
+        ]
+      ],
+      "text": "2 placing · 1 moving · 2 ready",
+      "totals": [
+        [
+          "1",
+          444.65625
+        ],
+        [
+          "0",
+          444.65625
+        ],
+        [
+          "2",
+          444.65625
+        ]
+      ],
+      "time_s": 49.000000000000426,
+      "paused": false,
+      "placements": 2,
+      "bodyOverflow": 0,
+      "parent": "fleetPanel",
+      "boardOverflow": 0,
+      "image": "7fdc04f583435e2283631094d37b678afe08c92b3c49487139e3c4927d8505b0"
+    },
+    {
+      "label": "complete",
+      "bars": [
+        [
+          "idle",
+          5
+        ]
+      ],
+      "text": "5 ready",
+      "totals": [
+        [
+          "0",
+          354.46875
+        ],
+        [
+          "0",
+          354.46875
+        ],
+        [
+          "4",
+          354.46875
+        ]
+      ],
+      "time_s": 71.00000000000024,
+      "paused": false,
+      "placements": 4,
+      "bodyOverflow": 0,
+      "parent": "fleetPanel",
+      "boardOverflow": 0,
+      "image": "a90d01b20397b3d36c6cf6889c8a0c0177be0e4143b0ed41e9291703c1c9cc93"
+    }
+  ],
+  "assets": [
+    "shift-board.css",
+    "shift-board.js"
+  ],
+  "manifest": "eb1916617e257fc09dcf5c6842e27ff15d3a3cb3c1a4c487498b988a204dcfb2",
+  "banks": {
+    "copies": 1,
+    "meshes": 3,
+    "alley": 116,
+    "west": 115,
+    "horizon": "Outside the works · perspective backdrop",
+    "fittings": 962,
+    "labels": 17,
+    "finite": true
+  },
+  "orders": [
+    [
+      "forklift",
+      "shipping",
+      99,
+      "ADMIT",
+      "RECORDED_QNX",
+      "square-dispatch-4f26b7cb870805aa"
+    ],
+    [
+      "forklift-2",
+      "packing",
+      65,
+      "ADMIT",
+      "RECORDED_QNX",
+      "square-dispatch-4f26b7cb870805aa"
+    ],
+    [
+      "carrier",
+      "conveyor",
+      43,
+      "ADMIT",
+      "RECORDED_QNX",
+      "square-dispatch-4f26b7cb870805aa"
+    ],
+    [
+      "carrier-2",
+      "storage",
+      11,
+      "ADMIT",
+      "RECORDED_QNX",
+      "square-dispatch-4f26b7cb870805aa"
+    ],
+    [
+      "scout",
+      "dispatch",
+      147,
+      "ADMIT",
+      "RECORDED_QNX",
+      "square-dispatch-4f26b7cb870805aa"
+    ]
+  ],
+  "pass": true
+}
