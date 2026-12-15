@@ -45,6 +45,7 @@ input[type=file]::file-selector-button{margin:0 .55rem 0 0;min-height:2.65rem;pa
 #pendingCount{font-family:var(--mono);color:var(--amber)}
 #queueSummary{margin:-.2rem 0 .6rem;color:var(--amber);font-size:.8rem}
 .row-handoff{color:var(--mint);font-size:.8rem}
+.motion-tag{color:#fbc685;font-size:.82rem;font-weight:600}
 .row-handoff[data-occupied=true]{color:var(--amber)}
 #handoffAdvice{margin-top:1rem;padding:.2rem 0 .2rem .85rem;border-left:2px solid var(--mint)}
 #handoffAdvice[data-occupied=true]{border-color:var(--amber)}
@@ -85,11 +86,18 @@ dd{font-weight:550}
 .metric:last-child strong{color:var(--amber)}
 .bar{display:flex;width:100%;height:.45rem;overflow:hidden;background:var(--edge);border-radius:1rem}
 .bar>i{display:block;flex-basis:0;min-width:0}
+#requestMarks{position:relative;height:0;top:-.225rem}
+#requestMarks i{position:absolute;top:0;width:5px;height:17px;border-radius:2px;box-shadow:0 0 0 2px var(--base);transform:translate(-50%,-50%)}
+#requestNote{margin-top:.55rem;line-height:1.45}
 .timeline-foot{margin-top:.25rem;color:var(--sub);font-size:.72rem;font-family:var(--mono)}
 #timeline{margin:.65rem 0 0;padding:0;list-style:none}
 #timeline li{display:grid;grid-template-columns:.5rem 1fr auto;align-items:center;gap:.55rem;padding:.4rem .1rem;border-top:1px solid #2c3b40;color:var(--sub);font-size:.9rem}
 .dot{display:inline-block;width:.42rem;height:.42rem;border-radius:50%}
 #timeline li time{color:var(--txt)}
+#timeline li[data-motion]{padding:.45rem .5rem;border-inline-start:2px solid var(--ink);background:var(--panel)}
+#timeline li[data-motion] .dot{border-radius:1px;width:4px;height:15px}
+#timeline li[data-motion] strong,#timeline li[data-motion] time{color:var(--ink)}
+#timeline li[data-motion] small{display:block;margin-top:.12rem;font-size:.79rem}
 .lower{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1.3rem;padding:1.2rem 0}
 .lower section{min-width:0}
 .lower h3{margin-bottom:.65rem}
@@ -134,20 +142,20 @@ details dd,.evidence-grid dd{font-family:var(--mono);font-size:.84rem;color:var(
 .authority-provenance{margin:.9rem 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem 1.4rem}
 .authority-provenance dd{overflow-wrap:anywhere}
 @media(max-width:760px){
-  header,main{width:calc(100% - 1.65rem)}
-  header{min-height:3.5rem}
-  .workspace{grid-template-columns:minmax(0,1fr);margin-top:1rem}
-  .ledger{max-height:19rem}
-  .mobile-back{display:inline-block;margin-top:.8rem;font-size:.9rem}
-  .authority-grid{grid-template-columns:1fr;margin-top:.85rem}
-  .authority-console{padding:.9rem 0}.age-choices{max-width:23rem;margin-bottom:.8rem}
-  .authority-map{border-inline-start:0;border-top:1px solid var(--edge)}
-  .authority-raw,.authority-provenance{grid-template-columns:1fr}
-  .plan-type{font-size:17px}.plan-station{font-size:23px}
+header,main{width:calc(100% - 1.65rem)}
+header{min-height:3.5rem}
+.workspace{grid-template-columns:minmax(0,1fr);margin-top:1rem}
+.ledger{max-height:19rem}
+.mobile-back{display:inline-block;margin-top:.8rem;font-size:.9rem}
+.authority-grid{grid-template-columns:1fr;margin-top:.85rem}
+.authority-console{padding:.9rem 0}.age-choices{max-width:23rem;margin-bottom:.8rem}
+.authority-map{border-inline-start:0;border-top:1px solid var(--edge)}
+.authority-raw,.authority-provenance{grid-template-columns:1fr}
+.plan-type{font-size:17px}.plan-station{font-size:23px}
 }
 @media(max-width:520px){
-  .controls{align-items:stretch}.control{width:100%}
-  .lower{grid-template-columns:minmax(0,1fr)}.cargo-grid{gap:.65rem}
+.controls{align-items:stretch}.control{width:100%}
+.lower{grid-template-columns:minmax(0,1fr)}.cargo-grid{gap:.65rem}
 }
 </style>
 </head>
@@ -158,637 +166,704 @@ details dd,.evidence-grid dd{font-family:var(--mono);font-size:.84rem;color:var(
 <h1 id="shiftReviewTitle" tabindex="-1">Shift review</h1>
 <p class="lead">Follow each order from dispatch to receiving. Choose a recorded shift or open a log from the factory map.</p>
 <div class="controls">
-  <label class="control">Shift<select id="shiftSource"><option value="two-truck">Two forklift deliveries</option><option value="awaiting-placement">Pallets awaiting placement</option><option value="first-delivery">First delivery film</option></select></label>
-  <label class="control">Open a saved shift log<input id="shiftFile" type="file" accept=".json,application/json" aria-describedby="fileHelp"></label>
-  <p class="hint" id="fileHelp">Use <strong>Save shift log</strong> on the map. Your file stays in this browser.</p>
+<label class="control">Shift<select id="shiftSource"><option value="two-truck">Two forklift deliveries</option><option value="operator-stop">Five robots · Stop and resume</option><option value="awaiting-placement">Pallets awaiting placement</option><option value="first-delivery">First delivery film</option></select></label>
+<label class="control">Open a saved shift log<input id="shiftFile" type="file" accept=".json,application/json" aria-describedby="fileHelp"></label>
+<p class="hint" id="fileHelp">Use <strong>Save shift log</strong> on the map. Your file stays in this browser.</p>
 </div>
 <p id="shiftError" role="alert"></p>
 <div class="workspace">
-  <aside aria-labelledby="ordersHeading">
-    <div class="order-head"><h2 id="ordersHeading" tabindex="-1">Orders</h2><span class="count mono" id="orderCount" role="status"></span></div>
-    <div class="order-filters" role="group" aria-label="Filter orders">
-      <button id="allOrdersFilter" type="button" aria-controls="shiftOrders" aria-pressed="true">All orders</button>
-      <button id="queueFilter" type="button" aria-controls="shiftOrders" aria-pressed="false">Awaiting placement <span id="pendingCount">0</span></button>
-    </div>
-    <p id="queueSummary" hidden></p>
-    <div id="compareKey" class="compare-key" hidden><span><b class="arrival-ink" aria-hidden="true">○</b> Arrival</span><span><b class="placed-ink" aria-hidden="true">◆</b> Placement</span><span id="sharedScale"></span></div>
-    <label class="control" id="searchWrap" hidden>Find an order<input type="search" id="orderSearch" placeholder="Order, vehicle, station or load"></label>
-    <ul id="shiftOrders" class="ledger"></ul>
-    <p class="caption" id="emptyOrders" hidden></p>
-    <p id="sourceNote" class="caption"></p>
-    <details class="source-record"><summary>Shift source</summary><dl><dt>Source map SHA-256</dt><dd id="sourceMap"></dd><dt>Log SHA-256</dt><dd id="sourceHash"></dd></dl></details>
-  </aside>
-  <article id="shiftDetail" aria-labelledby="routeTitle">
-    <div class="route-card">
-      <div class="section-title"><span id="orderNumber"></span><span id="orderPhase"></span></div>
-      <h2 id="routeTitle" tabindex="-1"></h2>
-      <dl class="cargo-grid">
-        <div><dt>Vehicle</dt><dd id="vehicleName"></dd></div><div><dt>Load</dt><dd id="orderCargo"></dd></div>
-        <div id="targetWrap"><dt>Receiving point</dt><dd id="orderTarget"></dd></div><div id="referenceWrap"><dt>Load reference</dt><dd id="orderReference"></dd></div>
-      </dl>
-      <div id="handoffAdvice" hidden><h3 id="handoffTitle"></h3><p id="handoffMessage"></p></div>
-    </div>
-    <section class="timing" aria-labelledby="timelineHeading">
-      <div class="section-title"><h3 id="timelineHeading">Order timeline</h3><span class="label">Browser simulation clock</span></div>
-      <div class="metrics"><div class="metric"><p id="elapsedLabel">Time to placement</p><strong id="elapsedTime"></strong></div><div class="metric" id="waitMetric"><p>Awaiting set-down</p><strong id="waitTime"></strong></div></div>
-      <div id="plot" aria-hidden="true"><div class="bar" id="timeBar"></div><div class="timeline-foot"><span id="plotStart"></span><span id="plotEnd"></span></div></div>
-      <ol id="timeline"></ol>
-    </section>
-    <div class="lower">
-      <section aria-labelledby="qnxHeading"><h3 id="qnxHeading">QNX route decision</h3>
-        <p class="decision"><span id="qnxDecision"></span> <span id="qnxSequence"></span></p><p id="qnxMode"></p>
-        <details><summary>Decision evidence</summary><dl class="evidence-grid"><div><dt>Run ID</dt><dd id="qnxRun"></dd></div></dl><div id="qnxEvidence"></div></details>
-        <a class="route-link" id="openRouteCheck" href="?view=route-check">Compare a QNX admit and hold →</a>
-      </section>
-      <section aria-labelledby="inventoryHeading"><h3 id="inventoryHeading">Receiving inventory</h3><div id="inventory"></div><p id="capturedTime" class="stock-meta"></p></section>
-    </div>
-    <a href="#ordersHeading" class="mobile-back">↑ Back to orders</a>
-  </article>
+<aside aria-labelledby="ordersHeading">
+<div class="order-head"><h2 id="ordersHeading" tabindex="-1">Orders</h2><span class="count mono" id="orderCount" role="status"></span></div>
+<div class="order-filters" role="group" aria-label="Filter orders">
+<button id="allOrdersFilter" type="button" aria-controls="shiftOrders" aria-pressed="true">All orders</button>
+<button id="queueFilter" type="button" aria-controls="shiftOrders" aria-pressed="false">Awaiting placement <span id="pendingCount">0</span></button>
+</div>
+<p id="queueSummary" hidden></p>
+<div id="compareKey" class="compare-key" hidden><span><b class="arrival-ink" aria-hidden="true">○</b> Arrival</span><span><b class="placed-ink" aria-hidden="true">◆</b> Placement</span><span id="sharedScale"></span></div>
+<label class="control" id="searchWrap" hidden>Find an order<input type="search" id="orderSearch" placeholder="Order, vehicle, station or load"></label>
+<ul id="shiftOrders" class="ledger"></ul>
+<p class="caption" id="emptyOrders" hidden></p>
+<p id="sourceNote" class="caption"></p>
+<details class="source-record"><summary>Shift source</summary><dl><dt>Source map SHA-256</dt><dd id="sourceMap"></dd><dt>Log SHA-256</dt><dd id="sourceHash"></dd></dl></details>
+</aside>
+<article id="shiftDetail" aria-labelledby="routeTitle">
+<div class="route-card">
+<div class="section-title"><span id="orderNumber"></span><span id="orderPhase"></span></div>
+<h2 id="routeTitle" tabindex="-1"></h2>
+<dl class="cargo-grid">
+<div><dt>Vehicle</dt><dd id="vehicleName"></dd></div><div><dt>Load</dt><dd id="orderCargo"></dd></div>
+<div id="targetWrap"><dt>Receiving point</dt><dd id="orderTarget"></dd></div><div id="referenceWrap"><dt>Load reference</dt><dd id="orderReference"></dd></div>
+</dl>
+<div id="handoffAdvice" hidden><h3 id="handoffTitle"></h3><p id="handoffMessage"></p></div>
+</div>
+<section class="timing" aria-labelledby="timelineHeading">
+<div class="section-title"><h3 id="timelineHeading">Order timeline</h3><span class="label">Browser simulation clock</span></div>
+<div class="metrics"><div class="metric"><p id="elapsedLabel">Time to placement</p><strong id="elapsedTime"></strong></div><div class="metric" id="waitMetric"><p>Awaiting set-down</p><strong id="waitTime"></strong></div></div>
+<div id="plot" aria-hidden="true"><div class="bar" id="timeBar"></div><div id="requestMarks"></div><div class="timeline-foot"><span id="plotStart"></span><span id="plotEnd"></span></div></div>
+<p id="requestNote" class="hint" hidden>Markers show browser requests. The vehicle can still be braking after a stop request.</p>
+<ol id="timeline"></ol>
+</section>
+<div class="lower">
+<section aria-labelledby="qnxHeading"><h3 id="qnxHeading">QNX route decision</h3>
+<p class="decision"><span id="qnxDecision"></span> <span id="qnxSequence"></span></p><p id="qnxMode"></p>
+<details><summary>Decision evidence</summary><dl class="evidence-grid"><div><dt>Run ID</dt><dd id="qnxRun"></dd></div></dl><div id="qnxEvidence"></div></details>
+<a class="route-link" id="openRouteCheck" href="?view=route-check">Compare a QNX admit and hold →</a>
+</section>
+<section aria-labelledby="inventoryHeading"><h3 id="inventoryHeading">Receiving inventory</h3><div id="inventory"></div><p id="capturedTime" class="stock-meta"></p></section>
+</div>
+<a href="#ordersHeading" class="mobile-back">↑ Back to orders</a>
+</article>
 </div>
 </section>
 <section id="routeCheck" hidden aria-labelledby="authorityTitle">
-  <a id="backToOrders" href="?">← Shift orders</a>
-  <h1 id="authorityTitle" tabindex="-1">Would QNX release this vehicle?</h1>
-  <p class="lead">Both requests asked for the same carrier route from Dispatch E to Shipping F. Select an input age to read the reply recorded on QNX.</p>
-  <div class="authority-grid">
-    <div class="authority-console">
-      <p id="ageLabel"><strong>Route input age</strong></p>
-      <div class="age-choices" role="group" aria-labelledby="ageLabel">
-        <button type="button" id="ageAtLimit" aria-pressed="true"></button><button type="button" id="agePastLimit" aria-pressed="false"></button>
-      </div>
-      <div class="authority-outcome" role="status" aria-live="polite" aria-atomic="true">
-        <p class="label">Recorded QNX reply <span id="authoritySequence" class="mono"></span></p>
-        <p id="authorityResult"></p><p id="authorityReason"></p>
-      </div>
-      <dl class="authority-meta"><div><dt>Maximum input age</dt><dd id="authorityAgeLimit"></dd></div><div><dt>Reply reason</dt><dd id="authorityReasonCode"></dd></div></dl>
-    </div>
-    <figure class="authority-map">
-      <div class="plan-head"><h2>Gate route</h2><span>Factory survey · plan view</span></div>
-      <svg id="authorityPlan" viewBox="0 0 600 220" role="img" aria-labelledby="planTitle planDescription" xmlns="http://www.w3.org/2000/svg">
-        <title id="planTitle">Dispatch E to Shipping F</title><desc id="planDescription"></desc>
-        <g id="planWorld">
-          <g id="planBanks"></g>
-          <path id="planGrid" fill="none" stroke="#536765" stroke-opacity=".4" stroke-width="1" vector-effect="non-scaling-stroke"/>
-          <polyline id="admittedPath" class="reply-line"/>
-          <g id="planVia"></g>
-          <circle id="planOrigin" fill="#122122" stroke="#8ad8c5" stroke-width="3" vector-effect="non-scaling-stroke"/>
-          <circle id="planDestination" fill="#182325" stroke="#efeee3" stroke-width="2" vector-effect="non-scaling-stroke"/>
-        </g>
-        <g id="planLabels"></g>
-      </svg>
-      <figcaption id="authorityMapCaption"></figcaption>
-    </figure>
-  </div>
-  <details id="authorityEvidence"><summary>Inspect request, reply and timing</summary>
-    <div class="authority-raw"><div><h3>Host request</h3><pre id="wireRequest"></pre></div><div><h3>Native QNX reply</h3><pre id="wireReply"></pre></div></div>
-    <dl class="authority-provenance">
-      <div><dt>QNX decision time · guest clock</dt><dd id="guestDecisionTime"></dd></div>
-      <div><dt>Host round trip · host clock</dt><dd id="hostRoundTrip"></dd></div>
-      <div><dt>Returned waypoints</dt><dd id="authorityNodes"></dd></div><div><dt>Admitted route length</dt><dd id="authorityDistance"></dd></div>
-      <div><dt>Minimum side clearance</dt><dd id="authorityClearance"></dd></div><div><dt>Required side margin</dt><dd id="authorityMargin"></dd></div>
-      <div><dt>Target</dt><dd id="authorityGuest"></dd></div><div><dt>Run ID</dt><dd id="authorityRun"></dd></div>
-      <div><dt>Survey SHA-256</dt><dd id="authoritySurveyHash"></dd></div><div><dt>Wire log SHA-256</dt><dd id="authorityWireHash"></dd></div>
-      <div><dt>Guest binary SHA-256</dt><dd id="authorityElfHash"></dd></div>
-    </dl>
-    <p class="hint" style="margin-top:.8rem">Input age accompanies the host request. The QNX guest times its decision. The host times the exchange. The separate shift timeline uses the browser simulation clock.</p>
-  </details>
+<a id="backToOrders" href="?">← Shift orders</a>
+<h1 id="authorityTitle" tabindex="-1">Would QNX release this vehicle?</h1>
+<p class="lead">Both requests asked for the same carrier route from Dispatch E to Shipping F. Select an input age to read the reply recorded on QNX.</p>
+<div class="authority-grid">
+<div class="authority-console">
+<p id="ageLabel"><strong>Route input age</strong></p>
+<div class="age-choices" role="group" aria-labelledby="ageLabel">
+<button type="button" id="ageAtLimit" aria-pressed="true"></button><button type="button" id="agePastLimit" aria-pressed="false"></button>
+</div>
+<div class="authority-outcome" role="status" aria-live="polite" aria-atomic="true">
+<p class="label">Recorded QNX reply <span id="authoritySequence" class="mono"></span></p>
+<p id="authorityResult"></p><p id="authorityReason"></p>
+</div>
+<dl class="authority-meta"><div><dt>Maximum input age</dt><dd id="authorityAgeLimit"></dd></div><div><dt>Reply reason</dt><dd id="authorityReasonCode"></dd></div></dl>
+</div>
+<figure class="authority-map">
+<div class="plan-head"><h2>Gate route</h2><span>Factory survey · plan view</span></div>
+<svg id="authorityPlan" viewBox="0 0 600 220" role="img" aria-labelledby="planTitle planDescription" xmlns="http://www.w3.org/2000/svg">
+<title id="planTitle">Dispatch E to Shipping F</title><desc id="planDescription"></desc>
+<g id="planWorld">
+<g id="planBanks"></g>
+<path id="planGrid" fill="none" stroke="#536765" stroke-opacity=".4" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<polyline id="admittedPath" class="reply-line"/>
+<g id="planVia"></g>
+<circle id="planOrigin" fill="#122122" stroke="#8ad8c5" stroke-width="3" vector-effect="non-scaling-stroke"/>
+<circle id="planDestination" fill="#182325" stroke="#efeee3" stroke-width="2" vector-effect="non-scaling-stroke"/>
+</g>
+<g id="planLabels"></g>
+</svg>
+<figcaption id="authorityMapCaption"></figcaption>
+</figure>
+</div>
+<details id="authorityEvidence"><summary>Inspect request, reply and timing</summary>
+<div class="authority-raw"><div><h3>Host request</h3><pre id="wireRequest"></pre></div><div><h3>Native QNX reply</h3><pre id="wireReply"></pre></div></div>
+<dl class="authority-provenance">
+<div><dt>QNX decision time · guest clock</dt><dd id="guestDecisionTime"></dd></div>
+<div><dt>Host round trip · host clock</dt><dd id="hostRoundTrip"></dd></div>
+<div><dt>Returned waypoints</dt><dd id="authorityNodes"></dd></div><div><dt>Admitted route length</dt><dd id="authorityDistance"></dd></div>
+<div><dt>Minimum side clearance</dt><dd id="authorityClearance"></dd></div><div><dt>Required side margin</dt><dd id="authorityMargin"></dd></div>
+<div><dt>Target</dt><dd id="authorityGuest"></dd></div><div><dt>Run ID</dt><dd id="authorityRun"></dd></div>
+<div><dt>Survey SHA-256</dt><dd id="authoritySurveyHash"></dd></div><div><dt>Wire log SHA-256</dt><dd id="authorityWireHash"></dd></div>
+<div><dt>Guest binary SHA-256</dt><dd id="authorityElfHash"></dd></div>
+</dl>
+<p class="hint" style="margin-top:.8rem">Input age accompanies the host request. The QNX guest times its decision. The host times the exchange. The separate shift timeline uses the browser simulation clock.</p>
+</details>
 </section>
 </main>
-<script id="shiftExamples" type="application/json">{"two-truck":{"log":{"schema":"loadwise-shift-log/1","clock":"browser_simulation_seconds","source_map_sha256":"8a48f5feae3eabb6baeee75c2d9f847d16e4fad77c4b3b75058b85af930b66c7","captured_sim_s":48.70760000000133,"orders":[{"order":1,"vehicle":"forklift","from":"packing","to":"shipping","phase":"placed","qnx":{"mode":"RECORDED_QNX","sequence":99,"decision":"ADMIT","run_id":"square-dispatch-4f26b7cb870805aa","evidence":{"reason":"ADMITTED","required_margin_m":0.16,"guest_decision_ns":4174,"host_roundtrip_ns":954800,"distance_m":33.42,"min_clearance_m":0.37}},"manifest":{"ok":true,"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","vehicle_id":"forklift","vehicle_kind":"forklift","station_id":"shipping","shelf_level":null,"height_m":null,"target_label":"Shipping gate exit","target_kind":"approach","source_run_id":"mixed-d6a58c1a61c2bafb","source_sha256":"e8c1d275a72bd1aafafcbb75e6d8bf328df2142857f054042b568a8fbc7b0a97","source_href":"Forklift-Replay.html","completion_event":"station_arrival"},"timeline":{"requested_s":0.7404000000000003,"loaded_s":4.7404,"arrived_s":40.68818387096772,"placement_started_s":41.12640000000068,"placed_s":44.72640000000068,"cancelled_s":null},"placed_height_m":0},{"order":2,"vehicle":"forklift-2","from":"storage","to":"packing","phase":"placed","qnx":{"mode":"RECORDED_QNX","sequence":65,"decision":"ADMIT","run_id":"square-dispatch-4f26b7cb870805aa","evidence":{"reason":"ADMITTED","required_margin_m":0.16,"guest_decision_ns":2663,"host_roundtrip_ns":923800,"distance_m":17.54,"min_clearance_m":0.27}},"manifest":{"ok":true,"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","vehicle_id":"forklift-2","vehicle_kind":"forklift","station_id":"packing","shelf_level":null,"height_m":null,"target_label":"Packing handoff","target_kind":"approach","source_run_id":"mixed-d6a58c1a61c2bafb","source_sha256":"e8c1d275a72bd1aafafcbb75e6d8bf328df2142857f054042b568a8fbc7b0a97","source_href":"Forklift-Replay.html","completion_event":"station_arrival"},"timeline":{"requested_s":3.525399999999988,"loaded_s":7.525399999999988,"arrived_s":26.406415053763414,"placement_started_s":44.791300000001,"placed_s":48.391300000001,"cancelled_s":null},"placed_height_m":0}],"station_inventory":[{"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","station":"shipping","height_m":0,"order":1,"vehicle":"forklift","xy":[46.3,1.5],"heading_rad":3.141592653589793},{"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","station":"packing","height_m":0,"order":2,"vehicle":"forklift-2","xy":[49.5,16.12],"heading_rad":1.5707963267948966}]},"sha256":"7c172ecfa2e31b3bd34fd73b2d2fd15e9e501de6bea966dfaa56e360cd265882"},"first-delivery":{"log":{"schema":"loadwise-shift-log/1","clock":"browser_simulation_seconds","source_map_sha256":"8a48f5feae3eabb6baeee75c2d9f847d16e4fad77c4b3b75058b85af930b66c7","captured_sim_s":53.3399000000011,"orders":[{"order":1,"vehicle":"forklift","from":"packing","to":"shipping","phase":"placed","qnx":{"mode":"RECORDED_QNX","sequence":99,"decision":"ADMIT","run_id":"square-dispatch-4f26b7cb870805aa","evidence":{"reason":"ADMITTED","required_margin_m":0.16,"guest_decision_ns":4174,"host_roundtrip_ns":954800,"distance_m":33.42,"min_clearance_m":0.37}},"manifest":{"ok":true,"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","vehicle_id":"forklift","vehicle_kind":"forklift","station_id":"shipping","shelf_level":null,"height_m":null,"target_label":"Shipping gate exit","target_kind":"approach","source_run_id":"mixed-d6a58c1a61c2bafb","source_sha256":"e8c1d275a72bd1aafafcbb75e6d8bf328df2142857f054042b568a8fbc7b0a97","source_href":"Forklift-Replay.html","completion_event":"station_arrival"},"timeline":{"requested_s":2.546399999999997,"loaded_s":6.546399999999997,"arrived_s":42.48208387096772,"placement_started_s":45.583000000000794,"placed_s":49.183000000000796,"cancelled_s":null},"placed_height_m":0}],"station_inventory":[{"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","station":"shipping","height_m":0,"order":1,"vehicle":"forklift","xy":[46.3,1.5],"heading_rad":3.141592653589793}]},"sha256":"de8e5dea1a68210ec76b326fda1b20b81db5eb3316591eb892d89c4b9f92f9d3"},"awaiting-placement":{"log":{"schema":"loadwise-shift-log/1","clock":"browser_simulation_seconds","source_map_sha256":"8a48f5feae3eabb6baeee75c2d9f847d16e4fad77c4b3b75058b85af930b66c7","captured_sim_s":184.21530000000408,"orders":[{"order":1,"vehicle":"forklift","from":"packing","to":"shipping","phase":"placed","qnx":{"mode":"RECORDED_QNX","sequence":99,"decision":"ADMIT","run_id":"square-dispatch-4f26b7cb870805aa","evidence":{"reason":"ADMITTED","required_margin_m":0.16,"guest_decision_ns":4174,"host_roundtrip_ns":954800,"distance_m":33.42,"min_clearance_m":0.37}},"manifest":{"ok":true,"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","vehicle_id":"forklift","vehicle_kind":"forklift","station_id":"shipping","shelf_level":null,"height_m":null,"target_label":"Shipping gate exit","target_kind":"approach","source_run_id":"mixed-d6a58c1a61c2bafb","source_sha256":"e8c1d275a72bd1aafafcbb75e6d8bf328df2142857f054042b568a8fbc7b0a97","source_href":"Forklift-Replay.html","completion_event":"station_arrival"},"timeline":{"requested_s":0.2535,"loaded_s":4.2535,"arrived_s":40.206383870967734,"placement_started_s":45.03929999999997,"placed_s":48.63929999999997,"cancelled_s":null},"placed_height_m":0},{"order":2,"vehicle":"forklift-2","from":"storage","to":"packing","phase":"placed","qnx":{"mode":"RECORDED_QNX","sequence":65,"decision":"ADMIT","run_id":"square-dispatch-4f26b7cb870805aa","evidence":{"reason":"ADMITTED","required_margin_m":0.16,"guest_decision_ns":2663,"host_roundtrip_ns":923800,"distance_m":17.54,"min_clearance_m":0.27}},"manifest":{"ok":true,"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","vehicle_id":"forklift-2","vehicle_kind":"forklift","station_id":"packing","shelf_level":null,"height_m":null,"target_label":"Packing handoff","target_kind":"approach","source_run_id":"mixed-d6a58c1a61c2bafb","source_sha256":"e8c1d275a72bd1aafafcbb75e6d8bf328df2142857f054042b568a8fbc7b0a97","source_href":"Forklift-Replay.html","completion_event":"station_arrival"},"timeline":{"requested_s":0.3450000000000005,"loaded_s":4.345000000000001,"arrived_s":23.53111505376344,"placement_started_s":41.02129999999988,"placed_s":44.621299999999884,"cancelled_s":null},"placed_height_m":0},{"order":3,"vehicle":"forklift-2","from":"packing","to":"storage","phase":"arrived","qnx":{"mode":"RECORDED_QNX","sequence":91,"decision":"ADMIT","run_id":"square-dispatch-4f26b7cb870805aa","evidence":{"reason":"ADMITTED","required_margin_m":0.16,"guest_decision_ns":2411,"host_roundtrip_ns":1064500,"distance_m":17.54,"min_clearance_m":0.27}},"manifest":{"ok":true,"cargo_id":"travel","cargo_label":"Travel only","mass_kg":null,"reference":"","vehicle_id":"forklift-2","vehicle_kind":"forklift","station_id":"storage","shelf_level":null,"height_m":null,"target_label":"Storage approach","target_kind":"approach","source_run_id":null,"source_sha256":null,"source_href":null,"completion_event":"station_arrival"},"timeline":{"requested_s":49.92089999999991,"loaded_s":null,"arrived_s":68.78111505376336,"placement_started_s":null,"placed_s":null,"cancelled_s":null},"placed_height_m":null},{"order":4,"vehicle":"forklift","from":"shipping","to":"packing","phase":"arrived","qnx":{"mode":"RECORDED_QNX","sequence":117,"decision":"ADMIT","run_id":"square-dispatch-4f26b7cb870805aa","evidence":{"reason":"ADMITTED","required_margin_m":0.16,"guest_decision_ns":2413,"host_roundtrip_ns":857700,"distance_m":33.42,"min_clearance_m":0.27}},"manifest":{"ok":true,"cargo_id":"travel","cargo_label":"Travel only","mass_kg":null,"reference":"","vehicle_id":"forklift","vehicle_kind":"forklift","station_id":"packing","shelf_level":null,"height_m":null,"target_label":"Packing handoff","target_kind":"approach","source_run_id":null,"source_sha256":null,"source_href":null,"completion_event":"station_arrival"},"timeline":{"requested_s":69.22249999999994,"loaded_s":null,"arrived_s":105.15798387096768,"placement_started_s":null,"placed_s":null,"cancelled_s":null},"placed_height_m":null},{"order":5,"vehicle":"forklift-2","from":"storage","to":"shipping","phase":"arrived","qnx":{"mode":"RECORDED_QNX","sequence":69,"decision":"ADMIT","run_id":"square-dispatch-4f26b7cb870805aa","evidence":{"reason":"ADMITTED","required_margin_m":0.16,"guest_decision_ns":2817,"host_roundtrip_ns":1040100,"distance_m":46.32,"min_clearance_m":0.37}},"manifest":{"ok":true,"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","vehicle_id":"forklift-2","vehicle_kind":"forklift","station_id":"shipping","shelf_level":null,"height_m":null,"target_label":"Shipping gate exit","target_kind":"approach","source_run_id":"mixed-d6a58c1a61c2bafb","source_sha256":"e8c1d275a72bd1aafafcbb75e6d8bf328df2142857f054042b568a8fbc7b0a97","source_href":"Forklift-Replay.html","completion_event":"station_arrival"},"timeline":{"requested_s":105.93850000000103,"loaded_s":109.93850000000103,"arrived_s":159.74815161290428,"placement_started_s":null,"placed_s":null,"cancelled_s":null},"placed_height_m":null},{"order":6,"vehicle":"forklift","from":"packing","to":"storage","phase":"arrived","qnx":{"mode":"RECORDED_QNX","sequence":91,"decision":"ADMIT","run_id":"square-dispatch-4f26b7cb870805aa","evidence":{"reason":"ADMITTED","required_margin_m":0.16,"guest_decision_ns":2411,"host_roundtrip_ns":1064500,"distance_m":17.54,"min_clearance_m":0.27}},"manifest":{"ok":true,"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","vehicle_id":"forklift","vehicle_kind":"forklift","station_id":"storage","shelf_level":null,"height_m":null,"target_label":"Storage approach","target_kind":"approach","source_run_id":"mixed-d6a58c1a61c2bafb","source_sha256":"e8c1d275a72bd1aafafcbb75e6d8bf328df2142857f054042b568a8fbc7b0a97","source_href":"Forklift-Replay.html","completion_event":"station_arrival"},"timeline":{"requested_s":160.59170000000304,"loaded_s":164.59170000000304,"arrived_s":183.45631505376676,"placement_started_s":null,"placed_s":null,"cancelled_s":null},"placed_height_m":null}],"station_inventory":[{"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","station":"shipping","height_m":0,"order":1,"vehicle":"forklift","xy":[46.3,1.5],"heading_rad":3.141592653589793}]},"sha256":"063b4691db155be535ee09556eb05d55f2f8e33f8dcdf8f704e65f2807c8c58d","observed_handoffs":[{"order":5,"phase":"occupied","disabled":true},{"order":6,"phase":"ready","disabled":false}]}}</script>
+<script id="shiftExamples" type="application/json">{"two-truck":{"log":{"schema":"loadwise-shift-log/1","clock":"browser_simulation_seconds","source_map_sha256":"8a48f5feae3eabb6baeee75c2d9f847d16e4fad77c4b3b75058b85af930b66c7","captured_sim_s":48.70760000000133,"orders":[{"order":1,"vehicle":"forklift","from":"packing","to":"shipping","phase":"placed","qnx":{"mode":"RECORDED_QNX","sequence":99,"decision":"ADMIT","run_id":"square-dispatch-4f26b7cb870805aa","evidence":{"reason":"ADMITTED","required_margin_m":0.16,"guest_decision_ns":4174,"host_roundtrip_ns":954800,"distance_m":33.42,"min_clearance_m":0.37}},"manifest":{"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","vehicle_kind":"forklift","target_label":"Shipping gate exit","target_kind":"approach","completion_event":"station_arrival"},"timeline":{"requested_s":0.7404000000000003,"loaded_s":4.7404,"arrived_s":40.68818387096772,"placement_started_s":41.12640000000068,"placed_s":44.72640000000068},"placed_height_m":0},{"order":2,"vehicle":"forklift-2","from":"storage","to":"packing","phase":"placed","qnx":{"mode":"RECORDED_QNX","sequence":65,"decision":"ADMIT","run_id":"square-dispatch-4f26b7cb870805aa","evidence":{"reason":"ADMITTED","required_margin_m":0.16,"guest_decision_ns":2663,"host_roundtrip_ns":923800,"distance_m":17.54,"min_clearance_m":0.27}},"manifest":{"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","vehicle_kind":"forklift","target_label":"Packing handoff","target_kind":"approach","completion_event":"station_arrival"},"timeline":{"requested_s":3.525399999999988,"loaded_s":7.525399999999988,"arrived_s":26.406415053763414,"placement_started_s":44.791300000001,"placed_s":48.391300000001},"placed_height_m":0}],"station_inventory":[{"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","station":"shipping","height_m":0,"order":1,"vehicle":"forklift","xy":[46.3,1.5],"heading_rad":3.141592653589793},{"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","station":"packing","height_m":0,"order":2,"vehicle":"forklift-2","xy":[49.5,16.12],"heading_rad":1.5707963267948966}]},"sha256":"7c172ecfa2e31b3bd34fd73b2d2fd15e9e501de6bea966dfaa56e360cd265882"},"first-delivery":{"log":{"schema":"loadwise-shift-log/1","clock":"browser_simulation_seconds","source_map_sha256":"8a48f5feae3eabb6baeee75c2d9f847d16e4fad77c4b3b75058b85af930b66c7","captured_sim_s":53.3399000000011,"orders":[{"order":1,"vehicle":"forklift","from":"packing","to":"shipping","phase":"placed","qnx":{"mode":"RECORDED_QNX","sequence":99,"decision":"ADMIT","run_id":"square-dispatch-4f26b7cb870805aa","evidence":{"reason":"ADMITTED","required_margin_m":0.16,"guest_decision_ns":4174,"host_roundtrip_ns":954800,"distance_m":33.42,"min_clearance_m":0.37}},"manifest":{"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","vehicle_kind":"forklift","target_label":"Shipping gate exit","target_kind":"approach","completion_event":"station_arrival"},"timeline":{"requested_s":2.546399999999997,"loaded_s":6.546399999999997,"arrived_s":42.48208387096772,"placement_started_s":45.583000000000794,"placed_s":49.183000000000796},"placed_height_m":0}],"station_inventory":[{"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","station":"shipping","height_m":0,"order":1,"vehicle":"forklift","xy":[46.3,1.5],"heading_rad":3.141592653589793}]},"sha256":"de8e5dea1a68210ec76b326fda1b20b81db5eb3316591eb892d89c4b9f92f9d3"},"awaiting-placement":{"log":{"schema":"loadwise-shift-log/1","clock":"browser_simulation_seconds","source_map_sha256":"8a48f5feae3eabb6baeee75c2d9f847d16e4fad77c4b3b75058b85af930b66c7","captured_sim_s":184.21530000000408,"orders":[{"order":1,"vehicle":"forklift","from":"packing","to":"shipping","phase":"placed","qnx":{"mode":"RECORDED_QNX","sequence":99,"decision":"ADMIT","run_id":"square-dispatch-4f26b7cb870805aa","evidence":{"reason":"ADMITTED","required_margin_m":0.16,"guest_decision_ns":4174,"host_roundtrip_ns":954800,"distance_m":33.42,"min_clearance_m":0.37}},"manifest":{"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","vehicle_kind":"forklift","target_label":"Shipping gate exit","target_kind":"approach","completion_event":"station_arrival"},"timeline":{"requested_s":0.2535,"loaded_s":4.2535,"arrived_s":40.206383870967734,"placement_started_s":45.03929999999997,"placed_s":48.63929999999997},"placed_height_m":0},{"order":2,"vehicle":"forklift-2","from":"storage","to":"packing","phase":"placed","qnx":{"mode":"RECORDED_QNX","sequence":65,"decision":"ADMIT","run_id":"square-dispatch-4f26b7cb870805aa","evidence":{"reason":"ADMITTED","required_margin_m":0.16,"guest_decision_ns":2663,"host_roundtrip_ns":923800,"distance_m":17.54,"min_clearance_m":0.27}},"manifest":{"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","vehicle_kind":"forklift","target_label":"Packing handoff","target_kind":"approach","completion_event":"station_arrival"},"timeline":{"requested_s":0.3450000000000005,"loaded_s":4.345000000000001,"arrived_s":23.53111505376344,"placement_started_s":41.02129999999988,"placed_s":44.621299999999884},"placed_height_m":0},{"order":3,"vehicle":"forklift-2","from":"packing","to":"storage","phase":"arrived","qnx":{"mode":"RECORDED_QNX","sequence":91,"decision":"ADMIT","run_id":"square-dispatch-4f26b7cb870805aa","evidence":{"reason":"ADMITTED","required_margin_m":0.16,"guest_decision_ns":2411,"host_roundtrip_ns":1064500,"distance_m":17.54,"min_clearance_m":0.27}},"manifest":{"cargo_id":"travel","cargo_label":"Travel only","reference":"","vehicle_kind":"forklift","target_label":"Storage approach","target_kind":"approach","completion_event":"station_arrival"},"timeline":{"requested_s":49.92089999999991,"arrived_s":68.78111505376336},"placed_height_m":null},{"order":4,"vehicle":"forklift","from":"shipping","to":"packing","phase":"arrived","qnx":{"mode":"RECORDED_QNX","sequence":117,"decision":"ADMIT","run_id":"square-dispatch-4f26b7cb870805aa","evidence":{"reason":"ADMITTED","required_margin_m":0.16,"guest_decision_ns":2413,"host_roundtrip_ns":857700,"distance_m":33.42,"min_clearance_m":0.27}},"manifest":{"cargo_id":"travel","cargo_label":"Travel only","reference":"","vehicle_kind":"forklift","target_label":"Packing handoff","target_kind":"approach","completion_event":"station_arrival"},"timeline":{"requested_s":69.22249999999994,"arrived_s":105.15798387096768},"placed_height_m":null},{"order":5,"vehicle":"forklift-2","from":"storage","to":"shipping","phase":"arrived","qnx":{"mode":"RECORDED_QNX","sequence":69,"decision":"ADMIT","run_id":"square-dispatch-4f26b7cb870805aa","evidence":{"reason":"ADMITTED","required_margin_m":0.16,"guest_decision_ns":2817,"host_roundtrip_ns":1040100,"distance_m":46.32,"min_clearance_m":0.37}},"manifest":{"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","vehicle_kind":"forklift","target_label":"Shipping gate exit","target_kind":"approach","completion_event":"station_arrival"},"timeline":{"requested_s":105.93850000000103,"loaded_s":109.93850000000103,"arrived_s":159.74815161290428},"placed_height_m":null},{"order":6,"vehicle":"forklift","from":"packing","to":"storage","phase":"arrived","qnx":{"mode":"RECORDED_QNX","sequence":91,"decision":"ADMIT","run_id":"square-dispatch-4f26b7cb870805aa","evidence":{"reason":"ADMITTED","required_margin_m":0.16,"guest_decision_ns":2411,"host_roundtrip_ns":1064500,"distance_m":17.54,"min_clearance_m":0.27}},"manifest":{"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","vehicle_kind":"forklift","target_label":"Storage approach","target_kind":"approach","completion_event":"station_arrival"},"timeline":{"requested_s":160.59170000000304,"loaded_s":164.59170000000304,"arrived_s":183.45631505376676},"placed_height_m":null}],"station_inventory":[{"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","station":"shipping","height_m":0,"order":1,"vehicle":"forklift","xy":[46.3,1.5],"heading_rad":3.141592653589793}]},"sha256":"063b4691db155be535ee09556eb05d55f2f8e33f8dcdf8f704e65f2807c8c58d","observed_handoffs":[{"order":5,"phase":"occupied","disabled":true},{"order":6,"phase":"ready","disabled":false}]},"operator-stop":{"log":{"schema":"loadwise-shift-log/1","clock":"browser_simulation_seconds","source_map_sha256":"8a48f5feae3eabb6baeee75c2d9f847d16e4fad77c4b3b75058b85af930b66c7","captured_sim_s":76.9999999999999,"orders":[{"order":1,"vehicle":"forklift","from":"packing","to":"shipping","phase":"placed","qnx":{"mode":"RECORDED_QNX","sequence":99,"decision":"ADMIT","run_id":"square-dispatch-4f26b7cb870805aa","evidence":{"reason":"ADMITTED","required_margin_m":0.16,"guest_decision_ns":4174,"host_roundtrip_ns":954800,"distance_m":33.42,"min_clearance_m":0.37}},"manifest":{"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","vehicle_kind":"forklift","target_label":"Shipping gate exit","target_kind":"approach","completion_event":"station_arrival"},"browser_motion_events":[{"time_s":14.599999999999964,"action":"stop","source":"browser operator","xy_m":[52.54377737508149,10.85]},{"time_s":18.799999999999997,"action":"resume","source":"browser operator","xy_m":[53.09820045200456,10.85]}],"timeline":{"requested_s":0,"loaded_s":4,"arrived_s":48.31512303922537,"placement_started_s":49.000000000000426,"placed_s":52.60000000000043},"placed_height_m":0},{"order":2,"vehicle":"forklift-2","from":"storage","to":"packing","phase":"placed","qnx":{"mode":"RECORDED_QNX","sequence":65,"decision":"ADMIT","run_id":"square-dispatch-4f26b7cb870805aa","evidence":{"reason":"ADMITTED","required_margin_m":0.16,"guest_decision_ns":2663,"host_roundtrip_ns":923800,"distance_m":17.54,"min_clearance_m":0.27}},"manifest":{"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","vehicle_kind":"forklift","target_label":"Packing handoff","target_kind":"approach","completion_event":"station_arrival"},"timeline":{"requested_s":0,"loaded_s":4,"arrived_s":27.368025013081116,"placement_started_s":32.000000000000185,"placed_s":35.600000000000186},"placed_height_m":0},{"order":3,"vehicle":"carrier","from":"dispatch","to":"conveyor","phase":"placed","qnx":{"mode":"RECORDED_QNX","sequence":43,"decision":"ADMIT","run_id":"square-dispatch-4f26b7cb870805aa","evidence":{"reason":"ADMITTED","required_margin_m":0.12,"guest_decision_ns":3396,"host_roundtrip_ns":835800,"distance_m":25.62,"min_clearance_m":0.37500000000000006}},"manifest":{"cargo_id":"parts-case","cargo_label":"Parts case","mass_kg":30,"reference":"","height_m":0.259,"vehicle_kind":"carrier","target_label":"Conveyor infeed \u00b7 259 mm","target_kind":"conveyor","completion_event":"station_arrival"},"timeline":{"requested_s":0,"loaded_s":3.2,"arrived_s":47.67826086956531,"placement_started_s":49.000000000000426,"placed_s":53.400000000000425},"placed_height_m":0.259},{"order":4,"vehicle":"carrier-2","from":"conveyor","to":"storage","phase":"placed","qnx":{"mode":"RECORDED_QNX","sequence":11,"decision":"ADMIT","run_id":"square-dispatch-4f26b7cb870805aa","evidence":{"reason":"ADMITTED","required_margin_m":0.12,"guest_decision_ns":1249,"host_roundtrip_ns":730300,"distance_m":9.64,"min_clearance_m":0.6000000000000001}},"manifest":{"cargo_id":"parts-case","cargo_label":"Parts case","mass_kg":30,"reference":"","height_m":0.259,"vehicle_kind":"carrier","target_label":"Low shelf \u00b7 259 mm","target_kind":"shelf","shelf_level":"low","completion_event":"station_arrival"},"timeline":{"requested_s":0,"loaded_s":3.2,"arrived_s":25.382608695652145,"placement_started_s":32.000000000000185,"placed_s":36.40000000000018},"placed_height_m":0.259},{"order":5,"vehicle":"scout","from":"service","to":"dispatch","phase":"arrived","qnx":{"mode":"RECORDED_QNX","sequence":147,"decision":"ADMIT","run_id":"square-dispatch-4f26b7cb870805aa","evidence":{"reason":"ADMITTED","required_margin_m":0.1,"guest_decision_ns":2578,"host_roundtrip_ns":778300,"distance_m":29.720000000000006,"min_clearance_m":0.23000000000000004}},"manifest":{"cargo_id":"travel","cargo_label":"Travel only","reference":"","vehicle_kind":"scout","target_label":"Outbound dispatch","target_kind":"approach","completion_event":"station_arrival"},"timeline":{"requested_s":0,"arrived_s":61.704761904761995},"placed_height_m":null}],"station_inventory":[{"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","station":"packing","height_m":0,"order":2,"vehicle":"forklift-2","xy":[49.5,16.12],"heading_rad":1.5707963267948966},{"cargo_id":"parts-case","cargo_label":"Parts case","mass_kg":30,"reference":"","station":"storage","height_m":0.259,"order":4,"vehicle":"carrier-2","xy":[36.6,16.12],"heading_rad":1.5707963267948966},{"cargo_id":"loaded-pallet","cargo_label":"Loaded pallet","mass_kg":33,"reference":"","station":"shipping","height_m":0,"order":1,"vehicle":"forklift","xy":[46.3,1.5000000000000013],"heading_rad":3.141592653589793}]},"sha256":"5b1b8c89852df825708e0e564917ae1e678b3724a6f0ce0509e7b6aeba833661"}}</script>
 <script id="routeAgeData" type="application/json">{"run_id":"square-dispatch-4f26b7cb870805aa","site_sha256":"3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803","wire_sha256":"3231d8a24ec4d365f04b7ed45673026bbadcfe11ec484b495a56b4e1b98b97bc","native_sha256":"3511eeaa6de26b7566afaae4f19cf49e600cf3258a99d287b09b84cb14333afc","vehicle":"carrier","origin_station":"dispatch","destination":"shipping","door_open":true,"closed_edges":[],"elf_sha256":"b55b7b157fa6011401c792a882d095d4c5191b10b62b4b16d4cf3c46a2b5cc62","guest_identity":{"system":"QNX","release":"8.0.0","machine":"x86pc","processor":"x86_64"},"policy_max_age_ms":250,"cases":[{"case":"carrier-age-limit","seq":184,"input_age_ms":250,"decision":"ADMIT","reason":"ADMITTED","waypoints":["outbound","e_turn","ship"],"xy_m":[[39.6,1.5],[41.1,1.5],[46.3,1.5]],"distance_m":6.699999999999996,"min_clearance_m":0.7,"required_margin_m":0.12,"guest_decision_ns":716,"host_roundtrip_ns":832400,"request":"LWSQ1 square-dispatch-4f26b7cb870805aa 3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803 184 carrier outbound shipping 1 250 00000000000000000000000000000000","command":"LWSQ1 C square-dispatch-4f26b7cb870805aa 184 ADMIT ADMITTED 6.6999999999999957 0.69999999999999996 3 outbound e_turn ship 716"},{"case":"carrier-expired-survey","seq":183,"input_age_ms":251,"decision":"HOLD","reason":"STALE_INPUT","waypoints":[],"xy_m":[],"distance_m":0.0,"min_clearance_m":0.0,"required_margin_m":0.12,"guest_decision_ns":214,"host_roundtrip_ns":932200,"request":"LWSQ1 square-dispatch-4f26b7cb870805aa 3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803 183 carrier outbound shipping 1 251 00000000000000000000000000000000","command":"LWSQ1 C square-dispatch-4f26b7cb870805aa 183 HOLD STALE_INPUT 0 0 0 214"}],"survey":{"bounds_xy_m":[22.8,58.8,-5.55,30.45],"stations":[{"id":"dispatch","name":"Outbound dispatch","department":"E","node":"outbound","xy_m":[39.6,1.5]},{"id":"shipping","name":"Shipping gate exit","department":"F","node":"ship","xy_m":[46.3,1.5]}],"banks":[{"id":"receiving","name":"Receiving and service","bounds_xy_m":[24.6,43.8,15.55,30.45]},{"id":"packing","name":"Packing D","bounds_xy_m":[43.8,55.8,15.55,30.45]},{"id":"outbound","name":"Outbound E","bounds_xy_m":[24.6,42.6,-5.55,9.35]},{"id":"shipping","name":"Shipping F","bounds_xy_m":[42.6,54.6,-5.55,9.35]}]}}</script>
 <script>
 /* Read the order portion of a downloaded dispatch snapshot. Workcell payloads and
-   imported links never enter the review model. No file contents leave the browser. */
+imported links never enter the review model. No file contents leave the browser. */
 const SHIFT_REVIEW_MAX_BYTES = 8 * 1024 * 1024;
 
 function validateShiftLog(raw) {
-  const fail = message => { throw new Error(message); };
-  function object(value, name) {
-    if (!value || typeof value !== "object" || Array.isArray(value)) fail("Expected " + name + ".");
-    return value;
-  }
-  function text(value, name, required = false) {
-    if (value == null && !required) return null;
-    if (typeof value !== "string" || value.length > 512 || (required && !value.trim())) {
-      fail("Invalid " + name + ".");
-    }
-    return value;
-  }
-  function number(value, name, required = false) {
-    if (value == null && !required) return null;
-    if (!Number.isFinite(value) || value < 0) fail("Invalid " + name + ".");
-    return value;
-  }
-  function orderNumber(value) {
-    if (!Number.isSafeInteger(value) || value < 1) fail("Invalid order number.");
-    return value;
-  }
-  function collection(value, name) {
-    if (!Array.isArray(value)) fail("Missing " + name + ".");
-    return value;
-  }
-  function cargo(source) {
-    return {
-      cargo_id: text(source.cargo_id, "cargo identifier"), cargo_label: text(source.cargo_label, "cargo label"),
-      mass_kg: number(source.mass_kg, "cargo mass"), reference: text(source.reference, "cargo reference")
-    };
-  }
-  function route(source) {
-    object(source, "an order's QNX route record");
-    if (!["RECORDED_QNX", "LIVE_QNX"].includes(source.mode) || !["ADMIT", "HOLD"].includes(source.decision)) {
-      fail("Unrecognized QNX route record.");
-    }
-    if (!Number.isSafeInteger(source.sequence) || source.sequence < 0) fail("Invalid QNX sequence.");
-    const reply = {
-      mode: source.mode, sequence: source.sequence, run_id: text(source.run_id, "QNX run"), decision: source.decision
-    };
-    if (source.evidence != null) {
-      const evidence = object(source.evidence, "route details");
-      reply.evidence = {reason: text(evidence.reason, "route reason")};
-      for (const field of ["required_margin_m", "guest_decision_ns", "host_roundtrip_ns", "distance_m", "min_clearance_m"]) {
-        reply.evidence[field] = number(evidence[field], field);
-      }
-    }
-    return reply;
-  }
-  object(raw, "a saved shift");
-  if (raw.schema !== "loadwise-shift-log/1" || raw.clock !== "browser_simulation_seconds") {
-    fail("Choose a JSON file created by Save shift log on the factory map.");
-  }
-  if (typeof raw.source_map_sha256 !== "string" || !/^[a-f0-9]{64}$/i.test(raw.source_map_sha256)) {
-    fail("Missing source map identity.");
-  }
-  const captured = number(raw.captured_sim_s, "capture time", true);
-  const orderIds = new Set();
-  const orders = collection(raw.orders, "orders").map(input => {
-    const row = object(input, "an order");
-    const id = orderNumber(row.order);
-    if (orderIds.has(id)) fail("Duplicate order number.");
-    orderIds.add(id);
-    const times = object(row.timeline, "an order timeline");
-    const timeline = {};
-    let previous = 0;
-    for (const field of ["requested_s", "loaded_s", "arrived_s", "placement_started_s", "placed_s", "cancelled_s"]) {
-      const value = number(times[field], field, field === "requested_s");
-      if (value != null) {
-        if (value < previous || value > captured + 1e-6) fail("An order time is outside its shift timeline.");
-        previous = value;
-      }
-      timeline[field] = value;
-    }
-    const qnx = route(row.qnx);
-    let phase = "in_progress";
-    if (timeline.cancelled_s != null) phase = "cancelled";
-    else if (qnx.decision === "HOLD") phase = "held";
-    else if (timeline.placed_s != null) phase = "placed";
-    else if (timeline.placement_started_s != null) phase = "placing";
-    else if (timeline.arrived_s != null) phase = "arrived";
-    if (phase !== row.phase) fail("An order's state disagrees with its saved events.");
-    let manifest = null;
-    if (row.manifest != null) {
-      const source = object(row.manifest, "a cargo manifest");
-      manifest = {...cargo(source), height_m: number(source.height_m, "requested height")};
-      for (const field of ["target_label", "target_kind", "shelf_level", "completion_event", "vehicle_kind"]) {
-        manifest[field] = text(source[field], field);
-      }
-    }
-    return {order: id, vehicle: text(row.vehicle, "vehicle", true), from: text(row.from, "pickup station", true),
-      to: text(row.to, "destination station", true), phase, qnx, timeline, manifest,
-      placed_height_m: number(row.placed_height_m, "placement height")};
-  });
-  const station_inventory = collection(raw.station_inventory, "receiving inventory").map(input => {
-    const item = object(input, "an inventory item");
-    return {...cargo(item), order: orderNumber(item.order), station: text(item.station, "inventory station", true),
-      vehicle: text(item.vehicle, "inventory vehicle", true), height_m: number(item.height_m, "inventory height")};
-  });
-  return {schema: raw.schema, clock: raw.clock, source_map_sha256: raw.source_map_sha256,
-    captured_sim_s: captured, orders, station_inventory};
+const fail = message => { throw new Error(message); };
+function object(value, name) {
+if (!value || typeof value !== "object" || Array.isArray(value)) fail("Expected " + name + ".");
+return value;
+}
+function text(value, name, required = false) {
+if (value == null && !required) return null;
+if (typeof value !== "string" || value.length > 512 || (required && !value.trim())) {
+fail("Invalid " + name + ".");
+}
+return value;
+}
+function number(value, name, required = false) {
+if (value == null && !required) return null;
+if (!Number.isFinite(value) || value < 0) fail("Invalid " + name + ".");
+return value;
+}
+function orderNumber(value) {
+if (!Number.isSafeInteger(value) || value < 1) fail("Invalid order number.");
+return value;
+}
+function collection(value, name) {
+if (!Array.isArray(value)) fail("Missing " + name + ".");
+return value;
+}
+// Older exports have no motion events. A request is a point on the browser
+// clock, not a measured interval at zero speed or an additional QNX grant.
+function requests(row, timeline, admitted) {
+if (!Object.hasOwn(row, "browser_motion_events")) return [];
+const end = timeline.arrived_s ?? timeline.cancelled_s ?? captured;
+let previous = timeline.requested_s, pending = false;
+return collection(row.browser_motion_events, "browser motion events").map(value => {
+const {time_s, action, source, xy_m} = object(value, "a browser motion event");
+const operator = action === "stop" || action === "resume";
+if (!admitted || (!operator && action !== "yield") ||
+source !== (operator ? "browser operator" : "browser traffic")) {
+fail("Unrecognized motion request or source in order " + row.order + ".");
+}
+number(time_s, "motion request time", true);
+if (time_s < previous || time_s > end || time_s > captured) {
+fail("Motion requests must stay in order and within the trip.");
+}
+if ((action === "resume") !== pending) fail("Check stop and resume order in the shift log.");
+if (!Array.isArray(xy_m) || xy_m.length !== 2 || !xy_m.every(Number.isFinite)) {
+fail("Invalid position for a motion request.");
+}
+previous = time_s;
+pending = action === "stop";
+return {time_s, action, source, xy_m: xy_m.slice()};
+});
+}
+function cargo(source) {
+return {
+cargo_id: text(source.cargo_id, "cargo identifier"), cargo_label: text(source.cargo_label, "cargo label"),
+mass_kg: number(source.mass_kg, "cargo mass"), reference: text(source.reference, "cargo reference")
+};
+}
+function route(source) {
+object(source, "an order's QNX route record");
+if (!["RECORDED_QNX", "LIVE_QNX"].includes(source.mode) || !["ADMIT", "HOLD"].includes(source.decision)) {
+fail("Unrecognized QNX route record.");
+}
+if (!Number.isSafeInteger(source.sequence) || source.sequence < 0) fail("Invalid QNX sequence.");
+const reply = {
+mode: source.mode, sequence: source.sequence, run_id: text(source.run_id, "QNX run"), decision: source.decision
+};
+if (source.evidence != null) {
+const evidence = object(source.evidence, "route details");
+reply.evidence = {reason: text(evidence.reason, "route reason")};
+for (const field of ["required_margin_m", "guest_decision_ns", "host_roundtrip_ns", "distance_m", "min_clearance_m"]) {
+reply.evidence[field] = number(evidence[field], field);
+}
+}
+return reply;
+}
+object(raw, "a saved shift");
+if (raw.schema !== "loadwise-shift-log/1" || raw.clock !== "browser_simulation_seconds") {
+fail("Choose a JSON file created by Save shift log on the factory map.");
+}
+if (typeof raw.source_map_sha256 !== "string" || !/^[a-f0-9]{64}$/i.test(raw.source_map_sha256)) {
+fail("Missing source map identity.");
+}
+const captured = number(raw.captured_sim_s, "capture time", true);
+const orderIds = new Set();
+const orders = collection(raw.orders, "orders").map(input => {
+const row = object(input, "an order");
+const id = orderNumber(row.order);
+if (orderIds.has(id)) fail("Duplicate order number.");
+orderIds.add(id);
+const times = object(row.timeline, "an order timeline");
+const timeline = {};
+let previous = 0;
+for (const field of ["requested_s", "loaded_s", "arrived_s", "placement_started_s", "placed_s", "cancelled_s"]) {
+const value = number(times[field], field, field === "requested_s");
+if (value != null) {
+if (value < previous || value > captured + 1e-6) fail("An order time is outside its shift timeline.");
+previous = value;
+}
+timeline[field] = value;
+}
+const qnx = route(row.qnx);
+let phase = "in_progress";
+if (timeline.cancelled_s != null) phase = "cancelled";
+else if (qnx.decision === "HOLD") phase = "held";
+else if (timeline.placed_s != null) phase = "placed";
+else if (timeline.placement_started_s != null) phase = "placing";
+else if (timeline.arrived_s != null) phase = "arrived";
+if (phase !== row.phase) fail("An order's state disagrees with its saved events.");
+let manifest = null;
+if (row.manifest != null) {
+const source = object(row.manifest, "a cargo manifest");
+manifest = {...cargo(source), height_m: number(source.height_m, "requested height")};
+for (const field of ["target_label", "target_kind", "shelf_level", "completion_event", "vehicle_kind"]) {
+manifest[field] = text(source[field], field);
+}
+}
+return {order: id, vehicle: text(row.vehicle, "vehicle", true), from: text(row.from, "pickup station", true),
+to: text(row.to, "destination station", true), phase, qnx, timeline, manifest,
+browser_motion_events: requests(row, timeline, qnx.decision === "ADMIT"),
+placed_height_m: number(row.placed_height_m, "placement height")};
+});
+const station_inventory = collection(raw.station_inventory, "receiving inventory").map(input => {
+const item = object(input, "an inventory item");
+return {...cargo(item), order: orderNumber(item.order), station: text(item.station, "inventory station", true),
+vehicle: text(item.vehicle, "inventory vehicle", true), height_m: number(item.height_m, "inventory height")};
+});
+return {schema: raw.schema, clock: raw.clock, source_map_sha256: raw.source_map_sha256,
+captured_sim_s: captured, orders, station_inventory};
 }
 
 (() => {
-  "use strict";
-  const $ = id => document.getElementById(id);
-  const examples = JSON.parse($("shiftExamples").textContent);
-  const stations = new Map(Object.entries({storage:"Storage A",conveyor:"Production B",service:"Service C",packing:"Packing D",dispatch:"Outbound E",shipping:"Shipping F"}));
-  const vehicles = new Map(Object.entries({forklift:"Forklift 01","forklift-2":"Forklift 02",carrier:"Endurance 01","carrier-2":"Endurance 02",scout:"Service Scout"}));
-  const events = [
-    ["requested_s","Order requested","#85a9af"],["loaded_s","Load aboard","#81cbb9"],
-    ["arrived_s","Vehicle arrived","#e5a864"],["placement_started_s","Set-down started","#f7ce8e"],
-    ["placed_s","Placement complete","#a4dcc0"],["cancelled_s","Order cancelled","#e59d8b"]
-  ];
-  const time = value => Number.isFinite(value) ? value.toFixed(3) + " s" : "—";
-  const station = id => stations.get(id) || id || "Unspecified station";
-  const vehicle = id => vehicles.get(id) || id || "Unspecified vehicle";
-  const route = row => station(row.from) + " → " + station(row.to);
-  const visit = row => row.manifest?.cargo_id === "travel";
-  function canPlace(row) {
-    const m = row.manifest;
-    return m?.vehicle_kind === "forklift" && m.cargo_id === "loaded-pallet" ||
-      m?.vehicle_kind === "carrier" && m.cargo_id === "parts-case" && ["shelf","conveyor"].includes(m.target_kind);
-  }
-  function placeAction(row) {
-    if (row.manifest.vehicle_kind === "forklift") return "Place pallet";
-    return row.manifest.target_kind === "conveyor" ? "Hand off to belt" : "Place on shelf";
-  }
-  function receivingPoint(row) {
-    const m = row?.manifest, surface = m?.shelf_level || m?.target_kind;
-    return surface ? JSON.stringify([row.to,surface]) : null;
-  }
-  function indexHandoffs(log,observed) {
-    const orders = new Map(log.orders.map(row => [row.order,row]));
-    const latest = new Map(), occupied = new Map(), uncertain = new Set(), pending = new Map();
-    const enabled = new Set(observed.filter(item => item.phase === "ready" && item.disabled === false).map(item => item.order));
-    for (const row of log.orders) {
-      if (row.order > (latest.get(row.vehicle) || 0)) latest.set(row.vehicle,row.order);
-    }
-    // The map keys inventory by station and receiving surface. The saved
-    // inventory row identifies the placing order, whose manifest names that surface.
-    for (const stock of log.station_inventory) {
-      const owner = orders.get(stock.order);
-      const key = receivingPoint(owner);
-      if (key && owner.to === stock.station && owner.vehicle === stock.vehicle && owner.phase === "placed") {
-        occupied.set(key,stock);
-      } else {
-        uncertain.add(stock.station);
-      }
-    }
-    for (const row of log.orders) {
-      if (latest.get(row.vehicle) !== row.order || row.phase !== "arrived" || !canPlace(row)) continue;
-      const key = receivingPoint(row);
-      const blocker = occupied.get(key);
-      pending.set(row.order,{blocker, uncertain:!key || uncertain.has(row.to), ready:!blocker && enabled.has(row.order)});
-    }
-    return {latest,pending};
-  }
-  function phase(row) {
-    switch (row.phase) {
-      case "placed": return "Placed";
-      case "placing": return "Placing";
-      case "arrived": return visit(row) ? "Visit complete" : handoffs.pending.has(row.order) ? "Awaiting placement" : "Arrived";
-      case "held": return "QNX hold";
-      case "cancelled": return "Cancelled";
-      default: return "In progress";
-    }
-  }
-  function element(tag, value, className) {
-    const node = document.createElement(tag);
-    if (value != null) node.textContent = value;
-    if (className) node.className = className;
-    return node;
-  }
-  function datum(list, label, value) {
-    const group = element("div");
-    group.append(element("dt",label),element("dd",value));
-    list.append(group);
-  }
-  let activeLog, imported, selected, handoffs, awaitingOnly = false, generation = 0;
-  function clockRange(row) {
-    const t = row.timeline;
-    if (row.phase === "cancelled") return [t.cancelled_s, "Time to cancellation"];
-    if (row.phase === "placed") return [t.placed_s, "Time to placement"];
-    if (row.phase === "held") return [t.requested_s, "Request time"];
-    if (row.phase === "arrived" && !handoffs.pending.has(row.order)) return [t.arrived_s, "Time to arrival"];
-    return [activeLog.captured_sim_s, "Elapsed at export"];
-  }
-  function renderTimeline(row) {
-    const t = row.timeline, [end,label] = clockRange(row);
-    $("elapsedLabel").textContent = label;
-    $("elapsedTime").textContent = time(row.phase === "held" ? t.requested_s : end-t.requested_s);
-    const waitEnd = t.placement_started_s ?? (handoffs.pending.has(row.order) ? activeLog.captured_sim_s : null);
-    $("waitMetric").hidden = !canPlace(row) || t.arrived_s == null || waitEnd == null;
-    $("waitTime").textContent = time($("waitMetric").hidden ? null : waitEnd - t.arrived_s);
-    const relevant = events.filter(([key]) => key === "cancelled_s" ? t[key] != null :
-      !visit(row) || key === "requested_s" || key === "arrived_s");
-    $("timeline").replaceChildren(...relevant.map(([key,label,color]) => {
-      const li = element("li"), mark = element("i",null,"dot");
-      const value = t[key], val = element(value == null ? "span" : "time",time(value),"timeValue");
-      li.dataset.event = key;
-      if (value == null) val.setAttribute("aria-label","No recorded time");
-      else { val.dateTime = "PT"+value+"S"; val.dataset.seconds = value; li.dataset.seconds = value; }
-      mark.style.backgroundColor = value == null ? "var(--edge)" : color;
-      li.append(mark,element("span",label),val);
-      return li;
-    }));
-    const instants = relevant.filter(([key]) => t[key] != null);
-    $("plot").hidden = !(end > t.requested_s && instants.length);
-    $("timeBar").replaceChildren();
-    for (let i=0; i<instants.length; i++) {
-      const [key,,color] = instants[i], next = i+1 < instants.length ? t[instants[i+1][0]] : end;
-      if (next <= t[key]) continue;
-      const segment = element("i");
-      segment.style.flexGrow = next - t[key]; segment.style.backgroundColor=color;
-      $("timeBar").append(segment);
-    }
-    $("plotStart").textContent = time(t.requested_s); $("plotEnd").textContent = time(end);
-  }
-  function renderDecision(row) {
-    const q = row.qnx;
-    $("qnxDecision").textContent = q?.decision || "Decision unavailable";
-    $("qnxSequence").textContent = q?.sequence == null ? "" : "#"+q.sequence;
-    const mode = {RECORDED_QNX:"Recorded QNX",LIVE_QNX:"Live QNX at dispatch"};
-    $("qnxMode").textContent = q?.mode && Object.hasOwn(mode,q.mode) ? mode[q.mode] : "Source mode unavailable";
-    $("qnxRun").textContent = q?.run_id || "Not recorded";
-    const values = [
-      ["reason","Reason",""],["distance_m","Route length"," m"],["min_clearance_m","Minimum clearance"," m"],
-      ["required_margin_m","Required margin"," m"],["guest_decision_ns","Guest decision"," ns"],["host_roundtrip_ns","Host round trip"," ns"]
-    ];
-    const list = element("dl",null,"evidence-grid");
-    for (const [key,label,unit] of values) {
-      const value = q?.evidence?.[key];
-      if (value != null) datum(list,label,value+unit);
-    }
-    $("qnxEvidence").replaceChildren(list.children.length ? list : element("p","No additional decision evidence in this log.","stock-meta"));
-  }
-  function renderStock(row) {
-    const matching = activeLog.station_inventory.filter(item => item.order === row.order && item.vehicle === row.vehicle && item.station === row.to);
-    const box = $("inventory"); box.replaceChildren();
-    if (matching.length) {
-      for (const record of matching) {
-        box.append(element("p",(record.cargo_label || "Cargo")+" at "+station(record.station)));
-        const details = [record.mass_kg == null ? "" : record.mass_kg+" kg", record.height_m == null ? "" : record.height_m+" m above floor",record.reference];
-        box.append(element("p",details.filter(Boolean).join(" · "),"stock-meta"));
-      }
-    } else {
-      box.append(element("p",visit(row) ? "Station visit without a load." : "No receiving stock for this order at export."));
-    }
-    $("capturedTime").textContent = "Snapshot at "+time(activeLog.captured_sim_s);
-  }
-  function renderHandoff(row) {
-    const entry = handoffs.pending.get(row.order);
-    const latest = handoffs.latest.get(row.vehicle);
-    const reassigned = !entry && canPlace(row) && row.phase === "arrived" && latest !== row.order;
-    const advice = $("handoffAdvice");
-    advice.hidden = !entry && !reassigned;
-    if (advice.hidden) return;
-    advice.dataset.occupied = String(Boolean(entry?.blocker));
-    if (reassigned) {
-      $("handoffTitle").textContent = "Vehicle reassigned";
-      $("handoffMessage").textContent = vehicle(row.vehicle)+" received a later assignment, order #"+latest+". This arrival has no recorded set-down.";
-    } else if (entry.blocker) {
-      $("handoffTitle").textContent = "Receiver occupied at export";
-      $("handoffMessage").textContent = "Order #"+entry.blocker.order+" held this receiving point at "+station(row.to)+". Its load must leave before "+vehicle(row.vehicle)+" can use “"+placeAction(row)+"” in that shift.";
-    } else if (entry.ready) {
-      $("handoffTitle").textContent = "Ready to place at export";
-      $("handoffMessage").textContent = "The map showed “"+placeAction(row)+"” enabled for "+vehicle(row.vehicle)+" at "+station(row.to)+". The operator could unload this pallet immediately.";
-    } else {
-      $("handoffTitle").textContent = "Set-down pending at export";
-      const evidence = entry.uncertain ? "The saved inventory does not identify an exact receiving surface." : "The saved inventory shows no stock at this receiving point.";
-      $("handoffMessage").textContent = evidence+" In the running shift, check the receiver at "+station(row.to)+", then choose “"+placeAction(row)+"” for "+vehicle(row.vehicle)+".";
-    }
-  }
-  function showOrder(row) {
-    selected = row.order;
-    for (const button of $("shiftOrders").querySelectorAll("button")) button.setAttribute("aria-pressed",String(Number(button.dataset.order)===selected));
-    $("shiftDetail").hidden = false;
-    $("orderNumber").textContent = "Order #"+row.order;
-    $("orderPhase").dataset.state = row.phase;
-    $("orderPhase").textContent = phase(row);
-    $("routeTitle").textContent = route(row);
-    $("vehicleName").textContent = vehicle(row.vehicle);
-    const m = row.manifest;
-    $("orderCargo").textContent = visit(row) ? "Station visit" : (m?.cargo_label || "Load unspecified")+(m?.mass_kg==null?"":" · "+m.mass_kg+" kg");
-    $("targetWrap").hidden = !m?.target_label; $("orderTarget").textContent = m?.target_label || "";
-    $("referenceWrap").hidden = !m?.reference; $("orderReference").textContent = m?.reference || "";
-    renderHandoff(row); renderTimeline(row); renderDecision(row); renderStock(row);
-  }
-  function compareRow(button,row) {
-    const strip = element("span",null,"clock-strip"), values = element("span",null,"clock-values");
-    strip.setAttribute("aria-hidden","true");
-    const series = [
-      ["arrival","Arrival","○",row.timeline.arrived_s],
-      ["placed","Placement","◆",row.timeline.placed_s]
-    ];
-    for (const [key,name,symbol,value] of series) {
-      if (value != null) {
-        const mark = element("i",null,key+"-mark");
-        const percent = activeLog.captured_sim_s > 0 ? Math.min(100,100*value/activeLog.captured_sim_s) : 0;
-        mark.style.setProperty("--at",percent+"%");
-        strip.append(mark);
-      }
-      const label = element("span"), glyph = element("b",symbol+" ",key+"-ink");
-      label.setAttribute("aria-label",name+" "+(value == null ? "not recorded" : time(value)));
-      label.append(glyph,document.createTextNode(time(value)));
-      values.append(label);
-    }
-    button.append(strip,values);
-  }
-  function renderOrders() {
-    const query = $("orderSearch").value.trim().toLowerCase();
-    const rows = activeLog.orders.filter(row =>
-      (!awaitingOnly || handoffs.pending.has(row.order)) &&
-      (!query || ["#"+row.order,vehicle(row.vehicle),route(row),row.manifest?.cargo_label,row.manifest?.reference,phase(row)].join(" ").toLowerCase().includes(query)));
-    if (awaitingOnly) rows.sort((a,b) => Number(handoffs.pending.get(b.order).ready) - Number(handoffs.pending.get(a.order).ready));
-    $("allOrdersFilter").setAttribute("aria-pressed",String(!awaitingOnly));
-    $("queueFilter").setAttribute("aria-pressed",String(awaitingOnly));
-    const compare = activeLog.orders.length > 1;
-    $("compareKey").hidden = !compare;
-    $("sharedScale").textContent = "Shift clock 0–"+time(activeLog.captured_sim_s);
-    $("orderCount").textContent = awaitingOnly || query ? rows.length+" of "+activeLog.orders.length : String(rows.length);
-    $("shiftOrders").replaceChildren(...rows.map(row => {
-      const li = element("li"), button = element("button"), top = element("span",null,"order-meta mono");
-      top.append(element("span","#"+row.order),element("span",phase(row)));
-      button.type="button"; button.dataset.order=row.order;
-      button.append(top,element("strong",vehicle(row.vehicle)),element("span",route(row),"route"));
-      const pending = handoffs.pending.get(row.order);
-      if (pending) {
-        const label = pending.blocker ? "Receiver occupied · order #"+pending.blocker.order :
-          (pending.ready ? "Ready to place" : pending.uncertain ? "Check receiver" : "No stock recorded")+" · "+placeAction(row);
-        const notice = element("span",label,"row-handoff");
-        notice.dataset.occupied = String(Boolean(pending.blocker));
-        button.append(notice);
-      }
-      if (compare) compareRow(button,row);
-      button.addEventListener("click",() => {
-        showOrder(row);
-        if (matchMedia("(max-width:760px)").matches) $("routeTitle").focus();
-      });
-      li.append(button);
-      return li;
-    }));
-    $("emptyOrders").hidden = Boolean(rows.length);
-    $("emptyOrders").textContent = query ? "No orders match this search." : awaitingOnly ? "No orders were awaiting placement at export." : "This shift contains no orders.";
-    if (rows.length) {
-      const first = awaitingOnly ? rows.find(row => !handoffs.pending.get(row.order).blocker) : null;
-      showOrder(rows.find(row => row.order === selected) || first || rows[0]);
-    }
-    else $("shiftDetail").hidden = true;
-  }
-  function openShift(key) {
-    const entry = key === "imported" ? imported : examples[key];
-    const log = validateShiftLog(entry.log);
-    activeLog = log; selected = null;
-    // Imported files contain no independent observation of the map's action buttons.
-    handoffs = indexHandoffs(log,key === "awaiting-placement" ? entry.observed_handoffs : []);
-    awaitingOnly = key === "awaiting-placement";
-    $("pendingCount").textContent = handoffs.pending.size;
-    const occupiedReceivers = new Set([...handoffs.pending.values()].filter(entry => entry.blocker).map(entry => entry.blocker.order)).size;
-    $("queueSummary").hidden = !occupiedReceivers;
-    $("queueSummary").textContent = occupiedReceivers+" occupied "+(occupiedReceivers === 1 ? "receiver" : "receivers")+" at export";
-    $("shiftSource").value = key; $("shiftError").textContent = "";
-    $("orderSearch").value = ""; $("searchWrap").hidden = log.orders.length < 8;
-    $("sourceMap").textContent = log.source_map_sha256 || "Not recorded";
-    $("sourceNote").textContent = key === "imported" ? "From your file · values reported by this shift log." : "Recorded example · route decisions checked against the QNX journal.";
-    $("sourceHash").textContent = entry.sha256 || "Unavailable";
-    renderOrders();
-  }
-  $("shiftSource").addEventListener("change",event => { generation++; openShift(event.target.value); });
-  $("allOrdersFilter").addEventListener("click",() => { awaitingOnly=false; renderOrders(); });
-  $("queueFilter").addEventListener("click",() => { awaitingOnly=true; renderOrders(); });
-  $("orderSearch").addEventListener("input",renderOrders);
-  $("shiftFile").addEventListener("change",async event => {
-    const file = event.target.files[0];
-    if (!file) return;
-    const token = ++generation;
-    try {
-      if (file.size > SHIFT_REVIEW_MAX_BYTES) throw Error("This file is too large to review.");
-      const bytes = await file.arrayBuffer();
-      if (token !== generation) return;
-      let raw;
-      try { raw = JSON.parse(new TextDecoder().decode(bytes)); }
-      catch { throw Error("This file contains invalid JSON. Open a file created with Save shift log."); }
-      const log = validateShiftLog(raw);
-      let hash = null;
-      if (globalThis.crypto?.subtle) {
-        const digest = await crypto.subtle.digest("SHA-256",bytes);
-        hash = Array.from(new Uint8Array(digest),v=>v.toString(16).padStart(2,"0")).join("");
-      }
-      if (token !== generation) return;
-      imported = {log,sha256:hash};
-      let option = $("shiftSource").querySelector('option[value="imported"]');
-      if (!option) { option=element("option"); option.value="imported"; $("shiftSource").append(option); }
-      option.textContent = file.name;
-      openShift("imported");
-    } catch (error) {
-      if (token===generation) $("shiftError").textContent = error.message || "Unable to open this shift log.";
-    } finally { if (token===generation) $("shiftFile").value=""; }
-  });
-  const requested = new URLSearchParams(location.search).get("example");
-  openShift(Object.hasOwn(examples,requested) ? requested : "two-truck");
+"use strict";
+const $ = id => document.getElementById(id);
+const examples = JSON.parse($("shiftExamples").textContent);
+const stations = new Map(Object.entries({storage:"Storage A",conveyor:"Production B",service:"Service C",packing:"Packing D",dispatch:"Outbound E",shipping:"Shipping F"}));
+const vehicles = new Map(Object.entries({forklift:"Forklift 01","forklift-2":"Forklift 02",carrier:"Endurance 01","carrier-2":"Endurance 02",scout:"Service Scout"}));
+const events = [
+["requested_s","Order requested","#85a9af"],["loaded_s","Load aboard","#81cbb9"],
+["arrived_s","Vehicle arrived","#e5a864"],["placement_started_s","Set-down started","#f7ce8e"],
+["placed_s","Placement complete","#a4dcc0"],["cancelled_s","Order cancelled","#e59d8b"]
+];
+const time = value => Number.isFinite(value) ? value.toFixed(3) + " s" : "—";
+const motions = {
+stop: ["Stop requested", "#ffa28a"],
+resume: ["Resume requested", "#8bead4"],
+yield: ["Traffic yield", "#fbc685"]
+};
+const station = id => stations.get(id) || id || "Unspecified station";
+const vehicle = id => vehicles.get(id) || id || "Unspecified vehicle";
+const route = row => station(row.from) + " → " + station(row.to);
+const visit = row => row.manifest?.cargo_id === "travel";
+function canPlace(row) {
+const m = row.manifest;
+return m?.vehicle_kind === "forklift" && m.cargo_id === "loaded-pallet" ||
+m?.vehicle_kind === "carrier" && m.cargo_id === "parts-case" && ["shelf","conveyor"].includes(m.target_kind);
+}
+function placeAction(row) {
+if (row.manifest.vehicle_kind === "forklift") return "Place pallet";
+return row.manifest.target_kind === "conveyor" ? "Hand off to belt" : "Place on shelf";
+}
+function receivingPoint(row) {
+const m = row?.manifest, surface = m?.shelf_level || m?.target_kind;
+return surface ? JSON.stringify([row.to,surface]) : null;
+}
+function indexHandoffs(log,observed) {
+const orders = new Map(log.orders.map(row => [row.order,row]));
+const latest = new Map(), occupied = new Map(), uncertain = new Set(), pending = new Map();
+const enabled = new Set(observed.filter(item => item.phase === "ready" && item.disabled === false).map(item => item.order));
+for (const row of log.orders) {
+if (row.order > (latest.get(row.vehicle) || 0)) latest.set(row.vehicle,row.order);
+}
+// The map keys inventory by station and receiving surface. The saved
+// inventory row identifies the placing order, whose manifest names that surface.
+for (const stock of log.station_inventory) {
+const owner = orders.get(stock.order);
+const key = receivingPoint(owner);
+if (key && owner.to === stock.station && owner.vehicle === stock.vehicle && owner.phase === "placed") {
+occupied.set(key,stock);
+} else {
+uncertain.add(stock.station);
+}
+}
+for (const row of log.orders) {
+if (latest.get(row.vehicle) !== row.order || row.phase !== "arrived" || !canPlace(row)) continue;
+const key = receivingPoint(row);
+const blocker = occupied.get(key);
+pending.set(row.order,{blocker, uncertain:!key || uncertain.has(row.to), ready:!blocker && enabled.has(row.order)});
+}
+return {latest,pending};
+}
+function phase(row) {
+switch (row.phase) {
+case "placed": return "Placed";
+case "placing": return "Placing";
+case "arrived": return visit(row) ? "Visit complete" : handoffs.pending.has(row.order) ? "Awaiting placement" : "Arrived";
+case "held": return "QNX hold";
+case "cancelled": return "Cancelled";
+default: return "In progress";
+}
+}
+function element(tag, value, className) {
+const node = document.createElement(tag);
+if (value != null) node.textContent = value;
+if (className) node.className = className;
+return node;
+}
+function datum(list, label, value) {
+const group = element("div");
+group.append(element("dt",label),element("dd",value));
+list.append(group);
+}
+let activeLog, imported, selected, handoffs, awaitingOnly = false, generation = 0;
+function clockRange(row) {
+const t = row.timeline;
+if (row.phase === "cancelled") return [t.cancelled_s, "Time to cancellation"];
+if (row.phase === "placed") return [t.placed_s, "Time to placement"];
+if (row.phase === "held") return [t.requested_s, "Request time"];
+if (row.phase === "arrived" && !handoffs.pending.has(row.order)) return [t.arrived_s, "Time to arrival"];
+return [activeLog.captured_sim_s, "Elapsed at export"];
+}
+function renderTimeline(row) {
+const t = row.timeline, [end,label] = clockRange(row);
+$("elapsedLabel").textContent = label;
+$("elapsedTime").textContent = time(row.phase === "held" ? t.requested_s : end-t.requested_s);
+const waitEnd = t.placement_started_s ?? (handoffs.pending.has(row.order) ? activeLog.captured_sim_s : null);
+$("waitMetric").hidden = !canPlace(row) || t.arrived_s == null || waitEnd == null;
+$("waitTime").textContent = time($("waitMetric").hidden ? null : waitEnd - t.arrived_s);
+const relevant = events.filter(([key]) => key === "cancelled_s" ? t[key] != null :
+!visit(row) || key === "requested_s" || key === "arrived_s");
+const requests = row.browser_motion_events;
+$("requestMarks").replaceChildren();
+$("requestNote").hidden = !requests.length;
+// Keep the existing phase bar intact. A stop request alone does not tell
+// us when the vehicle came to rest or when its wheels turned again.
+const rows = relevant.map(([key,label,color]) => ({key,label,color,value:t[key]}));
+for (const [i,event] of requests.entries()) {
+const [label,color] = motions[event.action], value = event.time_s;
+const point = event.xy_m.map(m => m.toFixed(2)+" m");
+const by = event.action === "yield" ? "Browser traffic" : "Operator";
+const source = by+" · X "+point[0]+" · Y "+point[1];
+const interval = event.action === "resume" ? time(value - requests[i-1].time_s)+" after stop request" : "";
+const mark = element("i");
+mark.style.left = (end > t.requested_s ? 100*(value-t.requested_s)/(end-t.requested_s) : 0)+"%";
+mark.style.backgroundColor = color;
+$("requestMarks").append(mark);
+rows.push({key:"motion-"+i,label,color,value,source,interval,action:event.action});
+}
+if (requests.length) {
+// A resume at the very end of a path can also cause an immediate arrival.
+const rank = r => r.action ? 1 : (r.key === "requested_s" || r.key === "loaded_s") ? 0 : 2;
+rows.sort((a,b) => ((a.value ?? Infinity) - (b.value ?? Infinity)) || rank(a)-rank(b));
+}
+$("timeline").replaceChildren(...rows.map(({key,label,color,value,source,interval,action}) => {
+const li = element("li"), mark = element("i",null,"dot");
+const val = element(value == null ? "span" : "time",time(value),"timeValue");
+li.dataset.event = key;
+if (value == null) val.setAttribute("aria-label","No recorded time");
+else { val.dateTime = "PT"+value+"S"; val.dataset.seconds = value; li.dataset.seconds = value; }
+mark.style.backgroundColor = value == null ? "var(--edge)" : color;
+const title = element("span",label);
+if (action) {
+li.dataset.motion = action;
+li.style.setProperty("--ink",color);
+title.replaceChildren(element("strong",label),element("small",source));
+if (interval) title.append(element("small",interval));
+}
+li.append(mark,title,val);
+return li;
+}));
+const instants = relevant.filter(([key]) => t[key] != null);
+$("plot").hidden = !(end > t.requested_s && instants.length);
+$("timeBar").replaceChildren();
+for (let i=0; i<instants.length; i++) {
+const [key,,color] = instants[i], next = i+1 < instants.length ? t[instants[i+1][0]] : end;
+if (next <= t[key]) continue;
+const segment = element("i");
+segment.style.flexGrow = next - t[key]; segment.style.backgroundColor=color;
+$("timeBar").append(segment);
+}
+$("plotStart").textContent = time(t.requested_s); $("plotEnd").textContent = time(end);
+}
+function renderDecision(row) {
+const q = row.qnx;
+$("qnxDecision").textContent = q?.decision || "Decision unavailable";
+$("qnxSequence").textContent = q?.sequence == null ? "" : "#"+q.sequence;
+const mode = {RECORDED_QNX:"Recorded QNX",LIVE_QNX:"Live QNX at dispatch"};
+$("qnxMode").textContent = q?.mode && Object.hasOwn(mode,q.mode) ? mode[q.mode] : "Source mode unavailable";
+$("qnxRun").textContent = q?.run_id || "Not recorded";
+const values = [
+["reason","Reason",""],["distance_m","Route length"," m"],["min_clearance_m","Minimum clearance"," m"],
+["required_margin_m","Required margin"," m"],["guest_decision_ns","Guest decision"," ns"],["host_roundtrip_ns","Host round trip"," ns"]
+];
+const list = element("dl",null,"evidence-grid");
+for (const [key,label,unit] of values) {
+const value = q?.evidence?.[key];
+if (value != null) datum(list,label,value+unit);
+}
+$("qnxEvidence").replaceChildren(list.children.length ? list : element("p","No additional decision evidence in this log.","stock-meta"));
+}
+function renderStock(row) {
+const matching = activeLog.station_inventory.filter(item => item.order === row.order && item.vehicle === row.vehicle && item.station === row.to);
+const box = $("inventory"); box.replaceChildren();
+if (matching.length) {
+for (const record of matching) {
+box.append(element("p",(record.cargo_label || "Cargo")+" at "+station(record.station)));
+const details = [record.mass_kg == null ? "" : record.mass_kg+" kg", record.height_m == null ? "" : record.height_m+" m above floor",record.reference];
+box.append(element("p",details.filter(Boolean).join(" · "),"stock-meta"));
+}
+} else {
+box.append(element("p",visit(row) ? "Station visit without a load." : "No receiving stock for this order at export."));
+}
+$("capturedTime").textContent = "Snapshot at "+time(activeLog.captured_sim_s);
+}
+function renderHandoff(row) {
+const entry = handoffs.pending.get(row.order);
+const latest = handoffs.latest.get(row.vehicle);
+const reassigned = !entry && canPlace(row) && row.phase === "arrived" && latest !== row.order;
+const advice = $("handoffAdvice");
+advice.hidden = !entry && !reassigned;
+if (advice.hidden) return;
+advice.dataset.occupied = String(Boolean(entry?.blocker));
+if (reassigned) {
+$("handoffTitle").textContent = "Vehicle reassigned";
+$("handoffMessage").textContent = vehicle(row.vehicle)+" received a later assignment, order #"+latest+". This arrival has no recorded set-down.";
+} else if (entry.blocker) {
+$("handoffTitle").textContent = "Receiver occupied at export";
+$("handoffMessage").textContent = "Order #"+entry.blocker.order+" held this receiving point at "+station(row.to)+". Its load must leave before "+vehicle(row.vehicle)+" can use “"+placeAction(row)+"” in that shift.";
+} else if (entry.ready) {
+$("handoffTitle").textContent = "Ready to place at export";
+$("handoffMessage").textContent = "The map showed “"+placeAction(row)+"” enabled for "+vehicle(row.vehicle)+" at "+station(row.to)+". The operator could unload this pallet immediately.";
+} else {
+$("handoffTitle").textContent = "Set-down pending at export";
+const evidence = entry.uncertain ? "The saved inventory does not identify an exact receiving surface." : "The saved inventory shows no stock at this receiving point.";
+$("handoffMessage").textContent = evidence+" In the running shift, check the receiver at "+station(row.to)+", then choose “"+placeAction(row)+"” for "+vehicle(row.vehicle)+".";
+}
+}
+function showOrder(row) {
+selected = row.order;
+for (const button of $("shiftOrders").querySelectorAll("button")) button.setAttribute("aria-pressed",String(Number(button.dataset.order)===selected));
+$("shiftDetail").hidden = false;
+$("orderNumber").textContent = "Order #"+row.order;
+$("orderPhase").dataset.state = row.phase;
+$("orderPhase").textContent = phase(row);
+$("routeTitle").textContent = route(row);
+$("vehicleName").textContent = vehicle(row.vehicle);
+const m = row.manifest;
+$("orderCargo").textContent = visit(row) ? "Station visit" : (m?.cargo_label || "Load unspecified")+(m?.mass_kg==null?"":" · "+m.mass_kg+" kg");
+$("targetWrap").hidden = !m?.target_label; $("orderTarget").textContent = m?.target_label || "";
+$("referenceWrap").hidden = !m?.reference; $("orderReference").textContent = m?.reference || "";
+renderHandoff(row); renderTimeline(row); renderDecision(row); renderStock(row);
+}
+function compareRow(button,row) {
+const strip = element("span",null,"clock-strip"), values = element("span",null,"clock-values");
+strip.setAttribute("aria-hidden","true");
+const series = [
+["arrival","Arrival","○",row.timeline.arrived_s],
+["placed","Placement","◆",row.timeline.placed_s]
+];
+for (const [key,name,symbol,value] of series) {
+if (value != null) {
+const mark = element("i",null,key+"-mark");
+const percent = activeLog.captured_sim_s > 0 ? Math.min(100,100*value/activeLog.captured_sim_s) : 0;
+mark.style.setProperty("--at",percent+"%");
+strip.append(mark);
+}
+const label = element("span"), glyph = element("b",symbol+" ",key+"-ink");
+label.setAttribute("aria-label",name+" "+(value == null ? "not recorded" : time(value)));
+label.append(glyph,document.createTextNode(time(value)));
+values.append(label);
+}
+button.append(strip,values);
+}
+function renderOrders() {
+const query = $("orderSearch").value.trim().toLowerCase();
+const rows = activeLog.orders.filter(row =>
+(!awaitingOnly || handoffs.pending.has(row.order)) &&
+(!query || ["#"+row.order,vehicle(row.vehicle),route(row),row.manifest?.cargo_label,row.manifest?.reference,phase(row)].join(" ").toLowerCase().includes(query)));
+if (awaitingOnly) rows.sort((a,b) => Number(handoffs.pending.get(b.order).ready) - Number(handoffs.pending.get(a.order).ready));
+$("allOrdersFilter").setAttribute("aria-pressed",String(!awaitingOnly));
+$("queueFilter").setAttribute("aria-pressed",String(awaitingOnly));
+const compare = activeLog.orders.length > 1;
+$("compareKey").hidden = !compare;
+$("sharedScale").textContent = "Shift clock 0–"+time(activeLog.captured_sim_s);
+$("orderCount").textContent = awaitingOnly || query ? rows.length+" of "+activeLog.orders.length : String(rows.length);
+$("shiftOrders").replaceChildren(...rows.map(row => {
+const li = element("li"), button = element("button"), top = element("span",null,"order-meta mono");
+top.append(element("span","#"+row.order),element("span",phase(row)));
+button.type="button"; button.dataset.order=row.order;
+button.append(top,element("strong",vehicle(row.vehicle)),element("span",route(row),"route"));
+if (row.browser_motion_events.length) {
+const first = row.browser_motion_events[0];
+button.append(element("span",motions[first.action][0]+" · "+time(first.time_s),"motion-tag"));
+}
+const pending = handoffs.pending.get(row.order);
+if (pending) {
+const label = pending.blocker ? "Receiver occupied · order #"+pending.blocker.order :
+(pending.ready ? "Ready to place" : pending.uncertain ? "Check receiver" : "No stock recorded")+" · "+placeAction(row);
+const notice = element("span",label,"row-handoff");
+notice.dataset.occupied = String(Boolean(pending.blocker));
+button.append(notice);
+}
+if (compare) compareRow(button,row);
+button.addEventListener("click",() => {
+showOrder(row);
+if (matchMedia("(max-width:760px)").matches) $("routeTitle").focus();
+});
+li.append(button);
+return li;
+}));
+$("emptyOrders").hidden = Boolean(rows.length);
+$("emptyOrders").textContent = query ? "No orders match this search." : awaitingOnly ? "No orders were awaiting placement at export." : "This shift contains no orders.";
+if (rows.length) {
+const first = awaitingOnly ? rows.find(row => !handoffs.pending.get(row.order).blocker) : null;
+showOrder(rows.find(row => row.order === selected) || first || rows[0]);
+}
+else $("shiftDetail").hidden = true;
+}
+function openShift(key) {
+const entry = key === "imported" ? imported : examples[key];
+const log = validateShiftLog(entry.log);
+activeLog = log; selected = null;
+// Imported files contain no independent observation of the map's action buttons.
+handoffs = indexHandoffs(log,key === "awaiting-placement" ? entry.observed_handoffs : []);
+awaitingOnly = key === "awaiting-placement";
+$("pendingCount").textContent = handoffs.pending.size;
+const occupiedReceivers = new Set([...handoffs.pending.values()].filter(entry => entry.blocker).map(entry => entry.blocker.order)).size;
+$("queueSummary").hidden = !occupiedReceivers;
+$("queueSummary").textContent = occupiedReceivers+" occupied "+(occupiedReceivers === 1 ? "receiver" : "receivers")+" at export";
+$("shiftSource").value = key; $("shiftError").textContent = "";
+$("orderSearch").value = ""; $("searchWrap").hidden = log.orders.length < 8;
+$("sourceMap").textContent = log.source_map_sha256 || "Not recorded";
+$("sourceNote").textContent = key === "imported" ? "From your file · values reported by this shift log." : "Recorded example · route decisions checked against the QNX journal.";
+$("sourceHash").textContent = entry.sha256 || "Unavailable";
+renderOrders();
+}
+$("shiftSource").addEventListener("change",event => { generation++; openShift(event.target.value); });
+$("allOrdersFilter").addEventListener("click",() => { awaitingOnly=false; renderOrders(); });
+$("queueFilter").addEventListener("click",() => { awaitingOnly=true; renderOrders(); });
+$("orderSearch").addEventListener("input",renderOrders);
+$("shiftFile").addEventListener("change",async event => {
+const file = event.target.files[0];
+if (!file) return;
+const token = ++generation;
+try {
+if (file.size > SHIFT_REVIEW_MAX_BYTES) throw Error("This file is too large to review.");
+const bytes = await file.arrayBuffer();
+if (token !== generation) return;
+let raw;
+try { raw = JSON.parse(new TextDecoder().decode(bytes)); }
+catch { throw Error("This file contains invalid JSON. Open a file created with Save shift log."); }
+const log = validateShiftLog(raw);
+let hash = null;
+if (globalThis.crypto?.subtle) {
+const digest = await crypto.subtle.digest("SHA-256",bytes);
+hash = Array.from(new Uint8Array(digest),v=>v.toString(16).padStart(2,"0")).join("");
+}
+if (token !== generation) return;
+imported = {log,sha256:hash};
+let option = $("shiftSource").querySelector('option[value="imported"]');
+if (!option) { option=element("option"); option.value="imported"; $("shiftSource").append(option); }
+option.textContent = file.name;
+openShift("imported");
+} catch (error) {
+if (token===generation) $("shiftError").textContent = error.message || "Unable to open this shift log.";
+} finally { if (token===generation) $("shiftFile").value=""; }
+});
+const requested = new URLSearchParams(location.search).get("example");
+openShift(Object.hasOwn(examples,requested) ? requested : "two-truck");
 })();
 </script>
 <script>
 /* Inspect the archived route exchange in survey metres. No simulation runs in this view. */
 (() => {
-  "use strict";
-  const $ = id => document.getElementById(id);
-  const data = JSON.parse($("routeAgeData").textContent);
-  const panel = $("routeCheck");
-  const cases = data.cases;
-  const admit = cases.find(row => row.decision === "ADMIT");
-  const hold = cases.find(row => row.decision === "HOLD");
-  const origin = data.survey.stations.find(station => station.id === data.origin_station);
-  const target = data.survey.stations.find(station => station.id === data.destination);
-  const controls = [[$("ageAtLimit"),admit],[$("agePastLimit"),hold]];
-  const text = (id,value) => { $(id).textContent = value; };
-  function svg(tag, attributes, label) {
-    const node = document.createElementNS("http://www.w3.org/2000/svg",tag);
-    for (const [key,value] of Object.entries(attributes)) node.setAttribute(key,value);
-    if (label !== undefined) node.textContent = label;
-    return node;
-  }
+"use strict";
+const $ = id => document.getElementById(id);
+const data = JSON.parse($("routeAgeData").textContent);
+const panel = $("routeCheck");
+const cases = data.cases;
+const admit = cases.find(row => row.decision === "ADMIT");
+const hold = cases.find(row => row.decision === "HOLD");
+const origin = data.survey.stations.find(station => station.id === data.origin_station);
+const target = data.survey.stations.find(station => station.id === data.destination);
+const controls = [[$("ageAtLimit"),admit],[$("agePastLimit"),hold]];
+const text = (id,value) => { $(id).textContent = value; };
+function svg(tag, attributes, label) {
+const node = document.createElementNS("http://www.w3.org/2000/svg",tag);
+for (const [key,value] of Object.entries(attributes)) node.setAttribute(key,value);
+if (label !== undefined) node.textContent = label;
+return node;
+}
 
-  function drawSurvey() {
-    const [ox,oy] = origin.xy_m, [dx,dy] = target.xy_m;
-    const width = 600, height = 220;
-    const scale = Math.min(width / (Math.abs(dx-ox)+4.8),height / (Math.abs(dy-oy)+4));
-    const left = (ox+dx)/2-width/(2*scale), top = (oy+dy)/2+height*.53/scale;
-    const screenX = x => (x-left)*scale, screenY = y => (top-y)*scale;
-    $("planWorld").setAttribute("transform","matrix("+[scale,0,0,-scale,-left*scale,top*scale].join(" ")+")");
-    for (const bank of data.survey.banks) {
-      const [west,east,south,north] = bank.bounds_xy_m;
-      $("planBanks").append(svg("rect",{x:west,y:south,width:east-west,height:north-south,
-        fill:bank.id==="shipping" ? "#213432" : "#1c2b2e",stroke:"#64827b","stroke-width":2,"vector-effect":"non-scaling-stroke"}));
-    }
-    const grid = [];
-    for (let x=Math.ceil(left); x<=left+width/scale; x++) grid.push("M",x,top,"v",-height/scale);
-    for (let y=Math.floor(top); y>=top-height/scale; y--) grid.push("M",left,y,"h",width/scale);
-    $("planGrid").setAttribute("d",grid.join(" "));
-    for (const [id,station,role] of [["planOrigin",origin,"Origin"],["planDestination",target,"Destination"]]) {
-      const [x,y] = station.xy_m, px=screenX(x), py=screenY(y);
-      const marker = $(id);
-      marker.setAttribute("cx",x); marker.setAttribute("cy",y); marker.setAttribute("r",8/scale);
-      $("planLabels").append(
-        svg("text",{x:px,y:py-38,"text-anchor":"middle",class:"plan-type"},role.toUpperCase()+" · "+station.department),
-        svg("text",{x:px,y:py-15,"text-anchor":"middle",class:"plan-station"},station.name)
-      );
-    }
-    const ruler = svg("g",{class:"plan-type","aria-hidden":"true"});
-    ruler.append(svg("path",{d:"M21 195v5h"+scale+"v-5",fill:"none",stroke:"#b9ccc4","stroke-width":1.5}),
-      svg("text",{x:21+scale/2,y:190,"text-anchor":"middle"},"1 m"));
-    $("planLabels").append(ruler);
-    for (const [x,y] of admit.xy_m.slice(1,-1)) {
-      $("planVia").append(svg("circle",{cx:x,cy:y,r:3.5/scale,fill:"#122122",stroke:"#9bdfcc","stroke-width":1.5,"vector-effect":"non-scaling-stroke"}));
-    }
-  }
-  function selectCase(row) {
-    const allowed = row.decision === "ADMIT";
-    const age = row.input_age_ms, limit = data.policy_max_age_ms;
-    panel.dataset.decision = row.decision;
-    for (const [button,record] of controls) button.setAttribute("aria-pressed",String(record === row));
-    text("authoritySequence","#"+row.seq);
-    text("authorityResult",row.decision);
-    text("authorityReasonCode",row.reason);
-    text("authorityReason",allowed
-      ? "The input was at the "+limit+" ms limit. QNX returned a route through the gate."
-      : "The input was "+(age-limit)+" ms past the limit. QNX held the request and returned no route.");
-    const caption = allowed ? "Admitted path · "+row.waypoints.length+" returned waypoints · "+row.distance_m.toFixed(2)+" m"
-                            : "No path returned · markers show the requested origin and destination.";
-    text("authorityMapCaption",caption);
-    text("planDescription",row.decision+" at "+age+" ms. "+caption+" This plan describes the route reply.");
-    $("admittedPath").setAttribute("points",row.xy_m.map(point=>point.join(",")).join(" "));
-    $("admittedPath").style.display = allowed ? "" : "none";
-    $("planVia").style.display = allowed ? "" : "none";
-    text("wireRequest",row.request); text("wireReply",row.command);
-    text("guestDecisionTime",row.guest_decision_ns+" ns"); text("hostRoundTrip",row.host_roundtrip_ns+" ns");
-    text("authorityNodes",allowed ? row.waypoints.join(" → ") : "No waypoints returned");
-    text("authorityDistance",allowed ? row.distance_m.toFixed(2)+" m" : "No route");
-    text("authorityClearance",allowed ? row.min_clearance_m.toFixed(2)+" m" : "No route");
-    text("authorityMargin",row.required_margin_m.toFixed(2)+" m");
-  }
+function drawSurvey() {
+const [ox,oy] = origin.xy_m, [dx,dy] = target.xy_m;
+const width = 600, height = 220;
+const scale = Math.min(width / (Math.abs(dx-ox)+4.8),height / (Math.abs(dy-oy)+4));
+const left = (ox+dx)/2-width/(2*scale), top = (oy+dy)/2+height*.53/scale;
+const screenX = x => (x-left)*scale, screenY = y => (top-y)*scale;
+$("planWorld").setAttribute("transform","matrix("+[scale,0,0,-scale,-left*scale,top*scale].join(" ")+")");
+for (const bank of data.survey.banks) {
+const [west,east,south,north] = bank.bounds_xy_m;
+$("planBanks").append(svg("rect",{x:west,y:south,width:east-west,height:north-south,
+fill:bank.id==="shipping" ? "#213432" : "#1c2b2e",stroke:"#64827b","stroke-width":2,"vector-effect":"non-scaling-stroke"}));
+}
+const grid = [];
+for (let x=Math.ceil(left); x<=left+width/scale; x++) grid.push("M",x,top,"v",-height/scale);
+for (let y=Math.floor(top); y>=top-height/scale; y--) grid.push("M",left,y,"h",width/scale);
+$("planGrid").setAttribute("d",grid.join(" "));
+for (const [id,station,role] of [["planOrigin",origin,"Origin"],["planDestination",target,"Destination"]]) {
+const [x,y] = station.xy_m, px=screenX(x), py=screenY(y);
+const marker = $(id);
+marker.setAttribute("cx",x); marker.setAttribute("cy",y); marker.setAttribute("r",8/scale);
+$("planLabels").append(
+svg("text",{x:px,y:py-38,"text-anchor":"middle",class:"plan-type"},role.toUpperCase()+" · "+station.department),
+svg("text",{x:px,y:py-15,"text-anchor":"middle",class:"plan-station"},station.name)
+);
+}
+const ruler = svg("g",{class:"plan-type","aria-hidden":"true"});
+ruler.append(svg("path",{d:"M21 195v5h"+scale+"v-5",fill:"none",stroke:"#b9ccc4","stroke-width":1.5}),
+svg("text",{x:21+scale/2,y:190,"text-anchor":"middle"},"1 m"));
+$("planLabels").append(ruler);
+for (const [x,y] of admit.xy_m.slice(1,-1)) {
+$("planVia").append(svg("circle",{cx:x,cy:y,r:3.5/scale,fill:"#122122",stroke:"#9bdfcc","stroke-width":1.5,"vector-effect":"non-scaling-stroke"}));
+}
+}
+function selectCase(row) {
+const allowed = row.decision === "ADMIT";
+const age = row.input_age_ms, limit = data.policy_max_age_ms;
+panel.dataset.decision = row.decision;
+for (const [button,record] of controls) button.setAttribute("aria-pressed",String(record === row));
+text("authoritySequence","#"+row.seq);
+text("authorityResult",row.decision);
+text("authorityReasonCode",row.reason);
+text("authorityReason",allowed
+? "The input was at the "+limit+" ms limit. QNX returned a route through the gate."
+: "The input was "+(age-limit)+" ms past the limit. QNX held the request and returned no route.");
+const caption = allowed ? "Admitted path · "+row.waypoints.length+" returned waypoints · "+row.distance_m.toFixed(2)+" m"
+: "No path returned · markers show the requested origin and destination.";
+text("authorityMapCaption",caption);
+text("planDescription",row.decision+" at "+age+" ms. "+caption+" This plan describes the route reply.");
+$("admittedPath").setAttribute("points",row.xy_m.map(point=>point.join(",")).join(" "));
+$("admittedPath").style.display = allowed ? "" : "none";
+$("planVia").style.display = allowed ? "" : "none";
+text("wireRequest",row.request); text("wireReply",row.command);
+text("guestDecisionTime",row.guest_decision_ns+" ns"); text("hostRoundTrip",row.host_roundtrip_ns+" ns");
+text("authorityNodes",allowed ? row.waypoints.join(" → ") : "No waypoints returned");
+text("authorityDistance",allowed ? row.distance_m.toFixed(2)+" m" : "No route");
+text("authorityClearance",allowed ? row.min_clearance_m.toFixed(2)+" m" : "No route");
+text("authorityMargin",row.required_margin_m.toFixed(2)+" m");
+}
 
-  // Retain a selected order, an imported file and keyboard focus on the way back.
-  const filePage = location.protocol === "file:";
-  let enteredFromOrder = false;
-  function viewURL(open) {
-    const url = new URL(location.href);
-    if (filePage) {
-      // Chrome permits same-document fragments on local HTML without reloading the file.
-      url.hash = open ? "route-check" : "orders";
-    } else {
-      if (open) url.searchParams.set("view","route-check"); else url.searchParams.delete("view");
-      url.hash = "";
-    }
-    return url;
-  }
-  function syncView(focus) {
-    const query = new URLSearchParams(location.search);
-    const open = location.hash === "#route-check" || (location.hash !== "#orders" && query.get("view") === "route-check");
-    const changed = panel.hidden === open;
-    $("orderReview").hidden = open; panel.hidden = !open;
-    $("openRouteCheck").href = viewURL(true).href; $("backToOrders").href = viewURL(false).href;
-    document.title = (open ? "QNX route check" : "Shift review")+" · LoadWise Rover";
-    if (changed && focus) $(open ? "authorityTitle" : enteredFromOrder ? "openRouteCheck" : "shiftReviewTitle").focus();
-  }
-  for (const [id,opening] of [["openRouteCheck",true],["backToOrders",false]]) {
-    $(id).addEventListener("click",event => {
-      if (event.button || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
-      event.preventDefault();
-      if (opening) enteredFromOrder = true;
-      history.pushState(null,"",viewURL(opening));
-      syncView(true);
-    });
-  }
-  window.addEventListener("popstate",() => syncView(true));
-  window.addEventListener("hashchange",() => syncView(true));
-  text("authorityAgeLimit",data.policy_max_age_ms+" ms");
-  text("authorityRun",data.run_id);
-  text("authorityGuest",[data.guest_identity.system,data.guest_identity.release,data.guest_identity.processor].join(" "));
-  text("authoritySurveyHash",data.site_sha256); text("authorityWireHash",data.wire_sha256); text("authorityElfHash",data.elf_sha256);
-  for (const [button,row] of controls) {
-    button.textContent = row.input_age_ms+" ms";
-    button.addEventListener("click",() => selectCase(row));
-  }
-  drawSurvey(); selectCase(admit); syncView(false);
+// Retain a selected order, an imported file and keyboard focus on the way back.
+const filePage = location.protocol === "file:";
+let enteredFromOrder = false;
+function viewURL(open) {
+const url = new URL(location.href);
+if (filePage) {
+// Chrome permits same-document fragments on local HTML without reloading the file.
+url.hash = open ? "route-check" : "orders";
+} else {
+if (open) url.searchParams.set("view","route-check"); else url.searchParams.delete("view");
+url.hash = "";
+}
+return url;
+}
+function syncView(focus) {
+const query = new URLSearchParams(location.search);
+const open = location.hash === "#route-check" || (location.hash !== "#orders" && query.get("view") === "route-check");
+const changed = panel.hidden === open;
+$("orderReview").hidden = open; panel.hidden = !open;
+$("openRouteCheck").href = viewURL(true).href; $("backToOrders").href = viewURL(false).href;
+document.title = (open ? "QNX route check" : "Shift review")+" · LoadWise Rover";
+if (changed && focus) $(open ? "authorityTitle" : enteredFromOrder ? "openRouteCheck" : "shiftReviewTitle").focus();
+}
+for (const [id,opening] of [["openRouteCheck",true],["backToOrders",false]]) {
+$(id).addEventListener("click",event => {
+if (event.button || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+event.preventDefault();
+if (opening) enteredFromOrder = true;
+history.pushState(null,"",viewURL(opening));
+syncView(true);
+});
+}
+window.addEventListener("popstate",() => syncView(true));
+window.addEventListener("hashchange",() => syncView(true));
+text("authorityAgeLimit",data.policy_max_age_ms+" ms");
+text("authorityRun",data.run_id);
+text("authorityGuest",[data.guest_identity.system,data.guest_identity.release,data.guest_identity.processor].join(" "));
+text("authoritySurveyHash",data.site_sha256); text("authorityWireHash",data.wire_sha256); text("authorityElfHash",data.elf_sha256);
+for (const [button,row] of controls) {
+button.textContent = row.input_age_ms+" ms";
+button.addEventListener("click",() => selectCase(row));
+}
+drawSurvey(); selectCase(admit); syncView(false);
 })();
 
 </script>

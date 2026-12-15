@@ -1,5 +1,7 @@
 # Next executable work
 
+Ask a first-time operator to [review the saved five-robot shift](https://loadwiserover.com/submission/Shift-Review.html?example=operator-stop) and identify who requested the stop, which forklift received it and what QNX admitted. Check whether the two request markers are mistaken for a measured time at rest. The [browser check](../operator_ui/check_shift_review.mjs) verifies their times and positions.
+
 On a physical phone, ask a new operator to find where Forklift 02 will go and what the send button will do before tapping it. Let them rotate the phone. Check whether they can follow both numbered markers, cancel and start all five jobs without guidance. Record the first unexpected result, browser version and whether the address bar or a screen cutout covers a control. The [workstation checks](../results/web-sweep/route-focus/#check-a-proposal-in-landscape) use touch emulation.
 
 On a physical phone, open [the stop comparison](https://loadwiserover.com/?compare=stops). Ask a first-time operator to identify which truck is waiting and find a time when it brakes and starts again. Check that they can return to a two-order draft without sending it. Record the device, browser, first confusing action and whether they can distinguish route approval from the simulated braking response. [Desktop and touch-emulation checks](../results/web-sweep/stop-comparison/) cover the controls.

@@ -23,6 +23,7 @@ EXAMPLES = {
     "two-truck": (FLOOR / "usability", "browser.json"),
     "first-delivery": (FLOOR / "first-delivery", "receipt.json"),
     "awaiting-placement": (FLOOR / "usability/pending-handoffs", "receipt.json"),
+    "operator-stop": (ROOT / "results/web-sweep/route-focus", "results-chromium.json"),
 }
 
 
@@ -71,9 +72,15 @@ def check_pending_handoffs(log, receipt):
 
 
 def verified_download(folder, receipt_name):
-    original = (folder / "shift-log.json").read_bytes()
+    operator_example = folder == EXAMPLES["operator-stop"][0]
+    original = (folder / ("shift.json" if operator_example else "shift-log.json")).read_bytes()
     receipt = json.loads((folder / receipt_name).read_bytes())
-    if receipt_name == "browser.json":
+    if operator_example:
+        expected = receipt["log"]
+        touch = json.loads((folder / "results-webkit.json").read_bytes())
+        if touch["log"] != expected or touch["manifest"] != receipt["manifest"]:
+            raise ValueError("The two five-robot browser exports disagree")
+    elif receipt_name == "browser.json":
         expected = receipt["shift_export"]["sha256"]
     else:
         expected = receipt["shift_log_sha256"]
@@ -178,11 +185,26 @@ def inline_json(data):
     return json.dumps(data, separators=(",", ":"), ensure_ascii=True, allow_nan=False).replace("<", "\\u003c")
 
 
+def viewer_examples(examples):
+    """Drop unused per-load links and repeated IDs only after checking the original files and packets."""
+    fields = ("cargo_id", "cargo_label", "mass_kg", "reference", "height_m", "vehicle_kind",
+              "target_label", "target_kind", "shelf_level", "completion_event")
+    result = {}
+    for key, entry in examples.items():
+        rows = []
+        for row in entry["log"]["orders"]:
+            manifest = {k: row["manifest"][k] for k in fields if row["manifest"].get(k) is not None}
+            timeline = {k: value for k, value in row["timeline"].items() if value is not None}
+            rows.append({**row, "manifest": manifest, "timeline": timeline})
+        result[key] = {**entry, "log": {**entry["log"], "orders": rows}}
+    return result
+
+
 def render():
     examples = {key: verified_download(*source) for key, source in EXAMPLES.items()}
     report, packets = verified_route_records(ROUTES)
     check_recorded_routes(examples, report, packets)
-    tokens = {"@SHIFT_REVIEW_DATA@": inline_json(examples),
+    tokens = {"@SHIFT_REVIEW_DATA@": inline_json(viewer_examples(examples)),
               "@ROUTE_AGE_DATA@": inline_json(route_age_comparison(ROUTES, report, packets))}
     for token, source in (("@SHIFT_REVIEW_VALIDATOR@", "shift_review_data.js"), ("@ROUTE_AGE_SCRIPT@", "route_age_check.js")):
         script = (STATIC / source).read_text(encoding="utf-8")
@@ -194,7 +216,9 @@ def render():
         if template.count(token) != 1:
             raise ValueError(f"The shift-review template must contain {token} exactly once")
         template = template.replace(token, value)
-    return template.encode("utf-8")
+    # Keep source indentation in the editable files. Preserve line boundaries
+    # for JS comments and token separation in the standalone delivery bundle.
+    return "".join(line.lstrip(" \t") for line in template.splitlines(keepends=True)).encode("utf-8")
 
 
 if __name__ == "__main__":

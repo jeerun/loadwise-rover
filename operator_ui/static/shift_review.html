@@ -45,6 +45,7 @@ input[type=file]::file-selector-button{margin:0 .55rem 0 0;min-height:2.65rem;pa
 #pendingCount{font-family:var(--mono);color:var(--amber)}
 #queueSummary{margin:-.2rem 0 .6rem;color:var(--amber);font-size:.8rem}
 .row-handoff{color:var(--mint);font-size:.8rem}
+.motion-tag{color:#fbc685;font-size:.82rem;font-weight:600}
 .row-handoff[data-occupied=true]{color:var(--amber)}
 #handoffAdvice{margin-top:1rem;padding:.2rem 0 .2rem .85rem;border-left:2px solid var(--mint)}
 #handoffAdvice[data-occupied=true]{border-color:var(--amber)}
@@ -85,11 +86,18 @@ dd{font-weight:550}
 .metric:last-child strong{color:var(--amber)}
 .bar{display:flex;width:100%;height:.45rem;overflow:hidden;background:var(--edge);border-radius:1rem}
 .bar>i{display:block;flex-basis:0;min-width:0}
+#requestMarks{position:relative;height:0;top:-.225rem}
+#requestMarks i{position:absolute;top:0;width:5px;height:17px;border-radius:2px;box-shadow:0 0 0 2px var(--base);transform:translate(-50%,-50%)}
+#requestNote{margin-top:.55rem;line-height:1.45}
 .timeline-foot{margin-top:.25rem;color:var(--sub);font-size:.72rem;font-family:var(--mono)}
 #timeline{margin:.65rem 0 0;padding:0;list-style:none}
 #timeline li{display:grid;grid-template-columns:.5rem 1fr auto;align-items:center;gap:.55rem;padding:.4rem .1rem;border-top:1px solid #2c3b40;color:var(--sub);font-size:.9rem}
 .dot{display:inline-block;width:.42rem;height:.42rem;border-radius:50%}
 #timeline li time{color:var(--txt)}
+#timeline li[data-motion]{padding:.45rem .5rem;border-inline-start:2px solid var(--ink);background:var(--panel)}
+#timeline li[data-motion] .dot{border-radius:1px;width:4px;height:15px}
+#timeline li[data-motion] strong,#timeline li[data-motion] time{color:var(--ink)}
+#timeline li[data-motion] small{display:block;margin-top:.12rem;font-size:.79rem}
 .lower{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1.3rem;padding:1.2rem 0}
 .lower section{min-width:0}
 .lower h3{margin-bottom:.65rem}
@@ -158,7 +166,7 @@ details dd,.evidence-grid dd{font-family:var(--mono);font-size:.84rem;color:var(
 <h1 id="shiftReviewTitle" tabindex="-1">Shift review</h1>
 <p class="lead">Follow each order from dispatch to receiving. Choose a recorded shift or open a log from the factory map.</p>
 <div class="controls">
-  <label class="control">Shift<select id="shiftSource"><option value="two-truck">Two forklift deliveries</option><option value="awaiting-placement">Pallets awaiting placement</option><option value="first-delivery">First delivery film</option></select></label>
+  <label class="control">Shift<select id="shiftSource"><option value="two-truck">Two forklift deliveries</option><option value="operator-stop">Five robots · Stop and resume</option><option value="awaiting-placement">Pallets awaiting placement</option><option value="first-delivery">First delivery film</option></select></label>
   <label class="control">Open a saved shift log<input id="shiftFile" type="file" accept=".json,application/json" aria-describedby="fileHelp"></label>
   <p class="hint" id="fileHelp">Use <strong>Save shift log</strong> on the map. Your file stays in this browser.</p>
 </div>
@@ -191,7 +199,8 @@ details dd,.evidence-grid dd{font-family:var(--mono);font-size:.84rem;color:var(
     <section class="timing" aria-labelledby="timelineHeading">
       <div class="section-title"><h3 id="timelineHeading">Order timeline</h3><span class="label">Browser simulation clock</span></div>
       <div class="metrics"><div class="metric"><p id="elapsedLabel">Time to placement</p><strong id="elapsedTime"></strong></div><div class="metric" id="waitMetric"><p>Awaiting set-down</p><strong id="waitTime"></strong></div></div>
-      <div id="plot" aria-hidden="true"><div class="bar" id="timeBar"></div><div class="timeline-foot"><span id="plotStart"></span><span id="plotEnd"></span></div></div>
+      <div id="plot" aria-hidden="true"><div class="bar" id="timeBar"></div><div id="requestMarks"></div><div class="timeline-foot"><span id="plotStart"></span><span id="plotEnd"></span></div></div>
+      <p id="requestNote" class="hint" hidden>Markers show browser requests. The vehicle can still be braking after a stop request.</p>
       <ol id="timeline"></ol>
     </section>
     <div class="lower">
@@ -270,6 +279,11 @@ details dd,.evidence-grid dd{font-family:var(--mono);font-size:.84rem;color:var(
     ["placed_s","Placement complete","#a4dcc0"],["cancelled_s","Order cancelled","#e59d8b"]
   ];
   const time = value => Number.isFinite(value) ? value.toFixed(3) + " s" : "—";
+  const motions = {
+    stop: ["Stop requested", "#ffa28a"],
+    resume: ["Resume requested", "#8bead4"],
+    yield: ["Traffic yield", "#fbc685"]
+  };
   const station = id => stations.get(id) || id || "Unspecified station";
   const vehicle = id => vehicles.get(id) || id || "Unspecified vehicle";
   const route = row => station(row.from) + " → " + station(row.to);
@@ -352,14 +366,44 @@ details dd,.evidence-grid dd{font-family:var(--mono);font-size:.84rem;color:var(
     $("waitTime").textContent = time($("waitMetric").hidden ? null : waitEnd - t.arrived_s);
     const relevant = events.filter(([key]) => key === "cancelled_s" ? t[key] != null :
       !visit(row) || key === "requested_s" || key === "arrived_s");
-    $("timeline").replaceChildren(...relevant.map(([key,label,color]) => {
+    const requests = row.browser_motion_events;
+    $("requestMarks").replaceChildren();
+    $("requestNote").hidden = !requests.length;
+    // Keep the existing phase bar intact. A stop request alone does not tell
+    // us when the vehicle came to rest or when its wheels turned again.
+    const rows = relevant.map(([key,label,color]) => ({key,label,color,value:t[key]}));
+    for (const [i,event] of requests.entries()) {
+      const [label,color] = motions[event.action], value = event.time_s;
+      const point = event.xy_m.map(m => m.toFixed(2)+" m");
+      const by = event.action === "yield" ? "Browser traffic" : "Operator";
+      const source = by+" · X "+point[0]+" · Y "+point[1];
+      const interval = event.action === "resume" ? time(value - requests[i-1].time_s)+" after stop request" : "";
+      const mark = element("i");
+      mark.style.left = (end > t.requested_s ? 100*(value-t.requested_s)/(end-t.requested_s) : 0)+"%";
+      mark.style.backgroundColor = color;
+      $("requestMarks").append(mark);
+      rows.push({key:"motion-"+i,label,color,value,source,interval,action:event.action});
+    }
+    if (requests.length) {
+      // A resume at the very end of a path can also cause an immediate arrival.
+      const rank = r => r.action ? 1 : (r.key === "requested_s" || r.key === "loaded_s") ? 0 : 2;
+      rows.sort((a,b) => ((a.value ?? Infinity) - (b.value ?? Infinity)) || rank(a)-rank(b));
+    }
+    $("timeline").replaceChildren(...rows.map(({key,label,color,value,source,interval,action}) => {
       const li = element("li"), mark = element("i",null,"dot");
-      const value = t[key], val = element(value == null ? "span" : "time",time(value),"timeValue");
+      const val = element(value == null ? "span" : "time",time(value),"timeValue");
       li.dataset.event = key;
       if (value == null) val.setAttribute("aria-label","No recorded time");
       else { val.dateTime = "PT"+value+"S"; val.dataset.seconds = value; li.dataset.seconds = value; }
       mark.style.backgroundColor = value == null ? "var(--edge)" : color;
-      li.append(mark,element("span",label),val);
+      const title = element("span",label);
+      if (action) {
+        li.dataset.motion = action;
+        li.style.setProperty("--ink",color);
+        title.replaceChildren(element("strong",label),element("small",source));
+        if (interval) title.append(element("small",interval));
+      }
+      li.append(mark,title,val);
       return li;
     }));
     const instants = relevant.filter(([key]) => t[key] != null);
@@ -482,6 +526,10 @@ details dd,.evidence-grid dd{font-family:var(--mono);font-size:.84rem;color:var(
       top.append(element("span","#"+row.order),element("span",phase(row)));
       button.type="button"; button.dataset.order=row.order;
       button.append(top,element("strong",vehicle(row.vehicle)),element("span",route(row),"route"));
+      if (row.browser_motion_events.length) {
+        const first = row.browser_motion_events[0];
+        button.append(element("span",motions[first.action][0]+" · "+time(first.time_s),"motion-tag"));
+      }
       const pending = handoffs.pending.get(row.order);
       if (pending) {
         const label = pending.blocker ? "Receiver occupied · order #"+pending.blocker.order :
