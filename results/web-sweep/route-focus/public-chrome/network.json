@@ -1,0 +1,219 @@
+{
+  "scope": "Browser check on the workstation. First visit with a private Chrome context, emulated touch and CDP network limits. Times from navigation include browser waits.",
+  "url": "https://loadwiserover.com/",
+  "sha256": "1d63946e6ab39142da963a3fe1e28293b326acfbaf5bf41acc53da0f882a608e",
+  "down_Mbps": 10,
+  "latency_ms": 110,
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "density": 2,
+  "bytes": 12099335,
+  "errors": [],
+  "writes": [],
+  "hits": [
+    [
+      "",
+      9316,
+      156
+    ],
+    [
+      "submission/Fleet-Orders.html",
+      9062,
+      284
+    ],
+    [
+      "submission/open-fleet.js",
+      5451,
+      401
+    ],
+    [
+      "submission/fleet-dispatch-hooks.json",
+      4290,
+      570
+    ],
+    [
+      "submission/forklift-drive-edition.json",
+      13819,
+      576
+    ],
+    [
+      "submission/forklift-presentation.bin",
+      13837,
+      577
+    ],
+    [
+      "submission/fleet-orders-edits.bin",
+      15233,
+      580
+    ],
+    [
+      "submission/fleet-orders-extension.bin",
+      129135,
+      763
+    ],
+    [
+      "submission/Pallet-Fleet.html",
+      11800204,
+      10271
+    ],
+    [
+      "submission/forklift-drive.min.js",
+      8415,
+      10800
+    ],
+    [
+      "submission/shift-board.css",
+      1374,
+      10828
+    ],
+    [
+      "submission/stop-entry.js",
+      1881,
+      10830
+    ],
+    [
+      "submission/packing-floor.css",
+      2317,
+      10834
+    ],
+    [
+      "submission/fleet-tour.css",
+      2590,
+      10835
+    ],
+    [
+      "submission/fleet-operator.css",
+      4200,
+      10840
+    ],
+    [
+      "submission/fleet-workspace.js",
+      6929,
+      10847
+    ],
+    [
+      "submission/packing-floor.js",
+      6143,
+      10848
+    ],
+    [
+      "submission/shift-board.js",
+      8521,
+      10851
+    ],
+    [
+      "submission/factory-equipment.js",
+      7346,
+      11124
+    ],
+    [
+      "submission/factory-environment.min.js",
+      13910,
+      11124
+    ],
+    [
+      "submission/paired-optics.min.js",
+      12570,
+      12403
+    ],
+    [
+      "submission/fleet-dispatch.css",
+      3744,
+      13628
+    ],
+    [
+      "submission/fleet-dock-surfaces.js",
+      4331,
+      13659
+    ],
+    [
+      "submission/fleet-dispatch.js",
+      14332,
+      13659
+    ],
+    [
+      "favicon.ico",
+      385,
+      16211
+    ]
+  ],
+  "steps": [
+    {
+      "id": "ready",
+      "ms": 12285,
+      "finished_bytes": 12063973,
+      "markers": [],
+      "count": 0,
+      "base3D": false,
+      "full": false,
+      "overflow": 0
+    },
+    {
+      "id": "draft",
+      "ms": 15756,
+      "finished_bytes": 12098950,
+      "markers": [
+        "3",
+        "1",
+        "5",
+        "2",
+        "4",
+        "4",
+        "3",
+        "2",
+        "5",
+        "1"
+      ],
+      "count": 0,
+      "base3D": true,
+      "full": true,
+      "overflow": 0,
+      "active": "Send 5 orders"
+    },
+    {
+      "id": "focused",
+      "ms": 15979,
+      "finished_bytes": 12098950,
+      "route": "65",
+      "markers": [
+        "2",
+        "2"
+      ],
+      "count": 0,
+      "base3D": true,
+      "full": true,
+      "overflow": 0,
+      "active": "Send all 5 orders"
+    },
+    {
+      "id": "loaded",
+      "ms": 16224,
+      "finished_bytes": 12099335,
+      "route": "65",
+      "markers": [
+        "2",
+        "2"
+      ],
+      "count": 0,
+      "base3D": true,
+      "full": true,
+      "overflow": 0,
+      "active": "Send all 5 orders"
+    },
+    {
+      "id": "cancelled",
+      "ms": 16436,
+      "finished_bytes": 12099335,
+      "markers": [],
+      "count": 0,
+      "base3D": true,
+      "full": true,
+      "overflow": 0,
+      "active": "Send all 5 orders"
+    }
+  ],
+  "chrome": "158.0.8127.108",
+  "result": "PASS"
+}

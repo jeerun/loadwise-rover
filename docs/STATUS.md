@@ -1,5 +1,7 @@
 # Engineering status
 
+**Follow a robot on the public map** · [GitHub Pages](../results/endurance-review/factory-square/online/releases/pages-2026-12-15-route-focus/pages-verification.json) at _09f637215b41_ and [loadwiserover.com](../results/web-sweep/route-focus/domain.json) served the same 410 entries from manifest _1d63946e6ab3_. [Two browser checks on the public domain](../results/web-sweep/route-focus/#public-checks) traced all five routes, tested cancellation and explicit dispatch, restored the 3D map, and checked both forklift views at the bend. The operator controls simulate local orders with recorded route decisions.
+
 **Follow a single route before dispatch** · The [first-interaction check](../results/web-sweep/route-focus/) delays the scenery file. The registered survey accepts a five-job preview while WebGL prepares the hall. The test checks both pins and the distance for each selected route against the square journal. It verifies cancellation and explicit group confirmation on all three layouts. A second visit restores 3D after switching to the plan. The archived map, native journal and motion limits are unchanged.
 
 **Keyboard review** · Holding Enter on a preset used to start the shift when focus moved to the send button. Focus now starts on the first route. The [keyboard check](../results/web-sweep/route-focus/#keyboard-review-and-the-2d-plan) opened both presets without sending orders and tested explicit dispatch on the 2D plan with WebGL disabled.

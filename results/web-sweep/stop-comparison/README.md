@@ -29,6 +29,8 @@ Run `python results/web-sweep/stop-comparison/plot.py --check` from the reposito
 
 ## Public checks
 
+The [route preview release](../route-focus/#public-checks) repeats both browser checks on the newer map. The table below records the original comparison deployment.
+
 The [custom domain](domain.json) matched the [GitHub Pages verification](../../endurance-review/factory-square/online/releases/pages-2026-12-15-stop-comparison/pages-verification.json) at `cb8e564bc665`. Both serve the same 410 manifest entries. These browser checks used [the public map](https://loadwiserover.com/) on Windows. Each includes 120 paired opening samples, comparison and route views, the direct link, the ability to return to a prepared draft and explicit confirmation of two orders. The tests recorded no network writes.
 
 | Windows browser | Two stops | 0.04 s apart | Recorded route messages |
